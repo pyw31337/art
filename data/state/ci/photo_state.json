@@ -1,0 +1,83 @@
+{
+  "commons": {
+    "p-mountains": {
+      "Featured pictures of mountains": {
+        "continue": {
+          "gcmcontinue": "file|47454e54415520504943204455204d494449204f535341552e4a5047|11263585",
+          "continue": "gcmcontinue||"
+        },
+        "done": false
+      },
+      "Featured pictures of lakes": {
+        "continue": {
+          "gcmcontinue": "file|48494d414c415941532c2043484f4c415453452c204e4550414c2e4a5047|125216709",
+          "continue": "gcmcontinue||"
+        },
+        "done": false
+      }
+    },
+    "p-sea": {
+      "Featured pictures of coasts": {
+        "continue": {
+          "gcmcontinue": "file|c3815245412044452050524f5445c387c3834f20414d4249454e54414c2044412042414c454941204652414e434120434c415544494f205345454c494720283133292e4a5047|92540627",
+          "continue": "gcmcontinue||"
+        },
+        "done": false
+      },
+      "Featured pictures of beaches": {
+        "continue": {
+          "gcmcontinue": "file|5045544552424f524f55474820284155292c20504f52542043414d5042454c4c204e4154494f4e414c205041524b2c20574f524d20424159202d2d2032303139202d2d20303836332e4a5047|84344084",
+          "continue": "gcmcontinue||"
+        },
+        "done": false
+      }
+    },
+    "p-forest": {},
+    "p-waterfall": {},
+    "p-city": {},
+    "p-sky": {},
+    "p-night": {},
+    "p-winter": {
+      "Featured pictures of snow": {
+        "continue": null,
+        "done": true
+      },
+      "Featured pictures of winter": {
+        "continue": null,
+        "done": true
+      }
+    },
+    "p-desert": {
+      "Featured pictures of deserts": {
+        "continue": null,
+        "done": true
+      },
+      "Featured pictures of sand dunes": {
+        "continue": null,
+        "done": true
+      }
+    }
+  },
+  "nasa": {
+    "p-night": {
+      "aurora from space station": {
+        "page": 2,
+        "done": false
+      },
+      "milky way": {
+        "page": 2,
+        "done": false
+      }
+    },
+    "p-space": {
+      "nebula hubble": {
+        "page": 2,
+        "done": false
+      },
+      "galaxy webb": {
+        "page": 2,
+        "done": false
+      }
+    }
+  }
+}

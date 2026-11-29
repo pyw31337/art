@@ -156,7 +156,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .la-nav, .la-search, .la-header > .btn-primary { display: none; }
   .la-header { gap: 12px; }
   .la-tabbar {
-    display: grid; grid-template-columns: repeat(5, 1fr);
+    display: grid; grid-template-columns: repeat(6, 1fr);
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
     height: var(--tabbar-h); padding-bottom: env(safe-area-inset-bottom);
     background: rgba(12,12,13,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -175,3 +175,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- 도슨트 재생바 (작품 페이지·액자 공용) ---------- */
+.dbar { display: flex; align-items: center; gap: 12px; padding: 10px 14px 12px; user-select: none; -webkit-user-select: none; }
+.dbar-time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 38px; }
+.dbar-time.dur { text-align: right; min-width: 52px; }
+.dbar-track { position: relative; flex: 1; height: 28px; cursor: pointer; touch-action: none; display: flex; align-items: center; }
+.dbar-rail { position: relative; width: 100%; height: 4px; border-radius: 2px; background: rgba(255,255,255,.14); overflow: hidden; transition: height .15s; }
+.dbar-track:hover .dbar-rail, .dbar.dragging .dbar-rail { height: 6px; }
+.dbar-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent-hover); }
+.dbar-ticks { position: absolute; left: 0; right: 0; top: 50%; height: 0; pointer-events: none; }
+.dbar-ticks i { position: absolute; top: -5px; width: 2px; height: 10px; margin-left: -1px; border-radius: 1px; background: rgba(255,255,255,.35); }
+.dbar-thumb { position: absolute; top: 50%; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.5); transform: scale(.85); transition: transform .15s; }
+.dbar-track:hover .dbar-thumb, .dbar.dragging .dbar-thumb, .dbar-track:focus-visible .dbar-thumb { transform: scale(1.1); }
+.dbar-tip { position: absolute; bottom: 30px; transform: translateX(-50%); width: max-content; max-width: min(320px, 70vw); padding: 8px 10px; border-radius: 8px; background: rgba(20,20,22,.96); border: 1px solid var(--line-strong); font-size: 12px; line-height: 1.5; color: var(--text); pointer-events: none; z-index: 5; }
+.dbar-tip[hidden] { display: none; }
+.dbar-tip b { display: block; color: var(--accent-hover); font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+.dbar-tip span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dbar.compact { padding: 0; }

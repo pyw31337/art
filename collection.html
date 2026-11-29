@@ -67,7 +67,9 @@
     document.getElementById("actions").innerHTML = `
       <a class="btn btn-primary btn-lg" href="${LA.frameUrl({ list: ref })}">${icon("play")}액자로 재생</a>
       <a class="btn btn-ghost btn-lg" href="${LA.frameUrl({ list: ref, docent: true })}">${icon("headphones")}도슨트와 함께</a>`;
-    document.getElementById("count").textContent = `작품 ${fmt(data.count)}점`;
+    const isPhoto = meta.group === "photo";
+    document.getElementById("count").textContent = isPhoto ? `사진 ${fmt(data.count)}장` : `작품 ${fmt(data.count)}점`;
+    if (isPhoto) document.getElementById("kind").textContent = "PHOTO · 사진 갤러리";
 
     const PAGE = 48;
     let shown = 0, items = data.items.slice();

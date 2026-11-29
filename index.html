@@ -163,7 +163,7 @@
       <a class="card" href="${LA.frameUrl({ list: "theme:" + t.id })}" aria-label="${esc(t.name)} 액자 재생">
         ${img(t.thumb, "", "media")}<div class="scrim"></div>
         <span class="play">${icon("play")}</span>
-        <div class="label"><strong>${esc(t.name)}</strong><span>${esc(t.desc)} · ${fmt(t.count)}점</span></div>
+        <div class="label"><strong>${esc(t.name)}</strong><span>${esc(t.desc)} · ${fmt(t.count)}${t.group === "photo" ? "장" : "점"}</span></div>
       </a>`).join("");
     document.getElementById("museumRow").innerHTML = f.museums.filter((x) => x.count >= 3).map((x) => `
       <a class="card landscape museum-card" href="${LA.collectionUrl("museum", x.id)}">

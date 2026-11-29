@@ -31,6 +31,7 @@
   </section>
 
   <div id="clock" class="clock" hidden></div>
+  <div id="credit" class="credit" aria-label="사진 출처"></div>
   <div class="progress"><i id="progress"></i></div>
 
   <!-- 컨트롤 (움직임/터치 시 표시, 3초 후 자동 숨김) -->
@@ -42,6 +43,7 @@
       <button class="ctl" id="btnSettings" aria-label="설정">__settings__</button>
       <button class="ctl" id="btnFs" aria-label="전체화면">__expand__</button>
     </div>
+    <div class="frame-dbar" id="frameDbar" hidden></div>
     <div class="bottombar">
       <button class="ctl pill" id="btnMode" aria-label="보기 방식 변경"><span id="modeIcon"></span><span id="modeLabel"></span></button>
       <div class="transport">
@@ -50,6 +52,8 @@
         <button class="ctl" id="btnNext" aria-label="다음 작품">__next__</button>
       </div>
       <button class="ctl pill" id="btnDocent" aria-pressed="false" aria-label="음성 도슨트">__headphones__<span>도슨트</span></button>
+      <button class="ctl" id="btnFav" aria-pressed="false" aria-label="즐겨찾기">__heart__</button>
+      <button class="ctl" id="btnMusic" aria-pressed="false" aria-label="배경음악">__music__</button>
       <button class="ctl" id="btnInfo" aria-label="작품 해설 보기">__info__</button>
     </div>
   </div>

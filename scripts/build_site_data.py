@@ -50,6 +50,10 @@ SHARDS = 128
 sys.path.insert(0, str(ROOT / "scripts"))
 from lib import catalog as cat_lib  # noqa: E402
 from lib.r2 import public_url  # noqa: E402
+from collect.photo_collector import PHOTO_THEMES  # noqa: E402
+PHOTO_THEME_NAMES = {t[0]: (t[1], t[2]) for t in PHOTO_THEMES}
+from lib import docent as docent_lib  # noqa: E402
+SPOKEN: dict = {}
 
 SITE = (cat_lib.load_json(ROOT / "config" / "site.json", {}) or {}).get("base_url", "https://pyw31337.github.io/art/")
 WRITTEN: set[Path] = set()
@@ -269,6 +273,7 @@ def main():
     wiki_works = load("enrich/wiki_works.json", {}) or {}
     wiki_artists = load("enrich/wiki_artists.json", {}) or {}
     audio_map = load_audio()
+    SPOKEN.update(docent_lib.load_spoken())  # 로컬 LLM 이 다듬은 구어체 스크립트
     videos = load("media/youtube_videos.json", {}) or {}
     manual_links = (load("media/manual_links.json", {}) or {}).get("links", [])
     museums_cat = (load("top_museums_master_catalog.json", {}) or {}).get("museums", [])
@@ -487,6 +492,19 @@ def main():
         themes.append({"id": tid, "name": name, "group": group, "desc": desc, "count": len(items),
                        "cover": best["img"], "thumb": best["thumb"]})
 
+    # ---------- 7-1) 풍경 사진 갤러리 (명화와 별도, '사진 갤러리' 주제 묶음)
+    photos = load_photos()
+    photo_themes = []
+    for tid, (name, desc) in PHOTO_THEME_NAMES.items():
+        items = [p for p in photos if tid in p["themes"]]
+        if not items:
+            continue
+        by_theme[tid] = items
+        best = max(items, key=lambda x: (x["source"] == "commons", x.get("w") or 0))
+        photo_themes.append({"id": tid, "name": name, "group": "photo", "desc": desc, "count": len(items), "cover": best["img"], "thumb": best["thumb"]})
+    themes = photo_themes + themes
+    everything = playable + photos
+
     # ---------- 8) 출력
     (OUT / "works").mkdir(parents=True, exist_ok=True)
 
@@ -515,7 +533,10 @@ def main():
     for m in museums:
         write_list("museum", m["id"], sorted(by_museum[m["id"]], key=sort_key), m["name"], {"meta": m})
     for t in themes:
-        write_list("theme", t["id"], sorted(by_theme[t["id"]], key=sort_key), t["name"], {"meta": t})
+        items = by_theme[t["id"]]
+        if t["group"] != "photo":
+            items = sorted(items, key=sort_key)
+        write_list("theme", t["id"], items, t["name"], {"meta": t})
     for a in artists:
         write_list("artist", a["id"], sorted(by_artist[a["id"]], key=lambda w: w.get("year_n") or 9999), a["name"], {"meta": a})
 
@@ -532,7 +553,7 @@ def main():
     # 작품 상세 샤드 + 도슨트 스크립트
     shards = defaultdict(dict)
     details = {}
-    for w in playable:
+    for w in everything:
         dd = detail(w, audio_map)
         details[w["id"]] = dd
         shards[zlib.crc32(w["id"].encode()) % SHARDS][w["id"]] = dd
@@ -542,15 +563,15 @@ def main():
     # 작품별 정적 상세 페이지 + 사이트맵
     import render_pages  # scripts/render_pages.py
     theme_names = {t["id"]: t["name"] for t in themes}
-    for w in playable:
+    for w in everything:
         write_if_changed(PAGES / f"{w['id']}.html", render_pages.work_page(details[w["id"]], theme_names, SITE))
     remove_stale(PAGES, "*.html")
-    urls = [SITE, SITE + "explore.html"] + [f"{SITE}w/{w['id']}.html" for w in playable]
+    urls = [SITE, SITE + "explore.html"] + [f"{SITE}w/{w['id']}.html" for w in everything]
     urls += [f"{SITE}collection.html?type={k}&amp;id={i}" for k, coll in (("museum", museums), ("theme", themes), ("artist", artists)) for i in [c["id"] for c in coll]]
     write_if_changed(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                      + "\n".join(f"<url><loc>{u}</loc></url>" for u in urls) + "\n</urlset>\n")
 
-    search_rows = [[w["id"], w["title"], w["title_en"], w["artist"], w["artist_en"], w["thumb"], w.get("museum_name") or ""] for w in playable]
+    search_rows = [[w["id"], w["title"], w["title_en"], w["artist"], w["artist_en"], w["thumb"], w.get("museum_name") or ""] for w in everything]
     dump(OUT / "search.json", {"cols": ["id", "title", "title_en", "artist", "artist_en", "thumb", "museum"], "rows": search_rows})
 
     facets = {"museums": museums, "themes": themes,
@@ -561,6 +582,8 @@ def main():
     stats = {
         "built_at": now.isoformat(timespec="seconds"),
         "works": len(playable),
+        "photos": len(photos),
+        "photos_by_source": dict(Counter(p["photo_source"] for p in photos)),
         "with_korean_docent": sum(1 for w in playable if has_ko_docent(w)),
         "with_wikipedia": sum(1 for w in playable if w.get("wiki_ko") or w.get("wiki_en")),
         "with_voice_audio": sum(1 for w in playable if details[w["id"]].get("audio")),
@@ -612,11 +635,6 @@ def load_audio() -> dict[str, list[dict]]:
     for v in out.values():
         v.sort(key=lambda r: r.get("at") or "", reverse=True)
     return out
-
-
-def lines_hash(lines: list[dict]) -> str:
-    # scripts/enrich/generate_docent_audio.py 와 같은 계산
-    return hashlib.sha256(json.dumps([[x.get("l"), x.get("t")] for x in lines], ensure_ascii=False).encode()).hexdigest()[:16]
 
 
 def has_ko_docent(w: dict) -> bool:
@@ -696,7 +714,60 @@ def tts_clean(s: str) -> str:
     return re.sub(r"\s{2,}", " ", s).strip()
 
 
+PHOTO_SOURCES = {"commons": "Wikimedia Commons", "nasa": "NASA", "pexels": "Pexels", "unsplash": "Unsplash"}
+
+
+def wm_size(url: str, width: int) -> str:
+    """위키미디어 썸네일은 표준 폭(500, 960, 1280, 1920, 3840 …)만 빠르게 캐시된다. 추적용 쿼리도 뗀다."""
+    url = (url or "").split("?")[0] if "wikimedia.org" in (url or "") else url
+    url = url.replace("https://thumb.wikimedia.org/", "https://upload.wikimedia.org/")
+    if "upload.wikimedia.org/wikipedia/commons/thumb/" in url:
+        return re.sub(r"/\d+px-", f"/{width}px-", url)
+    m = re.match(r"https://upload\.wikimedia\.org/wikipedia/commons/([0-9a-f])/([0-9a-f]{2})/([^/]+)$", url or "")
+    if m:  # 원본 주소 → 표준 썸네일 주소
+        return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{m[1]}/{m[2]}/{m[3]}/{width}px-{m[3]}"
+    return url
+
+
+def load_photos() -> list[dict]:
+    """노드들이 모은 풍경 사진 (data/catalog/<node>/photos.jsonl), 사진 ID 로 중복 제거."""
+    seen, out = set(), []
+    for node in cat_lib.all_nodes_on_disk():
+        for r in cat_lib.read_jsonl(cat_lib.node_dir(node) / "photos.jsonl"):
+            if r["id"] in seen or not r.get("img"):
+                continue
+            seen.add(r["id"])
+            title = re.sub(r"^\d+[\s_-]+|\s*\((?:cropped|edited)\)", "", clean(r.get("title") or "")).strip() or "Untitled"
+            src = PHOTO_SOURCES.get(r.get("source"), r.get("source", ""))
+            out.append({
+                "id": r["id"], "kind": "photo", "photo_source": r.get("source"), "title": title, "title_en": "",
+                "artist": clean(r.get("creator")) or src, "artist_en": "", "artist_id": None, "year": None, "year_n": None,
+                "medium": "사진", "dims": "", "museum_id": None, "museum_name": "", "source": "photo", "rights": r.get("license") or "",
+                "license_url": r.get("license_url"), "source_label": src, "source_url": r.get("source_url") or "",
+                "img": wm_size(r["img"], 1920), "thumb": wm_size(r.get("thumb") or r["img"], 500), "w": r.get("w"), "h": r.get("h"),
+                "desc_en": clean(r.get("desc_en")), "themes": r.get("themes") or [], "tags": "", "korean": False,
+            })
+    return out
+
+
+def photo_detail(w: dict) -> dict:
+    credit = f"사진 {w['artist']} · {w['rights']} · {w['source_label']}"
+    d = {k: w.get(k) for k in ("id", "title", "artist", "img", "thumb", "themes", "source_url", "desc_en", "license_url", "source_label")}
+    d = {k: v for k, v in d.items() if v not in (None, "", [])}
+    d.update({"kind": "photo", "source": "photo", "rights": w["rights"], "medium": "사진", "caption": credit, "credit": credit})
+    lines = [{"l": "ko", "t": f"지금 보시는 사진은 {w['title']}입니다." if re.search(r"[가-힣]", w["title"]) else "지금 보시는 풍경 사진입니다."},
+             {"l": "ko", "t": f"{w['source_label']}에 공개된 {w['artist']}의 사진이에요."}]
+    en = [tts_clean(x) for x in sentences(w.get("desc_en") or "", 320)]
+    if en:
+        lines.append({"l": "ko", "t": "사진에 붙은 설명을 원문 그대로 들려드릴게요."})
+        lines += [{"l": "en", "t": x} for x in en if len(x) > 3]
+    d["docent"] = lines
+    return d
+
+
 def detail(w: dict, audio_map: dict) -> dict:
+    if w.get("kind") == "photo":
+        return photo_detail(w)
     d = {k: w.get(k) for k in ("id", "title", "title_en", "artist", "artist_en", "artist_id", "year", "medium", "dims",
                                "museum_id", "museum_name", "source", "rights", "source_url", "img", "thumb", "themes",
                                "palette", "video", "desc_en", "story_src", "videos")}
@@ -731,13 +802,17 @@ def detail(w: dict, audio_map: dict) -> dict:
         d["sources"] = sources
     if w.get("fun_en"):
         d["fun_en"] = w["fun_en"]
-    d["docent"] = docent_script(w)
+    lines, is_spoken = docent_lib.effective(w["id"], docent_script(w), SPOKEN)
+    d["docent"] = lines
+    if is_spoken:
+        d["spoken"] = 1
     d["caption"] = caption(w)
     d["rich"] = 1 if (w.get("story") or w.get("review") or w.get("wiki_ko") or w.get("desc")) else 0
-    lh = lines_hash(d["docent"])
+    lh = docent_lib.lines_hash(lines)
     for rec in audio_map.get(w["id"], []):
         if rec.get("lines_hash") == lh:
-            d["audio"] = {"url": public_url(f"att/v1/blobs/{rec['sha256']}.mp3"), "marks": rec["marks"], "dur": rec.get("dur_ms"), "voice": rec.get("voice")}
+            ext = rec.get("ext", "mp3")
+            d["audio"] = {"url": public_url(f"att/v1/blobs/{rec['sha256']}.{ext}"), "marks": rec["marks"], "dur": rec.get("dur_ms"), "voice": rec.get("voice")}
             break
     return d
 

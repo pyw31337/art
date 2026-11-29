@@ -53,7 +53,7 @@ def git_pull():
 
 
 def git_push(node: str, message: str):
-    paths = [str(catalog.node_dir(node)), str(catalog.state_dir(node))]
+    paths = [str(catalog.node_dir(node)), str(catalog.state_dir(node)), str(ROOT / "data/enrich/spoken" / f"{node}.jsonl")]
     if USAGE.exists():
         paths.append(str(USAGE))
     git("add", "--", *[p for p in paths if Path(p).exists()], check=False)
@@ -248,6 +248,8 @@ def main():
     ap.add_argument("--discover", type=int, default=100, help="소스별 신규 발견 상한 (0 이면 건너뜀)")
     ap.add_argument("--limit", type=int, default=300, help="이번 실행에서 이미지 처리할 최대 작품 수")
     ap.add_argument("--audio", type=int, default=40, help="이번 실행에서 음성 도슨트를 만들 최대 작품 수 (0 이면 건너뜀)")
+    ap.add_argument("--naturalize", type=int, default=30, help="로컬 LLM 으로 구어체로 다듬을 작품 수 (0 이면 건너뜀)")
+    ap.add_argument("--photos", type=int, default=30, help="풍경 사진 테마·소스별 신규 수집 상한 (0 이면 건너뜀)")
     ap.add_argument("--no-upload", action="store_true", help="R2 업로드 없이 외장하드에만 저장")
     ap.add_argument("--no-git", action="store_true", help="git pull/push 생략")
     a = ap.parse_args()
@@ -272,7 +274,11 @@ def main():
     if a.discover > 0:
         subprocess.run([sys.executable, str(ROOT / "scripts/collect/open_access_collector.py"),
                         "--node", node, "--per-source", str(a.discover)], check=False)
+    if a.photos > 0:
+        subprocess.run([sys.executable, str(ROOT / "scripts/collect/photo_collector.py"), "--node", node, "--per-theme", str(a.photos)], check=False)
     st = materialize(node, vault, a.limit, not a.no_upload)
+    if a.naturalize > 0:  # 음성 합성 전에 구어체로 다듬어 두면 이번 실행에서 바로 자연스러운 음성이 만들어진다
+        subprocess.run([sys.executable, str(ROOT / "scripts/enrich/naturalize_docent.py"), "--node", node, "--limit", str(a.naturalize)], check=False)
     if a.audio > 0:
         cmd = [sys.executable, str(ROOT / "scripts/enrich/generate_docent_audio.py"), "--node", node, "--limit", str(a.audio)]
         if a.no_upload:

@@ -25,6 +25,8 @@
     .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
     .theme-grid .card-wrap { position: relative; }
     .theme-grid .actions { display: flex; gap: 8px; margin-top: 10px; }
+    .theme-grid.photo-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .theme-grid.photo-grid .card .media { aspect-ratio: 16 / 10; }
     .artist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 18px; }
     .artist-grid a { text-align: center; }
     .artist-grid .ph { aspect-ratio: 1; border-radius: 999px; overflow: hidden; background: var(--surface-2); }
@@ -82,14 +84,15 @@
     }
 
     if (tab === "theme") {
-      const groups = [["season", "계절"], ["mood", "분위기"], ["subject", "소재"], ["culture", "문화권"]];
-      view.innerHTML = `<div style="height:28px"></div>` + groups.map(([g, label]) => {
+      const groups = [["photo", "사진 갤러리", "세계의 풍경·도시·밤하늘을 담은 고화질 사진. 명화 대신 액자에 걸어 보세요."],
+                      ["season", "계절"], ["mood", "분위기"], ["subject", "소재"], ["culture", "문화권"]];
+      view.innerHTML = `<div class="toolbar" style="margin-bottom:0"><p class="muted">마음에 드는 주제를 골라 바로 재생하거나, <a href="settings.html" style="border-bottom:1px solid var(--line-strong)">내 액자</a>에서 여러 주제를 묶어 나만의 재생목록을 만드세요.</p></div>` + groups.map(([g, label, sub]) => {
         const ts = f.themes.filter((t) => t.group === g);
         if (!ts.length) return "";
-        return `<section class="theme-group"><h3>${label}</h3><div class="theme-grid">${ts.map((t) => `
+        return `<section class="theme-group"><h3>${label}</h3>${sub ? `<p class="muted" style="margin:-6px 0 14px;font-size:14px">${sub}</p>` : ""}<div class="theme-grid${g === "photo" ? " photo-grid" : ""}">${ts.map((t) => `
           <div class="card-wrap">
             <a class="card" href="${LA.collectionUrl("theme", t.id)}">${img(t.thumb, "", "media")}<div class="scrim"></div>
-              <div class="label"><strong>${esc(t.name)}</strong><span>${esc(t.desc)} · ${fmt(t.count)}점</span></div></a>
+              <div class="label"><strong>${esc(t.name)}</strong><span>${esc(t.desc)} · ${fmt(t.count)}${t.group === "photo" ? "장" : "점"}</span></div></a>
             ${playBtns("theme:" + t.id)}
           </div>`).join("")}</div></section>`;
       }).join("");
