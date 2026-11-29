@@ -1,0 +1,10 @@
+{
+  "_doc": "수집 노드 설정. 작품 ID 의 crc32 % shards 로 이미지 처리 담당을 나눈다. 노드 이름은 각 기기에서 LETSART_NODE 환경변수 또는 ~/.letsart_node 파일로 지정한다.",
+  "shards": 2,
+  "nodes": {
+    "office-macmini": { "label": "회사 맥미니 (M2)", "shard": 0, "materialize": true },
+    "home-imac": { "label": "집 아이맥 (M1)", "shard": 1, "materialize": true },
+    "ci": { "label": "GitHub Actions", "shard": null, "materialize": false }
+  },
+  "steal_after_days": 2
+}

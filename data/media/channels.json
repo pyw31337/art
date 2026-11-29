@@ -1,0 +1,29 @@
+{
+  "_doc": "명화 해설 채널 목록. handle 만 적어 두면 수집기가 channel_id 를 찾아 채운다. platform: youtube 는 자동 수집, 그 밖의 플랫폼(TikTok·Instagram·네이버 등)은 공개 API 가 없어 manual_links.json 에 직접 등록한다.",
+  "channels": [
+    {
+      "platform": "youtube",
+      "handle": "@nulart",
+      "name": "널 위한 문화예술",
+      "channel_id": "UCkfO5cQE-DEXFi9VjBSKXHQ"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@sapiens_studio",
+      "name": "사피엔스 스튜디오",
+      "channel_id": "UC-9RQCJ0gS_Kgt7J0SVrE8w"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@서정욱_미술토크",
+      "name": "서정욱 미술토크",
+      "channel_id": "UCyh9GgmSkI6tfJNzuIxu4bg"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@Reason_Of_Art",
+      "name": "예술의 이유",
+      "channel_id": "UCOmQe3xlkx1f5J-y7X2dcSA"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+# 렛츠아트 수집·운영 가이드 (회사 맥미니 + 집 아이맥 + GitHub Actions)
+
+## 1. 한눈에 보기
+
+```
+                 ┌─────────────── GitHub (pyw31337/art, main) ───────────────┐
+                 │ data/catalog/ci/works.jsonl            ← Actions: 매일 신규 작품 발견 │
+                 │ data/catalog/office-macmini/*.jsonl    ← 회사 맥미니 원장           │
+                 │ data/catalog/home-imac/*.jsonl         ← 집 아이맥 원장             │
+                 │ data/v2/*, w/*.html                    ← Actions 가 빌드 (사이트)    │
+                 └───────────────────────────────────────────────────────────┘
+                        ▲ git push (자기 폴더만)               ▲ git push (자기 폴더만)
+ 회사 맥미니 ── 회사 외장하드 LETS_DATA_VAULT ──┐   ┌── 집 외장하드 LETS_DATA_VAULT ── 집 아이맥
+                                             └─ merge_vault.py ─┘ (회사 → 집 합치기)
+                        │ 업로드 (SHA-256 이름)                  │
+                        └──────────► Cloudflare R2 (att/v1/blobs/<sha256>.webp|.mp3) ◄─┘
+```
+
+| 단계 | 누가 | 결과 |
+|---|---|---|
+| 신규 작품 발견 (메타데이터) | GitHub Actions 매일 06:00, 맥에서도 가능 | `data/catalog/<node>/works.jsonl` |
+| 원화 다운로드 → RULE #74 WebP → 외장하드 저장 → R2 업로드 | 회사 맥미니 / 집 아이맥 | 외장하드 `blobs/`, R2, `data/catalog/<node>/media.jsonl` |
+| 위키백과 해설 보강, 유튜브 해설 영상 수집, 팔레트 | GitHub Actions | `data/enrich/*`, `data/media/*` |
+| 신경망 음성 도슨트 MP3 | 맥 (또는 R2 Secrets 를 넣은 Actions) | 외장하드 `audio/`, R2, `data/catalog/<node>/audio.jsonl` |
+| 사이트 빌드 | Actions (매일 + 맥이 원장을 푸시할 때마다) | `data/v2/`, `w/<작품ID>.html`, `sitemap.xml` |
+
+## 2. 중복이 생기지 않는 이유
+
+1. **작품 ID 가 전 세계에서 하나**: `met_436535`, `aic_27992`, `cma_135382` 처럼 `<미술관>_<미술관 객체번호>`. 회사에서 수집하든 집에서 수집하든 같은 작품은 같은 ID 라서 빌드할 때 하나로 합쳐진다.
+2. **이미지·음성 파일 이름이 내용의 SHA-256**: 같은 파일은 외장하드에도 R2 에도 한 번만 저장된다. R2 에 올리기 전에 같은 이름이 있는지 먼저 확인한다.
+3. **일을 나눠 맡는다**: `crc32(작품ID) % 2` 가 0 이면 회사 맥미니, 1 이면 집 아이맥 담당 (`config/nodes.json`). 자기 몫을 다 하면 상대 몫 중 2일 넘게 밀린 작품을 상대 대기열의 **끝에서부터** 돕는다 (상대는 앞에서부터 처리하므로 겹칠 일이 거의 없다).
+4. **기록 파일이 기기별로 따로**: 각 기기는 `data/catalog/<자기 이름>/` 에만 쓴다. 두 기기와 Actions 가 동시에 푸시해도 git 충돌이 나지 않는다.
+5. 기기는 매번 시작할 때 `git pull` 로 다른 기기의 기록을 받아 "이미 처리된 작품"을 건너뛴다.
+
+## 3. 기기 설치 (각 맥에서 1회)
+
+```bash
+cd ~/Developer/art && git pull
+bash scripts/node/install_launchd.sh office-macmini     # 집 아이맥에서는 home-imac
+```
+
+설치 스크립트가 하는 일: `~/.letsart_node` 에 기기 이름 기록 → Pillow·boto3·edge-tts 설치 → `~/.letsart/r2.env` 템플릿 생성 → 2시간마다 실행되는 launchd 등록.
+
+그다음 `~/.letsart/r2.env` 에 **새로 발급한** R2 키를 넣고 (아래 6번 참고), 최초 1회 R2 사용량을 측정합니다.
+
+```bash
+python3 scripts/node/letsart_node.py measure-r2   # R2 실제 사용량 → data/state/r2_usage.json (무료 티어 계산 기준)
+python3 scripts/node/letsart_node.py status       # 기기 이름 · 담당 · 외장하드 · R2 · 밀린 작업 확인
+python3 scripts/node/letsart_node.py run          # 수동 1회 실행 (평소엔 launchd 가 2시간마다)
+```
+
+외장하드는 `/Volumes/*/LETS_DATA_VAULT/services/art` 를 자동으로 찾습니다. 이름이 다르면 `~/.letsart_vault_path` 에 경로를 적거나 `LETSART_VAULT_ROOT` 를 지정하세요. v1 수집기가 외장하드에 저장해 둔 원화(`blobs/<sha256>.webp`)는 다시 받지 않고 그대로 R2 에 올립니다.
+
+로그: `~/Library/Logs/letsart-node.log`
+
+## 4. 회사 외장하드 → 집 외장하드 합치기
+
+두 외장하드를 집 아이맥에 같이 연결한 뒤:
+
+```bash
+python3 scripts/vault/merge_vault.py \
+  --src "/Volumes/회사외장하드/LETS_DATA_VAULT/services/art" \
+  --dst "/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/art" --dry-run   # 먼저 미리보기
+python3 scripts/vault/merge_vault.py --src "…회사…" --dst "…집…"                 # 실제 병합
+```
+
+- 원화·썸네일·음성: 집 하드에 없는 파일만 복사하고, 복사 후 SHA-256 을 다시 계산해 손상을 확인합니다.
+- 기록(ledger): 줄 단위로 합칩니다. 같은 줄은 한 번만 들어갑니다.
+- 몇 번을 실행해도 결과가 같습니다. 회사 하드가 계속 쌓이면 주기적으로 다시 돌리면 됩니다.
+- 결과는 `manifests/merge-<시각>.json` 에 남습니다.
+
+git 쪽 기록(어떤 작품을 누가 처리했는지)은 이미 GitHub 로 공유되므로 따로 합칠 필요가 없습니다.
+
+## 5. 무료 티어 안에서 운영하기
+
+| 서비스 | 무료 한도 (2026-11 기준, 바뀔 수 있음) | 렛츠아트 사용 방식 |
+|---|---|---|
+| Cloudflare R2 | 저장 10GB-월, 쓰기(Class A) 100만/월, 읽기(Class B) 1,000만/월, 송신 무료 | `config/r2_budget.json`: 저장 상한 9GB (그중 음성 2.5GB), 월 쓰기 80만, 실행당 업로드 400점. 상한에 닿으면 외장하드에만 저장하고 사이트는 미술관 CDN 이미지를 그대로 씀 |
+| GitHub Actions | 공개 저장소 무료 | 하루 1회 + 기기 푸시 시 재빌드 |
+| GitHub Pages | 사이트 1GB, 월 100GB 전송 권장 | 이미지·음성은 R2/미술관 CDN 에서, Pages 는 HTML·JSON 만 (작품 페이지 약 4KB × 작품 수) |
+| 미술관 API | Met 초당 80회 권장, AIC·CMA 공개 | 수집기는 훨씬 느리게 호출 |
+| 위키데이터·위키백과 | 공개 (과도한 요청 시 429) | 하루 작품 1,500 · 작가 200 조회, 실패 항목은 30일 뒤 재시도 |
+| YouTube Data API | 하루 10,000 유닛 | 키가 없으면 RSS(채널별 최근 15개). 키가 있으면 채널 전체 업로드 목록 (50개당 1유닛) |
+
+이미지 1점당 평균: 원화 WebP 약 100~600KB + 썸네일 약 25KB. 음성 도슨트 1분당 약 360KB.
+
+## 6. 보안 — R2 키 교체 필요
+
+이전 버전 스크립트 4개(`sync_rule74_r2.py` 등)에 **R2 접근 키와 비밀 키가 코드에 그대로 적혀 공개 저장소에 올라가 있었습니다.** 코드에서는 지웠지만 git 기록에는 남아 있으므로:
+
+1. Cloudflare 대시보드 → R2 → API 토큰에서 기존 토큰을 **삭제(폐기)** 하고 새로 발급합니다.
+2. 새 키는 각 맥의 `~/.letsart/r2.env` 와 GitHub 저장소 Settings → Secrets → Actions (`R2_ENDPOINT`, `R2_ACCESS_KEY`, `R2_SECRET_KEY`) 에만 넣습니다.
+3. 버킷 사용량에 이상이 없는지 확인합니다.
+
+## 7. 음성 도슨트
+
+### 엔진 검토
+
+| 엔진 | 자연스러움 | 비용 | 비고 |
+|---|---|---|---|
+| 브라우저 내장 음성 (Web Speech) | 기기마다 다름 (윈도우·안드로이드 기본 음성은 기계적) | 무료 | 실시간 합성. 문장 시작 시점을 정확히 알기 어려워 자막과 어긋나기 쉬움 → **폴백으로만 사용** |
+| **Microsoft 신경망 음성 (edge-tts)** | 높음 (ko-KR SunHi/InJoon/Hyunsu) | 무료, 키 불필요 | **현재 기본.** 비공식 경로라 막히면 아래 Azure 로 전환 |
+| Azure AI Speech | 위와 같은 음성 | 무료(F0) 등급에 월 일정량 포함 | 공식 API. `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` 설정 후 `--provider azure` |
+| Google Cloud TTS (WaveNet/Neural2) | 높음 | 월 일정량 무료, 결제 계정 필요 | 필요 시 추가 가능 |
+| 네이버 클로바 보이스, ElevenLabs, OpenAI TTS | 매우 높음 | 유료 | 무료 티어 운영 기준에서 제외 |
+
+### 방식: 미리 합성 + 문장별 시각표
+- 작품마다 도슨트 문장을 **한 문장씩** 합성해 MP3 하나로 잇고, 각 문장이 시작하는 시각(ms)을 기록합니다. MP3 가 고정 비트레이트(48kbps)라 `바이트 ÷ 6000 = 초` 로 정확히 계산됩니다 (실측: 계산 91.248초 = 실제 91.248초).
+- 재생 중에는 매 프레임 `currentTime` 을 시각표와 비교해 지금 읽는 문장에 포커스를 둡니다. 문장을 누르면 그 위치로 이동합니다.
+- MP3 가 아직 없는 작품은 기기 음성으로 읽되, 문장이 **실제로 소리 나기 시작한 순간**(onstart)에 포커스를 옮깁니다 (이전에는 요청 시점에 옮겨서 자막이 앞서 갔습니다).
+- 스크립트가 바뀌면(위키백과 보강 등) 시각표 키가 달라져 자동으로 다시 만듭니다.
+
+```bash
+python3 scripts/enrich/generate_docent_audio.py --limit 40                    # 해설이 풍부한 작품부터
+python3 scripts/enrich/generate_docent_audio.py --voice ko-KR-InJoonNeural     # 남성 음성
+python3 scripts/enrich/generate_docent_audio.py --provider azure               # 공식 API
+```
+
+### 도슨트 내용 구성 (scripts/build_site_data.py → docent_script)
+작품 소개 → 제작 연도·재료 → 소장처 → 작품 이야기(큐레이션) → **위키백과 한국어 작품 설명** → 도슨트·작품 해설 →
+(한국어 해설이 짧으면) **작가 이야기**(큐레이션 또는 위키백과) → (한국어 자료가 없으면) 미술관·위키백과 영문 해설(영어 신경망 음성).
+괄호 속 원어·생몰년·각주는 읽지 않습니다 (화면에는 그대로 표시).
+
+## 8. 외부 해설 콘텐츠 (유튜브·틱톡·인스타그램 등)
+
+| 플랫폼 | 수집 방식 | 파일 |
+|---|---|---|
+| YouTube | `data/media/channels.json` 의 채널을 매일 수집 (RSS, 키가 있으면 전체 업로드) | `data/media/youtube_videos.json` |
+| TikTok · Instagram · 네이버TV · 팟캐스트 · 블로그 | 공개 수집 API 가 없어 직접 등록 | `data/media/manual_links.json` |
+
+- 채널 추가: `channels.json` 에 `{"platform": "youtube", "handle": "@채널핸들", "name": "채널 이름"}` 한 줄. 채널 ID 는 자동으로 채워집니다.
+- 작품 연결 규칙: 영상 **제목**에 작품 한국어 제목이 있으면 연결합니다. 흔한 제목(자화상·수련 등)이거나 같은 제목 작품이 여럿이면 작가 이름도 함께 있어야 합니다. 설명란에만 제목이 있으면 제목에 작가 이름이 있을 때만 연결합니다. 작가 연결은 영상 제목에 작가 이름이 있을 때만 합니다.
+- 작품 페이지에는 연결된 영상(페이지 안에서 재생, youtube-nocookie)과 YouTube·TikTok·네이버 영상 검색 바로가기를 보여줍니다.
+- 저작권: 영상은 원 채널로 재생·링크만 하고, 내용을 복제하지 않습니다.

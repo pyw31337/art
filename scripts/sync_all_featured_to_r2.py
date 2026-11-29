@@ -26,9 +26,9 @@ ASSETS_THUMB_DIR = os.path.join(ASSETS_DIR, "thumbs")
 os.makedirs(ASSETS_DIR, exist_ok=True)
 os.makedirs(ASSETS_THUMB_DIR, exist_ok=True)
 
-R2_ENDPOINT = "https://51437a5851eb0715415e7df9e3a4e5c1.r2.cloudflarestorage.com"
-R2_ACCESS_KEY = os.environ.get("R2_ACCESS_KEY", "ef93d72d5115e5018cfd7a1cf5980eae")
-R2_SECRET_KEY = os.environ.get("R2_SECRET_KEY", "8b2947b1ea954f748a328f502e1043f9e68a4a3d6dbb6f5e670e23d0fcb92552")
+R2_ENDPOINT = os.environ.get("R2_ENDPOINT", "")  # 자격 증명은 환경변수 또는 ~/.letsart/r2.env 로만 넣는다
+R2_ACCESS_KEY = os.environ.get("R2_ACCESS_KEY", "")
+R2_SECRET_KEY = os.environ.get("R2_SECRET_KEY", "")
 R2_BUCKET = "letsart-masterpieces"
 R2_PUBLIC_BASE = "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev"
 

@@ -35,6 +35,7 @@ import os
 import random
 import re
 import shutil
+import sys
 import unicodedata
 import zlib
 from collections import Counter, defaultdict
@@ -44,7 +45,36 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 D = ROOT / "data"
 OUT = D / "v2"
+PAGES = ROOT / "w"          # 작품별 정적 상세 페이지 (w/<작품ID>.html)
 SHARDS = 128
+sys.path.insert(0, str(ROOT / "scripts"))
+from lib import catalog as cat_lib  # noqa: E402
+from lib.r2 import public_url  # noqa: E402
+
+SITE = (cat_lib.load_json(ROOT / "config" / "site.json", {}) or {}).get("base_url", "https://pyw31337.github.io/art/")
+WRITTEN: set[Path] = set()
+
+
+def write_if_changed(path: Path, text: str):
+    """내용이 같으면 파일을 건드리지 않는다 → 매일 빌드해도 git 변경량이 실제 바뀐 만큼만 생김."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    WRITTEN.add(path.resolve())
+    try:
+        if path.read_text(encoding="utf-8") == text:
+            return
+    except OSError:
+        pass
+    path.write_text(text, encoding="utf-8")
+
+
+def dump(path: Path, data, pretty=False):
+    write_if_changed(path, json.dumps(data, ensure_ascii=False, indent=2 if pretty else None, separators=None if pretty else (",", ":")))
+
+
+def remove_stale(root: Path, pattern: str):
+    for f in root.rglob(pattern):
+        if f.resolve() not in WRITTEN:
+            f.unlink()
 
 
 def load(name, default=None):
@@ -234,13 +264,19 @@ def main():
     paint = load("art_paintings_master_db.json", {}) or {}
     expanded = load("expanded_art_categories_db.json", {}) or {}
     contemporary = load("contemporary_art_and_architecture_db.json", {}) or {}
-    federated = load("federated_open_masterpieces.json", []) or []
+    federated = list(cat_lib.load_catalog().values())   # 시드 + 모든 수집 노드 원장 (작품 ID 로 중복 제거)
+    media_map = cat_lib.load_media()                     # 노드가 외장하드·R2 에 저장한 이미지
+    wiki_works = load("enrich/wiki_works.json", {}) or {}
+    wiki_artists = load("enrich/wiki_artists.json", {}) or {}
+    audio_map = load_audio()
+    videos = load("media/youtube_videos.json", {}) or {}
+    manual_links = (load("media/manual_links.json", {}) or {}).get("links", [])
     museums_cat = (load("top_museums_master_catalog.json", {}) or {}).get("museums", [])
     artists_dir = (load("master_artists_directory.json", {}) or {}).get("artists", [])
     stories = load("curated_behind_stories.json", {}) or {}
     docent_reg = load("artwork_video_docent_registry.json", {}) or {}
     palettes = load("enrich/palettes.json", {}) or {}
-    last_run = load("state/last_collect_run.json", {}) or {}
+    last_run = cat_lib.latest_collect_run()
 
     works: dict[str, dict] = {}
     en2ko: dict[str, str] = {}
@@ -318,14 +354,19 @@ def main():
         src = a.get("museum_id") or a["id"].split("_")[0]
         en = strip_paren(a.get("artist_en") or a.get("artist") or "")
         ko = en2ko.get(en.lower(), "")
+        m = media_map.get(a["id"])
+        img = aic_size(a["remote_image_url"], 843)
+        thumb = aic_size(a.get("remote_thumb_url") or a["remote_image_url"], 400)
+        if m and m.get("r2"):  # 노드가 R2 에 올린 RULE #74 WebP 가 있으면 그것을 쓴다 (더 크고 빠름)
+            img = public_url(f"att/v1/blobs/{m['sha256']}.webp")
+            thumb = public_url(f"att/v1/blobs/{m['thumb_sha256']}.webp")
         works[a["id"]] = {
             "id": a["id"], "title": clean(a.get("title") or a.get("title_en")), "title_en": "",
             "artist": ko or ("작가 미상" if is_unknown(en) else en), "artist_en": "" if is_unknown(en) else en,
             "year": a.get("year"), "medium": clean(a.get("medium")), "dims": clean(a.get("dimensions")),
             "museum_id": src, "source": src, "rights": "pd" if src == "aic" else "cc0",  # AIC: Public Domain 이미지, Met·CMA: CC0
-            "source_url": a.get("source_url") or "", "img": aic_size(a["remote_image_url"], 843),
-            "thumb": aic_size(a.get("remote_thumb_url") or a["remote_image_url"], 400),
-            "w": a.get("width"), "h": a.get("height"),
+            "source_url": a.get("source_url") or "", "img": img, "thumb": thumb, "r2": bool(m and m.get("r2")),
+            "w": (m or {}).get("w") or a.get("width"), "h": (m or {}).get("h") or a.get("height"),
             "desc": "", "desc_en": clean(a.get("description_en") or a.get("alt_text")),
             "fun_en": clean(a.get("fun_fact_en")),
             "tags": " ".join(filter(None, [a.get("department"), a.get("classification"), a.get("style"), a.get("culture")])),
@@ -362,6 +403,19 @@ def main():
             w["takeaway"] = clean(reg.get("curator_takeaway"))
         if w["id"] in palettes:
             w["palette"] = palettes[w["id"]]
+        ww = wiki_works.get(w["id"]) or {}
+        if ww.get("ko"):
+            w["wiki_ko"] = ww["ko"]
+        if ww.get("en"):
+            w["wiki_en"] = ww["en"]
+        if ww.get("ko_label") and not re.search(r"[가-힣]", w["title"]):
+            # 위키데이터 한국어 제목이 있으면 한국어 제목으로, 원제는 부제로
+            w["title_en"], w["title"] = w["title"], ww["ko_label"]
+        wa = wiki_artists.get(w["artist_id"] or "") or {}
+        if wa.get("ko"):
+            w["artist_wiki_ko"] = wa["ko"]
+        if wa.get("en"):
+            w["artist_wiki_en"] = wa["en"]
 
     playable = [w for w in works.values() if w.get("img")]
 
@@ -403,12 +457,16 @@ def main():
         ko = next((i["artist"] for i in items if re.search(r"[가-힣]", i["artist"])), items[0]["artist"])
         d = artist_dir.get((en or "").lower(), {})
         items.sort(key=lambda x: (x.get("story") is None, x.get("source") == "eco" and not x.get("desc")))
+        wa = wiki_artists.get(aid) or {}
+        bio = clean(d.get("description")) or " ".join(sentences((wa.get("ko") or {}).get("extract", ""), 320))
         artists.append({
             "id": aid, "name": ko, "name_en": en if en != ko else "", "count": len(items),
             "life": d.get("lifespan", ""), "nation": d.get("nationality", ""), "movement": d.get("movement", ""),
-            "bio": clean(d.get("description")), "avatar": d.get("avatar") or "", "thumb": items[0]["thumb"],
+            "bio": bio, "avatar": d.get("avatar") or "", "thumb": items[0]["thumb"],
+            "wiki": (wa.get("ko") or wa.get("en") or {}).get("url", ""),
         })
     artists.sort(key=lambda a: -a["count"])
+    link_videos(playable, artists, videos, manual_links)
 
     # ---------- 7) 주제 facet
     by_theme = defaultdict(list)
@@ -430,16 +488,14 @@ def main():
                        "cover": best["img"], "thumb": best["thumb"]})
 
     # ---------- 8) 출력
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    (OUT / "works").mkdir(parents=True)
+    (OUT / "works").mkdir(parents=True, exist_ok=True)
 
     def entry(w):
         e = {"i": w["id"], "t": w["title"], "a": w["artist"], "y": w.get("year") or "", "th": w["thumb"], "im": w["img"],
              "m": w.get("museum_name") or ""}
         if w.get("w") and w.get("h"):
             e["r"] = round(w["w"] / w["h"], 3)
-        if w.get("story") or w.get("review") or w.get("desc"):
+        if has_ko_docent(w):
             e["s"] = 1  # 한국어 해설 보유
         return e
 
@@ -449,7 +505,7 @@ def main():
         data = {"type": kind, "id": lid, "title": title, "count": len(items), "items": [entry(w) for w in items]}
         if extra:
             data.update(extra)
-        (p / f"{lid}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        dump(p / f"{lid}.json", data)
 
     def sort_key(w):
         # 추천순: 작품 해설 > 한국어 제목 > 작가 이야기(한국어 도슨트 가능) > 연도
@@ -464,7 +520,7 @@ def main():
         write_list("artist", a["id"], sorted(by_artist[a["id"]], key=lambda w: w.get("year_n") or 9999), a["name"], {"meta": a})
 
     # 하이라이트: 한국어 해설/스토리가 있는 작품 위주 (홈 히어로 & 기본 액자 재생목록)
-    rich = [w for w in playable if w.get("story") or w.get("review") or (w["source"] == "curated" and w.get("desc"))]
+    rich = [w for w in playable if w.get("story") or w.get("review") or (w["source"] == "curated" and w.get("desc")) or w.get("wiki_ko")]
     rest = [w for w in playable if w not in rich and (w.get("desc") or w.get("artist_story"))]
     rnd.shuffle(rest)
     highlights = rich + rest[: max(0, 120 - len(rich))]
@@ -475,24 +531,41 @@ def main():
 
     # 작품 상세 샤드 + 도슨트 스크립트
     shards = defaultdict(dict)
+    details = {}
     for w in playable:
-        shards[zlib.crc32(w["id"].encode()) % SHARDS][w["id"]] = detail(w)
+        dd = detail(w, audio_map)
+        details[w["id"]] = dd
+        shards[zlib.crc32(w["id"].encode()) % SHARDS][w["id"]] = dd
     for n in range(SHARDS):
-        (OUT / "works" / f"{n:03d}.json").write_text(json.dumps(shards.get(n, {}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        dump(OUT / "works" / f"{n:03d}.json", shards.get(n, {}))
+
+    # 작품별 정적 상세 페이지 + 사이트맵
+    import render_pages  # scripts/render_pages.py
+    theme_names = {t["id"]: t["name"] for t in themes}
+    for w in playable:
+        write_if_changed(PAGES / f"{w['id']}.html", render_pages.work_page(details[w["id"]], theme_names, SITE))
+    remove_stale(PAGES, "*.html")
+    urls = [SITE, SITE + "explore.html"] + [f"{SITE}w/{w['id']}.html" for w in playable]
+    urls += [f"{SITE}collection.html?type={k}&amp;id={i}" for k, coll in (("museum", museums), ("theme", themes), ("artist", artists)) for i in [c["id"] for c in coll]]
+    write_if_changed(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                     + "\n".join(f"<url><loc>{u}</loc></url>" for u in urls) + "\n</urlset>\n")
 
     search_rows = [[w["id"], w["title"], w["title_en"], w["artist"], w["artist_en"], w["thumb"], w.get("museum_name") or ""] for w in playable]
-    (OUT / "search.json").write_text(json.dumps({"cols": ["id", "title", "title_en", "artist", "artist_en", "thumb", "museum"], "rows": search_rows},
-                                                ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    dump(OUT / "search.json", {"cols": ["id", "title", "title_en", "artist", "artist_en", "thumb", "museum"], "rows": search_rows})
 
     facets = {"museums": museums, "themes": themes,
               "artists": [{k: a[k] for k in ("id", "name", "name_en", "count", "thumb", "avatar", "life")} for a in artists]}
-    (OUT / "facets.json").write_text(json.dumps(facets, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    dump(OUT / "facets.json", facets)
 
     src_count = Counter(w["source"] for w in playable)
     stats = {
         "built_at": now.isoformat(timespec="seconds"),
         "works": len(playable),
-        "with_korean_docent": sum(1 for w in playable if w.get("story") or w.get("review") or w.get("desc")),
+        "with_korean_docent": sum(1 for w in playable if has_ko_docent(w)),
+        "with_wikipedia": sum(1 for w in playable if w.get("wiki_ko") or w.get("wiki_en")),
+        "with_voice_audio": sum(1 for w in playable if details[w["id"]].get("audio")),
+        "with_videos": sum(1 for w in playable if w.get("videos")),
+        "images_on_r2": sum(1 for w in playable if w.get("r2")),
         "museums": len(museums), "artists": len(artists), "themes": len(themes),
         "by_source": dict(src_count),
         "by_rights": dict(Counter(w["rights"] for w in playable)),
@@ -500,14 +573,18 @@ def main():
         "excluded_unverified": exclude_unverified,
         "last_collect": last_run,
     }
-    (OUT / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8")
+    dump(OUT / "stats.json", stats, pretty=True)
+    WRITTEN.add((OUT / "manifest.json").resolve())
+    remove_stale(OUT, "*.json")
     # 빌드 해시: 생성된 모든 파일 내용 기준 (내용이 바뀌면 브라우저/서비스워커 캐시가 자동 갱신됨)
     hasher = hashlib.sha256()
     for f in sorted(OUT.rglob("*.json")):
-        if f.name != "stats.json":  # 빌드 시각만 바뀌는 파일은 제외
+        if f.name not in ("stats.json", "manifest.json"):  # 빌드 시각만 바뀌는 파일은 제외
             hasher.update(f.name.encode()); hasher.update(f.read_bytes())
     h = hasher.hexdigest()[:12]
-    (OUT / "manifest.json").write_text(json.dumps({"build": h, "built_at": stats["built_at"], "shards": SHARDS}), encoding="utf-8")
+    old = load("v2/manifest.json", {}) or {}
+    if old.get("build") != h:
+        (OUT / "manifest.json").write_text(json.dumps({"build": h, "built_at": stats["built_at"], "shards": SHARDS}), encoding="utf-8")
 
     # 레거시 헬스 파일도 실측값으로 갱신 (고정 100점 제거)
     srcs = (last_run.get("sources") or {}).values()
@@ -525,15 +602,111 @@ def main():
     print("출처:", dict(src_count))
 
 
-def detail(w: dict) -> dict:
+def load_audio() -> dict[str, list[dict]]:
+    """노드들이 만든 음성 도슨트 (R2 에 올라간 것만). 작품당 최신 순."""
+    out = defaultdict(list)
+    for node in cat_lib.all_nodes_on_disk():
+        for rec in cat_lib.read_jsonl(cat_lib.node_dir(node) / "audio.jsonl"):
+            if rec.get("r2"):
+                out[rec["id"]].append(rec)
+    for v in out.values():
+        v.sort(key=lambda r: r.get("at") or "", reverse=True)
+    return out
+
+
+def lines_hash(lines: list[dict]) -> str:
+    # scripts/enrich/generate_docent_audio.py 와 같은 계산
+    return hashlib.sha256(json.dumps([[x.get("l"), x.get("t")] for x in lines], ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def has_ko_docent(w: dict) -> bool:
+    return bool(w.get("story") or w.get("review") or w.get("desc") or w.get("wiki_ko"))
+
+
+# ------------------------------------------------------------------ 외부 해설 영상 연결
+GENERIC_TITLES = {"자화상", "풍경", "정물", "초상", "무제", "누드", "습작", "꽃", "여인", "소녀", "수태고지", "성모자", "십자가", "십자가 처형",
+                  "동방박사의 경배", "성가족", "목욕하는 여인들", "해바라기", "수련", "바다", "겨울", "봄", "여름", "가을"}
+
+
+def link_videos(playable, artists, videos: dict, manual: list):
+    """영상 제목·설명에 작품 제목/작가 이름이 들어 있으면 연결한다.
+    - 작가: 전체 이름 또는 성(마지막 단어, 2자 이상이며 다른 작가와 겹치지 않을 때)
+    - 작품: 한국어 제목 3자 이상. 흔한 제목(자화상·수련 등)이거나 같은 제목이 여러 점이면 작가 이름도 함께 나와야 한다."""
+    alias = {}
+    last_count = Counter()
+    for a in artists:
+        if re.search(r"[가-힣]", a["name"]):
+            last_count[a["name"].split()[-1]] += 1
+    for a in artists:
+        names = set()
+        if re.search(r"[가-힣]", a["name"]):
+            names.add(a["name"])
+            last = a["name"].split()[-1]
+            if len(last) >= 2 and last_count[last] == 1:
+                names.add(last)
+        if a.get("name_en") and len(a["name_en"]) > 6:
+            names.add(a["name_en"])
+        alias[a["id"]] = names
+    by_title = defaultdict(list)
+    for w in playable:
+        t = re.sub(r"\s*\(.*?\)\s*", "", w["title"] or "").strip("〈〉《》 ")
+        if re.search(r"[가-힣]", t) and len(t) >= 3:
+            by_title[t].append(w)
+    work_links, artist_links = defaultdict(list), defaultdict(list)
+    for vid, v in videos.items():
+        vt, vd = v.get("title") or "", v.get("description") or ""
+        in_title_artists = {aid for aid, names in alias.items() if any(n in vt for n in names)}
+        any_artists = in_title_artists | {aid for aid, names in alias.items() if any(n in vd for n in names)}
+        for aid in in_title_artists:  # 작가 연결은 영상 제목에 이름이 있을 때만 (설명란 언급은 잡음이 많음)
+            artist_links[aid].append(vid)
+        for t, ws in by_title.items():
+            in_t, in_d = t in vt, t in vd
+            if not (in_t or in_d):
+                continue
+            generic = t in GENERIC_TITLES or len(ws) > 1 or len(t.replace(" ", "")) < 4
+            for w in ws:
+                if in_t and (not generic or w["artist_id"] in any_artists):
+                    work_links[w["id"]].append(vid)
+                elif in_d and not generic and w["artist_id"] in in_title_artists:
+                    work_links[w["id"]].append(vid)
+    def card(vid):
+        v = videos[vid]
+        return {"id": vid, "title": v.get("title"), "channel": v.get("channel"), "published": (v.get("published") or "")[:10],
+                "platform": "youtube", "url": f"https://www.youtube.com/watch?v={vid}"}
+    for w in playable:
+        own = sorted(set(work_links.get(w["id"], [])), key=lambda x: videos[x].get("published") or "", reverse=True)[:4]
+        rel = [x for x in sorted(set(artist_links.get(w["artist_id"] or "", [])), key=lambda x: videos[x].get("published") or "", reverse=True) if x not in own][:3]
+        if own or rel:
+            w["videos"] = {"work": [card(x) for x in own], "artist": [card(x) for x in rel]}
+    for m in manual:  # 직접 등록한 링크 (TikTok, Instagram, 네이버TV 등)
+        targets = [w for w in playable if w["id"] == m.get("work_id") or (m.get("artist_id") and w["artist_id"] == m.get("artist_id"))]
+        for w in targets:
+            w.setdefault("videos", {"work": [], "artist": []})
+            key = "work" if w["id"] == m.get("work_id") else "artist"
+            item = {"title": m.get("title"), "channel": m.get("channel"), "platform": m.get("platform", "link"), "url": m["url"]}
+            if not any(x["url"] == item["url"] for x in w["videos"][key]):
+                w["videos"][key].insert(0, item)
+    print(f"외부 해설 영상 {len(videos)}개 → 작품 연결 {len(work_links)}점 · 작가 연결 {len(artist_links)}명")
+
+
+def tts_clean(s: str) -> str:
+    """읽기 어색한 괄호 속 원어·생몰년, 각주 표시를 뺀다 (화면 표시는 원문 그대로)."""
+    s = re.sub(r"\s*\([^()]*\)", "", s)
+    s = re.sub(r"\[[^\]]*\]", "", s)
+    return re.sub(r"\s{2,}", " ", s).strip()
+
+
+def detail(w: dict, audio_map: dict) -> dict:
     d = {k: w.get(k) for k in ("id", "title", "title_en", "artist", "artist_en", "artist_id", "year", "medium", "dims",
                                "museum_id", "museum_name", "source", "rights", "source_url", "img", "thumb", "themes",
-                               "palette", "video", "desc_en", "story_src")}
+                               "palette", "video", "desc_en", "story_src", "videos")}
     d = {k: v for k, v in d.items() if v not in (None, "", [])}
-    # 본문 해설 (화면 표시용)
-    body = []
+    body, sources = [], []
     if w.get("story"):
         body.append({"h": "작품 이야기", "p": w["story"]})
+    if w.get("wiki_ko"):
+        body.append({"h": "위키백과", "p": w["wiki_ko"]["extract"]})
+        sources.append({"t": "위키백과 (CC BY-SA 4.0)", "u": w["wiki_ko"]["url"]})
     if w.get("review"):
         body.append({"h": "도슨트 해설", "p": w["review"]})
     if w.get("desc"):
@@ -544,14 +717,28 @@ def detail(w: dict) -> dict:
         body.append({"h": "큐레이터 노트", "p": w["curator"]})
     if w.get("artist_story"):
         body.append({"h": "작가 이야기", "p": w["artist_story"]})
+    elif w.get("artist_wiki_ko"):
+        body.append({"h": "작가 이야기", "p": " ".join(sentences(w["artist_wiki_ko"]["extract"], 700))})
+        sources.append({"t": "위키백과 · 작가 (CC BY-SA 4.0)", "u": w["artist_wiki_ko"]["url"]})
     elif w.get("artist_bio"):
         body.append({"h": "작가 소개", "p": w["artist_bio"]})
+    if w.get("wiki_en") and not w.get("wiki_ko"):
+        d["wiki_en"] = " ".join(sentences(w["wiki_en"]["extract"], 900))
+        sources.append({"t": "Wikipedia (CC BY-SA 4.0)", "u": w["wiki_en"]["url"]})
     if body:
         d["body"] = body
+    if sources:
+        d["sources"] = sources
     if w.get("fun_en"):
         d["fun_en"] = w["fun_en"]
     d["docent"] = docent_script(w)
     d["caption"] = caption(w)
+    d["rich"] = 1 if (w.get("story") or w.get("review") or w.get("wiki_ko") or w.get("desc")) else 0
+    lh = lines_hash(d["docent"])
+    for rec in audio_map.get(w["id"], []):
+        if rec.get("lines_hash") == lh:
+            d["audio"] = {"url": public_url(f"att/v1/blobs/{rec['sha256']}.mp3"), "marks": rec["marks"], "dur": rec.get("dur_ms"), "voice": rec.get("voice")}
+            break
     return d
 
 
@@ -573,7 +760,10 @@ def caption(w):
 
 
 def docent_script(w: dict) -> list[dict]:
-    """음성 도슨트 문장 목록. lang 별로 브라우저 TTS 음성을 고른다."""
+    """음성 도슨트 문장 목록 {l: 'ko'|'en', t: 문장}.
+
+    구성: 작품 소개 → 제작 연도·재료 → 소장처 → 작품 이야기 → (부족하면) 위키백과 작품 설명 → 해설 →
+          (그래도 짧으면) 작가 이야기 → (한국어 자료가 없으면) 미술관·위키백과 영문 해설(영어 음성)"""
     out = []
     title = w["title"]
     artist = w["artist"] if not is_unknown(w["artist"]) else ""
@@ -590,20 +780,42 @@ def docent_script(w: dict) -> list[dict]:
     if w.get("museum_name"):
         out.append({"l": "ko", "t": f"현재 {w['museum_name']}에 소장되어 있습니다."})
 
-    ko_body = w.get("story") or w.get("review") or w.get("desc") or ""
-    body_s = sentences(ko_body, 560)
-    if body_s:
-        out += [{"l": "ko", "t": s} for s in body_s]
-        if w.get("takeaway"):
-            out.append({"l": "ko", "t": w["takeaway"]})
-    elif w.get("artist_story") or w.get("artist_bio"):
-        a = sentences(w.get("artist_story") or w.get("artist_bio"), 360)
+    body: list[str] = []
+    budget = 900
+
+    def add(text, limit):
+        nonlocal budget
+        for snt in sentences(text or "", min(limit, budget)):
+            snt = tts_clean(snt)
+            if len(snt) > 3 and snt not in body:
+                body.append(snt)
+                budget -= len(snt)
+
+    add(w.get("story"), 600)
+    if budget > 200:
+        add((w.get("wiki_ko") or {}).get("extract"), 480)
+    if budget > 200 and not w.get("story"):
+        add(w.get("review"), 300)
+    if budget > 200:
+        add(w.get("desc"), 300)
+    out += [{"l": "ko", "t": x} for x in body]
+    if w.get("takeaway") and body:
+        out.append({"l": "ko", "t": w["takeaway"]})
+
+    ko_chars = sum(len(x) for x in body)
+    if ko_chars < 250:
+        artist_text = w.get("artist_story") or (w.get("artist_wiki_ko") or {}).get("extract") or w.get("artist_bio")
+        a = [tts_clean(x) for x in sentences(artist_text or "", 420)]
         if a:
-            out.append({"l": "ko", "t": "작가에 대해 조금 더 들려드릴게요."})
-            out += [{"l": "ko", "t": s} for s in a]
-    elif w.get("desc_en"):
-        out.append({"l": "ko", "t": "미술관의 영문 해설을 들려드립니다."})
-        out += [{"l": "en", "t": s} for s in sentences(w["desc_en"], 420)]
+            out.append({"l": "ko", "t": "작가 이야기를 조금 더 들려드릴게요." if not body else "이 작품을 그린 작가는 어떤 사람이었을까요."})
+            out += [{"l": "ko", "t": x} for x in a if len(x) > 3]
+            ko_chars += sum(len(x) for x in a)
+    if ko_chars < 120:
+        en = w.get("desc_en") or (w.get("wiki_en") or {}).get("extract") or (w.get("artist_wiki_en") or {}).get("extract")
+        en_s = [tts_clean(x) for x in sentences(en or "", 480)]
+        if en_s:
+            out.append({"l": "ko", "t": "미술관과 백과사전의 영문 해설을 원문 그대로 들려드릴게요."})
+            out += [{"l": "en", "t": x} for x in en_s if len(x) > 3]
     return out
 
 

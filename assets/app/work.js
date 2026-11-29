@@ -1,0 +1,127 @@
+/* Let's Art v2 — 작품 상세 (정적 페이지 w/<id>.html 의 동작 부분) */
+(async function () {
+  "use strict";
+  const { icon, esc, img, qs } = LA;
+  const $ = (s) => document.getElementById(s);
+  const id = document.body.dataset.workId || qs("id");
+  const from = qs("from");
+  LA.header("");
+  const d = id ? await LA.work(id).catch(() => null) : null;
+  if (!d) { LA.footer(); return; }
+
+  // ------------------------------------------------------------ 버튼
+  const listRef = from || (d.artist_id ? "artist:" + d.artist_id : "special:highlights");
+  $("actions").innerHTML = `
+    <a class="btn btn-primary" href="${LA.frameUrl({ list: listRef, start: d.id })}">${icon("frame")}액자로 보기</a>
+    <button class="btn btn-ghost" id="playDocent">${icon("headphones")}도슨트 듣기</button>`;
+
+  // ------------------------------------------------------------ 도슨트 (전체 스크립트 + 현재 문장 포커스)
+  const lines = d.docent || [];
+  const box = $("docent");
+  box.innerHTML = `
+    <div class="docent-head">
+      <button class="icon-btn" id="dPlay" aria-label="재생">${icon("play")}</button>
+      <div class="grow"><strong>음성 도슨트</strong><span class="mode" id="dMode"></span></div>
+      <div class="speed" role="group" aria-label="말하기 속도">
+        <button data-r="0.9">0.9×</button><button data-r="1" aria-pressed="true">1×</button><button data-r="1.15">1.15×</button>
+      </div>
+    </div>
+    <div class="bar"><i id="dBar"></i></div>
+    <ol class="script" id="dScript">${lines.map((l, i) => `<li data-i="${i}" ${l.l === "en" ? 'lang="en"' : ""}>${esc(l.t)}</li>`).join("")}</ol>`;
+  const items = [...box.querySelectorAll(".script li")];
+  const MODE = { audio: "신경망 음성 · 문장 단위 동기화", speech: "기기 내장 음성", text: "음성 없음 · 자막만" };
+  const docent = new LA.Docent({
+    onLine(i) {
+      items.forEach((li, k) => { li.classList.toggle("is-now", k === i); li.classList.toggle("is-done", i >= 0 && k < i); });
+      const cur = items[i];
+      if (cur) {
+        const s = $("dScript");
+        s.scrollTop = cur.offsetTop - s.clientHeight / 2 + cur.clientHeight / 2; // 스크립트 안에서만 스크롤
+        $("dBar").style.width = ((i + 1) / items.length) * 100 + "%";
+      }
+    },
+    onEnd() { setPlayIcon(false); $("playDocent").innerHTML = icon("headphones") + "다시 듣기"; },
+    onState(state, mode) { $("dMode").textContent = MODE[mode] || ""; setPlayIcon(state === "playing"); },
+  });
+  function setPlayIcon(on) {
+    $("dPlay").innerHTML = icon(on ? "pause" : "play");
+    $("dPlay").setAttribute("aria-label", on ? "일시정지" : "재생");
+  }
+  $("dMode").textContent = d.audio ? MODE.audio : LA.Docent.supported ? MODE.speech : MODE.text;
+  // 오디오 재생 중에는 진행바를 시간 기준으로
+  if (d.audio) docent.el.addEventListener("timeupdate", () => { $("dBar").style.width = (docent.el.currentTime * 1000 / (d.audio.dur || 1)) * 100 + "%"; });
+
+  function toggle() {
+    LA.Docent.unlock();
+    box.hidden = false;
+    if (docent.state === "playing") docent.pause();
+    else if (docent.state === "paused") docent.resume();
+    else docent.play(lines, d.audio || null, 0);
+  }
+  $("playDocent").addEventListener("click", toggle);
+  $("dPlay").addEventListener("click", toggle);
+  $("dScript").addEventListener("click", (e) => {
+    const li = e.target.closest("li"); if (!li) return;
+    LA.Docent.unlock();
+    if (docent.state === "idle") docent.play(lines, d.audio || null, +li.dataset.i);
+    else docent.seek(+li.dataset.i);
+  });
+  box.querySelector(".speed").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    docent.rate = +b.dataset.r;
+    box.querySelectorAll(".speed button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  });
+  box.hidden = false;
+
+  // ------------------------------------------------------------ 외부 해설 콘텐츠
+  const v = d.videos || { work: [], artist: [] };
+  const ytId = (u) => (String(u).match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/) || [])[1];
+  const card = (x) => {
+    const yid = x.platform === "youtube" ? x.id || ytId(x.url) : null;
+    const th = yid ? `https://i.ytimg.com/vi/${yid}/mqdefault.jpg` : "";
+    return `<a class="vid" href="${esc(x.url)}" target="_blank" rel="noopener" ${yid ? `data-yt="${yid}"` : ""}>
+      <div class="th">${th ? img(th, "") : ""}<span class="p">${icon("play")}</span></div>
+      <b>${esc(x.title || x.url)}</b><small>${esc([x.channel, x.platform !== "youtube" ? x.platform : "", x.published].filter(Boolean).join(" · "))}</small></a>`;
+  };
+  const q = encodeURIComponent(`${d.artist} ${d.title} 명화 해설`);
+  const searches = [
+    ["YouTube", `https://www.youtube.com/results?search_query=${q}`],
+    ["TikTok", `https://www.tiktok.com/search?q=${q}`],
+    ["네이버 영상", `https://search.naver.com/search.naver?where=video&query=${q}`],
+  ];
+  let html = "";
+  if (v.work && v.work.length) html += `<h2>이 작품 해설 영상</h2><div class="vids">${v.work.map(card).join("")}</div>`;
+  if (v.artist && v.artist.length) html += `<h2>${esc(d.artist)} 관련 해설</h2><div class="vids">${v.artist.map(card).join("")}</div>`;
+  if (d.video && !(v.work || []).some((x) => x.url === d.video.url)) html = `<h2>추천 영상 해설</h2><div class="vids">${card({ ...d.video, platform: "youtube" })}</div>` + html;
+  html += `<h2>다른 플랫폼에서 더 찾아보기</h2><div class="chips">${searches.map(([n, u]) => `<a class="chip" href="${u}" target="_blank" rel="noopener">${n} ${icon("external")}</a>`).join("")}</div>`;
+  $("ext").innerHTML = html;
+  $("ext").hidden = false;
+  // 유튜브는 페이지 안에서 바로 재생 (개인정보 보호 모드)
+  $("ext").addEventListener("click", (e) => {
+    const a = e.target.closest("[data-yt]"); if (!a) return;
+    e.preventDefault();
+    docent.pause();
+    a.querySelector(".th").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(a.querySelector("b").textContent)}"></iframe>`;
+  });
+
+  // ------------------------------------------------------------ 크게 보기
+  const open = () => { $("lbImg").src = d.img; $("lightbox").hidden = false; };
+  $("stage").addEventListener("click", open);
+  $("stage").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  $("lightbox").addEventListener("click", () => ($("lightbox").hidden = true));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") $("lightbox").hidden = true; });
+
+  // ------------------------------------------------------------ 관련 작품
+  const relRef = d.artist_id ? "artist:" + d.artist_id : from;
+  if (relRef) LA.list(relRef).then((l) => {
+    const others = l.items.filter((x) => x.i !== d.id).slice(0, 12);
+    if (!others.length) return;
+    $("related").hidden = false;
+    $("relTitle").textContent = d.artist_id ? `${d.artist}의 다른 작품` : `${l.title}의 다른 작품`;
+    $("relMore").href = LA.collectionUrl(...relRef.split(":"));
+    $("relRow").innerHTML = others.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i, from)}"><div class="frame">${img(w.th, w.t)}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.y || "")}</p></a>`).join("");
+  }).catch(() => {});
+
+  LA.footer();
+  LA.registerSW();
+})();

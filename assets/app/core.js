@@ -1,0 +1,176 @@
+/* Let's Art v2 — 공통 런타임 (데이터 로딩, 헤더/푸터, 유틸) */
+(function () {
+  "use strict";
+
+  const BASE = (() => {
+    const s = document.currentScript && document.currentScript.src;
+    return s ? s.replace(/assets\/app\/core\.js.*$/, "") : "./";
+  })();
+
+  // ------------------------------------------------------------ 아이콘
+  const P = {
+    play: '<path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/>',
+    pause: '<path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor" stroke="none"/>',
+    prev: '<path d="M18 5 8 12l10 7zM6 5v14"/>',
+    next: '<path d="m6 5 10 7-10 7zM18 5v14"/>',
+    frame: '<rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M8 21h8M12 18v3"/>',
+    headphones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="1.5"/><rect x="16" y="14" width="5" height="7" rx="1.5"/>',
+    museum: '<path d="m3 9 9-5 9 5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>',
+    theme: '<path d="M12 3l2.4 5.6L20 9.3l-4.3 3.9 1.2 5.8L12 16.1 7.1 19l1.2-5.8L4 9.3l5.6-.7z"/>',
+    artist: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    home: '<path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    fit: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><rect x="7" y="7" width="10" height="10"/>',
+    cinema: '<rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M2 9h20M2 15h20"/>',
+    back: '<path d="m15 18-6-6 6-6"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    shuffle: '<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+  };
+  function icon(name, cls) {
+    return `<svg class="icon ${cls || ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ""}</svg>`;
+  }
+
+  // ------------------------------------------------------------ 유틸
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const qs = (k, url) => new URL(url || location.href).searchParams.get(k);
+  const fmt = (n) => (n == null ? "-" : Number(n).toLocaleString("ko-KR"));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("la2:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("la2:" + k, JSON.stringify(v)); } catch (e) { /* 저장 불가 환경 무시 */ } },
+  };
+
+  // zlib.crc32 호환 (작품 상세 샤드 계산용)
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(str) { const b = new TextEncoder().encode(str); let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+
+  // ------------------------------------------------------------ 데이터
+  let manifestP = null;
+  const cache = new Map();
+  function manifest() {
+    if (!manifestP) {
+      manifestP = fetch(BASE + "data/v2/manifest.json", { cache: "no-cache" })
+        .then((r) => r.json())
+        .catch(() => ({ build: "dev", shards: 128 }));
+    }
+    return manifestP;
+  }
+  async function get(path) {
+    if (cache.has(path)) return cache.get(path);
+    const p = manifest().then((m) => fetch(`${BASE}data/v2/${path}?v=${m.build}`)).then((r) => {
+      if (!r.ok) throw new Error(path + " " + r.status);
+      return r.json();
+    });
+    cache.set(path, p);
+    p.catch(() => cache.delete(path));
+    return p;
+  }
+  const facets = () => get("facets.json");
+  const stats = () => get("stats.json");
+  function list(ref) {
+    const [type, id] = String(ref || "special:highlights").split(":");
+    return get(`lists/${type}/${id}.json`);
+  }
+  async function work(id) {
+    const m = await manifest();
+    const n = crc32(id) % (m.shards || 128);
+    const shard = await get(`works/${String(n).padStart(3, "0")}.json`);
+    return shard[id] || null;
+  }
+  async function search(q, limit = 120) {
+    q = (q || "").trim().toLowerCase();
+    if (!q) return [];
+    const idx = await get("search.json");
+    const out = [];
+    for (const r of idx.rows) {
+      const hay = (r[1] + " " + r[2] + " " + r[3] + " " + r[4] + " " + r[6]).toLowerCase();
+      if (hay.includes(q)) { out.push({ i: r[0], t: r[1], a: r[3], th: r[5], m: r[6] }); if (out.length >= limit) break; }
+    }
+    return out;
+  }
+
+  // ------------------------------------------------------------ 링크
+  function frameUrl(o = {}) {
+    const u = new URLSearchParams();
+    if (o.list) u.set("list", o.list);
+    if (o.start) u.set("start", o.start);
+    if (o.docent) u.set("docent", "1");
+    if (o.mode) u.set("mode", o.mode);
+    return BASE + "frame.html" + (u.toString() ? "?" + u : "");
+  }
+  // 작품마다 정적 상세 페이지가 있다 (w/<작품ID>.html)
+  const workUrl = (id, from) => BASE + "w/" + encodeURIComponent(id) + ".html" + (from ? "?from=" + encodeURIComponent(from) : "");
+  const collectionUrl = (type, id) => `${BASE}collection.html?type=${type}&id=${encodeURIComponent(id)}`;
+
+  // ------------------------------------------------------------ 이미지
+  function img(src, alt, cls, extra) {
+    return `<img src="${esc(src)}" alt="${esc(alt || "")}" class="${cls || ""}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.style.opacity=0" ${extra || ""}>`;
+  }
+
+  // ------------------------------------------------------------ 레이아웃
+  const NAV = [
+    ["home", "홈", "index.html", "home"],
+    ["museum", "미술관", "explore.html?tab=museum", "museum"],
+    ["theme", "주제", "explore.html?tab=theme", "theme"],
+    ["artist", "작가", "explore.html?tab=artist", "artist"],
+  ];
+  function header(active, opts = {}) {
+    const h = document.createElement("header");
+    h.className = "la-header" + (opts.overlay ? " is-overlay" : "");
+    h.innerHTML = `
+      <a class="la-logo" href="${BASE}index.html" aria-label="렛츠아트 홈"><b>Let's Art</b><span>렛츠아트</span></a>
+      <nav class="la-nav" aria-label="주요 메뉴">${NAV.map(([k, label, href]) => `<a href="${BASE}${href}" ${k === active ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
+      <div class="spacer"></div>
+      <form class="la-search" role="search" action="${BASE}explore.html">
+        ${icon("search")}<label class="sr-only" for="la-q">작품·작가 검색</label>
+        <input id="la-q" name="q" type="search" placeholder="작품, 작가, 미술관 검색" value="${esc(qs("q") || "")}">
+      </form>
+      <a class="icon-btn mobile-search" href="${BASE}explore.html?tab=search" aria-label="검색">${icon("search")}</a>
+      <a class="btn btn-primary btn-sm" href="${frameUrl({ list: opts.list })}">${icon("frame")}<span>액자 시작</span></a>`;
+    document.body.prepend(h);
+    if (!matchMedia("(max-width: 820px)").matches) h.querySelector(".mobile-search").remove();
+    if (opts.overlay) {
+      const onScroll = () => h.classList.toggle("is-scrolled", scrollY > 40);
+      addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+    const tb = document.createElement("nav");
+    tb.className = "la-tabbar";
+    tb.setAttribute("aria-label", "하단 메뉴");
+    tb.innerHTML =
+      NAV.map(([k, label, href, ic]) => `<a href="${BASE}${href}" ${k === active ? 'aria-current="page"' : ""}>${icon(ic)}<span>${label}</span></a>`).join("") +
+      `<a class="frame-tab" href="${frameUrl({ list: opts.list })}">${icon("frame")}<span>액자</span></a>`;
+    document.body.appendChild(tb);
+    return h;
+  }
+
+  async function footer() {
+    const f = document.createElement("footer");
+    f.className = "la-footer";
+    f.innerHTML = '<div class="wrap"><div class="stats"></div><p>이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 각 미술관 공식 아카이브. 작품별 출처와 이용조건은 상세 화면에 표시합니다.</p><p>© Let\'s Art · 렛츠 패밀리</p></div>';
+    document.body.appendChild(f);
+    try {
+      const s = await stats();
+      const last = s.last_collect || {};
+      const when = last.finished_at ? new Date(last.finished_at).toLocaleDateString("ko-KR", { month: "long", day: "numeric" }) : null;
+      f.querySelector(".stats").innerHTML =
+        `<span>작품 <b>${fmt(s.works)}</b>점</span><span>미술관 <b>${fmt(s.museums)}</b>곳</span><span>작가 <b>${fmt(s.artists)}</b>명</span>` +
+        `<span>한국어 해설 <b>${fmt(s.with_korean_docent)}</b>점</span>` +
+        (when ? `<span>최근 수집 ${when} · 신규 <b>${fmt(last.total_new)}</b>점</span>` : "");
+    } catch (e) { /* 통계 없음 */ }
+  }
+
+  function registerSW() {
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      navigator.serviceWorker.register(BASE + "sw.js").catch(() => {});
+    }
+  }
+
+  window.LA = { BASE, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW };
+})();

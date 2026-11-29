@@ -48,7 +48,11 @@
 
 ## 3. 데이터 설계
 
-### 파이프라인 (매일 06:00 KST, `.github/workflows/daily_ingest.yml`)
+### 파이프라인
+
+> v2.1: 수집이 GitHub Actions 와 맥 두 대로 나뉘었습니다. 최신 구조는 [COLLECTION_OPERATIONS.md](COLLECTION_OPERATIONS.md) 를 보세요. 아래는 최초 개편 당시 기록입니다.
+
+(매일 06:00 KST, `.github/workflows/daily_ingest.yml`)
 ```
 scripts/collect/open_access_collector.py   Met(v1.1 search) · CMA · AIC 에서 퍼블릭도메인 회화를 소스별 150점씩 증분 수집
         │                                  커서: data/state/collector_state.json  /  결과: data/state/last_collect_run.json

@@ -8,5 +8,10 @@ assets/*
 !assets/museums/
 !assets/themes/
 !assets/audio/
+!assets/app/
 data/r2_upload_checkpoint.json
 scripts/bin/
+*.env
+.env
+*.tmp
+*.part

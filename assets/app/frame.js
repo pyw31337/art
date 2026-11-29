@@ -1,0 +1,353 @@
+/* Let's Art v2 — 디지털 액자 플레이어 */
+(function () {
+  "use strict";
+  const { icon, esc, qs, store } = LA;
+  const $ = (s) => document.querySelector(s);
+
+  // __icon__ 자리표시자를 SVG 로 치환
+  document.querySelectorAll("button, a").forEach((el) => {
+    el.innerHTML = el.innerHTML.replace(/__([a-z]+)__/g, (_, n) => icon(n));
+  });
+
+  // ------------------------------------------------------------ 상태
+  const DEFAULTS = { mode: "fit", interval: 30, lower: "auto", docent: false, rate: 1, shuffle: false, clock: false };
+  const S = Object.assign({}, DEFAULTS, store.get("frame", {}));
+  if (qs("mode")) S.mode = qs("mode");
+  if (qs("docent") === "1") S.docent = true;
+  if (qs("interval")) S.interval = Number(qs("interval")) || S.interval;
+  if (qs("shuffle") === "1") S.shuffle = true;
+  const save = () => store.set("frame", { mode: S.mode, interval: S.interval, lower: S.lower, docent: S.docent, rate: S.rate, shuffle: S.shuffle, clock: S.clock });
+
+  let listRef = qs("list") || store.get("lastList", "special:highlights");
+  let list = null, order = [], pos = 0, playing = true, slot = 0;
+  let timer = null, progT0 = 0, progDur = 0, lowerTimer = null, detail = null, showToken = 0;
+  const docent = new LA.Docent({ rate: S.rate, onLine: onDocentLine, onEnd: onDocentEnd });
+
+  const slides = [...document.querySelectorAll(".slide")];
+  const body = document.body;
+
+  // ------------------------------------------------------------ 재생목록
+  async function loadList(ref, startId) {
+    try {
+      list = await LA.list(ref);
+    } catch (e) {
+      ref = "special:highlights";
+      list = await LA.list(ref);
+    }
+    listRef = ref;
+    store.set("lastList", ref);
+    order = list.items.map((_, i) => i);
+    if (S.shuffle) shuffle(order);
+    pos = 0;
+    if (startId) {
+      const idx = list.items.findIndex((x) => x.i === startId);
+      if (idx >= 0) pos = order.indexOf(idx);
+    }
+    $("#btnList").textContent = list.title + " · " + LA.fmt(list.count) + "점";
+    $("#gateList").textContent = list.title + " · " + LA.fmt(list.count) + "점";
+    const u = new URL(location.href);
+    u.searchParams.set("list", ref);
+    u.searchParams.delete("start");
+    history.replaceState(null, "", u);
+  }
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const cur = () => list.items[order[pos]];
+
+  // ------------------------------------------------------------ 이미지 표시
+  function preload(src) { return new Promise((res, rej) => { const im = new Image(); im.referrerPolicy = "no-referrer"; im.onload = () => res(im); im.onerror = rej; im.src = src; }); }
+
+  async function show(step = 0, tries = 0) {
+    if (!list || !list.items.length) return;
+    clearTimeout(timer);
+    docent.stop();
+    pos = (pos + step + order.length) % order.length;
+    const token = ++showToken;
+    const item = cur();
+    try {
+      await preload(item.im);
+    } catch (e) {
+      if (tries < 5 && token === showToken) return show(step || 1, tries + 1); // 깨진 이미지는 건너뜀
+    }
+    if (token !== showToken) return;
+    slot = 1 - slot;
+    const el = slides[slot], other = slides[1 - slot];
+    const img = el.querySelector(".art");
+    img.src = item.im;
+    img.alt = `${item.t} — ${item.a}`;
+    el.querySelector(".bg").style.backgroundImage = `url("${item.th || item.im}")`;
+    setKenBurns(el);
+    // 애니메이션 재시작
+    img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
+    el.classList.add("on");
+    other.classList.remove("on");
+    store.set("lastWork", { list: listRef, id: item.i, t: item.t, a: item.a, th: item.th });
+
+    renderLower(item, null);
+    detail = null;
+    LA.work(item.i).then((d) => { if (token === showToken) { detail = d; renderLower(item, d); if (S.docent && playing) startDocent(); } }).catch(() => {});
+    if (!S.docent) schedule(S.interval * 1000);
+    else schedule(Math.max(S.interval, 20) * 1000 + 60000); // 도슨트가 끝나면 onDocentEnd 가 앞당김
+    // 다음 작품 미리 받기
+    const nxt = list.items[order[(pos + 1) % order.length]];
+    if (nxt) preload(nxt.im).catch(() => {});
+  }
+
+  function setKenBurns(el) {
+    const r = () => (Math.random() * 2 - 1);
+    const dur = Math.max(S.interval, 20) + 4;
+    el.style.setProperty("--dur", dur + "s");
+    el.style.setProperty("--ox", 50 + r() * 25 + "%");
+    el.style.setProperty("--oy", 45 + r() * 25 + "%");
+    el.style.setProperty("--s0", (1.02).toString());
+    el.style.setProperty("--s1", (1.12 + Math.random() * 0.08).toFixed(3));
+    el.style.setProperty("--tx0", r() * 1.5 + "%");
+    el.style.setProperty("--ty0", r() * 1.5 + "%");
+    el.style.setProperty("--tx1", r() * 2.5 + "%");
+    el.style.setProperty("--ty1", r() * 2.5 + "%");
+  }
+
+  // ------------------------------------------------------------ 로어서드
+  function renderLower(item, d) {
+    $("#lTitle").textContent = item.t;
+    const sub = d && d.title_en && d.title_en !== item.t ? ` · ${d.title_en}` : "";
+    $("#lArtist").textContent = (item.a || "") + sub;
+    $("#lMuseum").textContent = (d && d.museum_name) || item.m || "";
+    $("#lYear").textContent = item.y ? String(item.y) : "";
+    const cap = $("#lCaption");
+    if (!cap.classList.contains("speaking")) cap.textContent = d ? d.caption || "" : "";
+    showLower(true);
+  }
+  function showLower(fresh) {
+    const lw = $("#lower");
+    clearTimeout(lowerTimer);
+    if (S.lower === "off" && !(S.docent && docent.state === "playing")) { lw.classList.remove("show"); return; }
+    lw.classList.add("show");
+    if (S.lower === "auto" && fresh && !S.docent) lowerTimer = setTimeout(() => lw.classList.remove("show"), 10000);
+  }
+
+  // ------------------------------------------------------------ 도슨트
+  function startDocent() {
+    if (!detail || !detail.docent || !detail.docent.length) { schedule(S.interval * 1000); return; }
+    clearTimeout(timer);
+    setTimeout(() => { if (S.docent && playing && detail) docent.play(detail.docent, detail.audio || null); }, 1200);
+  }
+  function onDocentLine(i, line) {
+    const cap = $("#lCaption");
+    if (!line) { cap.classList.remove("speaking"); cap.textContent = (detail && detail.caption) || ""; return; }
+    cap.classList.add("speaking");
+    cap.textContent = line.t;
+    $("#lower").classList.add("show");
+  }
+  function onDocentEnd() {
+    if (!playing) return;
+    if (S.lower === "auto") lowerTimer = setTimeout(() => $("#lower").classList.remove("show"), 4000);
+    schedule(6000); // 해설이 끝나면 잠시 감상 후 다음 작품
+  }
+
+  // ------------------------------------------------------------ 타이머 & 진행바
+  function schedule(ms) {
+    clearTimeout(timer);
+    progT0 = performance.now(); progDur = ms;
+    if (playing) timer = setTimeout(() => show(1), ms);
+  }
+  (function tick() {
+    const p = $("#progress");
+    if (playing && progDur) p.style.width = Math.min(100, ((performance.now() - progT0) / progDur) * 100) + "%";
+    requestAnimationFrame(tick);
+  })();
+
+  function setPlaying(v) {
+    playing = v;
+    $("#btnPlay").innerHTML = icon(v ? "pause" : "play");
+    $("#btnPlay").setAttribute("aria-label", v ? "일시정지" : "재생");
+    if (v) {
+      if (S.docent && docent.state === "paused") docent.resume();
+      else if (S.docent && detail && docent.state === "idle") startDocent();
+      else schedule(Math.max(4000, progDur - (performance.now() - progT0)));
+    } else {
+      clearTimeout(timer);
+      docent.pause();
+    }
+  }
+
+  // ------------------------------------------------------------ UI 상태 반영
+  const MODES = { fit: ["fit", "전체보기"], cinematic: ["cinema", "시네마틱"], fill: ["expand", "꽉 채우기"] };
+  function applySettings() {
+    body.classList.remove("mode-fit", "mode-fill", "mode-cinematic");
+    body.classList.add("mode-" + S.mode);
+    $("#modeIcon").innerHTML = icon(MODES[S.mode][0]);
+    $("#modeLabel").textContent = MODES[S.mode][1];
+    $("#btnDocent").setAttribute("aria-pressed", String(S.docent));
+    $("#clock").hidden = !S.clock;
+    docent.rate = S.rate;
+    document.querySelectorAll(".seg").forEach((g) => {
+      const k = g.dataset.key;
+      g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(S[k]) === b.dataset.v)));
+    });
+    document.querySelectorAll("input[data-key]").forEach((i) => (i.checked = !!S[i.dataset.key]));
+    save();
+  }
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1700); }
+
+  // ------------------------------------------------------------ 컨트롤 자동 숨김
+  let idleT = null;
+  function wake() {
+    $("#chrome").classList.add("show");
+    body.classList.add("chrome-on");
+    body.classList.remove("idle");
+    clearTimeout(idleT);
+    idleT = setTimeout(() => { if (!document.querySelector(".sheet:not([hidden])")) { $("#chrome").classList.remove("show"); body.classList.remove("chrome-on"); body.classList.add("idle"); } }, 3200);
+  }
+  ["mousemove", "pointerdown", "keydown"].forEach((e) => addEventListener(e, wake, { passive: true }));
+
+  // ------------------------------------------------------------ 전체화면 & 화면 꺼짐 방지
+  function enterFs() {
+    const el = document.documentElement;
+    const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (fn && !document.fullscreenElement) { try { const r = fn.call(el); if (r && r.catch) r.catch(() => {}); } catch (e) { /* iOS 사파리 미지원 */ } }
+  }
+  function toggleFs() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else enterFs();
+  }
+  document.addEventListener("fullscreenchange", () => { $("#btnFs").innerHTML = icon(document.fullscreenElement ? "shrink" : "expand"); });
+  let wakeLock = null;
+  async function keepAwake() {
+    try { if ("wakeLock" in navigator) { wakeLock = await navigator.wakeLock.request("screen"); } } catch (e) { /* 미지원 */ }
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && $("#gate").hidden) keepAwake(); });
+
+  // ------------------------------------------------------------ 패널
+  function openSheet(id) {
+    document.querySelectorAll(".sheet").forEach((s) => (s.hidden = s.id !== id));
+    wake();
+  }
+  function closeSheets() { document.querySelectorAll(".sheet").forEach((s) => (s.hidden = true)); }
+  document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeSheets));
+
+  function renderInfo() {
+    const item = cur();
+    const d = detail || {};
+    const sections = (d.body || []).map((b) => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join("");
+    const meta = [d.year || item.y, d.medium, d.dims, d.museum_name].filter(Boolean).map(esc).join(" · ");
+    $("#infoBody").innerHTML = `
+      <h3>${esc(item.t)}</h3>
+      ${d.title_en ? `<p class="faint">${esc(d.title_en)}</p>` : ""}
+      <p class="muted" style="margin-top:6px">${esc(item.a)}</p>
+      <p class="faint small" style="margin-top:6px">${meta}</p>
+      ${sections || (d.desc_en ? `<h4>MUSEUM NOTE</h4><p lang="en">${esc(d.desc_en)}</p>` : '<p class="faint" style="margin-top:20px">아직 한국어 해설이 없는 작품입니다.</p>')}
+      <p style="margin-top:24px"><a class="btn btn-ghost btn-sm" href="${LA.workUrl(item.i, listRef)}">작품 상세 보기 ${icon("arrow")}</a></p>`;
+  }
+
+  async function renderListPicker() {
+    const [f, hl, mix] = await Promise.all([LA.facets(), LA.list("special:highlights"), LA.list("special:mix")]);
+    const card = (ref, title, sub, th) => `<button class="pick ${ref === listRef ? "is-current" : ""}" data-ref="${esc(ref)}">${LA.img(th, "")}<span>${esc(title)}<small>${esc(sub)}</small></span></button>`;
+    const month = new Date().getMonth() + 1;
+    const seasonal = month === 12 ? ["christmas", "winter"] : month <= 2 ? ["winter"] : month <= 5 ? ["spring"] : month <= 8 ? ["summer", "sea"] : ["autumn"];
+    const themes = [...f.themes].sort((a, b) => seasonal.includes(b.id) - seasonal.includes(a.id));
+    $("#listBody").innerHTML = `
+      <div class="pick-group"><h4>추천</h4><div class="pick-grid">
+        ${card("special:highlights", "오늘의 명작", "한국어 해설 중심", (hl.items[1] || {}).th)}
+        ${card("special:mix", "전체 셔플", "무작위 800점", (mix.items[0] || {}).th)}
+      </div></div>
+      <div class="pick-group"><h4>주제</h4><div class="pick-grid">${themes.map((t) => card("theme:" + t.id, t.name, LA.fmt(t.count) + "점", t.thumb)).join("")}</div></div>
+      <div class="pick-group"><h4>미술관</h4><div class="pick-grid">${f.museums.map((m) => card("museum:" + m.id, m.name, LA.fmt(m.count) + "점", m.thumb)).join("")}</div></div>
+      <div class="pick-group"><h4>작가</h4><div class="pick-grid">${f.artists.slice(0, 24).map((a) => card("artist:" + a.id, a.name, LA.fmt(a.count) + "점", a.thumb)).join("")}</div></div>`;
+    $("#listBody").querySelectorAll(".pick").forEach((b) => b.addEventListener("click", async () => {
+      closeSheets();
+      await loadList(b.dataset.ref);
+      show(0);
+    }));
+  }
+
+  // ------------------------------------------------------------ 이벤트
+  $("#btnNext").addEventListener("click", () => show(1));
+  $("#btnPrev").addEventListener("click", () => show(-1));
+  $("#btnPlay").addEventListener("click", () => setPlaying(!playing));
+  $("#btnFs").addEventListener("click", toggleFs);
+  $("#btnMode").addEventListener("click", () => {
+    const k = Object.keys(MODES); S.mode = k[(k.indexOf(S.mode) + 1) % k.length]; applySettings(); setKenBurns(slides[slot]); toast(MODES[S.mode][1]);
+  });
+  $("#btnDocent").addEventListener("click", toggleDocent);
+  function toggleDocent() {
+    S.docent = !S.docent;
+    LA.Docent.unlock();
+    applySettings();
+    toast(S.docent ? "음성 도슨트 켜짐" : "음성 도슨트 꺼짐");
+    if (S.docent) startDocent(); else { docent.stop(); onDocentLine(-1, null); schedule(S.interval * 1000); showLower(true); }
+  }
+  $("#btnInfo").addEventListener("click", () => { renderInfo(); openSheet("infoPanel"); });
+  $("#btnSettings").addEventListener("click", () => openSheet("settingsPanel"));
+  $("#btnList").addEventListener("click", () => { renderListPicker(); openSheet("listPanel"); });
+  document.querySelectorAll(".seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const k = g.dataset.key; const v = b.dataset.v;
+    S[k] = isNaN(Number(v)) ? v : Number(v);
+    applySettings();
+    if (k === "interval" && !S.docent) schedule(S.interval * 1000);
+    if (k === "mode") setKenBurns(slides[slot]);
+    if (k === "lower") showLower(true);
+  }));
+  document.querySelectorAll("input[data-key]").forEach((i) => i.addEventListener("change", () => {
+    S[i.dataset.key] = i.checked; applySettings();
+    if (i.dataset.key === "shuffle") { const c = order[pos]; order = list.items.map((_, j) => j); if (S.shuffle) shuffle(order); pos = order.indexOf(c); }
+  }));
+
+  addEventListener("keydown", (e) => {
+    if (e.target.closest("input, textarea")) return;
+    const k = e.key;
+    if (k === "ArrowRight" || k === "PageDown") show(1);
+    else if (k === "ArrowLeft" || k === "PageUp") show(-1);
+    else if (k === " " || k === "Enter" && $("#gate").hidden) { e.preventDefault(); setPlaying(!playing); }
+    else if (k === "d" || k === "D") toggleDocent();
+    else if (k === "m" || k === "M") $("#btnMode").click();
+    else if (k === "i" || k === "I") $("#btnInfo").click();
+    else if (k === "f" || k === "F") toggleFs();
+    else if (k === "Escape") closeSheets();
+  });
+  // 스와이프
+  let tx = null;
+  $("#stage").addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  $("#stage").addEventListener("touchend", (e) => {
+    if (tx == null) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 60) show(dx < 0 ? 1 : -1);
+  });
+
+  // 시계
+  setInterval(() => { if (S.clock) $("#clock").textContent = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }); }, 1000);
+
+  // 음성 안내
+  setTimeout(() => {
+    $("#voiceNote").textContent = !LA.Docent.supported ? "이 브라우저는 음성 합성을 지원하지 않아 자막만 표시합니다."
+      : LA.Docent.hasVoice("ko") ? "기기의 한국어 음성으로 읽어 드립니다." : "한국어 음성이 설치되어 있지 않으면 자막만 표시됩니다.";
+  }, 800);
+
+  // ------------------------------------------------------------ 시작
+  function begin() {
+    S.docent = $("#gateDocent").checked;
+    LA.Docent.unlock();
+    enterFs();
+    keepAwake();
+    $("#gate").hidden = true;
+    applySettings();
+    setPlaying(true);
+    show(0);
+    wake();
+  }
+  $("#gateStart").addEventListener("click", begin);
+
+  (async function init() {
+    $("#gateDocent").checked = S.docent;
+    applySettings();
+    $("#btnPlay").innerHTML = icon("pause");
+    await loadList(listRef, qs("start"));
+    // 시작 화면 뒤로 첫 작품을 미리 보여줌
+    const first = cur();
+    const el = slides[0];
+    el.querySelector(".art").src = first.im;
+    el.querySelector(".bg").style.backgroundImage = `url("${first.th || first.im}")`;
+    el.classList.add("on");
+    if (qs("autostart") === "1") { $("#gate").hidden = true; keepAwake(); show(0); }
+  })();
+})();
