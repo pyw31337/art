@@ -100,8 +100,9 @@ class R2:
                                CacheControl="public, max-age=31536000, immutable")  # Class A
         return True
 
-    def measure(self, prefix: str = "") -> tuple[int, int]:
-        """버킷 전체(또는 prefix) 객체 수와 총 바이트. ListObjectsV2 는 1,000개당 Class A 1회."""
+    def measure(self, prefix: str = "", breakdown: dict | None = None) -> tuple[int, int]:
+        """버킷 전체(또는 prefix) 객체 수와 총 바이트. ListObjectsV2 는 1,000개당 Class A 1회.
+        breakdown 을 주면 폴더(앞 경로)·확장자별 {개수, 바이트} 를 채운다 → 무엇이 용량을 차지하는지 확인용."""
         total = count = 0
         token = None
         while True:
@@ -112,6 +113,14 @@ class R2:
             for o in r.get("Contents", []):
                 total += o["Size"]
                 count += 1
+                if breakdown is not None:
+                    key = o["Key"]
+                    parts = key.split("/")
+                    folder = "/".join(parts[:3]) if key.startswith("att/") else (parts[0] if len(parts) > 1 else "(루트)")
+                    ext = key.rsplit(".", 1)[-1].lower() if "." in parts[-1] else "-"
+                    b = breakdown.setdefault(f"{folder} · .{ext}", {"objects": 0, "bytes": 0})
+                    b["objects"] += 1
+                    b["bytes"] += o["Size"]
             if not r.get("IsTruncated"):
                 return count, total
             token = r["NextContinuationToken"]

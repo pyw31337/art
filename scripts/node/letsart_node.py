@@ -237,9 +237,13 @@ def cmd_measure(node: str):
     r2 = R2()
     if not r2.available:
         raise SystemExit(r2.reason)
-    count, total = r2.measure()
+    bd: dict = {}
+    count, total = r2.measure(breakdown=bd)
+    by = dict(sorted(bd.items(), key=lambda kv: -kv[1]["bytes"]))
     catalog.save_json(USAGE, {"measured_at": catalog.now_iso(), "measured_by": node, "objects": count, "bytes": total,
-                              "bucket": r2.bucket})
+                              "bucket": r2.bucket, "by_prefix": by})
+    for k, v in list(by.items())[:12]:
+        print(f"  {k:40s} {v['objects']:>7,}개 {v['bytes']/1e9:7.2f} GB")
     print(f"R2 {r2.bucket}: 객체 {count:,}개 · {total/1e9:.2f} GB → {USAGE.relative_to(ROOT)}")
 
 
