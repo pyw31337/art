@@ -140,6 +140,14 @@ $ ~/.letsart/venv/bin/python scripts/node/letsart_node.py run --limit 20 --audio
 $ tail -f ~/Library/Logs/letsart-node.log                                  # 자동 실행 로그 (Ctrl+C 로 나가기)
 ```
 
+### 3-9-1. R2 용량 정리 (자동 진행)
+R2 에 4K 로 올라가 있던 ECO 원화(uhd/, 7,858장 · 13.2GB) 때문에 무료 한도(10GB)를 넘어 있습니다.
+설치가 끝나면 2시간마다 실행될 때 **200장씩** 자동으로 처리합니다 (약 3~4일이면 끝).
+1. R2 원본을 받아 **집 외장하드 `LETS_DATA_VAULT/services/art/originals/uhd/`** 에 저장하고 크기·해시를 확인
+2. 확인이 끝난 것만 2400px·품질 85 로 다시 압축해 **같은 주소에 덮어쓰기** (사이트 주소 그대로)
+3. 외장하드가 연결돼 있지 않으면 아무것도 덮어쓰지 않습니다
+진행 상황: `~/.letsart/venv/bin/python scripts/node/standardize_r2.py --status` · 예상 결과: 13.2GB → 약 5.7GB (외장하드에는 원본 13.2GB 필요)
+
 ### 3-10. 자연스러운 음성 (Chatterbox, 고르신 5번 목소리) 설치
 ```bash
 $ bash scripts/node/install_voice.sh

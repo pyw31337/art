@@ -100,6 +100,28 @@ class R2:
                                CacheControl="public, max-age=31536000, immutable")  # Class A
         return True
 
+    def iter_objects(self, prefix: str = ""):
+        """(key, size) 를 차례로. 1,000개당 Class A 1회."""
+        token = None
+        while True:
+            kw = {"Bucket": self.bucket, "Prefix": prefix, "MaxKeys": 1000}
+            if token:
+                kw["ContinuationToken"] = token
+            r = self.client.list_objects_v2(**kw)
+            for o in r.get("Contents", []):
+                yield o["Key"], o["Size"]
+            if not r.get("IsTruncated"):
+                return
+            token = r["NextContinuationToken"]
+
+    def get(self, key: str) -> bytes:
+        return self.client.get_object(Bucket=self.bucket, Key=key)["Body"].read()  # Class B
+
+    def overwrite(self, key: str, data: bytes, content_type: str):
+        """같은 주소에 새 내용으로 덮어쓴다 (사이트 주소가 바뀌지 않게). 호출 전에 반드시 원본 백업을 확인할 것."""
+        self.client.put_object(Bucket=self.bucket, Key=key, Body=data, ContentType=content_type,
+                               CacheControl="public, max-age=604800")
+
     def measure(self, prefix: str = "", breakdown: dict | None = None) -> tuple[int, int]:
         """버킷 전체(또는 prefix) 객체 수와 총 바이트. ListObjectsV2 는 1,000개당 Class A 1회.
         breakdown 을 주면 폴더(앞 경로)·확장자별 {개수, 바이트} 를 채운다 → 무엇이 용량을 차지하는지 확인용."""
