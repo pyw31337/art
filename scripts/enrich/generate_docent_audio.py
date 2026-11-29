@@ -10,6 +10,9 @@
   edge   Microsoft 신경망 음성 (ko-KR-SunHiNeural 등). 키 불필요. 비공식 경로라 막히면 azure 로 전환.   [기본]
   azure  Azure AI Speech 공식 API. 같은 음성. 무료(F0) 등급 월 사용량 안에서. AZURE_SPEECH_KEY, AZURE_SPEECH_REGION
   macos  맥 내장 'say' 음성 (시스템 설정 → 손쉬운 사용 → 읽기 및 말하기 에서 Yuna 프리미엄 음성 내려받기). 인터넷 불필요.
+  chatterbox  로컬 오픈소스 신경망(Resemble AI, MIT). 가장 사람 같은 말투. 맥 GPU(MPS)에서 실행, 비용 0원.
+              발음 실수가 있어 문장마다 음성 인식으로 다시 들어 보고(faster-whisper) 틀리면 다른 시드로 다시 만든다.
+              끝내 정확도가 낮은 작품은 Microsoft 음성으로 대신 만든다. 참고 목소리(10초 녹음)를 주면 그 목소리로 말한다.
 
 자연스럽게 들리게 하는 처리
   1) 구어체 스크립트: scripts/enrich/naturalize_docent.py 가 로컬 LLM 으로 다듬은 문장이 있으면 그것을 읽는다
@@ -39,6 +42,7 @@ from lib import catalog  # noqa: E402
 from lib import docent as dl  # noqa: E402
 from lib.r2 import R2  # noqa: E402
 from lib.vault import Vault, find_vault  # noqa: E402
+from lib import pronounce  # noqa: E402
 
 # edge/azure 출력: MPEG-2 Layer III 24kHz 48kbps mono (고정 비트레이트 → 바이트 수로 시간을 정확히 계산)
 MP3_FORMAT = "audio-24khz-48kbitrate-mono-mp3"
@@ -46,8 +50,21 @@ MP3_BPS = 6000
 SILENT_FRAME = bytes([0xFF, 0xF3, 0x64, 0xC4]) + bytes(140)  # 24ms 무음 프레임 (같은 규격)
 DEFAULT_VOICES = {"edge": {"ko": "ko-KR-SunHiNeural", "en": "en-US-AvaMultilingualNeural"},
                   "azure": {"ko": "ko-KR-SunHiNeural", "en": "en-US-AvaMultilingualNeural"},
-                  "macos": {"ko": "Yuna (Premium)", "en": "Ava (Premium)"}}
+                  "macos": {"ko": "Yuna (Premium)", "en": "Ava (Premium)"},
+                  "chatterbox": {"ko": "chatterbox-default", "en": "chatterbox-default"}}
 VOICE_CFG = ROOT / "config" / "voice.json"
+
+
+def audio_duration_ms(data: bytes, ext: str) -> int | None:
+    if not shutil.which("ffprobe"):
+        return None
+    with tempfile.NamedTemporaryFile(suffix="." + ext) as f:
+        f.write(data); f.flush()
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f.name], capture_output=True, text=True)
+    try:
+        return round(float(r.stdout.strip()) * 1000)
+    except ValueError:
+        return None
 
 
 def mp3_silence(ms: int) -> bytes:
@@ -94,7 +111,8 @@ def build_mp3(lines, provider, voices) -> tuple[bytes, list[int], str]:
     for i, ln in enumerate(lines):
         marks.append(round(len(out) / MP3_BPS * 1000))
         pr = dl.prosody(ln, i)
-        out += synth_mp3(provider, ln["t"], voices.get(ln.get("l", "ko"), voices["ko"]), pr["rate"], pr["pitch"])
+        text = pronounce.normalize(ln["t"]) if ln.get("l", "ko") == "ko" else ln["t"]  # 숫자·외래어를 한글 읽기로
+        out += synth_mp3(provider, text, voices.get(ln.get("l", "ko"), voices["ko"]), pr["rate"], pr["pitch"])
         out += mp3_silence(dl.default_pause(i, ln, lines))
     return bytes(out), marks, "mp3"
 
@@ -112,8 +130,9 @@ def build_macos(lines, voices) -> tuple[bytes, list[int], str]:
             marks.append(round(len(pcm) / 2 / sr * 1000))
             pr = dl.prosody(ln, i)
             f = Path(td) / f"{i}.wav"
+            text = pronounce.normalize(ln["t"]) if ln.get("l", "ko") == "ko" else ln["t"]
             subprocess.run(["say", "-v", voices.get(ln.get("l", "ko"), voices["ko"]), "-r", str(rate_wpm.get(pr["rate"], 175)),
-                            "-o", str(f), "--file-format=WAVE", f"--data-format=LEI16@{sr}", ln["t"]], check=True)
+                            "-o", str(f), "--file-format=WAVE", f"--data-format=LEI16@{sr}", text], check=True)
             with wave.open(str(f)) as w:
                 pcm += w.readframes(w.getnframes())
             pcm += bytes(2 * round(sr * dl.default_pause(i, ln, lines) / 1000))
@@ -123,6 +142,89 @@ def build_macos(lines, voices) -> tuple[bytes, list[int], str]:
         m4a = Path(td) / "all.m4a"
         subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "64000", str(wav), str(m4a)], check=True)
         return m4a.read_bytes(), marks, "m4a"
+
+
+# ------------------------------------------------------------------ 엔진: Chatterbox (로컬 신경망) + 발음 검사
+class LowAccuracy(Exception):
+    pass
+
+
+class Chatterbox:
+    def __init__(self, cfg: dict):
+        import torch
+        if not torch.cuda.is_available():  # CUDA 로 저장된 가중치를 CPU/MPS 에서 읽을 수 있게
+            _load = torch.load
+            torch.load = lambda *a, **k: _load(*a, **{**k, "map_location": "cpu"})
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        dev = "mps" if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available() else "cpu"
+        self.torch = torch
+        self.m = ChatterboxMultilingualTTS.from_pretrained(device=dev)
+        self.sr = self.m.sr
+        ref = cfg.get("ref")
+        self.ref = str(Path(ref).expanduser()) if ref else None
+        self.ex = float(cfg.get("exaggeration", 0.45))
+        self.cfgw = float(cfg.get("cfg_weight", 0.4))
+        self.min_ok = float(cfg.get("min_score", 0.88))     # 이 이상이면 바로 채택
+        self.floor = float(cfg.get("floor_score", 0.70))    # 최선이 이보다 낮으면 작품 전체를 Microsoft 음성으로
+        self.tries = int(cfg.get("tries", 3))
+        self.checker = pronounce.Checker(cfg.get("asr_model", "small"))
+        print(f"[chatterbox] 장치 {dev} · 참고 목소리 {self.ref or '기본'}")
+
+    def sentence(self, text: str, lang: str) -> tuple:
+        import numpy as np
+        import soundfile as sf
+        best = (None, -1.0)
+        for seed in range(1, self.tries + 1):
+            self.torch.manual_seed(seed)
+            kw = {"language_id": lang, "exaggeration": self.ex, "cfg_weight": self.cfgw}
+            if self.ref:
+                kw["audio_prompt_path"] = self.ref
+            w = self.m.generate(text, **kw).squeeze(0).cpu().numpy().astype(np.float32)
+            if lang != "ko":
+                return w, 1.0
+            with tempfile.NamedTemporaryFile(suffix=".wav") as tf:
+                sf.write(tf.name, w, self.sr)
+                sc = pronounce.score(text, self.checker.heard(tf.name))
+            if sc > best[1]:
+                best = (w, sc)
+            if sc >= self.min_ok:
+                break
+        return best
+
+
+def encode_pcm(pcm_float, sr: int) -> tuple[bytes, str]:
+    """float PCM → mp3(ffmpeg 가 있으면) 또는 m4a(맥 afconvert)."""
+    import numpy as np
+    import soundfile as sf
+    with tempfile.TemporaryDirectory() as td:
+        wav = Path(td) / "a.wav"
+        sf.write(str(wav), np.clip(pcm_float, -1, 1), sr, subtype="PCM_16")
+        if shutil.which("ffmpeg"):
+            out = Path(td) / "a.mp3"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-ac", "1", "-ar", "24000", "-b:a", "48k", str(out)], check=True)
+            return out.read_bytes(), "mp3"
+        out = Path(td) / "a.m4a"
+        subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "64000", str(wav), str(out)], check=True)
+        return out.read_bytes(), "m4a"
+
+
+def build_chatterbox(eng: Chatterbox, lines) -> tuple[bytes, list[int], str, list[float]]:
+    import numpy as np
+    parts, marks, scores, n = [], [], [], 0
+    for i, ln in enumerate(lines):
+        marks.append(round(n / eng.sr * 1000))
+        lang = "en" if ln.get("l") == "en" else "ko"
+        text = pronounce.normalize(ln["t"]) if lang == "ko" else ln["t"]
+        w, sc = eng.sentence(text, lang)
+        scores.append(round(sc, 3))
+        pause = np.zeros(int(eng.sr * dl.default_pause(i, ln, lines) / 1000), dtype=np.float32)
+        parts += [w, pause]
+        n += len(w) + len(pause)
+    ko_scores = [s for s, ln in zip(scores, lines) if ln.get("l") != "en"]
+    if ko_scores and (min(ko_scores) < eng.floor or sum(ko_scores) / len(ko_scores) < eng.min_ok - 0.05):
+        raise LowAccuracy(f"발음 정확도 낮음 (최저 {min(ko_scores):.2f}, 평균 {sum(ko_scores)/len(ko_scores):.2f})")
+    data, ext = encode_pcm(np.concatenate(parts), eng.sr)
+    return data, marks, ext, scores
 
 
 # ------------------------------------------------------------------ 대상
@@ -145,7 +247,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--node")
     ap.add_argument("--limit", type=int, default=40)
-    ap.add_argument("--provider", default=os.environ.get("LETSART_TTS", cfg.get("provider", "edge")), choices=["edge", "azure", "macos"])
+    ap.add_argument("--provider", default=os.environ.get("LETSART_TTS", cfg.get("provider", "edge")), choices=["edge", "azure", "macos", "chatterbox"])
     ap.add_argument("--voice", default=os.environ.get("LETSART_TTS_VOICE"))
     ap.add_argument("--vault")
     ap.add_argument("--no-upload", action="store_true")
@@ -180,6 +282,12 @@ def main():
     if a.only:
         keep = set(a.only.split(","))
         todo = [w for w in todo if w["id"] in keep]
+    eng = None
+    if a.provider == "chatterbox":
+        try:
+            eng = Chatterbox(cfg.get("chatterbox") or {})
+        except ImportError as e:
+            sys.exit(f"Chatterbox 가 설치되어 있지 않습니다 ({e}). bash scripts/node/install_voice.sh 를 실행하세요.")
     made = 0
     for w in todo:
         if made >= a.limit:
@@ -187,9 +295,18 @@ def main():
         lh = dl.lines_hash(w["lines"])
         if (w["id"], lh, voices["ko"]) in done:
             continue
+        scores, provider_used, voice_used = None, a.provider, voices["ko"]
         try:
             if a.provider == "macos":
                 data, marks, ext = build_macos(w["lines"], voices)
+            elif a.provider == "chatterbox":
+                try:
+                    data, marks, ext, scores = build_chatterbox(eng, w["lines"])
+                except LowAccuracy as e:
+                    # 발음이 끝내 불안하면 이 작품은 Microsoft 음성으로 (정확도 95% 수준)
+                    print(f"  ↺ {w['id']}: {e} → Microsoft 음성으로 대신 생성")
+                    provider_used, voice_used = "edge", DEFAULT_VOICES["edge"]["ko"]
+                    data, marks, ext = build_mp3(w["lines"], "edge", DEFAULT_VOICES["edge"])
             else:
                 data, marks, ext = build_mp3(w["lines"], a.provider, voices)
         except ModuleNotFoundError:
@@ -207,12 +324,14 @@ def main():
                 uploaded, used = True, used + len(data)
             except Exception as e:  # noqa: BLE001
                 print(f"  ! R2 업로드 실패 {w['id']}: {e}", file=sys.stderr)
-        dur = round(len(data) / MP3_BPS * 1000) if ext == "mp3" else None
+        dur = round(len(data) / MP3_BPS * 1000) if (ext == "mp3" and provider_used in ("edge", "azure")) else None
         if dur is None:
-            dur = marks[-1] + 4000  # m4a: 마지막 문장 시작 + 여유 (브라우저가 실제 길이를 다시 읽음)
+            dur = audio_duration_ms(data, ext) or marks[-1] + 4000
         rec = {"id": w["id"], "lines_hash": lh, "spoken": w["spoken"], "sha256": sha, "ext": ext, "bytes": len(data), "dur_ms": dur,
-               "marks": marks, "voice": voices["ko"], "provider": a.provider, "r2": uploaded, "uploads": int(uploaded),
+               "marks": marks, "voice": voice_used, "provider": provider_used, "r2": uploaded, "uploads": int(uploaded),
                "node": node, "at": catalog.now_iso()}
+        if scores:
+            rec["asr_scores"] = scores  # 문장별 발음 일치율 (음성 인식 기준)
         catalog.append_jsonl(ledger_path, [rec])
         if vault:
             catalog.append_jsonl(vault.root / "ledger" / node / "audio.jsonl", [rec])

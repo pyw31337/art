@@ -39,6 +39,7 @@
       this._t = null; this._token = 0; this._keep = null; this._raf = null;
       this.el = new Audio();
       this.el.preload = "auto";
+      this.el.preservesPitch = true; this.el.mozPreservesPitch = true; this.el.webkitPreservesPitch = true; // 속도를 바꿔도 목소리 높이는 그대로
       this.el.addEventListener("ended", () => this._finish());
       this.el.addEventListener("error", () => { if (this.mode === "audio" && this.state === "playing") { this.mode = "speech"; this._speakFrom(Math.max(0, this.i)); } });
     }

@@ -28,7 +28,7 @@
       <button class="icon-btn" id="dPlay" aria-label="재생">${icon("play")}</button>
       <div class="grow"><strong>음성 도슨트</strong><span class="mode" id="dMode"></span></div>
       <div class="speed" role="group" aria-label="말하기 속도">
-        <button data-r="0.9">0.9×</button><button data-r="1" aria-pressed="true">1×</button><button data-r="1.15">1.15×</button>
+        ${[0.8, 0.85, 0.9, 1, 1.1, 1.2].map((r) => `<button data-r="${r}">${r}×</button>`).join("")}
       </div>
     </div>
     <div id="dBarBox"></div>
@@ -72,9 +72,14 @@
     if (docent.state === "idle") docent.play(lines, d.audio || null, +li.dataset.i);
     else docent.seek(+li.dataset.i);
   });
+  // 말하기 속도: 브라우저가 음 높이는 그대로 두고 속도만 바꾼다. 고른 속도는 액자·다른 작품에도 그대로 적용
+  const savedRate = Number((LA.store.get("frame", {}) || {}).rate) || 0.9;
+  docent.rate = savedRate;
+  box.querySelectorAll(".speed button").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.r === savedRate)));
   box.querySelector(".speed").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     docent.rate = +b.dataset.r;
+    LA.store.set("frame", Object.assign(LA.store.get("frame", {}), { rate: +b.dataset.r }));
     bar.refresh();
     box.querySelectorAll(".speed button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   });

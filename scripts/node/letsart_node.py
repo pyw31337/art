@@ -118,6 +118,9 @@ def plan_queue(node: str, cat: dict, done: dict) -> tuple[list[str], int, int]:
     cfg = catalog.nodes_config()
     shards = int(cfg.get("shards", 1))
     me = (cfg.get("nodes") or {}).get(node, {})
+    if me and me.get("active") is False:
+        print(f"[materialize] {node} 는 config/nodes.json 에서 일시 중지(active: false) 상태라 이미지 처리를 하지 않습니다.")
+        return [], 0, 0
     my_shard = me.get("shard")
     steal_cut = (datetime.now(timezone.utc) - timedelta(days=int(cfg.get("steal_after_days", 2)))).isoformat()
     own, steal = [], []
@@ -280,7 +283,15 @@ def main():
     if a.naturalize > 0:  # 음성 합성 전에 구어체로 다듬어 두면 이번 실행에서 바로 자연스러운 음성이 만들어진다
         subprocess.run([sys.executable, str(ROOT / "scripts/enrich/naturalize_docent.py"), "--node", node, "--limit", str(a.naturalize)], check=False)
     if a.audio > 0:
-        cmd = [sys.executable, str(ROOT / "scripts/enrich/generate_docent_audio.py"), "--node", node, "--limit", str(a.audio)]
+        vcfg = catalog.load_json(catalog.CONFIG / "voice.json", {}) or {}
+        provider = vcfg.get("node_provider") or vcfg.get("provider") or "edge"
+        if provider == "chatterbox":
+            try:
+                import chatterbox  # noqa: F401  (설치돼 있을 때만)
+            except ImportError:
+                print("[audio] Chatterbox 미설치 → Microsoft 음성으로 생성 (설치: bash scripts/node/install_voice.sh)")
+                provider = "edge"
+        cmd = [sys.executable, str(ROOT / "scripts/enrich/generate_docent_audio.py"), "--node", node, "--limit", str(a.audio), "--provider", provider]
         if a.no_upload:
             cmd.append("--no-upload")
         if vault_path:

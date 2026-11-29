@@ -4,6 +4,7 @@
 
 소스 (모두 무료·이용 허락된 사진만, 이미지는 각 CDN 에서 직접 보여준다 → 저장 비용 0원)
   commons   위키미디어 공용 '알찬 사진(Featured pictures)' — 커뮤니티 심사를 통과한 고화질 사진. CC BY/BY-SA/CC0/PD. 키 불필요
+  commons_qi 위키미디어 공용 '우수 사진(Quality images)' 테마 검색 — 수십만 장 규모. 키 불필요
   nasa      NASA 이미지 라이브러리 — 우주·지구 사진. 퍼블릭 도메인. 키 불필요
   pexels    PEXELS_API_KEY 가 있으면 (무료 키, 시간당 200회) — Pexels 라이선스(무료 사용, 출처 표기 권장)
   unsplash  UNSPLASH_ACCESS_KEY 가 있으면 (무료 키, 데모 시간당 50회) — Unsplash 라이선스(무료 사용, 출처 표기)
@@ -91,7 +92,52 @@ def good_size(w, h) -> bool:
 
 
 # ------------------------------------------------------------------ Wikimedia Commons
+COMMONS_PROPS = {"prop": "imageinfo", "iiprop": "url|size|extmetadata|mime",
+                 "iiurlwidth": "1920",  # 위키미디어 표준 썸네일 폭(…960, 1280, 1920, 3840) 중 하나여야 빠르게 캐시된다
+                 "iiextmetadatafilter": "Artist|LicenseShortName|LicenseUrl|ImageDescription|ObjectName|Credit",
+                 "action": "query", "format": "json", "maxlag": "5"}
+# 위키미디어 '우수 사진(Quality images)' 검색어 — 커뮤니티가 기술적 품질을 심사한 수십만 장 중 테마에 맞는 사진 (키 불필요)
+QI_SEARCH = {
+    "p-mountains": ["mountain lake", "alpine landscape", "mountain panorama"],
+    "p-sea": ["sea coast", "beach sunset", "cliffs ocean"],
+    "p-forest": ["forest path", "meadow landscape", "autumn forest"],
+    "p-waterfall": ["waterfall", "river canyon"],
+    "p-city": ["city skyline", "old town square", "cathedral exterior"],
+    "p-sky": ["sunset clouds", "sunrise landscape"],
+    "p-night": ["night sky stars", "milky way", "city at night"],
+    "p-winter": ["snow landscape", "winter forest"],
+    "p-desert": ["sand dunes", "desert landscape"],
+}
+
+
+def _commons_rows(d: dict, theme_id: str, known: set) -> list[dict]:
+    out = []
+    for p in ((d.get("query") or {}).get("pages") or {}).values():
+        ii = (p.get("imageinfo") or [{}])[0]
+        if ii.get("mime") not in ("image/jpeg", "image/png", "image/webp") or not good_size(ii.get("width"), ii.get("height")):
+            continue
+        pid = f"wc_{p['pageid']}"
+        if pid in known:
+            continue
+        md = ii.get("extmetadata") or {}
+        val = lambda k: strip_html((md.get(k) or {}).get("value", ""))  # noqa: E731
+        lic = val("LicenseShortName") or "CC"
+        if re.search(r"\bNC\b|\bND\b|non-?commercial", lic, re.I):
+            continue  # 비영리·변경금지 라이선스는 제외
+        title = val("ObjectName") or re.sub(r"^File:|\.\w+$", "", p.get("title", "")).replace("_", " ")
+        thumb = re.sub(r"/\d+px-", "/500px-", ii.get("thumburl") or "")
+        w = min(1920, int(ii["width"]))
+        out.append({"id": pid, "kind": "photo", "source": "commons", "title": title[:140], "creator": val("Artist")[:120] or "Wikimedia Commons",
+                    "license": lic, "license_url": val("LicenseUrl"), "source_url": ii.get("descriptionurl"),
+                    "img": ii.get("thumburl") or ii.get("url"), "thumb": thumb or ii.get("thumburl"),
+                    "w": w, "h": round(int(ii["height"]) * w / int(ii["width"])),
+                    "desc_en": val("ImageDescription")[:600], "themes": [theme_id], "harvested_at": catalog.now_iso()})
+        known.add(pid)
+    return out
+
+
 def commons(theme_id: str, cats: list[str], cursor: dict, budget: int, known: set) -> list[dict]:
+    """알찬 사진(Featured pictures) 분류에서."""
     out = []
     for cat in cats:
         if len(out) >= budget:
@@ -99,32 +145,30 @@ def commons(theme_id: str, cats: list[str], cursor: dict, budget: int, known: se
         cont = (cursor.get(cat) or {})
         if cont.get("done"):
             continue
-        q = {"action": "query", "format": "json", "generator": "categorymembers", "gcmtitle": "Category:" + cat,
-             "gcmtype": "file", "gcmlimit": "50", "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime",
-             "iiurlwidth": "1920",  # 위키미디어 표준 썸네일 폭(…960, 1280, 1920, 3840) 중 하나여야 빠르게 캐시된다 "iiextmetadatafilter": "Artist|LicenseShortName|LicenseUrl|ImageDescription|ObjectName|Credit",
-             "maxlag": "5"}
+        q = {**COMMONS_PROPS, "generator": "categorymembers", "gcmtitle": "Category:" + cat, "gcmtype": "file", "gcmlimit": "50"}
         q.update(cont.get("continue") or {})
         d = http_json("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(q))
-        pages = (d.get("query") or {}).get("pages") or {}
-        for p in pages.values():
-            ii = (p.get("imageinfo") or [{}])[0]
-            if ii.get("mime") not in ("image/jpeg", "image/png", "image/webp") or not good_size(ii.get("width"), ii.get("height")):
-                continue
-            pid = f"wc_{p['pageid']}"
-            if pid in known:
-                continue
-            md = ii.get("extmetadata") or {}
-            val = lambda k: strip_html((md.get(k) or {}).get("value", ""))  # noqa: E731
-            lic = val("LicenseShortName") or "CC"
-            title = val("ObjectName") or re.sub(r"^File:|\.\w+$", "", p.get("title", "")).replace("_", " ")
-            thumb = re.sub(r"/\d+px-", "/500px-", ii.get("thumburl") or "")
-            out.append({"id": pid, "kind": "photo", "source": "commons", "title": title[:140], "creator": val("Artist")[:120] or "Wikimedia Commons",
-                        "license": lic, "license_url": val("LicenseUrl"), "source_url": ii.get("descriptionurl"),
-                        "img": ii.get("thumburl") or ii.get("url"), "thumb": thumb or ii.get("thumburl"),
-                        "w": min(1920, int(ii["width"])), "h": round(int(ii["height"]) * min(1920, int(ii["width"])) / int(ii["width"])),
-                        "desc_en": val("ImageDescription")[:600], "themes": [theme_id], "harvested_at": catalog.now_iso()})
-            known.add(pid)
+        out += _commons_rows(d, theme_id, known)
         cursor[cat] = {"continue": d.get("continue"), "done": "continue" not in d}
+        time.sleep(1.2)
+    return out
+
+
+def commons_qi(theme_id: str, words: list[str], cursor: dict, budget: int, known: set) -> list[dict]:
+    """우수 사진(Quality images) 검색으로 — 테마당 수천 장까지 늘릴 수 있다."""
+    out = []
+    for w in words:
+        if len(out) >= budget:
+            break
+        cur = cursor.get(w) or {}
+        if cur.get("done"):
+            continue
+        q = {**COMMONS_PROPS, "generator": "search", "gsrnamespace": "6", "gsrlimit": "50",
+             "gsrsearch": f'incategory:"Quality_images" filetype:bitmap {w}', "gsroffset": str(cur.get("offset", 0))}
+        d = http_json("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(q))
+        out += _commons_rows(d, theme_id, known)
+        nxt = ((d.get("continue") or {}).get("gsroffset"))
+        cursor[w] = {"offset": nxt or 0, "done": nxt is None or int(nxt) >= 9950}
         time.sleep(1.2)
     return out
 
@@ -238,7 +282,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--node")
     ap.add_argument("--per-theme", type=int, default=40, help="테마·소스별 이번 실행 신규 상한")
-    ap.add_argument("--sources", default="commons,nasa,pexels,unsplash")
+    ap.add_argument("--sources", default="commons,commons_qi,nasa,pexels,unsplash")
     a = ap.parse_args()
     node = catalog.current_node(a.node)
     state_path = catalog.state_dir(node) / "photo_state.json"
@@ -248,7 +292,8 @@ def main():
     srcs = set(a.sources.split(","))
     total = 0
     for tid, name, _, cats, nasa_q, query in PHOTO_THEMES:
-        for src, fn, arg in (("commons", commons, cats), ("nasa", nasa, nasa_q), ("pexels", pexels, query), ("unsplash", unsplash, query)):
+        for src, fn, arg in (("commons", commons, cats), ("commons_qi", commons_qi, QI_SEARCH.get(tid, [])), ("nasa", nasa, nasa_q),
+                             ("pexels", pexels, query), ("unsplash", unsplash, query)):
             if src not in srcs or not arg:
                 continue
             cur = state.setdefault(src, {}).setdefault(tid, {})

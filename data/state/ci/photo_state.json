@@ -79,5 +79,43 @@
         "done": false
       }
     }
+  },
+  "commons_qi": {
+    "p-mountains": {
+      "mountain lake": {
+        "offset": 50,
+        "done": false
+      }
+    },
+    "p-sea": {
+      "sea coast": {
+        "offset": 50,
+        "done": false
+      },
+      "beach sunset": {
+        "offset": 50,
+        "done": false
+      }
+    },
+    "p-forest": {
+      "forest path": {
+        "offset": 50,
+        "done": false
+      },
+      "meadow landscape": {
+        "offset": 50,
+        "done": false
+      }
+    },
+    "p-waterfall": {
+      "waterfall": {
+        "offset": 50,
+        "done": false
+      },
+      "river canyon": {
+        "offset": 50,
+        "done": false
+      }
+    }
   }
 }

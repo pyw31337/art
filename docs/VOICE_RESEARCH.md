@@ -45,3 +45,9 @@
 { "provider": "edge", "voices": { "edge": { "ko": "ko-KR-SunHiNeural" } } }
 ```
 쓸 수 있는 한국어 신경망 음성: `ko-KR-SunHiNeural`(여), `ko-KR-InJoonNeural`(남), `ko-KR-HyunsuMultilingualNeural`(남, 대화체).
+
+## 2026-11-29 추가: Chatterbox 채택과 발음 개선
+- 사용자 청취 결과 **Chatterbox(5번)가 가장 자연스러움** → 집 아이맥에서 이 목소리로 생성 (`config/voice.json` → `node_provider: chatterbox`). 측정 음높이 중앙값 176Hz (남녀 경계). 두 번째 목소리(여성)는 보류.
+- **말하기 속도**: 0.8~1.2× 를 브라우저에서 조절 (음 높이 유지, 추가 데이터 0). 기본 0.9×, 고른 속도는 모든 화면에서 기억.
+- **발음 정확도**: (1) 합성 전 숫자·단위·외래어를 한글 읽기로 (`scripts/lib/pronounce.py`, 사용자 사전 `config/pronunciation.json`) (2) 문장마다 faster-whisper 로 다시 들어 일치율 90% 미만이면 다른 시드로 최대 3번 → 최선 채택 (3) 작품 최저 70% 미만이면 Microsoft 음성으로 대체.
+  같은 3문장 실측: **81% → 93%** (문장별 92·91·97%).

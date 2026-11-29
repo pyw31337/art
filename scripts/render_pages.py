@@ -56,6 +56,7 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
           "creator": {"@type": "Person", "name": artist} if artist else None, "dateCreated": str(d.get("year") or "") or None,
           "artMedium": d.get("medium") or None, "description": desc}
     ld = {k: v for k, v in ld.items() if v}
+    ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")  # f-string 밖에서 (파이썬 3.11 호환)
     kicker = " · ".join(x for x in [d.get("museum_name", ""), str(d.get("year") or "")] if x)
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -72,7 +73,7 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
 <link rel="stylesheet" href="../assets/app/app.css"><link rel="stylesheet" href="../assets/app/work.css">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script type="application/ld+json">{ld_json}</script>
 </head>
 <body data-work-id="{h(d['id'])}">
 <main class="wrap">
