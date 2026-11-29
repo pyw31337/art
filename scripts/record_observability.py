@@ -1,51 +1,57 @@
 #!/usr/bin/env python3
-"""Collect Met Open Access identifiers and publish run-level evidence."""
+"""수집·빌드 결과를 실측값으로 data/observability/latest.json 에 기록한다 (RULE #75).
+
+입력: data/state/last_collect_run.json (수집기 실행 결과), data/v2/stats.json (빌드 결과)
+모든 수치는 파일에 실제로 기록된 값만 옮긴다. 값이 없으면 null 로 둔다.
+"""
 from __future__ import annotations
 
-import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-now = datetime.now(timezone.utc)
-source_url = "https://collectionapi.metmuseum.org/public/collection/v1/objects?departmentIds=11"
-request = Request(source_url, headers={"Accept": "application/json", "User-Agent": "LetsArt observability"})
-with urlopen(request, timeout=30) as response:
-    source = json.loads(response.read().decode("utf-8"))
-object_ids = [int(value) for value in source.get("objectIDs", []) if isinstance(value, int)]
-if not object_ids or len(object_ids) != len(set(object_ids)):
-    raise RuntimeError("Met response has no unique object identifiers")
-raw = {"source": "The Metropolitan Museum of Art Collection API", "source_url": source_url, "observed_at": now.isoformat(), "department_id": 11, "object_ids": object_ids}
-raw_bytes = json.dumps(raw, ensure_ascii=False, sort_keys=True).encode("utf-8")
-raw_path = ROOT / "data" / "raw" / "met_department_11.json"
-raw_path.parent.mkdir(parents=True, exist_ok=True)
-raw_path.write_bytes(raw_bytes + b"\n")
-out = ROOT / "data" / "observability" / "latest.json"
-prev_records = None
-if out.exists():
+
+
+def load(p: Path):
     try:
-        prev_records = (json.loads(out.read_text(encoding="utf-8")).get("counts") or {}).get("records")
+        return json.loads(p.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
-        pass
-increment = max(0, len(object_ids) - int(prev_records)) if isinstance(prev_records, (int, float)) else 0
+        return None
+
+
+run = load(ROOT / "data/state/last_collect_run.json") or {}
+stats = load(ROOT / "data/v2/stats.json") or {}
+palettes = load(ROOT / "data/enrich/palettes.json") or {}
+now = datetime.now(timezone.utc)
+sources = run.get("sources") or {}
+failed = [k for k, v in sources.items() if v.get("status") != "success"]
+
+if not sources:
+    collect_status = "not_started"
+elif len(failed) == len(sources):
+    collect_status = "failed"
+elif failed:
+    collect_status = "partial"
+else:
+    collect_status = "success"
+
 payload = {
     "schema": "lets_observability_v1",
     "run_id": f"art-{now.strftime('%Y%m%dT%H%M%SZ')}",
     "observed_at": now.isoformat(),
     "service_id": "art",
-    "source": "met_open_access",
+    "source": "met+cma+aic open access",
     "stages": {
-        "collect": {"status": "success", "ok": len(object_ids), "artifact": True},
-        "analyze": {"status": "not_started", "ok": None},
-        "quality": {"status": "success", "quality_issue_count": 0, "detail": "unique object identifiers"},
-        "publish": {"status": "success", "artifact": True},
+        "collect": {"status": collect_status, "ok": run.get("total_new"),
+                    "per_source": {k: v.get("new") for k, v in sources.items()}, "failed_sources": failed},
+        "analyze": {"status": "success" if palettes else "not_started", "ok": len(palettes), "detail": "palette extraction (cumulative)"},
+        "quality": {"status": "success" if stats else "not_started", "with_korean_docent": stats.get("with_korean_docent")},
+        "publish": {"status": "success" if stats else "not_started", "artifact": bool(stats), "built_at": stats.get("built_at")},
     },
-    "counts": {"records": len(object_ids), "increment": increment},
-    "artifacts": {"raw": hashlib.sha256(raw_bytes).hexdigest()},
-    "note": "Met Open Access department 11 identifier snapshot.",
+    "counts": {"records": stats.get("works"), "increment": run.get("total_new"), "by_source": stats.get("by_source")},
 }
+out = ROOT / "data/observability/latest.json"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(f"Met objects observed: {len(object_ids)}")
+print(f"records={payload['counts']['records']} increment={payload['counts']['increment']} failed={failed}")

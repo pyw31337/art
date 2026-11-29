@@ -1,33 +1,62 @@
-name: 24/7 Daily Art & Literature Ingest
+name: Daily Open Access Ingest
 
+# 매일 06:00 KST: 오픈액세스 신규 작품 수집 → 사이트 데이터 빌드 → 팔레트 추출 → 실측 기록 → 커밋
 on:
   schedule:
-    - cron: '0 21 * * *' # 매일 06:00 KST
+    - cron: '0 21 * * *'
   workflow_dispatch:
+    inputs:
+      per_source:
+        description: '소스별 신규 수집 상한'
+        default: '150'
 
 permissions:
   contents: write
 
+concurrency:
+  group: daily-ingest
+  cancel-in-progress: false
+
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Run 24/7 Daily Art Pipeline
+      - name: Install Pillow (palette extraction)
+        run: pip install --quiet Pillow==11.0.0
+
+      - name: Collect new open-access works (Met / CMA / AIC)
+        # 일부 소스가 실패해도 수집된 결과와 커서는 저장되고 다음 단계로 진행
+        continue-on-error: true
+        run: python scripts/collect/open_access_collector.py --per-source "${{ github.event.inputs.per_source || '150' }}"
+
+      - name: Build site data (data/v2)
+        run: python scripts/build_site_data.py
+
+      - name: Extract real palettes (incremental)
+        continue-on-error: true
+        run: python scripts/enrich/extract_palettes.py --budget 400
+
+      - name: Rebuild with palettes & record observability
         run: |
-          python scripts/daily_art_pipeline.py
+          python scripts/build_site_data.py
           python scripts/record_observability.py
 
-      - name: Commit and push changes
+      - name: Commit and push
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
           git add data/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(auto-ingest): 24/7 daily art & literature incremental update [skip ci]" && git push)
+          if git diff --staged --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "chore(ingest): daily open-access update [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi

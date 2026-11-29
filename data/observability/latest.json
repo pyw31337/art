@@ -1,35 +1,44 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261129T015539Z",
-  "observed_at": "2026-11-29T01:55:39.164817+00:00",
+  "run_id": "art-20261129T093127Z",
+  "observed_at": "2026-11-29T09:31:27.865172+00:00",
   "service_id": "art",
-  "source": "met_open_access",
+  "source": "met+cma+aic open access",
   "stages": {
     "collect": {
       "status": "success",
-      "ok": 2650,
-      "artifact": true
+      "ok": 120,
+      "per_source": {
+        "aic": 40,
+        "cma": 40,
+        "met": 40
+      },
+      "failed_sources": []
     },
     "analyze": {
-      "status": "not_started",
-      "ok": null
+      "status": "success",
+      "ok": 60,
+      "detail": "palette extraction (cumulative)"
     },
     "quality": {
       "status": "success",
-      "quality_issue_count": 0,
-      "detail": "unique object identifiers"
+      "with_korean_docent": 75
     },
     "publish": {
       "status": "success",
-      "artifact": true
+      "artifact": true,
+      "built_at": "2026-11-29T09:31:25+00:00"
     }
   },
   "counts": {
-    "records": 2650,
-    "increment": 0
-  },
-  "artifacts": {
-    "raw": "f79dbcf6346d101800776ea3e6ae2f800117b85ea5a9c1cf77603ebe8100f1c5"
-  },
-  "note": "Met Open Access department 11 identifier snapshot."
+    "records": 12198,
+    "increment": 120,
+    "by_source": {
+      "eco": 7865,
+      "curated": 34,
+      "cma": 1270,
+      "aic": 733,
+      "met": 2296
+    }
+  }
 }
