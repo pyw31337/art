@@ -41,7 +41,13 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
         by = f'<a href="../collection.html?type=artist&amp;id={h(d["artist_id"])}">{h(artist)}</a>'
         if d.get("artist_en") and d["artist_en"] != artist:
             by += f' <span class="faint">{h(d["artist_en"])}</span>'
-    src = [f"출처: {h(SOURCES.get(d.get('source', ''), d.get('source', '')))}", h(RIGHTS.get(d.get("rights", ""), ""))]
+    if d.get("kind") == "photo":
+        lic = h(d.get("rights", ""))
+        if d.get("license_url"):
+            lic = f'<a href="{h(d["license_url"])}" target="_blank" rel="noopener">{lic}</a>'
+        src = [f"사진: {h(artist)}", lic, h(d.get("source_label", ""))]
+    else:
+        src = [f"출처: {h(SOURCES.get(d.get('source', ''), d.get('source', '')))}", h(RIGHTS.get(d.get("rights", ""), d.get("rights", "")))]
     if d.get("source_url"):
         src.append(f'<a href="{h(d["source_url"])}" target="_blank" rel="noopener">원문 보기</a>')
     for s in d.get("sources", []):

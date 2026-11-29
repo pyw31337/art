@@ -32,6 +32,12 @@
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     shuffle: '<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+    heart: '<path d="M12 20s-7-4.4-9-9.2C1.7 7.5 4 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.8 1.3-1.7 2.8-2.8 4.8-2.8 3.2 0 5.5 3 4.2 6.3C19 15.6 12 20 12 20z"/>',
+    music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+    upload: '<path d="M12 21V9M7 14l5-5 5 5M4 3h16"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   };
   function icon(name, cls) {
     return `<svg class="icon ${cls || ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ""}</svg>`;
@@ -75,7 +81,106 @@
   const stats = () => get("stats.json");
   function list(ref) {
     const [type, id] = String(ref || "special:highlights").split(":");
+    if (type === "my") return myList(id);                       // 내 재생목록 (이 브라우저 설정)
+    if (type === "special" && id === "favorites") return favList(); // 즐겨찾기
     return get(`lists/${type}/${id}.json`);
+  }
+
+  // ------------------------------------------------------------ 개인 설정 (localStorage, 파일로 내보내기/가져오기)
+  // 구조: { version, playlists:[{id,name,sources:[ref…],shuffle}], favorites:[{i,t,a,y,th,im,m}], music:{…} }
+  // 액자 화면 설정(보기 방식·간격 등)은 store "frame" 에 따로 있고 내보내기 파일에 함께 담긴다.
+  const BUILTIN_MUSIC = [
+    { id: "bach_air", title: "바흐 · G선상의 아리아", src: "assets/audio/bgm_bach_air.mp3" },
+    { id: "clair_de_lune", title: "드뷔시 · 달빛", src: "assets/audio/bgm_clair_de_lune.mp3" },
+    { id: "gymnopedie", title: "사티 · 짐노페디", src: "assets/audio/bgm_gymnopedie.mp3" },
+    { id: "chopin_nocturne", title: "쇼팽 · 녹턴", src: "assets/audio/bgm_chopin_nocturne.mp3" },
+    { id: "bossa_antigua", title: "보사 안티구아", src: "assets/audio/bgm_bossa_antigua.mp3" },
+    { id: "backbay_lounge", title: "백베이 라운지", src: "assets/audio/bgm_backbay_lounge.mp3" },
+  ];
+  const DEFAULT_PREFS = () => ({
+    version: 1, playlists: [], favorites: [],
+    music: { enabled: false, volume: 0.35, duck: true, shuffle: true, builtin: BUILTIN_MUSIC.map((m) => m.id), urls: [] },
+  });
+  const prefs = {
+    get() {
+      const p = Object.assign(DEFAULT_PREFS(), store.get("prefs", {}));
+      p.music = Object.assign(DEFAULT_PREFS().music, p.music || {});
+      return p;
+    },
+    set(p) { store.set("prefs", p); window.dispatchEvent(new CustomEvent("la:prefs")); },
+    update(fn) { const p = prefs.get(); fn(p); prefs.set(p); return p; },
+    isFav(id) { return prefs.get().favorites.some((f) => f.i === id); },
+    toggleFav(entry) {
+      let on = false;
+      prefs.update((p) => {
+        const k = p.favorites.findIndex((f) => f.i === entry.i);
+        if (k >= 0) p.favorites.splice(k, 1); else { p.favorites.unshift(entry); on = true; }
+      });
+      return on;
+    },
+    /** 설정 파일 (JSON) — 다른 기기·브라우저에서 가져오기로 이어서 쓴다 */
+    exportData() {
+      return { app: "letsart", kind: "settings", version: 1, exported_at: new Date().toISOString(),
+               prefs: prefs.get(), frame: store.get("frame", {}),
+               note: "내 기기에서 고른 음악 파일(로컬 파일)은 용량 때문에 포함되지 않습니다. 인터넷 주소로 추가한 음악은 포함됩니다." };
+    },
+    importData(data, mode = "replace") {
+      if (!data || data.app !== "letsart" || data.kind !== "settings" || !data.prefs) throw new Error("렛츠아트 설정 파일이 아닙니다.");
+      const cur = prefs.get();
+      const inc = Object.assign(DEFAULT_PREFS(), data.prefs);
+      if (mode === "merge") {
+        const byId = new Map(cur.playlists.map((x) => [x.id, x]));
+        inc.playlists.forEach((x) => byId.set(x.id, x));
+        cur.playlists = [...byId.values()];
+        const favIds = new Set(cur.favorites.map((f) => f.i));
+        cur.favorites = cur.favorites.concat(inc.favorites.filter((f) => !favIds.has(f.i)));
+        cur.music = Object.assign(cur.music, inc.music, { urls: [...new Map([...cur.music.urls, ...(inc.music.urls || [])].map((u) => [u.src, u])).values()] });
+        prefs.set(cur);
+      } else prefs.set(inc);
+      if (data.frame && typeof data.frame === "object") store.set("frame", Object.assign(store.get("frame", {}), data.frame));
+    },
+  };
+
+  function shuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  async function myList(id) {
+    const pl = prefs.get().playlists.find((x) => x.id === id);
+    if (!pl) throw new Error("재생목록이 없습니다");
+    const parts = await Promise.all(pl.sources.map((r) => list(r).catch(() => null)));
+    const seen = new Set();
+    let items = [];
+    parts.forEach((p) => (p ? p.items : []).forEach((x) => { if (!seen.has(x.i)) { seen.add(x.i); items.push(x); } }));
+    if (pl.shuffle !== false) shuffleArr(items);
+    items = items.slice(0, 3000);
+    return { type: "my", id, title: pl.name, count: items.length, items };
+  }
+  function favList() {
+    const items = prefs.get().favorites.slice();
+    return Promise.resolve({ type: "special", id: "favorites", title: "즐겨찾기", count: items.length, items });
+  }
+
+  // 내 기기 음악 파일 (IndexedDB, 이 브라우저에만 저장)
+  const localMusic = (() => {
+    const open = () => new Promise((res, rej) => {
+      const r = indexedDB.open("letsart", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("music", { keyPath: "id" });
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+    const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction("music", mode); const out = fn(t.objectStore("music")); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); }); };
+    return {
+      async add(file) { const id = "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7); await tx("readwrite", (s) => s.put({ id, title: file.name.replace(/\.[^.]+$/, ""), type: file.type, blob: file })); return id; },
+      async list() { try { const r = await tx("readonly", (s) => s.getAll()); return (r || []).map(({ id, title }) => ({ id, title })); } catch (e) { return []; } },
+      async url(id) { const r = await tx("readonly", (s) => s.get(id)); return r ? URL.createObjectURL(r.blob) : null; },
+      async remove(id) { await tx("readwrite", (s) => s.delete(id)); },
+    };
+  })();
+
+  /** 액자 배경음악 재생목록: [{title, src}] */
+  async function musicQueue() {
+    const m = prefs.get().music;
+    const q = BUILTIN_MUSIC.filter((x) => (m.builtin || []).includes(x.id)).map((x) => ({ title: x.title, src: BASE + x.src }));
+    (m.urls || []).forEach((u) => q.push({ title: u.title || u.src, src: u.src }));
+    for (const l of await localMusic.list()) { if (!(m.disabledLocal || []).includes(l.id)) q.push({ title: l.title, local: l.id }); }
+    return m.shuffle ? shuffleArr(q) : q;
   }
   async function work(id) {
     const m = await manifest();
@@ -119,6 +224,7 @@
     ["museum", "미술관", "explore.html?tab=museum", "museum"],
     ["theme", "주제", "explore.html?tab=theme", "theme"],
     ["artist", "작가", "explore.html?tab=artist", "artist"],
+    ["settings", "내 액자", "settings.html", "settings"],
   ];
   function header(active, opts = {}) {
     const h = document.createElement("header");
@@ -172,5 +278,6 @@
     }
   }
 
-  window.LA = { BASE, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW };
+  window.LA = { BASE, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
+                prefs, localMusic, musicQueue, BUILTIN_MUSIC };
 })();

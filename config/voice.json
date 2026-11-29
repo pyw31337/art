@@ -1,0 +1,9 @@
+{
+  "_doc": "음성 도슨트 엔진·목소리. provider: edge(기본, 무료·키 불필요) | azure(공식 API, AZURE_SPEECH_KEY 필요) | macos(맥 내장 say, 완전 로컬). docs/VOICE_RESEARCH.md 참고",
+  "provider": "edge",
+  "voices": {
+    "edge": { "ko": "ko-KR-SunHiNeural", "en": "en-US-AvaMultilingualNeural" },
+    "azure": { "ko": "ko-KR-SunHiNeural", "en": "en-US-AvaMultilingualNeural" },
+    "macos": { "ko": "Yuna (Premium)", "en": "Ava (Premium)" }
+  }
+}

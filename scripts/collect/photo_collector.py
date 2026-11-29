@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""
+풍경 사진 수집기 — 명화 외에 Momentum 같은 '느낌 있는 사진'을 액자 테마로 제공한다.
+
+소스 (모두 무료·이용 허락된 사진만, 이미지는 각 CDN 에서 직접 보여준다 → 저장 비용 0원)
+  commons   위키미디어 공용 '알찬 사진(Featured pictures)' — 커뮤니티 심사를 통과한 고화질 사진. CC BY/BY-SA/CC0/PD. 키 불필요
+  nasa      NASA 이미지 라이브러리 — 우주·지구 사진. 퍼블릭 도메인. 키 불필요
+  pexels    PEXELS_API_KEY 가 있으면 (무료 키, 시간당 200회) — Pexels 라이선스(무료 사용, 출처 표기 권장)
+  unsplash  UNSPLASH_ACCESS_KEY 가 있으면 (무료 키, 데모 시간당 50회) — Unsplash 라이선스(무료 사용, 출처 표기)
+
+규칙
+  - 가로로 넓고(가로/세로 ≥ 1.25) 충분히 큰(가로 ≥ 1600px) 사진만 — 전체화면 액자용
+  - 사진마다 작가·라이선스·원본 주소를 저장하고 화면에 표시한다 (CC BY/BY-SA 의무)
+  - 노드별 원장 data/catalog/<node>/photos.jsonl, 커서 data/state/<node>/photo_state.json (재개 가능)
+
+  python3 scripts/collect/photo_collector.py --per-theme 40
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+from lib import catalog  # noqa: E402
+
+UA = "LetsArt-Photo/1.0 (+https://github.com/pyw31337/art; open-licensed photo gallery)"
+
+# 사진 테마: id, 이름, 설명, 위키미디어 공용 분류, NASA 검색어, Pexels/Unsplash 검색어
+PHOTO_THEMES = [
+    ("p-mountains", "산과 호수", "고요한 산봉우리와 맑은 호수",
+     ["Featured pictures of mountains", "Featured pictures of lakes", "Featured pictures of glaciers", "Featured pictures of landscapes"], [], "mountain lake landscape"),
+    ("p-sea", "바다와 해안", "파도, 절벽, 해변의 수평선",
+     ["Featured pictures of coasts", "Featured pictures of beaches", "Featured pictures of seascapes", "Featured pictures of islands"], [], "ocean coast sea"),
+    ("p-forest", "숲과 들판", "초록 숲길과 넓은 들판",
+     ["Featured pictures of forests", "Featured pictures of trees", "Featured pictures of fields", "Featured pictures of meadows"], [], "forest meadow nature"),
+    ("p-waterfall", "폭포와 계곡", "쏟아지는 물줄기와 협곡",
+     ["Featured pictures of waterfalls", "Featured pictures of rivers", "Featured pictures of canyons"], [], "waterfall river canyon"),
+    ("p-city", "도시와 건축", "도시의 풍경과 아름다운 건축",
+     ["Featured pictures of cityscapes", "Featured pictures of skylines", "Featured pictures of architecture", "Featured pictures of churches", "Featured pictures of bridges"], [], "city architecture skyline"),
+    ("p-sky", "노을과 하늘", "해질녘 하늘과 구름",
+     ["Featured pictures of sunsets", "Featured pictures of sunrises", "Featured pictures of clouds", "Featured pictures of weather"], [], "sunset sky clouds"),
+    ("p-night", "밤하늘과 별", "은하수, 오로라, 별빛",
+     ["Featured pictures of night skies", "Featured pictures of auroras", "Featured pictures of the Milky Way", "Featured pictures of astronomy"],
+     ["aurora from space station", "milky way"], "night sky stars aurora"),
+    ("p-space", "우주", "허블·웹 망원경이 본 우주와 지구",
+     [], ["nebula hubble", "galaxy webb", "earth from space", "star cluster"], ""),
+    ("p-winter", "눈 내린 풍경", "하얀 눈과 겨울 풍경",
+     ["Featured pictures of snow", "Featured pictures of winter"], [], "snow winter landscape"),
+    ("p-desert", "사막과 대지", "모래 언덕과 붉은 대지",
+     ["Featured pictures of deserts", "Featured pictures of sand dunes"], [], "desert dunes"),
+]
+THEME_NAMES = {t[0]: (t[1], t[2]) for t in PHOTO_THEMES}
+
+
+def http_json(url: str, headers: dict | None = None, tries=3):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json", **(headers or {})})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:  # type: ignore[attr-defined]
+            last = e
+            if e.code == 429:
+                time.sleep(20 * (i + 1))  # 요청 제한 → 충분히 쉬었다가
+            else:
+                time.sleep(3)
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(3)
+    raise RuntimeError(f"{url[:90]} … {last}")
+
+
+def strip_html(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+def good_size(w, h) -> bool:
+    try:
+        return int(w) >= 1600 and int(w) / max(1, int(h)) >= 1.25
+    except (TypeError, ValueError):
+        return False
+
+
+# ------------------------------------------------------------------ Wikimedia Commons
+def commons(theme_id: str, cats: list[str], cursor: dict, budget: int, known: set) -> list[dict]:
+    out = []
+    for cat in cats:
+        if len(out) >= budget:
+            break
+        cont = (cursor.get(cat) or {})
+        if cont.get("done"):
+            continue
+        q = {"action": "query", "format": "json", "generator": "categorymembers", "gcmtitle": "Category:" + cat,
+             "gcmtype": "file", "gcmlimit": "50", "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime",
+             "iiurlwidth": "1920",  # 위키미디어 표준 썸네일 폭(…960, 1280, 1920, 3840) 중 하나여야 빠르게 캐시된다 "iiextmetadatafilter": "Artist|LicenseShortName|LicenseUrl|ImageDescription|ObjectName|Credit",
+             "maxlag": "5"}
+        q.update(cont.get("continue") or {})
+        d = http_json("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(q))
+        pages = (d.get("query") or {}).get("pages") or {}
+        for p in pages.values():
+            ii = (p.get("imageinfo") or [{}])[0]
+            if ii.get("mime") not in ("image/jpeg", "image/png", "image/webp") or not good_size(ii.get("width"), ii.get("height")):
+                continue
+            pid = f"wc_{p['pageid']}"
+            if pid in known:
+                continue
+            md = ii.get("extmetadata") or {}
+            val = lambda k: strip_html((md.get(k) or {}).get("value", ""))  # noqa: E731
+            lic = val("LicenseShortName") or "CC"
+            title = val("ObjectName") or re.sub(r"^File:|\.\w+$", "", p.get("title", "")).replace("_", " ")
+            thumb = re.sub(r"/\d+px-", "/500px-", ii.get("thumburl") or "")
+            out.append({"id": pid, "kind": "photo", "source": "commons", "title": title[:140], "creator": val("Artist")[:120] or "Wikimedia Commons",
+                        "license": lic, "license_url": val("LicenseUrl"), "source_url": ii.get("descriptionurl"),
+                        "img": ii.get("thumburl") or ii.get("url"), "thumb": thumb or ii.get("thumburl"),
+                        "w": min(1920, int(ii["width"])), "h": round(int(ii["height"]) * min(1920, int(ii["width"])) / int(ii["width"])),
+                        "desc_en": val("ImageDescription")[:600], "themes": [theme_id], "harvested_at": catalog.now_iso()})
+            known.add(pid)
+        cursor[cat] = {"continue": d.get("continue"), "done": "continue" not in d}
+        time.sleep(1.2)
+    return out
+
+
+# ------------------------------------------------------------------ NASA
+def nasa(theme_id: str, queries: list[str], cursor: dict, budget: int, known: set) -> list[dict]:
+    out = []
+    for q in queries:
+        if len(out) >= budget:
+            break
+        page = int((cursor.get(q) or {}).get("page", 1))
+        if (cursor.get(q) or {}).get("done"):
+            continue
+        d = http_json("https://images-api.nasa.gov/search?" + urllib.parse.urlencode({"q": q, "media_type": "image", "page": page, "page_size": 50}))
+        items = (d.get("collection") or {}).get("items") or []
+        for it in items:
+            data = (it.get("data") or [{}])[0]
+            nid = data.get("nasa_id")
+            if not nid:
+                continue
+            pid = "nasa_" + re.sub(r"[^\w-]", "_", nid)
+            title = data.get("title") or nid
+            if " " not in title.strip():  # 'iss066e146457' 같은 파일 번호 → 설명 첫 문장을 제목으로
+                first = re.split(r"(?<=[.!?])\s", strip_html(data.get("description") or ""))[0]
+                title = first[:110] if len(first) > 8 else "NASA 이미지 " + title
+            # 회의·인물 사진은 빼고 관측·풍경 사진만
+            if pid in known or re.search(r"\b(meeting|press|portrait|ceremony|award|visit|briefing|workshop|crew|astronaut .* (training|suit))\b", title, re.I):
+                continue
+            # 실제로 있는 파일 크기만 쓴다 (항목마다 ~large/~medium 이 없는 경우가 있음)
+            try:
+                hrefs = [x["href"] for x in (http_json(f"https://images-api.nasa.gov/asset/{urllib.parse.quote(nid)}").get("collection") or {}).get("items", [])]
+            except RuntimeError:
+                continue
+            pick = lambda *names: next((h for n in names for h in hrefs if h.lower().endswith(n)), None)  # noqa: E731
+            img = pick("~large.jpg", "~orig.jpg")
+            thumb = pick("~medium.jpg", "~small.jpg", "~thumb.jpg")
+            if not img or not thumb:
+                continue
+            out.append({"id": pid, "kind": "photo", "source": "nasa", "title": title[:140], "creator": data.get("photographer") or data.get("center") or "NASA",
+                        "license": "Public Domain", "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+                        "source_url": f"https://images.nasa.gov/details/{urllib.parse.quote(nid)}",
+                        "img": img.replace("http://", "https://"), "thumb": thumb.replace("http://", "https://"), "w": None, "h": None,
+                        "desc_en": strip_html(data.get("description") or "")[:600], "themes": [theme_id], "harvested_at": catalog.now_iso()})
+            known.add(pid)
+            if len(out) >= budget:
+                break
+        cursor[q] = {"page": page + 1, "done": len(items) < 50}
+        time.sleep(1)
+    return out
+
+
+# ------------------------------------------------------------------ Pexels / Unsplash (키가 있을 때만)
+def pexels(theme_id: str, query: str, cursor: dict, budget: int, known: set) -> list[dict]:
+    key = os.environ.get("PEXELS_API_KEY")
+    if not key or not query:
+        return []
+    page = int(cursor.get("page", 1))
+    d = http_json("https://api.pexels.com/v1/search?" + urllib.parse.urlencode({"query": query, "orientation": "landscape", "size": "large", "per_page": 80, "page": page}),
+                  headers={"Authorization": key})
+    out = []
+    for p in d.get("photos", []):
+        pid = f"px_{p['id']}"
+        if pid in known or not good_size(p.get("width"), p.get("height")):
+            continue
+        src = p.get("src") or {}
+        out.append({"id": pid, "kind": "photo", "source": "pexels", "title": (p.get("alt") or "Pexels photo")[:140], "creator": p.get("photographer") or "Pexels",
+                    "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "source_url": p.get("url"),
+                    "img": (src.get("original") or "") + "?auto=compress&cs=tinysrgb&w=2400", "thumb": src.get("medium"),
+                    "w": 2400, "h": round(2400 * p["height"] / p["width"]), "themes": [theme_id], "harvested_at": catalog.now_iso()})
+        known.add(pid)
+        if len(out) >= budget:
+            break
+    cursor["page"] = page + 1
+    return out
+
+
+def unsplash(theme_id: str, query: str, cursor: dict, budget: int, known: set) -> list[dict]:
+    key = os.environ.get("UNSPLASH_ACCESS_KEY")
+    if not key or not query:
+        return []
+    page = int(cursor.get("page", 1))
+    d = http_json("https://api.unsplash.com/search/photos?" + urllib.parse.urlencode({"query": query, "orientation": "landscape", "per_page": 30, "page": page}),
+                  headers={"Authorization": f"Client-ID {key}", "Accept-Version": "v1"})
+    out = []
+    for p in d.get("results", []):
+        pid = f"us_{p['id']}"
+        if pid in known or not good_size(p.get("width"), p.get("height")):
+            continue
+        u = p.get("urls") or {}
+        user = p.get("user") or {}
+        out.append({"id": pid, "kind": "photo", "source": "unsplash", "title": (p.get("alt_description") or p.get("description") or "Unsplash photo")[:140],
+                    "creator": user.get("name") or "Unsplash", "license": "Unsplash License", "license_url": "https://unsplash.com/license",
+                    "source_url": (p.get("links") or {}).get("html"), "img": (u.get("raw") or "") + "&w=2400&q=80&fm=jpg&fit=max",
+                    "thumb": u.get("small"), "w": 2400, "h": round(2400 * p["height"] / p["width"]), "themes": [theme_id], "harvested_at": catalog.now_iso()})
+        known.add(pid)
+        if len(out) >= budget:
+            break
+    cursor["page"] = page + 1
+    return out
+
+
+def load_known_photos() -> set:
+    known = set()
+    for node in catalog.all_nodes_on_disk():
+        for r in catalog.read_jsonl(catalog.node_dir(node) / "photos.jsonl"):
+            known.add(r["id"])
+    return known
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--node")
+    ap.add_argument("--per-theme", type=int, default=40, help="테마·소스별 이번 실행 신규 상한")
+    ap.add_argument("--sources", default="commons,nasa,pexels,unsplash")
+    a = ap.parse_args()
+    node = catalog.current_node(a.node)
+    state_path = catalog.state_dir(node) / "photo_state.json"
+    state = catalog.load_json(state_path, {}) or {}
+    known = load_known_photos()
+    ledger = catalog.node_dir(node) / "photos.jsonl"
+    srcs = set(a.sources.split(","))
+    total = 0
+    for tid, name, _, cats, nasa_q, query in PHOTO_THEMES:
+        for src, fn, arg in (("commons", commons, cats), ("nasa", nasa, nasa_q), ("pexels", pexels, query), ("unsplash", unsplash, query)):
+            if src not in srcs or not arg:
+                continue
+            cur = state.setdefault(src, {}).setdefault(tid, {})
+            try:
+                rows = fn(tid, arg, cur, a.per_theme, known)
+            except Exception as e:  # noqa: BLE001
+                print(f"  ! {src}/{name}: {e}", file=sys.stderr)
+                continue
+            catalog.append_jsonl(ledger, rows)
+            catalog.save_json(state_path, state)
+            total += len(rows)
+            if rows:
+                print(f"  {src}/{name}: +{len(rows)}")
+    print(f"[photos] 신규 {total}장 · 누적 {len(known):,}장")
+
+
+if __name__ == "__main__":
+    main()

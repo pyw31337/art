@@ -13,7 +13,12 @@
   const listRef = from || (d.artist_id ? "artist:" + d.artist_id : "special:highlights");
   $("actions").innerHTML = `
     <a class="btn btn-primary" href="${LA.frameUrl({ list: listRef, start: d.id })}">${icon("frame")}액자로 보기</a>
-    <button class="btn btn-ghost" id="playDocent">${icon("headphones")}도슨트 듣기</button>`;
+    <button class="btn btn-ghost" id="playDocent">${icon("headphones")}도슨트 듣기</button>
+    <button class="btn btn-ghost fav-btn" id="favBtn" aria-pressed="false">${icon("heart")}<span>즐겨찾기</span></button>`;
+  const favEntry = { i: d.id, t: d.title, a: d.artist, y: d.year || "", th: d.thumb, im: d.img, m: d.museum_name || "" };
+  const syncFav = () => { const on = LA.prefs.isFav(d.id); $("favBtn").setAttribute("aria-pressed", String(on)); $("favBtn").querySelector("span").textContent = on ? "즐겨찾기 됨" : "즐겨찾기"; };
+  $("favBtn").addEventListener("click", () => { LA.prefs.toggleFav(favEntry); syncFav(); });
+  syncFav();
 
   // ------------------------------------------------------------ 도슨트 (전체 스크립트 + 현재 문장 포커스)
   const lines = d.docent || [];
@@ -26,7 +31,7 @@
         <button data-r="0.9">0.9×</button><button data-r="1" aria-pressed="true">1×</button><button data-r="1.15">1.15×</button>
       </div>
     </div>
-    <div class="bar"><i id="dBar"></i></div>
+    <div id="dBarBox"></div>
     <ol class="script" id="dScript">${lines.map((l, i) => `<li data-i="${i}" ${l.l === "en" ? 'lang="en"' : ""}>${esc(l.t)}</li>`).join("")}</ol>`;
   const items = [...box.querySelectorAll(".script li")];
   const MODE = { audio: "신경망 음성 · 문장 단위 동기화", speech: "기기 내장 음성", text: "음성 없음 · 자막만" };
@@ -37,7 +42,6 @@
       if (cur) {
         const s = $("dScript");
         s.scrollTop = cur.offsetTop - s.clientHeight / 2 + cur.clientHeight / 2; // 스크립트 안에서만 스크롤
-        $("dBar").style.width = ((i + 1) / items.length) * 100 + "%";
       }
     },
     onEnd() { setPlayIcon(false); $("playDocent").innerHTML = icon("headphones") + "다시 듣기"; },
@@ -48,8 +52,10 @@
     $("dPlay").setAttribute("aria-label", on ? "일시정지" : "재생");
   }
   $("dMode").textContent = d.audio ? MODE.audio : LA.Docent.supported ? MODE.speech : MODE.text;
-  // 오디오 재생 중에는 진행바를 시간 기준으로
-  if (d.audio) docent.el.addEventListener("timeupdate", () => { $("dBar").style.width = (docent.el.currentTime * 1000 / (d.audio.dur || 1)) * 100 + "%"; });
+  // 재생바: 재생 전에도 전체 분량(총 길이·문장 눈금)을 보여준다
+  docent.load(lines, d.audio || null);
+  const bar = new LA.DocentBar($("dBarBox"), docent, { onSeek: () => { box.hidden = false; } });
+  bar.refresh();
 
   function toggle() {
     LA.Docent.unlock();
@@ -69,6 +75,7 @@
   box.querySelector(".speed").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     docent.rate = +b.dataset.r;
+    bar.refresh();
     box.querySelectorAll(".speed button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   });
   box.hidden = false;

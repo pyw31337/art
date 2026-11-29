@@ -56,3 +56,5 @@ dl.meta dd a { border-bottom: 1px solid var(--line-strong); }
   .w-layout { grid-template-columns: 1fr; gap: 24px; padding-top: 0; }
   .w-stage { position: relative; top: 0; height: 62vh; border-radius: 0; margin: 0 calc(var(--gutter) * -1); }
 }
+.fav-btn[aria-pressed="true"] { border-color: #e11d48; color: #fda4af; }
+.fav-btn[aria-pressed="true"] .icon { fill: currentColor; }

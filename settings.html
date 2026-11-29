@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <title>내 액자 · 렛츠아트</title>
+  <link rel="stylesheet" href="assets/app/app.css">
+  <style>
+    .page-head { padding: 40px 0 8px; }
+    .page-head h1 { font-family: var(--font-serif); font-size: clamp(30px, 4vw, 44px); line-height: 1.2; }
+    .page-head p { color: var(--muted); margin-top: 6px; max-width: 70ch; }
+    .panel { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .panel > header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .panel h2 { font-family: var(--font-serif); font-size: 24px; }
+    .panel header p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .pl-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .pl { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+    .pl strong { font-size: 17px; }
+    .pl .src { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .pl .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+    .empty { color: var(--muted); padding: 18px 0; }
+    .editor { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 20px; background: var(--surface); margin-top: 16px; }
+    .editor[hidden] { display: none; }
+    .editor label.name { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+    .editor input[type=text], .field input[type=url], .field input[type=text] { height: 44px; padding: 0 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line-strong); color: var(--text); font: inherit; }
+    .pick-h { margin: 22px 0 10px; font-size: 13px; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+    .pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .pick-opt { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; border: 1px solid var(--line); cursor: pointer; }
+    .pick-opt:has(input:checked) { border-color: var(--accent-hover); background: rgba(37,99,235,.12); }
+    .pick-opt img { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; flex: none; background: var(--surface-2); }
+    .pick-opt span { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .pick-opt small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; }
+    .pick-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .editor .foot { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
+    .toggle { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .tracks { display: grid; gap: 8px; }
+    .track { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+    .track .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .track small { color: var(--faint); }
+    .field { display: grid; gap: 8px; margin-top: 16px; }
+    .field > span { font-weight: 700; font-size: 14px; }
+    .inline { display: flex; gap: 8px; flex-wrap: wrap; }
+    .inline input { flex: 1; min-width: 200px; }
+    input[type=range] { accent-color: var(--accent); width: min(320px, 100%); }
+    .fav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+    .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg button { height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); font-weight: 600; font-size: 14px; }
+    .seg button[aria-pressed="true"] { background: var(--text); color: #111; border-color: var(--text); }
+    .note { color: var(--faint); font-size: 13px; margin-top: 10px; }
+    .toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + 24px); transform: translateX(-50%); padding: 12px 20px; border-radius: 999px; background: var(--text); color: #111; font-weight: 700; z-index: 90; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="page-head">
+      <h1>내 액자</h1>
+      <p>나만의 재생목록, 배경음악, 액자 설정을 이 브라우저에 저장합니다. 설정 파일로 내려받아 다른 기기에서 가져오면 그대로 이어서 쓸 수 있어요.</p>
+    </div>
+
+    <section class="panel" id="plPanel">
+      <header><div><h2>내 재생목록</h2><p>보고 싶은 주제·사진 테마·미술관·작가를 골라 하나의 액자 재생목록으로 묶습니다.</p></div>
+        <button class="btn btn-primary btn-sm" id="newPl" data-i="plus">새 재생목록</button></header>
+      <div class="pl-list" id="plList"></div>
+      <div class="editor" id="editor" hidden></div>
+    </section>
+
+    <section class="panel">
+      <header><div><h2>배경음악</h2><p>액자를 보는 동안 흐를 음악을 고릅니다. 도슨트가 말할 때는 음악 소리를 자동으로 줄여요.</p></div>
+        <label class="toggle"><input type="checkbox" id="musicOn"> 액자에서 배경음악 켜기</label></header>
+      <div class="tracks" id="tracks"></div>
+      <div class="field"><span>인터넷 주소로 음악 추가</span>
+        <div class="inline"><input type="url" id="musicUrl" placeholder="https://… .mp3 (직접 재생 가능한 음악 파일 주소)"><input type="text" id="musicTitle" placeholder="제목 (선택)" style="max-width:220px"><button class="btn btn-ghost btn-sm" id="addUrl">추가</button></div>
+      </div>
+      <div class="field"><span>내 기기의 음악 파일 추가</span>
+        <div class="inline"><input type="file" id="musicFile" accept="audio/*" multiple></div>
+        <p class="note">파일은 이 브라우저에만 저장되고 설정 파일에는 포함되지 않습니다.</p>
+      </div>
+      <div class="field"><span>음량</span><input type="range" id="vol" min="0" max="1" step="0.05"></div>
+      <div class="field" style="grid-auto-flow:column;justify-content:start;gap:20px">
+        <label class="toggle"><input type="checkbox" id="duck"> 도슨트가 말할 때 음악 줄이기</label>
+        <label class="toggle"><input type="checkbox" id="mshuffle"> 음악 무작위 순서</label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header><div><h2>액자 기본 설정</h2><p>액자를 시작할 때 처음 적용되는 값입니다. 액자 화면에서 바꿔도 여기에 저장돼요.</p></div></header>
+      <div class="field"><span>보기 방식</span><div class="seg" data-key="mode"><button data-v="fit">전체보기</button><button data-v="cinematic">시네마틱</button><button data-v="fill">꽉 채우기</button></div></div>
+      <div class="field"><span>작품 전환 간격</span><div class="seg" data-key="interval"><button data-v="15">15초</button><button data-v="30">30초</button><button data-v="60">1분</button><button data-v="180">3분</button><button data-v="600">10분</button></div></div>
+      <div class="field"><span>작품 정보 (로어서드)</span><div class="seg" data-key="lower"><button data-v="auto">처음 10초</button><button data-v="always">항상</button><button data-v="off">숨김</button></div></div>
+      <div class="field" style="grid-auto-flow:column;justify-content:start;gap:20px;flex-wrap:wrap">
+        <label class="toggle"><input type="checkbox" data-fkey="docent"> 음성 도슨트</label>
+        <label class="toggle"><input type="checkbox" data-fkey="shuffle"> 무작위 재생</label>
+        <label class="toggle"><input type="checkbox" data-fkey="clock"> 시계 표시</label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header><div><h2>즐겨찾기</h2><p>작품 페이지나 액자에서 ♥ 를 누른 작품입니다. ‘즐겨찾기’ 재생목록으로 바로 재생할 수 있어요.</p></div>
+        <a class="btn btn-ghost btn-sm" id="playFav" href="frame.html?list=special:favorites" data-i="play">재생</a></header>
+      <div class="fav-grid" id="favs"></div>
+    </section>
+
+    <section class="panel">
+      <header><div><h2>설정 백업</h2><p>지금 설정을 파일(.json)로 내려받거나, 다른 곳에서 내려받은 설정 파일을 가져옵니다.</p></div></header>
+      <div class="inline">
+        <button class="btn btn-primary" id="exportBtn" data-i="download">설정 파일 내려받기</button>
+        <label class="btn btn-ghost" for="importFile" data-i="upload">설정 파일 가져오기</label>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <label class="toggle" style="margin-left:8px"><input type="checkbox" id="mergeImport"> 지금 설정과 합치기 (끄면 덮어쓰기)</label>
+      </div>
+      <p class="note">포함 항목: 내 재생목록, 즐겨찾기, 배경음악 선택·인터넷 주소, 액자 기본 설정. 계정 없이 이 브라우저에 저장되므로, 브라우저 데이터를 지우기 전에 백업해 두세요.</p>
+      <p style="margin-top:14px"><button class="btn btn-ghost btn-sm" id="resetBtn" data-i="trash">모든 설정 초기화</button></p>
+    </section>
+  </main>
+
+  <script src="assets/app/core.js"></script>
+  <script>
+  (async function () {
+    const { icon, esc, img, fmt, prefs, store } = LA;
+    LA.header("settings");
+    document.querySelectorAll("[data-i]").forEach((el) => el.insertAdjacentHTML("afterbegin", icon(el.dataset.i)));
+    const $ = (s) => document.getElementById(s);
+    const toast = (m) => { const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); };
+    const f = await LA.facets();
+
+    // 고를 수 있는 재생 소스 (그림 주제 · 사진 테마 · 미술관 · 작가 상위 60)
+    const groups = [
+      ["사진 갤러리", f.themes.filter((t) => t.group === "photo").map((t) => ["theme:" + t.id, t.name, `${fmt(t.count)}장`, t.thumb])],
+      ["그림 주제", f.themes.filter((t) => t.group !== "photo").map((t) => ["theme:" + t.id, t.name, `${fmt(t.count)}점`, t.thumb])],
+      ["미술관", f.museums.map((m) => ["museum:" + m.id, m.name, `${fmt(m.count)}점`, m.thumb])],
+      ["작가", f.artists.slice(0, 60).map((a) => ["artist:" + a.id, a.name, `${fmt(a.count)}점`, a.avatar || a.thumb])],
+      ["추천", [["special:highlights", "오늘의 명작", "해설 중심", ""], ["special:favorites", "즐겨찾기", "♥ 누른 작품", ""]]],
+    ];
+    const label = new Map(groups.flatMap(([, xs]) => xs.map((x) => [x[0], x[1]])));
+
+    // ---------------- 재생목록
+    function drawPlaylists() {
+      const p = prefs.get();
+      $("plList").innerHTML = p.playlists.length ? p.playlists.map((pl) => `
+        <div class="pl"><strong>${esc(pl.name)}</strong>
+          <p class="src">${pl.sources.map((r) => esc(label.get(r) || r)).join(" · ")}</p>
+          <div class="row-btns">
+            <a class="btn btn-primary btn-sm" href="${LA.frameUrl({ list: "my:" + pl.id })}">${icon("play")}재생</a>
+            <button class="btn btn-ghost btn-sm" data-edit="${pl.id}">편집</button>
+            <button class="btn btn-ghost btn-sm" data-del="${pl.id}">삭제</button>
+          </div></div>`).join("") : `<p class="empty">아직 만든 재생목록이 없습니다. ‘새 재생목록’을 눌러 보세요.</p>`;
+    }
+    function openEditor(pl) {
+      const e = $("editor");
+      pl = pl || { id: "pl" + Date.now().toString(36), name: "", sources: [], shuffle: true };
+      e.hidden = false;
+      e.innerHTML = `
+        <label class="name">재생목록 이름<input type="text" id="plName" value="${esc(pl.name)}" placeholder="예: 아침의 바다, 거실 겨울 액자"></label>
+        ${groups.map(([g, xs]) => xs.length ? `<p class="pick-h">${g}</p><div class="pick-grid">${xs.map(([ref, name, sub, th]) => `
+          <label class="pick-opt"><input type="checkbox" value="${esc(ref)}" ${pl.sources.includes(ref) ? "checked" : ""}>${th ? img(th, "") : `<span style="width:40px;height:40px;border-radius:6px;background:var(--surface-2);display:grid;place-items:center">${icon(ref.includes("favorites") ? "heart" : "theme")}</span>`}
+          <span>${esc(name)}<small>${esc(sub)}</small></span></label>`).join("")}</div>` : "").join("")}
+        <div class="foot">
+          <label class="toggle"><input type="checkbox" id="plShuffle" ${pl.shuffle !== false ? "checked" : ""}> 섞어서 재생</label>
+          <span style="flex:1"></span>
+          <button class="btn btn-ghost btn-sm" id="plCancel">취소</button>
+          <button class="btn btn-primary btn-sm" id="plSave">저장</button>
+        </div>`;
+      e.scrollIntoView({ behavior: "smooth", block: "start" });
+      $("plCancel").onclick = () => { e.hidden = true; };
+      $("plSave").onclick = () => {
+        const sources = [...e.querySelectorAll(".pick-opt input:checked")].map((x) => x.value);
+        const name = $("plName").value.trim() || sources.map((r) => label.get(r)).slice(0, 2).join(" + ") || "내 재생목록";
+        if (!sources.length) { toast("재생할 테마를 하나 이상 골라 주세요"); return; }
+        prefs.update((p) => {
+          const k = p.playlists.findIndex((x) => x.id === pl.id);
+          const v = { id: pl.id, name, sources, shuffle: $("plShuffle").checked };
+          if (k >= 0) p.playlists[k] = v; else p.playlists.push(v);
+        });
+        e.hidden = true; drawPlaylists(); toast("재생목록을 저장했습니다");
+      };
+    }
+    $("newPl").onclick = () => openEditor(null);
+    $("plList").addEventListener("click", (ev) => {
+      const ed = ev.target.closest("[data-edit]"), del = ev.target.closest("[data-del]");
+      if (ed) openEditor(prefs.get().playlists.find((x) => x.id === ed.dataset.edit));
+      if (del) { prefs.update((p) => { p.playlists = p.playlists.filter((x) => x.id !== del.dataset.del); }); drawPlaylists(); toast("삭제했습니다"); }
+    });
+
+    // ---------------- 음악
+    async function drawMusic() {
+      const m = prefs.get().music;
+      $("musicOn").checked = m.enabled; $("vol").value = m.volume; $("duck").checked = m.duck; $("mshuffle").checked = m.shuffle;
+      const locals = await LA.localMusic.list();
+      $("tracks").innerHTML =
+        LA.BUILTIN_MUSIC.map((t) => `<label class="track"><input type="checkbox" data-b="${t.id}" ${m.builtin.includes(t.id) ? "checked" : ""}><span class="t">${esc(t.title)}</span><small>기본 제공</small>
+          <button class="icon-btn" data-preview="${esc(LA.BASE + t.src)}" aria-label="미리 듣기">${icon("play")}</button></label>`).join("") +
+        m.urls.map((u, k) => `<div class="track"><span class="t">${esc(u.title || u.src)}</span><small>인터넷 주소</small>
+          <button class="icon-btn" data-preview="${esc(u.src)}" aria-label="미리 듣기">${icon("play")}</button><button class="icon-btn" data-rmurl="${k}" aria-label="삭제">${icon("trash")}</button></div>`).join("") +
+        locals.map((l) => `<div class="track"><span class="t">${esc(l.title)}</span><small>내 기기</small>
+          <button class="icon-btn" data-previewlocal="${l.id}" aria-label="미리 듣기">${icon("play")}</button><button class="icon-btn" data-rmlocal="${l.id}" aria-label="삭제">${icon("trash")}</button></div>`).join("");
+    }
+    const preview = new Audio();
+    $("tracks").addEventListener("click", async (ev) => {
+      const b = ev.target.closest("button"); if (!b) return;
+      ev.preventDefault();
+      if (b.dataset.preview || b.dataset.previewlocal) {
+        const src = b.dataset.preview || (await LA.localMusic.url(b.dataset.previewlocal));
+        if (!preview.paused && preview.dataset.src === src) { preview.pause(); return; }
+        preview.src = src; preview.dataset.src = src; preview.volume = prefs.get().music.volume; preview.play().catch(() => toast("재생할 수 없는 주소입니다"));
+      }
+      if (b.dataset.rmurl) { prefs.update((p) => p.music.urls.splice(+b.dataset.rmurl, 1)); drawMusic(); }
+      if (b.dataset.rmlocal) { await LA.localMusic.remove(b.dataset.rmlocal); drawMusic(); }
+    });
+    $("tracks").addEventListener("change", (ev) => {
+      const c = ev.target.closest("[data-b]"); if (!c) return;
+      prefs.update((p) => { const s = new Set(p.music.builtin); c.checked ? s.add(c.dataset.b) : s.delete(c.dataset.b); p.music.builtin = [...s]; });
+    });
+    $("addUrl").onclick = () => {
+      const src = $("musicUrl").value.trim();
+      if (!/^https?:\/\//.test(src)) { toast("http(s):// 로 시작하는 주소를 넣어 주세요"); return; }
+      prefs.update((p) => p.music.urls.push({ src, title: $("musicTitle").value.trim() }));
+      $("musicUrl").value = $("musicTitle").value = ""; drawMusic(); toast("음악을 추가했습니다");
+    };
+    $("musicFile").onchange = async (ev) => { for (const fl of ev.target.files) await LA.localMusic.add(fl); ev.target.value = ""; drawMusic(); toast("이 브라우저에 음악을 저장했습니다"); };
+    $("musicOn").onchange = () => prefs.update((p) => { p.music.enabled = $("musicOn").checked; });
+    $("vol").oninput = () => { prefs.update((p) => { p.music.volume = +$("vol").value; }); preview.volume = +$("vol").value; };
+    $("duck").onchange = () => prefs.update((p) => { p.music.duck = $("duck").checked; });
+    $("mshuffle").onchange = () => prefs.update((p) => { p.music.shuffle = $("mshuffle").checked; });
+
+    // ---------------- 액자 기본 설정 (frame.js 와 같은 저장소)
+    const FDEF = { mode: "fit", interval: 30, lower: "auto", docent: false, rate: 1, shuffle: false, clock: false };
+    function drawFrame() {
+      const s = Object.assign({}, FDEF, store.get("frame", {}));
+      document.querySelectorAll(".seg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(s[g.dataset.key]) === b.dataset.v))));
+      document.querySelectorAll("[data-fkey]").forEach((c) => (c.checked = !!s[c.dataset.fkey]));
+    }
+    document.querySelectorAll(".seg").forEach((g) => g.addEventListener("click", (ev) => {
+      const b = ev.target.closest("button"); if (!b) return;
+      const s = Object.assign({}, FDEF, store.get("frame", {})); s[g.dataset.key] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; store.set("frame", s); drawFrame();
+    }));
+    document.querySelectorAll("[data-fkey]").forEach((c) => c.addEventListener("change", () => { const s = Object.assign({}, FDEF, store.get("frame", {})); s[c.dataset.fkey] = c.checked; store.set("frame", s); }));
+
+    // ---------------- 즐겨찾기
+    function drawFavs() {
+      const fv = prefs.get().favorites;
+      $("favs").innerHTML = fv.length ? fv.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i)}"><div class="frame">${img(w.th, w.t)}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.a || "")}</p></a>`).join("")
+        : `<p class="empty" style="grid-column:1/-1">아직 즐겨찾기한 작품이 없습니다.</p>`;
+      $("playFav").hidden = !fv.length;
+    }
+
+    // ---------------- 백업
+    $("exportBtn").onclick = () => {
+      const data = prefs.exportData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `letsart-settings-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      toast("설정 파일을 내려받았습니다");
+    };
+    $("importFile").onchange = async (ev) => {
+      const fl = ev.target.files[0]; ev.target.value = "";
+      if (!fl) return;
+      try {
+        prefs.importData(JSON.parse(await fl.text()), $("mergeImport").checked ? "merge" : "replace");
+        drawAll(); toast("설정을 가져왔습니다");
+      } catch (e) { toast(e.message || "설정 파일을 읽지 못했습니다"); }
+    };
+    $("resetBtn").onclick = () => {
+      if ($("resetBtn").dataset.confirm !== "1") { $("resetBtn").dataset.confirm = "1"; $("resetBtn").lastChild.textContent = "한 번 더 누르면 초기화됩니다"; return; }
+      prefs.set({}); store.set("frame", {}); $("resetBtn").dataset.confirm = ""; $("resetBtn").lastChild.textContent = "모든 설정 초기화"; drawAll(); toast("초기화했습니다");
+    };
+
+    function drawAll() { drawPlaylists(); drawMusic(); drawFrame(); drawFavs(); }
+    drawAll();
+    LA.footer();
+    LA.registerSW();
+  })();
+  </script>
+</body>
+</html>
