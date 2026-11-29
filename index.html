@@ -11,6 +11,45 @@
   <title>렛츠아트 · 디지털 액자 미술관</title>
   <link rel="stylesheet" href="assets/app/app.css">
   <style>
+    /* Interactive Hero Canvas & Glass Controls */
+    #heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; opacity: 0.55; }
+    .hero-glass-actions { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
+    .hero-tool-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-tool-btn:hover {
+      background: rgba(37, 99, 235, 0.6);
+      border-color: rgba(147, 197, 253, 0.6);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    }
+    .hero-tool-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .hero-now {
+      background: rgba(12, 12, 14, 0.45);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-right: 3px solid #38bdf8;
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      transition: all 0.25s ease;
+    }
+    .hero-now:hover {
+      background: rgba(12, 12, 14, 0.65);
+      border-color: rgba(255, 255, 255, 0.3);
+      border-right-color: #60a5fa;
+      transform: translateX(-4px);
+    }
+
     .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #000; }
     .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease; }
     .hero-slide.on { opacity: 1; }
@@ -55,7 +94,8 @@
   </style>
 </head>
 <body>
-  <section class="hero" aria-label="오늘의 명작">
+    <section class="hero" aria-label="오늘의 명작">
+    <canvas id="heroCanvas"></canvas>
     <div id="heroSlides"></div>
     <div class="hero-copy">
       <p class="eyebrow">DIGITAL FRAME MUSEUM</p>
@@ -65,8 +105,20 @@
         <a class="btn btn-primary btn-lg" id="ctaFrame" href="frame.html"><span data-i="play"></span>액자 시작</a>
         <a class="btn btn-ghost btn-lg" id="ctaDocent" href="frame.html?docent=1"><span data-i="headphones"></span>도슨트와 함께 보기</a>
       </div>
+      <div class="hero-glass-actions">
+        <button class="hero-tool-btn" id="btnHeroRandom" onclick="window.shuffleHeroArtwork()" title="새로운 걸작 무작위 발견">
+          <svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20l17-17M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          <span>랜덤 걸작 발견</span>
+        </button>
+        <button class="hero-tool-btn" onclick="window.stepHero(-1)" title="이전 작품">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="hero-tool-btn" onclick="window.stepHero(1)" title="다음 작품">
+          <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
     </div>
-    <a class="hero-now" id="heroNow" href="#"><small>지금 보는 작품</small><strong></strong><span></span></a>
+<a class="hero-now" id="heroNow" href="#"><small>지금 보는 작품</small><strong></strong><span></span></a>
     <div class="hero-dots" id="heroDots" aria-hidden="true"></div>
   </section>
 
@@ -122,30 +174,128 @@
     const seasonal = m === 12 ? ["christmas", "winter", "night"] : m <= 2 ? ["winter", "night"] : m <= 5 ? ["spring", "flowers"] : m <= 8 ? ["summer", "sea"] : ["autumn", "landscape"];
     const rank = (id) => { const i = seasonal.indexOf(id); return i < 0 ? 99 : i; };
 
-    // 히어로: 한국어 해설이 있는 명작을 천천히 순환
+    // Fisher-Yates Array Shuffle
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Interactive Constellation Background on Hero Canvas
+    function initHeroCanvas() {
+      const cv = document.getElementById("heroCanvas");
+      if (!cv) return;
+      const ctx = cv.getContext("2d");
+      let w = cv.width = cv.parentElement.offsetWidth;
+      let h = cv.height = cv.parentElement.offsetHeight;
+      window.addEventListener("resize", () => {
+        w = cv.width = cv.parentElement.offsetWidth;
+        h = cv.height = cv.parentElement.offsetHeight;
+      });
+      const pts = Array.from({ length: 42 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 2 + 1
+      }));
+      let mouse = { x: -1000, y: -1000, radius: 140 };
+      cv.parentElement.addEventListener("mousemove", (e) => {
+        const r = cv.getBoundingClientRect();
+        mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+      });
+      cv.parentElement.addEventListener("mouseleave", () => { mouse.x = -1000; mouse.y = -1000; });
+      function step() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          const dx = mouse.x - p.x, dy = mouse.y - p.y;
+          const d = Math.sqrt(dx*dx + dy*dy);
+          if (d < mouse.radius) {
+            const f = (mouse.radius - d) / mouse.radius;
+            p.x += (dx / d) * f * 1.5; p.y += (dy / d) * f * 1.5;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(147, 197, 253, 0.65)";
+          ctx.fill();
+          for (let j = i + 1; j < pts.length; j++) {
+            const p2 = pts[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 110) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(147, 197, 253, ${(1 - dist/110) * 0.22})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(step);
+      }
+      step();
+    }
+    initHeroCanvas();
+
+    // 히어로: 접속할 때마다 다양한 명작을 랜덤하게 셔플하여 순환
     LA.list("special:highlights").then((hl) => {
-      const items = hl.items.filter((x) => x.s).slice(0, 8);
+      // 한국어 도슨트 해설이 있는 260여 점의 명작 원장 중 무작위 셔플
+      const eligible = hl.items.filter((x) => x.s);
+      let items = shuffle(eligible).slice(0, 12);
       const box = document.getElementById("heroSlides");
-      box.innerHTML = items.map((x, i) => `<div class="hero-slide${i === 0 ? " on" : ""}">${img(x.im, x.t + " — " + x.a, "", i === 0 ? 'fetchpriority="high"' : "")}</div>`).join("");
-      document.getElementById("heroDots").innerHTML = items.map((_, i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("");
       let k = 0;
+      let slideTimer = null;
+
+      function renderSlides() {
+        box.innerHTML = items.map((x, i) => `<div class="hero-slide${i === k ? " on" : ""}">${img(x.im, x.t + " — " + x.a, "", i === k ? 'fetchpriority="high"' : "")}</div>`).join("");
+        document.getElementById("heroDots").innerHTML = items.map((_, i) => `<i class="${i === k ? "on" : ""}"></i>`).join("");
+        paint();
+      }
+
       const now = document.getElementById("heroNow");
       const paint = () => {
         const x = items[k];
+        if (!x) return;
         now.querySelector("strong").textContent = x.t;
         now.querySelector("span").textContent = [x.a, x.y].filter(Boolean).join(", ");
         now.href = LA.workUrl(x.i, "special:highlights");
         document.getElementById("ctaFrame").href = LA.frameUrl({ list: "special:highlights", start: x.i });
         document.getElementById("ctaDocent").href = LA.frameUrl({ list: "special:highlights", start: x.i, docent: true });
       };
-      paint();
-      setInterval(() => {
+
+      function goTo(nextIndex) {
         const s = box.children, d = document.getElementById("heroDots").children;
-        s[k].classList.remove("on"); d[k].classList.remove("on");
-        k = (k + 1) % items.length;
-        s[k].classList.add("on"); d[k].classList.add("on");
+        if (s[k]) s[k].classList.remove("on");
+        if (d[k]) d[k].classList.remove("on");
+        k = (nextIndex + items.length) % items.length;
+        if (s[k]) s[k].classList.add("on");
+        if (d[k]) d[k].classList.add("on");
         paint();
-      }, 7000);
+      }
+
+      function resetInterval() {
+        if (slideTimer) clearInterval(slideTimer);
+        slideTimer = setInterval(() => goTo(k + 1), 7000);
+      }
+
+      window.stepHero = (dir) => {
+        goTo(k + dir);
+        resetInterval();
+      };
+
+      window.shuffleHeroArtwork = () => {
+        items = shuffle(eligible).slice(0, 12);
+        k = 0;
+        renderSlides();
+        resetInterval();
+      };
+
+      renderSlides();
+      resetInterval();
     });
 
     // 이어서 감상하기
