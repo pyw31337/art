@@ -632,8 +632,10 @@ def load_audio() -> dict[str, list[dict]]:
         for rec in cat_lib.read_jsonl(cat_lib.node_dir(node) / "audio.jsonl"):
             if rec.get("r2"):
                 out[rec["id"]].append(rec)
+    preferred = (cat_lib.load_json(ROOT / "config" / "voice.json", {}) or {}).get("node_provider", "chatterbox")
     for v in out.values():
-        v.sort(key=lambda r: r.get("at") or "", reverse=True)
+        # 같은 스크립트에 음성이 여럿이면: 맥에서 만든 자연스러운 음성(node_provider) 우선, 그다음 최신
+        v.sort(key=lambda r: (r.get("provider") == preferred, r.get("at") or ""), reverse=True)
     return out
 
 

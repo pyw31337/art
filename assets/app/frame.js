@@ -10,7 +10,7 @@
   });
 
   // ------------------------------------------------------------ 상태
-  const DEFAULTS = { mode: "fit", interval: 30, lower: "auto", docent: false, rate: 1, shuffle: false, clock: false };
+  const DEFAULTS = { mode: "fit", interval: 30, lower: "auto", docent: false, rate: 0.9, shuffle: false, clock: false };
   const S = Object.assign({}, DEFAULTS, store.get("frame", {}));
   if (qs("mode")) S.mode = qs("mode");
   if (qs("docent") === "1") S.docent = true;

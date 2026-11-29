@@ -1,6 +1,7 @@
 # 렛츠아트 설정 매뉴얼 (따라 하기)
 
-작업 순서: **① R2 키 교체 → ② GitHub Secrets 등록 → ③ 회사 맥미니 설치**. 집 아이맥은 ③을 `home-imac` 으로 똑같이 하면 됩니다.
+작업 순서: **① R2 키 교체 → ② GitHub Secrets 등록 → ③ 집 아이맥 설치**.
+> 2026-11-29 부터 수집은 **집 아이맥 한 대**가 전부 맡습니다 (`config/nodes.json`: home-imac 만 active). 회사 맥미니는 예전 수집기를 끄기만 하면 됩니다(3-1). 나중에 회사 맥미니도 함께 돌리려면 맨 아래 '두 대로 나눠 돌리기'를 보세요.
 소요 시간: ① 5분, ② 10분(선택 키 포함 20분), ③ 20~30분.
 
 ---
@@ -66,12 +67,12 @@ https://unsplash.com/developers → **Your apps → New Application** → 약관
 
 ---
 
-## ③ 회사 맥미니 설치
+## ③ 집 아이맥 설치 (회사 맥미니는 3-1 만)
 
 터미널(응용 프로그램 → 유틸리티 → 터미널)을 열고 한 단계씩 실행합니다. `$` 뒤 내용만 복사해 붙여 넣으세요.
 
-### 3-1. 기존 수집기 끄기
-새 구조는 기기별 기록 파일을 쓰는데, 예전 수집기는 공용 파일을 직접 고쳐 써서 함께 돌면 충돌합니다.
+### 3-1. (회사 맥미니에서) 기존 수집기 끄기
+새 구조는 기기별 기록 파일을 쓰는데, 예전 수집기는 공용 파일을 직접 고쳐 써서 함께 돌면 충돌합니다. **회사 맥미니에서** 아래를 실행해 끄고, 3-2 의 백업만 해 두세요. 백업 파일(`~/letsart_federated_backup.json`)은 USB·에어드롭 등으로 집 아이맥에 옮겨 3-5 에서 가져옵니다.
 ```bash
 $ pgrep -fl "harvester|vault_master|mass_vault"          # 돌고 있는 예전 수집기 확인
 $ pkill -f vault_master_harvester.py; pkill -f mass_vault_harvester.py; pkill -f harvester_watchdog.py
@@ -82,7 +83,8 @@ $ ls ~/Library/LaunchAgents | grep -i -E "letsart|harvest"
 - `crontab` 에 줄이 나오면: `EDITOR=nano crontab -e` → 그 줄 삭제 → `Ctrl+O`, `Enter`, `Ctrl+X`
 - LaunchAgents 에 파일이 나오면: `launchctl unload ~/Library/LaunchAgents/<그파일>.plist` 후 그 파일을 휴지통으로
 
-### 3-2. 맥미니에만 있는 수집분 백업 → 최신 코드 받기
+### 3-2. (회사 맥미니) 맥미니에만 있는 수집분 백업 / (집 아이맥) 최신 코드 받기
+집 아이맥에 저장소가 아직 없으면: `git clone https://github.com/pyw31337/art.git ~/Developer/art`
 ```bash
 $ cd ~/Developer/art
 $ git status                                              # 바뀐 파일 목록 확인
@@ -100,7 +102,7 @@ $ ls "/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/art"
 
 ### 3-4. 설치 (한 줄)
 ```bash
-$ bash scripts/node/install_launchd.sh office-macmini
+$ bash scripts/node/install_launchd.sh home-imac
 ```
 기기 이름 기록 → 전용 파이썬 환경(`~/.letsart/venv`) → 패키지 설치 → (macOS 26 이면) 애플 온디바이스 AI 도우미 빌드 → 키 파일 템플릿 → 2시간마다 자동 실행을 한 번에 합니다.
 
@@ -108,7 +110,7 @@ $ bash scripts/node/install_launchd.sh office-macmini
 ```bash
 $ python3 scripts/node/import_legacy.py ~/letsart_federated_backup.json
 ```
-git 에 없던 작품만 `data/catalog/office-macmini/works.jsonl` 로 옮깁니다. 확인이 끝나면 `git stash drop` 으로 치워 둔 변경을 지워도 됩니다.
+git 에 없던 작품만 `data/catalog/home-imac/works.jsonl` 로 옮깁니다 (집 아이맥에서 실행). 확인이 끝나면 `git stash drop` 으로 치워 둔 변경을 지워도 됩니다.
 
 ### 3-6. R2 키 넣기
 ```bash
@@ -138,16 +140,21 @@ $ ~/.letsart/venv/bin/python scripts/node/letsart_node.py run --limit 20 --audio
 $ tail -f ~/Library/Logs/letsart-node.log                                  # 자동 실행 로그 (Ctrl+C 로 나가기)
 ```
 
-### 3-10. (선택) 더 자연스러운 도슨트 — 로컬 AI·맥 음성
+### 3-10. 자연스러운 음성 (Chatterbox, 고르신 5번 목소리) 설치
+```bash
+$ bash scripts/node/install_voice.sh
+```
+약 5GB(패키지 2GB + 모델 3GB)를 받고, 끝에 이 맥의 실제 생성 속도와 발음 일치율을 보여줍니다. 이후 2시간마다 실행될 때 해설이 풍부한 작품부터 이 목소리로 만들고, 문장마다 음성 인식으로 다시 들어 보고 틀리면 다시 만듭니다 (끝내 부정확한 작품은 Microsoft 음성으로 대신). 잘못 읽는 이름은 `config/pronunciation.json` 에 추가하세요.
+
+### 3-11. (선택) 원고를 구어체로 — 로컬 AI
 - **애플 온디바이스 AI** (macOS 26 Tahoe, Apple Intelligence 켬): `xcode-select --install` 로 명령행 도구 설치 후 3-4 를 다시 실행하면 도우미가 빌드됩니다. 이후 실행마다 도슨트 원고를 구어체로 다듬습니다. 비용 0원.
 - **Ollama** (macOS 버전 무관): `brew install ollama && brew services start ollama && ollama pull gemma3:12b` — 메모리 16GB 미만이면 `gemma3:4b` 를 받고 `export LETSART_OLLAMA_MODEL=gemma3:4b`.
 - **맥 고품질 음성**: 시스템 설정 → 손쉬운 사용 → 읽기 및 말하기 → 시스템 음성 → 음성 관리 → 한국어 **Yuna(프리미엄)** 내려받기 → `config/voice.json` 의 `provider` 를 `macos` 로.
 
 ---
 
-## 집 아이맥 (나중에)
-1. ③을 그대로 하되 3-1·3-2·3-5 는 건너뛰고 3-4 에서 `home-imac` 으로 설치합니다.
-2. 회사 외장하드를 집 아이맥에 함께 연결하고 합칩니다:
+## 회사 외장하드 데이터를 집 외장하드로 합치기
+회사 외장하드를 집 아이맥에 함께 연결하고:
 ```bash
 $ python3 scripts/vault/merge_vault.py --src "/Volumes/<회사하드>/LETS_DATA_VAULT/services/art" \
                                        --dst "/Volumes/<집하드>/LETS_DATA_VAULT/services/art" --dry-run
@@ -163,3 +170,11 @@ $ python3 scripts/vault/merge_vault.py --src "…" --dst "…"
 | `R2 사용량을 아직 측정하지 않았습니다` | 3-9 `measure-r2` |
 | `git push 실패` | 3-8 토큰 |
 | 도슨트 구어체 단계가 '건너뜁니다' | 3-10 애플 AI 또는 Ollama 설치 여부 |
+
+## 두 대로 나눠 돌리기 (나중에 회사 맥미니도 켤 때)
+1. `config/nodes.json` 에서 `"shards": 2`, home-imac `"shard": 0`, office-macmini `"shard": 1, "active": true` 로 바꿔 커밋
+2. 회사 맥미니에서 3-4 를 `office-macmini` 로 설치
+작품 ID 기준으로 절반씩 맡고, 한쪽이 멈추면 다른 쪽이 2일 넘게 밀린 작업을 돕습니다.
+
+## 원격 연결(Claude 가 직접 설치해 주기)
+집 아이맥의 `Develop` 폴더가 Claude 원격 목록에는 보이지만 클라우드 세션에 연결할 수 없는 상태였습니다. 맥의 Claude 앱을 최신으로 업데이트하고, 앱의 설정 → Claude Code → Remote Control 에서 `~/Developer/art` 폴더를 추가하면 다음부터는 제가 직접 설치·점검을 실행할 수 있습니다 (실행 전마다 맥에서 승인을 묻습니다).

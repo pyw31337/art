@@ -1,10 +1,10 @@
 {
-  "_doc": "수집 노드 설정. 작품 ID 의 crc32 % shards 로 이미지 처리 담당을 나눈다. 노드 이름은 각 기기에서 LETSART_NODE 환경변수 또는 ~/.letsart_node 파일로 지정한다.",
-  "shards": 2,
+  "_doc": "수집 노드 설정. active 인 노드끼리 작품 ID 의 crc32 % shards 로 이미지 처리 담당을 나눈다. 지금은 집 아이맥 한 대가 전부 맡는다. 회사 맥미니를 다시 켜려면 office-macmini 의 active 를 true, shards 를 2, home-imac shard 0 / office-macmini shard 1 로 바꾼다. 노드 이름은 각 기기에서 ~/.letsart_node 파일로 지정한다.",
+  "shards": 1,
   "nodes": {
-    "office-macmini": { "label": "회사 맥미니 (M2)", "shard": 0, "materialize": true },
-    "home-imac": { "label": "집 아이맥 (M1)", "shard": 1, "materialize": true },
-    "ci": { "label": "GitHub Actions", "shard": null, "materialize": false }
+    "home-imac": { "label": "집 아이맥 (M1)", "shard": 0, "materialize": true, "active": true },
+    "office-macmini": { "label": "회사 맥미니 (M2) — 일시 중지", "shard": null, "materialize": true, "active": false },
+    "ci": { "label": "GitHub Actions", "shard": null, "materialize": false, "active": true }
   },
   "steal_after_days": 2
 }

@@ -1,9 +1,29 @@
 {
-  "_doc": "음성 도슨트 엔진·목소리. provider: edge(기본, 무료·키 불필요) | azure(공식 API, AZURE_SPEECH_KEY 필요) | macos(맥 내장 say, 완전 로컬). docs/VOICE_RESEARCH.md 참고",
+  "_doc": "음성 도슨트 엔진·목소리. provider: GitHub Actions 가 쓰는 엔진(edge, 무료·키 불필요). node_provider: 맥(집 아이맥)이 쓰는 엔진. chatterbox(로컬 신경망, 가장 자연스러움) 를 쓰려면 맥에서 bash scripts/node/install_voice.sh 를 한 번 실행. 같은 작품에 두 음성이 있으면 node_provider 음성을 우선 재생. docs/VOICE_RESEARCH.md 참고",
   "provider": "edge",
   "voices": {
-    "edge": { "ko": "ko-KR-SunHiNeural", "en": "en-US-AvaMultilingualNeural" },
-    "azure": { "ko": "ko-KR-SunHiNeural", "en": "en-US-AvaMultilingualNeural" },
-    "macos": { "ko": "Yuna (Premium)", "en": "Ava (Premium)" }
+    "edge": {
+      "ko": "ko-KR-SunHiNeural",
+      "en": "en-US-AvaMultilingualNeural"
+    },
+    "azure": {
+      "ko": "ko-KR-SunHiNeural",
+      "en": "en-US-AvaMultilingualNeural"
+    },
+    "macos": {
+      "ko": "Yuna (Premium)",
+      "en": "Ava (Premium)"
+    }
+  },
+  "node_provider": "chatterbox",
+  "chatterbox": {
+    "_doc": "ref: 참고 목소리 10초 녹음(wav) 경로. 비우면 기본 목소리(사용자가 고른 5번 샘플). min_score: 이 발음 일치율 이상이면 채택, floor_score: 최선이 이보다 낮으면 그 작품은 Microsoft 음성으로 대신",
+    "ref": null,
+    "exaggeration": 0.45,
+    "cfg_weight": 0.4,
+    "tries": 3,
+    "min_score": 0.9,
+    "floor_score": 0.7,
+    "asr_model": "small"
   }
 }
