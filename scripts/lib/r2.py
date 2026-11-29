@@ -35,6 +35,20 @@ def public_url(key: str) -> str:
     return f"{public_base()}/{key}"
 
 
+def normalize_endpoint(ep: str) -> str:
+    """흔한 입력 실수를 바로잡는다: 계정 ID 만 넣음, https:// 빠짐, 버킷 경로·슬래시가 붙음, 따옴표·공백."""
+    import re
+    ep = (ep or "").strip().strip('"').strip("'").strip()
+    if not ep:
+        return ""
+    if re.fullmatch(r"[0-9a-f]{32}", ep):
+        return f"https://{ep}.r2.cloudflarestorage.com"
+    if not ep.startswith(("http://", "https://")):
+        ep = "https://" + ep
+    m = re.match(r"(https?://[^/]+)", ep)  # https://<id>.r2.cloudflarestorage.com/letsart-masterpieces → 버킷 경로 제거
+    return m.group(1) if m else ep
+
+
 class R2:
     """boto3 기반 업로더. 자격 증명이 없으면 available=False 로 두고 호출부가 외장하드 저장만 하도록 한다."""
 
@@ -43,7 +57,12 @@ class R2:
         self.bucket = os.environ.get("R2_BUCKET", DEFAULT_BUCKET)
         self.client = None
         self.reason = ""
-        ep, ak, sk = (os.environ.get(k) for k in ("R2_ENDPOINT", "R2_ACCESS_KEY", "R2_SECRET_KEY"))
+        ep, ak, sk = ((os.environ.get(k) or "").strip() for k in ("R2_ENDPOINT", "R2_ACCESS_KEY", "R2_SECRET_KEY"))
+        ep = normalize_endpoint(ep)
+        if ep and "r2.cloudflarestorage.com" not in ep:
+            self.reason = ("R2_ENDPOINT 에 S3 API 주소가 아닌 값이 들어 있습니다 (예: 공개 주소 r2.dev). "
+                           "Cloudflare R2 → 버킷 → 설정의 'S3 API' 주소 https://<계정ID>.r2.cloudflarestorage.com 를 넣어 주세요.")
+            return
         if not (ep and ak and sk):
             self.reason = "R2 자격 증명 없음 (R2_ENDPOINT / R2_ACCESS_KEY / R2_SECRET_KEY)"
             return
@@ -53,8 +72,13 @@ class R2:
         except ImportError:
             self.reason = "boto3 미설치 (pip3 install boto3)"
             return
-        self.client = boto3.client("s3", endpoint_url=ep, aws_access_key_id=ak, aws_secret_access_key=sk,
-                                   region_name="auto", config=Config(retries={"max_attempts": 5, "mode": "standard"}))
+        try:
+            self.client = boto3.client("s3", endpoint_url=ep, aws_access_key_id=ak, aws_secret_access_key=sk,
+                                       region_name="auto", config=Config(retries={"max_attempts": 5, "mode": "standard"}))
+        except ValueError:
+            # 값 자체는 비밀이라 출력하지 않고 형식만 알려준다
+            self.reason = ("R2_ENDPOINT 형식이 올바르지 않습니다. 'https://<계정ID 32자리>.r2.cloudflarestorage.com' 형태여야 합니다 "
+                           f"(지금 값: {len(ep)}자, https:// 로 시작 {ep.startswith('https://')}, r2.cloudflarestorage.com 포함 {'r2.cloudflarestorage.com' in ep})")
 
     @property
     def available(self) -> bool:

@@ -95,7 +95,9 @@ jobs:
           else
             git commit -q -m "chore(ingest): daily open-access update"
             for i in 1 2 3 4; do
-              git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q && break
+              # 생성 파일(data/v2, 통계)은 같은 시각에 다른 실행이 먼저 커밋할 수 있다 → 이번 실행 결과로 덮어쓴다
+              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q && break
+              git rebase --abort 2>/dev/null || true
               sleep $((i * 5))
             done
           fi
