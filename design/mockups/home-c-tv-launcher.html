@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>시안 C · TV 런처</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
+  <style>
+    /* 시안 C — TV/태블릿 런처: 리모컨(방향키)과 터치로 고르는 큰 타일. 텍스트 최소화, 포커스가 곧 미리보기. */
+    :root { --bg: #050506; --fg: #f5f3ef; --muted: #9d9890; --accent: #2563eb; --serif: "Noto Serif KR", serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--fg); font-family: "Pretendard Variable", Pretendard, sans-serif; overflow-x: hidden; }
+    .app { display: grid; grid-template-columns: 88px minmax(0, 1fr); min-height: 100vh; }
+    main { min-width: 0; }
+    .rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 0; border-right: 1px solid rgba(255,255,255,.06); }
+    .rail .logo { font-family: var(--serif); font-size: 20px; margin-bottom: 24px; }
+    .rail button { width: 60px; height: 60px; border-radius: 16px; border: 0; background: none; color: var(--muted); font: 600 11px/1.2 inherit; display: grid; place-items: center; gap: 2px; cursor: pointer; }
+    .rail button svg { width: 24px; height: 24px; }
+    .rail button.on, .rail button:focus { background: rgba(255,255,255,.1); color: var(--fg); outline: none; }
+    .stage { position: relative; height: 58vh; min-height: 380px; overflow: hidden; }
+    .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s; }
+    .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,5,6,.92) 0%, rgba(5,5,6,.2) 55%, transparent), linear-gradient(0deg, var(--bg), transparent 40%); }
+    .stage .info { position: absolute; z-index: 2; left: 48px; bottom: 48px; max-width: 560px; }
+    .stage .info small { color: var(--muted); letter-spacing: .14em; font-weight: 700; font-size: 12px; }
+    .stage .info h1 { font-family: var(--serif); font-size: clamp(32px, 4vw, 52px); line-height: 1.15; margin: 10px 0 8px; }
+    .stage .info p { color: #d6d2cb; font-size: 17px; }
+    .stage .keys { display: flex; gap: 10px; margin-top: 22px; }
+    .stage .keys span { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 12px; background: rgba(255,255,255,.12); font-weight: 700; }
+    .stage .keys span.primary { background: var(--fg); color: #000; }
+    .rows { padding: 0 48px 64px; margin-top: -24px; position: relative; z-index: 3; }
+    .rowt { font-size: 20px; font-weight: 800; margin: 28px 0 14px; }
+    .tiles { display: flex; gap: 18px; overflow-x: auto; padding: 10px 4px 14px; scrollbar-width: none; }
+    .tile { flex: none; width: 300px; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; position: relative; background: #151517; border: 0; cursor: pointer; color: inherit; text-align: left; transition: transform .2s, box-shadow .2s; }
+    .tile img { width: 100%; height: 100%; object-fit: cover; }
+    .tile span { position: absolute; left: 14px; bottom: 12px; font-weight: 800; font-size: 18px; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+    .tile span small { display: block; font-weight: 600; font-size: 13px; color: #d8d4cd; }
+    .tile:focus { outline: none; transform: scale(1.07); box-shadow: 0 0 0 4px var(--fg), 0 20px 40px rgba(0,0,0,.6); z-index: 2; }
+    .tile.round { width: 160px; aspect-ratio: 1; border-radius: 999px; }
+    .tile.round span { left: 0; right: 0; bottom: -30px; text-align: center; font-size: 14px; }
+    .tiles.artists { padding-bottom: 40px; }
+    .hint { position: fixed; right: 24px; bottom: 20px; color: var(--muted); font-size: 13px; background: rgba(0,0,0,.6); padding: 8px 14px; border-radius: 999px; }
+    @media (max-width: 700px) { .app { grid-template-columns: minmax(0, 1fr); } .rail { display: none; } .stage .info { left: 20px; right: 20px; } .rows { padding: 0 16px 64px; } .tile { width: 72vw; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <nav class="rail" aria-label="메뉴">
+      <div class="logo">L·A</div>
+      <button class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 11 9-7 9 7v9H3z"/></svg>홈</button>
+      <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-5 9 5M5 10v8M12 10v8M19 10v8M3 21h18"/></svg>미술관</button>
+      <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.4 5.6L20 9.3l-4.3 3.9 1.2 5.8L12 16.1 7.1 19l1.2-5.8L4 9.3l5.6-.7z"/></svg>주제</button>
+      <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>작가</button>
+      <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>검색</button>
+    </nav>
+    <main>
+      <section class="stage"><img id="bg" alt=""><div class="info"><small id="kind">지금 재생 준비</small><h1 id="t"></h1><p id="s"></p>
+        <div class="keys"><span class="primary">▶ 확인 버튼으로 재생</span><span>🎧 도슨트</span></div></div></section>
+      <div class="rows" id="rows"></div>
+    </main>
+  </div>
+  <p class="hint">← → ↑ ↓ 로 이동 · 확인(Enter)으로 액자 재생</p>
+  <script src="../../assets/app/core.js"></script>
+  <script>
+  (async function () {
+    const { esc, fmt } = LA;
+    const f = await LA.facets();
+    const m = new Date().getMonth() + 1;
+    const first = m === 12 ? ["christmas", "winter", "night"] : ["spring", "summer", "autumn", "winter"];
+    const themes = [...f.themes].sort((a, b) => (first.includes(b.id) - first.includes(a.id)));
+    const row = (title, items, cls) => `<p class="rowt">${title}</p><div class="tiles ${cls || ""}">${items.join("")}</div>`;
+    const tile = (ref, name, sub, img, kind, round) =>
+      `<button class="tile ${round ? "round" : ""}" data-ref="${esc(ref)}" data-name="${esc(name)}" data-sub="${esc(sub)}" data-img="${esc(img)}" data-kind="${esc(kind)}"><img src="${esc(img)}" alt="" referrerpolicy="no-referrer" loading="lazy"><span>${esc(name)}<small>${esc(sub)}</small></span></button>`;
+    document.getElementById("rows").innerHTML =
+      row("이번 달 추천 테마", themes.slice(0, 8).map((t) => tile("theme:" + t.id, t.name, fmt(t.count) + "점", t.cover, "THEME"))) +
+      row("미술관", f.museums.filter((x) => x.count > 2).map((x) => tile("museum:" + x.id, x.name, fmt(x.count) + "점", x.cover, "MUSEUM"))) +
+      row("작가", f.artists.slice(0, 14).map((a) => tile("artist:" + a.id, a.name, "", a.avatar || a.thumb, "ARTIST", true)), "artists");
+    const preview = (el) => {
+      document.getElementById("bg").src = el.dataset.img;
+      document.getElementById("t").textContent = el.dataset.name;
+      document.getElementById("s").textContent = el.dataset.sub;
+      document.getElementById("kind").textContent = el.dataset.kind;
+    };
+    const tiles = [...document.querySelectorAll(".tile")];
+    tiles.forEach((t) => {
+      t.addEventListener("focus", () => preview(t));
+      t.addEventListener("mouseenter", () => t.focus());
+      t.addEventListener("click", () => (location.href = "../../frame.html?list=" + encodeURIComponent(t.dataset.ref)));
+    });
+    // 방향키 내비게이션 (TV 리모컨)
+    addEventListener("keydown", (e) => {
+      const cur = document.activeElement.closest(".tile"); if (!cur) return;
+      const rowEls = [...document.querySelectorAll(".tiles")];
+      const r = rowEls.indexOf(cur.parentElement), i = [...cur.parentElement.children].indexOf(cur);
+      let next = null;
+      if (e.key === "ArrowRight") next = cur.nextElementSibling;
+      if (e.key === "ArrowLeft") next = cur.previousElementSibling;
+      if (e.key === "ArrowDown" && rowEls[r + 1]) next = rowEls[r + 1].children[Math.min(i, rowEls[r + 1].children.length - 1)];
+      if (e.key === "ArrowUp" && rowEls[r - 1]) next = rowEls[r - 1].children[Math.min(i, rowEls[r - 1].children.length - 1)];
+      if (next) { e.preventDefault(); next.focus(); next.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); }
+    });
+    tiles[0].focus({ preventScroll: true });
+    preview(tiles[0]);
+  })();
+  </script>
+</body>
+</html>

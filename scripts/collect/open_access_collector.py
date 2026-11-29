@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""
+렛츠아트 오픈액세스 작품 수집기 (CI 전용, 외장하드 불필요)
+
+- 대상: 시카고 미술관(AIC, Public Domain), 클리블랜드 미술관(CMA, CC0), 메트로폴리탄(Met, Public Domain)
+- 회화 중심(디지털 액자용)으로 매일 소스별 일정량만 증분 수집한다 (RULE #76).
+- 소스별 커서를 data/state/collector_state.json 에 저장해 실패해도 다음 실행에서 이어서 수집한다.
+- 결과는 data/federated_open_masterpieces.json 에 누적되며, 이번 실행 결과(성공/실패/신규 건수)를
+  data/state/last_collect_run.json 에 실측값으로 남긴다 (RULE #75: 하드코딩 수치 금지).
+
+사용:
+    python3 scripts/collect/open_access_collector.py --per-source 150
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+STORE = ROOT / "data" / "federated_open_masterpieces.json"
+STATE = ROOT / "data" / "state" / "collector_state.json"
+RUN_LOG = ROOT / "data" / "state" / "last_collect_run.json"
+
+UA = "LetsArt-OpenAccessCollector/2.0 (+https://github.com/pyw31337/art)"
+
+MUSEUMS = {
+    "aic": ("시카고 미술관", "Art Institute of Chicago", "AIC Open Access IIIF"),
+    "cma": ("클리블랜드 미술관", "Cleveland Museum of Art", "Cleveland Museum Open Access"),
+    "met": ("메트로폴리탄 미술관", "The Metropolitan Museum of Art", "The Met Open Access"),
+}
+
+# Met 부서: 11 유럽회화, 1 미국관, 21 근현대, 6 아시아
+MET_DEPARTMENTS = [11, 1, 21, 6]
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def get_json(url: str, headers: dict | None = None, retries: int = 3, timeout: int = 30):
+    h = {"User-Agent": UA, "Accept": "application/json"}
+    if headers:
+        h.update(headers)
+    last = None
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception as e:  # noqa: BLE001 - 네트워크 오류는 재시도
+            last = e
+            time.sleep(2 ** attempt)
+    raise RuntimeError(f"GET 실패: {url} ({last})")
+
+
+def load(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def save(path: Path, data, indent=None):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def base_record(src: str, oid, **kw) -> dict:
+    kr, en, source = MUSEUMS[src]
+    rec = {
+        "id": f"{src}_{oid}",
+        "museum": f"{kr} ({en})",
+        "museum_en": en,
+        "museum_id": src,
+        "source": source,
+        "is_public_domain": True,
+        "harvested_at": now_iso(),
+    }
+    rec.update({k: v for k, v in kw.items() if v not in (None, "")})
+    return rec
+
+
+# ---------------------------------------------------------------- AIC
+def collect_aic(cursor: dict, budget: int, known: set) -> tuple[list, dict]:
+    page = int(cursor.get("page", 1))
+    out: list = []
+    fields = ",".join([
+        "id", "title", "artist_title", "artist_display", "date_display", "medium_display",
+        "dimensions", "image_id", "is_public_domain", "department_title", "artwork_type_title",
+        "classification_title", "style_title", "place_of_origin", "thumbnail",
+    ])
+    q = {
+        "limit": 100, "page": page, "fields": fields,
+        "query[bool][must][0][term][is_public_domain]": "true",
+        "query[bool][must][1][term][artwork_type_id]": "1",  # Painting
+        "query[bool][must][2][exists][field]": "image_id",
+    }
+    while len(out) < budget:
+        q["page"] = page
+        url = "https://api.artic.edu/api/v1/artworks/search?" + urllib.parse.urlencode(q)
+        data = get_json(url, {"AIC-User-Agent": UA})
+        rows = data.get("data") or []
+        if not rows:
+            page = 1  # 전체를 다 돌았으면 처음부터 (신규 공개분 재확인)
+            break
+        for a in rows:
+            if not a.get("image_id") or not a.get("is_public_domain"):
+                continue
+            rid = f"aic_{a['id']}"
+            if rid in known:
+                continue
+            iiif = f"https://www.artic.edu/iiif/2/{a['image_id']}"
+            th = a.get("thumbnail") or {}
+            out.append(base_record(
+                "aic", a["id"],
+                title=a.get("title"), title_en=a.get("title"),
+                artist=a.get("artist_title") or "작가 미상", artist_en=a.get("artist_title") or "Unknown",
+                artist_bio=(a.get("artist_display") or "").replace("\n", " "),
+                year=a.get("date_display"), medium=a.get("medium_display"), dimensions=a.get("dimensions"),
+                department=a.get("department_title"), classification=a.get("classification_title") or a.get("artwork_type_title"),
+                style=a.get("style_title"), culture=a.get("place_of_origin"),
+                remote_image_url=f"{iiif}/full/843,/0/default.jpg",  # AIC 공개 IIIF 최대 폭 (1686 요청은 843 으로 리다이렉트됨)
+                remote_thumb_url=f"{iiif}/full/400,/0/default.jpg",
+                width=th.get("width"), height=th.get("height"),
+                alt_text=th.get("alt_text"),
+                license="Public Domain (AIC)",
+                source_url=f"https://www.artic.edu/artworks/{a['id']}",
+            ))
+            known.add(rid)
+            if len(out) >= budget:
+                break
+        else:
+            page += 1  # 페이지를 끝까지 처리했을 때만 다음 페이지로 (중단 시 같은 페이지 재방문, 중복은 id로 걸러짐)
+        time.sleep(0.4)
+    return out, {"page": page}
+
+
+# ---------------------------------------------------------------- CMA
+def collect_cma(cursor: dict, budget: int, known: set) -> tuple[list, dict]:
+    skip = int(cursor.get("skip", 0))
+    out: list = []
+    while len(out) < budget:
+        q = {"skip": skip, "limit": 100, "type": "Painting", "cc0": 1, "has_image": 1}
+        data = get_json("https://openaccess-api.clevelandart.org/api/artworks/?" + urllib.parse.urlencode(q))
+        rows = data.get("data") or []
+        if not rows:
+            skip = 0
+            break
+        for a in rows:
+            skip += 1
+            rid = f"cma_{a['id']}"
+            imgs = a.get("images") or {}
+            web = (imgs.get("web") or {})
+            prt = (imgs.get("print") or {})
+            if rid in known or not web.get("url"):
+                continue
+            creators = a.get("creators") or []
+            cdesc = creators[0].get("description") if creators else ""
+            artist_en = cdesc.split(" (")[0] if cdesc else "Unknown"
+            out.append(base_record(
+                "cma", a["id"],
+                title=a.get("title"), title_en=a.get("title"),
+                artist=artist_en, artist_en=artist_en, artist_bio=cdesc,
+                year=a.get("creation_date"), medium=a.get("technique"), dimensions=a.get("measurements"),
+                department=a.get("department"), classification=a.get("type"), culture=", ".join(a.get("culture") or []),
+                remote_image_url=prt.get("url") or web.get("url"), remote_thumb_url=web.get("url"),
+                width=_int(prt.get("width") or web.get("width")), height=_int(prt.get("height") or web.get("height")),
+                description_en=_clean(a.get("wall_description") or a.get("description")),
+                fun_fact_en=_clean(a.get("fun_fact")),
+                license="CC0", source_url=a.get("url"),
+            ))
+            known.add(rid)
+            if len(out) >= budget:
+                break
+        time.sleep(0.4)
+    return out, {"skip": skip}
+
+
+# ---------------------------------------------------------------- Met
+def collect_met(cursor: dict, budget: int, known: set) -> tuple[list, dict]:
+    dept_idx = int(cursor.get("dept_idx", 0)) % len(MET_DEPARTMENTS)
+    offset = int(cursor.get("offset", 0))
+    out: list = []
+    calls = 0
+    max_calls = budget * 4  # 퍼블릭도메인/이미지 없는 객체를 걸러내므로 여유 있게
+    while len(out) < budget and calls < max_calls:
+        dept = MET_DEPARTMENTS[dept_idx]
+        q = {"hasImages": "true", "departmentId": dept, "q": "*", "offset": offset, "limit": 100}
+        data = get_json("https://collectionapi.metmuseum.org/public/collection/v1.1/search?" + urllib.parse.urlencode(q))
+        ids = data.get("objectIDs") or []
+        if not ids:
+            dept_idx = (dept_idx + 1) % len(MET_DEPARTMENTS)
+            offset = 0
+            if dept_idx == 0:
+                break
+            continue
+        for oid in ids:
+            offset += 1
+            rid = f"met_{oid}"
+            if rid in known:
+                continue
+            calls += 1
+            try:
+                o = get_json(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{oid}", retries=2)
+            except RuntimeError:
+                continue
+            time.sleep(0.06)  # Met 권장 80 req/s 보다 훨씬 낮게
+            cls = (o.get("classification") or "")
+            if not o.get("isPublicDomain") or not o.get("primaryImage"):
+                continue
+            if dept in (1, 6, 21) and "Painting" not in cls:
+                continue
+            out.append(base_record(
+                "met", oid,
+                title=o.get("title"), title_en=o.get("title"),
+                artist=o.get("artistDisplayName") or "작가 미상", artist_en=o.get("artistDisplayName") or "Unknown",
+                artist_bio=o.get("artistDisplayBio"),
+                year=o.get("objectDate"), medium=o.get("medium"), dimensions=o.get("dimensions"),
+                department=o.get("department"), classification=cls, culture=o.get("culture"),
+                remote_image_url=o.get("primaryImage"), remote_thumb_url=o.get("primaryImageSmall") or o.get("primaryImage"),
+                license="CC0", source_url=o.get("objectURL"),
+            ))
+            known.add(rid)
+            if len(out) >= budget or calls >= max_calls:
+                break
+    return out, {"dept_idx": dept_idx, "offset": offset}
+
+
+def _int(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _clean(s):
+    if not s:
+        return None
+    import re
+    return re.sub(r"<[^>]+>", "", str(s)).strip() or None
+
+
+COLLECTORS = {"aic": collect_aic, "cma": collect_cma, "met": collect_met}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--per-source", type=int, default=150, help="소스별 이번 실행 신규 수집 상한")
+    ap.add_argument("--sources", default="aic,cma,met")
+    args = ap.parse_args()
+
+    store = load(STORE, [])
+    known = {r["id"] for r in store}
+    state = load(STATE, {})
+    started = now_iso()
+    report = {"started_at": started, "sources": {}}
+
+    for src in [s.strip() for s in args.sources.split(",") if s.strip()]:
+        t0 = time.time()
+        try:
+            new, cursor = COLLECTORS[src](state.get(src, {}), args.per_source, known)
+            store.extend(new)
+            state[src] = {**cursor, "updated_at": now_iso()}
+            report["sources"][src] = {"status": "success", "new": len(new), "seconds": round(time.time() - t0, 1)}
+            print(f"[{src}] 신규 {len(new)}건 (커서 {cursor})")
+            # 소스마다 즉시 저장 → 중간 장애에도 진척 보존
+            save(STORE, store, indent=2)
+            save(STATE, state, indent=2)
+        except Exception as e:  # noqa: BLE001
+            report["sources"][src] = {"status": "failed", "new": 0, "error": str(e)[:300]}
+            print(f"[{src}] 실패: {e}", file=sys.stderr)
+
+    report["finished_at"] = now_iso()
+    report["total_new"] = sum(s["new"] for s in report["sources"].values())
+    report["store_total"] = len(store)
+    save(RUN_LOG, report, indent=2)
+    print(f"총 신규 {report['total_new']}건, 누적 {len(store)}건")
+    ok = any(s["status"] == "success" for s in report["sources"].values())
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

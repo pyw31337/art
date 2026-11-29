@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>시안 B · 갤러리 월</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+  <style>
+    /* 시안 B — 미술관 벽(Gallery Wall): 밝은 벽면 위에 '오늘의 한 점'을 액자처럼 걸고, 벽 캡션처럼 정보를 붙인다. */
+    :root { --wall: #ece6db; --wall-2: #e3dccf; --ink: #1d1b18; --muted: #6d675e; --line: rgba(29,27,24,.14); --accent: #2563eb; --serif: "Noto Serif KR", Georgia, serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--wall); color: var(--ink); font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 15px; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); }
+    header { display: flex; align-items: center; gap: 32px; height: 72px; }
+    header .logo { font-family: var(--serif); font-size: 22px; font-weight: 700; }
+    header nav { display: flex; gap: 24px; color: var(--muted); font-weight: 600; }
+    header .sp { flex: 1; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 700; }
+    .btn-dark { background: var(--ink); color: var(--wall); }
+    .btn-line { border: 1.5px solid var(--ink); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; padding: 48px 0 80px; }
+    .canvas { position: relative; display: grid; place-items: center; min-height: 64vh; }
+    .canvas::before { content: ""; position: absolute; inset: 6% 4%; background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.55), transparent 70%); }
+    .frame { position: relative; padding: 18px; background: #2b241c; box-shadow: 0 2px 0 #4a3e30 inset, 0 40px 80px -20px rgba(40,30,20,.45), 0 12px 24px rgba(40,30,20,.2); }
+    .frame .mat { background: #f7f4ee; padding: 28px; }
+    .frame img { display: block; max-height: 52vh; max-width: 100%; }
+    .caption { border-left: 2px solid var(--ink); padding-left: 24px; }
+    .caption .k { font-size: 12px; letter-spacing: .16em; color: var(--muted); font-weight: 700; }
+    .caption h1 { font-family: var(--serif); font-size: clamp(34px, 4vw, 54px); line-height: 1.2; margin: 12px 0 8px; }
+    .caption .by { font-size: 18px; }
+    .caption .meta { color: var(--muted); margin-top: 4px; }
+    .caption .story { margin-top: 20px; font-size: 16px; line-height: 1.8; color: #3a362f; max-width: 44ch; }
+    .caption .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+    .index { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; padding: 56px 0; border-top: 1px solid var(--line); }
+    .index h2 { font-family: var(--serif); font-size: 26px; margin-bottom: 6px; }
+    .index p.sub { color: var(--muted); margin-bottom: 18px; font-size: 14px; }
+    .index li { list-style: none; display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+    .index li span { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+    .index li:hover { color: var(--accent); }
+    .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; padding-bottom: 80px; }
+    .strip a img { width: 100%; aspect-ratio: 3/4; object-fit: cover; box-shadow: 0 14px 30px -12px rgba(40,30,20,.45); }
+    .strip a p { font-size: 13px; margin-top: 10px; font-weight: 600; }
+    .strip a small { color: var(--muted); }
+    .label { font-size: 12px; letter-spacing: .16em; color: var(--muted); font-weight: 700; margin-bottom: 18px; }
+    @media (max-width: 900px) { .hero, .index { grid-template-columns: 1fr; gap: 32px; } header nav { display: none; } .strip { grid-template-columns: repeat(3, 1fr); } .canvas { min-height: auto; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><a class="logo" href="#">Let's Art</a><nav><a>미술관</a><a>주제</a><a>작가</a></nav><div class="sp"></div><a class="btn btn-accent" id="topFrame" href="#">액자 시작</a></header>
+    <section class="hero">
+      <div class="canvas"><div class="frame"><div class="mat"><img id="art" alt=""></div></div></div>
+      <div class="caption">
+        <p class="k">TODAY'S PIECE · 오늘의 한 점</p>
+        <h1 id="t"></h1>
+        <p class="by" id="a"></p>
+        <p class="meta" id="m"></p>
+        <p class="story" id="s"></p>
+        <div class="cta">
+          <a class="btn btn-dark" id="play" href="#">▶ 액자로 걸기</a>
+          <a class="btn btn-line" id="docent" href="#">도슨트 듣기</a>
+        </div>
+      </div>
+    </section>
+    <section class="index">
+      <div><h2>미술관에서</h2><p class="sub">소장처별로 둘러보기</p><ul id="mus"></ul></div>
+      <div><h2>주제로</h2><p class="sub">계절, 분위기, 소재</p><ul id="thm"></ul></div>
+      <div><h2>작가와</h2><p class="sub">한 작가의 방에 머물기</p><ul id="art2"></ul></div>
+    </section>
+    <p class="label">이번 주 벽에 걸린 작품</p>
+    <section class="strip" id="strip"></section>
+  </div>
+  <script src="../../assets/app/core.js"></script>
+  <script>
+  (async function () {
+    const { esc, fmt } = LA;
+    const [hl, f] = await Promise.all([LA.list("special:highlights"), LA.facets()]);
+    const pick = hl.items.filter((x) => x.s)[new Date().getDate() % 10];
+    const d = await LA.work(pick.i);
+    document.getElementById("art").src = pick.im;
+    document.getElementById("t").textContent = pick.t;
+    document.getElementById("a").textContent = pick.a;
+    document.getElementById("m").textContent = [d.year, d.medium, d.museum_name].filter(Boolean).join(" · ");
+    document.getElementById("s").textContent = d.caption || "";
+    document.getElementById("play").href = "../../" + LA.frameUrl({ list: "special:highlights", start: pick.i }).replace(LA.BASE, "");
+    document.getElementById("docent").href = "../../" + LA.frameUrl({ list: "special:highlights", start: pick.i, docent: true }).replace(LA.BASE, "");
+    document.getElementById("topFrame").href = document.getElementById("play").href;
+    const li = (name, n) => `<li><a>${esc(name)}</a><span>${fmt(n)}</span></li>`;
+    document.getElementById("mus").innerHTML = f.museums.slice(0, 6).map((m) => li(m.name, m.count)).join("");
+    document.getElementById("thm").innerHTML = f.themes.slice(0, 6).map((t) => li(t.name, t.count)).join("");
+    document.getElementById("art2").innerHTML = f.artists.slice(0, 6).map((a) => li(a.name, a.count)).join("");
+    document.getElementById("strip").innerHTML = hl.items.filter((x) => x.s && x.i !== pick.i).slice(0, 6).map((x) => `<a><img src="${esc(x.th)}" alt="" referrerpolicy="no-referrer"><p>${esc(x.t)}</p><small>${esc(x.a)}</small></a>`).join("");
+  })();
+  </script>
+</body>
+</html>

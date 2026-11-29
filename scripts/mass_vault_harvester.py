@@ -75,7 +75,7 @@ DLQ_VAULT_FILE = os.path.join(VAULT_LOGS_DIR, "harvest_failed_dlq.json")
 
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-    'AIC-User-Agent': 'LetsArt/1.0 (pyw31337@gmail.com)'
+    'AIC-User-Agent': 'LetsArt/1.0 (+https://github.com/pyw31337/art)'
 }
 
 def update_heartbeat(status="RUNNING", current_item="", session_processed=0, session_errors=0, speed=0.0):

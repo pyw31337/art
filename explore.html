@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <title>탐색 · 렛츠아트</title>
+  <link rel="stylesheet" href="assets/app/app.css">
+  <style>
+    .page-head { padding: 40px 0 0; }
+    .page-head h1 { font-family: var(--font-serif); font-size: clamp(30px, 4vw, 44px); line-height: 1.2; }
+    .page-head p { color: var(--muted); margin-top: 6px; }
+    .tabs { margin-top: 28px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 24px 0; }
+    .field-search { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong); width: min(440px, 100%); }
+    .field-search input { flex: 1; background: none; border: 0; outline: none; color: var(--text); font: inherit; }
+    select.sort { height: 40px; padding: 0 12px; border-radius: 999px; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); font: inherit; font-size: 14px; }
+    .museum-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .museum-grid .card .media { aspect-ratio: 16/10; }
+    .museum-grid .desc { margin: 12px 16px 20px; color: var(--muted); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .theme-group + .theme-group { margin-top: 40px; }
+    .theme-group h3 { font-size: 15px; color: var(--muted); letter-spacing: .04em; margin-bottom: 14px; }
+    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .theme-grid .card-wrap { position: relative; }
+    .theme-grid .actions { display: flex; gap: 8px; margin-top: 10px; }
+    .artist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 18px; }
+    .artist-grid a { text-align: center; }
+    .artist-grid .ph { aspect-ratio: 1; border-radius: 999px; overflow: hidden; background: var(--surface-2); }
+    .artist-grid img { width: 100%; height: 100%; object-fit: cover; }
+    .artist-grid strong { display: block; margin-top: 10px; font-size: 15px; line-height: 1.35; }
+    .artist-grid span { display: block; color: var(--muted); font-size: 13px; }
+    .initials { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+    .initials button { min-width: 36px; height: 36px; border-radius: 8px; color: var(--muted); font-weight: 700; font-size: 14px; }
+    .initials button[aria-pressed="true"] { background: var(--text); color: #111; }
+    .empty { padding: 60px 0; text-align: center; color: var(--muted); }
+    .result-head { margin: 32px 0 16px; font-size: 18px; font-weight: 700; }
+    @media (max-width: 820px) { .museum-grid { grid-template-columns: 1fr; } .theme-grid { grid-template-columns: repeat(2, 1fr); } .artist-grid { grid-template-columns: repeat(3, 1fr); gap: 20px 12px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="page-head">
+      <h1>작품 탐색</h1>
+      <p>미술관, 주제, 작가를 골라 감상하거나 바로 액자로 재생하세요.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <a role="tab" href="?tab=museum" data-tab="museum">미술관</a>
+      <a role="tab" href="?tab=theme" data-tab="theme">주제</a>
+      <a role="tab" href="?tab=artist" data-tab="artist">작가</a>
+      <a role="tab" href="?tab=search" data-tab="search">검색</a>
+    </div>
+    <div id="view"></div>
+  </main>
+
+  <script src="assets/app/core.js"></script>
+  <script>
+  (async function () {
+    const { icon, esc, img, fmt, qs } = LA;
+    let tab = qs("tab") || (qs("q") ? "search" : "museum");
+    LA.header(tab === "search" ? "" : tab);
+    document.querySelectorAll("[data-tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === tab)));
+    const view = document.getElementById("view");
+    const f = await LA.facets();
+
+    const playBtns = (ref) => `<div class="actions">
+      <a class="btn btn-primary btn-sm" href="${LA.frameUrl({ list: ref })}">${icon("play")}액자</a>
+      <a class="btn btn-ghost btn-sm" href="${LA.frameUrl({ list: ref, docent: true })}">${icon("headphones")}도슨트</a></div>`;
+
+    if (tab === "museum") {
+      view.innerHTML = `<div class="toolbar"><p class="muted">각 미술관이 오픈액세스로 공개했거나 소장이 확인된 작품만 모았습니다.</p></div>
+        <div class="museum-grid">${f.museums.map((m) => `
+          <div class="card">
+            <a href="${LA.collectionUrl("museum", m.id)}">${img(m.cover, "", "media")}</a>
+            <div style="padding:16px 16px 0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+              <a href="${LA.collectionUrl("museum", m.id)}"><strong class="serif" style="font-size:20px">${esc(m.name)}</strong><br><span class="muted" style="font-size:13px">${esc(m.city || m.name_en)} · ${fmt(m.count)}점</span></a>
+              <a class="icon-btn" style="background:var(--accent)" href="${LA.frameUrl({ list: "museum:" + m.id })}" aria-label="${esc(m.name)} 액자 재생">${icon("play")}</a>
+            </div>
+            <p class="desc">${esc(m.desc || "")}</p>
+          </div>`).join("")}</div>`;
+    }
+
+    if (tab === "theme") {
+      const groups = [["season", "계절"], ["mood", "분위기"], ["subject", "소재"], ["culture", "문화권"]];
+      view.innerHTML = `<div style="height:28px"></div>` + groups.map(([g, label]) => {
+        const ts = f.themes.filter((t) => t.group === g);
+        if (!ts.length) return "";
+        return `<section class="theme-group"><h3>${label}</h3><div class="theme-grid">${ts.map((t) => `
+          <div class="card-wrap">
+            <a class="card" href="${LA.collectionUrl("theme", t.id)}">${img(t.thumb, "", "media")}<div class="scrim"></div>
+              <div class="label"><strong>${esc(t.name)}</strong><span>${esc(t.desc)} · ${fmt(t.count)}점</span></div></a>
+            ${playBtns("theme:" + t.id)}
+          </div>`).join("")}</div></section>`;
+      }).join("");
+    }
+
+    if (tab === "artist") {
+      const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+      const initial = (s) => {
+        const c = (s || "").charCodeAt(0);
+        if (c >= 0xac00 && c <= 0xd7a3) { const ch = CHO[Math.floor((c - 0xac00) / 588)]; return { "ㄲ": "ㄱ", "ㄸ": "ㄷ", "ㅃ": "ㅂ", "ㅆ": "ㅅ", "ㅉ": "ㅈ" }[ch] || ch; }
+        return (s || "#")[0].toUpperCase();
+      };
+      const keys = ["전체", ..."ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+      view.innerHTML = `
+        <div class="toolbar">
+          <label class="field-search">${icon("search")}<span class="sr-only">작가 이름</span><input id="aq" type="search" placeholder="작가 이름 (한글/영문)"></label>
+          <select class="sort" id="asort" aria-label="정렬"><option value="count">작품 많은 순</option><option value="name">이름순</option></select>
+        </div>
+        <div class="initials" id="ini">${keys.map((k, i) => `<button data-k="${k}" aria-pressed="${i === 0}">${k}</button>`).join("")}</div>
+        <div class="artist-grid" id="agrid"></div>`;
+      let key = "전체";
+      const draw = () => {
+        const q = document.getElementById("aq").value.trim().toLowerCase();
+        let list = f.artists.filter((a) => (!q || (a.name + " " + a.name_en).toLowerCase().includes(q)) && (key === "전체" || initial(a.name) === key || initial(a.name_en) === key));
+        if (document.getElementById("asort").value === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "ko"));
+        document.getElementById("agrid").innerHTML = list.length ? list.slice(0, 300).map((a) => `
+          <a href="${LA.collectionUrl("artist", a.id)}"><div class="ph">${img(a.avatar || a.thumb, "")}</div>
+          <strong>${esc(a.name)}</strong><span>${a.name_en ? esc(a.name_en) + " · " : ""}${fmt(a.count)}점</span></a>`).join("")
+          : `<p class="empty" style="grid-column:1/-1">조건에 맞는 작가가 없습니다.</p>`;
+      };
+      document.getElementById("aq").addEventListener("input", draw);
+      document.getElementById("asort").addEventListener("change", draw);
+      document.getElementById("ini").addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        key = b.dataset.k;
+        document.querySelectorAll("#ini button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        draw();
+      });
+      draw();
+    }
+
+    if (tab === "search") {
+      view.innerHTML = `
+        <form class="toolbar" id="sf"><label class="field-search">${icon("search")}<span class="sr-only">검색어</span><input id="sq" name="q" type="search" placeholder="작품명, 작가, 미술관" value="${esc(qs("q") || "")}" autofocus></label></form>
+        <div id="sres"></div>`;
+      const run = async () => {
+        const q = document.getElementById("sq").value.trim();
+        const u = new URL(location.href); u.searchParams.set("tab", "search"); q ? u.searchParams.set("q", q) : u.searchParams.delete("q"); history.replaceState(null, "", u);
+        const out = document.getElementById("sres");
+        if (!q) { out.innerHTML = `<p class="empty">찾고 싶은 작품이나 작가 이름을 입력하세요.</p>`; return; }
+        out.innerHTML = `<p class="empty">찾는 중…</p>`;
+        const ql = q.toLowerCase();
+        const artists = f.artists.filter((a) => (a.name + " " + a.name_en).toLowerCase().includes(ql)).slice(0, 12);
+        const museums = f.museums.filter((m) => (m.name + " " + m.name_en).toLowerCase().includes(ql));
+        const works = await LA.search(q, 200);
+        out.innerHTML =
+          (museums.length ? `<p class="result-head">미술관</p><div class="chips">${museums.map((m) => `<a class="chip" href="${LA.collectionUrl("museum", m.id)}">${esc(m.name)} <small>${fmt(m.count)}</small></a>`).join("")}</div>` : "") +
+          (artists.length ? `<p class="result-head">작가</p><div class="chips">${artists.map((a) => `<a class="chip" href="${LA.collectionUrl("artist", a.id)}">${esc(a.name)} <small>${fmt(a.count)}</small></a>`).join("")}</div>` : "") +
+          `<p class="result-head">작품 ${works.length >= 200 ? "200+" : works.length}점</p>` +
+          (works.length ? `<div class="grid">${works.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i)}"><div class="frame">${img(w.th, w.t)}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.a)}</p></a>`).join("")}</div>` : `<p class="empty">검색 결과가 없습니다.</p>`);
+      };
+      let t = null;
+      document.getElementById("sq").addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 250); });
+      document.getElementById("sf").addEventListener("submit", (e) => { e.preventDefault(); run(); });
+      run();
+    }
+
+    LA.footer();
+    LA.registerSW();
+  })();
+  </script>
+</body>
+</html>

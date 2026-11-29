@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <title>컬렉션 · 렛츠아트</title>
+  <link rel="stylesheet" href="assets/app/app.css">
+  <style>
+    .c-hero { position: relative; overflow: hidden; min-height: 420px; display: flex; align-items: flex-end; }
+    .c-hero .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55); }
+    .c-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 0%, rgba(12,12,13,.2) 60%, rgba(12,12,13,.4) 100%); }
+    .c-hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 120px; padding-bottom: 40px; }
+    .c-hero .kind { font-size: 13px; letter-spacing: .12em; color: rgba(255,255,255,.7); font-weight: 600; }
+    .c-hero h1 { font-family: var(--font-serif); font-size: clamp(32px, 5vw, 60px); line-height: 1.15; margin: 8px 0 6px; }
+    .c-hero .sub { color: rgba(255,255,255,.8); }
+    .c-hero .desc { max-width: 68ch; color: rgba(255,255,255,.85); margin-top: 14px; }
+    .c-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 32px 0 20px; flex-wrap: wrap; }
+    select.sort { height: 40px; padding: 0 12px; border-radius: 999px; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); font: inherit; font-size: 14px; }
+    .more-wrap { text-align: center; margin-top: 40px; }
+    .work-tile .badge { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <section class="c-hero" id="hero"><div class="wrap"><p class="kind" id="kind"></p><h1 id="title" class="skeleton" style="width:50%;height:1.2em;border-radius:8px"></h1><p class="sub" id="sub"></p><p class="desc" id="desc"></p><div class="c-actions" id="actions"></div></div></section>
+  <main class="wrap">
+    <div class="toolbar">
+      <p class="muted" id="count"></p>
+      <select class="sort" id="sort" aria-label="정렬">
+        <option value="default">추천순 (해설 있는 작품 먼저)</option>
+        <option value="old">오래된 순</option>
+        <option value="new">최근 순</option>
+        <option value="title">제목순</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more-wrap"><button class="btn btn-ghost" id="more" hidden>더 보기</button></div>
+  </main>
+  <script src="assets/app/core.js"></script>
+  <script>
+  (async function () {
+    const { icon, esc, img, fmt, qs } = LA;
+    const type = qs("type") || "theme", id = qs("id") || "";
+    const ref = `${type}:${id}`;
+    LA.header(type === "special" ? "home" : type, { list: ref });
+    const KIND = { museum: "MUSEUM · 미술관", theme: "THEME · 주제", artist: "ARTIST · 작가", special: "SELECTION" };
+    let data;
+    try { data = await LA.list(ref); } catch (e) {
+      document.getElementById("title").classList.remove("skeleton");
+      document.getElementById("title").textContent = "컬렉션을 찾을 수 없습니다";
+      document.getElementById("actions").innerHTML = `<a class="btn btn-ghost" href="explore.html">탐색으로 돌아가기</a>`;
+      return;
+    }
+    const meta = data.meta || {};
+    document.title = `${data.title} · 렛츠아트`;
+    const t = document.getElementById("title");
+    t.classList.remove("skeleton"); t.removeAttribute("style"); t.textContent = data.title;
+    document.getElementById("kind").textContent = KIND[type] || "";
+    const subParts = type === "artist" ? [meta.name_en, meta.life, meta.nation] : type === "museum" ? [meta.name_en, meta.city] : [meta.desc];
+    document.getElementById("sub").textContent = subParts.filter(Boolean).join(" · ");
+    document.getElementById("desc").textContent = meta.bio || (type === "museum" ? meta.desc : "") || "";
+    const cover = meta.cover || (data.items[0] && data.items[0].im);
+    if (cover) document.getElementById("hero").insertAdjacentHTML("afterbegin", img(cover, "", "bgimg", 'loading="eager"'));
+    document.getElementById("actions").innerHTML = `
+      <a class="btn btn-primary btn-lg" href="${LA.frameUrl({ list: ref })}">${icon("play")}액자로 재생</a>
+      <a class="btn btn-ghost btn-lg" href="${LA.frameUrl({ list: ref, docent: true })}">${icon("headphones")}도슨트와 함께</a>`;
+    document.getElementById("count").textContent = `작품 ${fmt(data.count)}점`;
+
+    const PAGE = 48;
+    let shown = 0, items = data.items.slice();
+    const grid = document.getElementById("grid"), more = document.getElementById("more");
+    const yr = (x) => { const m = String(x.y || "").match(/\d{3,4}/); return m ? +m[0] : null; };
+    function draw(reset) {
+      if (reset) { grid.innerHTML = ""; shown = 0; }
+      const chunk = items.slice(shown, shown + PAGE);
+      grid.insertAdjacentHTML("beforeend", chunk.map((w) => `
+        <a class="work-tile" href="${LA.workUrl(w.i, ref)}">
+          <div class="frame">${img(w.th, w.t)}</div>
+          <p class="t">${esc(w.t)}</p>
+          <p class="a">${esc(type === "artist" ? (w.y || "") + (w.m ? " · " + w.m : "") : w.a + (w.y ? ", " + w.y : ""))}</p>
+          ${w.s ? '<span class="badge docent">한국어 해설</span>' : ""}
+        </a>`).join(""));
+      shown += chunk.length;
+      more.hidden = shown >= items.length;
+      more.textContent = `더 보기 (${fmt(items.length - shown)}점 남음)`;
+    }
+    document.getElementById("sort").addEventListener("change", (e) => {
+      const v = e.target.value;
+      items = data.items.slice();
+      if (v === "old") items.sort((a, b) => (yr(a) ?? 1e4) - (yr(b) ?? 1e4));
+      if (v === "new") items.sort((a, b) => (yr(b) ?? -1) - (yr(a) ?? -1));
+      if (v === "title") items.sort((a, b) => a.t.localeCompare(b.t, "ko"));
+      draw(true);
+    });
+    more.addEventListener("click", () => draw(false));
+    // 스크롤 끝에 가까워지면 자동으로 더 불러오기
+    new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && !more.hidden && draw(false)), { rootMargin: "600px" }).observe(more);
+    draw(true);
+    LA.footer();
+    LA.registerSW();
+  })();
+  </script>
+</body>
+</html>

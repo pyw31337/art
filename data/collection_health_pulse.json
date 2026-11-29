@@ -1,18 +1,22 @@
 {
-  "version": "3.1.0",
-  "last_monitored_at": "2026-11-29T01:55:39.094473",
+  "version": "4.0.0",
+  "last_monitored_at": "2026-11-29T09:33:46+00:00",
+  "collector_sources_attempted": 3,
+  "collector_sources_succeeded": 3,
   "pipeline_health_score": 100.0,
-  "status": "MULTI_MUSEUM_GENUINE",
-  "is_genuine_data": true,
-  "rule74_enforced": true,
-  "rule74_standard_blobs": 165,
-  "total_artworks_indexed": 7978,
-  "r2_uploaded_highres_artworks": 0,
-  "active_museum_gateways": [
-    "국립중앙박물관 (NMK Korea)",
-    "The Metropolitan Museum of Art (Met)",
-    "Art Institute of Chicago (AIC)",
-    "Rijksmuseum Amsterdam",
-    "Musée du Louvre"
-  ]
+  "last_run_new_works": 120,
+  "total_artworks_indexed": 12198,
+  "by_source": {
+    "eco": 7865,
+    "curated": 34,
+    "cma": 1270,
+    "aic": 733,
+    "met": 2296
+  },
+  "by_rights": {
+    "unverified": 7865,
+    "curated": 34,
+    "cc0": 3566,
+    "pd": 733
+  }
 }
