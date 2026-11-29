@@ -20,7 +20,11 @@ def load(p: Path):
         return None
 
 
-run = load(ROOT / "data/state/last_collect_run.json") or {}
+import sys
+sys.path.insert(0, str(ROOT / "scripts"))
+from lib import catalog  # noqa: E402
+
+run = catalog.latest_collect_run()
 stats = load(ROOT / "data/v2/stats.json") or {}
 palettes = load(ROOT / "data/enrich/palettes.json") or {}
 now = datetime.now(timezone.utc)
@@ -49,7 +53,10 @@ payload = {
         "quality": {"status": "success" if stats else "not_started", "with_korean_docent": stats.get("with_korean_docent")},
         "publish": {"status": "success" if stats else "not_started", "artifact": bool(stats), "built_at": stats.get("built_at")},
     },
-    "counts": {"records": stats.get("works"), "increment": run.get("total_new"), "by_source": stats.get("by_source")},
+    "counts": {"records": stats.get("works"), "increment": run.get("total_new"), "by_source": stats.get("by_source"),
+               "images_on_r2": stats.get("images_on_r2"), "with_voice_audio": stats.get("with_voice_audio"),
+               "with_wikipedia": stats.get("with_wikipedia"), "with_videos": stats.get("with_videos")},
+    "collector_node": run.get("node"),
 }
 out = ROOT / "data/observability/latest.json"
 out.parent.mkdir(parents=True, exist_ok=True)

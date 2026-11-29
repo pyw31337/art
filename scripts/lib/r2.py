@@ -1,0 +1,93 @@
+"""
+Cloudflare R2 업로드 (S3 호환 API) + 무료 티어 예산 관리.
+
+자격 증명은 저장소에 두지 않는다. 다음 중 하나로 넣는다.
+  1) 환경변수 R2_ENDPOINT, R2_ACCESS_KEY, R2_SECRET_KEY (선택: R2_BUCKET, R2_PUBLIC_BASE)
+  2) ~/.letsart/r2.env 파일 (KEY=VALUE 줄)
+GitHub Actions 에서는 저장소 Secrets 로 같은 이름을 넣는다.
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+DEFAULT_BUCKET = "letsart-masterpieces"
+DEFAULT_PUBLIC = "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev"
+
+
+def _load_env_file():
+    p = Path.home() / ".letsart" / "r2.env"
+    if not p.exists():
+        return
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+def public_base() -> str:
+    _load_env_file()
+    return (os.environ.get("R2_PUBLIC_BASE") or DEFAULT_PUBLIC).rstrip("/")
+
+
+def public_url(key: str) -> str:
+    return f"{public_base()}/{key}"
+
+
+class R2:
+    """boto3 기반 업로더. 자격 증명이 없으면 available=False 로 두고 호출부가 외장하드 저장만 하도록 한다."""
+
+    def __init__(self):
+        _load_env_file()
+        self.bucket = os.environ.get("R2_BUCKET", DEFAULT_BUCKET)
+        self.client = None
+        self.reason = ""
+        ep, ak, sk = (os.environ.get(k) for k in ("R2_ENDPOINT", "R2_ACCESS_KEY", "R2_SECRET_KEY"))
+        if not (ep and ak and sk):
+            self.reason = "R2 자격 증명 없음 (R2_ENDPOINT / R2_ACCESS_KEY / R2_SECRET_KEY)"
+            return
+        try:
+            import boto3
+            from botocore.config import Config
+        except ImportError:
+            self.reason = "boto3 미설치 (pip3 install boto3)"
+            return
+        self.client = boto3.client("s3", endpoint_url=ep, aws_access_key_id=ak, aws_secret_access_key=sk,
+                                   region_name="auto", config=Config(retries={"max_attempts": 5, "mode": "standard"}))
+
+    @property
+    def available(self) -> bool:
+        return self.client is not None
+
+    def exists(self, key: str) -> bool:
+        from botocore.exceptions import ClientError
+        try:
+            self.client.head_object(Bucket=self.bucket, Key=key)  # Class B
+            return True
+        except ClientError:
+            return False
+
+    def put(self, key: str, data: bytes, content_type: str) -> bool:
+        """이미 있으면 올리지 않는다 (SHA-256 키라 내용이 같음). 실제로 올렸으면 True."""
+        if self.exists(key):
+            return False
+        self.client.put_object(Bucket=self.bucket, Key=key, Body=data, ContentType=content_type,
+                               CacheControl="public, max-age=31536000, immutable")  # Class A
+        return True
+
+    def measure(self, prefix: str = "") -> tuple[int, int]:
+        """버킷 전체(또는 prefix) 객체 수와 총 바이트. ListObjectsV2 는 1,000개당 Class A 1회."""
+        total = count = 0
+        token = None
+        while True:
+            kw = {"Bucket": self.bucket, "Prefix": prefix, "MaxKeys": 1000}
+            if token:
+                kw["ContinuationToken"] = token
+            r = self.client.list_objects_v2(**kw)
+            for o in r.get("Contents", []):
+                total += o["Size"]
+                count += 1
+            if not r.get("IsTruncated"):
+                return count, total
+            token = r["NextContinuationToken"]

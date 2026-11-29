@@ -1,0 +1,6 @@
+{
+  "_doc": "자동 수집이 안 되는 플랫폼(TikTok, Instagram, 네이버TV, 팟캐스트, 블로그 등)의 해설 콘텐츠를 직접 등록한다. work_id 또는 artist_id 중 하나 이상을 적는다. 작품 ID 는 사이트 작품 페이지 주소(w/<id>.html)에서 확인할 수 있다.",
+  "links": [
+    {"platform": "youtube", "url": "https://www.youtube.com/watch?v=6yFpYPz-G6Q", "title": "(그림의 해석) 빈센트 반 고흐 - 별이 빛나는 밤, 1889", "channel": "그림의 해석", "work_id": "art_starry_night"}
+  ]
+}

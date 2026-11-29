@@ -1,0 +1,201 @@
+"""
+렛츠아트 작품 카탈로그 (여러 수집 노드의 기록을 하나로 합치는 공용 모듈)
+
+저장 구조 (git 으로 공유, 노드마다 자기 폴더에만 쓴다 → 동시에 수집해도 충돌 없음)
+
+  data/federated_open_masterpieces.json     v1 시절 누적분 (읽기 전용 시드)
+  data/catalog/<node>/works.jsonl           노드가 발견한 작품 메타데이터 (한 줄에 한 작품, 추가 전용)
+  data/catalog/<node>/media.jsonl           노드가 내려받아 외장하드·R2 에 저장한 이미지 기록
+  data/state/<node>/collector_state.json    노드별 수집 커서
+  data/state/<node>/last_collect_run.json   노드별 마지막 실행 결과
+
+중복 방지
+  1) 작품 ID 는 '<소스>_<미술관 객체ID>' (예: met_436535) 로 전 세계 유일. 누가 수집해도 같은 ID.
+  2) 이미지는 파일 내용의 SHA-256 으로 이름을 붙인다 (att/v1/blobs/<sha256>.webp). 같은 파일은 한 번만 저장.
+  3) 이미지 처리 담당은 crc32(작품 ID) % shards 로 노드에 나눈다. 남는 여력은 다른 노드의 밀린 작업을 돕는다.
+"""
+from __future__ import annotations
+
+import json
+import os
+import zlib
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data"
+CATALOG = DATA / "catalog"
+STATE = DATA / "state"
+SEED = DATA / "federated_open_masterpieces.json"
+CONFIG = ROOT / "config"
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def load_json(path: Path, default=None):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def save_json(path: Path, data, indent=2):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def read_jsonl(path: Path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    try:
+                        yield json.loads(line)
+                    except json.JSONDecodeError:
+                        continue  # 쓰다 끊긴 마지막 줄 등은 건너뜀
+    except OSError:
+        return
+
+
+def append_jsonl(path: Path, rows):
+    rows = list(rows)
+    if not rows:
+        return
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
+# ------------------------------------------------------------------ 노드
+def nodes_config() -> dict:
+    return load_json(CONFIG / "nodes.json", {"shards": 1, "nodes": {}}) or {"shards": 1, "nodes": {}}
+
+
+def current_node(explicit: str | None = None) -> str:
+    """노드 이름: 인자 > LETSART_NODE > ~/.letsart_node > (GitHub Actions 면 ci)."""
+    if explicit:
+        return explicit
+    if os.environ.get("LETSART_NODE"):
+        return os.environ["LETSART_NODE"].strip()
+    p = Path.home() / ".letsart_node"
+    if p.exists():
+        name = p.read_text(encoding="utf-8").strip()
+        if name:
+            return name
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        return "ci"
+    raise SystemExit(
+        "노드 이름이 없습니다. 이 기기에서 한 번만 실행하세요:\n"
+        "  echo office-macmini > ~/.letsart_node   (회사 맥미니)\n"
+        "  echo home-imac > ~/.letsart_node        (집 아이맥)\n"
+        "노드 목록은 config/nodes.json 에 있습니다."
+    )
+
+
+def shard_of(work_id: str, shards: int) -> int:
+    return zlib.crc32(work_id.encode("utf-8")) % max(1, shards)
+
+
+def node_dir(node: str) -> Path:
+    return CATALOG / node
+
+
+def state_dir(node: str) -> Path:
+    return STATE / node
+
+
+def all_nodes_on_disk() -> list[str]:
+    if not CATALOG.exists():
+        return []
+    return sorted(p.name for p in CATALOG.iterdir() if p.is_dir())
+
+
+# ------------------------------------------------------------------ 카탈로그 합치기
+def load_catalog() -> dict[str, dict]:
+    """시드 + 모든 노드의 works.jsonl 을 작품 ID 기준으로 합친다.
+    같은 ID 가 여러 번 나오면 먼저 들어온 값을 유지하고, 비어 있는 필드만 나중 값으로 채운다."""
+    out: dict[str, dict] = {}
+
+    def merge(rec: dict):
+        wid = rec.get("id")
+        if not wid:
+            return
+        cur = out.get(wid)
+        if cur is None:
+            out[wid] = dict(rec)
+            return
+        for k, v in rec.items():
+            if v not in (None, "", []) and cur.get(k) in (None, "", []):
+                cur[k] = v
+
+    for rec in load_json(SEED, []) or []:
+        merge(rec)
+    for node in all_nodes_on_disk():
+        for rec in read_jsonl(node_dir(node) / "works.jsonl"):
+            merge(rec)
+    return out
+
+
+def load_media() -> dict[str, dict]:
+    """모든 노드의 media.jsonl 을 합친다. 작품당 하나: R2 에 올라간 기록 > 외장하드에만 있는 기록, 같은 조건이면 먼저 기록된 것."""
+    out: dict[str, dict] = {}
+    rows = []
+    for node in all_nodes_on_disk():
+        for rec in read_jsonl(node_dir(node) / "media.jsonl"):
+            rec.setdefault("node", node)
+            rows.append(rec)
+    rows.sort(key=lambda r: r.get("at") or "")
+    for rec in rows:
+        wid = rec.get("id")
+        if not wid or not rec.get("sha256"):
+            continue
+        cur = out.get(wid)
+        if cur is None or (rec.get("r2") and not cur.get("r2")):
+            out[wid] = rec
+    return out
+
+
+def r2_bytes_by_ledgers() -> tuple[int, int]:
+    """원장 기준으로 R2 에 올린 총 바이트와 이번 달 업로드(Class A) 건수. 같은 sha 는 한 번만 센다."""
+    seen: set[str] = set()
+    total = 0
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    month_ops = 0
+    for node in all_nodes_on_disk():
+        for rec in read_jsonl(node_dir(node) / "media.jsonl"):
+            if not rec.get("r2"):
+                continue
+            for sha_key, size_key in (("sha256", "bytes"), ("thumb_sha256", "thumb_bytes")):
+                sha = rec.get(sha_key)
+                if sha and sha not in seen:
+                    seen.add(sha)
+                    total += int(rec.get(size_key) or 0)
+            if (rec.get("at") or "").startswith(month):
+                month_ops += int(rec.get("uploads") or 0)
+    return total, month_ops
+
+
+def latest_collect_run() -> dict:
+    """모든 노드 중 가장 최근 수집 실행 결과."""
+    best = {}
+    for p in STATE.glob("*/last_collect_run.json"):
+        r = load_json(p, {}) or {}
+        if (r.get("finished_at") or "") > (best.get("finished_at") or ""):
+            best = {**r, "node": p.parent.name}
+    return best
+
+
+def slug(s: str) -> str:
+    import re
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode()
+    s = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    return s[:60]

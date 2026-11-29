@@ -8,3 +8,6 @@ v2 구조 개편(2026-11) 이전에 쓰던 일회성 스크립트 보관소입�
 - `build_museum_collections.py`, `research_museum_mapping.py`: 작가 이름으로 작품을 미술관에 끼워 넣던 매핑 (실제 소장처 아님)
 
 현재 파이프라인은 `scripts/collect/`, `scripts/enrich/`, `scripts/build_site_data.py` 를 사용합니다.
+- `mass_vault_harvester.py`, `vault_master_harvester.py`, `harvester_watchdog.py`: v1 맥미니 수집기. `data/federated_open_masterpieces.json` 을 직접 고쳐 써서
+  GitHub Actions·다른 기기와 동시에 돌리면 충돌했다. → `scripts/node/letsart_node.py` 로 대체 (노드별 원장, 외장하드 + R2).
+  v1 이 외장하드에 저장한 원화(`blobs/<sha256>.webp`)는 새 노드 에이전트가 그대로 재사용한다.

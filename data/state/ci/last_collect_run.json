@@ -1,0 +1,19 @@
+{
+  "node": "ci",
+  "started_at": "2026-11-29T09:48:55+00:00",
+  "sources": {
+    "aic": {
+      "status": "success",
+      "new": 5,
+      "seconds": 1.0
+    },
+    "cma": {
+      "status": "success",
+      "new": 5,
+      "seconds": 1.8
+    }
+  },
+  "finished_at": "2026-11-29T09:48:58+00:00",
+  "total_new": 10,
+  "catalog_total": 4309
+}

@@ -1,6 +1,12 @@
 name: Daily Open Access Ingest
 
-# 매일 06:00 KST: 오픈액세스 신규 작품 수집 → 사이트 데이터 빌드 → 팔레트 추출 → 실측 기록 → 커밋
+# 매일 06:00 KST (노드 이름: ci)
+#  1) 오픈액세스 신규 작품 발견 → data/catalog/ci/works.jsonl
+#  2) 위키데이터·위키백과 해설 보강, 유튜브 해설 채널 새 영상 수집
+#  3) 사이트 데이터·작품별 페이지 빌드 → 팔레트 추출
+#  4) (R2 Secrets 가 있으면) 신경망 음성 도슨트 생성·업로드
+#  5) 실측 기록 → 커밋
+# 이미지 원화 저장·업로드는 외장하드가 있는 맥(회사 맥미니/집 아이맥)의 노드 에이전트가 맡는다.
 on:
   schedule:
     - cron: '0 21 * * *'
@@ -9,6 +15,9 @@ on:
       per_source:
         description: '소스별 신규 수집 상한'
         default: '150'
+      audio:
+        description: '이번 실행에서 만들 음성 도슨트 수'
+        default: '60'
 
 permissions:
   contents: write
@@ -17,10 +26,17 @@ concurrency:
   group: daily-ingest
   cancel-in-progress: false
 
+env:
+  LETSART_NODE: ci
+  R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+  R2_ACCESS_KEY: ${{ secrets.R2_ACCESS_KEY }}
+  R2_SECRET_KEY: ${{ secrets.R2_SECRET_KEY }}
+  YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+
 jobs:
   ingest:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -28,35 +44,52 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Pillow (palette extraction)
-        run: pip install --quiet Pillow==11.0.0
+      - name: Install dependencies
+        run: pip install --quiet Pillow==11.0.0 boto3==1.35.99 edge-tts==7.0.2
 
-      - name: Collect new open-access works (Met / CMA / AIC)
-        # 일부 소스가 실패해도 수집된 결과와 커서는 저장되고 다음 단계로 진행
+      - name: Discover new open-access works
         continue-on-error: true
         run: python scripts/collect/open_access_collector.py --per-source "${{ github.event.inputs.per_source || '150' }}"
 
-      - name: Build site data (data/v2)
+      - name: Collect commentary videos (YouTube)
+        continue-on-error: true
+        run: python scripts/media/collect_youtube.py
+
+      - name: Build site data (1st pass)
         run: python scripts/build_site_data.py
+
+      - name: Enrich with Wikidata / Wikipedia
+        continue-on-error: true
+        run: python scripts/enrich/wiki_enrich.py --works 1500 --titled 400 --artists 200
 
       - name: Extract real palettes (incremental)
         continue-on-error: true
         run: python scripts/enrich/extract_palettes.py --budget 400
 
-      - name: Rebuild with palettes & record observability
+      - name: Build site data (2nd pass, with enrichment)
+        run: python scripts/build_site_data.py
+
+      - name: Generate neural voice docent (needs R2 secrets)
+        if: env.R2_ACCESS_KEY != ''
+        continue-on-error: true
         run: |
+          python scripts/enrich/generate_docent_audio.py --limit "${{ github.event.inputs.audio || '60' }}"
           python scripts/build_site_data.py
-          python scripts/record_observability.py
+
+      - name: Record observability
+        run: python scripts/record_observability.py
 
       - name: Commit and push
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
-          git add data/
+          git add data/ w/ sitemap.xml
           if git diff --staged --quiet; then
             echo "변경 없음"
           else
-            git commit -m "chore(ingest): daily open-access update [skip ci]"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push
+            git commit -q -m "chore(ingest): daily open-access update"
+            for i in 1 2 3 4; do
+              git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q && break
+              sleep $((i * 5))
+            done
           fi

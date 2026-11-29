@@ -1,0 +1,46 @@
+name: Rebuild site after node upload
+
+# 회사 맥미니·집 아이맥 노드가 원장(data/catalog/<node>/)을 푸시하면 바로 사이트 데이터를 다시 빌드해서
+# R2 에 올라간 고화질 이미지·음성 도슨트가 다음 날을 기다리지 않고 반영되게 한다.
+# (GITHUB_TOKEN 으로 만든 커밋은 워크플로를 다시 깨우지 않으므로 반복 실행되지 않는다. [skip ci] 를 쓰면 GitHub Pages 배포까지 건너뛸 수 있어 쓰지 않는다)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/catalog/**'
+      - 'data/media/manual_links.json'
+      - 'data/media/channels.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-ingest
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build site data
+        run: |
+          python scripts/build_site_data.py
+          python scripts/record_observability.py
+      - name: Commit and push
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add data/ w/ sitemap.xml
+          if ! git diff --staged --quiet; then
+            git commit -q -m "chore(build): rebuild after node upload"
+            for i in 1 2 3 4; do
+              git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q && break
+              sleep $((i * 5))
+            done
+          fi

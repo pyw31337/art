@@ -4,12 +4,15 @@
 
 - 대상: 시카고 미술관(AIC, Public Domain), 클리블랜드 미술관(CMA, CC0), 메트로폴리탄(Met, Public Domain)
 - 회화 중심(디지털 액자용)으로 매일 소스별 일정량만 증분 수집한다 (RULE #76).
-- 소스별 커서를 data/state/collector_state.json 에 저장해 실패해도 다음 실행에서 이어서 수집한다.
-- 결과는 data/federated_open_masterpieces.json 에 누적되며, 이번 실행 결과(성공/실패/신규 건수)를
-  data/state/last_collect_run.json 에 실측값으로 남긴다 (RULE #75: 하드코딩 수치 금지).
+- 여러 노드(GitHub Actions, 회사 맥미니, 집 아이맥)가 함께 수집해도 충돌·중복이 없도록
+  노드마다 자기 원장에만 쓴다:  data/catalog/<node>/works.jsonl
+  커서:                         data/state/<node>/collector_state.json
+  실행 결과(실측):              data/state/<node>/last_collect_run.json  (RULE #75)
+- 이미 알려진 작품 ID(시드 + 모든 노드 원장)는 건너뛴다. 같은 ID 가 두 노드에서 동시에 들어와도
+  빌드 단계에서 ID 기준으로 하나로 합쳐진다.
 
 사용:
-    python3 scripts/collect/open_access_collector.py --per-source 150
+    python3 scripts/collect/open_access_collector.py --per-source 150 [--node office-macmini]
 """
 from __future__ import annotations
 
@@ -23,9 +26,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-STORE = ROOT / "data" / "federated_open_masterpieces.json"
-STATE = ROOT / "data" / "state" / "collector_state.json"
-RUN_LOG = ROOT / "data" / "state" / "last_collect_run.json"
+sys.path.insert(0, str(ROOT / "scripts"))
+from lib import catalog  # noqa: E402
 
 UA = "LetsArt-OpenAccessCollector/2.0 (+https://github.com/pyw31337/art)"
 
@@ -174,7 +176,7 @@ def collect_cma(cursor: dict, budget: int, known: set) -> tuple[list, dict]:
                 width=_int(prt.get("width") or web.get("width")), height=_int(prt.get("height") or web.get("height")),
                 description_en=_clean(a.get("wall_description") or a.get("description")),
                 fun_fact_en=_clean(a.get("fun_fact")),
-                license="CC0", source_url=a.get("url"),
+                license="CC0", source_url=a.get("url"), accession=a.get("accession_number"),
             ))
             known.add(rid)
             if len(out) >= budget:
@@ -254,36 +256,39 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-source", type=int, default=150, help="소스별 이번 실행 신규 수집 상한")
     ap.add_argument("--sources", default="aic,cma,met")
+    ap.add_argument("--node", default=None, help="노드 이름 (기본: LETSART_NODE / ~/.letsart_node / ci)")
     args = ap.parse_args()
 
-    store = load(STORE, [])
-    known = {r["id"] for r in store}
-    state = load(STATE, {})
-    started = now_iso()
-    report = {"started_at": started, "sources": {}}
+    node = catalog.current_node(args.node)
+    works_path = catalog.node_dir(node) / "works.jsonl"
+    state_path = catalog.state_dir(node) / "collector_state.json"
+    run_path = catalog.state_dir(node) / "last_collect_run.json"
+
+    known = set(catalog.load_catalog().keys())
+    state = load(state_path, {})
+    report = {"node": node, "started_at": now_iso(), "sources": {}}
 
     for src in [s.strip() for s in args.sources.split(",") if s.strip()]:
         t0 = time.time()
         try:
             new, cursor = COLLECTORS[src](state.get(src, {}), args.per_source, known)
-            store.extend(new)
+            for r in new:
+                r["collected_by"] = node
+            catalog.append_jsonl(works_path, new)  # 소스마다 즉시 기록 → 중간 장애에도 진척 보존
             state[src] = {**cursor, "updated_at": now_iso()}
+            save(state_path, state, indent=2)
             report["sources"][src] = {"status": "success", "new": len(new), "seconds": round(time.time() - t0, 1)}
-            print(f"[{src}] 신규 {len(new)}건 (커서 {cursor})")
-            # 소스마다 즉시 저장 → 중간 장애에도 진척 보존
-            save(STORE, store, indent=2)
-            save(STATE, state, indent=2)
+            print(f"[{node}/{src}] 신규 {len(new)}건 (커서 {cursor})")
         except Exception as e:  # noqa: BLE001
             report["sources"][src] = {"status": "failed", "new": 0, "error": str(e)[:300]}
-            print(f"[{src}] 실패: {e}", file=sys.stderr)
+            print(f"[{node}/{src}] 실패: {e}", file=sys.stderr)
 
     report["finished_at"] = now_iso()
     report["total_new"] = sum(s["new"] for s in report["sources"].values())
-    report["store_total"] = len(store)
-    save(RUN_LOG, report, indent=2)
-    print(f"총 신규 {report['total_new']}건, 누적 {len(store)}건")
-    ok = any(s["status"] == "success" for s in report["sources"].values())
-    return 0 if ok else 1
+    report["catalog_total"] = len(known)
+    save(run_path, report, indent=2)
+    print(f"총 신규 {report['total_new']}건, 카탈로그 {len(known)}건")
+    return 0 if any(s["status"] == "success" for s in report["sources"].values()) else 1
 
 
 if __name__ == "__main__":
