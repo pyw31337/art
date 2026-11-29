@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261128T030958Z",
-  "observed_at": "2026-11-28T03:09:58.148970+00:00",
+  "run_id": "art-20261129T015539Z",
+  "observed_at": "2026-11-29T01:55:39.164817+00:00",
   "service_id": "art",
   "source": "met_open_access",
   "stages": {
@@ -29,7 +29,7 @@
     "increment": 0
   },
   "artifacts": {
-    "raw": "8bd0f066c24cc680f706ba8db63abd30e50e3af4d5e17a05627f524109e31296"
+    "raw": "f79dbcf6346d101800776ea3e6ae2f800117b85ea5a9c1cf77603ebe8100f1c5"
   },
   "note": "Met Open Access department 11 identifier snapshot."
 }
