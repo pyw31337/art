@@ -264,8 +264,10 @@ def main():
     vp = find_vault(a.vault)
     vault = Vault(vp) if vp else None
     r2 = None if a.no_upload else R2()
+    if r2 and not r2.available:
+        print("[audio] R2 를 쓸 수 없습니다:", r2.reason)
     if not (r2 and r2.available) and not vault:
-        print("[audio] R2 자격 증명도 외장하드도 없어 건너뜁니다.", (r2.reason if r2 else ""))
+        print("[audio] R2 도 외장하드도 없어 건너뜁니다.")
         return
 
     ledger_path = catalog.node_dir(node) / "audio.jsonl"
