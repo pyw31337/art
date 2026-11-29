@@ -290,9 +290,13 @@ def main():
             eng = Chatterbox(cfg.get("chatterbox") or {})
         except ImportError as e:
             sys.exit(f"Chatterbox 가 설치되어 있지 않습니다 ({e}). bash scripts/node/install_voice.sh 를 실행하세요.")
-    made = 0
+    made = fails = 0
     for w in todo:
         if made >= a.limit:
+            break
+        if fails >= 5:
+            # 같은 오류가 계속되면(예: 음성 서버가 이 네트워크를 차단) 수천 작품을 헛돌지 않고 멈춘다
+            print("[audio] 연속 5번 실패해 이번 실행은 중단합니다 (음성 서버 접속이 막혔을 수 있음).")
             break
         lh = dl.lines_hash(w["lines"])
         if (w["id"], lh, voices["ko"]) in done:
@@ -314,8 +318,10 @@ def main():
         except ModuleNotFoundError:
             sys.exit("edge-tts 가 없습니다: pip3 install edge-tts")
         except Exception as e:  # noqa: BLE001
-            print(f"  ✗ {w['id']}: {e}", file=sys.stderr)
+            fails += 1
+            print(f"  ✗ {w['id']}: {str(e)[:160]}", file=sys.stderr)
             continue
+        fails = 0
         sha = hashlib.sha256(data).hexdigest()
         if vault:
             vault.write(sha, data, "audio", ext)
