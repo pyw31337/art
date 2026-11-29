@@ -246,3 +246,29 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-color: rgba(255, 255, 255, 0.18);
   transform: translateY(-2px);
 }
+
+
+/* ========================================================
+   KOREAN NATURAL TYPOGRAPHY & RESPONSIVE COLUMN STACKING
+   ======================================================== */
+body, h1, h2, h3, h4, h5, h6, p, span, a, label, li, dt, dd, button {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* Tablet & Mobile Narrow Column Auto-Stacking */
+@media (max-width: 900px) {
+  /* Prevent horizontal awkward 3-column squeezing, stack vertically */
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+    gap: 16px !important;
+  }
+  .row.cols-5, .row.cols-6 {
+    grid-auto-columns: minmax(180px, 1fr) !important;
+  }
+  .panel header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+}

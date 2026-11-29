@@ -9,6 +9,116 @@
   <title>컬렉션 · 렛츠아트</title>
   <link rel="stylesheet" href="assets/app/app.css">
   <style>
+    /* ========================================================
+       ARTIST DOSSIER & PROFILE ACCORDION (상단 생애/이력 뷰어)
+       ======================================================== */
+    .artist-dossier-card {
+      margin-top: 20px;
+      max-width: 820px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .artist-dossier-card:hover {
+      border-color: rgba(147, 197, 253, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    .dossier-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .dossier-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dossier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.7), rgba(29, 78, 216, 0.8));
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+    .dossier-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .dossier-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e2e8f0;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dossier-toggle-btn:hover {
+      background: rgba(37, 99, 235, 0.6);
+      color: #ffffff;
+      border-color: rgba(147, 197, 253, 0.6);
+    }
+    .dossier-toggle-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      transition: transform 0.25s ease;
+    }
+    .artist-dossier-card.expanded .dossier-toggle-btn svg {
+      transform: rotate(180deg);
+    }
+    .dossier-body {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #cbd5e1;
+      white-space: pre-line;
+      position: relative;
+    }
+    .dossier-body.collapsed {
+      max-height: 115px;
+      overflow: hidden;
+      mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+    }
+    .dossier-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+    .dossier-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .c-hero { position: relative; overflow: hidden; min-height: 420px; display: flex; align-items: flex-end; }
     .c-hero .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55); }
     .c-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 0%, rgba(12,12,13,.2) 60%, rgba(12,12,13,.4) 100%); }
@@ -25,7 +135,7 @@
   </style>
 </head>
 <body>
-  <section class="c-hero" id="hero"><div class="wrap"><p class="kind" id="kind"></p><h1 id="title" class="skeleton" style="width:50%;height:1.2em;border-radius:8px"></h1><p class="sub" id="sub"></p><p class="desc" id="desc"></p><div class="c-actions" id="actions"></div></div></section>
+  <section class="c-hero" id="hero"><div class="wrap"><p class="kind" id="kind"></p><h1 id="title" class="skeleton" style="width:50%;height:1.2em;border-radius:8px"></h1><p class="sub" id="sub"></p><p class="desc" id="desc"></p><div id="artistDossier"></div><div class="c-actions" id="actions"></div></div></section>
   <main class="wrap">
     <div class="toolbar">
       <p class="muted" id="count"></p>
@@ -62,6 +172,65 @@
     const subParts = type === "artist" ? [meta.name_en, meta.life, meta.nation] : type === "museum" ? [meta.name_en, meta.city] : [meta.desc];
     document.getElementById("sub").textContent = subParts.filter(Boolean).join(" · ");
     document.getElementById("desc").textContent = meta.bio || (type === "museum" ? meta.desc : "") || "";
+
+    // 작가 생애 이력 심층 분석 및 폴딩 도시에 렌더링
+    if (type === "artist") {
+      const bioText = meta.full_bio || meta.bio || "";
+      if (bioText && bioText.length > 50) {
+        const isLong = bioText.length > 180;
+        const dossierEl = document.getElementById("artistDossier");
+        const sourceText = meta.bio_source || "국립미술관 원장 & 위키피디아 아카이브";
+        
+        dossierEl.innerHTML = `
+          <div class="artist-dossier-card ${isLong ? 'collapsed' : ''}" id="dossierCard">
+            <div class="dossier-header" onclick="window.toggleArtistDossier()">
+              <div class="dossier-title-group">
+                <span class="dossier-badge">${icon("user")} 작가 생애 & 프로필</span>
+                <span class="dossier-name">${esc(data.title)}</span>
+              </div>
+              ${isLong ? `
+                <button class="dossier-toggle-btn" type="button" aria-expanded="false" id="dossierBtn">
+                  <span id="dossierBtnText">생애 전체보기</span>
+                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+              ` : ''}
+            </div>
+            <div class="dossier-body ${isLong ? 'collapsed' : ''}" id="dossierBody">
+              ${esc(bioText)}
+            </div>
+            <div class="dossier-footer">
+              <span class="dossier-source">출처: ${esc(sourceText)}</span>
+              ${meta.wiki ? `<a href="${esc(meta.wiki)}" target="_blank" rel="noopener" style="color:#60a5fa; text-decoration:underline;">공식 백과사전 원문 ↗</a>` : ''}
+            </div>
+          </div>
+        `;
+
+        window.toggleArtistDossier = () => {
+          const card = document.getElementById("dossierCard");
+          const body = document.getElementById("dossierBody");
+          const btn = document.getElementById("dossierBtn");
+          const btnText = document.getElementById("dossierBtnText");
+          if (!card || !body) return;
+
+          const isCollapsed = body.classList.contains("collapsed");
+          if (isCollapsed) {
+            body.classList.remove("collapsed");
+            card.classList.add("expanded");
+            if (btnText) btnText.textContent = "간략히 접기";
+            if (btn) btn.setAttribute("aria-expanded", "true");
+          } else {
+            body.classList.add("collapsed");
+            card.classList.remove("expanded");
+            if (btnText) btnText.textContent = "생애 전체보기";
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          }
+        };
+
+        // When dossier is present, hide the short desc
+        document.getElementById("desc").style.display = "none";
+      }
+    }
+
     const cover = meta.cover || (data.items[0] && data.items[0].im);
     if (cover) document.getElementById("hero").insertAdjacentHTML("afterbegin", img(cover, "", "bgimg", 'loading="eager"'));
     document.getElementById("actions").innerHTML = `

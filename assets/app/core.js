@@ -89,13 +89,67 @@
   // ------------------------------------------------------------ 개인 설정 (localStorage, 파일로 내보내기/가져오기)
   // 구조: { version, playlists:[{id,name,sources:[ref…],shuffle}], favorites:[{i,t,a,y,th,im,m}], music:{…} }
   // 액자 화면 설정(보기 방식·간격 등)은 store "frame" 에 따로 있고 내보내기 파일에 함께 담긴다.
-  const BUILTIN_MUSIC = [
-    { id: "bach_air", title: "바흐 · G선상의 아리아", src: "assets/audio/bgm_bach_air.mp3" },
-    { id: "clair_de_lune", title: "드뷔시 · 달빛", src: "assets/audio/bgm_clair_de_lune.mp3" },
-    { id: "gymnopedie", title: "사티 · 짐노페디", src: "assets/audio/bgm_gymnopedie.mp3" },
-    { id: "chopin_nocturne", title: "쇼팽 · 녹턴", src: "assets/audio/bgm_chopin_nocturne.mp3" },
-    { id: "bossa_antigua", title: "보사 안티구아", src: "assets/audio/bgm_bossa_antigua.mp3" },
-    { id: "backbay_lounge", title: "백베이 라운지", src: "assets/audio/bgm_backbay_lounge.mp3" },
+    const BUILTIN_MUSIC = [
+    {
+      id: "gymnopedie",
+      title: "에릭 사티 · 짐노페디 1번 (Gymnopédie No.1)",
+      composer: "에릭 사티 (Erik Satie, 1866~1925)",
+      period: "근대 프랑스 아방가르드",
+      story: "고대 스파르타의 나체 제전 짐노페디아에서 영감을 얻어 작곡된 신비롭고 고요한 피아노 명곡. 장식적 기교를 배제하고 담담하고 투명한 선율로 명화의 여백과 내면을 깊이 있게 음미하게 해줍니다.",
+      src: "assets/audio/bgm_gymnopedie.mp3",
+      cover: "assets/featured/thumbs/art_starry_night.webp",
+      mediaType: "lp"
+    },
+    {
+      id: "clair_de_lune",
+      title: "클로드 드뷔시 · 달빛 (Clair de Lune)",
+      composer: "클로드 드뷔시 (Claude Debussy, 1862~1918)",
+      period: "프랑스 인상주의 음악",
+      story: "폴 베를렌의 시 '달빛'에서 영감을 받아 작곡된 베르가마스크 모음곡 3악장. 물결 위에 부서지는 은빛 달빛처럼 영롱한 인상주의 화풍과 완벽한 공명을 이루는 불후의 피아노 서정시입니다.",
+      src: "assets/audio/bgm_clair_de_lune.mp3",
+      cover: "assets/featured/thumbs/art_mona_lisa.webp",
+      mediaType: "cd"
+    },
+    {
+      id: "bach_air",
+      title: "J.S. 바흐 · G선상의 아리아 (Air on the G String)",
+      composer: "요한 제바스티안 바흐 (J.S. Bach, 1685~1750)",
+      period: "바로크 시대",
+      story: "관현악 모음곡 3번 D장조 BWV 1068의 2악장 아리아. 바이올리니스트 아우구스트 빌헬미가 가장 낮은 G선 하나만으로 연주하도록 편곡하여 장엄하면서도 애절한 영혼의 울림을 전합니다.",
+      src: "assets/audio/bgm_bach_air.mp3",
+      cover: "assets/featured/thumbs/paint_sargent_001.webp",
+      mediaType: "lp"
+    },
+    {
+      id: "chopin_nocturne",
+      title: "쇼팽 · 녹턴 Op.9 No.2 (Nocturne in E-flat)",
+      composer: "프레데리크 쇼팽 (Frédéric Chopin, 1810~1849)",
+      period: "낭만주의 음악",
+      story: "피아노의 시인 쇼팽이 20세 무렵 작곡한 가장 사랑받는 야상곡. 밤의 우아함과 낭만적 서정, 부드럽게 흐르는 멜로디가 갤러리 감상의 몰입도를 극대화합니다.",
+      src: "assets/audio/bgm_chopin_nocturne.mp3",
+      cover: "assets/featured/thumbs/art_klimt_the_kiss.webp",
+      mediaType: "cd"
+    },
+    {
+      id: "bossa_antigua",
+      title: "폴 데스몬드 · 보사 안티구아 (Bossa Antigua)",
+      composer: "폴 데스몬드 & 짐 홀 (Paul Desmond & Jim Hall)",
+      period: "쿨 재즈 / 보사노바",
+      story: "라틴의 따뜻한 보사노바 리듬과 서정적인 알토 색소폰 멜로디가 어우러져 현대 미술과 갤러리 라운지의 여유로운 분위기를 자아내는 감각적인 곡입니다.",
+      src: "assets/audio/bgm_bossa_antigua.mp3",
+      cover: "assets/featured/thumbs/art_picasso_demoiselles.webp",
+      mediaType: "lp"
+    },
+    {
+      id: "backbay_lounge",
+      title: "백베이 라운지 (Back Bay Lounge)",
+      composer: "앰비언트 컬렉티브 (Ambient Collective)",
+      period: "모던 앰비언트 / 칠아웃",
+      story: "미술관의 깊은 공간감과 고요한 발걸음을 연상시키는 절제된 어쿠스틱 사운드로, 온전히 작품의 조형적 디테일에 집중할 수 있도록 돕습니다.",
+      src: "assets/audio/bgm_backbay_lounge.mp3",
+      cover: "assets/featured/thumbs/sculpt_rodin_thinker.webp",
+      mediaType: "cd"
+    },
   ];
   const DEFAULT_PREFS = () => ({
     version: 1, playlists: [], favorites: [],

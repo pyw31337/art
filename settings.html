@@ -9,6 +9,179 @@
   <title>내 액자 · 렛츠아트</title>
   <link rel="stylesheet" href="assets/app/app.css">
   <style>
+    /* ========================================================
+       VINYL LP & CD PLAYER VISUALIZER FOR CLASSICAL MUSIC
+       ======================================================== */
+    .tracks {
+      display: grid;
+      gap: 12px;
+    }
+    .track-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .track-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(147, 197, 253, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .track-card.is-playing {
+      background: rgba(37, 99, 235, 0.15);
+      border-color: rgba(96, 165, 250, 0.6);
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.25);
+    }
+    
+    /* Vinyl LP Disc Visualizer */
+    .disc-wrapper {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .vinyl-lp {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #222 20%, #111 22%, #222 35%, #050505 50%, #222 65%, #111 80%, #000 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+      position: relative;
+      display: grid;
+      place-items: center;
+      transition: transform 0.3s ease;
+    }
+    .vinyl-lp::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 0 0 2px #d97706;
+    }
+    .vinyl-lp::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    /* CD Disc Visualizer */
+    .audio-cd {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #000 12%, rgba(200,225,255,0.7) 14%, #c0d8f0 30%, #e2e8f0 55%, #94a3b8 75%, #475569 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+      position: relative;
+      display: grid;
+      place-items: center;
+      transition: transform 0.3s ease;
+    }
+    .audio-cd::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+    .audio-cd::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 4px rgba(0,0,0,0.4);
+    }
+
+    /* Spinning Animation on Play */
+    .track-card.is-playing .vinyl-lp,
+    .track-card.is-playing .audio-cd {
+      animation: spinDisc 3.6s linear infinite;
+    }
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .track-details {
+      flex: 1;
+      min-width: 0;
+    }
+    .track-top-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .media-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .media-badge.lp {
+      background: rgba(217, 119, 6, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .media-badge.cd {
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .media-badge.custom {
+      background: rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .track-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-composer {
+      font-size: 12px;
+      color: #93c5fd;
+      margin-bottom: 3px;
+    }
+    .track-story {
+      font-size: 11.5px;
+      color: #94a3b8;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .track-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .page-head { padding: 40px 0 8px; }
     .page-head h1 { font-family: var(--font-serif); font-size: clamp(30px, 4vw, 44px); line-height: 1.2; }
     .page-head p { color: var(--muted); margin-top: 6px; max-width: 70ch; }
@@ -187,30 +360,125 @@
       if (del) { prefs.update((p) => { p.playlists = p.playlists.filter((x) => x.id !== del.dataset.del); }); drawPlaylists(); toast("삭제했습니다"); }
     });
 
-    // ---------------- 음악
+    // ---------------- 음악 (Vinyl LP / CD 비주얼라이저 & 클래식 해설)
+    const preview = new Audio();
+    preview.addEventListener("ended", () => {
+      preview.dataset.trackId = "";
+      drawMusic();
+    });
+    preview.addEventListener("pause", () => {
+      drawMusic();
+    });
+    preview.addEventListener("play", () => {
+      drawMusic();
+    });
+
     async function drawMusic() {
       const m = prefs.get().music;
       $("musicOn").checked = m.enabled; $("vol").value = m.volume; $("duck").checked = m.duck; $("mshuffle").checked = m.shuffle;
       const locals = await LA.localMusic.list();
+
       $("tracks").innerHTML =
-        LA.BUILTIN_MUSIC.map((t) => `<label class="track"><input type="checkbox" data-b="${t.id}" ${m.builtin.includes(t.id) ? "checked" : ""}><span class="t">${esc(t.title)}</span><small>기본 제공</small>
-          <button class="icon-btn" data-preview="${esc(LA.BASE + t.src)}" aria-label="미리 듣기">${icon("play")}</button></label>`).join("") +
-        m.urls.map((u, k) => `<div class="track"><span class="t">${esc(u.title || u.src)}</span><small>인터넷 주소</small>
-          <button class="icon-btn" data-preview="${esc(u.src)}" aria-label="미리 듣기">${icon("play")}</button><button class="icon-btn" data-rmurl="${k}" aria-label="삭제">${icon("trash")}</button></div>`).join("") +
-        locals.map((l) => `<div class="track"><span class="t">${esc(l.title)}</span><small>내 기기</small>
-          <button class="icon-btn" data-previewlocal="${l.id}" aria-label="미리 듣기">${icon("play")}</button><button class="icon-btn" data-rmlocal="${l.id}" aria-label="삭제">${icon("trash")}</button></div>`).join("");
+        LA.BUILTIN_MUSIC.map((t) => {
+          const isLp = t.mediaType === "lp";
+          const coverStyle = t.cover ? `style="background-image:url('${esc(t.cover)}')"` : '';
+          const isPlaying = preview.dataset.trackId === t.id && !preview.paused;
+
+          return `
+            <div class="track-card ${isPlaying ? 'is-playing' : ''}" id="card-${t.id}">
+              <div class="disc-wrapper" title="클릭하여 미리듣기" data-preview="${esc(LA.BASE + t.src)}" data-track="${t.id}">
+                ${isLp ? `<div class="vinyl-lp" ${coverStyle}></div>` : `<div class="audio-cd"></div>`}
+              </div>
+              <div class="track-details">
+                <div class="track-top-row">
+                  <span class="media-badge ${isLp ? 'lp' : 'cd'}">${isLp ? 'VINYL LP' : 'COMPACT DISC'}</span>
+                  <span class="track-title">${esc(t.title)}</span>
+                </div>
+                ${t.composer ? `<div class="track-composer">${esc(t.composer)} · ${esc(t.period || '클래식')}</div>` : ''}
+                ${t.story ? `<div class="track-story" title="${esc(t.story)}">${esc(t.story)}</div>` : ''}
+              </div>
+              <div class="track-actions">
+                <button class="icon-btn" data-preview="${esc(LA.BASE + t.src)}" data-track="${t.id}" aria-label="미리 듣기">
+                  ${icon(isPlaying ? "pause" : "play")}
+                </button>
+                <label class="toggle" title="액자 배경음악에 포함">
+                  <input type="checkbox" data-b="${t.id}" ${m.builtin.includes(t.id) ? "checked" : ""}>
+                </label>
+              </div>
+            </div>
+          `;
+        }).join("") +
+        m.urls.map((u, k) => `
+          <div class="track-card">
+            <div class="disc-wrapper" data-preview="${esc(u.src)}" data-track="url-${k}">
+              <div class="audio-cd"></div>
+            </div>
+            <div class="track-details">
+              <div class="track-top-row">
+                <span class="media-badge custom">STREAM</span>
+                <span class="track-title">${esc(u.title || u.src)}</span>
+              </div>
+              <div class="track-story">${esc(u.src)}</div>
+            </div>
+            <div class="track-actions">
+              <button class="icon-btn" data-preview="${esc(u.src)}" data-track="url-${k}" aria-label="미리 듣기">${icon("play")}</button>
+              <button class="icon-btn" data-rmurl="${k}" aria-label="삭제">${icon("close")}</button>
+            </div>
+          </div>
+        `).join("") +
+        locals.map((l) => `
+          <div class="track-card">
+            <div class="disc-wrapper" data-previewlocal="${l.id}" data-track="local-${l.id}">
+              <div class="vinyl-lp"></div>
+            </div>
+            <div class="track-details">
+              <div class="track-top-row">
+                <span class="media-badge custom">LOCAL</span>
+                <span class="track-title">${esc(l.title)}</span>
+              </div>
+              <div class="track-story">내 기기 보관 파일</div>
+            </div>
+            <div class="track-actions">
+              <button class="icon-btn" data-previewlocal="${l.id}" data-track="local-${l.id}" aria-label="미리 듣기">${icon("play")}</button>
+              <button class="icon-btn" data-rmlocal="${l.id}" aria-label="삭제">${icon("close")}</button>
+            </div>
+          </div>
+        `).join("");
     }
-    const preview = new Audio();
+
     $("tracks").addEventListener("click", async (ev) => {
-      const b = ev.target.closest("button"); if (!b) return;
-      ev.preventDefault();
-      if (b.dataset.preview || b.dataset.previewlocal) {
-        const src = b.dataset.preview || (await LA.localMusic.url(b.dataset.previewlocal));
-        if (!preview.paused && preview.dataset.src === src) { preview.pause(); return; }
-        preview.src = src; preview.dataset.src = src; preview.volume = prefs.get().music.volume; preview.play().catch(() => toast("재생할 수 없는 주소입니다"));
+      const target = ev.target.closest("[data-preview], [data-previewlocal], [data-rmurl], [data-rmlocal]");
+      if (!target) return;
+      
+      if (target.dataset.preview || target.dataset.previewlocal) {
+        ev.preventDefault();
+        const src = target.dataset.preview || (await LA.localMusic.url(target.dataset.previewlocal));
+        const trackId = target.dataset.track || "";
+
+        if (!preview.paused && preview.dataset.src === src) {
+          preview.pause();
+          preview.dataset.trackId = "";
+          drawMusic();
+          return;
+        }
+
+        preview.src = src;
+        preview.dataset.src = src;
+        preview.dataset.trackId = trackId;
+        preview.volume = prefs.get().music.volume;
+        preview.play().then(() => drawMusic()).catch(() => {});
       }
-      if (b.dataset.rmurl) { prefs.update((p) => p.music.urls.splice(+b.dataset.rmurl, 1)); drawMusic(); }
-      if (b.dataset.rmlocal) { await LA.localMusic.remove(b.dataset.rmlocal); drawMusic(); }
+
+      if (target.dataset.rmurl) {
+        ev.preventDefault();
+        prefs.update((p) => p.music.urls.splice(+target.dataset.rmurl, 1));
+        drawMusic();
+      }
+      if (target.dataset.rmlocal) {
+        ev.preventDefault();
+        await LA.localMusic.remove(target.dataset.rmlocal);
+        drawMusic();
+      }
     });
     $("tracks").addEventListener("change", (ev) => {
       const c = ev.target.closest("[data-b]"); if (!c) return;

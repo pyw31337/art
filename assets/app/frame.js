@@ -19,7 +19,7 @@
   const save = () => store.set("frame", { mode: S.mode, interval: S.interval, lower: S.lower, docent: S.docent, rate: S.rate, shuffle: S.shuffle, clock: S.clock });
 
   let listRef = qs("list") || store.get("lastList", "special:highlights");
-  let list = null, order = [], pos = 0, playing = true, slot = 0;
+  let list = null, order = [], pos = 0, playing = true, slot = 0, currentWork = null;
   let timer = null, progT0 = 0, progDur = 0, lowerTimer = null, detail = null, showToken = 0;
   const docent = new LA.Docent({ rate: S.rate, onLine: onDocentLine, onEnd: onDocentEnd });
   // 도슨트 재생바 (컨트롤이 보일 때 함께 표시): 이 작품 해설의 총 길이·현재 위치·원하는 위치로 이동
@@ -67,6 +67,7 @@
     pos = (pos + step + order.length) % order.length;
     const token = ++showToken;
     const item = cur();
+    currentWork = item;
     try {
       await preload(item.im);
     } catch (e) {
@@ -79,7 +80,7 @@
     img.src = item.im;
     img.alt = `${item.t} — ${item.a}`;
     el.querySelector(".bg").style.backgroundImage = `url("${item.th || item.im}")`;
-    setKenBurns(el);
+    setKenBurns(el, item);
     // 애니메이션 재시작
     img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
     el.classList.add("on");
@@ -96,18 +97,62 @@
     if (nxt) preload(nxt.im).catch(() => {});
   }
 
-  function setKenBurns(el) {
+  
+  // ------------------------------------------------------------ 스마트 포컬 크롭 (인물/스토리 중심 줌 & 9:16 버티컬 대응)
+  function getArtworkFocalPosition(item, imgElement) {
+    if (!item) return { ox: "50%", oy: "45%" };
+    const text = [
+      item.t, item.title, item.title_kr, item.title_en,
+      item.a, item.artist, item.artist_name_kr,
+      item.category_kr, item.medium, item.desc, item.behind_story
+    ].filter(Boolean).join(" ").toLowerCase();
+
+    const portraitKeywords = [
+      "초상화", "자화상", "인물화", "portrait", "self-portrait", "figure",
+      "여인", "소녀", "소년", "모나리자", "신사", "귀부인", "자화", "인물", "얼굴", "헤드", "peasant",
+      "woman", "girl", "boy", "lady", "man", "head", "madame"
+    ];
+
+    const isPortrait = portraitKeywords.some((kw) => text.includes(kw));
+    const isWindowVertical = window.innerHeight > window.innerWidth; // 모니터 9:16 버티컬 피봇 여부
+
+    let isImgVertical = false;
+    if (imgElement && imgElement.naturalHeight && imgElement.naturalWidth) {
+      isImgVertical = imgElement.naturalHeight > imgElement.naturalWidth * 1.05;
+    }
+
+    if (isPortrait) {
+      // 인물화의 경우 얼굴/상반신 중심 (수직 22%~28%)으로 포컬 유지하여 머리 잘림 원천 방지
+      return { ox: "50%", oy: isWindowVertical ? "22%" : "28%" };
+    } else if (isImgVertical || isWindowVertical) {
+      // 세로형 작품 또는 9:16 버티컬 피봇 모니터에서는 상단 32% 기준
+      return { ox: "50%", oy: "32%" };
+    } else {
+      return { ox: "50%", oy: "48%" };
+    }
+  }
+
+    function setKenBurns(el, item) {
     const r = () => (Math.random() * 2 - 1);
     const dur = Math.max(S.interval, 20) + 4;
     el.style.setProperty("--dur", dur + "s");
-    el.style.setProperty("--ox", 50 + r() * 25 + "%");
-    el.style.setProperty("--oy", 45 + r() * 25 + "%");
-    el.style.setProperty("--s0", (1.02).toString());
-    el.style.setProperty("--s1", (1.12 + Math.random() * 0.08).toFixed(3));
-    el.style.setProperty("--tx0", r() * 1.5 + "%");
-    el.style.setProperty("--ty0", r() * 1.5 + "%");
-    el.style.setProperty("--tx1", r() * 2.5 + "%");
-    el.style.setProperty("--ty1", r() * 2.5 + "%");
+
+    const artImg = el.querySelector(".art");
+    const focal = getArtworkFocalPosition(item || currentWork, artImg);
+
+    // 인물이나 작품 중심점을 기준으로 주변부만 줌인 (중앙 단순 크롭 방지)
+    const oxNum = parseFloat(focal.ox) || 50;
+    const oyNum = parseFloat(focal.oy) || 45;
+
+    // 미세한 시네마틱 드리프트 (자연스러운 캔 번스 효과)
+    el.style.setProperty("--ox", (oxNum + r() * 6).toFixed(1) + "%");
+    el.style.setProperty("--oy", (oyNum + r() * 6).toFixed(1) + "%");
+    el.style.setProperty("--s0", (1.04).toString());
+    el.style.setProperty("--s1", (1.15 + Math.random() * 0.08).toFixed(3));
+    el.style.setProperty("--tx0", (r() * 1.0) + "%");
+    el.style.setProperty("--ty0", (r() * 1.0) + "%");
+    el.style.setProperty("--tx1", (r() * 2.0) + "%");
+    el.style.setProperty("--ty1", (r() * 2.0) + "%");
   }
 
   // ------------------------------------------------------------ 로어서드
@@ -247,6 +292,7 @@
 
   function renderInfo() {
     const item = cur();
+    currentWork = item;
     const d = detail || {};
     const sections = (d.body || []).map((b) => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join("");
     const meta = [d.year || item.y, d.medium, d.dims, d.museum_name].filter(Boolean).map(esc).join(" · ");
@@ -358,7 +404,7 @@
     S[k] = isNaN(Number(v)) ? v : Number(v);
     applySettings();
     if (k === "interval" && !S.docent) schedule(S.interval * 1000);
-    if (k === "mode") setKenBurns(slides[slot]);
+    if (k === "mode") setKenBurns(slides[slot], currentWork);
     if (k === "lower") showLower(true);
   }));
   document.querySelectorAll("input[data-key]").forEach((i) => i.addEventListener("change", () => {
