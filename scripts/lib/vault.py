@@ -1,43 +1,97 @@
-"""외장하드 마스터 볼트 경로 (RULE #78). 회사/집 외장하드 이름이 달라도 LETS_DATA_VAULT 를 자동으로 찾는다."""
+"""외장하드 마스터 볼트 경로 (RULE #78 & 분산 수집 표준).
+회사 맥미니는 로컬 SSD 잔여 용량 고갈 방지를 위해 100% 외장하드 직행 강제(Zero Local Disk Policy).
+집 아이맥은 외장하드 우선, 부재 시 로컬 스테이징(~/LETS_DATA_STAGING)에 격리 후 이관.
+"""
 from __future__ import annotations
 
 import os
+import platform
+import socket
 from pathlib import Path
 
 
-def find_vault(explicit: str | None = None) -> Path | None:
-    """우선순위: 인자 > LETSART_VAULT_ROOT > ~/.letsart_vault_path > /Volumes/*/LETS_DATA_VAULT/services/art"""
-    cands = []
+def get_node_id() -> str:
+    """현재 실행 노드 식별 ('macmini' vs 'imac')"""
+    if os.environ.get("LETSART_NODE_ID"):
+        return os.environ["LETSART_NODE_ID"].strip().lower()
+    host = socket.gethostname().lower()
+    if "imac" in host:
+        return "imac"
+    return "macmini"
+
+
+def find_vault(explicit: str | None = None, node: str | None = None) -> Path:
+    """우선순위: 인자 > LETSART_VAULT_ROOT > ~/.letsart_vault_path > /Volumes/*/LETS_DATA_VAULT/services/art
+    - macmini 노드: 외장하드 마운트 필수 (로컬 SSD 적재 절대 불가)
+    - imac 노드: 외장하드 우선, 없으면 ~/LETS_DATA_STAGING/services/art 로컬 스테이징 사용
+    """
+    node = (node or get_node_id()).lower()
+    cands: list[Path] = []
+
     if explicit:
         cands.append(Path(explicit))
     if os.environ.get("LETSART_VAULT_ROOT"):
         cands.append(Path(os.environ["LETSART_VAULT_ROOT"]))
+
     ptr = Path.home() / ".letsart_vault_path"
     if ptr.exists():
-        cands.append(Path(ptr.read_text(encoding="utf-8").strip()))
+        try:
+            val = ptr.read_text(encoding="utf-8").strip()
+            if val:
+                cands.append(Path(val))
+        except Exception:
+            pass
+
     vols = Path("/Volumes")
     if vols.exists():
         for v in sorted(vols.iterdir()):
-            cands.append(v / "LETS_DATA_VAULT" / "services" / "art")
+            unified = v / "LETS_DATA_VAULT" / "services" / "art"
+            legacy = v / "LETSART_MASTER_VAULT"
+            if unified.exists() and unified.is_dir():
+                cands.append(unified)
+            elif legacy.exists() and legacy.is_dir():
+                cands.append(legacy)
+
     for c in cands:
         if c and c.exists() and c.is_dir():
             return c
-    return None
+
+    # 노드별 폴백 정책
+    if node == "macmini":
+        raise RuntimeError(
+            "[RULE #78 VIOLATION] 회사 맥미니에는 로컬 SSD 용량이 없습니다. "
+            "외장하드(/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/art)가 반드시 마운트되어 있어야 합니다."
+        )
+
+    # 아이맥(imac) 노드: 외장하드가 아직 연결되지 않았을 때 로컬 스테이징 허용
+    staging = Path.home() / "LETS_DATA_STAGING" / "services" / "art"
+    staging.mkdir(parents=True, exist_ok=True)
+    return staging
 
 
 class Vault:
-    """services/art 아래 구조
-      blobs/<sha256>.webp        고화질 원화 (RULE #74)
+    """services/art 아래 표준 볼트 구조
+      blobs/<sha256>.webp        고화질 원화 (RULE #74 WebP 규격)
       thumbs/<sha256>.webp       썸네일
       audio/<sha256>.mp3         음성 도슨트
-      metadata/<work_id>.json    미술관 API 원본 응답
-      ledger/<node>/media.jsonl  이 볼트에 저장한 기록 (git 원장과 같은 형식, 볼트 병합 시 사용)
+      metadata/<work_id>.json    미술관 API 원본 레코드
+      checkpoints/tmp/           외장하드 내부 임시 버퍼 (로컬 SSD 소모 0바이트)
+      ledger/<node>/media.jsonl  노드별 수집 원장
+      manifests/                 무결성 검증 매니페스트
     """
 
-    def __init__(self, root: Path):
-        self.root = Path(root)
-        for d in ("blobs", "thumbs", "audio", "metadata", "ledger", "manifests"):
+    def __init__(self, root: Path | str | None = None, node: str | None = None):
+        self.node = (node or get_node_id()).lower()
+        if root is None:
+            self.root = find_vault(node=self.node)
+        else:
+            self.root = Path(root)
+
+        # 필수 디렉터리 구조 자동 생성 (외장하드 파티션 내부)
+        for d in ("blobs", "thumbs", "audio", "metadata", "ledger", "manifests", "checkpoints/tmp", "logs"):
             (self.root / d).mkdir(parents=True, exist_ok=True)
+
+        self.tmp_dir = self.root / "checkpoints" / "tmp"
 
     def blob(self, sha: str, kind: str = "blobs", ext: str = "webp") -> Path:
         return self.root / kind / f"{sha}.{ext}"
@@ -46,9 +100,32 @@ class Vault:
         return self.blob(sha, kind, ext).exists()
 
     def write(self, sha: str, data: bytes, kind: str = "blobs", ext: str = "webp") -> Path:
+        """외장하드 내부 임시 버퍼를 거쳐 원자적(atomic rename)으로 저장.
+        로컬 SSD /tmp 를 전혀 사용하지 않아 내장 디스크 용량 0바이트 소모 보장.
+        """
         p = self.blob(sha, kind, ext)
         if not p.exists():
-            tmp = p.with_suffix(p.suffix + ".part")
+            # 임시 파일도 외장하드 내부 self.tmp_dir 에 생성하여 동일 파티션 atomic rename 보장
+            tmp = self.tmp_dir / f"{sha}.{kind}.part"
             tmp.write_bytes(data)
             tmp.replace(p)
         return p
+
+    def write_metadata(self, work_id: str, meta: dict) -> Path:
+        """미술관 원본 메타데이터를 외장하드 metadata/ 에 안전하게 원자적 저장"""
+        import json
+        p = self.root / "metadata" / f"{work_id}.json"
+        tmp = self.tmp_dir / f"{work_id}.meta.part"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(meta, f, ensure_ascii=False, indent=2)
+        tmp.replace(p)
+        return p
+
+    def log_ledger(self, entry: dict):
+        """노드별 수집 원장에 한 줄씩 추가"""
+        import json
+        ledger_dir = self.root / "ledger" / self.node
+        ledger_dir.mkdir(parents=True, exist_ok=True)
+        ledger_file = ledger_dir / "media.jsonl"
+        with open(ledger_file, "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
