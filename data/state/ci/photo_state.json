@@ -15,7 +15,7 @@
       },
       "Featured pictures of landscapes": {
         "continue": {
-          "gcmcontinue": "file|524f5155452043494e434841444f204d49542054454944452e4a5047|44916147",
+          "gcmcontinue": "file|534b4ac3814c46414e4441464c4ac3935420415420524f55544520312e4a5047|42637498",
           "continue": "gcmcontinue||"
         },
         "done": false
@@ -74,7 +74,7 @@
     "p-city": {
       "Featured pictures of cityscapes": {
         "continue": {
-          "gcmcontinue": "file|504152545920484f555345204259204e494748542c20534f4649412028425920505544454c454b2c2043524f50504544204259204152494f4e4553544152292e4a5047|30652379",
+          "gcmcontinue": "file|52554520444553204d41524348414e445320444550554953204c45204b4fc38f464855532028434f4c4d415229202834292e4a5047|85574535",
           "continue": "gcmcontinue||"
         },
         "done": false
@@ -160,7 +160,7 @@
         "done": true
       },
       "milky way": {
-        "page": 8,
+        "page": 9,
         "done": false
       }
     },
@@ -174,7 +174,7 @@
         "done": true
       },
       "earth from space": {
-        "page": 7,
+        "page": 8,
         "done": false
       },
       "star cluster": {
@@ -186,7 +186,7 @@
   "commons_qi": {
     "p-mountains": {
       "mountain lake": {
-        "offset": 350,
+        "offset": 400,
         "done": false
       },
       "alpine landscape": {
@@ -194,13 +194,13 @@
         "done": true
       },
       "mountain panorama": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       }
     },
     "p-sea": {
       "sea coast": {
-        "offset": 350,
+        "offset": 400,
         "done": false
       },
       "beach sunset": {
@@ -214,49 +214,49 @@
     },
     "p-forest": {
       "forest path": {
-        "offset": 350,
+        "offset": 400,
         "done": false
       },
       "meadow landscape": {
-        "offset": 350,
+        "offset": 400,
         "done": false
       },
       "autumn forest": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       }
     },
     "p-waterfall": {
       "waterfall": {
-        "offset": 350,
+        "offset": 400,
         "done": false
       },
       "river canyon": {
-        "offset": 350,
+        "offset": 400,
         "done": false
       }
     },
     "p-city": {
       "city skyline": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       },
       "old town square": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       },
       "cathedral exterior": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       }
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       },
       "sunrise landscape": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       }
     },
@@ -266,27 +266,27 @@
         "done": true
       },
       "milky way": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       },
       "city at night": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       }
     },
     "p-winter": {
       "snow landscape": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       },
       "winter forest": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       }
     },
     "p-desert": {
       "sand dunes": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       },
       "desert landscape": {
@@ -308,31 +308,31 @@
   },
   "unsplash": {
     "p-mountains": {
-      "page": 5
+      "page": 6
     },
     "p-sea": {
-      "page": 5
+      "page": 6
     },
     "p-forest": {
-      "page": 5
+      "page": 6
     },
     "p-waterfall": {
-      "page": 5
+      "page": 6
     },
     "p-city": {
-      "page": 5
+      "page": 6
     },
     "p-sky": {
-      "page": 5
+      "page": 6
     },
     "p-night": {
-      "page": 5
+      "page": 6
     },
     "p-winter": {
-      "page": 5
+      "page": 6
     },
     "p-desert": {
-      "page": 5
+      "page": 6
     }
   },
   "nps": {
