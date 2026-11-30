@@ -34,6 +34,7 @@ env:
   YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
   PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
   UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+  NPS_API_KEY: ${{ secrets.NPS_API_KEY }}   # 선택 — 없으면 공용 DEMO_KEY 로 하루 1번
 
 jobs:
   ingest:
@@ -57,6 +58,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         run: python scripts/collect/photo_collector.py --per-theme 120
+
+      - name: Grade photos (Featured / Quality, original size)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/enrich/photo_grades.py --budget 2500
 
       - name: Collect commentary videos (YouTube)
         continue-on-error: true

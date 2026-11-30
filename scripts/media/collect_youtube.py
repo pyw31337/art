@@ -56,6 +56,8 @@ REASONS = {
     "API_KEY_SERVICE_BLOCKED": "키의 'API 제한' 목록에 YouTube Data API v3 가 없습니다 → 목록에 추가",
     "API_KEY_INVALID": "키 값이 잘못되었습니다 (복사할 때 공백·줄바꿈이 섞였는지 확인)",
     "keyInvalid": "키 값이 잘못되었습니다 (복사할 때 공백·줄바꿈이 섞였는지 확인)",
+    "ACCESS_DENIED": "이 키는 YouTube Data API 를 쓸 권한이 없습니다 → ① 키를 만든 프로젝트에서 'YouTube Data API v3' 사용 설정 ② 키의 'API 제한'에 YouTube Data API v3 포함 ③ 그래도 안 되면 새 프로젝트에서 키를 새로 만들기",
+    "forbidden": "이 키는 YouTube Data API 를 쓸 권한이 없습니다 → ① 키를 만든 프로젝트에서 'YouTube Data API v3' 사용 설정 ② 키의 'API 제한'에 YouTube Data API v3 포함 ③ 그래도 안 되면 새 프로젝트에서 키를 새로 만들기",
     "quotaExceeded": "오늘 무료 할당량(10,000 유닛)을 다 썼습니다 → 내일 자동 재개",
 }
 

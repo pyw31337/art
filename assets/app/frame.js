@@ -54,7 +54,15 @@
     u.searchParams.delete("start");
     history.replaceState(null, "", u);
   }
-  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    // 사진은 품질 단계(q: 0 알찬·전문 → 3 저해상도)를 지킨 채 같은 단계 안에서만 섞는다
+    if (list && list.items.some((x) => x.q != null)) {
+      const q = (k) => { const v = list.items[k].q; return v == null ? 0 : v; };
+      a.sort((x, y) => q(x) - q(y));
+    }
+    return a;
+  }
   const cur = () => list.items[order[pos]];
 
   // ------------------------------------------------------------ 이미지 표시

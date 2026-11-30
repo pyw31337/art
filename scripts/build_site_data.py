@@ -500,7 +500,7 @@ def main():
         if not items:
             continue
         by_theme[tid] = items
-        best = max(items, key=lambda x: (x["source"] == "commons", x.get("w") or 0))
+        best = min(items, key=lambda x: (x["q"], x["photo_source"] != "commons", -(x.get("orig_w") or x.get("w") or 0)))
         photo_themes.append({"id": tid, "name": name, "group": "photo", "desc": desc, "count": len(items), "cover": best["img"], "thumb": best["thumb"]})
     themes = photo_themes + themes
     everything = playable + photos
@@ -515,6 +515,8 @@ def main():
             e["r"] = round(w["w"] / w["h"], 3)
         if has_ko_docent(w):
             e["s"] = 1  # 한국어 해설 보유
+        if w.get("kind") == "photo":
+            e["q"] = w["q"]  # 재생 순서 단계 (액자 셔플도 단계 안에서만 섞는다)
         return e
 
     def write_list(kind, lid, items, title, extra=None):
@@ -534,8 +536,7 @@ def main():
         write_list("museum", m["id"], sorted(by_museum[m["id"]], key=sort_key), m["name"], {"meta": m})
     for t in themes:
         items = by_theme[t["id"]]
-        if t["group"] != "photo":
-            items = sorted(items, key=sort_key)
+        items = sorted(items, key=sort_key) if t["group"] != "photo" else photo_order(items)
         write_list("theme", t["id"], items, t["name"], {"meta": t})
     for a in artists:
         write_list("artist", a["id"], sorted(by_artist[a["id"]], key=lambda w: w.get("year_n") or 9999), a["name"], {"meta": a})
@@ -584,6 +585,7 @@ def main():
         "works": len(playable),
         "photos": len(photos),
         "photos_by_source": dict(Counter(p["photo_source"] for p in photos)),
+        "photos_by_tier": {str(k): v for k, v in sorted(Counter(p["q"] for p in photos).items())},
         "with_korean_docent": sum(1 for w in playable if has_ko_docent(w)),
         "with_wikipedia": sum(1 for w in playable if w.get("wiki_ko") or w.get("wiki_en")),
         "with_voice_audio": sum(1 for w in playable if details[w["id"]].get("audio")),
@@ -716,7 +718,33 @@ def tts_clean(s: str) -> str:
     return re.sub(r"\s{2,}", " ", s).strip()
 
 
-PHOTO_SOURCES = {"commons": "Wikimedia Commons", "nasa": "NASA", "pexels": "Pexels", "unsplash": "Unsplash"}
+PHOTO_SOURCES = {"commons": "Wikimedia Commons", "nasa": "NASA", "pexels": "Pexels", "unsplash": "Unsplash", "nps": "미국 국립공원관리청(NPS)"}
+# 액자 재생 순서 단계 (작을수록 먼저). 같은 단계 안에서는 출처를 골고루 섞는다.
+#   0 알찬 사진·Unsplash/Pexels  1 NPS·NASA  2 우수 사진·분류 모름  3 원본 긴 변 3000px 미만(전문 사진 서비스 제외)
+PHOTO_TIER = {"featured": 0, "pro": 0, "nps": 1, "nasa": 1, "quality": 2, "other": 2}
+LOWRES_EDGE = 3000
+
+
+def photo_rank(grade: str | None, ow, oh) -> int:
+    tier = PHOTO_TIER.get(grade or "", 2)
+    if grade not in ("pro", "nasa") and ow and oh and max(int(ow), int(oh)) < LOWRES_EDGE:
+        tier = 3
+    return tier
+
+
+def photo_order(items: list[dict]) -> list[dict]:
+    """단계 순서대로, 단계 안에서는 출처를 번갈아 (같은 출처 사진이 몰리지 않게). 매 빌드 같은 순서."""
+    out = []
+    for tier in sorted({p["q"] for p in items}):
+        by_src = defaultdict(list)
+        for p in sorted((p for p in items if p["q"] == tier), key=lambda x: zlib.crc32(x["id"].encode())):
+            by_src[p["photo_source"]].append(p)
+        queues = sorted(by_src.values(), key=len, reverse=True)
+        while any(queues):
+            for qu in queues:
+                if qu:
+                    out.append(qu.pop(0))
+    return out
 
 
 def wm_size(url: str, width: int) -> str:
@@ -734,11 +762,17 @@ def wm_size(url: str, width: int) -> str:
 def load_photos() -> list[dict]:
     """노드들이 모은 풍경 사진 (data/catalog/<node>/photos.jsonl), 사진 ID 로 중복 제거."""
     seen, out = set(), []
+    grades = cat_lib.load_json(ROOT / "data/media/photo_grades.json", {}) or {}
     for node in cat_lib.all_nodes_on_disk():
         for r in cat_lib.read_jsonl(cat_lib.node_dir(node) / "photos.jsonl"):
             if r["id"] in seen or not r.get("img"):
                 continue
             seen.add(r["id"])
+            g = grades.get(r["id"]) or {}
+            if g.get("g") == "gone":
+                continue  # 원본이 공용에서 지워진 사진
+            grade = r.get("grade") or g.get("g") or {"unsplash": "pro", "pexels": "pro", "nasa": "nasa"}.get(r.get("source"))
+            ow, oh = r.get("orig_w") or g.get("ow"), r.get("orig_h") or g.get("oh")
             title = re.sub(r"^\d+[\s_-]+|\s*\((?:cropped|edited)\)", "", clean(r.get("title") or "")).strip() or "Untitled"
             src = PHOTO_SOURCES.get(r.get("source"), r.get("source", ""))
             out.append({
@@ -748,6 +782,7 @@ def load_photos() -> list[dict]:
                 "license_url": r.get("license_url"), "source_label": src, "source_url": r.get("source_url") or "",
                 "img": wm_size(r["img"], 1920), "thumb": wm_size(r.get("thumb") or r["img"], 500), "w": r.get("w"), "h": r.get("h"),
                 "desc_en": clean(r.get("desc_en")), "themes": r.get("themes") or [], "tags": "", "korean": False,
+                "grade": grade, "orig_w": ow, "orig_h": oh, "q": photo_rank(grade, ow, oh),
             })
     return out
 

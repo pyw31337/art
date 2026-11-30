@@ -45,6 +45,7 @@ GitHub Actions(매일 06:00 자동 실행)가 R2 에 음성 도슨트를 올리�
 | `YOUTUBE_API_KEY` | 아래 2-1 | 선택 — 해설 채널의 지난 영상 전체 수집 |
 | `PEXELS_API_KEY` | 아래 2-2 | 선택 — Momentum 같은 풍경 사진 추가 |
 | `UNSPLASH_ACCESS_KEY` | 아래 2-3 | 선택 — 풍경 사진 추가 |
+| `NPS_API_KEY` | 아래 2-5 | 선택 — 없어도 공용 키로 하루 1번 국립공원 사진 수집 |
 
 ### 2-1. YouTube Data API 키 (무료, 하루 10,000 유닛)
 1. https://console.cloud.google.com → 상단 프로젝트 선택 → **새 프로젝트** `letsart`
@@ -53,11 +54,23 @@ GitHub Actions(매일 06:00 자동 실행)가 R2 에 음성 도슨트를 올리�
 4. 만든 키 **수정 → API 제한사항: 키 제한 → YouTube Data API v3 만 선택 → 저장** (키가 새어도 다른 곳에 못 쓰게)
 5. 결제 정보 등록은 필요 없습니다.
 
+**수집 로그에 `이 키는 YouTube Data API 를 쓸 권한이 없습니다 [ACCESS_DENIED]` 가 보이면** (구글 응답: Permission denied on the service)
+- 키를 만든 **바로 그 프로젝트**에서 2번(YouTube Data API v3 **사용**)을 했는지 확인합니다. 상단 프로젝트 이름이 키를 만든 프로젝트와 같아야 합니다.
+- 키 **수정 → API 제한사항**에 `YouTube Data API v3` 가 들어 있는지 확인합니다. Gemini·지도 등 다른 API만 골라져 있으면 이 오류가 납니다.
+- **애플리케이션 제한사항**은 `없음`이어야 합니다 (웹사이트·IP 제한이 있으면 GitHub 서버에서 못 씁니다).
+- 그래도 안 되면 새 프로젝트에서 1~4번을 다시 하고, GitHub Secrets 의 `YOUTUBE_API_KEY` 값을 새 키로 바꿉니다.
+- 키를 못 쓰는 동안에도 RSS 로 채널별 최근 15개는 계속 모입니다.
+
 ### 2-2. Pexels API 키 (무료)
 https://www.pexels.com/api/ → 가입/로그인 → **Your API Key** 복사. 시간당 200회, 월 20,000회.
 
 ### 2-3. Unsplash Access Key (무료)
 https://unsplash.com/developers → **Your apps → New Application** → 약관 동의 → **Access Key** 복사. 데모 등급은 시간당 50회 (그래도 하루 수백 장).
+
+### 2-5. NPS(미국 국립공원관리청) API 키 (선택, 무료)
+없어도 공용 `DEMO_KEY` 로 하루 1번 공원 사진 목록을 받아 수집합니다. 넣으면 시간당 1,000회까지 쓸 수 있습니다.
+https://www.nps.gov/subjects/developer/get-started.htm → 이름·이메일 입력 → 메일로 온 키를 Secrets `NPS_API_KEY` 에 넣습니다.
+수집 대상은 **'NPS' 표기가 붙은 직원 촬영 사진**(미국 정부 저작물 = 퍼블릭 도메인)뿐이고, 외부 작가 사진은 뺍니다. 원본은 nps.gov 에서 바로 보여 주고, 목록용 작은 썸네일만 R2 에 올립니다.
 
 ### 2-4. 바로 한 번 돌려 보기
 **Actions** 탭 → 왼쪽 **Daily Open Access Ingest** → **Run workflow → Run workflow**.
