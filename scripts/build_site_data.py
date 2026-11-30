@@ -468,6 +468,9 @@ def main():
             "id": aid, "name": ko, "name_en": en if en != ko else "", "count": len(items),
             "life": d.get("lifespan", ""), "nation": d.get("nationality", ""), "movement": d.get("movement", ""),
             "bio": bio, "avatar": d.get("avatar") or "", "thumb": items[0]["thumb"],
+            # 컬렉션 히어로 배경: 1순위 초상화(위키백과 대표 이미지, 없으면 작가 사전 아바타), 2순위 대표작
+            "portrait": (wa.get("portrait") or {}).get("img") or "", "portrait_r": portrait_ratio(wa.get("portrait")),
+            "cover": items[0]["img"],
             "wiki": (wa.get("ko") or wa.get("en") or {}).get("url", ""),
         })
     artists.sort(key=lambda a: -a["count"])
@@ -723,6 +726,12 @@ PHOTO_SOURCES = {"commons": "Wikimedia Commons", "nasa": "NASA", "pexels": "Pexe
 #   0 알찬 사진·Unsplash/Pexels  1 NPS·NASA  2 우수 사진·분류 모름  3 원본 긴 변 3000px 미만(전문 사진 서비스 제외)
 PHOTO_TIER = {"featured": 0, "pro": 0, "nps": 1, "nasa": 1, "quality": 2, "other": 2}
 LOWRES_EDGE = 3000
+
+
+def portrait_ratio(p: dict | None):
+    if p and p.get("w") and p.get("h"):
+        return round(p["w"] / p["h"], 3)
+    return None
 
 
 def photo_rank(grade: str | None, ow, oh) -> int:

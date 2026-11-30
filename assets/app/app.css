@@ -26,6 +26,8 @@
   --maxw: 1440px;
   --header-h: 64px;
   --tabbar-h: 0px;
+  /* 모든 페이지 상단 히어로의 공통 세로폭 (홈·미술관·주제·작가·탐색·내 액자) */
+  --hero-h: clamp(520px, 76svh, 860px);
   color-scheme: dark;
 }
 
@@ -159,7 +161,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* 모바일 탭바 */
 .la-tabbar { display: none; }
 @media (max-width: 820px) {
-  :root { --header-h: 56px; --tabbar-h: calc(64px + env(safe-area-inset-bottom)); }
+  :root { --header-h: 56px; --tabbar-h: calc(64px + env(safe-area-inset-bottom)); --hero-h: clamp(440px, 68svh, 640px); }
   .la-nav, .la-search, .la-header > .btn-primary { display: none; }
   .la-header { gap: 12px; }
   .la-tabbar {
@@ -272,3 +274,16 @@ body, h1, h2, h3, h4, h5, h6, p, span, a, label, li, dt, dd, button {
     gap: 12px !important;
   }
 }
+
+/* ---------------------------------------------------------- 공통 히어로 (탐색·내 액자 등)
+   높이는 --hero-h 하나로 모든 페이지가 같다. 배경은 LA.heroBackdrop() 이 오늘의 명작에서 고른다. */
+.la-hero { position: relative; overflow: hidden; height: var(--hero-h); display: flex; align-items: flex-end; background: #000; }
+.la-hero .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55); opacity: 0; transition: opacity .8s ease; }
+.la-hero .bgimg.on { opacity: 1; }
+.la-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, var(--bg) 0%, rgba(12,12,13,.25) 55%, rgba(12,12,13,.45) 100%); }
+.la-hero > .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 40px; }
+.la-hero h1 { font-family: var(--font-serif); font-size: clamp(32px, 5vw, 60px); line-height: 1.15; }
+.la-hero p { color: rgba(255,255,255,.85); margin-top: 10px; max-width: 68ch; }
+.la-hero .credit { position: absolute; z-index: 1; right: var(--gutter); bottom: 14px; font-size: 12px; color: rgba(255,255,255,.55); }
+.la-hero .credit:hover { color: #fff; }

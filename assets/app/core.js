@@ -415,6 +415,19 @@
     }
   }
 
-  window.LA = { BASE, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
+  // ------------------------------------------------------------ 공통 히어로 배경 (오늘의 명작 중 가로로 넓은 작품 하나)
+  async function heroBackdrop(el) {
+    if (!el) return;
+    try {
+      const l = await list("special:highlights");
+      const pool = l.items.filter((x) => x.im && (!x.r || x.r >= 1.1));
+      const x = (pool.length ? pool : l.items)[Math.floor(Math.random() * Math.max(1, (pool.length || l.items.length)))];
+      if (!x) return;
+      el.insertAdjacentHTML("afterbegin", img(x.im, "", "bgimg", 'loading="eager" fetchpriority="high" onload="this.classList.add(\'on\')"'));
+      el.insertAdjacentHTML("beforeend", `<a class="credit" href="${esc(workUrl(x.i))}">${esc(x.t)} · ${esc(x.a)}</a>`);
+    } catch (e) { /* 배경 없이도 동작 */ }
+  }
+
+  window.LA = { BASE, heroBackdrop, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC };
 })();
