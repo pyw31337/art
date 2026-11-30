@@ -87,7 +87,8 @@ def via_rss(cid: str) -> list[dict]:
     return out
 
 
-def via_api(cid: str, key: str, max_pages: int) -> list[dict]:
+def via_api(cid: str, key: str, max_pages: int, known: set | None = None) -> list[dict]:
+    """채널 전체 업로드 목록 (최신순). 이미 받은 영상만 나오는 쪽이 나오면 거기서 멈춘다 (할당량 절약)."""
     playlist = "UU" + cid[2:]
     out, token = [], None
     for _ in range(max_pages):
@@ -101,6 +102,9 @@ def via_api(cid: str, key: str, max_pages: int) -> list[dict]:
             if vid:
                 out.append({"id": vid, "title": sn.get("title"), "published": sn.get("publishedAt"), "description": sn.get("description") or ""})
         token = r.get("nextPageToken")
+        page_ids = [((it.get("snippet") or {}).get("resourceId") or {}).get("videoId") for it in r.get("items", [])]
+        if known and page_ids and all(v in known for v in page_ids):
+            break  # 여기부터는 이미 받은 영상
         if not token:
             break
         time.sleep(0.2)
@@ -126,7 +130,7 @@ def main():
             mode = "RSS"
             if key and not api_broken:
                 try:
-                    items, mode = via_api(ch["channel_id"], key, 40), "API"
+                    items, mode = via_api(ch["channel_id"], key, 60, {k for k, v in videos.items() if v.get("channel_id") == ch["channel_id"]}), "API"
                 except urllib.error.HTTPError as e:
                     api_broken = api_error(e)
                     print(f"  ! YouTube API 키 사용 불가: {api_broken} → 이번 실행은 RSS(채널별 최근 15개)로 대신합니다", file=sys.stderr)
