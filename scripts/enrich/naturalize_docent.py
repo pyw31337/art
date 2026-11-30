@@ -169,7 +169,7 @@ def main():
         sys.exit("애플 도우미가 없습니다: swiftc -O -parse-as-library scripts/apple/docent_rewrite.swift -o ~/.letsart/bin/docent_rewrite")
 
     spoken = dl.load_spoken()
-    todo = candidates(spoken)[: a.limit]
+    todo = [c for c in candidates(spoken) if catalog.owns(node, c[0])][: a.limit]  # 여러 노드 동시 운영: 내 몫만
     if not todo:
         print("[naturalize] 다듬을 작품이 없습니다")
         return

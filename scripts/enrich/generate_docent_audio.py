@@ -252,6 +252,7 @@ def main():
     ap.add_argument("--vault")
     ap.add_argument("--no-upload", action="store_true")
     ap.add_argument("--only", help="이 작품 ID 만 (쉼표로 여러 개)")
+    ap.add_argument("--require-upload", action="store_true", help="R2 에 올라간 음성만 기록 (곧 정리할 기기용)")
     a = ap.parse_args()
     node = catalog.current_node(a.node)
     voices = {**DEFAULT_VOICES[a.provider], **(cfg.get("voices", {}).get(a.provider) or {})}
@@ -269,6 +270,9 @@ def main():
     if not (r2 and r2.available) and not vault:
         print("[audio] R2 도 외장하드도 없어 건너뜁니다.")
         return
+    if a.require_upload and not (r2 and r2.available):
+        print("[audio] 이 기기는 서버(R2)에 올라간 결과만 남겨야 하는데 R2 를 쓸 수 없어 건너뜁니다.")
+        return
 
     ledger_path = catalog.node_dir(node) / "audio.jsonl"
     done, used = set(), 0
@@ -280,7 +284,8 @@ def main():
                 used += int(rec.get("bytes") or 0)
 
     spoken = dl.load_spoken()
-    todo = candidates(spoken)
+    # 여러 노드가 동시에 돌 때 같은 작품을 두 번 만들지 않도록 내 몫(shard)만
+    todo = [w for w in candidates(spoken) if catalog.owns(node, w["id"])]
     if a.only:
         keep = set(a.only.split(","))
         todo = [w for w in todo if w["id"] in keep]
@@ -340,6 +345,9 @@ def main():
                "node": node, "at": catalog.now_iso()}
         if scores:
             rec["asr_scores"] = scores  # 문장별 발음 일치율 (음성 인식 기준)
+        if a.require_upload and not uploaded:
+            print(f"  · {w['id']}: R2 에 올리지 못해 기록하지 않음 (다른 노드가 다시 만든다)")
+            continue
         catalog.append_jsonl(ledger_path, [rec])
         if vault:
             catalog.append_jsonl(vault.root / "ledger" / node / "audio.jsonl", [rec])

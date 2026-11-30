@@ -79,6 +79,30 @@ def nodes_config() -> dict:
     return load_json(CONFIG / "nodes.json", {"shards": 1, "nodes": {}}) or {"shards": 1, "nodes": {}}
 
 
+ALL_ROLES = ("discover", "photos", "materialize", "standardize", "naturalize", "audio")
+
+
+def node_info(node: str) -> dict:
+    return ((nodes_config().get("nodes") or {}).get(node)) or {}
+
+
+def node_roles(node: str) -> set[str]:
+    """이 노드가 맡는 작업. 설정에 roles 가 없으면 전부."""
+    r = node_info(node).get("roles")
+    return set(ALL_ROLES) if r is None else set(r)
+
+
+def owns(node: str, work_id: str) -> bool:
+    """작품 단위 분담: 활성 노드가 여럿이면 crc32(작품ID) % shards 가 내 shard 인 작품만 (음성·구어체 등 중복 방지).
+    shard 가 없는 노드(ci 등)나 노드가 하나뿐이면 전부 내 몫."""
+    cfg = nodes_config()
+    shards = int(cfg.get("shards", 1))
+    me = node_info(node).get("shard")
+    if shards <= 1 or me is None:
+        return True
+    return shard_of(work_id, shards) == me
+
+
 def current_node(explicit: str | None = None) -> str:
     """노드 이름: 인자 > LETSART_NODE > ~/.letsart_node > (GitHub Actions 면 ci)."""
     if explicit:

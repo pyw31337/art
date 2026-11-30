@@ -16,10 +16,20 @@
        - R2 무료 티어 상한(config/r2_budget.json)을 넘으면 외장하드에만 저장하고 사이트는 미술관 CDN 이미지를 쓴다
   4) audio: 음성 도슨트 MP3 생성 (scripts/enrich/generate_docent_audio.py)
   5) git push: 이 노드 폴더(data/catalog/<node>, data/state/<node>)만 커밋 → 다른 노드와 충돌하지 않음
+
+두 대 운영·이관 (config/nodes.json)
+  - roles: 노드마다 맡는 작업 (발견·사진·R2 정리는 집 아이맥만 → 같은 일을 두 번 하지 않음)
+  - ephemeral: 곧 정리할 기기. R2/GitHub 에 올라간 결과만 완료로 기록하고, 외장하드가 없으면 임시 폴더를 쓰고 지운다
+  - 비활성(active: false) 노드는 실행해도 git pull 뒤 바로 멈춘다
+
+  python3 scripts/node/letsart_node.py handoff                 회사 맥미니: 남은 기록을 모두 서버로 올리고 볼트 목록을 남긴다
+  python3 scripts/node/letsart_node.py retire office-macmini   회사 맥미니 종료 → 집 아이맥이 전부 맡는다 (어느 기기에서든)
 """
 from __future__ import annotations
 
 import argparse
+import json
+import shutil
 import subprocess
 import sys
 import time
@@ -136,7 +146,7 @@ def plan_queue(node: str, cat: dict, done: dict) -> tuple[list[str], int, int]:
     return own + steal, len(own), len(steal)
 
 
-def materialize(node: str, vault: Vault | None, limit: int, upload: bool) -> dict:
+def materialize(node: str, vault: Vault | None, limit: int, upload: bool, ephemeral: bool = False) -> dict:
     cfg = budget_cfg()
     cat = catalog.load_catalog()
     done = catalog.load_media()
@@ -172,6 +182,10 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool) -> dic
         thumb, _, _ = media.to_webp(disp, int(cfg.get("thumb_max_edge", 480)), int(cfg.get("thumb_quality", 80)))
         return wid, disp, thumb, w, h
 
+    if ephemeral and not (allowance and allowance > 0):
+        # 곧 지울 기기: R2 에 못 올리면 이 기기 외장하드에만 남게 되므로 처리하지 않는다 (집 아이맥이 맡는다)
+        print("[materialize] 임시 노드인데 R2 에 올릴 여유가 없어 건너뜁니다 → 이 몫은 집 아이맥이 나중에 처리")
+        return stats
     batch = queue[:limit]
     with ThreadPoolExecutor(4) as ex:
         futures = {wid: ex.submit(prepare, wid) for wid in batch}
@@ -198,6 +212,8 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool) -> dic
                     print(f"  ! R2 업로드 실패 {wid}: {e}", file=sys.stderr)
             if not uploaded:
                 stats["vault_only"] += 1
+                if ephemeral:
+                    continue  # 기록하지 않음 → 집 아이맥이 다시 처리 (서버에 없는 데이터를 완료로 남기지 않는다)
             rows.append({"id": wid, "sha256": sha, "bytes": len(disp), "w": w, "h": h,
                          "thumb_sha256": tsha, "thumb_bytes": len(thumb), "r2": uploaded, "uploads": ops,
                          "node": node, "at": catalog.now_iso()})
@@ -217,13 +233,17 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool) -> dic
 def cmd_status(node: str, vault_arg: str | None):
     cfg = catalog.nodes_config()
     me = (cfg.get("nodes") or {}).get(node)
-    vault = find_vault(vault_arg)
+    try:
+        vault = find_vault(vault_arg)
+    except Exception as e:  # noqa: BLE001
+        vault = f"없음 ({str(e)[:80]})"
     cat = catalog.load_catalog()
     done = catalog.load_media()
     queue, n_own, n_steal = plan_queue(node, cat, done)
     r2 = R2()
     print(f"노드        : {node} ({(me or {}).get('label', '미등록 — config/nodes.json 에 추가하세요')})")
-    print(f"담당 shard  : {(me or {}).get('shard')} / {cfg.get('shards')}")
+    print(f"담당 shard  : {(me or {}).get('shard')} / {cfg.get('shards')} · 활성 {(me or {}).get('active')} · 임시 노드 {bool((me or {}).get('ephemeral'))}")
+    print(f"맡는 작업   : {', '.join(sorted(catalog.node_roles(node)))}")
     print(f"외장하드    : {vault or '찾지 못함'}")
     print(f"R2          : {'사용 가능' if r2.available else r2.reason}")
     if r2.available:
@@ -247,9 +267,84 @@ def cmd_measure(node: str):
     print(f"R2 {r2.bucket}: 객체 {count:,}개 · {total/1e9:.2f} GB → {USAGE.relative_to(ROOT)}")
 
 
+# ------------------------------------------------------------------ 이관
+def vault_summary(root: Path) -> dict:
+    out = {}
+    for kind in ("blobs", "thumbs", "audio", "originals", "metadata", "ledger", "checkpoints", "logs"):
+        d = root / kind
+        if d.exists():
+            n = b = 0
+            for f in d.rglob("*"):
+                if f.is_file():
+                    n += 1
+                    b += f.stat().st_size
+            out[kind] = {"files": n, "bytes": b}
+    return out
+
+
+def cmd_handoff(node: str, vault_arg: str | None):
+    """회사 맥미니에서 이관 전에: 원장을 모두 서버(GitHub)로 올리고, 외장하드 볼트 목록을 기록한다."""
+    git_pull()
+    st = git("status", "--porcelain", check=False).stdout.splitlines()
+    others = [l for l in st if f"/{node}/" not in l and f"{node}.jsonl" not in l]
+    try:
+        vp = find_vault(vault_arg)
+    except Exception as e:  # noqa: BLE001
+        vp = None
+        print("[handoff] 외장하드:", e)
+    summary = vault_summary(vp) if vp else {}
+    rec = {"node": node, "at": catalog.now_iso(), "vault": str(vp) if vp else None, "vault_summary": summary,
+           "uncommitted_outside_node": others[:50]}
+    catalog.save_json(catalog.state_dir(node) / "handoff.json", rec)
+    if vp:
+        (vp / "manifests").mkdir(parents=True, exist_ok=True)
+        (vp / "manifests" / f"handoff-{node}-{datetime.now().strftime('%Y%m%d-%H%M')}.json").write_text(
+            json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+    git_push(node, f"chore(node:{node}): 이관 전 인계 기록")
+    unpushed = git("log", "--oneline", "@{u}..HEAD", check=False).stdout.strip()
+    print("\n[handoff] 외장하드 볼트:", vp or "없음")
+    for k, v in summary.items():
+        print(f"  {k:12s} {v['files']:>8,}개 {v['bytes']/1e9:8.2f} GB")
+    print("[handoff] GitHub 에 아직 안 올라간 커밋:", unpushed or "없음 ✓")
+    if others:
+        print("[handoff] ⚠ 노드 폴더 밖에서 바뀐 파일 (직접 확인 필요):")
+        for l in others[:30]:
+            print("   ", l)
+    print("[handoff] 다음: 외장하드 전체를 개인 외장하드로 복사한 뒤 verify_copy.py 로 확인하세요 (docs/MIGRATION_2026-11-30.md)")
+
+
+def cmd_retire(target: str):
+    """target 노드를 끈다: active=false, 남은 활성 노드끼리 shard 를 다시 나눈다. 커밋·푸시까지."""
+    git_pull()
+    path = catalog.CONFIG / "nodes.json"
+    cfg = json.loads(path.read_text(encoding="utf-8"))
+    nodes = cfg.get("nodes") or {}
+    if target not in nodes:
+        raise SystemExit(f"{target} 노드가 config/nodes.json 에 없습니다")
+    nodes[target]["active"] = False
+    nodes[target]["shard"] = None
+    nodes[target]["label"] = nodes[target].get("label", target).split(" — ")[0] + f" — 종료 ({datetime.now().strftime('%Y-%m-%d')})"
+    keep = [n for n, v in nodes.items() if v.get("active") and v.get("shard") is not None]
+    for i, n in enumerate(sorted(keep, key=lambda n: nodes[n]["shard"])):
+        nodes[n]["shard"] = i
+    cfg["shards"] = max(1, len(keep))
+    path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    git("add", "--", str(path))
+    git("commit", "-m", f"chore(nodes): {target} 종료 — {', '.join(keep)} 가 전부 맡음")
+    for attempt in range(4):
+        if git("push", check=False).returncode == 0:
+            print(f"✓ {target} 종료. 이제 {', '.join(keep)} 가 전부 맡습니다. {target} 은 다음 실행에서 스스로 멈춥니다.")
+            print("  그 기기에서 예약 실행까지 지우려면: bash scripts/node/uninstall_launchd.sh")
+            return
+        git("pull", "--rebase", "--autostash", check=False)
+        time.sleep(2 ** attempt)
+    raise SystemExit("push 실패 — 네트워크를 확인하고 다시 실행하세요")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["status", "run", "materialize", "measure-r2"])
+    ap.add_argument("command", choices=["status", "run", "materialize", "measure-r2", "handoff", "retire"])
+    ap.add_argument("target", nargs="?", help="retire 할 노드 이름")
     ap.add_argument("--node")
     ap.add_argument("--vault", help="외장하드 볼트 경로 (기본: 자동 탐색)")
     ap.add_argument("--discover", type=int, default=100, help="소스별 신규 발견 상한 (0 이면 건너뜀)")
@@ -263,6 +358,10 @@ def main():
     a = ap.parse_args()
     node = catalog.current_node(a.node)
 
+    if a.command == "retire":
+        return cmd_retire(a.target or node)
+    if a.command == "handoff":
+        return cmd_handoff(node, a.vault)
     if a.command == "status":
         return cmd_status(node, a.vault)
     if a.command == "measure-r2":
@@ -270,41 +369,72 @@ def main():
         if not a.no_git:
             git_push(node, f"chore(node:{node}): R2 사용량 측정")
         return
-    vault_path = find_vault(a.vault)
-    vault = Vault(vault_path) if vault_path else None
-    if a.command == "materialize":
-        materialize(node, vault, a.limit, not a.no_upload)
+    # run / materialize
+    if a.command == "run" and not a.no_git:
+        git_pull()  # 설정(nodes.json)도 최신으로 — 종료된 노드는 여기서 멈춘다
+    me = catalog.node_info(node)
+    if me and not me.get("active", True):
+        print(f"[node] {node} 는 종료된 노드입니다 (config/nodes.json). 아무 작업도 하지 않습니다. 예약 실행 해제: bash scripts/node/uninstall_launchd.sh")
         return
+    roles = catalog.node_roles(node)
+    ephemeral = bool(me.get("ephemeral"))
+    scratch = None
+    try:
+        vault_path = find_vault(a.vault)
+    except Exception as e:  # noqa: BLE001  (회사 맥미니: 외장하드가 없으면 vault.py 가 막는다)
+        vault_path = None
+        print("[node] 외장하드:", e)
+    if not vault_path and ephemeral:
+        # 외장하드를 비운 뒤에도 R2 업로드용 작업 공간만 잠깐 쓰고 지운다 (서버에 올라간 것만 기록)
+        scratch = Path.home() / ".letsart" / "scratch_vault"
+        scratch.mkdir(parents=True, exist_ok=True)
+        vault_path = scratch
+        print(f"[node] 임시 작업 폴더 사용: {scratch} (실행이 끝나면 지움)")
+    vault = Vault(vault_path) if vault_path else None
+    try:
+        if a.command == "materialize":
+            materialize(node, vault, a.limit, not a.no_upload, ephemeral)
+            return
+        run_steps(a, node, roles, ephemeral, vault, vault_path)
+    finally:
+        if scratch:
+            shutil.rmtree(scratch, ignore_errors=True)
 
-    # run
-    if not a.no_git:
-        git_pull()
-    if a.discover > 0:
+
+def run_steps(a, node, roles, ephemeral, vault, vault_path):
+    st = {}
+    if a.discover > 0 and "discover" in roles:
         subprocess.run([sys.executable, str(ROOT / "scripts/collect/open_access_collector.py"),
                         "--node", node, "--per-source", str(a.discover)], check=False)
-    if a.photos > 0:
+    if a.photos > 0 and "photos" in roles:
         subprocess.run([sys.executable, str(ROOT / "scripts/collect/photo_collector.py"), "--node", node, "--per-theme", str(a.photos)], check=False)
-    st = materialize(node, vault, a.limit, not a.no_upload)
-    if a.standardize > 0 and not a.no_upload:
+    if "materialize" in roles:
+        st = materialize(node, vault, a.limit, not a.no_upload, ephemeral)
+    if a.standardize > 0 and not a.no_upload and "standardize" in roles and not ephemeral:
+        # R2 원본 백업은 계속 남을 외장하드(집)에만 — 곧 지울 기기에서는 하지 않는다
         from standardize_r2 import standardize  # scripts/node/standardize_r2.py
         standardize(node, vault, R2(), a.standardize)
-    if a.naturalize > 0:  # 음성 합성 전에 구어체로 다듬어 두면 이번 실행에서 바로 자연스러운 음성이 만들어진다
+    if a.naturalize > 0 and "naturalize" in roles:  # 음성 합성 전에 구어체로 다듬어 두면 이번 실행에서 바로 자연스러운 음성이 만들어진다
         subprocess.run([sys.executable, str(ROOT / "scripts/enrich/naturalize_docent.py"), "--node", node, "--limit", str(a.naturalize)], check=False)
-    if a.audio > 0:
+    if a.audio > 0 and "audio" in roles:
         vcfg = catalog.load_json(catalog.CONFIG / "voice.json", {}) or {}
         provider = vcfg.get("node_provider") or vcfg.get("provider") or "edge"
         if provider == "chatterbox":
             try:
                 import chatterbox  # noqa: F401  (설치돼 있을 때만)
             except ImportError:
-                print("[audio] Chatterbox 미설치 → Microsoft 음성으로 생성 (설치: bash scripts/node/install_voice.sh)")
-                provider = "edge"
-        cmd = [sys.executable, str(ROOT / "scripts/enrich/generate_docent_audio.py"), "--node", node, "--limit", str(a.audio), "--provider", provider]
-        if a.no_upload:
-            cmd.append("--no-upload")
-        if vault_path:
-            cmd += ["--vault", str(vault_path)]
-        subprocess.run(cmd, check=False)
+                # 목소리가 섞이지 않게: Chatterbox 가 없는 기기는 음성을 만들지 않는다 (설치: bash scripts/node/install_voice.sh)
+                print("[audio] Chatterbox 미설치 → 이 기기에서는 음성 생성을 건너뜁니다 (목소리 통일)")
+                provider = None
+        if provider:
+            cmd = [sys.executable, str(ROOT / "scripts/enrich/generate_docent_audio.py"), "--node", node, "--limit", str(a.audio), "--provider", provider]
+            if a.no_upload:
+                cmd.append("--no-upload")
+            if ephemeral:
+                cmd.append("--require-upload")
+            if vault_path:
+                cmd += ["--vault", str(vault_path)]
+            subprocess.run(cmd, check=False)
     if not a.no_git:
         git_push(node, f"chore(node:{node}): 수집 {datetime.now().strftime('%Y-%m-%d %H:%M')} · 이미지 {st.get('processed', 0)}점")
 

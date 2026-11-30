@@ -14,6 +14,18 @@ def get_node_id() -> str:
     """현재 실행 노드 식별 ('macmini' vs 'imac')"""
     if os.environ.get("LETSART_NODE_ID"):
         return os.environ["LETSART_NODE_ID"].strip().lower()
+    # 렛츠아트 노드 이름(LETSART_NODE / ~/.letsart_node)을 먼저 따른다: home-imac → imac, office-macmini → macmini
+    name = os.environ.get("LETSART_NODE", "")
+    ptr = Path.home() / ".letsart_node"
+    if not name and ptr.exists():
+        try:
+            name = ptr.read_text(encoding="utf-8").strip()
+        except Exception:
+            name = ""
+    if "imac" in name.lower():
+        return "imac"
+    if "macmini" in name.lower():
+        return "macmini"
     host = socket.gethostname().lower()
     if "imac" in host:
         return "imac"
