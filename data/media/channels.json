@@ -1,5 +1,5 @@
 {
-  "_doc": "명화 해설 채널 목록. handle 만 적어 두면 수집기가 channel_id 를 찾아 채운다. platform: youtube 는 자동 수집, 그 밖의 플랫폼(TikTok·Instagram·네이버 등)은 공개 API 가 없어 manual_links.json 에 직접 등록한다.",
+  "_doc": "명화 해설 채널 목록. handle 만 적어 두면 수집기가 channel_id 를 찾아 채운다. platform: youtube 는 자동 수집, 그 밖의 플랫폼(TikTok·Instagram·네이버 등)은 공개 API 가 없어 manual_links.json 에 직접 등록한다. 2026-11-30: 유튜브 채널 검색으로 구독자·최근 영상 제목을 확인해 명화 해설 채널만 추가(영화·음악·게임·AI 자동 생성으로 보이는 채널 제외).",
   "channels": [
     {
       "platform": "youtube",
@@ -24,6 +24,96 @@
       "handle": "@Reason_Of_Art",
       "name": "예술의 이유",
       "channel_id": "UCOmQe3xlkx1f5J-y7X2dcSA"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@명화속숨은이야기Behind",
+      "name": "명화 속 숨은 이야기",
+      "channel_id": "UCRzoOTBNghMt9bcVHQ14hTQ"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@할미아트",
+      "name": "할미아트",
+      "channel_id": "UCujNXKViY2P-YPpCHGTj3yA"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@mysterpiece_story_kr",
+      "name": "위험한명화",
+      "channel_id": "UCyF6bW5r1GUu6symHwegM6w"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@hidden_artstory",
+      "name": "명화 읽어주는 남자",
+      "channel_id": "UCLUeFNcXXWNti2tOggBMZ7Q"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@StoriesofMasterpieces",
+      "name": "명화의 이야기",
+      "channel_id": "UC45ifRZ6hafGFdxWqCLOt2A"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@ARTRACKING",
+      "name": "아트레킹 - 이창용 도슨트",
+      "channel_id": "UCxvR-66g5pFjHuS_hPNjA0Q"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@_TalkAboutArt",
+      "name": "토커바웃아트",
+      "channel_id": "UCKL5lsfBBKi-Rhg1frsbqVg"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@art_walk",
+      "name": "예술산책",
+      "channel_id": "UCLeeAmJ9n_IJfIJomGrmeRg"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@호빛",
+      "name": "호빛의 미술이야기",
+      "channel_id": "UC3AUGvd5ItCz501Zk8FQRjA"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@arthistoryforall",
+      "name": "모두를 위한 미술사",
+      "channel_id": "UCQE2r0rY0PIVQFwvgwlKhAQ"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@bluff_museum",
+      "name": "허세미술관",
+      "channel_id": "UCJzHJ6rysDA1xCb16gzL06w"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@동구리미술관",
+      "name": "동구리미술관",
+      "channel_id": "UCIEO5-siKuGG4M_pYFdZdsg"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@artking_jeong",
+      "name": "미술왕 정우철",
+      "channel_id": "UCKBucetzNUZ6dYlmav8m5Nw"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@artfrnds",
+      "name": "아트프렌즈",
+      "channel_id": "UCnWHB-Z02MgD6Vgs4Sstf8w"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@GreatArtExplained",
+      "name": "Great Art Explained",
+      "channel_id": "UCePDFpCr78_qmVtpoB1Axaw"
     }
   ]
 }
