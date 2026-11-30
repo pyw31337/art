@@ -17,6 +17,7 @@ import re
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -45,6 +46,32 @@ def resolve_channel_id(handle: str, key: str | None) -> str | None:
     html = http("https://www.youtube.com/" + urllib.parse.quote(handle)).decode("utf-8", "ignore")
     m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', html) or re.search(r'"channelId":"(UC[\w-]{22})"', html)
     return m.group(1) if m else None
+
+
+REASONS = {
+    "accessNotConfigured": "Google Cloud 프로젝트에서 'YouTube Data API v3' 가 사용 설정되지 않았습니다 (API 및 서비스 → 라이브러리 → YouTube Data API v3 → 사용)",
+    "SERVICE_DISABLED": "Google Cloud 프로젝트에서 'YouTube Data API v3' 가 사용 설정되지 않았습니다 (API 및 서비스 → 라이브러리 → YouTube Data API v3 → 사용)",
+    "API_KEY_HTTP_REFERRER_BLOCKED": "키에 '웹사이트(HTTP 리퍼러) 제한'이 걸려 있어 서버에서 쓸 수 없습니다 → 애플리케이션 제한을 '없음'으로",
+    "API_KEY_IP_ADDRESS_BLOCKED": "키에 'IP 주소 제한'이 걸려 있습니다 → 애플리케이션 제한을 '없음'으로",
+    "API_KEY_SERVICE_BLOCKED": "키의 'API 제한' 목록에 YouTube Data API v3 가 없습니다 → 목록에 추가",
+    "API_KEY_INVALID": "키 값이 잘못되었습니다 (복사할 때 공백·줄바꿈이 섞였는지 확인)",
+    "keyInvalid": "키 값이 잘못되었습니다 (복사할 때 공백·줄바꿈이 섞였는지 확인)",
+    "quotaExceeded": "오늘 무료 할당량(10,000 유닛)을 다 썼습니다 → 내일 자동 재개",
+}
+
+
+def api_error(e: urllib.error.HTTPError) -> str:
+    """구글 API 오류 본문에서 원인을 뽑아 한국어로 설명한다 (키 값은 출력하지 않음)."""
+    try:
+        err = json.loads(e.read().decode("utf-8", "ignore")).get("error", {})
+    except Exception:  # noqa: BLE001
+        return f"HTTP {e.code}"
+    codes = [x.get("reason") for x in err.get("errors", [])]
+    codes += [d.get("reason") for d in err.get("details", []) if isinstance(d, dict)]
+    for c in codes:
+        if c in REASONS:
+            return f"{REASONS[c]} [{c}]"
+    return f"HTTP {e.code} {(err.get('message') or '')[:160]} {codes}"
 
 
 def via_rss(cid: str) -> list[dict]:
@@ -83,6 +110,7 @@ def main():
     cfg = catalog.load_json(CH, {"channels": []})
     videos = catalog.load_json(OUT, {}) or {}
     changed_cfg = False
+    api_broken = ""
     for ch in cfg["channels"]:
         if ch.get("platform") != "youtube":
             continue
@@ -93,14 +121,22 @@ def main():
             if not ch["channel_id"]:
                 print(f"  ! {ch['name']} ({ch['handle']}): 채널을 찾지 못함 — handle 을 확인하세요")
                 continue
-            items = via_api(ch["channel_id"], key, 40) if key else via_rss(ch["channel_id"])
+            mode = "RSS"
+            if key and not api_broken:
+                try:
+                    items, mode = via_api(ch["channel_id"], key, 40), "API"
+                except urllib.error.HTTPError as e:
+                    api_broken = api_error(e)
+                    print(f"  ! YouTube API 키 사용 불가: {api_broken} → 이번 실행은 RSS(채널별 최근 15개)로 대신합니다", file=sys.stderr)
+            if mode == "RSS":
+                items = via_rss(ch["channel_id"])
             new = 0
             for v in items:
                 if v["id"] and v["id"] not in videos:
                     new += 1
                 videos[v["id"]] = {"title": v["title"], "channel": ch["name"], "channel_id": ch["channel_id"],
                                    "published": v["published"], "description": (v["description"] or "")[:600]}
-            print(f"  {ch['name']}: {len(items)}개 확인 · 신규 {new}개 ({'API' if key else 'RSS'})")
+            print(f"  {ch['name']}: {len(items)}개 확인 · 신규 {new}개 ({mode})")
         except Exception as e:  # noqa: BLE001
             print(f"  ! {ch['name']}: {e}", file=sys.stderr)
         time.sleep(1)
