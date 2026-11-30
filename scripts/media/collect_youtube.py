@@ -132,8 +132,13 @@ def main():
                 try:
                     items, mode = via_api(ch["channel_id"], key, 60, {k for k, v in videos.items() if v.get("channel_id") == ch["channel_id"]}), "API"
                 except urllib.error.HTTPError as e:
-                    api_broken = api_error(e)
-                    print(f"  ! YouTube API 키 사용 불가: {api_broken} → 이번 실행은 RSS(채널별 최근 15개)로 대신합니다", file=sys.stderr)
+                    why = api_error(e)
+                    if e.code == 404 or "playlistNotFound" in why:
+                        # 채널 하나의 문제(공개 업로드 목록이 없음 등) → 이 채널만 RSS 로, 다른 채널은 계속 API
+                        print(f"  ! {ch['name']}: 업로드 목록을 찾지 못함 → 이 채널만 RSS 로 받습니다", file=sys.stderr)
+                    else:
+                        api_broken = why
+                        print(f"  ! YouTube API 키 사용 불가: {api_broken} → 이번 실행은 RSS(채널별 최근 15개)로 대신합니다", file=sys.stderr)
             if mode == "RSS":
                 items = via_rss(ch["channel_id"])
             new = 0
