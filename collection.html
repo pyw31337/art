@@ -343,10 +343,21 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     }
 
-    .c-hero { position: relative; overflow: hidden; min-height: 420px; display: flex; align-items: flex-end; }
+    .c-hero { position: relative; overflow: hidden; min-height: var(--hero-h); display: flex; align-items: flex-end; background: #000; }
     .c-hero .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55); }
+    /* 작가 초상화: 흐린 확대 배경 + 오른쪽에 선명한 초상 (세로 그림이 잘리지 않게) */
+    .c-hero.has-portrait .bgimg { filter: blur(26px) brightness(.42) saturate(1.1); transform: scale(1.15); }
+    .c-hero .portrait { position: absolute; right: var(--gutter); bottom: 0; height: calc(100% - 28px); width: auto; max-width: 48%; object-fit: contain; object-position: right bottom;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%); mask-image: linear-gradient(to right, transparent 0, #000 18%); }
+    .c-hero.has-portrait .wrap > * { max-width: min(68ch, 52%); }
+    .c-hero .hero-credit { position: absolute; z-index: 2; right: var(--gutter); bottom: 12px; font-size: 12px; color: rgba(255,255,255,.55); }
+    @media (max-width: 820px) {
+      .c-hero .portrait { display: none; }
+      .c-hero.has-portrait .bgimg { filter: brightness(.5); transform: none; object-position: center 20%; }
+      .c-hero.has-portrait .wrap > * { max-width: none; }
+    }
     .c-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 0%, rgba(12,12,13,.2) 60%, rgba(12,12,13,.4) 100%); }
-    .c-hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 120px; padding-bottom: 40px; }
+    .c-hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 48px; padding-bottom: 40px; }
     .c-hero .kind { font-size: 13px; letter-spacing: .12em; color: rgba(255,255,255,.7); font-weight: 600; }
     .c-hero h1 { font-family: var(--font-serif); font-size: clamp(32px, 5vw, 60px); line-height: 1.15; margin: 8px 0 6px; }
     .c-hero .sub { color: rgba(255,255,255,.8); }
@@ -589,8 +600,23 @@
       }
     }
 
-    const cover = meta.cover || (data.items[0] && data.items[0].im);
-    if (cover) document.getElementById("hero").insertAdjacentHTML("afterbegin", img(cover, "", "bgimg", 'loading="eager"'));
+    const hero = document.getElementById("hero");
+    // 작가: 1순위 초상화(위키백과 대표 이미지 → 작가 사전 아바타), 2순위 대표작 / 그 밖: 대표 이미지
+    const portrait = type === "artist" ? (meta.portrait || meta.avatar) : "";
+    if (portrait) {
+      hero.classList.add("has-portrait");
+      hero.insertAdjacentHTML("afterbegin", img(portrait, "", "bgimg", 'loading="eager"') +
+        img(portrait, (meta.name || "") + " 초상", "portrait", 'loading="eager" fetchpriority="high"'));
+      const pi = hero.querySelector(".portrait");
+      // 작은 초상(아바타 등)은 원래 크기의 1.6배까지만 키워 흐릿해지지 않게
+      pi.addEventListener("load", () => { if (pi.naturalHeight && pi.naturalHeight < 600) pi.style.height = Math.round(pi.naturalHeight * 1.6) + "px"; });
+      pi.addEventListener("error", () => { hero.classList.remove("has-portrait"); hero.querySelectorAll(".bgimg,.portrait").forEach((n) => n.remove());
+        const c = meta.cover || (data.items[0] && data.items[0].im); if (c) hero.insertAdjacentHTML("afterbegin", img(c, "", "bgimg", 'loading="eager"')); });
+    } else {
+      const cover = meta.cover || (data.items[0] && data.items[0].im);
+      if (cover) hero.insertAdjacentHTML("afterbegin", img(cover, "", "bgimg", 'loading="eager" fetchpriority="high"'));
+      if (type === "artist" && data.items[0]) hero.insertAdjacentHTML("beforeend", `<a class="hero-credit" href="${LA.workUrl(data.items[0].i, ref)}">대표작 · ${esc(data.items[0].t)}</a>`);
+    }
     document.getElementById("actions").innerHTML = `
       <a class="btn btn-primary btn-lg" href="${LA.frameUrl({ list: ref })}">${icon("play")}액자로 재생</a>
       <a class="btn btn-ghost btn-lg" href="${LA.frameUrl({ list: ref, docent: true })}">${icon("headphones")}도슨트와 함께</a>`;

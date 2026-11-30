@@ -183,11 +183,40 @@ def enrich_artists(artists: list[tuple[str, str, str]], budget: int, out: dict, 
     print(f"  [artists] {len(todo)}명 확인 · 채택 {sum(1 for a, _, _ in todo if a in out)}")
 
 
+def enrich_portraits(out: dict, budget: int):
+    """작가 위키백과 문서의 대표 이미지(대개 초상화·자화상·사진) → 컬렉션 히어로 배경용.
+    영어 문서를 먼저, 없으면 한국어 문서. 원본은 위키미디어 CDN 에서 바로 보여준다(1600px 썸네일). 없으면 {} 로 기록해 다시 묻지 않는다."""
+    todo = [(aid, rec) for aid, rec in out.items() if "portrait" not in rec and (rec.get("en") or rec.get("ko"))][:budget]
+    for lang in ("en", "ko"):
+        batch = [(aid, urllib.parse.unquote(rec[lang]["url"].rsplit("/wiki/", 1)[-1]).replace("_", " "))
+                 for aid, rec in todo if rec.get(lang, {}).get("url") and "portrait" not in rec]
+        for i in range(0, len(batch), 40):
+            chunk = batch[i:i + 40]
+            q = {"action": "query", "format": "json", "formatversion": "2", "redirects": "1", "prop": "pageimages",
+                 "piprop": "original|thumbnail|name", "pithumbsize": "1600", "pilicense": "free", "titles": "|".join(t for _, t in chunk), "maxlag": "5"}
+            r = get(f"https://{lang}.wikipedia.org/w/api.php?" + urllib.parse.urlencode(q))
+            alias = {n["from"]: n["to"] for k in ("normalized", "redirects") for n in (r.get("query", {}).get(k) or [])}
+            pages = {p["title"]: p for p in r.get("query", {}).get("pages", [])}
+            for aid, t in chunk:
+                t2 = alias.get(alias.get(t, t), alias.get(t, t))
+                pg = pages.get(t2) or {}
+                th, org = pg.get("thumbnail") or {}, pg.get("original") or {}
+                # 너무 작거나 아이콘(svg) 같은 이미지는 쓰지 않는다
+                if th.get("source") and not str(pg.get("pageimage", "")).lower().endswith(".svg") and max(org.get("width", 0), org.get("height", 0)) >= 500:
+                    out[aid]["portrait"] = {"img": th["source"], "w": th.get("width"), "h": th.get("height"),
+                                            "file": pg.get("pageimage"), "ow": org.get("width"), "oh": org.get("height")}
+            time.sleep(0.5)
+    for aid, rec in todo:
+        rec.setdefault("portrait", {})
+    print(f"  [portraits] {len(todo)}명 확인 · 초상 {sum(1 for _, r in todo if r.get('portrait'))}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--works", type=int, default=600, help="미술관 ID 로 조회할 작품 수 상한")
     ap.add_argument("--titled", type=int, default=300, help="한국어 제목으로 조회할 작품 수 상한")
     ap.add_argument("--artists", type=int, default=150)
+    ap.add_argument("--portraits", type=int, default=800, help="초상화(위키백과 대표 이미지)를 찾을 작가 수 상한")
     a = ap.parse_args()
 
     works = catalog.load_json(OUT / "wiki_works.json", {}) or {}
@@ -207,6 +236,7 @@ def main():
     try:
         enrich_titled_works(titled, a.titled, works, misses)
         enrich_artists(alist, a.artists, artists, misses)
+        enrich_portraits(artists, a.portraits)
     except RuntimeError as e:
         print("  ! 위키백과 조회 중단:", e, file=sys.stderr)
 

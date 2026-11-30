@@ -42,11 +42,9 @@
   </style>
 </head>
 <body>
+  <section class="la-hero page-hero" id="pageHero"><div class="wrap"><h1>작품 탐색</h1>
+      <p>미술관, 주제, 작가를 골라 감상하거나 바로 액자로 재생하세요.</p></div></section>
   <main class="wrap">
-    <div class="page-head">
-      <h1>작품 탐색</h1>
-      <p>미술관, 주제, 작가를 골라 감상하거나 바로 액자로 재생하세요.</p>
-    </div>
     <div class="tabs" role="tablist">
       <a role="tab" href="?tab=museum" data-tab="museum">미술관</a>
       <a role="tab" href="?tab=theme" data-tab="theme">주제</a>
@@ -62,6 +60,7 @@
     const { icon, esc, img, fmt, qs } = LA;
     let tab = qs("tab") || (qs("q") ? "search" : "museum");
     LA.header(tab === "search" ? "" : tab);
+    LA.heroBackdrop(document.getElementById("pageHero"));
     document.querySelectorAll("[data-tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === tab)));
     const view = document.getElementById("view");
     const f = await LA.facets();

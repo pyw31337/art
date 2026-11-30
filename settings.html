@@ -228,11 +228,9 @@
   </style>
 </head>
 <body>
+  <section class="la-hero page-hero" id="pageHero"><div class="wrap"><h1>내 액자</h1>
+      <p>나만의 재생목록, 배경음악, 액자 설정을 이 브라우저에 저장합니다. 설정 파일로 내려받아 다른 기기에서 가져오면 그대로 이어서 쓸 수 있어요.</p></div></section>
   <main class="wrap">
-    <div class="page-head">
-      <h1>내 액자</h1>
-      <p>나만의 재생목록, 배경음악, 액자 설정을 이 브라우저에 저장합니다. 설정 파일로 내려받아 다른 기기에서 가져오면 그대로 이어서 쓸 수 있어요.</p>
-    </div>
 
     <section class="panel" id="plPanel">
       <header><div><h2>내 재생목록</h2><p>보고 싶은 주제·사진 테마·미술관·작가를 골라 하나의 액자 재생목록으로 묶습니다.</p></div>
@@ -297,6 +295,7 @@
   (async function () {
     const { icon, esc, img, fmt, prefs, store } = LA;
     LA.header("settings");
+    LA.heroBackdrop(document.getElementById("pageHero"));
     document.querySelectorAll("[data-i]").forEach((el) => el.insertAdjacentHTML("afterbegin", icon(el.dataset.i)));
     const $ = (s) => document.getElementById(s);
     const toast = (m) => { const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); };
