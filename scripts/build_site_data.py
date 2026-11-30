@@ -469,7 +469,7 @@ def main():
             "life": d.get("lifespan", ""), "nation": d.get("nationality", ""), "movement": d.get("movement", ""),
             "bio": bio, "avatar": d.get("avatar") or "", "thumb": items[0]["thumb"],
             # 컬렉션 히어로 배경: 1순위 초상화(위키백과 대표 이미지, 없으면 작가 사전 아바타), 2순위 대표작
-            "portrait": (wa.get("portrait") or {}).get("img") or "", "portrait_r": portrait_ratio(wa.get("portrait")),
+            "portrait": wm_size((wa.get("portrait") or {}).get("img") or "", 1280), "portrait_r": portrait_ratio(wa.get("portrait")),
             "cover": items[0]["img"],
             "wiki": (wa.get("ko") or wa.get("en") or {}).get("url", ""),
         })
