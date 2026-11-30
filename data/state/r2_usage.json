@@ -1,8 +1,8 @@
 {
-  "measured_at": "2026-11-30T03:07:28+00:00",
+  "measured_at": "2026-11-30T03:20:09+00:00",
   "measured_by": "ci",
-  "objects": 16100,
-  "bytes": 13384342494,
+  "objects": 16249,
+  "bytes": 13388564100,
   "bucket": "letsart-masterpieces",
   "by_prefix": {
     "uhd · .webp": {
@@ -14,8 +14,8 @@
       "bytes": 104513228
     },
     "att/v1/blobs · .webp": {
-      "objects": 315,
-      "bytes": 53451664
+      "objects": 464,
+      "bytes": 57673270
     },
     "featured · .webp": {
       "objects": 68,

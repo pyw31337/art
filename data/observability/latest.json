@@ -1,25 +1,26 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261130T030833Z",
-  "observed_at": "2026-11-30T03:08:33.299105+00:00",
+  "run_id": "art-20261130T032110Z",
+  "observed_at": "2026-11-30T03:21:10.698173+00:00",
   "service_id": "art",
   "source": "met+cma+aic open access",
   "stages": {
     "collect": {
       "status": "partial",
-      "ok": 202,
+      "ok": 150,
       "per_source": {
         "aic": 0,
         "cma": 150,
-        "met": 52
+        "met": 0
       },
       "failed_sources": [
-        "aic"
+        "aic",
+        "met"
       ]
     },
     "analyze": {
       "status": "success",
-      "ok": 3260,
+      "ok": 3660,
       "detail": "palette extraction (cumulative)"
     },
     "quality": {
@@ -29,16 +30,16 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-11-30T03:08:23+00:00"
+      "built_at": "2026-11-30T03:20:56+00:00"
     }
   },
   "counts": {
-    "records": 14180,
-    "increment": 202,
+    "records": 14330,
+    "increment": 150,
     "by_source": {
       "eco": 7865,
       "curated": 34,
-      "cma": 2215,
+      "cma": 2365,
       "aic": 1528,
       "met": 2538
     },
