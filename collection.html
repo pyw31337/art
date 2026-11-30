@@ -12,111 +12,250 @@
     /* ========================================================
        ARTIST DOSSIER & PROFILE ACCORDION (상단 생애/이력 뷰어)
        ======================================================== */
-    .artist-dossier-card {
-      margin-top: 20px;
-      max-width: 820px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 20px 24px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    /* ------------------------------------------------------------
+       거장 전용 스토리 & 인터랙티브 타임라인 섹션 (매거진 에세이 스타일)
+       박스 테두리 남발 지양, 자연스러운 타이포그래피와 여백 중심
+    ------------------------------------------------------------ */
+    .artist-story-wrap {
+      margin: 24px 0 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
     }
-    .artist-dossier-card:hover {
-      border-color: rgba(147, 197, 253, 0.45);
-      background: rgba(255, 255, 255, 0.08);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    .artist-quote-box {
+      position: relative;
+      padding: 22px 28px 22px 34px;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+      border-left: 3px solid #60a5fa;
+      border-radius: 0 12px 12px 0;
     }
-    .dossier-header {
+    .artist-quote-box::before {
+      content: "“";
+      position: absolute;
+      top: -8px;
+      left: 12px;
+      font-size: 46px;
+      font-family: var(--font-serif);
+      color: rgba(96, 165, 250, 0.25);
+      line-height: 1;
+    }
+    .artist-quote-text {
+      font-family: var(--font-serif);
+      font-size: clamp(15.5px, 1.8vw, 19px);
+      line-height: 1.6;
+      color: #f1f5f9;
+      font-style: italic;
+      word-break: keep-all;
+    }
+    .artist-headline-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 12px;
-      cursor: pointer;
-      user-select: none;
+      margin-bottom: 14px;
     }
-    .dossier-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .dossier-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.7), rgba(29, 78, 216, 0.8));
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-      letter-spacing: 0.02em;
-    }
-    .dossier-name {
-      font-size: 16px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .dossier-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #e2e8f0;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 12px;
+    .artist-headline {
+      font-size: clamp(20px, 2.4vw, 28px);
+      font-family: var(--font-serif);
+      color: #fff;
       font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .artist-summary-p {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 36px;
+      word-break: keep-all;
+      max-width: 960px;
+    }
+
+    /* ⓘ 출처 숨김 버튼 & 팝오버 */
+    .source-info-wrap { position: relative; display: inline-block; }
+    .source-info-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 3px 10px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .dossier-toggle-btn:hover {
-      background: rgba(37, 99, 235, 0.6);
-      color: #ffffff;
-      border-color: rgba(147, 197, 253, 0.6);
+    .source-info-btn:hover {
+      color: #93b4ff;
+      border-color: #93b4ff;
+      background: rgba(147, 180, 255, 0.08);
     }
-    .dossier-toggle-btn svg {
-      width: 13px;
-      height: 13px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.2;
-      transition: transform 0.25s ease;
+    .source-popover {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 32px;
+      z-index: 50;
+      width: 280px;
+      padding: 14px 16px;
+      background: #18181b;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.5;
     }
-    .artist-dossier-card.expanded .dossier-toggle-btn svg {
-      transform: rotate(180deg);
-    }
-    .dossier-body {
-      font-size: 14px;
-      line-height: 1.75;
-      color: #cbd5e1;
-      white-space: pre-line;
-      position: relative;
-    }
-    .dossier-body.collapsed {
-      max-height: 115px;
-      overflow: hidden;
-      mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
-      -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
-    }
-    .dossier-footer {
+    .source-popover.active { display: block; }
+    .source-popover a { color: #60a5fa; text-decoration: underline; margin-top: 6px; display: inline-block; }
+
+    /* 인생 연표 타임라인 UI */
+    .section-subhead {
+      font-size: 15px;
+      font-weight: 600;
+      color: #93b4ff;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 11.5px;
-      color: #94a3b8;
+      gap: 8px;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
     }
-    .dossier-source {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .timeline-card {
+      position: relative;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.2s ease;
+    }
+    .timeline-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(147, 180, 255, 0.3);
+      transform: translateY(-2px);
+    }
+    .timeline-card-header {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .timeline-card-year {
+      font-size: 17px;
+      font-weight: 700;
+      color: #60a5fa;
+      font-family: var(--font-serif);
+    }
+    .timeline-card-age {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .timeline-card-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .timeline-card-desc {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    /* 생애 5대 서사 챕터 */
+    .chapters-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .chapter-item {
+      padding: 20px 24px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background 0.2s ease;
+    }
+    .chapter-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .chapter-top {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .chapter-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #3b82f6;
+      letter-spacing: 0.08em;
+    }
+    .chapter-heading {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .chapter-period {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-left: auto;
+    }
+    .chapter-p {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.85);
+      word-break: keep-all;
+    }
+
+    /* 역사 시각 아카이브 3단 */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .archive-card {
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease;
+    }
+    .archive-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .archive-card-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      background: #111;
+    }
+    .archive-card-body {
+      padding: 12px 14px;
+    }
+    .archive-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .archive-card-desc {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.45;
+      word-break: keep-all;
     }
 
     /* 미술관 상세 도시에 카드 (RULE #78 규격 & 글래스모피즘) */
@@ -220,8 +359,9 @@
   </style>
 </head>
 <body>
-  <section class="c-hero" id="hero"><div class="wrap"><p class="kind" id="kind"></p><h1 id="title" class="skeleton" style="width:50%;height:1.2em;border-radius:8px"></h1><p class="sub" id="sub"></p><p class="desc" id="desc"></p><div id="artistDossier"></div><div id="museumDossier"></div><div class="c-actions" id="actions"></div></div></section>
+  <section class="c-hero" id="hero"><div class="wrap"><p class="kind" id="kind"></p><h1 id="title" class="skeleton" style="width:50%;height:1.2em;border-radius:8px"></h1><p class="sub" id="sub"></p><p class="desc" id="desc"></p><div id="museumDossier"></div><div class="c-actions" id="actions"></div></div></section>
   <main class="wrap">
+    <section id="artistStorySection"></section>
     <div class="toolbar">
       <p class="muted" id="count"></p>
       <select class="sort" id="sort" aria-label="정렬">
@@ -258,61 +398,138 @@
     document.getElementById("sub").textContent = subParts.filter(Boolean).join(" · ");
     document.getElementById("desc").textContent = meta.bio || (type === "museum" ? meta.desc : "") || "";
 
-    // 작가 생애 이력 심층 분석 및 폴딩 도시에 렌더링
+    // 작가 전용 심층 스토리 & 인터랙티브 타임라인 섹션 (본문 상단에 매거진 형식으로 렌더링)
     if (type === "artist") {
-      const bioText = meta.full_bio || meta.bio || "";
-      if (bioText && bioText.length > 50) {
-        const isLong = bioText.length > 180;
-        const dossierEl = document.getElementById("artistDossier");
-        const sourceText = meta.bio_source || "국립미술관 원장 & 위키피디아 아카이브";
-        
-        dossierEl.innerHTML = `
-          <div class="artist-dossier-card ${isLong ? 'collapsed' : ''}" id="dossierCard">
-            <div class="dossier-header" onclick="window.toggleArtistDossier()">
-              <div class="dossier-title-group">
-                <span class="dossier-badge">${icon("user")} 작가 생애 & 프로필</span>
-                <span class="dossier-name">${esc(data.title)}</span>
+      const storyEl = document.getElementById("artistStorySection");
+      const dossiers = await LA.get("artist_dossiers.json").catch(() => ({}));
+      const artistData = dossiers[id] || (meta.name && dossiers[meta.name.trim().toLowerCase()]) || null;
+
+      if (artistData && storyEl) {
+        document.getElementById("desc").style.display = "none";
+
+        let html = '<div class="artist-story-wrap">';
+
+        // 1. 대표 인용구 (Quote)
+        if (artistData.quote) {
+          html += `
+            <div class="artist-quote-box">
+              <p class="artist-quote-text">${esc(artistData.quote)}</p>
+            </div>
+          `;
+        }
+
+        // 2. 헤드라인 및 출처 ⓘ 버튼 (팝오버 토글)
+        html += `
+          <div class="artist-headline-row">
+            <h2 class="artist-headline">${esc(artistData.headline || data.title + '의 예술 세계')}</h2>
+            <div class="source-info-wrap">
+              <button class="source-info-btn" type="button" onclick="window.toggleSourcePopover()" aria-label="출처 안내">
+                ${icon("info")} 출처 정보
+              </button>
+              <div class="source-popover" id="sourcePopover">
+                <strong>학술 아카이브 출처</strong>
+                <p style="margin-top:6px; color:rgba(255,255,255,0.7);">${esc((artistData.source && artistData.source.institution) || '위키백과 공식 아카이브 및 미술관 원장')}</p>
+                ${(artistData.source && artistData.source.wiki_url) ? `<a href="${esc(artistData.source.wiki_url)}" target="_blank" rel="noopener">공식 백과사전 학술 원문 ↗</a>` : ''}
               </div>
-              ${isLong ? `
-                <button class="dossier-toggle-btn" type="button" aria-expanded="false" id="dossierBtn">
-                  <span id="dossierBtnText">생애 전체보기</span>
-                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-                </button>
-              ` : ''}
-            </div>
-            <div class="dossier-body ${isLong ? 'collapsed' : ''}" id="dossierBody">
-              ${esc(bioText)}
-            </div>
-            <div class="dossier-footer">
-              <span class="dossier-source">출처: ${esc(sourceText)}</span>
-              ${meta.wiki ? `<a href="${esc(meta.wiki)}" target="_blank" rel="noopener" style="color:#60a5fa; text-decoration:underline;">공식 백과사전 원문 ↗</a>` : ''}
             </div>
           </div>
         `;
 
-        window.toggleArtistDossier = () => {
-          const card = document.getElementById("dossierCard");
-          const body = document.getElementById("dossierBody");
-          const btn = document.getElementById("dossierBtn");
-          const btnText = document.getElementById("dossierBtnText");
-          if (!card || !body) return;
+        // 3. 총평 요약문 (Overview)
+        if (artistData.summary) {
+          html += `<p class="artist-summary-p">${esc(artistData.summary)}</p>`;
+        }
 
-          const isCollapsed = body.classList.contains("collapsed");
-          if (isCollapsed) {
-            body.classList.remove("collapsed");
-            card.classList.add("expanded");
-            if (btnText) btnText.textContent = "간략히 접기";
-            if (btn) btn.setAttribute("aria-expanded", "true");
-          } else {
-            body.classList.add("collapsed");
-            card.classList.remove("expanded");
-            if (btnText) btnText.textContent = "생애 전체보기";
-            if (btn) btn.setAttribute("aria-expanded", "false");
-          }
+        // 4. 생애 연표 타임라인 (Timeline UI)
+        if (artistData.timeline && artistData.timeline.length) {
+          html += `
+            <div class="section-subhead">
+              ${icon("timeline")} 삶의 결정적 순간들 · 인생 연표
+            </div>
+            <div class="timeline-grid">
+              ${artistData.timeline.map(item => `
+                <div class="timeline-card">
+                  <div class="timeline-card-header">
+                    <span class="timeline-card-year">${esc(item.year)}</span>
+                    <span class="timeline-card-age">${esc(item.age || '')}</span>
+                  </div>
+                  <div class="timeline-card-title">${esc(item.title)}</div>
+                  <div class="timeline-card-desc">${esc(item.desc)}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        // 5. 생애 5대 서사 챕터 (Story Chapters)
+        if (artistData.chapters && artistData.chapters.length) {
+          html += `
+            <div class="section-subhead">
+              ${icon("book")} 불멸의 예술 여정 · 시기별 심층 스토리
+            </div>
+            <div class="chapters-stack">
+              ${artistData.chapters.map(c => `
+                <div class="chapter-item">
+                  <div class="chapter-top">
+                    <span class="chapter-badge">CHAPTER ${esc(c.num)}</span>
+                    <h3 class="chapter-heading">${esc(c.title)}</h3>
+                    <span class="chapter-period">${esc(c.years)}</span>
+                  </div>
+                  <p class="chapter-p">${esc(c.body)}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        // 6. 역사 시각 아카이브 & 친필 서신 (Historical Archives)
+        if (artistData.archive_media && artistData.archive_media.length) {
+          html += `
+            <div class="section-subhead">
+              ${icon("image")} 역사적 기록 & 친필 서신 아카이브
+            </div>
+            <div class="archive-grid">
+              ${artistData.archive_media.map(m => `
+                <div class="archive-card">
+                  <img class="archive-card-img" src="${esc(m.url)}" alt="${esc(m.title)}" loading="lazy" />
+                  <div class="archive-card-body">
+                    <div class="archive-card-title">${esc(m.title)}</div>
+                    <div class="archive-card-desc">${esc(m.desc)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        html += '</div>';
+        storyEl.innerHTML = html;
+
+        window.toggleSourcePopover = () => {
+          const p = document.getElementById("sourcePopover");
+          if (p) p.classList.toggle("active");
         };
 
-        // When dossier is present, hide the short desc
-        document.getElementById("desc").style.display = "none";
+        // 외부 클릭 시 팝오버 닫기
+        document.addEventListener("click", (e) => {
+          const btn = e.target.closest(".source-info-btn");
+          const pop = e.target.closest(".source-popover");
+          if (!btn && !pop) {
+            const p = document.getElementById("sourcePopover");
+            if (p) p.classList.remove("active");
+          }
+        });
+      } else if (storyEl) {
+        const bioText = meta.full_bio || meta.bio || "";
+        if (bioText) {
+          document.getElementById("desc").style.display = "none";
+          storyEl.innerHTML = `
+            <div class="artist-story-wrap" style="padding-bottom:16px;">
+              <h2 class="artist-headline" style="margin-bottom:12px;">${esc(data.title)}의 예술 세계</h2>
+              <p class="artist-summary-p" style="margin-bottom:16px;">${esc(bioText)}</p>
+            </div>
+          `;
+        }
       }
 
       // 작가 타이틀 좌측에 아바타 뱃지 결합
