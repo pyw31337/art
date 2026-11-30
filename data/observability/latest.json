@@ -1,51 +1,51 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261130T023930Z",
-  "observed_at": "2026-11-30T02:39:30.624683+00:00",
+  "run_id": "art-20261130T030833Z",
+  "observed_at": "2026-11-30T03:08:33.299105+00:00",
   "service_id": "art",
   "source": "met+cma+aic open access",
   "stages": {
     "collect": {
       "status": "partial",
-      "ok": 300,
+      "ok": 202,
       "per_source": {
-        "aic": 150,
+        "aic": 0,
         "cma": 150,
-        "met": 0
+        "met": 52
       },
       "failed_sources": [
-        "met"
+        "aic"
       ]
     },
     "analyze": {
       "status": "success",
-      "ok": 2860,
+      "ok": 3260,
       "detail": "palette extraction (cumulative)"
     },
     "quality": {
       "status": "success",
-      "with_korean_docent": 286
+      "with_korean_docent": 288
     },
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-11-30T02:39:19+00:00"
+      "built_at": "2026-11-30T03:08:23+00:00"
     }
   },
   "counts": {
-    "records": 13978,
-    "increment": 300,
+    "records": 14180,
+    "increment": 202,
     "by_source": {
       "eco": 7865,
       "curated": 34,
-      "cma": 2065,
+      "cma": 2215,
       "aic": 1528,
-      "met": 2486
+      "met": 2538
     },
     "images_on_r2": 0,
     "with_voice_audio": 0,
-    "with_wikipedia": 435,
-    "with_videos": 847
+    "with_wikipedia": 442,
+    "with_videos": 6283
   },
   "collector_node": "ci"
 }
