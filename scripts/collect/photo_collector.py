@@ -325,8 +325,7 @@ def _nps_thumb(url: str, r2) -> str | None:
             raw = r.read()
         data, _, _ = media.to_webp(raw, 480, 80)
         key = f"att/v1/blobs/{media.sha256(data)}.webp"
-        if not r2.exists(key):
-            r2.put(key, data, "image/webp")
+        r2.put(key, data, "image/webp")  # 같은 키가 있으면 올리지 않음
         return r2lib.public_url(key)
     except Exception as e:  # noqa: BLE001
         print(f"    ! NPS 썸네일 실패: {e}", file=sys.stderr)
@@ -341,7 +340,7 @@ def nps(cursor: dict, budget: int, known: set) -> list[dict]:
         return []  # 공용 키는 하루 요청 수가 적어 하루 1번만
     from lib.r2 import R2
     r2 = R2()
-    if not r2.available():
+    if not r2.available:
         print("    ! R2 키가 없어 NPS 사진은 건너뜁니다 (썸네일 저장 필요)", file=sys.stderr)
         return []
     d = http_json("https://developer.nps.gov/api/v1/parks?" + urllib.parse.urlencode({"limit": 500, "start": 0, "fields": "images", "api_key": key}))
