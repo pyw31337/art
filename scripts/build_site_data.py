@@ -271,6 +271,7 @@ def main():
     federated = list(cat_lib.load_catalog().values())   # 시드 + 모든 수집 노드 원장 (작품 ID 로 중복 제거)
     media_map = cat_lib.load_media()                     # 노드가 외장하드·R2 에 저장한 이미지
     wiki_works = load("enrich/wiki_works.json", {}) or {}
+    ko_dict = load_ko_titles()
     wiki_artists = load("enrich/wiki_artists.json", {}) or {}
     audio_map = load_audio()
     SPOKEN.update(docent_lib.load_spoken())  # 로컬 LLM 이 다듬은 구어체 스크립트
@@ -416,7 +417,21 @@ def main():
         if ww.get("ko_label") and not re.search(r"[가-힣]", w["title"]):
             # 위키데이터 한국어 제목이 있으면 한국어 제목으로, 원제는 부제로
             w["title_en"], w["title"] = w["title"], ww["ko_label"]
+        # 한국어 제목 사전 (위키데이터 작가별 작품 + 수동 사전): 영어 원제로 찾아 한국어 제목·별칭을 붙인다
+        en_title = w.get("title_en") if re.search(r"[가-힣]", w["title"] or "") else w["title"]
+        kos = ko_dict.get((w.get("artist_id") or "", title_key(en_title))) or ko_dict.get(("*", title_key(en_title)))
+        if kos:
+            if not re.search(r"[가-힣]", w["title"] or ""):
+                w["title_en"], w["title"] = w["title"], kos[0]
+            # 별칭 중 '자화상' 같은 흔한 이름은 빼고 (다른 작품 영상까지 끌어온다)
+            w["ko_aliases"] = [k for k in kos if k != w["title"] and k not in GENERIC_TITLES and len(k.replace(" ", "")) >= 3]
         wa = wiki_artists.get(w["artist_id"] or "") or {}
+        if wa.get("ko") and w.get("artist") and not re.search(r"[가-힣]", w["artist"]):
+            # 영어 이름만 있는 작가 → 한국어 위키백과 문서 제목을 한국어 이름으로 (예: Goya → 프란시스코 고야)
+            ko_name = re.sub(r"\s*\(.*?\)\s*", "", wa["ko"].get("title") or "").strip()
+            if re.search(r"[가-힣]", ko_name) and len(ko_name) <= 30:
+                w["artist_en"] = w.get("artist_en") or w["artist"]
+                w["artist"] = ko_name
         if wa.get("ko"):
             w["artist_wiki_ko"] = wa["ko"]
         if wa.get("en"):
@@ -649,6 +664,34 @@ def has_ko_docent(w: dict) -> bool:
 
 
 # ------------------------------------------------------------------ 외부 해설 영상 연결
+def title_key(t: str | None) -> str:
+    """영어 제목 비교용: 악센트·괄호·구두점·관사를 떼고 소문자로."""
+    t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
+    t = re.sub(r"\(.*?\)|\[.*?\]", " ", t)
+    t = re.sub(r"[^a-z0-9 ]+", " ", t)
+    t = re.sub(r"^(the|a|an|le|la|les|l|el|il|lo|der|die|das|de|het) ", "", t.strip())
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def load_ko_titles() -> dict:
+    """(작가ID, 정규화 영어 제목) → [한국어 제목, 별칭…]. 수동 사전이 위키데이터보다 앞선다. 작가ID '*' 는 작가 무관."""
+    out: dict = {}
+    auto = cat_lib.load_json(ROOT / "data/enrich/ko_titles.json", {}) or {}
+    for aid, rows in (auto.get("works") or {}).items():
+        for en, kos in rows:
+            k = (aid, title_key(en))
+            if k[1] and k not in out:
+                out[k] = list(kos)
+    manual = cat_lib.load_json(ROOT / "config/ko_titles_manual.json", {}) or {}
+    for aid, rows in manual.items():
+        if aid.startswith("_"):
+            continue
+        for en, kos in rows.items():
+            k = (aid, title_key(en))
+            out[k] = list(dict.fromkeys(list(kos) + out.get(k, [])))
+    return out
+
+
 GENERIC_TITLES = {"자화상", "풍경", "정물", "초상", "무제", "누드", "습작", "꽃", "여인", "소녀", "수태고지", "성모자", "십자가", "십자가 처형",
                   "동방박사의 경배", "성가족", "목욕하는 여인들", "해바라기", "수련", "바다", "겨울", "봄", "여름", "가을"}
 
@@ -674,9 +717,10 @@ def link_videos(playable, artists, videos: dict, manual: list):
         alias[a["id"]] = names
     by_title = defaultdict(list)
     for w in playable:
-        t = re.sub(r"\s*\(.*?\)\s*", "", w["title"] or "").strip("〈〉《》 ")
-        if re.search(r"[가-힣]", t) and len(t) >= 3:
-            by_title[t].append(w)
+        for raw in [w["title"]] + list(w.get("ko_aliases") or []):
+            t = re.sub(r"\s*\(.*?\)\s*", "", raw or "").strip("〈〉《》 ")
+            if re.search(r"[가-힣]", t) and len(t) >= 3 and w not in by_title[t]:
+                by_title[t].append(w)
     work_links, artist_links = defaultdict(list), defaultdict(list)
     for vid, v in videos.items():
         vt, vd = v.get("title") or "", v.get("description") or ""
@@ -684,15 +728,20 @@ def link_videos(playable, artists, videos: dict, manual: list):
         any_artists = in_title_artists | {aid for aid, names in alias.items() if any(n in vd for n in names)}
         for aid in in_title_artists:  # 작가 연결은 영상 제목에 이름이 있을 때만 (설명란 언급은 잡음이 많음)
             artist_links[aid].append(vid)
-        for t, ws in by_title.items():
-            in_t, in_d = t in vt, t in vd
-            if not (in_t or in_d):
-                continue
-            generic = t in GENERIC_TITLES or len(ws) > 1 or len(t.replace(" ", "")) < 4
+        # 작품 연결은 영상 '제목'에 작품명이 있을 때만 (설명란은 다른 작품·해시태그가 많아 잡음이 큼)
+        hits = [t for t in by_title if t in vt]
+        # 긴 제목이 맞으면 그 안에 든 짧은 제목은 버린다 ('귀에 붕대를 감은 자화상' ⊃ '자화상')
+        hits = [t for t in hits if not any(t != u and t in u for u in hits)]
+        for t in hits:
+            ws = by_title[t]
+            # 흔한 제목·여러 점이 같은 제목·짧은 제목(공백 빼고 6자 미만)은 그 작가 이름이 영상 제목이나 설명에 있어야 한다
+            generic = t in GENERIC_TITLES or len(ws) > 1 or len(t.replace(" ", "")) < 6
             for w in ws:
-                if in_t and (not generic or w["artist_id"] in any_artists):
-                    work_links[w["id"]].append(vid)
-                elif in_d and not generic and w["artist_id"] in in_title_artists:
+                if vid in work_links[w["id"]]:
+                    continue
+                # 흔한 제목('자화상' 등)은 작가가 영상 '제목'에 나와야 한다 (설명란 언급만으로는 다른 화가의 자화상일 수 있음)
+                need = in_title_artists if t in GENERIC_TITLES else any_artists
+                if not generic or w["artist_id"] in need:
                     work_links[w["id"]].append(vid)
     def card(vid):
         v = videos[vid]
