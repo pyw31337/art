@@ -8,6 +8,13 @@
   nasa      NASA 이미지 라이브러리 — 우주·지구 사진. 퍼블릭 도메인. 키 불필요
   pexels    PEXELS_API_KEY 가 있으면 (무료 키, 시간당 200회) — Pexels 라이선스(무료 사용, 출처 표기 권장)
   unsplash  UNSPLASH_ACCESS_KEY 가 있으면 (무료 키, 데모 시간당 50회) — Unsplash 라이선스(무료 사용, 출처 표기)
+  nps       미국 국립공원관리청(NPS) 공원 사진 — 직원이 찍은 'NPS' 표기 사진만(미국 정부 저작물 = 퍼블릭 도메인).
+            NPS_API_KEY(무료, api.data.gov) 가 없으면 공용 DEMO_KEY 로 하루 1회 요청. 원본은 nps.gov 에서 직접 보여주고
+            목록용 작은 썸네일(480px WebP)만 R2 에 SHA-256 이름으로 올린다
+
+사진 등급(grade) — 액자 재생 순서에 쓴다 (scripts/build_site_data.py photo_rank)
+  featured 위키미디어 알찬 사진 · pro Unsplash/Pexels · nps · nasa · quality 위키미디어 우수 사진
+  orig_w/orig_h 에 원본 해상도를 기록한다 (w/h 는 화면에 쓰는 이미지 크기)
 
 규칙
   - 가로로 넓고(가로/세로 ≥ 1.25) 충분히 큰(가로 ≥ 1600px) 사진만 — 전체화면 액자용
@@ -19,6 +26,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -110,7 +118,7 @@ QI_SEARCH = {
 }
 
 
-def _commons_rows(d: dict, theme_id: str, known: set) -> list[dict]:
+def _commons_rows(d: dict, theme_id: str, known: set, grade: str) -> list[dict]:
     out = []
     for p in ((d.get("query") or {}).get("pages") or {}).values():
         ii = (p.get("imageinfo") or [{}])[0]
@@ -130,7 +138,8 @@ def _commons_rows(d: dict, theme_id: str, known: set) -> list[dict]:
         out.append({"id": pid, "kind": "photo", "source": "commons", "title": title[:140], "creator": val("Artist")[:120] or "Wikimedia Commons",
                     "license": lic, "license_url": val("LicenseUrl"), "source_url": ii.get("descriptionurl"),
                     "img": ii.get("thumburl") or ii.get("url"), "thumb": thumb or ii.get("thumburl"),
-                    "w": w, "h": round(int(ii["height"]) * w / int(ii["width"])),
+                    "w": w, "h": round(int(ii["height"]) * w / int(ii["width"])), "grade": grade,
+                    "orig_w": int(ii["width"]), "orig_h": int(ii["height"]),
                     "desc_en": val("ImageDescription")[:600], "themes": [theme_id], "harvested_at": catalog.now_iso()})
         known.add(pid)
     return out
@@ -148,7 +157,7 @@ def commons(theme_id: str, cats: list[str], cursor: dict, budget: int, known: se
         q = {**COMMONS_PROPS, "generator": "categorymembers", "gcmtitle": "Category:" + cat, "gcmtype": "file", "gcmlimit": "50"}
         q.update(cont.get("continue") or {})
         d = http_json("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(q))
-        out += _commons_rows(d, theme_id, known)
+        out += _commons_rows(d, theme_id, known, "featured")
         cursor[cat] = {"continue": d.get("continue"), "done": "continue" not in d}
         time.sleep(1.2)
     return out
@@ -166,7 +175,7 @@ def commons_qi(theme_id: str, words: list[str], cursor: dict, budget: int, known
         q = {**COMMONS_PROPS, "generator": "search", "gsrnamespace": "6", "gsrlimit": "50",
              "gsrsearch": f'incategory:"Quality_images" filetype:bitmap {w}', "gsroffset": str(cur.get("offset", 0))}
         d = http_json("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(q))
-        out += _commons_rows(d, theme_id, known)
+        out += _commons_rows(d, theme_id, known, "quality")
         nxt = ((d.get("continue") or {}).get("gsroffset"))
         cursor[w] = {"offset": nxt or 0, "done": nxt is None or int(nxt) >= 9950}
         time.sleep(1.2)
@@ -210,7 +219,7 @@ def nasa(theme_id: str, queries: list[str], cursor: dict, budget: int, known: se
             out.append({"id": pid, "kind": "photo", "source": "nasa", "title": title[:140], "creator": data.get("photographer") or data.get("center") or "NASA",
                         "license": "Public Domain", "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
                         "source_url": f"https://images.nasa.gov/details/{urllib.parse.quote(nid)}",
-                        "img": img.replace("http://", "https://"), "thumb": thumb.replace("http://", "https://"), "w": None, "h": None,
+                        "img": img.replace("http://", "https://"), "thumb": thumb.replace("http://", "https://"), "w": None, "h": None, "grade": "nasa",
                         "desc_en": strip_html(data.get("description") or "")[:600], "themes": [theme_id], "harvested_at": catalog.now_iso()})
             known.add(pid)
             if len(out) >= budget:
@@ -237,7 +246,8 @@ def pexels(theme_id: str, query: str, cursor: dict, budget: int, known: set) -> 
         out.append({"id": pid, "kind": "photo", "source": "pexels", "title": (p.get("alt") or "Pexels photo")[:140], "creator": p.get("photographer") or "Pexels",
                     "license": "Pexels License", "license_url": "https://www.pexels.com/license/", "source_url": p.get("url"),
                     "img": (src.get("original") or "") + "?auto=compress&cs=tinysrgb&w=2400", "thumb": src.get("medium"),
-                    "w": 2400, "h": round(2400 * p["height"] / p["width"]), "themes": [theme_id], "harvested_at": catalog.now_iso()})
+                    "w": 2400, "h": round(2400 * p["height"] / p["width"]), "grade": "pro", "orig_w": p["width"], "orig_h": p["height"],
+                    "themes": [theme_id], "harvested_at": catalog.now_iso()})
         known.add(pid)
         if len(out) >= budget:
             break
@@ -262,11 +272,121 @@ def unsplash(theme_id: str, query: str, cursor: dict, budget: int, known: set) -
         out.append({"id": pid, "kind": "photo", "source": "unsplash", "title": (p.get("alt_description") or p.get("description") or "Unsplash photo")[:140],
                     "creator": user.get("name") or "Unsplash", "license": "Unsplash License", "license_url": "https://unsplash.com/license",
                     "source_url": (p.get("links") or {}).get("html"), "img": (u.get("raw") or "") + "&w=2400&q=80&fm=jpg&fit=max",
-                    "thumb": u.get("small"), "w": 2400, "h": round(2400 * p["height"] / p["width"]), "themes": [theme_id], "harvested_at": catalog.now_iso()})
+                    "thumb": u.get("small"), "w": 2400, "h": round(2400 * p["height"] / p["width"]), "grade": "pro", "orig_w": p["width"], "orig_h": p["height"],
+                    "themes": [theme_id], "harvested_at": catalog.now_iso()})
         known.add(pid)
         if len(out) >= budget:
             break
     cursor["page"] = page + 1
+    return out
+
+
+# ------------------------------------------------------------------ NPS (미국 국립공원관리청)
+NPS_THEMES = [  # 제목·설명 단어 → 사진 테마 (먼저 맞는 것)
+    ("p-night", r"\b(night sk|milky way|stars?|starry|aurora|astronom)"),
+    ("p-sky", r"\b(sunset|sunrise|dusk|dawn|twilight|clouds?|rainbow|golden hour)\b"),
+    ("p-winter", r"\b(snow\w*|winter|frost\w*|ice|icy|frozen)\b"),
+    ("p-sea", r"\b(coast\w*|beach\w*|ocean|sea|shore\w*|bay|cove|tide\w*|surf|island|lighthouse|cliffs?)\b"),
+    ("p-desert", r"\b(desert|dunes?|sand|mesa|badlands?|arch(es)?|hoodoo\w*|slickrock)\b"),
+    ("p-waterfall", r"\b(falls|waterfall|cascade\w*|canyon|gorge|river|creek|stream|rapids)\b"),
+    ("p-mountains", r"\b(mountains?|peaks?|summit|ridge|glacier\w*|lake|volcan\w*|valley|vista|overlook|panorama)\b"),
+    ("p-forest", r"\b(forest|woods|trees?|redwoods?|sequoias?|meadows?|prairie|grassland|wildflowers?|marsh|wetlands?|swamp|fall colou?rs?|autumn|foliage)\b"),
+]
+# 안내·시설·사람·행사 사진은 액자에 맞지 않아 뺀다
+NPS_SKIP = re.compile(r"\b(sign|fee|pass|pet|dog|visitor|ranger|program|junior|kids?|children|student|people|volunteer|staff|parking|lot|road|exhibit|"
+                      r"museum|map|building|house|cabin|church|statue|memorial|monument sign|plaque|cannon|grave|cemetery|tour|boat tour|bus|shuttle|"
+                      r"campground|campsite|picnic|restroom|entrance|center|store|ceremony|event|festival|reenact\w*|uniform|portrait|bike|biking|"
+                      r"fishing|hunting|kayak\w*|canoe\w*|skating|ski\w*|climb\w*|hik(er|ers|ing)|trail ?head|boardwalk|lodge|hotel|bird|deer|bear|"
+                      r"buck|elk|bison|wolf|fox|turtle|snake|whale|seal|insect|butterfl\w*|flower close|horses?|plover|swallows?|salmon|fish|boat\w*|"
+                      r"recreation|homestead|fort|ruins?|kiva|tower|bridge|dam|mill|fence|wagons?|trains?|cars?|trucks?|birds?|orchards?|driving|shelling|ferry|ferries|interior|room|artifact|"
+                      r"swim\w*|camp\w*|rv|tent|selfie|group|family|crowd|walk\w*|bench)\b", re.I)
+# 자연 풍경 위주 공원 유형만 (역사 유적지·전적지·기념관 사진은 건물·행사가 대부분)
+NPS_NATURE = re.compile(r"National Park|Seashore|Lakeshore|Preserve|Recreation Area|National Monument|Wild (and Scenic )?River|Scenic River|Riverway|Reserve|Parkway", re.I)
+
+
+def _jpeg_size(url: str) -> tuple[int, int] | None:
+    """앞 64KB 만 받아 원본 해상도를 읽는다 (큰 원본을 통째로 받지 않으려고)."""
+    from PIL import Image
+    import io
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": "bytes=0-65535"})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            return Image.open(io.BytesIO(r.read())).size
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _nps_thumb(url: str, r2) -> str | None:
+    """원본을 받아 480px WebP 썸네일을 만들고 R2 에 SHA-256 이름으로 올린다 (RULE #74, 중복 저장 없음)."""
+    from lib import media, r2 as r2lib
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=90) as r:
+            raw = r.read()
+        data, _, _ = media.to_webp(raw, 480, 80)
+        key = f"att/v1/blobs/{media.sha256(data)}.webp"
+        if not r2.exists(key):
+            r2.put(key, data, "image/webp")
+        return r2lib.public_url(key)
+    except Exception as e:  # noqa: BLE001
+        print(f"    ! NPS 썸네일 실패: {e}", file=sys.stderr)
+        return None
+
+
+def nps(cursor: dict, budget: int, known: set) -> list[dict]:
+    """공원 475곳의 대표 사진에서 풍경 사진만. 공원 목록은 요청 1번(limit=500)으로 받는다."""
+    key = os.environ.get("NPS_API_KEY") or "DEMO_KEY"
+    today = catalog.now_iso()[:10]
+    if key == "DEMO_KEY" and cursor.get("fetched") == today:
+        return []  # 공용 키는 하루 요청 수가 적어 하루 1번만
+    from lib.r2 import R2
+    r2 = R2()
+    if not r2.available():
+        print("    ! R2 키가 없어 NPS 사진은 건너뜁니다 (썸네일 저장 필요)", file=sys.stderr)
+        return []
+    d = http_json("https://developer.nps.gov/api/v1/parks?" + urllib.parse.urlencode({"limit": 500, "start": 0, "fields": "images", "api_key": key}))
+    cursor["fetched"] = today
+    seen = set(cursor.get("seen") or [])
+    pending = []
+    for park in d.get("data") or []:
+        for im in park.get("images") or []:
+            url = (im.get("url") or "").replace("http://", "https://")
+            pid = "nps_" + hashlib.sha1(url.encode()).hexdigest()[:16]
+            if url and pid not in known and pid not in seen:
+                pending.append({**im, "pid": pid, "park": park.get("fullName") or "", "code": park.get("parkCode") or "", "url": url,
+                                "designation": park.get("designation") or park.get("fullName") or ""})
+    cursor["left"] = len(pending)
+    out = []
+    while pending and len(out) < budget:
+        im = pending.pop(0)
+        cursor["left"] = len(pending)
+        seen.add(im["pid"])
+        credit = (im.get("credit") or "").strip()
+        text = " ".join([im.get("title") or "", im.get("altText") or ""])  # 테마는 제목·대체 텍스트로만 (긴 설명은 엉뚱한 단어가 많다)
+        # 'NPS …' 표기 사진만 = 직원 촬영, 미국 정부 저작물(퍼블릭 도메인). 외부 작가 사진은 저작권이 남아 있어 뺀다
+        if (not re.match(r"^\s*(NPS|National Park Service)\b", credit, re.I) or not NPS_NATURE.search(im["designation"])
+                or NPS_SKIP.search(text + " " + (im.get("caption") or ""))):
+            continue
+        theme = next((t for t, rx in NPS_THEMES if re.search(rx, text, re.I)), None)
+        if not theme:
+            continue
+        size = _jpeg_size(im["url"])
+        if not size or not good_size(*size):
+            continue
+        thumb = _nps_thumb(im["url"], r2)
+        if not thumb:
+            continue
+        title = re.sub(r"^\d+[_\s.-]+", "", im.get("title") or "").strip() or im["park"]
+        who = re.sub(r"^\s*(NPS|National Park Service)\s*(photo|image)?\s*[/:,-]?\s*", "", credit, flags=re.I).strip()
+        ow, oh = size
+        out.append({"id": im["pid"], "kind": "photo", "source": "nps", "title": f"{title} · {im['park']}"[:140],
+                    "creator": f"NPS / {who}" if who else "National Park Service", "license": "Public Domain",
+                    "license_url": "https://www.nps.gov/aboutus/disclaimer.htm", "source_url": f"https://www.nps.gov/{im['code']}/index.htm",
+                    "img": im["url"], "thumb": thumb, "w": ow, "h": oh, "grade": "nps", "orig_w": ow, "orig_h": oh,
+                    "desc_en": strip_html(im.get("caption") or im.get("altText") or "")[:600], "themes": [theme], "harvested_at": catalog.now_iso()})
+        known.add(im["pid"])
+        time.sleep(0.3)
+    cursor["seen"] = sorted(seen)
     return out
 
 
@@ -282,7 +402,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--node")
     ap.add_argument("--per-theme", type=int, default=40, help="테마·소스별 이번 실행 신규 상한")
-    ap.add_argument("--sources", default="commons,commons_qi,nasa,pexels,unsplash")
+    ap.add_argument("--sources", default="commons,commons_qi,nasa,pexels,unsplash,nps")
+    ap.add_argument("--nps-budget", type=int, default=150, help="NPS 이번 실행 신규 상한 (원본을 받아 썸네일을 만드므로 적당히)")
     a = ap.parse_args()
     node = catalog.current_node(a.node)
     state_path = catalog.state_dir(node) / "photo_state.json"
@@ -307,6 +428,19 @@ def main():
             total += len(rows)
             if rows:
                 print(f"  {src}/{name}: +{len(rows)}")
+    if "nps" in srcs:
+        cur = state.setdefault("nps", {})
+        try:
+            rows = nps(cur, a.nps_budget, known)
+            catalog.append_jsonl(ledger, rows)
+            total += len(rows)
+            by = {}
+            for r in rows:
+                by[r["themes"][0]] = by.get(r["themes"][0], 0) + 1
+            print(f"  nps: +{len(rows)} {by} · 남은 후보 {cur.get('left', 0)}장")
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! nps: {e}", file=sys.stderr)
+        catalog.save_json(state_path, state)
     print(f"[photos] 신규 {total}장 · 누적 {len(known):,}장")
 
 
