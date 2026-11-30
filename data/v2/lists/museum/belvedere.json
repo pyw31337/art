@@ -1,1 +1,29 @@
-{"type":"museum","id":"belvedere","title":"빈 벨베데레 궁전 미술관","count":1,"items":[{"i":"art_klimt_the_kiss","t":"키스 (연인)","a":"구스타프 클림트","y":1908,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_klimt_the_kiss.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_klimt_the_kiss.webp","m":"빈 벨베데레 궁전 미술관","s":1}],"meta":{"id":"belvedere","name":"빈 벨베데레 궁전 미술관","name_en":"","city":"","desc":"","count":1,"cover":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_klimt_the_kiss.webp","thumb":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_klimt_the_kiss.webp"}}
+{
+  "type": "museum",
+  "id": "belvedere",
+  "title": "빈 벨베데레 궁전 미술관",
+  "count": 1,
+  "items": [
+    {
+      "i": "art_klimt_the_kiss",
+      "t": "키스 (연인)",
+      "a": "구스타프 클림트",
+      "y": 1908,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_klimt_the_kiss.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_klimt_the_kiss.webp",
+      "m": "빈 벨베데레 궁전 미술관",
+      "s": 1
+    }
+  ],
+  "meta": {
+    "id": "belvedere",
+    "name": "빈 벨베데레 궁전 미술관",
+    "name_en": "",
+    "city": "",
+    "desc": "",
+    "count": 1,
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Lower_Belvedere_Palace%2C_Vienna_%2854895504647%29.jpg/1280px-Lower_Belvedere_Palace%2C_Vienna_%2854895504647%29.jpg",
+    "thumb": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_klimt_the_kiss.webp",
+    "bg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Lower_Belvedere_Palace%2C_Vienna_%2854895504647%29.jpg/1280px-Lower_Belvedere_Palace%2C_Vienna_%2854895504647%29.jpg"
+  }
+}

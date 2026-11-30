@@ -1,1 +1,59 @@
-{"type":"museum","id":"british_museum","title":"피츠윌리엄 박물관","count":4,"items":[{"i":"paint_anthonissen_whale","t":"스헤베닝언 해변의 풍경 (View of Scheveningen Sands)","a":"헨드릭 반 안토니센","y":1641,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/paint_anthonissen_whale.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/paint_anthonissen_whale.webp","m":"피츠윌리엄 박물관","s":1},{"i":"asian_hokusai_great_wave","t":"가나가와 해변의 높은 파도 아래","a":"가쓰시카 호쿠사이","y":1831,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/asian_hokusai_great_wave.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/asian_hokusai_great_wave.webp","m":"피츠윌리엄 박물관","s":1},{"i":"asian_white_porcelain_moon_jar","t":"백자 달항아리 (국보)","a":"조선 사옹원 사기장","y":"18세기 전반","th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/asian_white_porcelain_moon_jar.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/asian_white_porcelain_moon_jar.webp","m":"피츠윌리엄 박물관","s":1},{"i":"print_durer_melencolia","t":"멜랑콜리아 I","a":"알브레히트 뒤러","y":1514,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/print_durer_melencolia.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/print_durer_melencolia.webp","m":"피츠윌리엄 박물관","s":1}],"meta":{"id":"british_museum","name":"피츠윌리엄 박물관","name_en":"","city":"","desc":"","count":4,"cover":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/paint_anthonissen_whale.webp","thumb":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/paint_anthonissen_whale.webp"}}
+{
+  "type": "museum",
+  "id": "british_museum",
+  "title": "피츠윌리엄 박물관",
+  "count": 4,
+  "items": [
+    {
+      "i": "paint_anthonissen_whale",
+      "t": "스헤베닝언 해변의 풍경 (View of Scheveningen Sands)",
+      "a": "헨드릭 반 안토니센",
+      "y": 1641,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/paint_anthonissen_whale.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/paint_anthonissen_whale.webp",
+      "m": "피츠윌리엄 박물관",
+      "s": 1
+    },
+    {
+      "i": "asian_hokusai_great_wave",
+      "t": "가나가와 해변의 높은 파도 아래",
+      "a": "가쓰시카 호쿠사이",
+      "y": 1831,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/asian_hokusai_great_wave.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/asian_hokusai_great_wave.webp",
+      "m": "피츠윌리엄 박물관",
+      "s": 1
+    },
+    {
+      "i": "asian_white_porcelain_moon_jar",
+      "t": "백자 달항아리 (국보)",
+      "a": "조선 사옹원 사기장",
+      "y": "18세기 전반",
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/asian_white_porcelain_moon_jar.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/asian_white_porcelain_moon_jar.webp",
+      "m": "피츠윌리엄 박물관",
+      "s": 1
+    },
+    {
+      "i": "print_durer_melencolia",
+      "t": "멜랑콜리아 I",
+      "a": "알브레히트 뒤러",
+      "y": 1514,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/print_durer_melencolia.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/print_durer_melencolia.webp",
+      "m": "피츠윌리엄 박물관",
+      "s": 1
+    }
+  ],
+  "meta": {
+    "id": "british_museum",
+    "name": "피츠윌리엄 박물관",
+    "name_en": "",
+    "city": "",
+    "desc": "",
+    "count": 4,
+    "cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Fitzwilliam_Museum_Cambridge_1.JPG/1280px-Fitzwilliam_Museum_Cambridge_1.JPG",
+    "thumb": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/paint_anthonissen_whale.webp",
+    "bg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Fitzwilliam_Museum_Cambridge_1.JPG/1280px-Fitzwilliam_Museum_Cambridge_1.JPG"
+  }
+}

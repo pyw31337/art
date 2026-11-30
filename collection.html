@@ -119,6 +119,91 @@
       gap: 5px;
     }
 
+    /* 미술관 상세 도시에 카드 (RULE #78 규격 & 글래스모피즘) */
+    .museum-dossier-card {
+      margin-top: 20px;
+      max-width: 860px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 22px 26px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .museum-facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px 20px;
+      margin: 16px 0;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .m-fact-item dt {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+    .m-fact-item dd {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.95);
+      font-weight: 500;
+      word-break: keep-all;
+    }
+    .m-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .m-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #93b4ff;
+      background: rgba(147, 180, 255, 0.12);
+      border: 1px solid rgba(147, 180, 255, 0.25);
+      border-radius: 999px;
+      padding: 6px 14px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .m-action-btn:hover {
+      background: rgba(147, 180, 255, 0.22);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .m-highlights {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .m-highlight-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .artist-header-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      vertical-align: middle;
+      margin-right: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
     .c-hero { position: relative; overflow: hidden; min-height: 420px; display: flex; align-items: flex-end; }
     .c-hero .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55); }
     .c-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 0%, rgba(12,12,13,.2) 60%, rgba(12,12,13,.4) 100%); }
@@ -135,7 +220,7 @@
   </style>
 </head>
 <body>
-  <section class="c-hero" id="hero"><div class="wrap"><p class="kind" id="kind"></p><h1 id="title" class="skeleton" style="width:50%;height:1.2em;border-radius:8px"></h1><p class="sub" id="sub"></p><p class="desc" id="desc"></p><div id="artistDossier"></div><div class="c-actions" id="actions"></div></div></section>
+  <section class="c-hero" id="hero"><div class="wrap"><p class="kind" id="kind"></p><h1 id="title" class="skeleton" style="width:50%;height:1.2em;border-radius:8px"></h1><p class="sub" id="sub"></p><p class="desc" id="desc"></p><div id="artistDossier"></div><div id="museumDossier"></div><div class="c-actions" id="actions"></div></div></section>
   <main class="wrap">
     <div class="toolbar">
       <p class="muted" id="count"></p>
@@ -228,6 +313,62 @@
 
         // When dossier is present, hide the short desc
         document.getElementById("desc").style.display = "none";
+      }
+
+      // 작가 타이틀 좌측에 아바타 뱃지 결합
+      const avatars = await LA.get("artist_avatars.json").catch(() => ({}));
+      const avatarUrl = avatars[id] || (meta.name && avatars[meta.name.trim().toLowerCase()]) || meta.avatar || meta.thumb || "";
+      if (avatarUrl) {
+        const titleEl = document.getElementById("title");
+        const aImg = document.createElement("img");
+        aImg.className = "artist-header-badge";
+        aImg.src = avatarUrl;
+        aImg.alt = data.title;
+        titleEl.prepend(aImg);
+      }
+    }
+
+    // 미술관 도시에 심층 분석 렌더링 (RULE #78 규격)
+    if (type === "museum") {
+      const museumDossiers = await LA.get("museum_dossiers.json").catch(() => ({}));
+      const mData = museumDossiers[id] || null;
+      if (mData) {
+        document.getElementById("desc").style.display = "none";
+        const mEl = document.getElementById("museumDossier");
+        mEl.innerHTML = `
+          <div class="museum-dossier-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:#93b4ff; background:rgba(147,180,255,0.15); padding:4px 12px; border-radius:999px;">
+                ${icon("museum")} 미술관 건축 & 컬렉션 아카이브
+              </span>
+              <span style="font-size:12px; color:rgba(255,255,255,0.6);">${esc(mData.name_en || '')}</span>
+            </div>
+
+            <p style="margin:14px 0 0; font-size:15px; line-height:1.6; color:rgba(255,255,255,0.9); word-break:keep-all;">
+              ${esc(mData.intro || '')}
+            </p>
+
+            <dl class="museum-facts-grid">
+              <div class="m-fact-item"><dt>설립 연도</dt><dd>${esc(mData.founded || '-')}</dd></div>
+              <div class="m-fact-item"><dt>건축가 & 양식</dt><dd>${esc(mData.architect || '')} (${esc(mData.style || '')})</dd></div>
+              <div class="m-fact-item"><dt>상세 주소</dt><dd>${esc(mData.address || mData.city || '-')}</dd></div>
+              <div class="m-fact-item"><dt>관람 시간</dt><dd>${esc(mData.hours || '-')}</dd></div>
+              <div class="m-fact-item" style="grid-column:1 / -1;"><dt>입장료 안내</dt><dd>${esc(mData.admission || '-')}</dd></div>
+            </dl>
+
+            ${mData.highlights && mData.highlights.length ? `
+              <div class="m-highlights">
+                <span style="font-size:12px; color:rgba(255,255,255,0.6); margin-right:4px;">대표 소장작:</span>
+                ${mData.highlights.map(h => `<span class="m-highlight-badge">${esc(h)}</span>`).join('')}
+              </div>
+            ` : ''}
+
+            <div class="m-actions-row">
+              ${mData.maps_url ? `<a class="m-action-btn" href="${esc(mData.maps_url)}" target="_blank" rel="noopener">📍 Google 지도 길찾기 ↗</a>` : ''}
+              ${mData.streetview_url ? `<a class="m-action-btn" href="${esc(mData.streetview_url)}" target="_blank" rel="noopener">🏛️ 구글 스트리트 뷰로 건물 보기 ↗</a>` : ''}
+            </div>
+          </div>
+        `;
       }
     }
 

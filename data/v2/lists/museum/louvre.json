@@ -1,1 +1,49 @@
-{"type":"museum","id":"louvre","title":"파리 루브르 박물관","count":3,"items":[{"i":"sculpt_nike_samothrace","t":"사모트라케의 니케 (승리의 여신)","a":"작가 미상","y":"BC 190년경","th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/sculpt_nike_samothrace.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/sculpt_nike_samothrace.webp","m":"파리 루브르 박물관","s":1},{"i":"art_mona_lisa","t":"모나리자 (라 조콘다)","a":"레오나르도 다 빈치","y":1503,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_mona_lisa.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_mona_lisa.webp","m":"파리 루브르 박물관","s":1},{"i":"art_delacroix_liberty","t":"민중을 이끄는 자유의 여신","a":"외젠 들라크루아","y":1830,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_delacroix_liberty.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_delacroix_liberty.webp","m":"파리 루브르 박물관","s":1}],"meta":{"id":"louvre","name":"파리 루브르 박물관","name_en":"Musée du Louvre","city":"프랑스 파리 (Paris, France)","desc":"세계에서 가장 많은 방문객이 찾는 세계 최대의 미술관. 르네상스부터 19세기까지 인류 예술사의 기적이라 불리는 소장품을 품고 있으며, <모나리자>, <사모트라케의 니케>, <밀로의 비너스>가 자리한 프랑스 문화의 상징입니다.","count":3,"cover":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/0e54a552e464208914463dfdc4c1687eae61d5d0739aa55ae1495fffc657b8b6.webp","thumb":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_mona_lisa.webp"}}
+{
+  "type": "museum",
+  "id": "louvre",
+  "title": "파리 루브르 박물관",
+  "count": 3,
+  "items": [
+    {
+      "i": "sculpt_nike_samothrace",
+      "t": "사모트라케의 니케 (승리의 여신)",
+      "a": "작가 미상",
+      "y": "BC 190년경",
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/sculpt_nike_samothrace.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/sculpt_nike_samothrace.webp",
+      "m": "파리 루브르 박물관",
+      "s": 1
+    },
+    {
+      "i": "art_mona_lisa",
+      "t": "모나리자 (라 조콘다)",
+      "a": "레오나르도 다 빈치",
+      "y": 1503,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_mona_lisa.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_mona_lisa.webp",
+      "m": "파리 루브르 박물관",
+      "s": 1
+    },
+    {
+      "i": "art_delacroix_liberty",
+      "t": "민중을 이끄는 자유의 여신",
+      "a": "외젠 들라크루아",
+      "y": 1830,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_delacroix_liberty.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_delacroix_liberty.webp",
+      "m": "파리 루브르 박물관",
+      "s": 1
+    }
+  ],
+  "meta": {
+    "id": "louvre",
+    "name": "파리 루브르 박물관",
+    "name_en": "Musée du Louvre",
+    "city": "프랑스 파리 (Paris, France)",
+    "desc": "세계에서 가장 많은 방문객이 찾는 세계 최대의 미술관. 르네상스부터 19세기까지 인류 예술사의 기적이라 불리는 소장품을 품고 있으며, <모나리자>, <사모트라케의 니케>, <밀로의 비너스>가 자리한 프랑스 문화의 상징입니다.",
+    "count": 3,
+    "cover": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/0e54a552e464208914463dfdc4c1687eae61d5d0739aa55ae1495fffc657b8b6.webp",
+    "thumb": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_mona_lisa.webp",
+    "bg": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/0e54a552e464208914463dfdc4c1687eae61d5d0739aa55ae1495fffc657b8b6.webp"
+  }
+}

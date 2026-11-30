@@ -242,14 +242,106 @@
     const shard = await get(`works/${String(n).padStart(3, "0")}.json`);
     return shard[id] || null;
   }
+  // ------------------------------------------------------------ 검색 (다국어/별칭/공백 무관 정규화)
+  const SEARCH_ALIASES = {
+    "다빈치": ["da vinci", "leonardo", "레오나르도", "다빈치"],
+    "다 빈치": ["da vinci", "leonardo", "레오나르도", "다빈치"],
+    "davinci": ["da vinci", "leonardo", "레오나르도", "다빈치"],
+    "vinci": ["da vinci", "leonardo", "레오나르도", "다빈치"],
+    "고흐": ["van gogh", "gogh", "빈센트", "반 고흐"],
+    "반고흐": ["van gogh", "gogh", "빈센트", "반 고흐"],
+    "반 고흐": ["van gogh", "gogh", "빈센트", "반 고흐"],
+    "vangogh": ["van gogh", "gogh", "빈센트", "반 고흐", "고흐"],
+    "gogh": ["van gogh", "gogh", "빈센트", "반 고흐", "고흐"],
+    "모네": ["monet", "클로드", "모네"],
+    "monet": ["monet", "클로드", "모네"],
+    "르누아르": ["renoir", "오귀스트", "르누아르"],
+    "renoir": ["renoir", "오귀스트", "르누아르"],
+    "피카소": ["picasso", "파블로", "피카소"],
+    "picasso": ["picasso", "파블로", "피카소"],
+    "마네": ["manet", "에두아르", "마네"],
+    "manet": ["manet", "에두아르", "마네"],
+    "세잔": ["cezanne", "폴", "세잔"],
+    "cezanne": ["cezanne", "폴", "세잔"],
+    "클림트": ["klimt", "구스타프", "클림트"],
+    "klimt": ["klimt", "구스타프", "클림트"],
+    "샤갈": ["chagall", "마르크", "샤갈"],
+    "chagall": ["chagall", "마르크", "샤갈"],
+    "렘브란트": ["rembrandt", "렘브란트"],
+    "rembrandt": ["rembrandt", "렘브란트"],
+    "베르메르": ["vermeer", "요하네스", "베르메르", "페르메이르"],
+    "페르메이르": ["vermeer", "요하네스", "베르메르", "페르메이르"],
+    "vermeer": ["vermeer", "요하네스", "베르메르", "페르메이르"],
+    "뭉크": ["munch", "에드바르", "뭉크"],
+    "munch": ["munch", "에드바르", "뭉크"],
+    "밀레": ["millet", "장프랑수아", "밀레"],
+    "millet": ["millet", "밀레"],
+    "쿠르베": ["courbet", "귀스타브", "쿠르베"],
+    "courbet": ["courbet", "귀스타브", "쿠르베"],
+    "사전트": ["sargent", "존싱어", "사전트"],
+    "sargent": ["sargent", "사전트"],
+    "드가": ["degas", "에드가", "드가"],
+    "degas": ["degas", "드가"],
+    "로댕": ["rodin", "오귀스트", "로댕"],
+    "rodin": ["rodin", "로댕"],
+    "라파엘로": ["raphael", "raffaello", "산치오", "라파엘로"],
+    "raphael": ["raphael", "raffaello", "라파엘로"],
+    "미켈란젤로": ["michelangelo", "미켈란젤로"],
+    "michelangelo": ["michelangelo", "미켈란젤로"],
+    "보티첼리": ["botticelli", "산드로", "보티첼리"],
+    "botticelli": ["botticelli", "보티첼리"],
+    "카라바조": ["caravaggio", "카라바조"],
+    "caravaggio": ["caravaggio", "카라바조"],
+    "고야": ["goya", "프란시스코", "고야"],
+    "goya": ["goya", "고야"],
+    "루벤스": ["rubens", "페테르", "루벤스"],
+    "rubens": ["rubens", "루벤스"],
+    "터너": ["turner", "윌리엄", "터너"],
+    "turner": ["turner", "터너"],
+    "칸딘스키": ["kandinsky", "바실리", "칸딘스키"],
+    "kandinsky": ["kandinsky", "칸딘스키"],
+    "몬드리안": ["mondrian", "피에트", "몬드리안"],
+    "mondrian": ["mondrian", "몬드리안"],
+    "마티스": ["matisse", "앙리", "마티스"],
+    "matisse": ["matisse", "마티스"]
+  };
+
   async function search(q, limit = 120) {
-    q = (q || "").trim().toLowerCase();
-    if (!q) return [];
+    const rawQ = (q || "").trim().toLowerCase();
+    if (!rawQ) return [];
+    const qClean = rawQ.replace(/\s+/g, "");
+    
+    // 별칭 확장 쿼리 집합 구성
+    const queries = new Set([rawQ, qClean]);
+    for (const [key, aliases] of Object.entries(SEARCH_ALIASES)) {
+      const keyClean = key.replace(/\s+/g, "");
+      if (rawQ.includes(key.toLowerCase()) || qClean.includes(keyClean)) {
+        aliases.forEach((a) => {
+          queries.add(a.toLowerCase());
+          queries.add(a.toLowerCase().replace(/\s+/g, ""));
+        });
+      }
+    }
+    const queryList = [...queries].filter(Boolean);
+
     const idx = await get("search.json");
     const out = [];
     for (const r of idx.rows) {
       const hay = (r[1] + " " + r[2] + " " + r[3] + " " + r[4] + " " + r[6]).toLowerCase();
-      if (hay.includes(q)) { out.push({ i: r[0], t: r[1], a: r[3], th: r[5], m: r[6] }); if (out.length >= limit) break; }
+      const hayClean = (r[1] + r[2] + r[3] + r[4] + r[6]).toLowerCase().replace(/\s+/g, "");
+
+      let matched = false;
+      for (const qItem of queryList) {
+        if (hay.includes(qItem) || hayClean.includes(qItem)) {
+          matched = true;
+          break;
+        }
+      }
+
+      if (matched) {
+        out.push({ i: r[0], t: r[1], a: r[3], th: r[5], m: r[6] });
+        if (out.length >= limit) break;
+      }
     }
     return out;
   }
@@ -313,17 +405,8 @@
   async function footer() {
     const f = document.createElement("footer");
     f.className = "la-footer";
-    f.innerHTML = '<div class="wrap"><div class="stats"></div><p>이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 각 미술관 공식 아카이브. 작품별 출처와 이용조건은 상세 화면에 표시합니다.</p><p>© Let\'s Art · 렛츠 패밀리</p></div>';
+    f.innerHTML = '<div class="wrap"><p>이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 루브르·우피치·프라도 각 미술관 공식 오픈 아카이브. 작품별 출처와 이용조건은 상세 화면에 표시합니다.</p><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:8px;"><p style="margin:0;">© Let\'s Art · 렛츠 패밀리 에코시스템</p><a href="' + BASE + 'admin/index.html" style="font-size:12px; color:rgba(255,255,255,0.4); text-decoration:none; padding:3px 8px; border-radius:4px; border:1px solid rgba(255,255,255,0.1); transition:all 0.2s ease;" onmouseover="this.style.color=\'#93b4ff\';this.style.borderColor=\'#93b4ff\'" onmouseout="this.style.color=\'rgba(255,255,255,0.4)\';this.style.borderColor=\'rgba(255,255,255,0.1)\'">시스템 관제</a></div></div>';
     document.body.appendChild(f);
-    try {
-      const s = await stats();
-      const last = s.last_collect || {};
-      const when = last.finished_at ? new Date(last.finished_at).toLocaleDateString("ko-KR", { month: "long", day: "numeric" }) : null;
-      f.querySelector(".stats").innerHTML =
-        `<span>작품 <b>${fmt(s.works)}</b>점</span><span>미술관 <b>${fmt(s.museums)}</b>곳</span><span>작가 <b>${fmt(s.artists)}</b>명</span>` +
-        `<span>한국어 해설 <b>${fmt(s.with_korean_docent)}</b>점</span>` +
-        (when ? `<span>최근 수집 ${when} · 신규 <b>${fmt(last.total_new)}</b>점</span>` : "");
-    } catch (e) { /* 통계 없음 */ }
   }
 
   function registerSW() {

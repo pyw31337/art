@@ -9,6 +9,49 @@
   const d = id ? await LA.work(id).catch(() => null) : null;
   if (!d) { LA.footer(); return; }
 
+  // ------------------------------------------------------------ 작가 아바타 뱃지 주입
+  (async function renderArtistBadge() {
+    try {
+      const byEl = document.querySelector(".w-info .by");
+      if (!byEl) return;
+      const aLink = byEl.querySelector("a");
+      if (!aLink) return;
+      aLink.classList.add("artist-badge-link");
+      if (aLink.querySelector(".artist-avatar-badge, .artist-avatar-placeholder")) return;
+
+      const artistId = d.artist_id || new URL(aLink.href, location.href).searchParams.get("id") || "";
+      const avatars = await LA.get("artist_avatars.json").catch(() => ({}));
+      let avatarUrl = "";
+      if (artistId && avatars[artistId]) avatarUrl = avatars[artistId];
+      else if (d.artist && avatars[d.artist.trim().toLowerCase()]) avatarUrl = avatars[d.artist.trim().toLowerCase()];
+      else if (d.artist_en && avatars[d.artist_en.trim().toLowerCase()]) avatarUrl = avatars[d.artist_en.trim().toLowerCase()];
+
+      if (avatarUrl) {
+        const imgEl = document.createElement("img");
+        imgEl.className = "artist-avatar-badge";
+        imgEl.src = avatarUrl;
+        imgEl.alt = d.artist || "작가";
+        imgEl.loading = "lazy";
+        imgEl.onerror = () => {
+          imgEl.replaceWith(makePlaceholder(d.artist || aLink.textContent || ""));
+        };
+        aLink.prepend(imgEl);
+      } else {
+        aLink.prepend(makePlaceholder(d.artist || aLink.textContent || ""));
+      }
+    } catch (e) {
+      console.warn("Artist badge error:", e);
+    }
+  })();
+
+  function makePlaceholder(name) {
+    const span = document.createElement("span");
+    span.className = "artist-avatar-placeholder";
+    const ch = (name || "").trim().charAt(0) || "★";
+    span.textContent = ch;
+    return span;
+  }
+
   // ------------------------------------------------------------ 버튼
   const listRef = from || (d.artist_id ? "artist:" + d.artist_id : "special:highlights");
   $("actions").innerHTML = `

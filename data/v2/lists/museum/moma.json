@@ -1,1 +1,99 @@
-{"type":"museum","id":"moma","title":"뉴욕 근대미술관 (MoMA)","count":8,"items":[{"i":"art_starry_night","t":"별이 빛나는 밤","a":"빈센트 반 고흐","y":1889,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_starry_night.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_starry_night.webp","m":"뉴욕 근대미술관 (MoMA)","s":1},{"i":"art_picasso_demoiselles","t":"아비뇽의 처녀들","a":"파블로 피카소","y":1907,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_picasso_demoiselles.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_picasso_demoiselles.webp","m":"뉴욕 근대미술관 (MoMA)","s":1},{"i":"media_duchamp_fountain","t":"샘 (Fountain)","a":"마르셀 뒤샹","y":1917,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/media_duchamp_fountain.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/media_duchamp_fountain.webp","m":"뉴욕 근대미술관 (MoMA)","s":1},{"i":"art_dali_persistence_of_memory","t":"기억의 지속 (녹아내리는 시계)","a":"살바도르 달리","y":1931,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_dali_persistence_of_memory.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_dali_persistence_of_memory.webp","m":"뉴욕 근대미술관 (MoMA)","s":1},{"i":"sculpt_giacometti_walking_man","t":"걷는 사람 I","a":"알베르토 자코메티","y":1960,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/sculpt_giacometti_walking_man.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/sculpt_giacometti_walking_man.webp","m":"뉴욕 근대미술관 (MoMA)","s":1},{"i":"photo_bresson_gare_saint_lazare","t":"생 라자르 역 뒤에서","a":"앙리 카르티에 브레송","y":1932,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/photo_bresson_gare_saint_lazare.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/photo_bresson_gare_saint_lazare.webp","m":"뉴욕 근대미술관 (MoMA)","s":1},{"i":"photo_ansel_adams_tetons","t":"티턴 산맥과 스네이크 강","a":"안셀 아담스","y":1942,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/photo_ansel_adams_tetons.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/photo_ansel_adams_tetons.webp","m":"뉴욕 근대미술관 (MoMA)","s":1},{"i":"print_escher_relativity","t":"상대성 (불가능한 계단)","a":"마우리츠 코르넬리스 에셔","y":1953,"th":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/print_escher_relativity.webp","im":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/print_escher_relativity.webp","m":"뉴욕 근대미술관 (MoMA)","s":1}],"meta":{"id":"moma","name":"뉴욕 근대미술관 (MoMA)","name_en":"The Museum of Modern Art","city":"미국 뉴욕 맨해튼 (Manhattan, New York)","desc":"현대 시각 예술의 가장 영향력 있는 산실. 빈센트 반 고흐의 <별이 빛나는 밤>, 살바도르 달리의 <기억의 지속>, 피카소의 <아비뇽의 처녀들>, 자코메티의 <걷는 사람> 등 20세기 모더니즘과 아방가르드 혁명의 정수가 살아 숨 쉬는 공간입니다.","count":8,"cover":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/8f96021b3d6e9d0909cc581db8f7d97ae584fa10e0884dfc54a9e5915d306d80.webp","thumb":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_starry_night.webp"}}
+{
+  "type": "museum",
+  "id": "moma",
+  "title": "뉴욕 근대미술관 (MoMA)",
+  "count": 8,
+  "items": [
+    {
+      "i": "art_starry_night",
+      "t": "별이 빛나는 밤",
+      "a": "빈센트 반 고흐",
+      "y": 1889,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_starry_night.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_starry_night.webp",
+      "m": "뉴욕 근대미술관 (MoMA)",
+      "s": 1
+    },
+    {
+      "i": "art_picasso_demoiselles",
+      "t": "아비뇽의 처녀들",
+      "a": "파블로 피카소",
+      "y": 1907,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_picasso_demoiselles.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_picasso_demoiselles.webp",
+      "m": "뉴욕 근대미술관 (MoMA)",
+      "s": 1
+    },
+    {
+      "i": "media_duchamp_fountain",
+      "t": "샘 (Fountain)",
+      "a": "마르셀 뒤샹",
+      "y": 1917,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/media_duchamp_fountain.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/media_duchamp_fountain.webp",
+      "m": "뉴욕 근대미술관 (MoMA)",
+      "s": 1
+    },
+    {
+      "i": "art_dali_persistence_of_memory",
+      "t": "기억의 지속 (녹아내리는 시계)",
+      "a": "살바도르 달리",
+      "y": 1931,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_dali_persistence_of_memory.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_dali_persistence_of_memory.webp",
+      "m": "뉴욕 근대미술관 (MoMA)",
+      "s": 1
+    },
+    {
+      "i": "sculpt_giacometti_walking_man",
+      "t": "걷는 사람 I",
+      "a": "알베르토 자코메티",
+      "y": 1960,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/sculpt_giacometti_walking_man.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/sculpt_giacometti_walking_man.webp",
+      "m": "뉴욕 근대미술관 (MoMA)",
+      "s": 1
+    },
+    {
+      "i": "photo_bresson_gare_saint_lazare",
+      "t": "생 라자르 역 뒤에서",
+      "a": "앙리 카르티에 브레송",
+      "y": 1932,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/photo_bresson_gare_saint_lazare.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/photo_bresson_gare_saint_lazare.webp",
+      "m": "뉴욕 근대미술관 (MoMA)",
+      "s": 1
+    },
+    {
+      "i": "photo_ansel_adams_tetons",
+      "t": "티턴 산맥과 스네이크 강",
+      "a": "안셀 아담스",
+      "y": 1942,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/photo_ansel_adams_tetons.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/photo_ansel_adams_tetons.webp",
+      "m": "뉴욕 근대미술관 (MoMA)",
+      "s": 1
+    },
+    {
+      "i": "print_escher_relativity",
+      "t": "상대성 (불가능한 계단)",
+      "a": "마우리츠 코르넬리스 에셔",
+      "y": 1953,
+      "th": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/print_escher_relativity.webp",
+      "im": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/print_escher_relativity.webp",
+      "m": "뉴욕 근대미술관 (MoMA)",
+      "s": 1
+    }
+  ],
+  "meta": {
+    "id": "moma",
+    "name": "뉴욕 근대미술관 (MoMA)",
+    "name_en": "The Museum of Modern Art",
+    "city": "미국 뉴욕 맨해튼 (Manhattan, New York)",
+    "desc": "현대 시각 예술의 가장 영향력 있는 산실. 빈센트 반 고흐의 <별이 빛나는 밤>, 살바도르 달리의 <기억의 지속>, 피카소의 <아비뇽의 처녀들>, 자코메티의 <걷는 사람> 등 20세기 모더니즘과 아방가르드 혁명의 정수가 살아 숨 쉬는 공간입니다.",
+    "count": 8,
+    "cover": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/8f96021b3d6e9d0909cc581db8f7d97ae584fa10e0884dfc54a9e5915d306d80.webp",
+    "thumb": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_starry_night.webp",
+    "bg": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/8f96021b3d6e9d0909cc581db8f7d97ae584fa10e0884dfc54a9e5915d306d80.webp"
+  }
+}
