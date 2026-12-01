@@ -14,17 +14,54 @@ SOURCES = {"met": "메트로폴리탄 미술관 오픈액세스", "cma": "클리
            "eco": "ECO 디지털 갤러리", "curated": "렛츠아트 큐레이션"}
 
 
+def visit_block(d: dict) -> str:
+    """'실제로 보려면' — 소장처·주소·방문 안내·지도. 소장처를 모르면 직접 찾아볼 공식 검색으로."""
+    if d.get("kind") == "photo":
+        return ""
+    hold = d.get("holding") or {}
+    links = []
+    if hold:
+        if hold.get("visit_url"):
+            links.append(("방문 안내 (공식)", hold["visit_url"]))
+        elif hold.get("url"):
+            links.append(("공식 사이트", hold["url"]))
+        if hold.get("maps_url"):
+            links.append(("지도에서 보기", hold["maps_url"]))
+        if hold.get("wikidata"):
+            links.append(("소장 근거 (위키데이터)", hold["wikidata"]))
+        where = " · ".join(x for x in (hold.get("city", ""), hold.get("address", "")) if x)
+        note = {"museum": "이 미술관의 공개 소장품 기록에서 가져왔습니다. 전시 중인지는 방문 전 공식 사이트에서 확인하세요.",
+                "wikidata": "위키데이터의 소장 기록입니다. 상설 전시 여부는 소장 기관에 확인하세요.",
+                "wikipedia": "위키백과 설명에 나온 소장처입니다. 방문 전 소장 기관에 확인하세요."}.get(hold.get("src"), "")
+        btns = "".join(f'<a href="{h(u)}" target="_blank" rel="noopener">{h(t)} ↗</a>' for t, u in links)
+        return (f'<section class="visit"><h2>실제로 보려면</h2><p class="where"><b>{h(hold.get("name", ""))}</b>'
+                f'{f"<span>{h(where)}</span>" if where else ""}</p><div class="visit-links">{btns}</div><p class="note">{h(note)}</p></section>')
+    finds = d.get("find_links") or []
+    if not finds:
+        return ""
+    btns = "".join(f'<a href="{h(x["u"])}" target="_blank" rel="noopener">{h(x["t"])} ↗</a>' for x in finds)
+    return ('<section class="visit"><h2>실제로 보려면</h2><p class="where">아직 소장처를 확인하지 못한 작품입니다. 아래 공식 검색에서 찾아볼 수 있어요.</p>'
+            f'<div class="visit-links">{btns}</div></section>')
+
+
 def work_page(d: dict, theme_names: dict, site: str) -> str:
     title = d.get("title", "")
     artist = d.get("artist", "")
     desc = d.get("caption") or next((b["p"][:150] for b in d.get("body", [])), "") or f"{artist}의 작품"
     url = f"{site}w/{d['id']}.html"
     meta_rows = [("제작", h(str(d.get("year") or ""))), ("재료", h(d.get("medium", ""))), ("크기", h(d.get("dims", "")))]
+    hold = d.get("holding") or {}
     if d.get("museum_id"):
-        meta_rows.append(("소장", f'<a href="../collection.html?type=museum&amp;id={h(d["museum_id"])}">{h(d.get("museum_name", ""))}</a>'))
+        meta_rows.append(("소장", f'<a href="../collection.html?type=museum&amp;id={h(d["museum_id"])}">{h(hold.get("name") or d.get("museum_name", ""))}</a>'
+                                  + (f' <span class="faint">{h(hold["city"])}</span>' if hold.get("city") else "")))
+    elif hold.get("name"):
+        meta_rows.append(("소장", h(hold["name"]) + (f' <span class="faint">{h(hold["name_en"])}</span>' if hold.get("name_en") and hold["name_en"] != hold["name"] else "")))
+    elif d.get("kind") != "photo":
+        meta_rows.append(("소장", '<span class="faint">확인 중</span>'))
     if d.get("themes"):
         meta_rows.append(("주제", ", ".join(f'<a href="../collection.html?type=theme&amp;id={h(t)}">{h(theme_names.get(t, t))}</a>' for t in d["themes"])))
     meta = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in meta_rows if v)
+    visit = visit_block(d)
     body = "".join(f"<h2>{h(b['h'])}</h2><p>{h(b['p'])}</p>" for b in d.get("body", []))
     if d.get("wiki_en"):
         body += f'<h2>WIKIPEDIA</h2><p lang="en">{h(d["wiki_en"])}</p>'
@@ -90,6 +127,7 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
       <div class="w-actions" id="actions"></div>
       <section class="docent" id="docent" hidden aria-label="음성 도슨트"></section>
       <dl class="meta">{meta}</dl>
+      {visit}
       <div class="w-body">{body}</div>
       <section class="ext" id="ext" hidden aria-label="외부 해설 콘텐츠"></section>
       <p class="rights">ⓘ {" · ".join(x for x in src if x)}</p>

@@ -48,7 +48,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install --quiet Pillow==11.0.0 boto3==1.35.99 edge-tts==7.0.2
+        run: pip install --quiet Pillow==11.0.0 boto3==1.35.99 edge-tts==7.0.2 hanja==0.15.1
 
       - name: Discover new open-access works
         continue-on-error: true
@@ -75,6 +75,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         run: python scripts/enrich/wiki_enrich.py --works 1500 --titled 400 --artists 200
+
+      - name: Artist profiles (Wikidata facts & portraits, Wikipedia life sections)
+        continue-on-error: true
+        timeout-minutes: 25
+        run: python scripts/enrich/artist_profiles.py --facts 900 --find 120 --wiki 450
 
       - name: Korean title dictionary (Wikidata, monthly refresh per artist)
         continue-on-error: true
