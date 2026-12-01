@@ -571,9 +571,10 @@ def main():
         else:
             w["find_links"] = prof_lib.search_links(w["title"], w.get("artist") or "")
     (OUT / "artists").mkdir(parents=True, exist_ok=True)
+    ai_sum = prof_lib.load_ai_summaries(ROOT)  # 집 아이맥·회사 맥미니의 로컬 AI 가 다듬은 요약 (scripts/enrich/summarize_profiles.py)
     keep_pages = set()
     for a in artists:
-        page = prof_lib.artist_page(a, profiles.get(a["id"]) or {}, wiki_artists.get(a["id"]) or {}, by_artist[a["id"]], dossiers)
+        page = prof_lib.artist_page(a, profiles.get(a["id"]) or {}, wiki_artists.get(a["id"]) or {}, by_artist[a["id"]], dossiers, ai_sum)
         if a.get("portrait"):
             page["portrait"] = a["portrait"]
             if a.get("portrait_orig"):
