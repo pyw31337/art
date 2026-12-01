@@ -87,25 +87,57 @@ def norm(s: str, artist: str = "") -> str:
     return re.sub(r"[^0-9A-Za-z가-힣㐀-鿿]+", "", s)
 
 
-def match(work: dict, artist: str, items: list[dict]) -> dict | None:
+GENERIC = {"산수도", "산수", "화조도", "인물도", "고사인물도", "산수인물도", "초상", "풍죽도", "묵죽도", "묵란도", "매화도", "묵매도", "노안도",
+           "화훼도", "영모도", "신선도", "송학도", "어해도", "기명절지도", "화첩", "서화첩", "풍속도", "풍속도첩", "도석인물도", "글씨", "서간",
+           "간찰", "편지", "시고", "행서", "초서", "해서", "예서", "대련", "병풍"}
+
+
+def _album(title: str) -> tuple[str, str]:
+    """'송도기행첩 : 개성전경' → ('송도기행첩', '개성전경')."""
+    m = re.match(r"^\s*(.+?)\s*[:：\-]\s*(.+)$", title or "")
+    return (m.group(1), m.group(2)) if m else ("", "")
+
+
+def match(work: dict, artist: str, items: list[dict], our_counts: dict | None = None) -> dict | None:
+    """틀린 소장처보다 '확인 중'이 낫다 — 확실할 때만 연결한다.
+    1) 정확 일치: 우리 제목(한글·한자 원제)과 e뮤지엄 명칭이 같다. 단 흔한 제목('산수도' 등)이거나 이 작가에게 같은 제목이
+       여러 점이면, 우리 작품도 e뮤지엄 소장품도 딱 한 점일 때만.
+    2) 화첩 낱장: 우리 제목이 '화첩명 : 장면'이고 화첩명이 e뮤지엄 명칭과 정확히 같다(화첩명이 흔한 이름이면 제외)."""
+    our_counts = our_counts or {}
     keys = {k for k in (norm(work.get("t", ""), artist), norm(work.get("h", ""), artist)) if len(k) >= 2}
     if not keys:
         return None
-    exact, part = [], []
+    exact = []
     for it in items:
         names = {norm(it.get(f, ""), artist) for f in ("nameKr", "name", "nameCn")} - {""}
         if keys & names:
             exact.append(it)
-        elif any(len(k) >= 3 and any(k in n or (len(n) >= 3 and n in k) for n in names) for k in keys):
-            part.append(it)
-    cands = exact or part
-    if not cands:
-        return None
+    how = "exact"
+    if exact:
+        k0 = norm(work.get("t", ""), artist)
+        generic = k0 in {norm(g) for g in GENERIC} or our_counts.get(k0, 0) > 1
+        if generic and (len(exact) > 1 or our_counts.get(k0, 0) > 1):
+            return None
+        cands = exact
+    else:
+        alb, _ = _album(work.get("t", ""))
+        alb_h, _ = _album(work.get("h", ""))
+        akeys = {k for k in (norm(alb, artist), norm(alb_h, artist)) if len(k) >= 3} - {norm(g) for g in GENERIC}
+        # 한자 화첩명('神仙圖')은 한글 읽기로 바꿔 흔한 이름인지 다시 본다
+        from lib.profiles import hanja_to_hangul
+        if any(norm(hanja_to_hangul(x) or "", artist) in {norm(g) for g in GENERIC} for x in (alb, alb_h) if x):
+            return None
+        if not akeys:
+            return None
+        cands = [it for it in items if akeys & ({norm(it.get(f, ""), artist) for f in ("nameKr", "name", "nameCn")} - {""})]
+        how = "album"
+        if not cands:
+            return None
     museums = {c.get("museumName2") for c in cands if c.get("museumName2")}
     if len(museums) != 1:
         return None
     best = cands[0]
-    m = {"museum": museums.pop(), "group": best.get("museumName1", ""), "how": "exact" if exact else "partial", "n": len(cands)}
+    m = {"museum": museums.pop(), "group": best.get("museumName1", ""), "how": how, "n": len(cands)}
     if len(cands) == 1:
         m.update({"id": best["id"], "name": best.get("nameKr") or best.get("name", ""),
                   "url": f"https://www.emuseum.go.kr/detail?relicId={best['id']}"})
@@ -175,13 +207,17 @@ def main():
         data["authors"][name] = {"fetched": time.strftime("%Y-%m-%d"), "items": items}
         time.sleep(0.3)
     # 매칭은 매번 전부 다시 (받아 둔 목록으로)
-    matches, by_how = {}, {"exact": 0, "partial": 0}
+    matches, by_how = {}, {"exact": 0, "album": 0}
     for aid, name, works in artists:
         items = (data["authors"].get(name) or {}).get("items") or []
         if not items:
             continue
+        counts = {}
         for w in works:
-            m = match(w, name, items)
+            k = norm(w.get("t", ""), name)
+            counts[k] = counts.get(k, 0) + 1
+        for w in works:
+            m = match(w, name, items, counts)
             if m:
                 matches[w["i"]] = m
                 by_how[m["how"]] += 1
