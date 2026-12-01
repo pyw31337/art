@@ -22,6 +22,8 @@ def get_node_id() -> str:
             name = ptr.read_text(encoding="utf-8").strip()
         except Exception:
             name = ""
+    if name.lower() == "ci" or os.environ.get("GITHUB_ACTIONS") == "true":
+        return "ci"  # GitHub Actions: 외장하드가 없다 (R2 에만 올린다)
     if "imac" in name.lower():
         return "imac"
     if "macmini" in name.lower():
@@ -32,7 +34,7 @@ def get_node_id() -> str:
     return "macmini"
 
 
-def find_vault(explicit: str | None = None, node: str | None = None) -> Path:
+def find_vault(explicit: str | None = None, node: str | None = None) -> Path | None:
     """우선순위: 인자 > LETSART_VAULT_ROOT > ~/.letsart_vault_path > /Volumes/*/LETS_DATA_VAULT/services/art
     - macmini 노드: 외장하드 마운트 필수 (로컬 SSD 적재 절대 불가)
     - imac 노드: 외장하드 우선, 없으면 ~/LETS_DATA_STAGING/services/art 로컬 스테이징 사용
@@ -69,6 +71,8 @@ def find_vault(explicit: str | None = None, node: str | None = None) -> Path:
             return c
 
     # 노드별 폴백 정책
+    if node == "ci":
+        return None  # 서버 실행: 볼트 없이 (호출하는 쪽이 None 을 '외장하드 없음'으로 처리)
     if node == "macmini":
         raise RuntimeError(
             "[RULE #78 VIOLATION] 회사 맥미니에는 로컬 SSD 용량이 없습니다. "

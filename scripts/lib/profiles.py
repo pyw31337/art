@@ -156,7 +156,7 @@ def artist_page(a: dict, prof: dict, wiki_short: dict, works: list[dict], dossie
     chapters = []
     for i, s in enumerate([s for s in secs if s["h"] not in ("개요", "Overview")][:8], 1):
         ys = [int(y) for y in YEAR.findall(s["t"])]
-        chapters.append({"num": f"{i:02d}", "title": s["h"], "years": f"{min(ys)}–{max(ys)}" if ys else "", "body": s["t"]})
+        chapters.append({"num": f"{i:02d}", "title": s["h"].strip("= ").strip(), "years": f"{min(ys)}–{max(ys)}" if ys else "", "body": s["t"]})
     # 작품을 볼 수 있는 곳 (우리 카탈로그 기준)
     where = Counter(w.get("museum_id") for w in works if w.get("museum_id"))
     places = [{"id": m, "name": dossiers.get(m, {}).get("name", m), "city": dossiers.get(m, {}).get("city", ""), "count": n,
