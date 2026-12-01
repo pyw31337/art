@@ -1,0 +1,33 @@
+{
+  "node": "home-imac",
+  "host": "bag-yeong-uui-iMac.local",
+  "macos": "27.2.1",
+  "python": "3.11.1",
+  "code": "f4f16c38f",
+  "started": "2026-12-01T05:58:39+00:00",
+  "finished": "2026-12-01T10:15:47+00:00",
+  "roles": [
+    "audio",
+    "discover",
+    "materialize",
+    "naturalize",
+    "photos",
+    "standardize"
+  ],
+  "ephemeral": false,
+  "vault": "/Users/pyw31337/LETS_DATA_STAGING/services/art",
+  "vault_disk": {
+    "free_gb": 228.7,
+    "total_gb": 494.4
+  },
+  "local_free_gb": 228.7,
+  "r2": false,
+  "voice_engine": "chatterbox",
+  "local_ai": "apple",
+  "materialize": {
+    "processed": 150,
+    "uploaded": 0,
+    "vault_only": 150,
+    "failed": 150
+  }
+}
