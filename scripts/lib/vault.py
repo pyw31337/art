@@ -34,12 +34,15 @@ def get_node_id() -> str:
     return "macmini"
 
 
+IMAGE_NAMES = ("LETS-Developer.sparsebundle",)
+
+
 def _image_candidates() -> list[Path]:
-    """외장하드에 볼트가 디스크 이미지(.sparsebundle)로 들어 있는 경우 (exFAT 외장하드에 APFS 이미지)"""
+    """외장하드에 볼트가 디스크 이미지(.sparsebundle)로 들어 있는 경우 (exFAT 외장하드에 APFS 이미지).
+    주의: exFAT 외장하드는 폴더 목록 읽기(ls/glob)가 멈출 때가 있어, 정해진 경로만 stat 으로 확인한다."""
     out: list[Path] = []
-    for val in (os.environ.get("LETSART_VAULT_IMAGE", ""),):
-        if val:
-            out.append(Path(val))
+    if os.environ.get("LETSART_VAULT_IMAGE"):
+        out.append(Path(os.environ["LETSART_VAULT_IMAGE"]))
     ptr = Path.home() / ".letsart" / "vault_image"
     if ptr.exists():
         try:
@@ -50,25 +53,40 @@ def _image_candidates() -> list[Path]:
             pass
     vols = Path("/Volumes")
     if vols.exists():
-        out += sorted(vols.glob("*/Developer/LETS-*.sparsebundle")) + sorted(vols.glob("*/LETS-*.sparsebundle"))
+        for v in sorted(vols.iterdir()):  # /Volumes 자체 목록은 안전
+            for name in IMAGE_NAMES:
+                out += [v / "Developer" / name, v / name]
     return [c for c in out if c.exists()]
+
+
+def _mounted_images() -> list[tuple[str, str]]:
+    """(이미지 경로, 마운트 위치) — 파일 시스템을 건드리지 않고 hdiutil 로만 확인"""
+    import plistlib
+    import subprocess
+    try:
+        info = plistlib.loads(subprocess.run(["hdiutil", "info", "-plist"], capture_output=True, timeout=60).stdout)
+    except Exception:  # noqa: BLE001
+        return []
+    out = []
+    for im in info.get("images", []):
+        for ent in im.get("system-entities", []):
+            if ent.get("mount-point"):
+                out.append((im.get("image-path", ""), ent["mount-point"]))
+    return out
 
 
 def ensure_vault_image() -> Path | None:
     """볼트 이미지가 꽂혀 있는데 아직 열리지 않았으면 열어 둔다 (macOS, Finder 에 보이게 → ⏏ 로 꺼낼 수 있게).
-    이미 열려 있으면 아무것도 하지 않는다. 연결된 볼륨 경로 또는 None."""
+    이미 열려 있으면 외장하드를 건드리지 않고 바로 돌려준다. 연결된 볼륨 경로 또는 None."""
     if platform.system() != "Darwin":
         return None
     import plistlib
     import subprocess
+    for img, mnt in _mounted_images():
+        if Path(img).name in IMAGE_NAMES or os.environ.get("LETSART_VAULT_IMAGE") == img:
+            return Path(mnt)
     for img in _image_candidates():
         try:
-            info = plistlib.loads(subprocess.run(["hdiutil", "info", "-plist"], capture_output=True, timeout=60).stdout)
-            for im in info.get("images", []):
-                if Path(im.get("image-path", "")).resolve() == img.resolve():
-                    for ent in im.get("system-entities", []):
-                        if ent.get("mount-point"):
-                            return Path(ent["mount-point"])
             r = subprocess.run(["hdiutil", "attach", "-plist", str(img)], capture_output=True, timeout=300)
             if r.returncode == 0:
                 for ent in plistlib.loads(r.stdout).get("system-entities", []):
@@ -104,10 +122,14 @@ def find_vault(explicit: str | None = None, node: str | None = None) -> Path | N
         except Exception:
             pass
 
+    found_image = False
     if node != "ci":
-        ensure_vault_image()
+        mnt = ensure_vault_image()
+        if mnt and (mnt / "LETS_DATA_VAULT" / "services" / "art").is_dir():
+            cands.append(mnt / "LETS_DATA_VAULT" / "services" / "art")
+            found_image = True  # 이미지가 열려 있으면 다른 외장하드(exFAT 포함)는 뒤지지 않는다
     vols = Path("/Volumes")
-    if vols.exists():
+    if vols.exists() and not found_image:
         for v in sorted(vols.iterdir()):
             unified = v / "LETS_DATA_VAULT" / "services" / "art"
             legacy = v / "LETSART_MASTER_VAULT"
