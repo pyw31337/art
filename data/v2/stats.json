@@ -1,45 +1,45 @@
 {
-  "built_at": "2026-12-01T05:05:47+00:00",
-  "works": 14780,
-  "photos": 14032,
+  "built_at": "2026-12-01T05:33:28+00:00",
+  "works": 14930,
+  "photos": 14798,
   "photos_by_source": {
-    "commons": 9696,
-    "nasa": 1684,
-    "unsplash": 2339,
+    "commons": 10198,
+    "nasa": 1725,
+    "unsplash": 2562,
     "nps": 313
   },
   "photos_by_tier": {
-    "0": 4739,
-    "1": 1903,
-    "2": 6988,
-    "3": 402
+    "0": 4962,
+    "1": 1944,
+    "2": 7481,
+    "3": 411
   },
-  "with_korean_docent": 524,
-  "with_wikipedia": 679,
+  "with_korean_docent": 530,
+  "with_wikipedia": 685,
   "with_voice_audio": 0,
-  "with_videos": 7592,
+  "with_videos": 7595,
   "images_on_r2": 0,
   "museums": 12,
-  "artists": 898,
+  "artists": 916,
   "themes": 26,
   "by_source": {
     "eco": 7865,
     "curated": 34,
-    "cma": 2815,
+    "cma": 2965,
     "aic": 1528,
     "met": 2538
   },
   "by_rights": {
     "unverified": 7865,
     "curated": 34,
-    "cc0": 5353,
+    "cc0": 5503,
     "pd": 1528
   },
-  "palettes": 4860,
+  "palettes": 5260,
   "excluded_unverified": false,
   "last_collect": {
     "node": "ci",
-    "started_at": "2026-12-01T04:52:31+00:00",
+    "started_at": "2026-12-01T05:18:09+00:00",
     "sources": {
       "aic": {
         "status": "failed",
@@ -49,16 +49,16 @@
       "cma": {
         "status": "success",
         "new": 150,
-        "seconds": 4.2
+        "seconds": 5.4
       },
       "met": {
         "status": "failed",
         "new": 0,
-        "error": "GET 실패: https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&departmentId=1&q=%2A&offset=1000&limit=100 (HTTP Error 403: Forbidden)"
+        "error": "GET 실패: https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&departmentId=1&q=%2A&offset=1200&limit=100 (HTTP Error 403: Forbidden)"
       }
     },
-    "finished_at": "2026-12-01T04:53:51+00:00",
+    "finished_at": "2026-12-01T05:22:12+00:00",
     "total_new": 150,
-    "catalog_total": 6972
+    "catalog_total": 7122
   }
 }
