@@ -74,6 +74,29 @@ def main():
         if (ok + fail) % 50 == 0:
             catalog.save_json(OUT, cache)
         time.sleep(0.25)
+    # 미술관 건물 사진: 카드·히어로용 1600px WebP + 목록용 640px WebP
+    msrc = catalog.load_json(ROOT / "data/v2/museum_photo_sources.json", {}) or {}
+    for mid, u in msrc.items():
+        key = "museum:" + mid
+        if (cache.get(key) or {}).get("src") == u and cache[key].get("url"):
+            continue
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                raw = r.read()
+            from lib import media
+            urls = {}
+            for name, edge, qv in (("url", 1600, 82), ("thumb", 640, 80)):
+                data, _, _ = media.to_webp(raw, edge, qv)
+                k = f"att/v1/blobs/{hashlib.sha256(data).hexdigest()}.webp"
+                r2.put(k, data, "image/webp")
+                urls[name] = public_url(k)
+            cache[key] = {"src": u, **urls, "at": catalog.now_iso()[:10]}
+            ok += 1
+        except Exception as e:  # noqa: BLE001
+            cache[key] = {"src": u, "fail": catalog.now_iso()[:10], "error": str(e)[:120]}
+            fail += 1
+        time.sleep(0.3)
     catalog.save_json(OUT, dict(sorted(cache.items())))
     have = sum(1 for v in cache.values() if v.get("url"))
     print(f"[avatars] 이번 {len(todo)}명 · 성공 {ok} · 실패 {fail} · 서버 저장 누적 {have}명 / 대상 {len(src)}명")

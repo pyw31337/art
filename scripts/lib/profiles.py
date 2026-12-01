@@ -63,6 +63,17 @@ def hanja_to_hangul(title: str) -> str | None:
     return out if out != title and not CJK.search(out) else None
 
 
+# ------------------------------------------------------------------ 위키미디어 공용 파일 → 표준 썸네일 주소
+def commons_file_thumb(name: str, width: int) -> str:
+    import hashlib
+    n = (name or "").replace(" ", "_")
+    if not n:
+        return ""
+    md5 = hashlib.md5(n.encode("utf-8")).hexdigest()
+    q = urllib.parse.quote(n)
+    return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{md5[0]}/{md5[:2]}/{q}/{width}px-{q}"
+
+
 # ------------------------------------------------------------------ 미술관 방문 정보
 def maps_url(*parts: str) -> str:
     return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(" ".join(p for p in parts if p))
