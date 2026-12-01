@@ -21,6 +21,7 @@
   - roles: 노드마다 맡는 작업 (발견·사진·R2 정리는 집 아이맥만 → 같은 일을 두 번 하지 않음)
   - ephemeral: 곧 정리할 기기. R2/GitHub 에 올라간 결과만 완료로 기록하고, 외장하드가 없으면 임시 폴더를 쓰고 지운다
   - 비활성(active: false) 노드는 실행해도 git pull 뒤 바로 멈춘다
+  - 로컬 AI(애플 온디바이스 AI·Ollama)가 있으면 도슨트 구어체와 작가 프로필 요약을 다듬는다 (작가·작품 shard 로 나눠서)
 
   python3 scripts/node/letsart_node.py handoff                 회사 맥미니: 남은 기록을 모두 서버로 올리고 볼트 목록을 남긴다
   python3 scripts/node/letsart_node.py retire office-macmini   회사 맥미니 종료 → 집 아이맥이 전부 맡는다 (어느 기기에서든)
@@ -63,7 +64,8 @@ def git_pull():
 
 
 def git_push(node: str, message: str):
-    paths = [str(catalog.node_dir(node)), str(catalog.state_dir(node)), str(ROOT / "data/enrich/spoken" / f"{node}.jsonl")]
+    paths = [str(catalog.node_dir(node)), str(catalog.state_dir(node)), str(ROOT / "data/enrich/spoken" / f"{node}.jsonl"),
+             str(ROOT / "data/enrich/profile_summaries" / f"{node}.jsonl")]  # 노드별 파일만 → 두 기기가 충돌하지 않음
     if USAGE.exists():
         paths.append(str(USAGE))
     git("add", "--", *[p for p in paths if Path(p).exists()], check=False)
@@ -268,6 +270,17 @@ def cmd_measure(node: str):
 
 
 # ------------------------------------------------------------------ 상태 보고 (두 기기 원격 점검)
+def local_ai() -> str | None:
+    """도슨트 구어체·프로필 요약에 쓸 로컬 AI: 애플 온디바이스 AI 도우미 → Ollama."""
+    if (Path.home() / ".letsart" / "bin" / "docent_rewrite").exists() and sys.platform == "darwin":
+        return "apple"
+    try:
+        with urllib.request.urlopen("http://localhost:11434/api/tags", timeout=2):
+            return "ollama"
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def write_heartbeat(node: str, roles: set, ephemeral: bool, vault_path, st: dict, started: str):
     """실행마다 이 기기 상태를 data/state/<node>/heartbeat.json 에 남긴다 → git push 로 서버에 올라가
     어느 기기에서든 'letsart_node.py fleet' 로 두 대를 함께 점검할 수 있다. 비밀값은 넣지 않는다."""
@@ -292,7 +305,7 @@ def write_heartbeat(node: str, roles: set, ephemeral: bool, vault_path, st: dict
            "python": platform.python_version(), "code": head, "started": started, "finished": catalog.now_iso(),
            "roles": sorted(roles), "ephemeral": ephemeral,
            "vault": str(vault_path) if vault_path else None, "vault_disk": disk,
-           "local_free_gb": round(local.free / 1e9, 1), "r2": bool(r2.available), "voice_engine": voice,
+           "local_free_gb": round(local.free / 1e9, 1), "r2": bool(r2.available), "voice_engine": voice, "local_ai": local_ai(),
            "materialize": st}
     catalog.save_json(catalog.state_dir(node) / "heartbeat.json", rec)
 
@@ -314,7 +327,7 @@ def cmd_fleet():
             continue
         m = hb.get("materialize") or {}
         print(f"   마지막 실행 {hb.get('finished', '')[:16]} ({age}) · 코드 {hb.get('code')} · {hb.get('host')} macOS {hb.get('macos')}")
-        print(f"   외장하드 {hb.get('vault') or '없음'} {hb.get('vault_disk') or ''} · 내장 여유 {hb.get('local_free_gb')}GB · R2 {'O' if hb.get('r2') else 'X'} · 음성 {hb.get('voice_engine') or '없음'}")
+        print(f"   외장하드 {hb.get('vault') or '없음'} {hb.get('vault_disk') or ''} · 내장 여유 {hb.get('local_free_gb')}GB · R2 {'O' if hb.get('r2') else 'X'} · 음성 {hb.get('voice_engine') or '없음'} · 로컬 AI {hb.get('local_ai') or '없음'}")
         print(f"   이번 실행: 이미지 {m.get('processed', 0)} (R2 {m.get('uploaded', 0)}, 실패 {m.get('failed', 0)}) · 역할 {', '.join(hb.get('roles', []))}")
 
 
@@ -401,6 +414,7 @@ def main():
     ap.add_argument("--discover", type=int, default=100, help="소스별 신규 발견 상한 (0 이면 건너뜀)")
     ap.add_argument("--limit", type=int, default=300, help="이번 실행에서 이미지 처리할 최대 작품 수")
     ap.add_argument("--audio", type=int, default=40, help="이번 실행에서 음성 도슨트를 만들 최대 작품 수 (0 이면 건너뜀)")
+    ap.add_argument("--summarize", type=int, default=8, help="로컬 AI 로 프로필을 다듬을 작가 수 (0 이면 건너뜀)")
     ap.add_argument("--naturalize", type=int, default=30, help="로컬 LLM 으로 구어체로 다듬을 작품 수 (0 이면 건너뜀)")
     ap.add_argument("--standardize", type=int, default=200, help="R2 4K 원화를 외장하드에 백업 후 2400px 로 재압축할 수 (0 이면 건너뜀)")
     ap.add_argument("--photos", type=int, default=30, help="풍경 사진 테마·소스별 신규 수집 상한 (0 이면 건너뜀)")
@@ -468,6 +482,9 @@ def run_steps(a, node, roles, ephemeral, vault, vault_path):
         # R2 원본 백업은 계속 남을 외장하드(집)에만 — 곧 지울 기기에서는 하지 않는다
         from standardize_r2 import standardize  # scripts/node/standardize_r2.py
         standardize(node, vault, R2(), a.standardize)
+    if a.summarize > 0 and "naturalize" in roles:
+        # 작가 프로필의 짧은 요약·챕터 핵심·연표 제목을 로컬 AI 로 다듬는다 (원문은 그대로, 작가 shard 로 두 기기가 나눠서)
+        subprocess.run([sys.executable, str(ROOT / "scripts/enrich/summarize_profiles.py"), "--node", node, "--artists", str(a.summarize)], check=False)
     if a.naturalize > 0 and "naturalize" in roles:  # 음성 합성 전에 구어체로 다듬어 두면 이번 실행에서 바로 자연스러운 음성이 만들어진다
         subprocess.run([sys.executable, str(ROOT / "scripts/enrich/naturalize_docent.py"), "--node", node, "--limit", str(a.naturalize)], check=False)
     if a.audio > 0 and "audio" in roles:

@@ -11,6 +11,32 @@ import re
 import urllib.parse
 from collections import Counter
 
+# ------------------------------------------------------------------ 공통
+def src_hash(text: str) -> str:
+    """원문 지문 — 로컬 AI 가 다듬은 글은 원문이 그때와 같을 때만 쓴다."""
+    import hashlib
+    return hashlib.sha1((text or "").encode("utf-8")).hexdigest()[:12]
+
+
+def slug_file(aid: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]", "_", aid) + ".json"
+
+
+def load_ai_summaries(root) -> dict:
+    """data/enrich/profile_summaries/*.jsonl → {(aid, kind, key): (src, text)} (같은 키는 나중 것)."""
+    import json
+    out = {}
+    d = root / "data/enrich/profile_summaries"
+    for f in sorted(d.glob("*.jsonl")) if d.exists() else []:
+        for line in f.read_text(encoding="utf-8").splitlines():
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            out[(r["aid"], r["kind"], str(r["key"]))] = (r["src"], r["text"])
+    return out
+
+
 # ------------------------------------------------------------------ 한자 제목 → 한글 우선
 HANJA_FIX = {"金弘道": "김홍도", "相撲": "씨름", "金正喜": "김정희", "金得臣": "김득신", "金明國": "김명국", "金應煥": "김응환"}
 CJK = re.compile(r"[㐀-䶿一-鿿豈-﫿]")
@@ -233,7 +259,7 @@ def timeline(f: dict, sections: list[dict], lang: str) -> list[dict]:
     return out
 
 
-def artist_page(a: dict, prof: dict, wiki_short: dict, works: list[dict], dossiers: dict) -> dict:
+def artist_page(a: dict, prof: dict, wiki_short: dict, works: list[dict], dossiers: dict, ai: dict | None = None) -> dict:
     f = (prof or {}).get("facts") or {}
     wiki = (prof or {}).get("wiki") or {}
     secs = wiki.get("sections") or []
@@ -293,7 +319,7 @@ def artist_page(a: dict, prof: dict, wiki_short: dict, works: list[dict], dossie
         src.append("위키백과 (CC BY-SA 4.0)")
     if prof.get("qid"):
         src.append("위키데이터 (CC0)")
-    return {
+    page = {
         "headline": f"{a['name']}의 삶과 예술",
         "summary": summary,
         "summary_short": lead(plain(summary), 220, 2),
@@ -306,6 +332,26 @@ def artist_page(a: dict, prof: dict, wiki_short: dict, works: list[dict], dossie
         "lang": lang,
         "source": {"institution": " · ".join(src) or "렛츠아트 카탈로그", "wiki_url": wiki.get("url") or (wiki_short.get("ko") or wiki_short.get("en") or {}).get("url", "")},
     }
+    return apply_ai(a["id"], page, ai or {})
+
+
+def apply_ai(aid: str, page: dict, ai: dict) -> dict:
+    """로컬 AI 가 다듬은 짧은 글로 바꾼다 — 원문 지문이 같을 때만 (원문 summary/body/desc 는 그대로)."""
+    n = 0
+    hit = ai.get((aid, "summary", ""))
+    if hit and hit[0] == src_hash(page.get("summary", "")):
+        page["summary_short"], n = hit[1], n + 1
+    for c in page.get("chapters") or []:
+        hit = ai.get((aid, "chapter", c["title"]))
+        if hit and hit[0] == src_hash(c.get("body", "")):
+            c["lead"], n = hit[1], n + 1
+    for t in page.get("timeline") or []:
+        hit = ai.get((aid, "timeline", t["year"]))
+        if t.get("desc") and hit and hit[0] == src_hash(t["desc"]):
+            t["title"], n = hit[1], n + 1
+    if n:
+        page["ai_polished"] = n  # 로컬 AI 로 다듬은 글 수 (출처 표시용)
+    return page
 
 
 def pick_portrait(prof: dict, wiki_short: dict, avatar: str, works: list[dict]) -> tuple[str, str, str]:
