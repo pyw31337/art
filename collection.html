@@ -676,10 +676,10 @@
         // 원본이 1280px 보다 작으면 위키미디어가 큰 썸네일을 거절한다 → 원본 주소로 한 번 더
         if (!triedOrig && meta.portrait_orig) { triedOrig = true; hero.querySelectorAll(".bgimg,.portrait").forEach((n) => { n.src = meta.portrait_orig; }); return; }
         hero.classList.remove("has-portrait"); hero.querySelectorAll(".bgimg,.portrait").forEach((n) => n.remove());
-        const c = meta.cover || (data.items[0] && data.items[0].im); if (c) hero.insertAdjacentHTML("afterbegin", img(c, "", "bgimg", 'loading="eager"')); });
+        const c = meta.cover || (data.items[0] && data.items[0].im); if (c) hero.insertAdjacentHTML("afterbegin", img(c, "", "bgimg", 'loading="eager" onload="LA.focus(this)"')); });
     } else {
       const cover = meta.cover || (data.items[0] && data.items[0].im);
-      if (cover) hero.insertAdjacentHTML("afterbegin", img(cover, "", "bgimg", 'loading="eager" fetchpriority="high"'));
+      if (cover) hero.insertAdjacentHTML("afterbegin", img(cover, "", "bgimg", 'loading="eager" fetchpriority="high" onload="LA.focus(this)"'));
       if (type === "artist" && data.items[0]) hero.insertAdjacentHTML("beforeend", `<a class="hero-credit" href="${LA.workUrl(data.items[0].i, ref)}">대표작 · ${esc(data.items[0].t)}</a>`);
     }
     document.getElementById("actions").innerHTML = `

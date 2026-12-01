@@ -251,7 +251,7 @@
       let slideTimer = null;
 
       function renderSlides() {
-        box.innerHTML = items.map((x, i) => `<div class="hero-slide${i === k ? " on" : ""}">${img(x.im, x.t + " — " + x.a, "", i === k ? 'fetchpriority="high"' : "")}</div>`).join("");
+        box.innerHTML = items.map((x, i) => `<div class="hero-slide${i === k ? " on" : ""}">${img(x.im, x.t + " — " + x.a, "", (i === k ? 'fetchpriority="high" ' : "") + 'onload="LA.focus(this)"')}</div>`).join("");
         document.getElementById("heroDots").innerHTML = items.map((_, i) => `<i class="${i === k ? "on" : ""}"></i>`).join("");
         paint();
       }
