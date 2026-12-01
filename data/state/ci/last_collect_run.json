@@ -1,6 +1,6 @@
 {
   "node": "ci",
-  "started_at": "2026-12-01T05:35:50+00:00",
+  "started_at": "2026-12-01T05:46:54+00:00",
   "sources": {
     "aic": {
       "status": "failed",
@@ -10,7 +10,7 @@
     "cma": {
       "status": "success",
       "new": 150,
-      "seconds": 4.0
+      "seconds": 3.4
     },
     "met": {
       "status": "failed",
@@ -18,7 +18,7 @@
       "error": "GET 실패: https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&departmentId=1&q=%2A&offset=1200&limit=100 (HTTP Error 403: Forbidden)"
     }
   },
-  "finished_at": "2026-12-01T05:39:49+00:00",
+  "finished_at": "2026-12-01T05:50:46+00:00",
   "total_new": 150,
-  "catalog_total": 7272
+  "catalog_total": 7422
 }

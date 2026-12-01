@@ -168,7 +168,7 @@
         "done": true
       },
       "earth from space": {
-        "page": 15,
+        "page": 16,
         "done": false
       },
       "star cluster": {
@@ -180,7 +180,7 @@
   "commons_qi": {
     "p-mountains": {
       "mountain lake": {
-        "offset": 750,
+        "offset": 800,
         "done": false
       },
       "alpine landscape": {
@@ -188,13 +188,13 @@
         "done": true
       },
       "mountain panorama": {
-        "offset": 700,
+        "offset": 750,
         "done": false
       }
     },
     "p-sea": {
       "sea coast": {
-        "offset": 750,
+        "offset": 800,
         "done": false
       },
       "beach sunset": {
@@ -212,46 +212,46 @@
         "done": true
       },
       "meadow landscape": {
-        "offset": 750,
+        "offset": 800,
         "done": false
       },
       "autumn forest": {
-        "offset": 700,
+        "offset": 750,
         "done": false
       }
     },
     "p-waterfall": {
       "waterfall": {
-        "offset": 750,
+        "offset": 800,
         "done": false
       },
       "river canyon": {
-        "offset": 750,
+        "offset": 800,
         "done": false
       }
     },
     "p-city": {
       "city skyline": {
-        "offset": 700,
+        "offset": 750,
         "done": false
       },
       "old town square": {
-        "offset": 700,
-        "done": false
+        "offset": 0,
+        "done": true
       },
       "cathedral exterior": {
-        "offset": 700,
+        "offset": 750,
         "done": false
       }
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 700,
+        "offset": 750,
         "done": false
       },
       "sunrise landscape": {
-        "offset": 700,
-        "done": false
+        "offset": 0,
+        "done": true
       }
     },
     "p-night": {
@@ -260,27 +260,27 @@
         "done": true
       },
       "milky way": {
-        "offset": 700,
+        "offset": 750,
         "done": false
       },
       "city at night": {
-        "offset": 700,
+        "offset": 750,
         "done": false
       }
     },
     "p-winter": {
       "snow landscape": {
-        "offset": 700,
+        "offset": 750,
         "done": false
       },
       "winter forest": {
-        "offset": 700,
+        "offset": 750,
         "done": false
       }
     },
     "p-desert": {
       "sand dunes": {
-        "offset": 700,
+        "offset": 750,
         "done": false
       },
       "desert landscape": {
@@ -302,31 +302,31 @@
   },
   "unsplash": {
     "p-mountains": {
-      "page": 13
+      "page": 14
     },
     "p-sea": {
-      "page": 13
+      "page": 14
     },
     "p-forest": {
-      "page": 13
+      "page": 14
     },
     "p-waterfall": {
-      "page": 13
+      "page": 14
     },
     "p-city": {
-      "page": 13
+      "page": 14
     },
     "p-sky": {
-      "page": 13
+      "page": 14
     },
     "p-night": {
-      "page": 13
+      "page": 14
     },
     "p-winter": {
-      "page": 13
+      "page": 14
     },
     "p-desert": {
-      "page": 13
+      "page": 14
     }
   },
   "nps": {

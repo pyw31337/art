@@ -1,45 +1,45 @@
 {
-  "built_at": "2026-12-01T05:45:04+00:00",
-  "works": 15080,
-  "photos": 15557,
+  "built_at": "2026-12-01T06:06:05+00:00",
+  "works": 15230,
+  "photos": 16311,
   "photos_by_source": {
-    "commons": 10712,
-    "nasa": 1762,
-    "unsplash": 2770,
+    "commons": 11228,
+    "nasa": 1803,
+    "unsplash": 2967,
     "nps": 313
   },
   "photos_by_tier": {
-    "0": 5170,
-    "1": 1981,
-    "2": 7978,
-    "3": 428
+    "0": 5367,
+    "1": 2022,
+    "2": 8484,
+    "3": 438
   },
-  "with_korean_docent": 535,
-  "with_wikipedia": 690,
+  "with_korean_docent": 539,
+  "with_wikipedia": 694,
   "with_voice_audio": 0,
-  "with_videos": 7595,
+  "with_videos": 7599,
   "images_on_r2": 0,
   "museums": 12,
-  "artists": 929,
+  "artists": 940,
   "themes": 26,
   "by_source": {
     "eco": 7865,
     "curated": 34,
-    "cma": 3115,
+    "cma": 3265,
     "aic": 1528,
     "met": 2538
   },
   "by_rights": {
     "unverified": 7865,
     "curated": 34,
-    "cc0": 5653,
+    "cc0": 5803,
     "pd": 1528
   },
-  "palettes": 5660,
+  "palettes": 6060,
   "excluded_unverified": false,
   "last_collect": {
     "node": "ci",
-    "started_at": "2026-12-01T05:35:50+00:00",
+    "started_at": "2026-12-01T05:46:54+00:00",
     "sources": {
       "aic": {
         "status": "failed",
@@ -49,7 +49,7 @@
       "cma": {
         "status": "success",
         "new": 150,
-        "seconds": 4.0
+        "seconds": 3.4
       },
       "met": {
         "status": "failed",
@@ -57,8 +57,8 @@
         "error": "GET 실패: https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&departmentId=1&q=%2A&offset=1200&limit=100 (HTTP Error 403: Forbidden)"
       }
     },
-    "finished_at": "2026-12-01T05:39:49+00:00",
+    "finished_at": "2026-12-01T05:50:46+00:00",
     "total_new": 150,
-    "catalog_total": 7272
+    "catalog_total": 7422
   }
 }
