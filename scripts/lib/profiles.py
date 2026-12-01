@@ -53,13 +53,43 @@ def museum_dossiers(visit: dict, museums: list[dict]) -> dict:
     return out
 
 
-def holding_for(w: dict, dossiers: dict, col: dict | None, wiki_ko_text: str) -> dict | None:
-    """작품을 실제로 볼 수 있는 곳. 우선순위: 우리 미술관(수집 출처) → 위키데이터 소장처(P195) → 위키백과 '…에 소장' 문장."""
+# e뮤지엄 소장 기관 → 방문 안내 (자주 나오는 곳만; 나머지는 지도 검색)
+KR_MUSEUMS = {
+    "국립중앙박물관": ("서울특별시 용산구 서빙고로 137", "https://www.museum.go.kr"),
+    "국립고궁박물관": ("서울특별시 종로구 효자로 12", "https://www.gogung.go.kr"),
+    "국립민속박물관": ("서울특별시 종로구 삼청로 37", "https://www.nfm.go.kr"),
+    "국립현대미술관": ("서울특별시 종로구 삼청로 30", "https://www.mmca.go.kr"),
+    "국립경주박물관": ("경상북도 경주시 일정로 186", "https://gyeongju.museum.go.kr"),
+    "국립진주박물관": ("경상남도 진주시 남강로 626-35", "https://jinju.museum.go.kr"),
+    "국립광주박물관": ("광주광역시 북구 하서로 110", "https://gwangju.museum.go.kr"),
+    "국립전주박물관": ("전북특별자치도 전주시 완산구 쑥고개로 249", "https://jeonju.museum.go.kr"),
+    "국립대구박물관": ("대구광역시 수성구 청호로 321", "https://daegu.museum.go.kr"),
+    "국립청주박물관": ("충청북도 청주시 상당구 명암로 143", "https://cheongju.museum.go.kr"),
+    "국립춘천박물관": ("강원특별자치도 춘천시 우석로 70", "https://chuncheon.museum.go.kr"),
+    "국립부여박물관": ("충청남도 부여군 부여읍 금성로 5", "https://buyeo.museum.go.kr"),
+    "국립공주박물관": ("충청남도 공주시 관광단지길 34", "https://gongju.museum.go.kr"),
+    "국립김해박물관": ("경상남도 김해시 가야의길 190", "https://gimhae.museum.go.kr"),
+    "국립제주박물관": ("제주특별자치도 제주시 일주동로 17", "https://jeju.museum.go.kr"),
+    "국립익산박물관": ("전북특별자치도 익산시 금마면 미륵사지로 362", "https://iksan.museum.go.kr"),
+    "국립나주박물관": ("전라남도 나주시 반남면 고분로 747", "https://naju.museum.go.kr"),
+    "국립한글박물관": ("서울특별시 용산구 서빙고로 139", "https://www.hangeul.go.kr"),
+}
+
+
+def holding_for(w: dict, dossiers: dict, col: dict | None, wiki_ko_text: str, emu: dict | None = None) -> dict | None:
+    """작품을 실제로 볼 수 있는 곳. 우선순위: 우리 미술관(수집 출처) → e뮤지엄 소장 기록 → 위키데이터 소장처(P195) → 위키백과 '…에 소장' 문장."""
     mid = w.get("museum_id")
     if mid and mid in dossiers:
         d = dossiers[mid]
         return {"name": d["name"], "name_en": d["name_en"], "city": d["city"], "address": d["address"], "url": d["url"],
                 "visit_url": d["visit_url"], "maps_url": d["maps_url"], "museum_id": mid, "src": "museum"}
+    if emu and emu.get("museum"):
+        addr, url = KR_MUSEUMS.get(emu["museum"], ("", ""))
+        h = {"name": emu["museum"], "address": addr, "url": url, "maps_url": maps_url(emu["museum"], addr), "src": "emuseum",
+             "record_url": emu.get("url") or ("https://www.emuseum.go.kr/headerSearch?category=&rows=9&pageNum=1&keyword=" + urllib.parse.quote(w.get("title", "")))}
+        if emu.get("name"):
+            h["record_name"] = emu["name"]
+        return h
     if col and (col.get("ko") or col.get("en")):
         name = col.get("ko") or col.get("en")
         return {"name": name, "name_en": col.get("en", ""), "maps_url": maps_url(col.get("en") or name),

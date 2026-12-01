@@ -34,7 +34,8 @@ env:
   YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
   PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
   UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
-  NPS_API_KEY: ${{ secrets.NPS_API_KEY }}   # 선택 — 없으면 공용 DEMO_KEY 로 하루 1번
+  NPS_API_KEY: ${{ secrets.NPS_API_KEY }}
+  DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}   # e뮤지엄 소장품 OPEN API (공공데이터포털)   # 선택 — 없으면 공용 DEMO_KEY 로 하루 1번
 
 jobs:
   ingest:
@@ -80,6 +81,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 25
         run: python scripts/enrich/artist_profiles.py --facts 900 --find 120 --wiki 450
+
+      - name: Korean holdings (e-museum OPEN API)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/enrich/emuseum_holdings.py --max-calls 600
 
       - name: Korean title dictionary (Wikidata, monthly refresh per artist)
         continue-on-error: true
