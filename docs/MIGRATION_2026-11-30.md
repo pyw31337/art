@@ -99,8 +99,14 @@ python3 scripts/node/letsart_node.py retire office-macmini   # 아무 기기에�
 - 회사 맥미니에서 예약 실행까지 지우려면: `bash scripts/node/uninstall_launchd.sh`, 키 파일은 `rm -f ~/.letsart/r2.env`.
 - B 에서 내보낸 다른 서비스 자동 실행도 회사 쪽에서 `launchctl unload ~/Library/LaunchAgents/<이름>.plist` 로 끕니다.
 
+## 12월 운영 (반납 전까지 두 대 병행)
+- 회사 외장하드·로컬 데이터는 개인 외장하드로 백업 완료(12/1). 회사 맥미니는 **임시 노드**로 계속 돌며 결과는 R2·GitHub 에만 남긴다.
+- 두 기기 상태를 한 번에 점검: `python3 scripts/node/letsart_node.py fleet` (각 기기가 실행마다 `data/state/<노드>/heartbeat.json` 을 올린다. 6시간 넘게 보고가 없으면 ⚠)
+- 반납 직전 순서: ① `retire office-macmini` ② 회사에서 `bash scripts/node/uninstall_launchd.sh` ③ `rm -f ~/.letsart/r2.env` ④ B 단계로 내보낸 다른 자동 실행 해제 ⑤ 회사 외장하드 초기화
+
 ## 확인 명령
 ```bash
-~/.letsart/venv/bin/python scripts/node/letsart_node.py status   # 노드·담당·외장하드·R2·밀린 작업
+~/.letsart/venv/bin/python scripts/node/letsart_node.py status   # 이 기기: 노드·담당·외장하드·R2·밀린 작업
+~/.letsart/venv/bin/python scripts/node/letsart_node.py fleet    # 두 기기 함께: 마지막 실행·외장하드·용량·음성 엔진
 tail -f ~/Library/Logs/letsart-node.log                           # 자동 실행 로그
 ```

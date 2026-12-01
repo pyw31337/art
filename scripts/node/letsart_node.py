@@ -267,6 +267,57 @@ def cmd_measure(node: str):
     print(f"R2 {r2.bucket}: 객체 {count:,}개 · {total/1e9:.2f} GB → {USAGE.relative_to(ROOT)}")
 
 
+# ------------------------------------------------------------------ 상태 보고 (두 기기 원격 점검)
+def write_heartbeat(node: str, roles: set, ephemeral: bool, vault_path, st: dict, started: str):
+    """실행마다 이 기기 상태를 data/state/<node>/heartbeat.json 에 남긴다 → git push 로 서버에 올라가
+    어느 기기에서든 'letsart_node.py fleet' 로 두 대를 함께 점검할 수 있다. 비밀값은 넣지 않는다."""
+    import platform
+    import shutil as _sh
+    r2 = R2()
+    try:
+        import chatterbox  # noqa: F401
+        voice = "chatterbox"
+    except ImportError:
+        voice = None
+    disk = None
+    try:
+        if vault_path:
+            u = _sh.disk_usage(str(vault_path))
+            disk = {"free_gb": round(u.free / 1e9, 1), "total_gb": round(u.total / 1e9, 1)}
+    except Exception:  # noqa: BLE001
+        pass
+    local = _sh.disk_usage(str(Path.home()))
+    head = git("rev-parse", "--short", "HEAD", check=False).stdout.strip()
+    rec = {"node": node, "host": platform.node(), "macos": platform.mac_ver()[0] or platform.platform(),
+           "python": platform.python_version(), "code": head, "started": started, "finished": catalog.now_iso(),
+           "roles": sorted(roles), "ephemeral": ephemeral,
+           "vault": str(vault_path) if vault_path else None, "vault_disk": disk,
+           "local_free_gb": round(local.free / 1e9, 1), "r2": bool(r2.available), "voice_engine": voice,
+           "materialize": st}
+    catalog.save_json(catalog.state_dir(node) / "heartbeat.json", rec)
+
+
+def cmd_fleet():
+    """두 기기(및 서버) 상태를 한눈에: 마지막 실행 시각·역할·외장하드·R2·음성 엔진·이번 실행 처리량."""
+    git_pull()
+    cfg = catalog.nodes_config()
+    now = datetime.now(timezone.utc)
+    for n, info in (cfg.get("nodes") or {}).items():
+        hb = catalog.load_json(catalog.state_dir(n) / "heartbeat.json", {}) or {}
+        age = ""
+        if hb.get("finished"):
+            h = (now - datetime.fromisoformat(hb["finished"].replace("Z", "+00:00"))).total_seconds() / 3600
+            age = f"{h:.1f}시간 전" + (" ⚠ 6시간 넘게 보고 없음" if h > 6 and info.get("active") else "")
+        print(f"■ {n} — {info.get('label', '')} · {'활성' if info.get('active') else '종료'} · shard {info.get('shard')}/{cfg.get('shards')}")
+        if not hb:
+            print("   보고 없음 (이 기기에 새 수집기가 아직 설치·실행되지 않음)")
+            continue
+        m = hb.get("materialize") or {}
+        print(f"   마지막 실행 {hb.get('finished', '')[:16]} ({age}) · 코드 {hb.get('code')} · {hb.get('host')} macOS {hb.get('macos')}")
+        print(f"   외장하드 {hb.get('vault') or '없음'} {hb.get('vault_disk') or ''} · 내장 여유 {hb.get('local_free_gb')}GB · R2 {'O' if hb.get('r2') else 'X'} · 음성 {hb.get('voice_engine') or '없음'}")
+        print(f"   이번 실행: 이미지 {m.get('processed', 0)} (R2 {m.get('uploaded', 0)}, 실패 {m.get('failed', 0)}) · 역할 {', '.join(hb.get('roles', []))}")
+
+
 # ------------------------------------------------------------------ 이관
 def vault_summary(root: Path) -> dict:
     out = {}
@@ -343,7 +394,7 @@ def cmd_retire(target: str):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["status", "run", "materialize", "measure-r2", "handoff", "retire"])
+    ap.add_argument("command", choices=["status", "run", "materialize", "measure-r2", "handoff", "retire", "fleet"])
     ap.add_argument("target", nargs="?", help="retire 할 노드 이름")
     ap.add_argument("--node")
     ap.add_argument("--vault", help="외장하드 볼트 경로 (기본: 자동 탐색)")
@@ -358,6 +409,8 @@ def main():
     a = ap.parse_args()
     node = catalog.current_node(a.node)
 
+    if a.command == "fleet":
+        return cmd_fleet()
     if a.command == "retire":
         return cmd_retire(a.target or node)
     if a.command == "handoff":
@@ -403,6 +456,7 @@ def main():
 
 def run_steps(a, node, roles, ephemeral, vault, vault_path):
     st = {}
+    started = catalog.now_iso()
     if a.discover > 0 and "discover" in roles:
         subprocess.run([sys.executable, str(ROOT / "scripts/collect/open_access_collector.py"),
                         "--node", node, "--per-source", str(a.discover)], check=False)
@@ -435,6 +489,7 @@ def run_steps(a, node, roles, ephemeral, vault, vault_path):
             if vault_path:
                 cmd += ["--vault", str(vault_path)]
             subprocess.run(cmd, check=False)
+    write_heartbeat(node, roles, ephemeral, vault_path, st, started)
     if not a.no_git:
         git_push(node, f"chore(node:{node}): 수집 {datetime.now().strftime('%Y-%m-%d %H:%M')} · 이미지 {st.get('processed', 0)}점")
 
