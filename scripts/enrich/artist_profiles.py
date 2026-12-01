@@ -173,7 +173,7 @@ def wiki_sections(lang: str, title: str) -> dict | None:
     if not pages or pages[0].get("missing") or not pages[0].get("extract"):
         return None
     p = pages[0]
-    parts = re.split(r"\n(={2,3})\s*(.+?)\s*\1\n", "\n" + p["extract"])
+    parts = re.split(r"\n(={2,4})\s*(.+?)\s*\1\n", "\n" + p["extract"])
     sections = [{"h": "개요" if lang == "ko" else "Overview", "t": parts[0].strip()}]
     for i in range(1, len(parts) - 2, 3):
         sections.append({"h": parts[i + 1].strip(), "t": parts[i + 2].strip(), "lv": len(parts[i])})

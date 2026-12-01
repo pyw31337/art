@@ -107,7 +107,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: |
-          python scripts/enrich/generate_docent_audio.py --limit "${{ github.event.inputs.audio || '60' }}"
+          # 음성 생성이 실패해도 마지막 재빌드는 꼭 돌린다 (작가 프로필 등 앞 단계 결과 반영)
+          python scripts/enrich/generate_docent_audio.py --limit "${{ github.event.inputs.audio || '60' }}" || echo "! 음성 생성 실패 — 재빌드는 계속"
           python scripts/build_site_data.py
 
       - name: Record observability
