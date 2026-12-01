@@ -55,7 +55,7 @@ def _image_candidates() -> list[Path]:
 
 
 def ensure_vault_image() -> Path | None:
-    """볼트 이미지가 꽂혀 있는데 아직 열리지 않았으면 열어 둔다 (macOS, 화면에 띄우지 않음).
+    """볼트 이미지가 꽂혀 있는데 아직 열리지 않았으면 열어 둔다 (macOS, Finder 에 보이게 → ⏏ 로 꺼낼 수 있게).
     이미 열려 있으면 아무것도 하지 않는다. 연결된 볼륨 경로 또는 None."""
     if platform.system() != "Darwin":
         return None
@@ -69,7 +69,7 @@ def ensure_vault_image() -> Path | None:
                     for ent in im.get("system-entities", []):
                         if ent.get("mount-point"):
                             return Path(ent["mount-point"])
-            r = subprocess.run(["hdiutil", "attach", "-nobrowse", "-plist", str(img)], capture_output=True, timeout=300)
+            r = subprocess.run(["hdiutil", "attach", "-plist", str(img)], capture_output=True, timeout=300)
             if r.returncode == 0:
                 for ent in plistlib.loads(r.stdout).get("system-entities", []):
                     if ent.get("mount-point"):
