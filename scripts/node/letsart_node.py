@@ -178,16 +178,33 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
     stats = {"processed": 0, "uploaded": 0, "vault_only": 0, "failed": 0}
     rows = []
 
+    # 같은 볼트에 이미 있는 원화(예전 v1 수집기·코덱스 하베스터가 받아 둔 RULE #74 WebP)는 다시 내려받지 않는다
+    reuse = {}
+    for lf in (vault.root / "ledger").glob("*/media.jsonl"):
+        for r in catalog.read_jsonl(lf):
+            k = r.get("id") or r.get("work_id")
+            if k and r.get("sha256"):
+                reuse.setdefault(k, r["sha256"])
+    if reuse:
+        print(f"[materialize] 볼트에 이미 있는 원화 {len(reuse):,}점은 내려받지 않고 재사용")
+
     def prepare(wid):
         rec = cat[wid]
         raw = None
-        legacy = rec.get("vault_blob_sha256")
+        legacy = rec.get("vault_blob_sha256") or reuse.get(wid)
         if legacy and vault.has(legacy):
-            raw = vault.blob(legacy).read_bytes()  # v1 수집기가 이미 외장하드에 저장한 원화 재사용
+            raw = vault.blob(legacy).read_bytes()  # 이미 볼트에 있는 원화 재사용 (다운로드 0)
+        else:
+            legacy = None
         if raw is None:
             raw = fetch(rec["remote_image_url"])
         if media.is_webp(raw) and legacy:
-            disp, w, h = raw, rec.get("width"), rec.get("height")
+            from PIL import Image
+            import io
+            w, h = rec.get("width"), rec.get("height")
+            if not (w and h):
+                w, h = Image.open(io.BytesIO(raw)).size
+            disp = raw
         else:
             disp, w, h = media.to_webp(raw, int(cfg.get("display_max_edge", 2400)), int(cfg.get("display_quality", 86)))
         thumb, _, _ = media.to_webp(disp, int(cfg.get("thumb_max_edge", 480)), int(cfg.get("thumb_quality", 80)))

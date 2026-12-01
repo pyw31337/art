@@ -105,3 +105,12 @@
    - 클라우드 R2에는 유실 위험이 높은 소형 출처 및 메인 시그니처 걸작만 선별 적재하여 클라우드 스토리지 유지비를 0원~무료 티어 내로 통제한다.
 4. **단일 폴더 통이관(Portable Archive) 보장**:
    - 외장하드의 `LETS_DATA_VAULT` 폴더 하나만 드래그 앤 드롭으로 새 외장하드로 복사하면, 아트뿐 아니라 전 에코시스템 데이터가 100% 무손실 동시 이전된다. 집 아이맥(M1)이나 다른 기기에서 `python3 scripts/verify_and_mount_on_imac.py` 1회 실행만으로 즉시 100% 무결성 검증 및 작업 재개가 가능해야 한다.
+
+---
+
+## 7. 렛츠아트 이미지 수집기 일원화 (2026-12-01)
+
+1. 렛츠아트 원화 수집·변환·업로드는 **`scripts/node/letsart_node.py` 하나로만** 한다 (예약 실행: `com.letsart.node`, 2시간마다).
+2. `scripts/pipeline/` 의 예전 코덱스 하베스터(distributed vault harvester)는 **더 이상 실행하지 않는다.** 새로 예약하거나 수동으로 돌리지 않는다.
+3. 하베스터가 이미 받아 둔 원화(볼트 `ledger/*/media.jsonl` 의 sha256)는 `letsart_node.py materialize` 가 **다시 내려받지 않고 재사용**한다.
+4. 아이맥 로컬 스테이징(`~/LETS_DATA_STAGING/services/art`)에 모인 원화는 외장하드 연결 후 볼트로 합친다.
