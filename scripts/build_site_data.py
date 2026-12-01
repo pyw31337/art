@@ -471,6 +471,23 @@ def main():
         for w in items:
             w["museum_name"] = label
     museums.sort(key=lambda m: -m["count"])
+    # 미술관 카드·히어로는 '건물 사진'으로 (작품 사진이면 미술관 페이지인지 알기 어렵다)
+    # 1순위 우리 서버(R2)에 만든 WebP, 2순위 위키미디어 표준 썸네일 (config/museums_visit.json 의 photo)
+    visit_cfg = cat_lib.load_json(ROOT / "config/museums_visit.json", {}) or {}
+    mus_cache = cat_lib.load_json(ROOT / "data/enrich/avatar_cache.json", {}) or {}
+    museum_photo_src = {}
+    for m in museums:
+        photo = (visit_cfg.get(m["id"]) or {}).get("photo")
+        if not photo:
+            continue
+        src = prof_lib.commons_file_thumb(photo, 1920)
+        museum_photo_src[m["id"]] = src
+        hit = mus_cache.get("museum:" + m["id"]) or {}
+        if hit.get("url") and hit.get("src") == src:
+            m["cover"], m["thumb"] = hit["url"], hit.get("thumb") or hit["url"]
+        else:
+            m["cover"], m["thumb"] = prof_lib.commons_file_thumb(photo, 1280), prof_lib.commons_file_thumb(photo, 500)
+        m["building_photo"] = 1
     for w in playable:
         if not w.get("museum_name"):
             w["museum_name"] = strip_paren(w.get("museum_label") or "") if w.get("museum_id") else ""
@@ -587,6 +604,7 @@ def main():
             old.unlink()
     dump(OUT / "artist_avatars.json", {a["id"]: a["avatar"] for a in artists if a.get("avatar")})
     dump(OUT / "artist_avatar_sources.json", avatar_src)  # scripts/media/cache_avatars.py 가 R2 WebP 로 만든다
+    dump(OUT / "museum_photo_sources.json", museum_photo_src)  # 같은 스크립트가 건물 사진도 R2 WebP 로
     dump(OUT / "museum_dossiers.json", dossiers)
     print(f"소장처 {sum(n_hold.values()):,}점 {dict(n_hold)} · 작가 페이지 {len(keep_pages)} · 초상 {sum(1 for a in artists if a.get('portrait_src') in ('p18', 'wikipedia', 'avatar'))}명")
 

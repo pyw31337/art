@@ -1,5 +1,5 @@
 {
- "_doc": "미술관 방문 정보 — 작품 페이지 '실제로 보려면'과 미술관 페이지에 쓴다. 개관 시간·입장료는 자주 바뀌어 공식 방문 안내 페이지로 연결한다.",
+ "_doc": "미술관 방문 정보 — 작품 페이지 '실제로 보려면'과 미술관 페이지에 쓴다. 개관 시간·입장료는 자주 바뀌어 공식 방문 안내 페이지로 연결한다. qid=위키데이터 항목, photo=위키미디어 공용 건물 사진 파일명(없으면 빌드 전에 scripts/media/cache_avatars.py 가 위키데이터 P18 에서 채움).",
  "cma": {
   "name": "클리블랜드 미술관",
   "name_en": "Cleveland Museum of Art",
@@ -7,7 +7,9 @@
   "address": "11150 East Blvd, Cleveland, OH 44106, USA",
   "url": "https://www.clevelandart.org",
   "visit": "https://www.clevelandart.org/visit",
-  "admission": "상설 전시 무료"
+  "admission": "상설 전시 무료",
+  "qid": "Q657415",
+  "photo": "Springtime art museum.jpg"
  },
  "met": {
   "name": "메트로폴리탄 미술관",
@@ -15,7 +17,9 @@
   "city": "미국 뉴욕",
   "address": "1000 Fifth Avenue, New York, NY 10028, USA",
   "url": "https://www.metmuseum.org",
-  "visit": "https://www.metmuseum.org/plan-your-visit"
+  "visit": "https://www.metmuseum.org/plan-your-visit",
+  "qid": "Q160236",
+  "photo": "Metropolitan Museum of Art (The Met) - Central Park, NYC.jpg"
  },
  "aic": {
   "name": "시카고 미술관",
@@ -23,7 +27,9 @@
   "city": "미국 시카고",
   "address": "111 S Michigan Ave, Chicago, IL 60603, USA",
   "url": "https://www.artic.edu",
-  "visit": "https://www.artic.edu/visit"
+  "visit": "https://www.artic.edu/visit",
+  "qid": "Q239303",
+  "photo": "Art Institute of Chicago (51575570710).jpg"
  },
  "moma": {
   "name": "뉴욕 현대미술관 (MoMA)",
@@ -31,7 +37,9 @@
   "city": "미국 뉴욕",
   "address": "11 W 53rd St, New York, NY 10019, USA",
   "url": "https://www.moma.org",
-  "visit": "https://www.moma.org/visit"
+  "visit": "https://www.moma.org/visit",
+  "qid": "Q188740",
+  "photo": "MoMa NY USA 1.jpg"
  },
  "british_museum": {
   "name": "피츠윌리엄 박물관",
@@ -40,7 +48,9 @@
   "address": "Trumpington St, Cambridge CB2 1RB, UK",
   "url": "https://fitzmuseum.cam.ac.uk",
   "visit": "https://fitzmuseum.cam.ac.uk/visit-us",
-  "admission": "무료"
+  "admission": "무료",
+  "qid": "Q1421440",
+  "photo": "FitzwilliamMuseum.jpg"
  },
  "nmk": {
   "name": "국립중앙박물관",
@@ -49,7 +59,9 @@
   "address": "서울특별시 용산구 서빙고로 137",
   "url": "https://www.museum.go.kr",
   "visit": "https://www.museum.go.kr/site/main/content/visitor_guide",
-  "admission": "상설전시 무료"
+  "admission": "상설전시 무료",
+  "qid": "Q494407",
+  "photo": "Front view of national museum of korea.jpg"
  },
  "louvre": {
   "name": "루브르 박물관",
@@ -57,7 +69,9 @@
   "city": "프랑스 파리",
   "address": "Rue de Rivoli, 75001 Paris, France",
   "url": "https://www.louvre.fr",
-  "visit": "https://www.louvre.fr/en/visit"
+  "visit": "https://www.louvre.fr/en/visit",
+  "qid": "Q19675",
+  "photo": "Cour Napoléon at night - Louvre.jpg"
  },
  "louvre_paris": {
   "name": "로댕 미술관",
@@ -65,7 +79,9 @@
   "city": "프랑스 파리",
   "address": "77 Rue de Varenne, 75007 Paris, France",
   "url": "https://www.musee-rodin.fr",
-  "visit": "https://www.musee-rodin.fr/en/visit"
+  "visit": "https://www.musee-rodin.fr/en/visit",
+  "qid": "Q650519",
+  "photo": "L'hôtel Biron (musée Rodin) à Paris, 13 juin 2021 01.jpg"
  },
  "uffizi": {
   "name": "우피치 미술관",
@@ -73,7 +89,9 @@
   "city": "이탈리아 피렌체",
   "address": "Piazzale degli Uffizi 6, 50122 Firenze, Italy",
   "url": "https://www.uffizi.it",
-  "visit": "https://www.uffizi.it/en/pages/the-uffizi-galleries-visit"
+  "visit": "https://www.uffizi.it/en/pages/the-uffizi-galleries-visit",
+  "qid": "Q51252",
+  "photo": "Florence, Italy - panoramio (125).jpg"
  },
  "prado": {
   "name": "프라도 미술관",
@@ -81,7 +99,9 @@
   "city": "스페인 마드리드",
   "address": "Calle de Ruiz de Alarcón 23, 28014 Madrid, Spain",
   "url": "https://www.museodelprado.es",
-  "visit": "https://www.museodelprado.es/en/visit-the-museum"
+  "visit": "https://www.museodelprado.es/en/visit-the-museum",
+  "qid": "Q160112",
+  "photo": "Museo del Prado 2016 (25185969599).jpg"
  },
  "oslo": {
   "name": "노르웨이 국립미술관",
@@ -89,7 +109,9 @@
   "city": "노르웨이 오슬로",
   "address": "Brynjulf Bulls plass 3, 0250 Oslo, Norway",
   "url": "https://www.nasjonalmuseet.no",
-  "visit": "https://www.nasjonalmuseet.no/en/visit/"
+  "visit": "https://www.nasjonalmuseet.no/en/visit/",
+  "qid": "Q1132918",
+  "photo": "Nye Nasjonalmuseet (2022) (2).jpg"
  },
  "belvedere": {
   "name": "벨베데레 궁전 미술관",
@@ -97,6 +119,8 @@
   "city": "오스트리아 빈",
   "address": "Prinz-Eugen-Straße 27, 1030 Wien, Austria",
   "url": "https://www.belvedere.at",
-  "visit": "https://www.belvedere.at/en/visit"
+  "visit": "https://www.belvedere.at/en/visit",
+  "qid": "Q303139",
+  "photo": "Wien - Schloss Belvedere, oberes (1).JPG"
  }
 }
