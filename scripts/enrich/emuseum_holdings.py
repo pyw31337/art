@@ -61,6 +61,10 @@ def call(key: str, **params) -> dict:
     for el in root.iter():
         fields = {c.tag.split("}")[-1].lower(): (c.text or "").strip() for c in el}
         fields.update({k.lower(): v for k, v in el.attrib.items()})
+        # 실제 응답 형식: <list><data><item key="museumName2" value="국립중앙박물관"/>…</data>…</list>
+        for c in el:
+            if c.get("key") is not None:
+                fields[c.get("key").lower()] = (c.get("value") or "").strip()
         if fields.get("id") and (fields.get("name") or fields.get("namekr")):
             items.append({k: fields[k.lower()] for k in KEEP if fields.get(k.lower())})
     total = 0
