@@ -63,14 +63,17 @@ fi
 
 # 2. 파이썬 환경 및 Pillow 검증
 echo "[*] Checking Python and Pillow dependencies..."
-if ! command -v python3 &> /dev/null; then
+PY_BIN="python3"
+if [ -x "$HOME/.letsart/venv/bin/python" ]; then
+    PY_BIN="$HOME/.letsart/venv/bin/python"
+elif ! command -v python3 &> /dev/null; then
     echo "[!] ERROR: python3 is not installed on this iMac."
     exit 1
 fi
 
-python3 -c "import PIL" 2>/dev/null || {
+"$PY_BIN" -c "import PIL" 2>/dev/null || {
     echo "[*] Installing Pillow (Image Processing)..."
-    pip3 install pillow || python3 -m pip install pillow
+    "$PY_BIN" -m pip install pillow
 }
 
 # 3. 환경 변수 및 노드 ID 지정
@@ -78,7 +81,7 @@ export LETSART_NODE_ID="imac"
 
 # 4. 볼트 및 스테이징 상태 안내
 echo "[*] Initializing Vault & Staging paths..."
-python3 -c "
+"$PY_BIN" -c "
 from scripts.lib.vault import Vault
 v = Vault(node='imac')
 print(f'[+] Detected Vault/Staging Target: {v.root}')
@@ -94,9 +97,9 @@ fi
 
 echo "[*] Launching Distributed Harvester for iMac (M1)..."
 if [ "$MODE" == "solo" ]; then
-    nohup python3 -u scripts/pipeline/distributed_vault_harvester.py --node imac --solo --workers 16 > /tmp/letsart_imac_harvester.log 2>&1 &
+    nohup "$PY_BIN" -u scripts/pipeline/distributed_vault_harvester.py --node imac --solo --workers 16 > /tmp/letsart_imac_harvester.log 2>&1 &
 else
-    nohup python3 -u scripts/pipeline/distributed_vault_harvester.py --node imac --workers 12 > /tmp/letsart_imac_harvester.log 2>&1 &
+    nohup "$PY_BIN" -u scripts/pipeline/distributed_vault_harvester.py --node imac --workers 12 > /tmp/letsart_imac_harvester.log 2>&1 &
 fi
 
 HARVESTER_PID=$!

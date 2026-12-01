@@ -25,7 +25,9 @@ import json
 import os
 import signal
 import sys
+import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -43,7 +45,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from lib.vault import Vault, get_node_id
 
-UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+UA = "LetsArtHarvester/2.0 (https://pyw31337.github.io/art; mailto:pyw31337@gmail.com)"
 
 # ---------------------------------------------------------------------------
 # 노드별 담당 미술관 파티셔닝 (분산 병렬 분할)
@@ -121,6 +123,8 @@ class DistributedHarvester:
         self.skipped_this_run = 0
         self.bytes_this_run = 0
         self.errors_this_run = 0
+        self._lock = threading.Lock()
+        self.done_work_ids = self._load_done_work_ids()
 
         # 상태 파일 경로 (외장하드/볼트 내부 저장)
         self.state_file = self.vault.root / "checkpoints" / f"harvester_state_{self.node}.json"
@@ -141,6 +145,30 @@ class DistributedHarvester:
         print(f"[+] Worker Threads:  {self.workers}")
         print(f"[+] Rule #74 / #78:  Direct External Stream (Zero Local Disk Waste)")
         print("=" * 70)
+
+    def _load_done_work_ids(self) -> set[str]:
+        """기존 볼트 원장(ledger/*/media.jsonl)에서 이미 수집 완료된 work_id 집합을 로드"""
+        done: set[str] = set()
+        ledger_root = self.vault.root / "ledger"
+        if ledger_root.exists():
+            for lf in ledger_root.glob("*/media.jsonl"):
+                try:
+                    with open(lf, "r", encoding="utf-8") as f:
+                        for line in f:
+                            line = line.strip()
+                            if not line:
+                                continue
+                            try:
+                                rec = json.loads(line)
+                                wid = rec.get("work_id")
+                                sha = rec.get("sha256")
+                                if wid and sha and self.vault.has(sha):
+                                    done.add(str(wid))
+                            except Exception:
+                                pass
+                except Exception:
+                    pass
+        return done
 
     def _handle_exit(self, signum, frame):
         print(f"\n[!] Signal received ({signum}). Gracefully stopping...")
@@ -171,7 +199,6 @@ class DistributedHarvester:
             pass
 
     def log_dlq(self, work_id: str, url: str, reason: str):
-        self.errors_this_run += 1
         record = {
             "ts": datetime.now(timezone.utc).isoformat(),
             "node": self.node,
@@ -179,24 +206,35 @@ class DistributedHarvester:
             "url": url,
             "reason": str(reason)
         }
-        try:
-            with open(self.dlq_file, "a", encoding="utf-8") as f:
-                f.write(json.dumps(record, ensure_ascii=False) + "\n")
-        except Exception:
-            pass
+        with self._lock:
+            self.errors_this_run += 1
+            try:
+                with open(self.dlq_file, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(record, ensure_ascii=False) + "\n")
+            except Exception:
+                pass
 
-    def fetch_url(self, url: str, retries: int = 3, timeout: int = 25) -> bytes | None:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
+    def fetch_url(self, url: str, retries: int = 3, timeout: int = 25) -> tuple[bytes | None, str]:
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "image/webp,image/*,*/*;q=0.8"})
+        last_err = "Download failed"
         for attempt in range(retries):
             try:
                 with urllib.request.urlopen(req, timeout=timeout) as resp:
                     if resp.status == 200:
-                        return resp.read()
+                        return resp.read(), ""
+                    last_err = f"HTTP {resp.status}"
+            except urllib.error.HTTPError as e:
+                last_err = f"HTTP {e.code}"
+                if e.code in (403, 404, 410):
+                    return None, last_err
+                if e.code == 429:
+                    time.sleep(2.5 * (attempt + 1))
+                    continue
             except Exception as e:
-                if attempt == retries - 1:
-                    return None
+                last_err = type(e).__name__
+            if attempt < retries - 1:
                 time.sleep(1.0 * (attempt + 1))
-        return None
+        return None, last_err
 
     def harvest_work(self, item: dict) -> bool:
         """단일 작품 아이템 다운로드 및 WebP 변환 후 외장하드 직행 적재"""
@@ -207,45 +245,53 @@ class DistributedHarvester:
 
         # 1. 샤드 필터링: 내 노드 담당 샤드가 아니면 스킵 (중복 방지)
         if not is_my_shard(work_id, self.partition["shard_mod"], self.partition["shard_rem"]):
-            self.skipped_this_run += 1
+            with self._lock:
+                self.skipped_this_run += 1
             return False
 
-        # 2. 메타데이터 사전 적재
-        self.vault.write_metadata(work_id, item)
+        # 2. 이미 원장에 적재·검증된 작품이면 즉시 스킵
+        if work_id in self.done_work_ids:
+            with self._lock:
+                self.skipped_this_run += 1
+            return True
 
-        # 3. 원본 이미지 스트리밍 다운로드
-        raw_bytes = self.fetch_url(img_url)
+        # 3. 메타데이터 사전 적재 (없을 때만 기록)
+        meta_path = self.vault.root / "metadata" / f"{work_id}.json"
+        if not meta_path.exists():
+            self.vault.write_metadata(work_id, item)
+
+        # 4. 원본 이미지 스트리밍 다운로드
+        raw_bytes, err_reason = self.fetch_url(img_url)
         if not raw_bytes:
-            self.log_dlq(work_id, img_url, "Download failed")
+            self.log_dlq(work_id, img_url, err_reason or "Download failed")
             return False
 
         try:
-            # 4. RULE #74 2400px WebP 인코딩
+            # 5. RULE #74 2400px WebP 인코딩
             webp_bytes, sha = process_image_to_webp(raw_bytes)
 
-            # 5. 이미 존재하는지 중복 검사
-            if self.vault.has(sha):
-                self.skipped_this_run += 1
-                return True
+            # 6. 이미 존재하는지 중복 검사 및 저장
+            if not self.vault.has(sha):
+                self.vault.write(sha, webp_bytes, kind="blobs", ext="webp")
 
-            # 6. 외장하드 blobs/ 에 직접 저장 (로컬 SSD 0바이트 소모)
-            self.vault.write(sha, webp_bytes, kind="blobs", ext="webp")
-            self.collected_this_run += 1
-            self.bytes_this_run += len(webp_bytes)
+            with self._lock:
+                self.vault.log_ledger({
+                    "ts": datetime.now(timezone.utc).isoformat(),
+                    "node": self.node,
+                    "work_id": work_id,
+                    "sha256": sha,
+                    "bytes": len(webp_bytes),
+                    "title": item.get("title") or item.get("t") or ""
+                })
+                self.done_work_ids.add(work_id)
+                self.collected_this_run += 1
+                self.bytes_this_run += len(webp_bytes)
+                cnt = self.collected_this_run
+                skp = self.skipped_this_run
 
-            # 7. 노드 원장 로깅
-            self.vault.log_ledger({
-                "ts": datetime.now(timezone.utc).isoformat(),
-                "node": self.node,
-                "work_id": work_id,
-                "sha256": sha,
-                "bytes": len(webp_bytes),
-                "title": item.get("title") or item.get("t") or ""
-            })
-
-            if self.collected_this_run % 20 == 0:
+            if cnt % 20 == 0:
                 self.emit_heartbeat()
-                print(f"[{self.node.upper()}] Harvested: {self.collected_this_run} blobs | Skipped: {self.skipped_this_run} | +{len(webp_bytes)/1024:.1f} KB")
+                print(f"[{self.node.upper()}] Harvested: {cnt} blobs | Skipped: {skp} | +{len(webp_bytes)/1024:.1f} KB")
 
             return True
         except Exception as e:
