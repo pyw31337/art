@@ -217,6 +217,30 @@
       word-break: keep-all;
     }
 
+    /* 짧게 보기 → 펼쳐 보기 */
+    .artist-lead { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.75; color: #fff; font-weight: 500; word-break: keep-all; max-width: 72ch; margin-bottom: 10px; }
+    .more-block { margin-bottom: 28px; }
+    .more-block > summary, .tl-more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #93c5fd; padding: 4px 0; }
+    .more-block > summary::-webkit-details-marker, .tl-more > summary::-webkit-details-marker, .chapter-item > summary::-webkit-details-marker { display: none; }
+    .more-block > summary::after, .tl-more > summary::after { content: "＋"; font-size: 12px; }
+    .more-block[open] > summary::after, .tl-more[open] > summary::after { content: "－"; }
+    .more-block[open] > summary { margin-bottom: 8px; }
+    .more-block .artist-summary-p { color: rgba(255,255,255,.78); }
+    .timeline-card-title { font-size: 15.5px !important; font-weight: 600; line-height: 1.5; color: #fff; word-break: keep-all; }
+    .timeline-card-year { font-size: 22px !important; }
+    .tl-more { margin-top: 6px; }
+    .tl-more .timeline-card-desc { margin-top: 6px; }
+    .tl-sec { color: rgba(255,255,255,.4); margin-left: 6px; font-size: 12px; }
+    .chapter-item > summary { cursor: pointer; list-style: none; }
+    .chapter-heading { font-size: 18px !important; }
+    .chapter-toggle { margin-left: auto; width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); display: inline-grid; place-items: center; font-size: 13px; color: rgba(255,255,255,.7); }
+    .chapter-period + .chapter-toggle { margin-left: 8px; }
+    .chapter-toggle::before { content: "＋"; }
+    .chapter-item[open] .chapter-toggle::before { content: "－"; }
+    .chapter-lead { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.88); word-break: keep-all; }
+    .chapter-item[open] .chapter-lead { display: none; }  /* 펼치면 원문이 이어서 보인다 */
+    .chapter-item:not([open]) .chapter-p { display: none; }
+
     /* 기본 정보 · 볼 수 있는 곳 · 더 알아보기 */
     .artist-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 24px; margin: 4px 0 32px; }
     .artist-facts div { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
@@ -464,7 +488,11 @@
 
         // 3. 총평 요약문 (Overview)
         if (artistData.summary) {
-          html += `<p class="artist-summary-p">${esc(artistData.summary)}</p>`;
+          const short = artistData.summary_short || "";
+          html += short && short !== artistData.summary
+            ? `<p class="artist-lead">${esc(short)}</p>
+               <details class="more-block"><summary>소개 전체 읽기</summary><p class="artist-summary-p">${esc(artistData.summary)}</p></details>`
+            : `<p class="artist-lead">${esc(artistData.summary)}</p>`;
         }
 
         // 3-1. 한눈에 보는 기본 정보 (위키데이터)
@@ -486,7 +514,7 @@
                     <span class="timeline-card-age">${esc(item.age || '')}</span>
                   </div>
                   <div class="timeline-card-title">${esc(item.title)}</div>
-                  ${item.desc ? `<div class="timeline-card-desc">${esc(item.desc)}</div>` : ""}
+                  ${item.desc && item.desc !== item.title ? `<details class="tl-more"><summary>자세히</summary><div class="timeline-card-desc">${esc(item.desc)}${item.section ? `<span class="tl-sec">· ${esc(item.section)}</span>` : ""}</div></details>` : ""}
                 </div>
               `).join('')}
             </div>
@@ -500,15 +528,19 @@
               ${icon("book")} 생애와 작품 세계
             </div>
             <div class="chapters-stack">
-              ${artistData.chapters.map(c => `
-                <div class="chapter-item">
-                  <div class="chapter-top">
-                    <span class="chapter-badge">CHAPTER ${esc(c.num)}</span>
-                    <h3 class="chapter-heading">${esc(c.title)}</h3>
-                    <span class="chapter-period">${esc(c.years)}</span>
-                  </div>
+              ${artistData.chapters.map((c, i) => `
+                <details class="chapter-item">
+                  <summary>
+                    <div class="chapter-top">
+                      <span class="chapter-badge">CHAPTER ${esc(c.num)}</span>
+                      <h3 class="chapter-heading">${esc(c.title)}</h3>
+                      ${c.years ? `<span class="chapter-period">${esc(c.years)}</span>` : ""}
+                      <span class="chapter-toggle" aria-hidden="true"></span>
+                    </div>
+                    ${c.lead ? `<p class="chapter-lead">${esc(c.lead)}</p>` : ""}
+                  </summary>
                   <p class="chapter-p">${esc(c.body)}</p>
-                </div>
+                </details>
               `).join('')}
             </div>
           `;

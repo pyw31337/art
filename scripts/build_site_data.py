@@ -502,6 +502,8 @@ def main():
     artists.sort(key=lambda a: -a["count"])
     # 작가 프로필(위키데이터·위키백과) → 초상 우선 썸네일, 생몰 보정, 작가별 '삶과 예술' 페이지
     profiles = cat_lib.load_json(ROOT / "data/enrich/artist_profiles.json", {}) or {}
+    avatar_cache = cat_lib.load_json(ROOT / "data/enrich/avatar_cache.json", {}) or {}
+    avatar_src = {}
     for a in artists:
         pr = profiles.get(a["id"]) or {}
         wa = wiki_artists.get(a["id"]) or {}
@@ -509,6 +511,11 @@ def main():
             wa = {**wa, "portrait": {**wa["portrait"], "img": wm_size(wa["portrait"].get("img", ""), 1280)}}
         big, small, how = prof_lib.pick_portrait(pr, wa, a.get("avatar", ""), by_artist[a["id"]])
         a["portrait"], a["avatar"], a["portrait_src"] = big, small or a.get("avatar", ""), how
+        # 작가 썸네일: 우리 서버(R2)에 만들어 둔 240px WebP 가 있으면 그것 (원본 주소가 같을 때만)
+        avatar_src[a["id"]] = a["avatar"]
+        cached = avatar_cache.get(a["id"]) or {}
+        if cached.get("url") and cached.get("src") == a["avatar"]:
+            a["avatar"] = cached["url"]
         if pr.get("p18_orig") and how == "p18":
             a["portrait_orig"] = pr["p18_orig"]
         lt = prof_lib.life_text((pr.get("facts") or {}))
@@ -578,6 +585,7 @@ def main():
         if old.name not in keep_pages:
             old.unlink()
     dump(OUT / "artist_avatars.json", {a["id"]: a["avatar"] for a in artists if a.get("avatar")})
+    dump(OUT / "artist_avatar_sources.json", avatar_src)  # scripts/media/cache_avatars.py 가 R2 WebP 로 만든다
     dump(OUT / "museum_dossiers.json", dossiers)
     print(f"소장처 {sum(n_hold.values()):,}점 {dict(n_hold)} · 작가 페이지 {len(keep_pages)} · 초상 {sum(1 for a in artists if a.get('portrait_src') in ('p18', 'wikipedia', 'avatar'))}명")
 
