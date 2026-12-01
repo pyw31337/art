@@ -142,8 +142,8 @@ def main():
     artists = korean_artists()
     for aid, name, works in artists:
         rec = data["authors"].get(name) or {}
-        if rec.get("fetched", "") >= cutoff:
-            continue
+        if rec.get("fetched", "") >= cutoff and rec.get("items"):
+            continue  # 항목을 제대로 받은 작가만 건너뛴다 (예전에 0건으로 기록된 작가는 다시)
         if calls >= a.max_calls:
             break
         items, page = [], 1
