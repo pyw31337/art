@@ -103,6 +103,13 @@ def r2_allowance(cfg: dict) -> tuple[int | None, str]:
                     if rec.get(sk) and rec[sk] not in seen:
                         seen.add(rec[sk])
                         added += int(rec.get(bk) or 0)
+    # 측정 뒤 재압축(standardize)으로 줄어든 용량은 다시 측정하지 않아도 여유로 친다
+    saved = 0
+    for node in catalog.all_nodes_on_disk():
+        for rec in catalog.read_jsonl(catalog.node_dir(node) / "r2_standardize.jsonl"):
+            if rec.get("replaced") and (rec.get("at") or "") > since:
+                saved += int(rec.get("old_bytes") or 0) - int(rec.get("new_bytes") or 0)
+    base -= saved
     _, month_ops = catalog.r2_bytes_by_ledgers()
     if month_ops >= int(cfg.get("class_a_monthly_limit", 800000)):
         return None, f"이번 달 업로드 횟수 상한 도달 ({month_ops})"
@@ -442,7 +449,7 @@ def main():
     ap.add_argument("--audio", type=int, default=40, help="이번 실행에서 음성 도슨트를 만들 최대 작품 수 (0 이면 건너뜀)")
     ap.add_argument("--summarize", type=int, default=8, help="로컬 AI 로 프로필을 다듬을 작가 수 (0 이면 건너뜀)")
     ap.add_argument("--naturalize", type=int, default=30, help="로컬 LLM 으로 구어체로 다듬을 작품 수 (0 이면 건너뜀)")
-    ap.add_argument("--standardize", type=int, default=200, help="R2 4K 원화를 외장하드에 백업 후 2400px 로 재압축할 수 (0 이면 건너뜀)")
+    ap.add_argument("--standardize", type=int, default=1500, help="R2 4K 원화를 외장하드에 백업 후 2400px 로 재압축할 수 (0 이면 건너뜀)")
     ap.add_argument("--photos", type=int, default=30, help="풍경 사진 테마·소스별 신규 수집 상한 (0 이면 건너뜀)")
     ap.add_argument("--no-upload", action="store_true", help="R2 업로드 없이 외장하드에만 저장")
     ap.add_argument("--no-git", action="store_true", help="git pull/push 생략")
@@ -502,12 +509,13 @@ def run_steps(a, node, roles, ephemeral, vault, vault_path):
                         "--node", node, "--per-source", str(a.discover)], check=False)
     if a.photos > 0 and "photos" in roles:
         subprocess.run([sys.executable, str(ROOT / "scripts/collect/photo_collector.py"), "--node", node, "--per-theme", str(a.photos)], check=False)
-    if "materialize" in roles:
-        st = materialize(node, vault, a.limit, not a.no_upload, ephemeral)
     if a.standardize > 0 and not a.no_upload and "standardize" in roles and not ephemeral:
         # R2 원본 백업은 계속 남을 외장하드(집)에만 — 곧 지울 기기에서는 하지 않는다
+        # 업로드 전에 먼저 줄여 두면 이번 실행에서 바로 새 작품을 올릴 여유가 생긴다
         from standardize_r2 import standardize  # scripts/node/standardize_r2.py
         standardize(node, vault, R2(), a.standardize)
+    if "materialize" in roles:
+        st = materialize(node, vault, a.limit, not a.no_upload, ephemeral)
     if a.summarize > 0 and "naturalize" in roles:
         # 작가 프로필의 짧은 요약·챕터 핵심·연표 제목을 로컬 AI 로 다듬는다 (원문은 그대로, 작가 shard 로 두 기기가 나눠서)
         subprocess.run([sys.executable, str(ROOT / "scripts/enrich/summarize_profiles.py"), "--node", node, "--artists", str(a.summarize)], check=False)
