@@ -29,9 +29,12 @@ def visit_block(d: dict) -> str:
             links.append(("지도에서 보기", hold["maps_url"]))
         if hold.get("wikidata"):
             links.append(("소장 근거 (위키데이터)", hold["wikidata"]))
+        if hold.get("record_url"):
+            links.append(("e뮤지엄 소장품 기록", hold["record_url"]))
         where = " · ".join(x for x in (hold.get("city", ""), hold.get("address", "")) if x)
         note = {"museum": "이 미술관의 공개 소장품 기록에서 가져왔습니다. 전시 중인지는 방문 전 공식 사이트에서 확인하세요.",
                 "wikidata": "위키데이터의 소장 기록입니다. 상설 전시 여부는 소장 기관에 확인하세요.",
+                "emuseum": "e뮤지엄(전국 박물관 소장품 통합 서비스)의 소장 기록입니다. 전시 중인지는 방문 전 소장 기관에 확인하세요.",
                 "wikipedia": "위키백과 설명에 나온 소장처입니다. 방문 전 소장 기관에 확인하세요."}.get(hold.get("src"), "")
         btns = "".join(f'<a href="{h(u)}" target="_blank" rel="noopener">{h(t)} ↗</a>' for t, u in links)
         return (f'<section class="visit"><h2>실제로 보려면</h2><p class="where"><b>{h(hold.get("name", ""))}</b>'

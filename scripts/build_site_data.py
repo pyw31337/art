@@ -554,9 +554,10 @@ def main():
     visit = {k: v for k, v in (cat_lib.load_json(ROOT / "config/museums_visit.json", {}) or {}).items() if not k.startswith("_")}
     dossiers = prof_lib.museum_dossiers(visit, museums)
     n_hold = Counter()
+    emu = (cat_lib.load_json(ROOT / "data/enrich/emuseum.json", {}) or {}).get("matches") or {}
     for w in playable:
         col = w.pop("_col", None)
-        hold = prof_lib.holding_for(w, dossiers, col, (w.get("wiki_ko") or {}).get("extract", ""))
+        hold = prof_lib.holding_for(w, dossiers, col, (w.get("wiki_ko") or {}).get("extract", ""), emu.get(w["id"]))
         if hold:
             w["holding"] = hold
             n_hold[hold["src"]] += 1
@@ -590,6 +591,8 @@ def main():
             e["r"] = round(w["w"] / w["h"], 3)
         if has_ko_docent(w):
             e["s"] = 1  # 한국어 해설 보유
+        if w.get("title_hanja"):
+            e["h"] = w["title_hanja"]  # 한자 원제 (e뮤지엄 소장처 매칭·검색용)
         if w.get("kind") == "photo":
             e["q"] = w["q"]  # 재생 순서 단계 (액자 셔플도 단계 안에서만 섞는다)
         return e
