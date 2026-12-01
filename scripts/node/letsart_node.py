@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -471,7 +472,15 @@ def main():
         return
     # run / materialize
     if a.command == "run" and not a.no_git:
+        before = git("rev-parse", "HEAD", check=False).stdout.strip()
         git_pull()  # 설정(nodes.json)도 최신으로 — 종료된 노드는 여기서 멈춘다
+        after = git("rev-parse", "HEAD", check=False).stdout.strip()
+        if before and after and before != after and not os.environ.get("LETSART_REEXEC"):
+            # 방금 받은 새 코드로 이번 실행을 다시 시작한다 (예전 코드로 한 번 더 도는 일 없게)
+            print("[node] 새 코드를 받았습니다 → 새 코드로 다시 시작")
+            os.environ["LETSART_REEXEC"] = "1"
+            sys.stdout.flush(); sys.stderr.flush()
+            os.execv(sys.executable, [sys.executable, str(Path(__file__).resolve()), *sys.argv[1:]])
     me = catalog.node_info(node)
     if me and not me.get("active", True):
         print(f"[node] {node} 는 종료된 노드입니다 (config/nodes.json). 아무 작업도 하지 않습니다. 예약 실행 해제: bash scripts/node/uninstall_launchd.sh")
