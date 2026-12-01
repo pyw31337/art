@@ -1,0 +1,226 @@
+"""작가 심층 프로필·작품 소장처·한자 제목 — scripts/build_site_data.py 가 쓴다.
+
+출력 (data/v2)
+  artists/<작가ID>.json   작가 페이지 '삶과 예술' (collection.html 이 읽는다)
+  artist_avatars.json      {작가ID: 썸네일} — 작품 페이지 작가 이름 옆 뱃지 (1순위 초상)
+  museum_dossiers.json     미술관 방문 정보 (주소·공식 사이트·방문 안내·지도)
+"""
+from __future__ import annotations
+
+import re
+import urllib.parse
+from collections import Counter
+
+# ------------------------------------------------------------------ 한자 제목 → 한글 우선
+HANJA_FIX = {"金弘道": "김홍도", "相撲": "씨름", "金正喜": "김정희", "金得臣": "김득신", "金明國": "김명국", "金應煥": "김응환"}
+CJK = re.compile(r"[㐀-䶿一-鿿豈-﫿]")
+
+
+def hanja_to_hangul(title: str) -> str | None:
+    """한자가 들어 있는 제목을 한글 읽기로. 바꿀 것이 없거나 라이브러리가 없으면 None."""
+    if not title or not CJK.search(title):
+        return None
+    try:
+        import hanja  # pip install hanja
+    except ImportError:
+        return None
+    t = title
+    for k, v in HANJA_FIX.items():
+        t = t.replace(k, v)
+    out = hanja.translate(t, "substitution")
+    return out if out != title and not CJK.search(out) else None
+
+
+# ------------------------------------------------------------------ 미술관 방문 정보
+def maps_url(*parts: str) -> str:
+    return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(" ".join(p for p in parts if p))
+
+
+def museum_dossiers(visit: dict, museums: list[dict]) -> dict:
+    out = {}
+    for m in museums:
+        v = visit.get(m["id"]) or {}
+        if not v:
+            continue
+        out[m["id"]] = {
+            "name": v.get("name") or m["name"], "name_en": v.get("name_en") or m.get("name_en", ""),
+            "intro": m.get("desc", ""), "city": v.get("city") or m.get("city", ""), "address": v.get("address", ""),
+            "hours": "방문 전 공식 사이트에서 확인 (요일·전시마다 다름)", "admission": v.get("admission") or "공식 사이트에서 확인",
+            "url": v.get("url", ""), "visit_url": v.get("visit", ""),
+            "maps_url": maps_url(v.get("name_en") or v.get("name", ""), v.get("address", "")),
+            "highlights": [], "architect": "", "style": "",
+        }
+    return out
+
+
+def holding_for(w: dict, dossiers: dict, col: dict | None, wiki_ko_text: str) -> dict | None:
+    """작품을 실제로 볼 수 있는 곳. 우선순위: 우리 미술관(수집 출처) → 위키데이터 소장처(P195) → 위키백과 '…에 소장' 문장."""
+    mid = w.get("museum_id")
+    if mid and mid in dossiers:
+        d = dossiers[mid]
+        return {"name": d["name"], "name_en": d["name_en"], "city": d["city"], "address": d["address"], "url": d["url"],
+                "visit_url": d["visit_url"], "maps_url": d["maps_url"], "museum_id": mid, "src": "museum"}
+    if col and (col.get("ko") or col.get("en")):
+        name = col.get("ko") or col.get("en")
+        return {"name": name, "name_en": col.get("en", ""), "maps_url": maps_url(col.get("en") or name),
+                "wikidata": f"https://www.wikidata.org/wiki/{col['qid']}" if col.get("qid") else "", "src": "wikidata"}
+    m = re.search(r"((?:[가-힣A-Za-z()]+\s){0,2}[가-힣A-Za-z()]*(?:박물관|미술관|갤러리|미술원|문고|재단|궁|기념관))(?:\([^)]*\))?(?:에서|에|이|가)\s*(?:영구\s*)?소장",
+                  wiki_ko_text or "")
+    if m:
+        name = re.sub(r"^(현재|미국|영국|프랑스|일본|국내|서울|이|그|해당)\s+", "", m.group(1).strip())
+        if len(name) >= 3:
+            return {"name": name, "maps_url": maps_url(name), "src": "wikipedia"}
+    return None
+
+
+def search_links(title: str, artist: str) -> list[dict]:
+    """소장처를 모를 때: 직접 찾아볼 수 있는 공식·공개 검색."""
+    q = f"{title} {artist}".strip()
+    return [
+        {"t": "e뮤지엄 (전국 박물관 소장품)", "u": "https://www.emuseum.go.kr/headerSearch?category=&rows=9&pageNum=1&keyword=" + urllib.parse.quote(title)},
+        {"t": "Google Arts & Culture", "u": "https://artsandculture.google.com/search?q=" + urllib.parse.quote(q)},
+        {"t": "구글에서 소장처 찾기", "u": "https://www.google.com/search?q=" + urllib.parse.quote(q + " 소장")},
+    ]
+
+
+# ------------------------------------------------------------------ 작가 프로필
+YEAR = re.compile(r"(?<![\d.])(1[0-9]{3}|20[0-2][0-9])(?:년|\s*년)?")
+
+
+def _year(s: str) -> int | None:
+    m = re.match(r"(?:기원전 )?(-?\d{1,4})", s or "")
+    if not m:
+        return None
+    y = int(m.group(1))
+    return -y if (s or "").startswith("기원전") else y
+
+
+def life_text(f: dict) -> str:
+    b, d = _year(f.get("birth", "")), _year(f.get("death", ""))
+    if b and d:
+        return f"{f['birth'][:4] if b > 0 else f['birth']} ~ {f['death'][:4] if d > 0 else f['death']} (향년 {d - b}세)"
+    if b:
+        return f"{f['birth'][:4]} ~"
+    return ""
+
+
+def _sentences(text: str) -> list[str]:
+    text = re.sub(r"\s+", " ", text or "")
+    return [s.strip() for s in re.split(r"(?<=[.다요])\s+(?=[^\s])", text) if len(s.strip()) > 12]
+
+
+def timeline(f: dict, sections: list[dict], lang: str) -> list[dict]:
+    """생몰 + 본문에서 연도가 나오는 문장 → 연표 (연도별 한 줄, 최대 12개)."""
+    b, d = _year(f.get("birth", "")), _year(f.get("death", ""))
+    items = {}
+    if b:
+        items[b] = {"year": str(b), "title": "출생" + (f" · {f['birthplace']}" if f.get("birthplace") else ""), "desc": ""}
+    for s in sections:
+        for sent in _sentences(s["t"]):
+            ys = [int(y) for y in YEAR.findall(sent)]
+            if not ys:
+                continue
+            y = ys[0]
+            if (b and y < b) or (d and y > d + 1) or y in items:
+                continue
+            title = re.split(r"[,，:;(]|(?<=[다])\s", sent)[0][:38]
+            items[y] = {"year": str(y), "title": title, "desc": sent[:170] + ("…" if len(sent) > 170 else "")}
+    if d:
+        items[d] = {"year": str(d), "title": "사망" + (f" · {f['deathplace']}" if f.get("deathplace") else ""), "desc": items.get(d, {}).get("desc", "")}
+    out = [items[y] for y in sorted(items)]
+    if len(out) > 12:  # 처음·끝은 두고 고르게 줄인다
+        step = (len(out) - 2) / 10
+        out = [out[0]] + [out[1 + int(i * step)] for i in range(10)] + [out[-1]]
+    for it in out:
+        y = _year(it["year"])
+        if b and y:
+            it["age"] = f"{y - b}세" if y - b >= 0 else ""
+    return out
+
+
+def artist_page(a: dict, prof: dict, wiki_short: dict, works: list[dict], dossiers: dict) -> dict:
+    f = (prof or {}).get("facts") or {}
+    wiki = (prof or {}).get("wiki") or {}
+    secs = wiki.get("sections") or []
+    lang = wiki.get("lang", "ko")
+    intro = secs[0]["t"] if secs and secs[0]["h"] in ("개요", "Overview") else ""
+    summary = intro or (wiki_short.get("ko") or {}).get("extract", "") or a.get("bio", "")
+    if len(summary) > 700:  # 요약은 문장 단위로 650자 안팎 — 나머지는 '생애와 작품 세계' 절과 위키백과 링크로
+        cut, n = [], 0
+        for s_ in _sentences(summary):
+            if n + len(s_) > 650 and cut:
+                break
+            cut.append(s_)
+            n += len(s_) + 1
+        summary = " ".join(cut)
+    chapters = []
+    for i, s in enumerate([s for s in secs if s["h"] not in ("개요", "Overview")][:8], 1):
+        ys = [int(y) for y in YEAR.findall(s["t"])]
+        chapters.append({"num": f"{i:02d}", "title": s["h"], "years": f"{min(ys)}–{max(ys)}" if ys else "", "body": s["t"]})
+    # 작품을 볼 수 있는 곳 (우리 카탈로그 기준)
+    where = Counter(w.get("museum_id") for w in works if w.get("museum_id"))
+    places = [{"id": m, "name": dossiers.get(m, {}).get("name", m), "city": dossiers.get(m, {}).get("city", ""), "count": n,
+               "maps_url": dossiers.get(m, {}).get("maps_url", "")} for m, n in where.most_common(6)]
+    media = []
+    if prof.get("p18"):
+        media.append({"url": prof["p18"].replace("/1280px-", "/500px-"), "title": f"{a['name']} 초상", "desc": "위키미디어 공용 (위키데이터 P18)"})
+    if prof.get("sig"):
+        media.append({"url": prof["sig"], "title": "서명", "desc": "위키미디어 공용 (위키데이터 P109)"})
+    for w in works[:4]:
+        media.append({"url": w["thumb"], "title": w["title"], "desc": " · ".join(x for x in (str(w.get("year") or ""), w.get("museum_name") or "") if x),
+                      "href": f"w/{w['id']}.html"})
+    name_q = urllib.parse.quote(a["name"])
+    links = []
+    if wiki.get("url") or (wiki_short.get("ko") or {}).get("url"):
+        links.append({"t": "위키백과", "u": wiki.get("url") or wiki_short["ko"]["url"]})
+    if (wiki_short.get("en") or {}).get("url") and lang != "en":
+        links.append({"t": "Wikipedia (영어)", "u": wiki_short["en"]["url"]})
+    if prof.get("qid"):
+        links.append({"t": "위키데이터", "u": f"https://www.wikidata.org/wiki/{prof['qid']}"})
+    links += [{"t": "네이버 지식백과", "u": f"https://terms.naver.com/search.naver?query={name_q}"},
+              {"t": "Google Arts & Culture", "u": f"https://artsandculture.google.com/search?q={urllib.parse.quote(a.get('name_en') or a['name'])}"},
+              {"t": "유튜브 해설 찾기", "u": f"https://www.youtube.com/results?search_query={name_q}+%EC%9E%91%ED%92%88+%ED%95%B4%EC%84%A4"}]
+    facts = []
+    lt = life_text(f)
+    for k, v in (("생몰", lt), ("출생지", f.get("birthplace")), ("사망지", f.get("deathplace")), ("국적", ", ".join(f.get("nationality", [])[:2])),
+                 ("직업", ", ".join(f.get("occupations", [])[:4])), ("사조", ", ".join(f.get("movements", [])[:4])),
+                 ("장르", ", ".join(f.get("genres", [])[:4])), ("스승", ", ".join(f.get("teachers", [])[:4])),
+                 ("제자", ", ".join(f.get("students", [])[:5])), ("영향을 받은 인물", ", ".join(f.get("influenced_by", [])[:5])),
+                 ("대표작", ", ".join(f.get("notable_works", [])[:8]))):
+        if v:
+            facts.append({"k": k, "v": v})
+    src = []
+    if secs or wiki_short:
+        src.append("위키백과 (CC BY-SA 4.0)")
+    if prof.get("qid"):
+        src.append("위키데이터 (CC0)")
+    return {
+        "headline": f"{a['name']}의 삶과 예술",
+        "summary": summary,
+        "facts": facts,
+        "timeline": timeline(f, secs, lang) if (f or secs) else [],
+        "chapters": chapters,
+        "places": places,
+        "archive_media": media,
+        "links": links,
+        "lang": lang,
+        "source": {"institution": " · ".join(src) or "렛츠아트 카탈로그", "wiki_url": wiki.get("url") or (wiki_short.get("ko") or wiki_short.get("en") or {}).get("url", "")},
+    }
+
+
+def pick_portrait(prof: dict, wiki_short: dict, avatar: str, works: list[dict]) -> tuple[str, str, str]:
+    """(히어로용 큰 초상, 뱃지용 작은 썸네일, 출처). 1순위 위키데이터 초상 → 위키백과 대표 이미지 → 작가 사전 아바타 → 자화상 작품 → 대표작."""
+    p18 = (prof or {}).get("p18") or ""
+    if p18:
+        return p18, p18.replace("/1280px-", "/330px-"), "p18"
+    page = ((wiki_short or {}).get("portrait") or {}).get("img") or ""
+    if page:
+        return page, page, "wikipedia"
+    if avatar:
+        return avatar, avatar, "avatar"
+    selfp = next((w for w in works if re.search(r"자화상|self[- ]?portrait", f"{w.get('title', '')} {w.get('title_en', '')}", re.I)), None)
+    if selfp:
+        return selfp["img"], selfp["thumb"], "self-portrait"
+    if works:
+        return "", works[0]["thumb"], "work"
+    return "", "", ""

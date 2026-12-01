@@ -53,6 +53,7 @@ from lib.r2 import public_url  # noqa: E402
 from collect.photo_collector import PHOTO_THEMES  # noqa: E402
 PHOTO_THEME_NAMES = {t[0]: (t[1], t[2]) for t in PHOTO_THEMES}
 from lib import docent as docent_lib  # noqa: E402
+from lib import profiles as prof_lib  # noqa: E402
 SPOKEN: dict = {}
 
 SITE = (cat_lib.load_json(ROOT / "config" / "site.json", {}) or {}).get("base_url", "https://pyw31337.github.io/art/")
@@ -272,6 +273,7 @@ def main():
     media_map = cat_lib.load_media()                     # 노드가 외장하드·R2 에 저장한 이미지
     wiki_works = load("enrich/wiki_works.json", {}) or {}
     ko_dict = load_ko_titles()
+    ko_cols = load_ko_cols()
     wiki_artists = load("enrich/wiki_artists.json", {}) or {}
     audio_map = load_audio()
     SPOKEN.update(docent_lib.load_spoken())  # 로컬 LLM 이 다듬은 구어체 스크립트
@@ -425,6 +427,15 @@ def main():
                 w["title_en"], w["title"] = w["title"], kos[0]
             # 별칭 중 '자화상' 같은 흔한 이름은 빼고 (다른 작품 영상까지 끌어온다)
             w["ko_aliases"] = [k for k in kos if k != w["title"] and k not in GENERIC_TITLES and len(k.replace(" ", "")) >= 3]
+        # 한자 제목 → 한글 읽기를 제목으로, 한자 원제는 부제로 ('三仙圖' → '삼선도')
+        kor = prof_lib.hanja_to_hangul(w["title"])
+        if kor:
+            w["title_hanja"] = w["title"]
+            if not w.get("title_en"):
+                w["title_en"] = w["title"]
+            w["title"] = kor
+        # 소장처 후보 (위키데이터 P195): 영어 원제 또는 한국어 제목으로
+        w["_col"] = ko_cols.get((w.get("artist_id") or "", title_key(en_title))) or ko_cols.get((w.get("artist_id") or "", ko_key(w["title"])))
         wa = wiki_artists.get(w["artist_id"] or "") or {}
         if wa.get("ko") and w.get("artist") and not re.search(r"[가-힣]", w["artist"]):
             # 영어 이름만 있는 작가 → 한국어 위키백과 문서 제목을 한국어 이름으로 (예: Goya → 프란시스코 고야)
@@ -489,6 +500,22 @@ def main():
             "wiki": (wa.get("ko") or wa.get("en") or {}).get("url", ""),
         })
     artists.sort(key=lambda a: -a["count"])
+    # 작가 프로필(위키데이터·위키백과) → 초상 우선 썸네일, 생몰 보정, 작가별 '삶과 예술' 페이지
+    profiles = cat_lib.load_json(ROOT / "data/enrich/artist_profiles.json", {}) or {}
+    for a in artists:
+        pr = profiles.get(a["id"]) or {}
+        wa = wiki_artists.get(a["id"]) or {}
+        if wa.get("portrait"):
+            wa = {**wa, "portrait": {**wa["portrait"], "img": wm_size(wa["portrait"].get("img", ""), 1280)}}
+        big, small, how = prof_lib.pick_portrait(pr, wa, a.get("avatar", ""), by_artist[a["id"]])
+        a["portrait"], a["avatar"], a["portrait_src"] = big, small or a.get("avatar", ""), how
+        if pr.get("p18_orig") and how == "p18":
+            a["portrait_orig"] = pr["p18_orig"]
+        lt = prof_lib.life_text((pr.get("facts") or {}))
+        if lt and (not a.get("life") or "미상" in a["life"]):
+            a["life"] = lt
+        if not a.get("nation") and (pr.get("facts") or {}).get("nationality"):
+            a["nation"] = pr["facts"]["nationality"][0]
     link_videos(playable, artists, videos, manual_links)
 
     # ---------- 7) 주제 facet
@@ -522,6 +549,36 @@ def main():
         photo_themes.append({"id": tid, "name": name, "group": "photo", "desc": desc, "count": len(items), "cover": best["img"], "thumb": best["thumb"]})
     themes = photo_themes + themes
     everything = playable + photos
+
+    # ---------- 7-2) 미술관 방문 정보 · 작품 소장처 · 작가 페이지
+    visit = {k: v for k, v in (cat_lib.load_json(ROOT / "config/museums_visit.json", {}) or {}).items() if not k.startswith("_")}
+    dossiers = prof_lib.museum_dossiers(visit, museums)
+    n_hold = Counter()
+    for w in playable:
+        col = w.pop("_col", None)
+        hold = prof_lib.holding_for(w, dossiers, col, (w.get("wiki_ko") or {}).get("extract", ""))
+        if hold:
+            w["holding"] = hold
+            n_hold[hold["src"]] += 1
+        else:
+            w["find_links"] = prof_lib.search_links(w["title"], w.get("artist") or "")
+    (OUT / "artists").mkdir(parents=True, exist_ok=True)
+    keep_pages = set()
+    for a in artists:
+        page = prof_lib.artist_page(a, profiles.get(a["id"]) or {}, wiki_artists.get(a["id"]) or {}, by_artist[a["id"]], dossiers)
+        if a.get("portrait"):
+            page["portrait"] = a["portrait"]
+            if a.get("portrait_orig"):
+                page["portrait_orig"] = a["portrait_orig"]
+        fn = slug_file(a["id"])
+        keep_pages.add(fn)
+        dump(OUT / "artists" / fn, page)
+    for old in (OUT / "artists").glob("*.json"):
+        if old.name not in keep_pages:
+            old.unlink()
+    dump(OUT / "artist_avatars.json", {a["id"]: a["avatar"] for a in artists if a.get("avatar")})
+    dump(OUT / "museum_dossiers.json", dossiers)
+    print(f"소장처 {sum(n_hold.values()):,}점 {dict(n_hold)} · 작가 페이지 {len(keep_pages)} · 초상 {sum(1 for a in artists if a.get('portrait_src') in ('p18', 'wikipedia', 'avatar'))}명")
 
     # ---------- 8) 출력
     (OUT / "works").mkdir(parents=True, exist_ok=True)
@@ -673,12 +730,35 @@ def title_key(t: str | None) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+def slug_file(aid: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]", "_", aid) + ".json"
+
+
+def ko_key(t: str | None) -> str:
+    return re.sub(r"[^가-힣a-z0-9]+", "", (t or "").lower())
+
+
+def load_ko_cols() -> dict:
+    """(작가ID, 영어 제목 키 | 한국어 제목 키) → 위키데이터 소장처 {ko, en, qid}."""
+    out = {}
+    auto = cat_lib.load_json(ROOT / "data/enrich/ko_titles.json", {}) or {}
+    for aid, rows in (auto.get("works") or {}).items():
+        for r in rows:
+            if len(r) > 2 and r[2]:
+                if r[0]:
+                    out.setdefault((aid, title_key(r[0])), r[2])
+                for k in r[1]:
+                    out.setdefault((aid, ko_key(k)), r[2])
+    return out
+
+
 def load_ko_titles() -> dict:
     """(작가ID, 정규화 영어 제목) → [한국어 제목, 별칭…]. 수동 사전이 위키데이터보다 앞선다. 작가ID '*' 는 작가 무관."""
     out: dict = {}
     auto = cat_lib.load_json(ROOT / "data/enrich/ko_titles.json", {}) or {}
     for aid, rows in (auto.get("works") or {}).items():
-        for en, kos in rows:
+        for r in rows:
+            en, kos = r[0], r[1]
             k = (aid, title_key(en))
             if k[1] and k not in out:
                 out[k] = list(kos)
@@ -865,7 +945,7 @@ def detail(w: dict, audio_map: dict) -> dict:
         return photo_detail(w)
     d = {k: w.get(k) for k in ("id", "title", "title_en", "artist", "artist_en", "artist_id", "year", "medium", "dims",
                                "museum_id", "museum_name", "source", "rights", "source_url", "img", "thumb", "themes",
-                               "palette", "video", "desc_en", "story_src", "videos")}
+                               "palette", "video", "desc_en", "story_src", "videos", "holding", "find_links", "title_hanja")}
     d = {k: v for k, v in d.items() if v not in (None, "", [])}
     body, sources = [], []
     if w.get("story"):

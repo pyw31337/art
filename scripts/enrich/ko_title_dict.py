@@ -69,12 +69,15 @@ def works_ko(qids: dict[str, str]) -> dict[str, list]:
     q2a = {q: a for a, q in qids.items()}
     vals = " ".join(f"wd:{q}" for q in q2a)
     rows = sparql(f"""SELECT ?artist ?w ?en ?ko (GROUP_CONCAT(DISTINCT ?alt; separator="|") AS ?alts)
-                             (GROUP_CONCAT(DISTINCT ?enalt; separator="|") AS ?enalts) WHERE {{
+                             (GROUP_CONCAT(DISTINCT ?enalt; separator="|") AS ?enalts)
+                             (SAMPLE(?colKo) AS ?ck) (SAMPLE(?colEn) AS ?ce) (SAMPLE(?colQ) AS ?cq) WHERE {{
       VALUES ?artist {{ {vals} }}
       ?w wdt:P170 ?artist ; rdfs:label ?ko FILTER(LANG(?ko) = "ko")
       OPTIONAL {{ ?w rdfs:label ?en FILTER(LANG(?en) = "en") }}
       OPTIONAL {{ ?w skos:altLabel ?alt FILTER(LANG(?alt) = "ko") }}
       OPTIONAL {{ ?w skos:altLabel ?enalt FILTER(LANG(?enalt) = "en") }}
+      OPTIONAL {{ ?w wdt:P195 ?colQ . OPTIONAL {{ ?colQ rdfs:label ?colKo FILTER(LANG(?colKo) = "ko") }}
+                                     OPTIONAL {{ ?colQ rdfs:label ?colEn FILTER(LANG(?colEn) = "en") }} }}
     }} GROUP BY ?artist ?w ?en ?ko""")
     out: dict[str, list] = {}
     for b in rows:
@@ -83,9 +86,13 @@ def works_ko(qids: dict[str, str]) -> dict[str, list]:
         ko = list(dict.fromkeys(k.strip() for k in ko if re.search(r"[가-힣]", k)))
         # 영어 라벨 + 영어 별칭 각각을 키로 (미술관마다 원제 표기가 달라서: 'The Bedroom' ↔ 'Bedroom in Arles')
         ens = [(b.get("en") or {}).get("value", "")] + (b.get("enalts") or {}).get("value", "").split("|")
-        for en in dict.fromkeys(e.strip() for e in ens if e and e.strip()):
+        # 소장처(P195): 한국어 이름 우선 — 작품 페이지 '실제로 보려면'에 쓴다
+        col = {k: v for k, v in (("ko", (b.get("ck") or {}).get("value", "")), ("en", (b.get("ce") or {}).get("value", "")),
+                                 ("qid", (b.get("cq") or {}).get("value", "").rsplit("/", 1)[-1])) if v}
+        # 영어 이름이 없는 작품(한국·동양 미술에 많음)도 한국어 이름으로 맞출 수 있게 빈 영어 제목으로 남긴다
+        for en in (dict.fromkeys(e.strip() for e in ens if e and e.strip()) or [""]):
             if aid and ko:
-                out.setdefault(aid, []).append([en, ko])
+                out.setdefault(aid, []).append([en, ko, col] if col else [en, ko])
     return out
 
 
@@ -102,6 +109,10 @@ def main():
     order = [x["id"] for x in sorted(facets["artists"], key=lambda x: -x.get("count", 0))]
     wiki_artists = catalog.load_json(ROOT / "data/enrich/wiki_artists.json", {}) or {}
     artist_qids(wiki_artists, set(order), data["artist_qid"])
+    # 작가 프로필 수집기(artist_profiles.py)가 이름으로 찾은 QID 도 쓴다
+    for aid, rec in (catalog.load_json(ROOT / "data/enrich/artist_profiles.json", {}) or {}).items():
+        if rec.get("qid") and aid not in data["artist_qid"]:
+            data["artist_qid"][aid] = rec["qid"]
     cutoff = time.strftime("%Y-%m-%d", time.gmtime(time.time() - a.refresh_days * 86400))
     todo = [aid for aid in order if aid in data["artist_qid"] and data["fetched"].get(aid, "") < cutoff][: a.artists]
     got = 0
@@ -113,7 +124,7 @@ def main():
             print("  !", e, file=sys.stderr)
             break
         for aid in chunk:
-            data["works"][aid] = sorted(res.get(aid, []))
+            data["works"][aid] = sorted(res.get(aid, []), key=lambda r: (r[0], r[1]))
             data["fetched"][aid] = time.strftime("%Y-%m-%d")
             got += len(res.get(aid, []))
         catalog.save_json(OUT, data)

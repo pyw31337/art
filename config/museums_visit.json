@@ -1,0 +1,102 @@
+{
+ "_doc": "미술관 방문 정보 — 작품 페이지 '실제로 보려면'과 미술관 페이지에 쓴다. 개관 시간·입장료는 자주 바뀌어 공식 방문 안내 페이지로 연결한다.",
+ "cma": {
+  "name": "클리블랜드 미술관",
+  "name_en": "Cleveland Museum of Art",
+  "city": "미국 오하이오주 클리블랜드",
+  "address": "11150 East Blvd, Cleveland, OH 44106, USA",
+  "url": "https://www.clevelandart.org",
+  "visit": "https://www.clevelandart.org/visit",
+  "admission": "상설 전시 무료"
+ },
+ "met": {
+  "name": "메트로폴리탄 미술관",
+  "name_en": "The Metropolitan Museum of Art",
+  "city": "미국 뉴욕",
+  "address": "1000 Fifth Avenue, New York, NY 10028, USA",
+  "url": "https://www.metmuseum.org",
+  "visit": "https://www.metmuseum.org/plan-your-visit"
+ },
+ "aic": {
+  "name": "시카고 미술관",
+  "name_en": "Art Institute of Chicago",
+  "city": "미국 시카고",
+  "address": "111 S Michigan Ave, Chicago, IL 60603, USA",
+  "url": "https://www.artic.edu",
+  "visit": "https://www.artic.edu/visit"
+ },
+ "moma": {
+  "name": "뉴욕 현대미술관 (MoMA)",
+  "name_en": "The Museum of Modern Art",
+  "city": "미국 뉴욕",
+  "address": "11 W 53rd St, New York, NY 10019, USA",
+  "url": "https://www.moma.org",
+  "visit": "https://www.moma.org/visit"
+ },
+ "british_museum": {
+  "name": "피츠윌리엄 박물관",
+  "name_en": "Fitzwilliam Museum",
+  "city": "영국 케임브리지",
+  "address": "Trumpington St, Cambridge CB2 1RB, UK",
+  "url": "https://fitzmuseum.cam.ac.uk",
+  "visit": "https://fitzmuseum.cam.ac.uk/visit-us",
+  "admission": "무료"
+ },
+ "nmk": {
+  "name": "국립중앙박물관",
+  "name_en": "National Museum of Korea",
+  "city": "대한민국 서울 용산",
+  "address": "서울특별시 용산구 서빙고로 137",
+  "url": "https://www.museum.go.kr",
+  "visit": "https://www.museum.go.kr/site/main/content/visitor_guide",
+  "admission": "상설전시 무료"
+ },
+ "louvre": {
+  "name": "루브르 박물관",
+  "name_en": "Musée du Louvre",
+  "city": "프랑스 파리",
+  "address": "Rue de Rivoli, 75001 Paris, France",
+  "url": "https://www.louvre.fr",
+  "visit": "https://www.louvre.fr/en/visit"
+ },
+ "louvre_paris": {
+  "name": "로댕 미술관",
+  "name_en": "Musée Rodin",
+  "city": "프랑스 파리",
+  "address": "77 Rue de Varenne, 75007 Paris, France",
+  "url": "https://www.musee-rodin.fr",
+  "visit": "https://www.musee-rodin.fr/en/visit"
+ },
+ "uffizi": {
+  "name": "우피치 미술관",
+  "name_en": "Galleria degli Uffizi",
+  "city": "이탈리아 피렌체",
+  "address": "Piazzale degli Uffizi 6, 50122 Firenze, Italy",
+  "url": "https://www.uffizi.it",
+  "visit": "https://www.uffizi.it/en/pages/the-uffizi-galleries-visit"
+ },
+ "prado": {
+  "name": "프라도 미술관",
+  "name_en": "Museo del Prado",
+  "city": "스페인 마드리드",
+  "address": "Calle de Ruiz de Alarcón 23, 28014 Madrid, Spain",
+  "url": "https://www.museodelprado.es",
+  "visit": "https://www.museodelprado.es/en/visit-the-museum"
+ },
+ "oslo": {
+  "name": "노르웨이 국립미술관",
+  "name_en": "Nasjonalmuseet",
+  "city": "노르웨이 오슬로",
+  "address": "Brynjulf Bulls plass 3, 0250 Oslo, Norway",
+  "url": "https://www.nasjonalmuseet.no",
+  "visit": "https://www.nasjonalmuseet.no/en/visit/"
+ },
+ "belvedere": {
+  "name": "벨베데레 궁전 미술관",
+  "name_en": "Belvedere Museum",
+  "city": "오스트리아 빈",
+  "address": "Prinz-Eugen-Straße 27, 1030 Wien, Austria",
+  "url": "https://www.belvedere.at",
+  "visit": "https://www.belvedere.at/en/visit"
+ }
+}

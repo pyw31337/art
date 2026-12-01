@@ -217,6 +217,21 @@
       word-break: keep-all;
     }
 
+    /* 기본 정보 · 볼 수 있는 곳 · 더 알아보기 */
+    .artist-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 24px; margin: 4px 0 32px; }
+    .artist-facts div { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .artist-facts dt { font-size: 12px; color: rgba(255,255,255,.5); margin-bottom: 4px; }
+    .artist-facts dd { font-size: 14.5px; color: #fff; line-height: 1.5; word-break: keep-all; }
+    .artist-places { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 8px; }
+    .artist-places li { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+    .artist-places li > a:first-child { font-weight: 600; color: #fff; }
+    .artist-places span { color: rgba(255,255,255,.55); font-size: 13px; }
+    .artist-places .map { font-size: 12px; color: #93c5fd; }
+    .artist-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .artist-links a { font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.85); }
+    .artist-links a:hover { border-color: rgba(255,255,255,.4); color: #fff; }
+    a.archive-card { display: block; color: inherit; }
+
     /* 역사 시각 아카이브 3단 */
     .archive-grid {
       display: grid;
@@ -347,9 +362,10 @@
     .c-hero .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55); }
     /* 작가 초상화: 흐린 확대 배경 + 오른쪽에 선명한 초상 (세로 그림이 잘리지 않게) */
     .c-hero.has-portrait .bgimg { filter: blur(26px) brightness(.42) saturate(1.1); transform: scale(1.15); }
-    .c-hero .portrait { position: absolute; right: var(--gutter); bottom: 0; height: calc(100% - 28px); width: auto; max-width: 48%; object-fit: contain; object-position: right bottom;
-      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%); mask-image: linear-gradient(to right, transparent 0, #000 18%); }
-    .c-hero.has-portrait .wrap > * { max-width: min(68ch, 52%); }
+    /* 초상: 오른쪽 넓은 패널(화면의 약 60%)에 확대해 채우고 얼굴 쪽(위 22%)에 맞춘다. 왼쪽은 글자 쪽으로 부드럽게 사라짐 */
+    .c-hero .portrait { position: absolute; top: 0; right: 0; height: 100%; width: min(62%, 1100px); object-fit: cover; object-position: center 22%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 22%, #000 45%); mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 22%, #000 45%); }
+    .c-hero.has-portrait .wrap > * { max-width: min(68ch, 46%); }
     .c-hero .hero-credit { position: absolute; z-index: 2; right: var(--gutter); bottom: 12px; font-size: 12px; color: rgba(255,255,255,.55); }
     @media (max-width: 820px) {
       .c-hero .portrait { display: none; }
@@ -412,8 +428,8 @@
     // 작가 전용 심층 스토리 & 인터랙티브 타임라인 섹션 (본문 상단에 매거진 형식으로 렌더링)
     if (type === "artist") {
       const storyEl = document.getElementById("artistStorySection");
-      const dossiers = await LA.get("artist_dossiers.json").catch(() => ({}));
-      const artistData = dossiers[id] || (meta.name && dossiers[meta.name.trim().toLowerCase()]) || null;
+      // 작가별 '삶과 예술' (위키백과·위키데이터 기반, scripts/lib/profiles.py 가 만든다)
+      const artistData = await LA.get("artists/" + id.replace(/[^A-Za-z0-9._-]/g, "_") + ".json").catch(() => null);
 
       if (artistData && storyEl) {
         document.getElementById("desc").style.display = "none";
@@ -451,11 +467,16 @@
           html += `<p class="artist-summary-p">${esc(artistData.summary)}</p>`;
         }
 
+        // 3-1. 한눈에 보는 기본 정보 (위키데이터)
+        if (artistData.facts && artistData.facts.length) {
+          html += `<dl class="artist-facts">${artistData.facts.map((f) => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join("")}</dl>`;
+        }
+
         // 4. 생애 연표 타임라인 (Timeline UI)
         if (artistData.timeline && artistData.timeline.length) {
           html += `
             <div class="section-subhead">
-              ${icon("timeline")} 삶의 결정적 순간들 · 인생 연표
+              ${icon("timeline")} 삶의 결정적 순간들 · 연표
             </div>
             <div class="timeline-grid">
               ${artistData.timeline.map(item => `
@@ -465,7 +486,7 @@
                     <span class="timeline-card-age">${esc(item.age || '')}</span>
                   </div>
                   <div class="timeline-card-title">${esc(item.title)}</div>
-                  <div class="timeline-card-desc">${esc(item.desc)}</div>
+                  ${item.desc ? `<div class="timeline-card-desc">${esc(item.desc)}</div>` : ""}
                 </div>
               `).join('')}
             </div>
@@ -476,7 +497,7 @@
         if (artistData.chapters && artistData.chapters.length) {
           html += `
             <div class="section-subhead">
-              ${icon("book")} 불멸의 예술 여정 · 시기별 심층 스토리
+              ${icon("book")} 생애와 작품 세계
             </div>
             <div class="chapters-stack">
               ${artistData.chapters.map(c => `
@@ -497,22 +518,32 @@
         if (artistData.archive_media && artistData.archive_media.length) {
           html += `
             <div class="section-subhead">
-              ${icon("image")} 역사적 기록 & 친필 서신 아카이브
+              ${icon("image")} 초상 · 서명 · 대표작
             </div>
             <div class="archive-grid">
               ${artistData.archive_media.map(m => `
-                <div class="archive-card">
-                  <img class="archive-card-img" src="${esc(m.url)}" alt="${esc(m.title)}" loading="lazy" />
+                <${m.href ? `a href="${esc(m.href)}"` : "div"} class="archive-card">
+                  <img class="archive-card-img" src="${esc(m.url)}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer" />
                   <div class="archive-card-body">
                     <div class="archive-card-title">${esc(m.title)}</div>
                     <div class="archive-card-desc">${esc(m.desc)}</div>
                   </div>
-                </div>
+                </${m.href ? "a" : "div"}>
               `).join('')}
             </div>
           `;
         }
 
+        // 7. 작품을 볼 수 있는 곳 (우리 카탈로그의 소장 미술관)
+        if (artistData.places && artistData.places.length) {
+          html += `<div class="section-subhead">${icon("museum")} 작품을 볼 수 있는 곳</div>
+            <ul class="artist-places">${artistData.places.map((pl) => `<li><a href="collection.html?type=museum&id=${encodeURIComponent(pl.id)}">${esc(pl.name)}</a>
+              <span>${esc(pl.city || "")} · ${fmt(pl.count)}점</span>${pl.maps_url ? ` <a class="map" href="${esc(pl.maps_url)}" target="_blank" rel="noopener">지도 ↗</a>` : ""}</li>`).join("")}</ul>`;
+        }
+        // 8. 더 알아보기 (공식·공개 자료 딥링크)
+        if (artistData.links && artistData.links.length) {
+          html += `<div class="artist-links">${artistData.links.map((l) => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("")}</div>`;
+        }
         html += '</div>';
         storyEl.innerHTML = html;
 
@@ -608,9 +639,11 @@
       hero.insertAdjacentHTML("afterbegin", img(portrait, "", "bgimg", 'loading="eager"') +
         img(portrait, (meta.name || "") + " 초상", "portrait", 'loading="eager" fetchpriority="high"'));
       const pi = hero.querySelector(".portrait");
-      // 작은 초상(아바타 등)은 원래 크기의 1.6배까지만 키워 흐릿해지지 않게
-      pi.addEventListener("load", () => { if (pi.naturalHeight && pi.naturalHeight < 600) pi.style.height = Math.round(pi.naturalHeight * 1.6) + "px"; });
-      pi.addEventListener("error", () => { hero.classList.remove("has-portrait"); hero.querySelectorAll(".bgimg,.portrait").forEach((n) => n.remove());
+      let triedOrig = false;
+      pi.addEventListener("error", () => {
+        // 원본이 1280px 보다 작으면 위키미디어가 큰 썸네일을 거절한다 → 원본 주소로 한 번 더
+        if (!triedOrig && meta.portrait_orig) { triedOrig = true; hero.querySelectorAll(".bgimg,.portrait").forEach((n) => { n.src = meta.portrait_orig; }); return; }
+        hero.classList.remove("has-portrait"); hero.querySelectorAll(".bgimg,.portrait").forEach((n) => n.remove());
         const c = meta.cover || (data.items[0] && data.items[0].im); if (c) hero.insertAdjacentHTML("afterbegin", img(c, "", "bgimg", 'loading="eager"')); });
     } else {
       const cover = meta.cover || (data.items[0] && data.items[0].im);

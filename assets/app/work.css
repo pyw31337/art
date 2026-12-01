@@ -169,3 +169,14 @@ dl.meta dd a { border-bottom: 1px solid var(--line-strong); }
 }
 .fav-btn[aria-pressed="true"] { border-color: #e11d48; color: #fda4af; }
 .fav-btn[aria-pressed="true"] .icon { fill: currentColor; }
+
+/* 실제로 보려면 (소장처·방문 안내) */
+.visit { margin: 4px 0 24px; padding: 16px 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.visit h2 { font-size: 13px; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+.visit .where { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; line-height: 1.5; }
+.visit .where b { font-size: 16px; color: var(--text); }
+.visit .where span { color: var(--muted); font-size: 13px; }
+.visit-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.visit-links a { font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--text); }
+.visit-links a:hover { border-color: rgba(255,255,255,.4); }
+.visit .note { margin-top: 10px; font-size: 12px; color: var(--faint); }

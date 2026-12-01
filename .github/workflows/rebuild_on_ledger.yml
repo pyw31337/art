@@ -30,6 +30,7 @@ jobs:
           python-version: '3.11'
       - name: Build site data
         run: |
+          pip install --quiet hanja==0.15.1   # 한자 제목 → 한글 읽기 (없으면 제목이 한자로 돌아간다)
           python scripts/build_site_data.py
           python scripts/record_observability.py
       - name: Commit and push
