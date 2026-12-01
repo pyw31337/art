@@ -34,6 +34,54 @@ def get_node_id() -> str:
     return "macmini"
 
 
+def _image_candidates() -> list[Path]:
+    """외장하드에 볼트가 디스크 이미지(.sparsebundle)로 들어 있는 경우 (exFAT 외장하드에 APFS 이미지)"""
+    out: list[Path] = []
+    for val in (os.environ.get("LETSART_VAULT_IMAGE", ""),):
+        if val:
+            out.append(Path(val))
+    ptr = Path.home() / ".letsart" / "vault_image"
+    if ptr.exists():
+        try:
+            val = ptr.read_text(encoding="utf-8").strip()
+            if val:
+                out.append(Path(val))
+        except Exception:
+            pass
+    vols = Path("/Volumes")
+    if vols.exists():
+        out += sorted(vols.glob("*/Developer/LETS-*.sparsebundle")) + sorted(vols.glob("*/LETS-*.sparsebundle"))
+    return [c for c in out if c.exists()]
+
+
+def ensure_vault_image() -> Path | None:
+    """볼트 이미지가 꽂혀 있는데 아직 열리지 않았으면 열어 둔다 (macOS, 화면에 띄우지 않음).
+    이미 열려 있으면 아무것도 하지 않는다. 연결된 볼륨 경로 또는 None."""
+    if platform.system() != "Darwin":
+        return None
+    import plistlib
+    import subprocess
+    for img in _image_candidates():
+        try:
+            info = plistlib.loads(subprocess.run(["hdiutil", "info", "-plist"], capture_output=True, timeout=60).stdout)
+            for im in info.get("images", []):
+                if Path(im.get("image-path", "")).resolve() == img.resolve():
+                    for ent in im.get("system-entities", []):
+                        if ent.get("mount-point"):
+                            return Path(ent["mount-point"])
+            r = subprocess.run(["hdiutil", "attach", "-nobrowse", "-plist", str(img)], capture_output=True, timeout=300)
+            if r.returncode == 0:
+                for ent in plistlib.loads(r.stdout).get("system-entities", []):
+                    if ent.get("mount-point"):
+                        print(f"[vault] 외장하드의 볼트 이미지를 열었습니다: {img.name} → {ent['mount-point']}")
+                        return Path(ent["mount-point"])
+            else:
+                print(f"[vault] 볼트 이미지를 열지 못했습니다 ({img.name}): {r.stderr.decode(errors='ignore').strip()[:200]}")
+        except Exception as e:  # noqa: BLE001
+            print(f"[vault] 볼트 이미지 확인 실패 ({img}): {e}")
+    return None
+
+
 def find_vault(explicit: str | None = None, node: str | None = None) -> Path | None:
     """우선순위: 인자 > LETSART_VAULT_ROOT > ~/.letsart_vault_path > /Volumes/*/LETS_DATA_VAULT/services/art
     - macmini 노드: 외장하드 마운트 필수 (로컬 SSD 적재 절대 불가)
@@ -56,6 +104,8 @@ def find_vault(explicit: str | None = None, node: str | None = None) -> Path | N
         except Exception:
             pass
 
+    if node != "ci":
+        ensure_vault_image()
     vols = Path("/Volumes")
     if vols.exists():
         for v in sorted(vols.iterdir()):
