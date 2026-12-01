@@ -170,6 +170,17 @@ class Chatterbox:
         self.checker = pronounce.Checker(cfg.get("asr_model", "small"))
         print(f"[chatterbox] 장치 {dev} · 참고 목소리 {self.ref or '기본'}")
 
+    def free(self):
+        """문장마다 맥 GPU(MPS) 캐시를 비워 메모리 부족(16GB 아이맥)으로 연속 실패하지 않게"""
+        import gc
+        gc.collect()
+        mps = getattr(self.torch, "mps", None)
+        if mps is not None and hasattr(mps, "empty_cache"):
+            try:
+                mps.empty_cache()
+            except Exception:  # noqa: BLE001
+                pass
+
     def sentence(self, text: str, lang: str) -> tuple:
         import numpy as np
         import soundfile as sf
@@ -179,7 +190,14 @@ class Chatterbox:
             kw = {"language_id": lang, "exaggeration": self.ex, "cfg_weight": self.cfgw}
             if self.ref:
                 kw["audio_prompt_path"] = self.ref
-            w = self.m.generate(text, **kw).squeeze(0).cpu().numpy().astype(np.float32)
+            try:
+                w = self.m.generate(text, **kw).squeeze(0).cpu().numpy().astype(np.float32)
+            except RuntimeError as e:
+                if "out of memory" not in str(e):
+                    raise
+                self.free()  # 맥 GPU 메모리 부족: 비우고 한 번 더
+                w = self.m.generate(text, **kw).squeeze(0).cpu().numpy().astype(np.float32)
+            self.free()
             if lang != "ko":
                 return w, 1.0
             with tempfile.NamedTemporaryFile(suffix=".wav") as tf:
@@ -253,6 +271,7 @@ def main():
     ap.add_argument("--no-upload", action="store_true")
     ap.add_argument("--only", help="이 작품 ID 만 (쉼표로 여러 개)")
     ap.add_argument("--require-upload", action="store_true", help="R2 에 올라간 음성만 기록 (곧 정리할 기기용)")
+    ap.add_argument("--max-minutes", type=float, default=0, help="이 시간이 지나면 다음 작품부터는 다음 실행으로 넘김 (0 이면 제한 없음)")
     a = ap.parse_args()
     node = catalog.current_node(a.node)
     voices = {**DEFAULT_VOICES[a.provider], **(cfg.get("voices", {}).get(a.provider) or {})}
@@ -296,8 +315,13 @@ def main():
         except ImportError as e:
             sys.exit(f"Chatterbox 가 설치되어 있지 않습니다 ({e}). bash scripts/node/install_voice.sh 를 실행하세요.")
     made = fails = 0
+    import time as _time
+    t0 = _time.time()
     for w in todo:
         if made >= a.limit:
+            break
+        if a.max_minutes and (_time.time() - t0) / 60 > a.max_minutes:
+            print(f"[audio] 시간 제한 {a.max_minutes:.0f}분 도달 → 나머지는 다음 실행에서")
             break
         if fails >= 5:
             # 같은 오류가 계속되면(예: 음성 서버가 이 네트워크를 차단) 수천 작품을 헛돌지 않고 멈춘다

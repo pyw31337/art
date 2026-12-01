@@ -440,6 +440,12 @@ def cmd_retire(target: str):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(line_buffering=True)  # launchd 로그에 진행 상황이 바로 보이게
+        except Exception:  # noqa: BLE001
+            pass
+    os.environ.setdefault("PYTHONUNBUFFERED", "1")  # 하위 단계(음성·요약)도 로그에 바로 찍히게
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["status", "run", "materialize", "measure-r2", "handoff", "retire", "fleet"])
     ap.add_argument("target", nargs="?", help="retire 할 노드 이름")
@@ -450,6 +456,7 @@ def main():
     ap.add_argument("--audio", type=int, default=40, help="이번 실행에서 음성 도슨트를 만들 최대 작품 수 (0 이면 건너뜀)")
     ap.add_argument("--summarize", type=int, default=8, help="로컬 AI 로 프로필을 다듬을 작가 수 (0 이면 건너뜀)")
     ap.add_argument("--naturalize", type=int, default=30, help="로컬 LLM 으로 구어체로 다듬을 작품 수 (0 이면 건너뜀)")
+    ap.add_argument("--audio-minutes", type=float, default=60, help="음성 생성에 쓰는 최대 시간(분)")
     ap.add_argument("--standardize", type=int, default=1500, help="R2 4K 원화를 외장하드에 백업 후 2400px 로 재압축할 수 (0 이면 건너뜀)")
     ap.add_argument("--photos", type=int, default=30, help="풍경 사진 테마·소스별 신규 수집 상한 (0 이면 건너뜀)")
     ap.add_argument("--no-upload", action="store_true", help="R2 업로드 없이 외장하드에만 저장")
@@ -585,7 +592,8 @@ def run_steps(a, node, roles, ephemeral, vault, vault_path):
                 print("[audio] Chatterbox 미설치 → 이 기기에서는 음성 생성을 건너뜁니다 (목소리 통일)")
                 provider = None
         if provider:
-            cmd = [sys.executable, str(ROOT / "scripts/enrich/generate_docent_audio.py"), "--node", node, "--limit", str(a.audio), "--provider", provider]
+            cmd = [sys.executable, str(ROOT / "scripts/enrich/generate_docent_audio.py"), "--node", node, "--limit", str(a.audio), "--provider", provider,
+                   "--max-minutes", str(a.audio_minutes)]  # 음성이 몇 시간씩 붙잡아 다음 예약 실행이 밀리지 않게
             if a.no_upload:
                 cmd.append("--no-upload")
             if ephemeral:
