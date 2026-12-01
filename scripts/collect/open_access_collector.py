@@ -107,7 +107,8 @@ def collect_aic(cursor: dict, budget: int, known: set) -> tuple[list, dict]:
     while len(out) < budget:
         q["page"] = page
         url = "https://api.artic.edu/api/v1/artworks/search?" + urllib.parse.urlencode(q)
-        data = get_json(url, {"AIC-User-Agent": UA})
+        # AIC 는 User-Agent 에 주소(+https://…)가 든 요청을 403 으로 막는다 → 짧은 UA + 권장 헤더로 출처 표시
+        data = get_json(url, {"User-Agent": "LetsArt-Collector/2.0", "AIC-User-Agent": UA})
         rows = data.get("data") or []
         if not rows:
             page = 1  # 전체를 다 돌았으면 처음부터 (신규 공개분 재확인)

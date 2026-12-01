@@ -114,7 +114,16 @@ def r2_allowance(cfg: dict) -> tuple[int | None, str]:
 
 # ------------------------------------------------------------------ materialize
 def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    import re as _re
+    # 시카고 미술관(AIC) IIIF 는 공개 이미지 폭이 843px 까지 — 예전 기록의 1686px 주소는 403 이 난다
+    m = _re.search(r"(artic\.edu/iiif/2/[^/]+/full/)(\d+),", url)
+    if m and int(m.group(2)) > 843:
+        url = url.replace(m.group(0), m.group(1) + "843,")
+    headers = {"User-Agent": UA}
+    if "artic.edu" in url:
+        # AIC 는 User-Agent 에 주소(+https://…)가 든 요청을 403 으로 막는다 → 권장 헤더 AIC-User-Agent 로 출처를 밝힌다
+        headers = {"User-Agent": "LetsArt-Node/2.0", "AIC-User-Agent": "LetsArt-Node (+https://github.com/pyw31337/art)"}
+    req = urllib.request.Request(url, headers=headers)
     last = None
     for i in range(3):
         try:
