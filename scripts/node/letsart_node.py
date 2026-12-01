@@ -484,6 +484,8 @@ def main():
     except Exception as e:  # noqa: BLE001  (회사 맥미니: 외장하드가 없으면 vault.py 가 막는다)
         vault_path = None
         print("[node] 외장하드:", e)
+    if vault_path and a.command == "run":
+        drain_staging(Path(vault_path))
     if not vault_path and ephemeral:
         # 외장하드를 비운 뒤에도 R2 업로드용 작업 공간만 잠깐 쓰고 지운다 (서버에 올라간 것만 기록)
         scratch = Path.home() / ".letsart" / "scratch_vault"
@@ -499,6 +501,48 @@ def main():
     finally:
         if scratch:
             shutil.rmtree(scratch, ignore_errors=True)
+
+
+def drain_staging(vault_root: Path):
+    """외장하드 볼트가 연결돼 있는데 아이맥 로컬 스테이징(~/LETS_DATA_STAGING)에 남은 자료가 있으면
+    볼트로 합치고(해시 확인), 다시 미리보기로 '더 옮길 것 없음'이 확인될 때만 로컬 스테이징을 지운다."""
+    staging = Path.home() / "LETS_DATA_STAGING" / "services" / "art"
+    if not staging.exists() or staging.resolve() == vault_root.resolve():
+        return
+    if not any(f.is_file() for f in staging.rglob("*")):
+        shutil.rmtree(staging, ignore_errors=True)
+        return
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("merge_vault", ROOT / "scripts/vault/merge_vault.py")
+    mv = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mv)
+
+    def once(dry: bool) -> dict:
+        rep = {"copied": 0, "skipped": 0, "bytes": 0, "metadata": 0, "ledger_lines": 0, "errors": []}
+        mv.merge_hashed(staging, vault_root, dry, rep)
+        mv.merge_metadata(staging, vault_root, dry, rep)
+        mv.merge_ledgers(staging, vault_root, dry, rep)
+        mv.merge_plain(staging, vault_root, dry, rep)
+        return rep
+
+    print(f"[staging] 로컬 스테이징 → 외장하드 볼트로 합칩니다: {staging}")
+    rep = once(False)
+    print(f"[staging] 복사 {rep['copied']:,}개 ({rep['bytes']/1e9:.2f} GB) · 이미 있음 {rep['skipped']:,} · "
+          f"원장 {rep['ledger_lines']:,}줄 · 오류 {len(rep['errors'])}")
+    if rep["errors"]:
+        print("[staging] 오류가 있어 로컬 스테이징을 지우지 않습니다:", rep["errors"][:5])
+        return
+    chk = once(True)
+    if chk["copied"] or chk["ledger_lines"] or chk["errors"]:
+        print(f"[staging] 다시 확인했더니 옮길 것이 남아 있어 지우지 않습니다: {chk['copied']}개 · 원장 {chk['ledger_lines']}줄")
+        return
+    shutil.rmtree(staging)
+    for parent in (staging.parent, staging.parent.parent):
+        try:
+            parent.rmdir()  # 비어 있을 때만
+        except OSError:
+            break
+    print("[staging] ✓ 모두 외장하드에 있음 확인 — 아이맥 로컬 스테이징을 지웠습니다")
 
 
 def run_steps(a, node, roles, ephemeral, vault, vault_path):
