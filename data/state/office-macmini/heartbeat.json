@@ -1,0 +1,30 @@
+{
+  "node": "office-macmini",
+  "host": "bag-yeong-uui-Macmini.local",
+  "macos": "26.5.1",
+  "python": "3.15.2",
+  "code": "ad26d5d7a",
+  "started": "2026-12-01T05:57:08+00:00",
+  "finished": "2026-12-01T06:02:57+00:00",
+  "roles": [
+    "audio",
+    "materialize",
+    "naturalize"
+  ],
+  "ephemeral": true,
+  "vault": "/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/art",
+  "vault_disk": {
+    "free_gb": 4031.2,
+    "total_gb": 5000.6
+  },
+  "local_free_gb": 49.3,
+  "r2": false,
+  "voice_engine": null,
+  "local_ai": "apple",
+  "materialize": {
+    "processed": 0,
+    "uploaded": 0,
+    "vault_only": 0,
+    "failed": 0
+  }
+}
