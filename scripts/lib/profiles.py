@@ -139,6 +139,61 @@ def _sentences(text: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.다요])\s+(?=[^\s])", text) if len(s.strip()) > 12]
 
 
+def lead(text: str, limit: int = 170, max_sent: int = 2) -> str:
+    """짧은 요약: 앞에서부터 '완결된 문장'만 limit 자 안쪽으로 (말줄임표로 자르지 않는다). 첫 문장이 길면 첫 문장 하나."""
+    out, n = [], 0
+    for s_ in _sentences(text):
+        if out and (n + len(s_) > limit or len(out) >= max_sent):
+            break
+        out.append(s_)
+        n += len(s_) + 1
+    return " ".join(out)
+
+
+_CONN = [(re.compile(r"(였|았|었|했|됐|되었|하였)고$"), r"\1다"), (re.compile(r"(렸|겼|졌|웠|셨|났|갔|왔|섰|켰|쳤)으며$"), r"\1다"),
+         (re.compile(r"(였|았|었|했|됐|되었|하였)으며$"), r"\1다"), (re.compile(r"(였|았|었|했|됐|되었|하였)는데$"), r"\1다")]
+
+
+def plain(text: str) -> str:
+    """요약용: 괄호 속 원어·발음기호·생몰 표기를 뺀다 ('반 고흐(네덜란드어: …)는' → '반 고흐는')."""
+    t = re.sub(r"\s*\[[^\]]*\]", "", text or "")
+    for _ in range(4):  # 괄호 안의 괄호까지 (바깥까지 다 지울 때까지)
+        t2 = re.sub(r"\s*[\(（][^()（）]*[\)）]", "", t)
+        if t2 == t:
+            break
+        t = t2
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+
+_YEAR_HEAD = re.compile(r"^.{0,26}?\d{4}년(?:\s*\d{1,2}월)?(?:\s*\d{1,2}일)?(?:경|쯤|무렵)?[가-힣]{0,3}\s*,?\s*")
+
+
+def event_title(sent: str, year: int, fallback: str) -> str:
+    """연표 한 줄 제목 = 완결된 짧은 문장 (말줄임표 없이).
+    1) 연도 표현을 뗀 문장 전체가 60자 이하면 그대로  2) 아니면 그 연도가 나오는 절을 완결된 문장으로
+    3) 둘 다 안 되면 그 내용이 나온 단락 제목."""
+    sent = plain(sent).rstrip(". ")
+    if re.match(r"[A-Za-z]", sent):  # 영어 본문
+        whole = re.sub(r"^(In|By|From|On|After|During)\s+(\w+\s+)?\d{4},?\s*", "", sent)
+        if 8 <= len(whole) <= 70:
+            return whole[0].upper() + whole[1:]
+        c = re.split(r",\s+|;\s+", whole)[0]
+        return c if 8 <= len(c) <= 70 else fallback
+    whole = _YEAR_HEAD.sub("", sent) if str(year) in sent[:40] else sent
+    if 8 <= len(whole) <= 60 and whole.endswith("다"):
+        return whole
+    clauses = re.split(r"(?<=[,，])\s+|(?<=[고며])\s+(?=\S)|(?<=는데)\s+|(?<=지만)\s+", sent)
+    clause = next((c for c in clauses if str(year) in c), "")
+    clause = _YEAR_HEAD.sub("", clause.strip(" ,"))
+    clause = re.sub(r"^(그리고|또한|그러나|하지만|이후|이어|그 후|그해|이 해)\s+", "", clause)
+    for rx, to in _CONN:
+        clause = rx.sub(to, clause)
+    clause = clause.rstrip(" ,")
+    if 8 <= len(clause) <= 60 and clause.endswith("다") and not re.match(r"^[은는이가을를의에도와과]\s", clause):
+        return clause
+    return fallback
+
+
 def timeline(f: dict, sections: list[dict], lang: str) -> list[dict]:
     """생몰 + 본문에서 연도가 나오는 문장 → 연표 (연도별 한 줄, 최대 12개)."""
     b, d = _year(f.get("birth", "")), _year(f.get("death", ""))
@@ -153,11 +208,21 @@ def timeline(f: dict, sections: list[dict], lang: str) -> list[dict]:
             y = ys[0]
             if (b and y < b) or (d and y > d + 1) or y in items:
                 continue
-            title = re.split(r"[,，:;(]|(?<=[다])\s", sent)[0][:38]
-            items[y] = {"year": str(y), "title": title, "desc": sent[:170] + ("…" if len(sent) > 170 else "")}
+            items[y] = {"year": str(y), "title": event_title(sent, y, s["h"].strip("= ").strip()), "desc": sent, "section": s["h"].strip("= ").strip()}
     if d:
         items[d] = {"year": str(d), "title": "사망" + (f" · {f['deathplace']}" if f.get("deathplace") else ""), "desc": items.get(d, {}).get("desc", "")}
-    out = [items[y] for y in sorted(items)]
+    # 다른 연도가 제목에 섞였거나(문장 속 다른 해), 같은 단락 제목이 반복되면 뺀다 — 연표는 서로 다른 사건만
+    out, used = [], set()
+    for y in sorted(items):
+        it = items[y]
+        other = [int(x) for x in re.findall(r"(\d{4})년", it["title"]) if int(x) != y]
+        if other:
+            it["title"] = it.get("section") or it["title"]
+        if it.get("section") and it["title"] == it["section"]:
+            if it["title"] in used:
+                continue
+            used.add(it["title"])
+        out.append(it)
     if len(out) > 12:  # 처음·끝은 두고 고르게 줄인다
         step = (len(out) - 2) / 10
         out = [out[0]] + [out[1 + int(i * step)] for i in range(10)] + [out[-1]]
@@ -185,8 +250,12 @@ def artist_page(a: dict, prof: dict, wiki_short: dict, works: list[dict], dossie
         summary = " ".join(cut)
     chapters = []
     for i, s in enumerate([s for s in secs if s["h"] not in ("개요", "Overview")][:8], 1):
-        ys = [int(y) for y in YEAR.findall(s["t"])]
-        chapters.append({"num": f"{i:02d}", "title": s["h"].strip("= ").strip(), "years": f"{min(ys)}–{max(ys)}" if ys else "", "body": s["t"]})
+        title = s["h"].strip("= ").strip()
+        b_, d_ = _year(f.get("birth", "")), _year(f.get("death", ""))
+        ys = [int(y) for y in YEAR.findall(s["t"]) if (not b_ or int(y) >= b_) and (not d_ or int(y) <= d_)]
+        years = "" if re.search(r"\d{4}", title) or not ys else (str(min(ys)) if min(ys) == max(ys) else f"{min(ys)}–{max(ys)}")
+        chapters.append({"num": f"{i:02d}", "title": title, "years": years,
+                         "lead": lead(plain(s["t"]), 160, 2), "body": s["t"]})
     # 작품을 볼 수 있는 곳 (우리 카탈로그 기준)
     where = Counter(w.get("museum_id") for w in works if w.get("museum_id"))
     places = [{"id": m, "name": dossiers.get(m, {}).get("name", m), "city": dossiers.get(m, {}).get("city", ""), "count": n,
@@ -227,6 +296,7 @@ def artist_page(a: dict, prof: dict, wiki_short: dict, works: list[dict], dossie
     return {
         "headline": f"{a['name']}의 삶과 예술",
         "summary": summary,
+        "summary_short": lead(plain(summary), 220, 2),
         "facts": facts,
         "timeline": timeline(f, secs, lang) if (f or secs) else [],
         "chapters": chapters,
