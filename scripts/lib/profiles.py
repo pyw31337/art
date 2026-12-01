@@ -33,7 +33,13 @@ def load_ai_summaries(root) -> dict:
                 r = json.loads(line)
             except ValueError:
                 continue
-            out[(r["aid"], r["kind"], str(r["key"]))] = (r["src"], r["text"])
+            t = r.get("text", "")
+            # 예전에 검증을 빠져나간 글도 빌드 때 다시 거른다 (연표에 연도·지시문 반복·모호한 주어)
+            if r["kind"] == "timeline" and (re.search(r"\d{4}|일어난 일|원문|문장에서", t) or re.match(r"^(한|어떤|누군가)\s?(사람|일|것)", t)):
+                continue
+            if "…" in t or "..." in t:
+                continue
+            out[(r["aid"], r["kind"], str(r["key"]))] = (r["src"], t)
     return out
 
 

@@ -72,9 +72,14 @@ def validate(kind: str, text: str, src: str, year: str = "") -> str | None:
     if nums - set(re.findall(r"\d+", src)):
         return f"원문에 없는 숫자 {sorted(nums - set(re.findall(r'[0-9]+', src)))}"
     if kind == "timeline":
-        text_years = set(re.findall(r"\d{4}", text))
-        if text_years and text_years != {year}:
-            return "다른 연도"
+        if re.search(r"\d{4}", text):
+            return "연도 포함"  # 연표 제목에는 연도를 쓰지 않는다 (옆에 크게 나온다)
+        if re.search(r"일어난 일|원문|문장에서|다음 문장", text):
+            return "지시문 반복"
+        if re.match(r"^(한|어떤|누군가|그것|이것)\s?(사람|일|것)", text):
+            return "모호함"
+    if re.search(r"(요약하면|요약:|다음은|아래는)", text):
+        return "지시문 반복"
     if not re.search(r"다\.?$", text):
         return "평서문 아님"
     return None

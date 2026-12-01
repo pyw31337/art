@@ -415,19 +415,42 @@
     }
   }
 
+  // ------------------------------------------------------------ 히어로 초점 맞추기
+  // 넓은 히어로에 그림을 꽉 채울 때: 가로 그림은 정확히 가운데, 히어로보다 훨씬 세로로 긴 그림(인물화 등)은
+  // 얼굴이 있는 위쪽(높이 28%)을 기준으로 — 정가운데로 자르면 옷·몸통만 보인다
+  function focus(el) {
+    if (!el || !el.naturalWidth || el.dataset.focused) return;
+    el.dataset.focused = "1";
+    const box = el.parentElement || el;
+    const boxR = (box.clientWidth || 16) / (box.clientHeight || 9);
+    const r = el.naturalWidth / el.naturalHeight;
+    if (r < boxR * 0.5) {
+      // 아주 세로로 긴 그림(전신 인물화 등): 자르면 얼굴이 빠진다 → 흐린 확대 배경 + 그림 전체를 오른쪽에 세워서
+      const bg = el.cloneNode();
+      bg.removeAttribute("onload");
+      bg.dataset.focused = "1";
+      bg.className = (el.className || "") + " focus-bg";
+      el.parentElement.insertBefore(bg, el);
+      el.classList.add("focus-tall");
+    } else {
+      el.style.objectPosition = r < boxR * 0.8 ? "50% 25%" : "50% 50%";  // 조금 세로: 위쪽(얼굴), 가로: 정확히 가운데
+    }
+  }
+
   // ------------------------------------------------------------ 공통 히어로 배경 (오늘의 명작 중 가로로 넓은 작품 하나)
   async function heroBackdrop(el) {
     if (!el) return;
     try {
       const l = await list("special:highlights");
-      const pool = l.items.filter((x) => x.im && (!x.r || x.r >= 1.1));
+      // 비율을 아는 가로 그림만 (세로 인물화는 넓은 히어로에서 얼굴이 잘린다)
+      const pool = l.items.filter((x) => x.im && x.r && x.r >= 1.25);
       const x = (pool.length ? pool : l.items)[Math.floor(Math.random() * Math.max(1, (pool.length || l.items.length)))];
       if (!x) return;
-      el.insertAdjacentHTML("afterbegin", img(x.im, "", "bgimg", 'loading="eager" fetchpriority="high" onload="this.classList.add(\'on\')"'));
+      el.insertAdjacentHTML("afterbegin", img(x.im, "", "bgimg", 'loading="eager" fetchpriority="high" onload="LA.focus(this);this.classList.add(\'on\')"'));
       el.insertAdjacentHTML("beforeend", `<a class="credit" href="${esc(workUrl(x.i))}">${esc(x.t)} · ${esc(x.a)}</a>`);
     } catch (e) { /* 배경 없이도 동작 */ }
   }
 
-  window.LA = { BASE, heroBackdrop, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
+  window.LA = { BASE, heroBackdrop, focus, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC };
 })();

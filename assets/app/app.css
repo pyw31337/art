@@ -287,3 +287,8 @@ body, h1, h2, h3, h4, h5, h6, p, span, a, label, li, dt, dd, button {
 .la-hero p { color: rgba(255,255,255,.85); margin-top: 10px; max-width: 68ch; }
 .la-hero .credit { position: absolute; z-index: 1; right: var(--gutter); bottom: 14px; font-size: 12px; color: rgba(255,255,255,.55); }
 .la-hero .credit:hover { color: #fff; }
+
+/* 히어로에 아주 세로로 긴 그림이 올 때 (LA.focus): 흐린 확대 배경 + 그림 전체를 오른쪽에 */
+img.focus-bg { filter: blur(26px) brightness(.4) saturate(1.1) !important; transform: scale(1.15); object-position: 50% 30% !important; }
+img.focus-tall { object-fit: contain !important; object-position: 82% 50% !important; filter: brightness(.8); animation: none !important; transform: none !important; }
+@media (max-width: 820px) { img.focus-tall { object-position: 50% 50% !important; } }
