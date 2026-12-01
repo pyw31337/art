@@ -55,12 +55,22 @@ def call(key: str, **params) -> dict:
     err = root.findtext(".//returnAuthMsg") or root.findtext(".//errMsg")
     if err:
         raise RuntimeError(f"인증/요청 오류: {err} (코드 {root.findtext('.//returnReasonCode')})")
+    # 항목 요소 이름이 문서와 다를 수 있어(item/list/data/relic…) '자식으로 id 와 이름을 가진 요소'를 항목으로 본다.
+    # 값이 자식 요소가 아니라 속성(attribute)으로 오는 경우도 받는다. 대소문자도 무시.
     items = []
     for el in root.iter():
-        if el.tag.lower() in ("item", "list") and len(el) and el.find("id") is not None:
-            items.append({k: (el.findtext(k) or "").strip() for k in KEEP if (el.findtext(k) or "").strip()})
-    return {"total": int(root.findtext(".//totalCount") or 0), "code": root.findtext(".//resultCode") or "",
-            "msg": root.findtext(".//resultMsg") or "", "items": items}
+        fields = {c.tag.split("}")[-1].lower(): (c.text or "").strip() for c in el}
+        fields.update({k.lower(): v for k, v in el.attrib.items()})
+        if fields.get("id") and (fields.get("name") or fields.get("namekr")):
+            items.append({k: fields[k.lower()] for k in KEEP if fields.get(k.lower())})
+    total = 0
+    for el in root.iter():
+        if el.tag.split("}")[-1].lower() == "totalcount" and (el.text or "").strip().isdigit():
+            total = int(el.text.strip())
+    out = {"total": total, "code": root.findtext(".//resultCode") or "", "msg": root.findtext(".//resultMsg") or "", "items": items}
+    if total and not items:
+        out["sample"] = raw[:1500]  # 진단용 (키는 응답 본문에 없음)
+    return out
 
 
 def norm(s: str, artist: str = "") -> str:
@@ -142,7 +152,9 @@ def main():
                 r = call(key, author=name, numOfRows=100, pageNo=page)
                 calls += 1
                 if page == 1:
-                    print(f"  {name}: e뮤지엄 {r['total']}건 (응답 {r['code']} {r['msg']})")
+                    print(f"  {name}: e뮤지엄 {r['total']}건 · 이번 쪽 {len(r['items'])}건 (응답 {r['code']} {r['msg']})")
+                    if r.get("sample"):
+                        print("  ! 항목을 읽지 못함 — 응답 앞부분:\n" + re.sub(r"serviceKey=[^&\"<\s]+", "serviceKey=***", r["sample"]))
                 items += r["items"]
                 if not r["items"] or len(items) >= r["total"] or page >= 20:
                     break
@@ -154,6 +166,8 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"  ! {name}: {e}", file=sys.stderr)
             continue
+        if not items:
+            continue  # 못 읽었으면 '받음'으로 기록하지 않는다 (다음 실행에서 다시)
         data["authors"][name] = {"fetched": time.strftime("%Y-%m-%d"), "items": items}
         time.sleep(0.3)
     # 매칭은 매번 전부 다시 (받아 둔 목록으로)
