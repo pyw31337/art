@@ -501,22 +501,19 @@
 
   /**
    * 화면(W×H)에 그림(iw×ih)을 놓는 위치·배율을 계산한다.
-   *  mode "cover"    : 화면을 꽉 채우되 초점이 화면 안(얼굴은 위쪽 40% 지점)에 오도록 자른다.
-   *                    얼굴 상자가 들어가지 않을 만큼 극단적이면 그만큼만 덜 확대(나머지는 흐린 배경).
-   *  mode "cinematic": cover 와 같지만 그림의 절반 이상은 항상 보이게(기계적인 과도한 확대 금지).
+   *  mode "cover"    : 화면을 가장자리까지 꽉 채우고(cover), 초점이 화면 안(얼굴은 위쪽 40% 지점)에 오도록 자른다.
+   *  mode "cinematic": cover 와 같은 배율(항상 화면을 채움) + 초점을 고정점으로 천천히 확대.
+   *                    보호 상자(얼굴)가 화면에 안 맞아도 배율을 낮춰 검은 띠를 만들지 않는다.
+   *                    얼굴을 우선 영역에 두고, 상자가 더 크면 상자 가장자리만 자른다.
    *  mode "fixed"    : 배율은 cover 고정(object-fit: cover 썸네일), 위치만 초점 기준.
    * 반환: { s, w, h, left, top, covers, fx, fy, zmax } — fx/fy 는 img 안에서 초점의 px 위치(Ken Burns 기준점),
    *        zmax 는 보호 상자를 벗어나지 않고 더 확대할 수 있는 최대 배율.
    */
   function cropLayout(iw, ih, W, H, fc, mode, opt) {
     opt = opt || {};
-    const hard = fc.k === 1 || fc.k === 3 || fc.k === 4 || fc.k === -1; // 얼굴·머리 자리·수동: 절대 자르지 않는 상자
-    const sc = Math.max(W / iw, H / ih), sn = Math.min(W / iw, H / ih);
-    let s = sc;
-    const bw = Math.max(1e-3, fc.x1 - fc.x0) * iw, bh = Math.max(1e-3, fc.y1 - fc.y0) * ih;
-    if (hard && mode !== "fixed") s = Math.min(s, 0.96 * Math.min(W / bw, H / bh));
-    if (mode === "cinematic") s = Math.min(s, Math.min(W / (iw * 0.5), H / (ih * 0.5)));
-    s = Math.max(sn, Math.min(sc, s));
+    const hard = fc.k === 1 || fc.k === 3 || fc.k === 4 || fc.k === -1; // 얼굴·머리 자리·수동: 가능한 한 자르지 않는 상자
+    const sc = Math.max(W / iw, H / ih); // 항상 cover — 배율을 낮추면 필라박스·레터박스(검은 띠)가 생긴다
+    const s = sc;
     const w = iw * s, h = ih * s;
     const ax = opt.ax != null ? opt.ax : 0.5;
     const ay = opt.ay != null ? opt.ay : (fc.k === 1 || fc.k === 4 || fc.k === -1 ? 0.4 : fc.k === 3 ? 0.42 : 0.5); // 얼굴은 화면 위쪽 40% 지점(머리 위 여백)
@@ -526,9 +523,8 @@
       if ((b1 - b0) * len <= view) {                      // 보호 상자가 들어가면 반드시 전부 안에
         if (p + b0 * len < 0) p = -b0 * len;
         if (p + b1 * len > view) p = view - b1 * len;
-      } else if (hard) {                                  // 상자가 더 크면(작은 타일의 단체 초상 등) 상자 중심에
-        p = view / 2 - ((b0 + b1) / 2) * len;
       }
+      // 상자가 화면보다 크면 초점을 기준점에 둔 채 상자 가장자리만 자른다 (배율을 낮춰 빈칸을 만들지 않음)
       return Math.min(0, Math.max(view - len, p));        // 그림 밖 빈칸 금지
     }
     const left = place(w, W, fc.cx, fc.x0, fc.x1, ax);
