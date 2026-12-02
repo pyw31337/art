@@ -449,6 +449,10 @@ def main():
         focal.pop(wid, None)
 
     # ---------- 3) 오픈액세스 (Met / CMA / AIC)
+    try:
+        aic_commons = json.loads((ROOT / "data/enrich/aic_commons.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        aic_commons = {}
     for a in federated:
         if not a.get("remote_image_url"):
             continue
@@ -467,6 +471,9 @@ def main():
             thumb = public_url(f"att/v1/blobs/{m['thumb_sha256']}.webp")
         elif m and m.get("thumb_r2"):  # 미술관 CDN 기관: 원화는 미술관 주소, 목록 썸네일만 R2 (RULE #78-3)
             thumb = public_url(f"att/v1/blobs/{m['thumb_sha256']}.webp")
+        elif prefix == "aic" and aic_commons.get(a["id"]):
+            # AIC 이미지 서버는 브라우저에서 자주 막힌다(403) → 같은 작품의 위키미디어 공용 사본 (scripts/enrich/aic_commons.py)
+            img, thumb = aic_commons[a["id"]]["im"], aic_commons[a["id"]]["th"]
         lic = (a.get("license") or "").lower()
         # cc0 · pd(퍼블릭 도메인) · open(원화는 퍼블릭 도메인, 사진 파일이 CC BY/BY-SA — 출처 표시)
         rights = "cc0" if "cc0" in lic else "pd" if ("public domain" in lic or src == "aic") else "open" if lic.startswith("cc by") else "cc0"

@@ -97,6 +97,12 @@ jobs:
         timeout-minutes: 8
         run: python scripts/enrich/wd_origin.py --budget 3000
 
+      - name: Commons copies of AIC images (AIC image server blocks browsers)
+        id: aic_commons
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python scripts/enrich/aic_commons.py
+
       - name: Korean holdings (e-museum OPEN API)
         id: emuseum
         continue-on-error: true

@@ -187,7 +187,8 @@ def pick_cover(items: list[dict], focal: dict, prefer_face=False) -> dict | None
         f = focal.get(w["id"])
         big = max(int(w.get("w") or w.get("orig_w") or 0), int(w.get("h") or w.get("orig_h") or 0))
         r = (int(w.get("w") or 0) / int(w.get("h") or 1)) if w.get("w") and w.get("h") else 1.0
-        return (w.get("rights") == "unverified", big < 1500,
+        blocked = "artic.edu" in (w.get("thumb") or w.get("img") or "")  # AIC 이미지 서버는 브라우저에서 자주 막힌다
+        return (w.get("rights") == "unverified", blocked, big < 1500,
                 prefer_face and not (f and f[6] == 1), not (0.6 <= r <= 2.2),
                 w.get("kind") == "photo" and w.get("q", 2) > 1, quality(w))
     return min(items, key=score) if items else None

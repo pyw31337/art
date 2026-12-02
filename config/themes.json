@@ -387,13 +387,12 @@
    ]
   },
   {
-   "id": "d-music",
-   "name": "음악이 있는 풍경",
-   "group": "daily",
-   "desc": "악기와 연주, 춤",
+   "id": "m-music",
+   "name": "음악이 흐르는",
+   "group": "mood",
+   "desc": "악기와 노래가 들리는 그림 — 액자 음악과 함께",
    "concepts": [
-    "music",
-    "dance"
+    "music"
    ],
    "photo_q": [
     "piano",
@@ -444,14 +443,15 @@
    ]
   },
   {
-   "id": "m-quiet",
-   "name": "고요함",
+   "id": "m-calm",
+   "name": "고요한 시간",
    "group": "mood",
-   "desc": "소리가 멎은 듯 잔잔한 장면",
+   "desc": "저녁 물가와 달빛, 안개처럼 조용한 화면",
    "concepts": [
     "quiet",
     "lake",
-    "fog"
+    "fog",
+    "moon"
    ],
    "photo_q": [
     "calm lake reflection",
@@ -491,12 +491,14 @@
    ]
   },
   {
-   "id": "m-lonely",
-   "name": "쓸쓸함",
+   "id": "m-solitude",
+   "name": "사색과 고독",
    "group": "mood",
-   "desc": "홀로 있는 사람, 빈 거리",
+   "desc": "홀로 생각에 잠긴 사람, 편지와 책",
    "concepts": [
-    "solitude"
+    "solitude",
+    "letter",
+    "book"
    ],
    "photo_q": [
     "lonely tree",
@@ -505,13 +507,14 @@
    ]
   },
   {
-   "id": "m-festive",
-   "name": "축제",
+   "id": "m-joy",
+   "name": "축제와 환희",
    "group": "mood",
-   "desc": "카니발과 불꽃, 춤추는 사람들",
+   "desc": "춤과 잔치, 함께 웃는 사람들",
    "concepts": [
     "festival",
-    "dance"
+    "dance",
+    "wedding"
    ],
    "photo_q": [
     "festival",
@@ -607,16 +610,16 @@
   },
   {
    "id": "c-japan",
-   "name": "일본",
+   "name": "일본 미술",
    "group": "culture",
-   "desc": "우키요에와 병풍",
+   "desc": "우키요에와 병풍, 수묵의 일본 회화",
    "origin": "\\b(japan|japanese|edo|meiji|ukiyo|ukiyo-e)\\b|일본"
   },
   {
    "id": "c-china",
-   "name": "중국",
+   "name": "중국 서화",
    "group": "culture",
-   "desc": "산수화와 서예, 도자",
+   "desc": "산수와 화조, 문인의 먹과 붓 — 도자까지",
    "origin": "\\b(china|chinese|ming|qing|song dynasty|yuan dynasty|tang dynasty|qing dynasty|ming dynasty)\\b|중국"
   },
   {
