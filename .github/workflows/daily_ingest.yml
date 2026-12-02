@@ -228,7 +228,7 @@ jobs:
         timeout-minutes: 8
         run: |
           pip install --quiet opencv-python-headless==4.10.0.84 onnxruntime==1.20.1 numpy
-          python scripts/enrich/focal_points.py --budget 1500 --workers 4
+          python scripts/enrich/focal_points.py --budget 700 --workers 4   # 8분 안에 끝나는 양 (지난 실행: 500점/4.7분)
 
       - name: Extract real palettes (incremental)
         id: palettes
@@ -246,7 +246,7 @@ jobs:
         timeout-minutes: 7
         run: |
           python scripts/build_site_data.py >/dev/null
-          python scripts/media/cache_avatars.py --limit 1000
+          python scripts/media/cache_avatars.py --limit 600   # 7분 안에 끝나는 양 (1000은 단계 시간 초과)
 
       - name: Build site data (3rd pass, final)
         timeout-minutes: 2
