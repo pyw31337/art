@@ -1,31 +1,21 @@
 {
   "node": "ci",
-  "started_at": "2026-12-02T16:39:03+00:00",
+  "started_at": "2026-12-02T22:59:21+00:00",
   "sources": {
     "aic": {
       "status": "success",
       "new": 150,
-      "seconds": 7.7
+      "seconds": 2.7
     },
     "cma": {
       "status": "success",
-      "new": 150,
-      "seconds": 19.4
-    },
-    "met": {
-      "status": "failed",
-      "new": 0,
-      "error": "GET 실패: https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=snowy&tags=true&hasImages=true&isPublicDomain=true&l (HTTP Error 403: Forbidden)"
+      "new": 54,
+      "seconds": 1.8
     },
     "nga": {
       "status": "success",
       "new": 0,
       "seconds": 0.0
-    },
-    "wd": {
-      "status": "success",
-      "new": 150,
-      "seconds": 563.1
     },
     "si": {
       "status": "success",
@@ -35,10 +25,22 @@
     "eu": {
       "status": "success",
       "new": 150,
-      "seconds": 5.0
+      "seconds": 4.3
+    },
+    "wd": {
+      "status": "success",
+      "new": 150,
+      "seconds": 90.8
+    },
+    "met": {
+      "status": "blocked",
+      "new": 0,
+      "seconds": 113.7,
+      "errors": 4,
+      "error": "요청 실패 4회 (403 차단 4회)"
     }
   },
-  "finished_at": "2026-12-02T16:49:40+00:00",
-  "total_new": 750,
-  "catalog_total": 50933
+  "finished_at": "2026-12-02T23:02:58+00:00",
+  "total_new": 654,
+  "catalog_total": 52379
 }
