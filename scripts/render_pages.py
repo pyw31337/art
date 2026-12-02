@@ -9,7 +9,7 @@ import json
 from html import escape as h
 
 RIGHTS = {"cc0": "CC0 퍼블릭 도메인", "pd": "퍼블릭 도메인", "curated": "각 미술관 공개 이미지",
-          "unverified": "이용조건 확인 중인 외부 디지털 갤러리 자료"}
+          "unverified": "외부 디지털 갤러리"}
 SOURCES = {"met": "메트로폴리탄 미술관 오픈액세스", "cma": "클리블랜드 미술관 오픈액세스", "aic": "시카고 미술관 오픈액세스",
            "eco": "ECO 디지털 갤러리", "curated": "렛츠아트 큐레이션"}
 
@@ -59,8 +59,6 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
                                   + (f' <span class="faint">{h(hold["city"])}</span>' if hold.get("city") else "")))
     elif hold.get("name"):
         meta_rows.append(("소장", h(hold["name"]) + (f' <span class="faint">{h(hold["name_en"])}</span>' if hold.get("name_en") and hold["name_en"] != hold["name"] else "")))
-    elif d.get("kind") != "photo":
-        meta_rows.append(("소장", '<span class="faint">확인 중</span>'))
     if d.get("themes"):
         meta_rows.append(("주제", ", ".join(f'<a href="../collection.html?type=theme&amp;id={h(t)}">{h(theme_names.get(t, t))}</a>' for t in d["themes"])))
     meta = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in meta_rows if v)
@@ -82,9 +80,7 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
         link = (f' <a href="../collection.html?type=artist&amp;id={h(d["artist_id"])}">작가의 다른 작품 보기 →</a>' if d.get("artist_id") else "")
         body += (f'<aside class="artist-note" aria-label="작가에 대하여"><h2>작가에 대하여 · {h(artist)}</h2>'
                  f'<p>{h(note["p"])}</p><p class="faint small">이 글은 작가 소개로, 같은 작가의 다른 작품에도 함께 나옵니다.{link}</p></aside>')
-    if d.get("rights") == "unverified":
-        body = ('<p class="rights-note">ⓘ 이 이미지는 이용조건을 확인하고 있는 외부 디지털 갤러리 자료입니다. '
-                '확인이 끝날 때까지 추천·기본 재생 목록에서는 뒤쪽에 둡니다.</p>') + body
+    # 이용조건 확인 상태(rights=unverified)는 데이터·관리자 화면에만 둔다 — 방문자 화면에는 시스템 안내 문구를 띄우지 않는다
     by = h(artist)
     if d.get("artist_id"):
         by = f'<a href="../collection.html?type=artist&amp;id={h(d["artist_id"])}">{h(artist)}</a>'

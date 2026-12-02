@@ -151,8 +151,139 @@
       src: "assets/audio/bgm_backbay_lounge.mp3",
       cover: R2_FEATURED + "sculpt_rodin_thinker.webp",
       mediaType: "cd"
+    },    {
+      id: "goldberg_aria",
+      title: "J.S. 바흐 · 골드베르크 변주곡 아리아 (Goldberg Variations, Aria)",
+      composer: "요한 제바스티안 바흐 · 연주 키미코 이시자카",
+      period: "바로크 시대",
+      story: "잠 못 드는 백작을 위해 쓰였다는 전설이 있는 변주곡의 첫 곡. 한 음 한 음 또박또박 놓이는 아리아가 고요한 정물화와 실내화에 잘 어울립니다.",
+      src: "assets/audio/bgm_goldberg_aria.mp3",
+      cover: R2_FEATURED + "print_durer_melencolia.webp",
+      mediaType: "lp",
+      license: "CC0",
+      source: "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_01_-_Aria.ogg"
+    },
+    {
+      id: "gnossienne1",
+      title: "에릭 사티 · 그노시엔 1번 (Gnossienne No.1)",
+      composer: "에릭 사티 (Erik Satie, 1866~1925)",
+      period: "근대 프랑스",
+      story: "마디줄도 박자표도 없이 흘러가는 신비로운 선율. 꿈결 같은 상징주의 그림이나 초현실주의 작품 앞에서 시간을 느슨하게 만들어 줍니다.",
+      src: "assets/audio/bgm_gnossienne1.mp3",
+      cover: R2_FEATURED + "art_dali_persistence_of_memory.webp",
+      mediaType: "cd",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:Satie_-_Gnossienne_1.ogg"
+    },
+    {
+      id: "traumerei",
+      title: "슈만 · 트로이메라이 (Träumerei, 어린이 정경 7번)",
+      composer: "로베르트 슈만 (Robert Schumann, 1810~1856)",
+      period: "낭만주의 음악",
+      story: "'꿈'이라는 뜻의 짧은 소품. 어린 시절을 돌아보는 따뜻한 선율이 가족과 일상을 그린 그림에 다정한 온기를 더합니다.",
+      src: "assets/audio/bgm_traumerei.mp3",
+      cover: R2_FEATURED + "art_seurat_grande_jatte.webp",
+      mediaType: "lp",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:Robert_Schumann_-_scenes_from_childhood,_op._15_-_vii._dreaming.ogg"
+    },
+    {
+      id: "moonlight",
+      title: "베토벤 · 월광 소나타 1악장 (Moonlight Sonata, I)",
+      composer: "루트비히 판 베토벤 (L. v. Beethoven, 1770~1827)",
+      period: "고전·낭만주의",
+      story: "잔잔히 반복되는 셋잇단음 위로 떠오르는 어두운 선율. 밤 풍경, 달빛, 고독한 인물화와 함께 깊은 몰입을 선사합니다.",
+      src: "assets/audio/bgm_moonlight.mp3",
+      cover: R2_FEATURED + "art_munch_scream.webp",
+      mediaType: "cd",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27,_op._27_no._2_-_i._adagio_sostenuto.ogg"
+    },
+    {
+      id: "gymnopedie3",
+      title: "에릭 사티 · 짐노페디 3번 (Gymnopédie No.3)",
+      composer: "에릭 사티 (Erik Satie, 1866~1925)",
+      period: "근대 프랑스",
+      story: "1번보다 더 낮고 느리게 가라앉는 세 번째 짐노페디. 여백이 많은 동양화나 미니멀한 현대 작품과 잘 어울립니다.",
+      src: "assets/audio/bgm_gymnopedie3.mp3",
+      cover: R2_FEATURED + "asian_jeongseon_inwang.webp",
+      mediaType: "lp",
+      license: "CC0",
+      source: "https://commons.wikimedia.org/wiki/File:Gymnop%C3%A9die_no.3.ogg"
+    },
+    {
+      id: "bach_cello",
+      title: "J.S. 바흐 · 무반주 첼로 모음곡 1번 전주곡 (Cello Suite No.1, Prélude)",
+      composer: "요한 제바스티안 바흐 (J.S. Bach, 1685~1750)",
+      period: "바로크 시대",
+      story: "첼로 한 대가 그려 내는 끝없이 이어지는 아르페지오. 조각과 건축 사진처럼 형태와 구조가 돋보이는 작품에 차분한 리듬을 줍니다.",
+      src: "assets/audio/bgm_bach_cello.mp3",
+      cover: R2_FEATURED + "sculpt_giacometti_walking_man.webp",
+      mediaType: "cd",
+      license: "CC0",
+      source: "https://commons.wikimedia.org/wiki/File:Bach_Cello_Suite_1_Prelude_(BWV_1007)_Played_by_Chris.ogg"
+    },
+    {
+      id: "grieg_morning",
+      title: "그리그 · 아침의 기분 (Peer Gynt, Morning Mood)",
+      composer: "에드바르 그리그 · 연주 Musopen 심포니",
+      period: "낭만주의 음악",
+      story: "플루트가 해 뜨는 장면을 그리는 관현악 소품. 아침 햇살이 비치는 풍경화와 하루를 여는 시간에 어울립니다.",
+      src: "assets/audio/bgm_grieg_morning.mp3",
+      cover: R2_FEATURED + "photo_ansel_adams_tetons.webp",
+      mediaType: "lp",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg"
+    },
+    {
+      id: "liszt_consolation",
+      title: "리스트 · 위안 3번 (Consolation No.3)",
+      composer: "프란츠 리스트 (Franz Liszt, 1811~1886)",
+      period: "낭만주의 음악",
+      story: "화려한 기교 대신 노래하듯 흐르는 위로의 선율. 인상주의 풍경과 물가의 그림 앞에서 마음을 편안하게 풀어 줍니다.",
+      src: "assets/audio/bgm_liszt_consolation.mp3",
+      cover: R2_FEATURED + "art_botticelli_venus.webp",
+      mediaType: "cd",
+      license: "Public domain",
+      source: "https://commons.wikimedia.org/wiki/File:Franz_Liszt_-_Consolation_3.ogg"
+    },
+    {
+      id: "vivaldi_winter",
+      title: "비발디 · 사계 중 '겨울' 2악장 (Winter, Largo)",
+      composer: "안토니오 비발디 · 연주 The Modena Chamber Orchestra",
+      period: "바로크 시대",
+      story: "창밖엔 눈비가 내리고 난롯가에 앉은 평화로운 장면을 그린 라르고. 겨울 풍경화와 실내 정경에 포근함을 더합니다.",
+      src: "assets/audio/bgm_vivaldi_winter.mp3",
+      cover: R2_FEATURED + "art_velazquez_meninas.webp",
+      mediaType: "lp",
+      license: "Public Domain Mark",
+      source: "https://commons.wikimedia.org/wiki/File:The_Modena_Chamber_Orchestra_-_Vivaldi%27s_Winter,_RV_297_-_II._Largo.ogg"
+    },
+    {
+      id: "chopin_op72",
+      title: "쇼팽 · 녹턴 E단조 Op.72-1 (Nocturne in E minor)",
+      composer: "프레데리크 쇼팽 (Frédéric Chopin, 1810~1849)",
+      period: "낭만주의 음악",
+      story: "쇼팽이 10대에 쓴 야상곡. 낮게 출렁이는 왼손 위로 흐르는 애틋한 선율이 초상화와 밤의 그림에 잘 어울립니다.",
+      src: "assets/audio/bgm_chopin_op72.mp3",
+      cover: R2_FEATURED + "art_klimt_the_kiss.webp",
+      mediaType: "cd",
+      license: "CC0",
+      source: "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_in_Em,_Op._posth._72.ogg"
     },
   ];
+  // 예전에 저장된 설정에는 새로 들어온 곡 id 가 없다 → 처음 보는 곡은 자동으로 재생목록에 넣는다 (사용자가 뺀 곡은 그대로)
+  const MUSIC_KNOWN_KEY = "la.musicKnown";
+  function mergeNewMusic(m) {
+    try {
+      const all = BUILTIN_MUSIC.map((x) => x.id);
+      const known = JSON.parse(localStorage.getItem(MUSIC_KNOWN_KEY) || "null") || ["gymnopedie", "clair_de_lune", "bach_air", "chopin_nocturne", "bossa_antigua", "backbay_lounge"];
+      const fresh = all.filter((id) => !known.includes(id));
+      if (fresh.length && m && Array.isArray(m.builtin)) m.builtin = m.builtin.concat(fresh.filter((id) => !m.builtin.includes(id)));
+      localStorage.setItem(MUSIC_KNOWN_KEY, JSON.stringify(all));
+    } catch (e) { /* 저장소 불가 */ }
+    return m;
+  }
   const DEFAULT_PREFS = () => ({
     version: 1, playlists: [], favorites: [],
     music: { enabled: false, volume: 0.35, duck: true, shuffle: true, builtin: BUILTIN_MUSIC.map((m) => m.id), urls: [] },
@@ -161,6 +292,9 @@
     get() {
       const p = Object.assign(DEFAULT_PREFS(), store.get("prefs", {}));
       p.music = Object.assign(DEFAULT_PREFS().music, p.music || {});
+      const n0 = (p.music.builtin || []).length;
+      mergeNewMusic(p.music);
+      if (p.music.builtin.length !== n0 && store.get("prefs", null)) store.set("prefs", p);
       return p;
     },
     set(p) { store.set("prefs", p); window.dispatchEvent(new CustomEvent("la:prefs")); },
@@ -430,8 +564,63 @@
   const collectionUrl = (type, id) => `${BASE}collection.html?type=${type}&id=${encodeURIComponent(id)}`;
 
   // ------------------------------------------------------------ 이미지
-  function img(src, alt, cls, extra) {
-    return `<img src="${esc(src)}" alt="${esc(alt || "")}" class="${cls || ""}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.style.opacity=0" ${extra || ""}>`;
+  // 저장소 안 썸네일(assets/thumbs/…)은 페이지 깊이(w/ 상세 등)와 상관없이 BASE 기준으로
+  const resolveSrc = (src) => (src && /^assets\//.test(src) ? BASE + src : src || "");
+  const DPR = () => Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+  const WM_BUCKETS = [250, 330, 500, 960, 1280, 1920];   // 위키미디어 표준 썸네일 폭 (그 밖의 폭은 거절·지연될 수 있음)
+  const AIC_BUCKETS = [200, 400, 600, 843];
+  /**
+   * 화면에 보일 크기(css px)에 맞춰 원천 이미지 주소의 해상도를 고른다 (2배 화면 기준).
+   * cssW: 보일 폭, opt.h: 보일 높이, opt.r: 그림 비율(가로/세로) — 파노라마처럼 납작한 그림이 cover 로 잘릴 때 필요한 폭까지 계산
+   */
+  function sized(src, cssW, opt) {
+    src = resolveSrc(src);
+    if (!src || !cssW) return src;
+    opt = opt || {};
+    let need = cssW;
+    if (opt.h && opt.r) need = Math.max(cssW, opt.h * opt.r);
+    need = Math.round(need * DPR());
+    let m;
+    if ((m = src.match(/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/.+\/)(\d+)px-([^/]+)$/))) {
+      const b = WM_BUCKETS.find((x) => x >= need) || 1920;
+      return +m[2] === b ? src : `${m[1]}${b}px-${m[3]}`;
+    }
+    if ((m = src.match(/^(https:\/\/www\.artic\.edu\/iiif\/2\/[^/]+\/full\/)(\d+),(\/0\/default\.jpg)$/))) {
+      const b = AIC_BUCKETS.find((x) => x >= need) || 843;
+      return `${m[1]}${b},${m[3]}`;
+    }
+    if (/^https:\/\/images\.unsplash\.com\//.test(src)) {
+      const u = new URL(src); u.searchParams.set("w", String(Math.min(2400, Math.ceil(need / 100) * 100))); u.searchParams.set("q", "80"); return u.toString();
+    }
+    if (/^https:\/\/images-assets\.nasa\.gov\/.+~(small|thumb)\.jpg$/.test(src) && need > 600) return src.replace(/~(small|thumb)\.jpg$/, "~medium.jpg");
+    if (/\.r2\.dev\/thumbnails\/\d+\.webp$/.test(src) && need > 320) return src.replace("/thumbnails/", "/uhd/");
+    if (/\.r2\.dev\/featured\/thumbs\//.test(src) && need > 560) return src.replace("/featured/thumbs/", "/featured/");
+    if (/^https:\/\/images\.metmuseum\.org\/CRDImages\/.+\/web-large\//.test(src) && need > 900) return src.replace("/web-large/", "/original/");
+    return src;
+  }
+  /**
+   * <img> 태그. 썸네일은 모두 여기로 — 해상도 맞춤(sized) · 주인공 초점(LA.focus) · 깨진 이미지 대체.
+   * opts: { w: 보일 폭(css px), h, r, fb: [대체 이미지 주소…], f: 초점 배열, eager, tall }
+   */
+  function img(src, alt, cls, extra, opts) {
+    opts = opts || {};
+    const orig = resolveSrc(src);
+    const best = opts.w ? sized(orig, opts.w, opts) : orig;
+    const fb = [best !== orig ? orig : "", ...(opts.fb || []).map(resolveSrc)].filter((u, i, a) => u && u !== best && a.indexOf(u) === i);
+    extra = extra || "";
+    const f = Array.isArray(opts.f) && !/data-f=/.test(extra) ? ` data-f="${opts.f.join(",")}"` : "";
+    const onload = /onload=/.test(extra) ? "" : ' onload="LA.focus(this)"';
+    const lazy = /loading=/.test(extra) ? "" : opts.eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+    return `<img src="${esc(best)}" alt="${esc(alt || "")}" class="${cls || ""}" ${lazy} decoding="async" referrerpolicy="no-referrer"${fb.length ? ` data-fb="${esc(fb.join("|"))}"` : ""}${f}${opts.tall ? ` data-tall="${opts.tall}"` : ""} onerror="LA.imgFail(this)"${onload} ${extra}>`;
+  }
+  /** 이미지가 안 열리면 대체 주소를 차례로 → 모두 실패하면 빈칸 대신 종이 톤 자리표시 */
+  function imgFail(el) {
+    const fb = (el.dataset.fb || "").split("|").filter(Boolean);
+    if (fb.length) { el.dataset.fb = fb.slice(1).join("|"); delete el.dataset.focused; el.src = fb[0]; return; }
+    el.onerror = null;
+    el.classList.add("img-miss");
+    const box = el.parentElement;
+    if (box) box.classList.add("ph-miss");
   }
 
   // ------------------------------------------------------------ 레이아웃
@@ -581,7 +770,9 @@
     const iw = el.naturalWidth, ih = el.naturalHeight, r = iw / ih, boxR = W / H;
     const f = parseF(el.dataset.f);
     const fc = focalOf(f ? { f } : null, r);
-    if (r < boxR * 0.5 && el.dataset.tall !== "crop") {
+    // 얼굴(1)·수동 보정(3) 초점이 있으면 그 상자를 중심으로 자른다 (전신 초상도 얼굴이 카드에 크게 보이게)
+    const faceKnown = f && (fc.k === 1 || fc.k === 3);
+    if (r < boxR * 0.5 && el.dataset.tall !== "crop" && !faceKnown) {
       // 아주 세로로 긴 그림(전신 인물화 등): 자르면 얼굴이 빠진다 → 흐린 확대 배경 + 그림 전체를 오른쪽에 세워서
       const bg = el.cloneNode();
       bg.removeAttribute("onload");
@@ -638,13 +829,36 @@
     { id: "fin", name: "세기말", ids: ["a-gustav-klimt", "a-edvard-munch", "a-egon-schiele"] },
     { id: "renaissance", name: "르네상스", ids: ["a-leonardo-da-vinci", "a-sandro-botticelli", "a-albrecht-durer", "a-jan-van-eyck", "a-titian"] },
   ];
-  const THEME_GROUPS = { season: "계절", subject: "소재", culture: "문화와 분위기", mood: "문화와 분위기", photo: "자연의 창 · 사진" };
+  // 테마 탭의 그룹 (순서대로). 데이터에 facets.theme_groups [{id,name,desc}] 가 있으면 그 이름·설명·순서가 먼저.
+  const THEME_GROUP_DEFAULTS = [
+    { id: "season", name: "계절" },
+    { id: "weather", name: "날씨" },
+    { id: "holiday", name: "기념일 · 명절" },
+    { id: "mood", name: "분위기" },
+    { id: "subject", name: "소재" },
+    { id: "object", name: "오브제" },
+    { id: "daily", name: "일상" },
+    { id: "culture", name: "문화권" },
+    { id: "genre", name: "장르" },
+    { id: "modern", name: "현대미술" },
+    { id: "photo", name: "풍경", desc: "명화와 따로 모은 세계의 풍경·도시·밤하늘 사진", photo: true },
+  ];
+  function themeGroups(f) {
+    const given = (f && f.theme_groups) || [];
+    const out = [], seen = new Set();
+    const add = (g) => { if (!g || !g.id || seen.has(g.id)) return; seen.add(g.id); const d = THEME_GROUP_DEFAULTS.find((x) => x.id === g.id) || {}; out.push(Object.assign({}, d, g, { photo: g.photo != null ? g.photo : d.photo || /photo/.test(g.id) })); };
+    given.forEach(add);
+    THEME_GROUP_DEFAULTS.forEach(add);
+    ((f && f.themes) || []).forEach((t) => add({ id: t.group, name: t.group_name || t.group }));
+    return out;
+  }
+  const THEME_GROUPS = { season: "계절", subject: "소재", culture: "문화와 분위기", mood: "문화와 분위기", photo: "풍경 · 사진" };
   function seasonNow(d) { const m = (d || new Date()).getMonth() + 1; return m === 12 ? "christmas" : m <= 2 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn"; }
   const fmtDur = (sec) => { sec = Math.max(0, Math.round(sec || 0)); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; };
   // 날짜로 정해지는 '오늘의' 선택 (같은 날에는 누구에게나 같은 작품)
   const dayPick = (arr, salt) => (arr && arr.length ? arr[crc32(new Date().toLocaleDateString("ko-KR") + (salt || "")) % arr.length] : null);
 
-  window.LA = { BASE, heroBackdrop, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
+  window.LA = { BASE, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC,
-                MOODS, moodNow, musicById, musicShort, MOVEMENTS, THEME_GROUPS, seasonNow, fmtDur, dayPick, crc32 };
+                MOODS, moodNow, musicById, musicShort, MOVEMENTS, THEME_GROUPS, themeGroups, seasonNow, fmtDur, dayPick, crc32 };
 })();

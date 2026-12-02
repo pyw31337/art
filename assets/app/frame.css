@@ -22,6 +22,20 @@
 .st-h h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.04em; }
 .st-h .sel { margin-left: auto; font-size: 14px; color: var(--teal-d); font-weight: 700; text-align: right; }
 .step .tabs { margin-bottom: 20px; gap: 22px; }
+.src-bar { display: flex; align-items: flex-end; gap: 18px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.src-bar .tabs { border-bottom: 0; margin-bottom: 0; flex: 1 1 auto; min-width: 0; }
+.src-q { flex: 0 1 260px; min-width: 150px; display: flex; align-items: center; gap: 8px; height: 38px; margin-bottom: 7px; padding: 0 12px; border-radius: 999px; background: var(--bg-2); border: 1px solid transparent; transition: border-color .2s, background .2s; }
+.src-q:focus-within { border-color: var(--ink-2); background: #fff; }
+.src-q svg { width: 17px; height: 17px; flex: none; fill: none; stroke: var(--mute); stroke-width: 2; stroke-linecap: round; }
+.src-q input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 14px; color: var(--ink); outline: none; }
+.src-q input::-webkit-search-cancel-button { display: none; }
+.src-q .x { font-size: 18px; line-height: 1; color: var(--mute); padding: 0 2px; }
+.src .src-h { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; margin: 14px 0 -2px; font-size: 14px; font-weight: 800; color: var(--ink-2); }
+.src .src-h:first-child { margin-top: 0; }
+.src .src-h small { font-size: 12px; font-weight: 600; color: var(--faint); }
+.src .src-h .go { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--teal-d); }
+.sc .tag { position: absolute; left: 10px; top: 10px; z-index: 1; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.5); padding: 3px 8px; border-radius: 999px; }
+@media (max-width: 640px) { .src-bar { flex-wrap: wrap; } .src-q { flex: 1 1 100%; order: -1; margin: 0 0 4px; } }
 .step .tabs button { font-size: 15px; padding: 0 2px 12px; }
 .src { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .sc { position: relative; text-align: left; display: block; }
@@ -41,7 +55,10 @@
 .opts .ptabs { margin-left: auto; }
 .ptabs.sm > * { padding: 7px 13px; font-size: 13px; }
 .step .seg { margin-bottom: 18px; }
-.tracks { border-top: 1px solid var(--line); }
+.tracks { border-top: 1px solid var(--line); max-height: calc(64px * 6.5); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.tracks .tr { height: 64px; padding: 0; box-sizing: border-box; }
+.tracks .tr > * { min-width: 0; }
+.tracks .tr small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tr { display: grid; grid-template-columns: 28px 1fr auto auto; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .tr .no { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .tr b { font-weight: 700; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -174,8 +191,7 @@ details.more[open] summary::before { content: "−"; }
 .mode-fit .slide .art { top: calc(84px * var(--u)); bottom: var(--resv, calc(56px * var(--u))); left: 4%; right: 4%; width: 92%; height: calc(100% - 84px * var(--u) - var(--resv, calc(56px * var(--u)))); filter: drop-shadow(0 calc(40px * var(--u)) calc(60px * var(--u)) rgba(0,0,0,.7)); transition: height .6s ease, bottom .6s ease; }
 .mode-fill .slide .art, .mode-cinematic .slide .art { object-fit: fill; }
 .mode-fill .slide .bg, .mode-cinematic .slide .bg { opacity: .35; }
-.mode-cinematic .slide.on .art { animation: kenburns var(--dur, 30s) ease-in-out forwards; }
-@keyframes kenburns { from { transform: scale(var(--s0, 1)); } to { transform: scale(var(--s1, 1.1)); } }
+.mode-cinematic .slide .art { animation: none !important; transition: none !important; max-width: none; max-height: none; will-change: transform; backface-visibility: hidden; transform-origin: 0 0; }
 .slide .mat { position: absolute; display: none; background: #efe9dd; box-shadow: 0 30px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.06); pointer-events: none; }
 .mode-fit.mat-on .slide .art { transform: scale(var(--mat-s, 1)); filter: none; }
 .player:not(.mode-fit) .slide .mat { display: none !important; }
@@ -397,7 +413,6 @@ details.more[open] summary::before { content: "−"; }
 .player :focus-visible { outline-color: var(--teal); }
 
 @media (prefers-reduced-motion: reduce) {
-  .mode-cinematic .slide.on .art { animation: none; }
   .slide { transition-duration: .01ms; }
 }
 /* 세로를 골랐지만 화면을 돌리지 않을 때: 가운데 9:16 기둥으로 미리 보기 */

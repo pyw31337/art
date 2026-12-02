@@ -122,7 +122,7 @@
         <a class="btn btn-line btn-sm" href="frame.html" data-i="play">액자 설정 화면 열기</a></header>
       <div class="field"><span>보기 방식</span><div class="seg" data-key="mode"><button data-v="fit">작품 전체</button><button data-v="cinematic">시네마틱 줌인</button><button data-v="fill">꽉 채우기</button></div></div>
       <div class="field"><span>화면 방향</span><div class="seg" data-key="orient"><button data-v="landscape">가로</button><button data-v="portrait">세로 피봇</button></div></div>
-      <div class="field"><span>작품당 시간</span><div class="seg" data-key="dur"><button data-v="docent">도슨트 끝날 때까지</button><button data-v="30">30초</button><button data-v="60">1분</button><button data-v="180">3분</button><button data-v="300">5분</button><button data-v="600">10분</button></div></div>
+      <div class="field"><span>작품당 시간</span><div class="seg" data-key="dur"><button data-v="docent">도슨트 끝날 때까지</button><button data-v="30">30초</button><button data-v="60">1분</button><button data-v="180">3분</button><button data-v="300">5분</button><button data-v="600">10분</button><button data-v="1800">30분</button><button data-v="3600">1시간</button></div></div>
       <div class="field"><span>도슨트 말하기 속도</span><div class="seg" data-key="rate"><button data-v="0.8">0.8×</button><button data-v="0.9">0.9×</button><button data-v="1">1.0×</button><button data-v="1.1">1.1×</button><button data-v="1.2">1.2×</button></div>
         <p class="note">음 높이는 그대로 두고 속도만 바꿉니다.</p></div>
       <div class="field"><span>작품 정보 (로어서드)</span><div class="seg" data-key="lower"><button data-v="auto">처음 12초</button><button data-v="always">항상</button><button data-v="off">숨김</button></div></div>
@@ -374,7 +374,7 @@
     // ---------------- 즐겨찾기
     function drawFavs() {
       const fv = prefs.get().favorites;
-      $("favs").innerHTML = fv.length ? fv.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i)}"><div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"')}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.a || "")}</p></a>`).join("")
+      $("favs").innerHTML = fv.length ? fv.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i)}"><div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"', { w: 260, fb: [w.im] })}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.a || "")}</p></a>`).join("")
         : `<p class="empty" style="grid-column:1/-1">아직 즐겨찾기한 작품이 없습니다.</p>`;
       $("playFav").hidden = !fv.length;
     }

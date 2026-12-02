@@ -1342,3 +1342,7 @@ def docent_script(w: dict) -> list[dict]:
 
 if __name__ == "__main__":
     main()
+    # 화면용 후처리: 카드 대표 썸네일(고화질·초점) 고르기 + 기존 데이터로 만드는 무드·문화권 테마 (scripts/ui/postbuild.py)
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "ui"))
+    import postbuild  # noqa: E402
+    postbuild.run(OUT)

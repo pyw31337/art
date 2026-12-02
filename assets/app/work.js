@@ -1,4 +1,50 @@
 /* Let's Art v2 — 작품 상세 (정적 페이지 w/<id>.html 의 동작 부분) */
+/* 위: [그림 | 제목·버튼·음성 도슨트] 같은 높이 두 칸 → 아래: 제작·재료·크기부터 전체 폭.
+   예전에 만든 페이지(한 칸 안에 모두 있던 구조)도 여기서 같은 구조로 옮긴다. */
+function relayout() {
+  const lay = document.querySelector(".w-layout");
+  if (!lay || lay.classList.contains("w-top")) return;
+  const info = lay.querySelector(".w-info");
+  if (!info) return;
+  lay.classList.add("w-top");
+  const head = document.createElement("div");
+  head.className = "w-head";
+  const more = document.createElement("section");
+  more.className = "w-more";
+  more.setAttribute("aria-label", "작품 정보");
+  const side = document.createElement("div");
+  side.className = "w-side";
+  let below = false;
+  [...info.children].forEach((el) => {
+    if (el.matches("dl.meta")) below = true;
+    (below ? more : head).appendChild(el);
+  });
+  // 제작·재료·크기 → 한 줄 사양 띠 (dt/dd 쌍을 칸으로)
+  const dl = more.querySelector("dl.meta");
+  if (dl) {
+    const spec = document.createElement("div");
+    spec.className = "w-spec";
+    [...dl.querySelectorAll("dt")].forEach((dt) => {
+      const dd = dt.nextElementSibling;
+      if (!dd || !dd.innerHTML.trim() || dd.textContent.trim() === "확인 중") return;
+      const c = document.createElement("div");
+      c.innerHTML = `<span>${dt.textContent}</span><div>${dd.innerHTML}</div>`;
+      spec.appendChild(c);
+    });
+    dl.replaceWith(spec);
+  }
+  const visit = more.querySelector(".visit"), note = more.querySelector(".artist-note");
+  if (visit) side.appendChild(visit);
+  if (note) side.appendChild(note);
+  const body = more.querySelector(".w-body");
+  if (body) body.after(side); else more.appendChild(side);
+  // 시스템 안내 문구는 방문자 화면에서 빼기 (예전에 만든 페이지 호환)
+  more.querySelectorAll(".rights-note").forEach((el) => el.remove());
+  const rt = more.querySelector(".rights");
+  if (rt) rt.innerHTML = rt.innerHTML.replace("이용조건 확인 중인 외부 디지털 갤러리 자료", "외부 디지털 갤러리");
+  info.replaceWith(head);
+  lay.after(more);
+}
 (async function () {
   "use strict";
   const { icon, esc, img, qs } = LA;
@@ -6,13 +52,14 @@
   const id = document.body.dataset.workId || qs("id");
   const from = qs("from");
   LA.header("");
+  relayout();
   const d = id ? await LA.work(id).catch(() => null) : null;
   if (!d) { LA.footer(); return; }
 
   // ------------------------------------------------------------ 작가 아바타 뱃지 주입
   (async function renderArtistBadge() {
     try {
-      const byEl = document.querySelector(".w-info .by");
+      const byEl = document.querySelector(".w-head .by, .w-info .by");
       if (!byEl) return;
       const aLink = byEl.querySelector("a");
       if (!aLink) return;
@@ -174,7 +221,7 @@
     $("related").hidden = false;
     $("relTitle").textContent = d.artist_id ? `${d.artist}의 다른 작품` : `${l.title}의 다른 작품`;
     $("relMore").href = LA.collectionUrl(...relRef.split(":"));
-    $("relRow").innerHTML = others.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i, from)}"><div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"')}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.y || "")}</p></a>`).join("");
+    $("relRow").innerHTML = others.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i, from)}"><div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"', { w: 260, fb: [w.im] })}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.y || "")}</p></a>`).join("");
   }).catch(() => {});
 
   LA.footer();
