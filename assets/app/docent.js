@@ -34,13 +34,19 @@
       this.onLine = opts.onLine || (() => {});
       this.onEnd = opts.onEnd || (() => {});
       this.onState = opts.onState || (() => {});
+      this.onLoop = opts.onLoop || null;
+      this.textOnly = !!opts.textOnly;
+      this.loop = null;
       this._rate = opts.rate || 1;
       this.lines = []; this.audio = null; this.i = -1; this.state = "idle"; this.mode = "text";
       this._t = null; this._token = 0; this._keep = null; this._raf = null;
       this.el = new Audio();
       this.el.preload = "auto";
       this.el.preservesPitch = true; this.el.mozPreservesPitch = true; this.el.webkitPreservesPitch = true; // 속도를 바꿔도 목소리 높이는 그대로
-      this.el.addEventListener("ended", () => this._finish());
+      this.el.addEventListener("ended", () => {
+        if (this.loop && this.state === "playing") { this.el.currentTime = this.loop.a / 1000; this.el.play().catch(() => {}); this._looped(); this._track(); return; }
+        this._finish();
+      });
       this.el.addEventListener("error", () => { if (this.mode === "audio" && this.state === "playing") { this.mode = "speech"; this._speakFrom(Math.max(0, this.i)); } });
     }
     static get supported() { return !!synth; }
@@ -63,7 +69,8 @@
     load(lines, audio) {
       this.lines = (lines || []).filter((x) => x && x.t);
       this.audio = audio && audio.url && audio.marks && audio.marks.length === this.lines.length ? audio : null;
-      this.mode = this.audio ? "audio" : synth && pickVoice("ko") ? "speech" : "text";
+      this.mode = this.textOnly ? "text" : this.audio ? "audio" : synth && pickVoice("ko") ? "speech" : "text";
+      if (this.textOnly) this.audio = null;
       this._est = null;
       if (this.audio && this.el.src !== abs(this.audio.url)) { this.el.src = abs(this.audio.url); this.el.preload = "metadata"; }
       return this;
@@ -108,6 +115,24 @@
       while (i + 1 < tl.marks.length && tl.marks[i + 1] <= ms) i++;
       this.seek(i);
     }
+    // ---------------------------------------------------------- 구간 반복 (A–B · 문장 반복)
+    /** 반복 구간을 시간축(ms)으로 지정. null 이면 해제. 기기 음성은 문장 단위로 맞춘다 */
+    setLoop(a, b) {
+      if (a == null || b == null) { this.loop = null; return; }
+      this.loop = { a: Math.min(a, b), b: Math.max(a, b), n: 0 };
+    }
+    _loopRange() {
+      if (!this.loop || !this.lines.length) return null;
+      const m = this.timeline().marks;
+      const idx = (ms) => { let k = 0; while (k + 1 < m.length && m[k + 1] <= ms + 1) k++; return k; };
+      return [idx(this.loop.a), Math.max(idx(this.loop.a), idx(this.loop.b - 2))];
+    }
+    _nextIndex(i) {
+      const lr = this._loopRange();
+      if (lr && i >= lr[1]) { this._looped(); return lr[0]; }
+      return i + 1;
+    }
+    _looped() { if (this.loop) { this.loop.n++; if (this.onLoop) this.onLoop(this.loop.n); } }
     _finish() { this._stopTimers(); this._ended = true; this._set("idle"); this._emit(-1); this.onEnd(); }
     _stopTimers() { clearTimeout(this._t); clearInterval(this._keep); cancelAnimationFrame(this._raf); this._token++; }
 
@@ -130,6 +155,8 @@
     _track() {
       const tick = () => {
         if (this.mode !== "audio" || this.state !== "playing") return;
+        const lp = this.loop;
+        if (lp && this.el.currentTime * 1000 >= lp.b - 40) { this.el.currentTime = lp.a / 1000; this._looped(); }
         const ms = this.el.currentTime * 1000 + 60;
         const m = this.audio.marks;
         let i = 0;
@@ -142,11 +169,11 @@
     _speakFrom(i) {
       const token = ++this._token;
       if (this.state !== "playing") return;
-      if (i >= this.lines.length) { this._finish(); return; }
+      if (i >= this.lines.length) { const lr = this._loopRange(); if (lr) { i = lr[0]; this._looped(); } else { this._finish(); return; } }
       const line = this.lines[i];
       const lang = line.l === "en" ? "en" : "ko";
       const voice = synth ? pickVoice(lang) : null;
-      const next = () => { if (token === this._token && this.state === "playing") setTimeout(() => this._speakFrom(i + 1), 180); };
+      const next = () => { if (token === this._token && this.state === "playing") setTimeout(() => this._speakFrom(this._nextIndex(i)), 180); };
       if (!voice) {
         this._emit(i);
         this._t = setTimeout(next, Math.max(1800, (line.t.length / (lang === "ko" ? 7 : 14)) * 1000 / this._rate));

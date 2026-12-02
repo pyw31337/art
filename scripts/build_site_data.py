@@ -57,6 +57,7 @@ from collect.photo_collector import PHOTO_THEMES  # noqa: E402
 PHOTO_THEME_NAMES = {t[0]: (t[1], t[2]) for t in PHOTO_THEMES}
 from lib import docent as docent_lib  # noqa: E402
 from lib import profiles as prof_lib  # noqa: E402
+from lib import textfix  # noqa: E402
 SPOKEN: dict = {}
 
 SITE = (cat_lib.load_json(ROOT / "config" / "site.json", {}) or {}).get("base_url", "https://pyw31337.github.io/art/")
@@ -104,14 +105,14 @@ def clean(s) -> str:
     s = EMOJI.sub("", str(s))
     s = re.sub(r"<[^>]+>", "", s)
     s = re.sub(r"[ \t]+", " ", s)
-    return s.strip()
+    return textfix.fix_text(s.strip())  # 원문의 알려진 오기 교정 (config/text_fixes.json)
 
 
 def sentences(text: str, limit_chars: int = 520) -> list[str]:
     text = clean(text).replace("\n", " ")
     if not text:
         return []
-    parts = re.split(r"(?<=[.!?。])\s+|(?<=다\.)\s*", text)
+    parts = textfix.split_sentences(text)  # 'P.' 같은 이름 머리글자·약어에서는 나누지 않는다
     out, total = [], 0
     for p in parts:
         p = p.strip()
@@ -312,6 +313,21 @@ EXTRA_MUSEUMS = {
 }
 
 
+# 시대 (id, 이름, 시작 연도, 끝 연도, 범위, 설명) — 범위 western: 한국·동아시아 제외 / korean: 한국의 미 주제만
+ERAS = [
+    ("renaissance", "르네상스", 1400, 1599, "western", "원근법과 인체, 신과 인간의 이야기"),
+    ("baroque", "바로크", 1600, 1749, "western", "빛과 어둠, 극적인 순간"),
+    ("joseon", "조선 후기", 1700, 1910, "korean", "진경산수와 풍속화"),
+    ("rococo", "로코코와 신고전", 1750, 1819, "western", "우아한 살롱과 고전의 부활"),
+    ("romantic", "낭만과 사실", 1820, 1859, "western", "격정의 낭만, 있는 그대로의 사실"),
+    ("impression", "인상주의 시대", 1860, 1899, "western", "빛과 색, 도시와 야외의 순간"),
+    ("modern", "20세기", 1900, 1970, "western", "형태와 색의 해방"),
+]
+
+# 제작 연도가 적히지 않은 한국 회화 중 조선 후기 화가 작품 (활동기로 시대를 정한다)
+JOSEON_PAINTERS = ("김홍도", "정선", "신윤복", "강세황", "김득신", "이인문", "김정희", "심사정", "윤두서", "장승업", "최북", "이명기", "조희룡", "허련", "전기", "김수철", "변상벽", "이재관")
+
+
 def main():
     now = datetime.now(timezone.utc)
     exclude_unverified = os.environ.get("LETSART_EXCLUDE_UNVERIFIED") == "1"
@@ -411,6 +427,18 @@ def main():
             "desc_en": "", "tags": " ".join(a.get("aesthetic_elements") or []),
             "korean": a.get("category") == "asian_art" and ("한국" in (a.get("location") or a.get("museum") or "")),
         }
+
+    # 잘못 올라간 대표 이미지 교정 (config/image_fixes.json) — 예전 이미지로 잰 초점은 버린다
+    try:
+        image_fixes = json.loads((ROOT / "config" / "image_fixes.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        image_fixes = {}
+    for wid, fx in image_fixes.items():
+        if wid.startswith("_") or wid not in works or not isinstance(fx, dict):
+            continue
+        works[wid]["img"] = fx.get("img") or works[wid]["img"]
+        works[wid]["thumb"] = fx.get("thumb") or fx.get("img") or works[wid]["thumb"]
+        focal.pop(wid, None)
 
     # ---------- 3) 오픈액세스 (Met / CMA / AIC)
     for a in federated:
@@ -758,6 +786,29 @@ def main():
     objects = sorted([w for w in playable if w.get("object")], key=sort_key)
     write_list("special", "objects", objects, "공예·유물", {"meta": {"desc": "칼·유리·도자기·필사본 낱장처럼 액자보다 전시실이 어울리는 소장품"}})
 
+    # 시대 묶음: 홈 '시대로 걷기' · 탐색 '시대' 탭 · 연대순 액자 (제작 연도가 확인된 회화만, 연도순)
+    era_index = []
+    for eid, name, y0, y1, scope, desc in ERAS:
+        def in_scope(w, scope=scope):
+            th = set(w.get("themes") or [])
+            if scope == "korean":
+                return "korean" in th
+            return not th & {"korean", "asian"}
+        items = [w for w in paintings if in_scope(w) and ((w.get("year_n") and y0 <= w["year_n"] <= y1)
+                 or (scope == "korean" and not w.get("year_n") and any(n in (w.get("artist") or "") for n in JOSEON_PAINTERS)))]
+        if len(items) < 12:
+            continue
+        items.sort(key=lambda w: (w.get("year_n") or 9999, sort_key(w)))
+        top = [n for n, _ in Counter(w["artist"] for w in items if not is_unknown(w["artist"])).most_common(3)]
+        best = sorted(items, key=lambda w: (rights_tier(w) == 2, w["source"] != "curated", w.get("story") is None, not w.get("wiki_ko"), not w.get("desc")))[0]
+        meta = {"id": eid, "name": name, "from": y0, "to": y1, "scope": scope, "desc": desc, "count": len(items),
+                "artists": top, "cover": best["img"], "thumb": best["thumb"]}
+        if focal.get(best["id"]) and focal[best["id"]][6] != 0:
+            meta["f"] = [round(x, 2) for x in focal[best["id"]][:6]] + [focal[best["id"]][6]]
+        write_list("era", eid, items, name, {"meta": meta})
+        era_index.append(meta)
+    dump(OUT / "eras.json", {"eras": era_index})
+
     # 작품 상세 샤드 + 도슨트 스크립트
     shards = defaultdict(dict)
     details = {}
@@ -768,6 +819,29 @@ def main():
     for n in range(SHARDS):
         dump(OUT / "works" / f"{n:03d}.json", shards.get(n, {}))
 
+    # 도슨트 하이라이트: 녹음된 음성 해설이 있는 작품 → 작품 이야기가 있는 한국어 해설 작품 (홈·탐색 '도슨트' 탭)
+    #   d: 녹음 길이(초) · e: 대본 길이로 어림한 재생 시간(초, 기기 음성 기준) · n: 해설 문장 수 (기본 정보 줄 제외)
+    def docent_entry(w):
+        e = entry(w)
+        dd = details[w["id"]]
+        lines = [l for l in dd.get("docent") or [] if l.get("g") != "meta"]
+        e["n"] = len(lines)
+        if dd.get("audio") and dd["audio"].get("dur"):
+            e["d"] = round(dd["audio"]["dur"] / 1000)
+        else:
+            e["e"] = round(sum(len(l["t"]) / (14 if l.get("l") == "en" else 6.8) + 0.45 for l in dd.get("docent") or []))
+        return e
+    docent_works = [w for w in paintings if details[w["id"]].get("audio")]
+    docent_works.sort(key=lambda w: (rights_tier(w) == 2, w["source"] != "curated"))
+    seen_doc = {w["id"] for w in docent_works}
+    docent_works += sorted([w for w in paintings if w["id"] not in seen_doc and w.get("story") and has_ko_docent(w)],
+                           key=lambda w: (rights_tier(w) == 2, w["source"] != "curated", w.get("year_n") or 9999))
+    docent_works = docent_works[:400]
+    dl = OUT / "lists" / "special"
+    dump(dl / "docent.json", {"type": "special", "id": "docent", "title": "도슨트 하이라이트", "count": len(docent_works),
+                              "meta": {"desc": "음성 해설과 포커스 스크립트가 있는 작품", "with_audio": len(seen_doc)},
+                              "items": [docent_entry(w) for w in docent_works]})
+
     # 작품별 정적 상세 페이지 + 사이트맵
     import render_pages  # scripts/render_pages.py
     theme_names = {t["id"]: t["name"] for t in themes}
@@ -775,7 +849,7 @@ def main():
         write_if_changed(PAGES / f"{w['id']}.html", render_pages.work_page(details[w["id"]], theme_names, SITE))
     remove_stale(PAGES, "*.html")
     urls = [SITE, SITE + "explore.html"] + [f"{SITE}w/{w['id']}.html" for w in everything]
-    urls += [f"{SITE}collection.html?type={k}&amp;id={i}" for k, coll in (("museum", museums), ("theme", themes), ("artist", artists)) for i in [c["id"] for c in coll]]
+    urls += [f"{SITE}collection.html?type={k}&amp;id={i}" for k, coll in (("museum", museums), ("theme", themes), ("artist", artists), ("era", era_index)) for i in [c["id"] for c in coll]]
     write_if_changed(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                      + "\n".join(f"<url><loc>{u}</loc></url>" for u in urls) + "\n</urlset>\n")
 
@@ -1149,6 +1223,10 @@ def detail(w: dict, audio_map: dict) -> dict:
     if w.get("wiki_en") and not w.get("wiki_ko"):
         d["wiki_en"] = " ".join(sentences(w["wiki_en"]["extract"], 900))
         sources.append({"t": "Wikipedia (CC BY-SA 4.0)", "u": w["wiki_en"]["url"]})
+    for b in body:
+        b["p"] = textfix.fix_text(b["p"])  # 위키백과 등 원문의 알려진 오기 교정
+    if d.get("artist_note"):
+        d["artist_note"]["p"] = textfix.fix_text(d["artist_note"]["p"])
     if body:
         d["body"] = body
     if sources:
@@ -1221,26 +1299,29 @@ def docent_script(w: dict) -> list[dict]:
         out.append({"l": "ko", "t": f"현재 {w['museum_name']}에 소장되어 있습니다.", "g": "meta"})
 
     body: list[str] = []
+    tags: list[str] = []
     budget = 900
 
-    def add(text, limit):
+    # g: 포커스 스크립트 챕터 이름의 근거 (story 작품 이야기 · wiki 백과사전 · note 해설 · take 한 줄 정리)
+    def add(text, limit, tag):
         nonlocal budget
         for snt in sentences(text or "", min(limit, budget)):
             snt = tts_clean(snt)
             if len(snt) > 3 and snt not in body:
                 body.append(snt)
+                tags.append(tag)
                 budget -= len(snt)
 
-    add(w.get("story"), 600)
+    add(w.get("story"), 600, "story")
     if budget > 200:
-        add((w.get("wiki_ko") or {}).get("extract"), 480)
+        add((w.get("wiki_ko") or {}).get("extract"), 480, "wiki")
     if budget > 200 and not w.get("story"):
-        add(w.get("review"), 300)
+        add(w.get("review"), 300, "note")
     if budget > 200:
-        add(w.get("desc"), 300)
-    out += [{"l": "ko", "t": x} for x in body]
+        add(w.get("desc"), 300, "note")
+    out += [{"l": "ko", "t": x, "g": g} for x, g in zip(body, tags)]
     if w.get("takeaway") and body:
-        out.append({"l": "ko", "t": w["takeaway"]})
+        out.append({"l": "ko", "t": textfix.fix_text(w["takeaway"]), "g": "take"})
 
     ko_chars = sum(len(x) for x in body)
     if ko_chars < 250:

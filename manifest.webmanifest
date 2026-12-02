@@ -1,13 +1,13 @@
 {
   "name": "렛츠아트 · 디지털 액자 미술관",
   "short_name": "렛츠아트",
-  "description": "세계 미술관의 명화를 전체화면 디지털 액자로. 로어서드 작품 정보와 음성 도슨트.",
+  "description": "세계 미술관의 명화를 TV·태블릿 액자로. 테마·미술관·작가·무드로 고르고 음성 도슨트와 포커스 스크립트로 감상합니다.",
   "lang": "ko",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
-  "background_color": "#000000",
-  "theme_color": "#0c0c0d",
+  "background_color": "#F5F2EC",
+  "theme_color": "#F5F2EC",
   "icons": [
     {
       "src": "./assets/icons/favicon-32.png",

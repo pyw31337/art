@@ -420,6 +420,9 @@
     if (o.start) u.set("start", o.start);
     if (o.docent) u.set("docent", "1");
     if (o.mode) u.set("mode", o.mode);
+    if (o.music) u.set("music", o.music);
+    if (o.orient) u.set("orient", o.orient);
+    if (o.go) u.set("go", "1");
     return BASE + "frame.html" + (u.toString() ? "?" + u : "");
   }
   // 작품마다 정적 상세 페이지가 있다 (w/<작품ID>.html)
@@ -432,49 +435,70 @@
   }
 
   // ------------------------------------------------------------ 레이아웃
+  // 메뉴: 홈 · 미술관 · 작가 · 테마 · 시대 · 도슨트 · 내 액자 (모바일은 하단 탭바 5칸 + 가운데 액자 버튼)
   const NAV = [
-    ["home", "홈", "index.html", "home"],
-    ["museum", "미술관", "explore.html?tab=museum", "museum"],
-    ["theme", "주제", "explore.html?tab=theme", "theme"],
-    ["artist", "작가", "explore.html?tab=artist", "artist"],
-    ["settings", "내 액자", "settings.html", "settings"],
+    ["home", "홈", "index.html"],
+    ["museum", "미술관", "explore.html?tab=museum"],
+    ["artist", "작가", "explore.html?tab=artist"],
+    ["theme", "테마", "explore.html?tab=theme"],
+    ["era", "시대", "explore.html?tab=era"],
+    ["docent", "도슨트", "explore.html?tab=docent"],
+    ["settings", "내 액자", "settings.html"],
   ];
+  const TABBAR = [["home", "홈", "index.html", "home"], ["explore", "탐색", "explore.html?tab=museum", "search"], ["frame", "액자", null, null], ["mood", "무드", "index.html#moods", "music"], ["settings", "내 액자", "settings.html", "heart"]];
   function header(active, opts = {}) {
     const h = document.createElement("header");
     h.className = "la-header" + (opts.overlay ? " is-overlay" : "");
     h.innerHTML = `
-      <a class="la-logo" href="${BASE}index.html" aria-label="렛츠아트 홈"><b>Let's Art</b><span>렛츠아트</span></a>
+      <a class="la-logo" href="${BASE}index.html" aria-label="렛츠아트 홈">렛츠아트</a>
       <nav class="la-nav" aria-label="주요 메뉴">${NAV.map(([k, label, href]) => `<a href="${BASE}${href}" ${k === active ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
       <div class="spacer"></div>
       <form class="la-search" role="search" action="${BASE}explore.html">
+        <input type="hidden" name="tab" value="search">
         ${icon("search")}<label class="sr-only" for="la-q">작품·작가 검색</label>
-        <input id="la-q" name="q" type="search" placeholder="작품, 작가, 미술관 검색" value="${esc(qs("q") || "")}">
+        <input id="la-q" name="q" type="search" placeholder="작품, 작가, 미술관" value="${esc(qs("q") || "")}">
       </form>
-      <a class="icon-btn mobile-search" href="${BASE}explore.html?tab=search" aria-label="검색">${icon("search")}</a>
-      <a class="btn btn-primary btn-sm" href="${frameUrl({ list: opts.list })}">${icon("frame")}<span>액자 시작</span></a>`;
+      <a class="m-search" href="${BASE}explore.html?tab=search" aria-label="검색">${icon("search")}</a>
+      <a class="fbtn" href="${frameUrl({ list: opts.list })}"><i class="tri" aria-hidden="true"></i>액자모드</a>`;
     document.body.prepend(h);
     h.querySelector("#la-q").addEventListener("focus", warmSearch, { once: true }); // 검색창을 누르면 인덱스를 미리 받기
-    if (!matchMedia("(max-width: 820px)").matches) h.querySelector(".mobile-search").remove();
-    if (opts.overlay) {
-      const onScroll = () => h.classList.toggle("is-scrolled", scrollY > 40);
-      addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    }
+    const onScroll = () => h.classList.toggle("is-scrolled", scrollY > (opts.overlay ? 60 : 4));
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
     const tb = document.createElement("nav");
     tb.className = "la-tabbar";
     tb.setAttribute("aria-label", "하단 메뉴");
-    tb.innerHTML =
-      NAV.map(([k, label, href, ic]) => `<a href="${BASE}${href}" ${k === active ? 'aria-current="page"' : ""}>${icon(ic)}<span>${label}</span></a>`).join("") +
-      `<a class="frame-tab" href="${frameUrl({ list: opts.list })}">${icon("frame")}<span>액자</span></a>`;
+    const tabActive = active === "home" || active === "settings" ? active : active ? "explore" : "";
+    tb.innerHTML = TABBAR.map(([k, label, href, ic]) => k === "frame"
+      ? `<a class="frame-tab" href="${frameUrl({ list: opts.list })}" aria-label="액자모드 시작"><i class="fr"><i class="tri"></i></i><span>액자</span></a>`
+      : `<a href="${BASE}${href}" ${k === tabActive ? 'aria-current="page"' : ""}>${icon(ic)}<span>${label}</span></a>`).join("");
     document.body.appendChild(tb);
     return h;
   }
 
+  // 렛츠 패밀리: 렛츠허브(관제 대시보드)가 이 사이트의 data/observability/latest.json 을 읽어 상태를 표시한다
+  const FAMILY = {
+    hub: "https://pyw31337.github.io/lets/",
+    showcase: "https://pyw31337.github.io/all/",
+    people: "https://pyw31337.github.io/people/",
+  };
   async function footer() {
     const f = document.createElement("footer");
     f.className = "la-footer";
-    f.innerHTML = '<div class="wrap"><p>이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 루브르·우피치·프라도 각 미술관 공식 오픈 아카이브. 작품별 출처와 이용조건은 상세 화면에 표시합니다.</p><p style="margin-top:8px;">© Let\'s Art · 렛츠 패밀리 에코시스템</p></div>';
+    f.innerHTML = `<div class="wrap">
+      <div class="ft">
+        <div><div class="logo">렛츠아트</div><p>세계 미술관의 공개 소장품을 거실 액자로.<br>음성 도슨트와 포커스 스크립트로 한 점씩 깊게 봅니다.</p><p class="stats" id="ftStats"></p></div>
+        <div><h5>둘러보기</h5><ul><li><a href="${BASE}explore.html?tab=museum">미술관</a></li><li><a href="${BASE}explore.html?tab=artist">작가</a></li><li><a href="${BASE}explore.html?tab=theme">테마</a></li><li><a href="${BASE}explore.html?tab=era">시대</a></li><li><a href="${BASE}explore.html?tab=docent">도슨트</a></li></ul></div>
+        <div><h5>액자</h5><ul><li><a href="${frameUrl()}">액자모드 시작</a></li><li><a href="${BASE}settings.html">내 액자 · 음악</a></li><li><a href="${frameUrl({ list: "special:favorites" })}">즐겨찾기 재생</a></li></ul></div>
+        <div><h5>렛츠 패밀리</h5><ul><li><a href="${FAMILY.hub}" rel="noopener">렛츠허브 · 운영 관제</a></li><li><a href="${FAMILY.showcase}" rel="noopener">전체 서비스</a></li><li><a href="${FAMILY.people}" rel="noopener">렛츠피플 · 인물</a></li><li><a href="${BASE}admin/" data-admin-link>관리자</a></li></ul></div>
+      </div>
+      <div class="legal"><span>이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.</span><span>© 렛츠아트 · Let's Art</span></div>
+    </div>`;
     document.body.appendChild(f);
+    stats().then((st) => {
+      const el = f.querySelector("#ftStats");
+      if (el && st) el.innerHTML = `<span>작품 <b>${fmt(st.works)}</b></span><span>사진 <b>${fmt(st.photos)}</b></span><span>미술관 <b>${fmt(st.museums)}</b></span><span>작가 <b>${fmt(st.artists)}</b></span>`;
+    }).catch(() => {});
   }
 
   function registerSW() {
@@ -591,6 +615,36 @@
     } catch (e) { /* 배경 없이도 동작 */ }
   }
 
+  // ------------------------------------------------------------ 큐레이션 (사람이 고른 묶음 — 숫자는 모두 실제 데이터에서 읽는다)
+  // 무드 = 테마 목록 + 어울리는 음악. 시간대에 맞는 무드를 '지금의 무드'로 보여 준다 (날씨 데이터는 없어서 쓰지 않는다)
+  const MOODS = [
+    { id: "morning", time: "아침", from: 5, to: 11, name: "꽃 피는 아침", list: "theme:flowers", music: "bach_air", desc: "꽃과 정원, 맑은 빛의 그림", start: "met_436528", cover: "https://images.metmuseum.org/CRDImages/ep/web-large/DP346474.jpg" },
+    { id: "afternoon", time: "오후", from: 11, to: 17, name: "느긋한 들판", list: "theme:landscape", music: "bossa_antigua", desc: "바람이 지나가는 풍경화", start: "met_436535", cover: "https://images.metmuseum.org/CRDImages/ep/web-large/DP-42549-001.jpg" },
+    { id: "evening", time: "저녁", from: 17, to: 21, name: "물가의 저녁", list: "theme:sea", music: "chopin_nocturne", desc: "바다와 강, 물에 비친 빛", start: "met_436005", cover: "https://images.metmuseum.org/CRDImages/ep/web-large/DT1973.jpg" },
+    { id: "night", time: "밤", from: 21, to: 5, name: "잠들기 전 별빛", list: "theme:night", music: "clair_de_lune", desc: "밤과 별, 고요한 화면", start: "art_starry_night", cover: R2_FEATURED.replace("/thumbs/", "/") + "art_starry_night.webp" },
+  ];
+  function moodNow(d) {
+    const h = (d || new Date()).getHours();
+    return MOODS.find((m) => (m.from < m.to ? h >= m.from && h < m.to : h >= m.from || h < m.to)) || MOODS[0];
+  }
+  const musicById = (id) => BUILTIN_MUSIC.find((m) => m.id === id);
+  const musicShort = (id) => { const m = musicById(id); return m ? m.title.replace(/\s*\(.*\)\s*$/, "") : ""; };
+  // 사조별 작가 (facets.artists 의 id). 목록에 없는 id는 자동으로 빠진다
+  const MOVEMENTS = [
+    { id: "impression", name: "인상주의", ids: ["a-claude-monet", "a-auguste-renoir", "a-edgar-degas", "a-camille-pissarro", "a-alfred-sisley", "a-edouard-manet", "a-berthe-morisot", "a-mary-cassatt"] },
+    { id: "post", name: "후기 인상주의", ids: ["a-vincent-van-gogh", "a-paul-cezanne", "a-paul-gauguin", "a-georges-seurat", "a-henri-de-toulouse-lautrec", "a-paul-signac"] },
+    { id: "baroque", name: "바로크", ids: ["a-rembrandt-harmenszoon-van-rijn", "a-johannes-vermeer", "a-peter-paul-rubens", "a-diego-velazquez", "a-frans-hals", "a-caravaggio"] },
+    { id: "joseon", name: "조선", ids: ["a-0d8e19d0a2", "a-e2f36b8dbc", "a-c17cfd357b", "a-b20295b20d", "a-ee63b4f069", "a-ce6a415c06", "a-94a0e0e2c0"] },
+    { id: "fin", name: "세기말", ids: ["a-gustav-klimt", "a-edvard-munch", "a-egon-schiele"] },
+    { id: "renaissance", name: "르네상스", ids: ["a-leonardo-da-vinci", "a-sandro-botticelli", "a-albrecht-durer", "a-jan-van-eyck", "a-titian"] },
+  ];
+  const THEME_GROUPS = { season: "계절", subject: "소재", culture: "문화와 분위기", mood: "문화와 분위기", photo: "자연의 창 · 사진" };
+  function seasonNow(d) { const m = (d || new Date()).getMonth() + 1; return m === 12 ? "christmas" : m <= 2 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn"; }
+  const fmtDur = (sec) => { sec = Math.max(0, Math.round(sec || 0)); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; };
+  // 날짜로 정해지는 '오늘의' 선택 (같은 날에는 누구에게나 같은 작품)
+  const dayPick = (arr, salt) => (arr && arr.length ? arr[crc32(new Date().toLocaleDateString("ko-KR") + (salt || "")) % arr.length] : null);
+
   window.LA = { BASE, heroBackdrop, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
-                prefs, localMusic, musicQueue, BUILTIN_MUSIC };
+                prefs, localMusic, musicQueue, BUILTIN_MUSIC,
+                MOODS, moodNow, musicById, musicShort, MOVEMENTS, THEME_GROUPS, seasonNow, fmtDur, dayPick, crc32 };
 })();

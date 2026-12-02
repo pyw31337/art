@@ -1,0 +1,8 @@
+{
+  "_설명": "잘못 올라간 대표 이미지 교정. 원본 데이터(R2 featured)가 작품이 아닌 다른 그림을 가리킬 때 공개 원본 주소로 바꾼다. 교정한 작품은 예전 이미지로 잰 초점(focal)을 쓰지 않는다.",
+  "paint_anthonissen_whale": {
+    "why": "R2 featured 이미지가 작품이 아니라 화가의 서명(H.V.ANT) 그림이었다",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/View_of_Scheveningen_sands%2C_by_Hendrick_van_Anthonissen.jpg/1920px-View_of_Scheveningen_sands%2C_by_Hendrick_van_Anthonissen.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/View_of_Scheveningen_sands%2C_by_Hendrick_van_Anthonissen.jpg/500px-View_of_Scheveningen_sands%2C_by_Hendrick_van_Anthonissen.jpg"
+  }
+}

@@ -3,234 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0c0c0d">
+  <meta name="theme-color" content="#F5F2EC">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <title>내 액자 · 렛츠아트</title>
   <link rel="stylesheet" href="assets/app/app.css">
+  <link rel="stylesheet" href="assets/app/pages.css">
   <style>
-    /* ========================================================
-       VINYL LP & CD PLAYER VISUALIZER FOR CLASSICAL MUSIC
-       ======================================================== */
-    .tracks {
-      display: grid;
-      gap: 12px;
-    }
-    .track-card {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-    }
-    .track-card:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(147, 197, 253, 0.4);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-    .track-card.is-playing {
-      background: rgba(37, 99, 235, 0.15);
-      border-color: rgba(96, 165, 250, 0.6);
-      box-shadow: 0 0 20px rgba(37, 99, 235, 0.25);
-    }
-    
-    /* Vinyl LP Disc Visualizer */
-    .disc-wrapper {
-      position: relative;
-      width: 52px;
-      height: 52px;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-    .vinyl-lp {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #222 20%, #111 22%, #222 35%, #050505 50%, #222 65%, #111 80%, #000 100%);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
-      position: relative;
-      display: grid;
-      place-items: center;
-      transition: transform 0.3s ease;
-    }
-    .vinyl-lp::before {
-      content: "";
-      position: absolute;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background-size: cover;
-      background-position: center;
-      box-shadow: 0 0 0 2px #d97706;
-    }
-    .vinyl-lp::after {
-      content: "";
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #000000;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-    }
-
-    /* CD Disc Visualizer */
-    .audio-cd {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #000 12%, rgba(200,225,255,0.7) 14%, #c0d8f0 30%, #e2e8f0 55%, #94a3b8 75%, #475569 100%);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
-      position: relative;
-      display: grid;
-      place-items: center;
-      transition: transform 0.3s ease;
-    }
-    .audio-cd::before {
-      content: "";
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.85);
-      border: 2px solid rgba(255, 255, 255, 0.5);
-    }
-    .audio-cd::after {
-      content: "";
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 0 4px rgba(0,0,0,0.4);
-    }
-
-    /* Spinning Animation on Play */
-    .track-card.is-playing .vinyl-lp,
-    .track-card.is-playing .audio-cd {
-      animation: spinDisc 3.6s linear infinite;
-    }
-    @keyframes spinDisc {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .track-details {
-      flex: 1;
-      min-width: 0;
-    }
-    .track-top-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 2px;
-    }
-    .media-badge {
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .media-badge.lp {
-      background: rgba(217, 119, 6, 0.2);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-    }
-    .media-badge.cd {
-      background: rgba(56, 189, 248, 0.2);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-    }
-    .media-badge.custom {
-      background: rgba(148, 163, 184, 0.2);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-    }
-    .track-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .track-composer {
-      font-size: 12px;
-      color: #93c5fd;
-      margin-bottom: 3px;
-    }
-    .track-story {
-      font-size: 11.5px;
-      color: #94a3b8;
-      line-height: 1.45;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .track-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .page-head { padding: 40px 0 8px; }
-    .page-head h1 { font-family: var(--font-serif); font-size: clamp(30px, 4vw, 44px); line-height: 1.2; }
-    .page-head p { color: var(--muted); margin-top: 6px; max-width: 70ch; }
-    .panel { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
-    .panel > header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
-    .panel h2 { font-family: var(--font-serif); font-size: 24px; }
-    .panel header p { color: var(--muted); font-size: 14px; margin-top: 4px; }
-    .pl-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-    .pl { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
-    .pl strong { font-size: 17px; }
-    .pl .src { color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .pl .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
-    .empty { color: var(--muted); padding: 18px 0; }
-    .editor { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 20px; background: var(--surface); margin-top: 16px; }
-    .editor[hidden] { display: none; }
-    .editor label.name { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
-    .editor input[type=text], .field input[type=url], .field input[type=text] { height: 44px; padding: 0 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line-strong); color: var(--text); font: inherit; }
-    .pick-h { margin: 22px 0 10px; font-size: 13px; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
-    .pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-    .pick-opt { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; border: 1px solid var(--line); cursor: pointer; }
-    .pick-opt:has(input:checked) { border-color: var(--accent-hover); background: rgba(37,99,235,.12); }
-    .pick-opt img { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; flex: none; background: var(--surface-2); }
+    /* 내 액자 — v2: 종이 톤 · 묶음별 카드 한 장 · 아이콘 배경 상자 없이 */
+    .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .panel { margin-top: 28px; padding: 32px 36px; background: var(--card); border-radius: var(--r-xl); }
+    .panel:first-of-type { margin-top: 40px; }
+    .panel > header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .panel h2 { font-family: var(--font-serif); font-size: 26px; font-weight: 600; letter-spacing: -0.045em; }
+    .panel header p { color: var(--mute); font-size: 14px; margin-top: 6px; max-width: 64ch; }
+    .pl-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 28px; }
+    .pl { padding: 18px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+    .pl strong { font-family: var(--font-serif); font-size: 19px; font-weight: 600; letter-spacing: -0.03em; }
+    .pl .src { color: var(--mute); font-size: 13px; line-height: 1.6; }
+    .pl .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .panel .empty { color: var(--mute); padding: 14px 0; text-align: left; }
+    .editor { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px; }
+    .editor label.name { display: grid; gap: 8px; font-weight: 700; font-size: 14px; }
+    .editor input[type=text], .field input[type=url], .field input[type=text] { height: 46px; padding: 0 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font: inherit; }
+    .editor input[type=text]:focus, .field input:focus { outline: none; border-color: var(--ink-2); }
+    .pick-h { margin: 24px 0 10px; font-size: 13px; letter-spacing: .04em; color: var(--mute); font-weight: 700; }
+    .pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+    .pick-opt { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 12px; border: 1px solid var(--line); cursor: pointer; }
+    .pick-opt:hover { border-color: var(--line-2); }
+    .pick-opt:has(input:checked) { border-color: var(--teal-d); background: var(--teal-l); }
+    .pick-opt img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; flex: none; background: var(--bg-2); }
     .pick-opt span { font-size: 14px; font-weight: 600; line-height: 1.3; }
-    .pick-opt small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; }
+    .pick-opt small { display: block; color: var(--mute); font-weight: 500; font-size: 12px; }
     .pick-opt input { position: absolute; opacity: 0; pointer-events: none; }
     .editor .foot { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
-    .toggle { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; cursor: pointer; }
-    .toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
-    .tracks { display: grid; gap: 8px; }
-    .track { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
-    .track .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .track small { color: var(--faint); }
-    .field { display: grid; gap: 8px; margin-top: 16px; }
-    .field > span { font-weight: 700; font-size: 14px; }
-    .inline { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* 음악 목록: 번호 대신 둥근 미리듣기 단추 + 곡 정보 */
+    .tracks { display: grid; gap: 0; border-top: 1px solid var(--line); }
+    .track-card { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .disc-wrapper { flex: none; cursor: pointer; }
+    .vinyl-lp, .audio-cd { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line-2); display: grid; place-items: center; background: transparent !important; transition: border-color .15s; }
+    .vinyl-lp::before, .audio-cd::before { content: ""; width: 0; height: 0; border-left: 10px solid var(--ink-2); border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 3px; }
+    .disc-wrapper:hover .vinyl-lp, .disc-wrapper:hover .audio-cd { border-color: var(--ink-2); }
+    .track-card.is-playing .vinyl-lp, .track-card.is-playing .audio-cd { border-color: var(--teal-d); }
+    .track-card.is-playing .vinyl-lp::before, .track-card.is-playing .audio-cd::before { border: 0; margin: 0; width: 12px; height: 12px; background: linear-gradient(90deg, var(--teal-d) 0 35%, transparent 35% 65%, var(--teal-d) 65%); }
+    .track-details { flex: 1; min-width: 0; }
+    .track-top-row { display: flex; align-items: baseline; gap: 10px; }
+    .media-badge { flex: none; font-size: 12px; font-weight: 700; color: var(--teal-d); }
+    .media-badge.custom { color: var(--mute); }
+    .track-title { font-size: 15px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-card.is-playing .track-title { color: var(--teal-d); }
+    .track-composer { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+    .track-story { font-size: 13px; color: var(--mute); line-height: 1.5; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .track-actions { display: flex; align-items: center; gap: 12px; flex: none; }
+    .track-actions [data-preview], .track-actions [data-previewlocal] { display: none; }
+    .track-actions .icon-btn { color: var(--mute); }
+
+    .field { display: grid; gap: 10px; margin-top: 22px; }
+    .field > span { font-weight: 700; font-size: 14px; color: var(--ink-2); }
+    .inline { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .inline input { flex: 1; min-width: 200px; }
-    input[type=range] { accent-color: var(--accent); width: min(320px, 100%); }
-    .fav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
-    .seg { display: flex; flex-wrap: wrap; gap: 6px; }
-    .seg button { height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); font-weight: 600; font-size: 14px; }
-    .seg button[aria-pressed="true"] { background: var(--text); color: #111; border-color: var(--text); }
-    .note { color: var(--faint); font-size: 13px; margin-top: 10px; }
-    .toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + 24px); transform: translateX(-50%); padding: 12px 20px; border-radius: 999px; background: var(--text); color: #111; font-weight: 700; z-index: 90; }
+    input[type=range] { accent-color: var(--teal-d); width: min(360px, 100%); }
+    input[type=file] { font-size: 14px; color: var(--mute); }
+    input[type=file]::file-selector-button { height: 40px; padding: 0 16px; margin-right: 12px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; font-weight: 700; cursor: pointer; }
+    .fav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 16px; }
+    .note { color: var(--mute); font-size: 13px; margin-top: 10px; line-height: 1.6; }
+    .field > .seg { justify-self: start; }
+    #frameDefaults { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; }
+    #frameDefaults > header, #frameDefaults > .tg-row { grid-column: 1 / -1; }
+    #frameDefaults > header { margin-bottom: 0; }
+    .tg-row { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+    .toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + 24px); transform: translateX(-50%); padding: 12px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; z-index: 90; }
+    @media (max-width: 820px) {
+      .panel { padding: 24px 20px; border-radius: var(--r-lg); }
+      .panel h2 { font-size: 22px; }
+      #frameDefaults { grid-template-columns: 1fr; }
+      .track-story { display: none; }
+      .fav-grid { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
 </head>
 <body>
-  <section class="la-hero page-hero" id="pageHero"><div class="wrap"><h1>내 액자</h1>
-      <p>나만의 재생목록, 배경음악, 액자 설정을 이 브라우저에 저장합니다. 설정 파일로 내려받아 다른 기기에서 가져오면 그대로 이어서 쓸 수 있어요.</p></div></section>
   <main class="wrap">
+    <header class="ph-band">
+      <div class="kicker">My Frame</div>
+      <h1>내 액자</h1>
+      <p class="lead">나만의 재생목록, 배경음악, 액자 기본값을 이 브라우저에 저장합니다. 설정 파일로 내려받아 다른 기기에서 가져오면 그대로 이어서 쓸 수 있어요.</p>
+      <nav class="jump" aria-label="바로 가기"><a class="chip" href="#plPanel">재생목록</a><a class="chip" href="#music">배경음악</a><a class="chip" href="#frameDefaults">액자 기본값</a><a class="chip" href="#favPanel">즐겨찾기</a><a class="chip" href="#backup">백업</a></nav>
+    </header>
 
     <section class="panel" id="plPanel">
       <header><div><h2>내 재생목록</h2><p>보고 싶은 주제·사진 테마·미술관·작가를 골라 하나의 액자 재생목록으로 묶습니다.</p></div>
@@ -239,7 +99,7 @@
       <div class="editor" id="editor" hidden></div>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="music">
       <header><div><h2>배경음악</h2><p>액자를 보는 동안 흐를 음악을 고릅니다. 도슨트가 말할 때는 음악 소리를 자동으로 줄여요.</p></div>
         <label class="toggle"><input type="checkbox" id="musicOn"> 액자에서 배경음악 켜기</label></header>
       <div class="tracks" id="tracks"></div>
@@ -251,33 +111,37 @@
         <p class="note">파일은 이 브라우저에만 저장되고 설정 파일에는 포함되지 않습니다.</p>
       </div>
       <div class="field"><span>음량</span><input type="range" id="vol" min="0" max="1" step="0.05"></div>
-      <div class="field" style="grid-auto-flow:column;justify-content:start;gap:20px">
+      <div class="field tg-row">
         <label class="toggle"><input type="checkbox" id="duck"> 도슨트가 말할 때 음악 줄이기</label>
         <label class="toggle"><input type="checkbox" id="mshuffle"> 음악 무작위 순서</label>
       </div>
     </section>
 
-    <section class="panel">
-      <header><div><h2>액자 기본 설정</h2><p>액자를 시작할 때 처음 적용되는 값입니다. 액자 화면에서 바꿔도 여기에 저장돼요.</p></div></header>
-      <div class="field"><span>보기 방식</span><div class="seg" data-key="mode"><button data-v="fit">전체보기</button><button data-v="cinematic">시네마틱</button><button data-v="fill">꽉 채우기</button></div></div>
-      <div class="field"><span>작품 전환 간격</span><div class="seg" data-key="interval"><button data-v="15">15초</button><button data-v="30">30초</button><button data-v="60">1분</button><button data-v="180">3분</button><button data-v="600">10분</button></div></div>
-      <div class="field"><span>도슨트 말하기 속도</span><div class="seg" data-key="rate"><button data-v="0.8">0.8×</button><button data-v="0.85">0.85×</button><button data-v="0.9">0.9×</button><button data-v="1">1×</button><button data-v="1.1">1.1×</button><button data-v="1.2">1.2×</button></div>
-        <p class="note">음 높이는 그대로 두고 속도만 바꿉니다. 추가 데이터가 들지 않아요.</p></div>
-      <div class="field"><span>작품 정보 (로어서드)</span><div class="seg" data-key="lower"><button data-v="auto">처음 10초</button><button data-v="always">항상</button><button data-v="off">숨김</button></div></div>
-      <div class="field" style="grid-auto-flow:column;justify-content:start;gap:20px;flex-wrap:wrap">
+    <section class="panel" id="frameDefaults">
+      <header><div><h2>액자 기본값</h2><p>액자 설정 화면에서 처음 골라져 있는 값입니다. 액자 화면에서 바꿔도 여기에 저장돼요.</p></div>
+        <a class="btn btn-line btn-sm" href="frame.html" data-i="play">액자 설정 화면 열기</a></header>
+      <div class="field"><span>보기 방식</span><div class="seg" data-key="mode"><button data-v="fit">작품 전체</button><button data-v="cinematic">시네마틱 줌인</button><button data-v="fill">꽉 채우기</button></div></div>
+      <div class="field"><span>화면 방향</span><div class="seg" data-key="orient"><button data-v="landscape">가로</button><button data-v="portrait">세로 피봇</button></div></div>
+      <div class="field"><span>작품당 시간</span><div class="seg" data-key="dur"><button data-v="docent">도슨트 끝날 때까지</button><button data-v="30">30초</button><button data-v="60">1분</button><button data-v="180">3분</button><button data-v="300">5분</button><button data-v="600">10분</button></div></div>
+      <div class="field"><span>도슨트 말하기 속도</span><div class="seg" data-key="rate"><button data-v="0.8">0.8×</button><button data-v="0.9">0.9×</button><button data-v="1">1.0×</button><button data-v="1.1">1.1×</button><button data-v="1.2">1.2×</button></div>
+        <p class="note">음 높이는 그대로 두고 속도만 바꿉니다.</p></div>
+      <div class="field"><span>작품 정보 (로어서드)</span><div class="seg" data-key="lower"><button data-v="auto">처음 12초</button><button data-v="always">항상</button><button data-v="off">숨김</button></div></div>
+      <div class="field"><span>재생 순서</span><div class="seg" data-key="order"><button data-v="list">추천순</button><button data-v="shuffle">랜덤</button><button data-v="chrono">연대순</button><button data-v="artist">작가별</button></div></div>
+      <div class="field tg-row">
         <label class="toggle"><input type="checkbox" data-fkey="docent"> 음성 도슨트</label>
-        <label class="toggle"><input type="checkbox" data-fkey="shuffle"> 무작위 재생</label>
+        <label class="toggle"><input type="checkbox" data-fkey="docFirst"> 도슨트 있는 작품 먼저</label>
         <label class="toggle"><input type="checkbox" data-fkey="clock"> 시계 표시</label>
+        <label class="toggle"><input type="checkbox" data-fkey="autostart"> 설정 없이 바로 재생</label>
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="favPanel">
       <header><div><h2>즐겨찾기</h2><p>작품 페이지나 액자에서 ♥ 를 누른 작품입니다. ‘즐겨찾기’ 재생목록으로 바로 재생할 수 있어요.</p></div>
         <a class="btn btn-ghost btn-sm" id="playFav" href="frame.html?list=special:favorites" data-i="play">재생</a></header>
       <div class="fav-grid" id="favs"></div>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="backup">
       <header><div><h2>설정 백업</h2><p>지금 설정을 파일(.json)로 내려받거나, 다른 곳에서 내려받은 설정 파일을 가져옵니다.</p></div></header>
       <div class="inline">
         <button class="btn btn-primary" id="exportBtn" data-i="download">설정 파일 내려받기</button>
@@ -295,7 +159,6 @@
   (async function () {
     const { icon, esc, img, fmt, prefs, store } = LA;
     LA.header("settings");
-    LA.heroBackdrop(document.getElementById("pageHero"));
     document.querySelectorAll("[data-i]").forEach((el) => el.insertAdjacentHTML("afterbegin", icon(el.dataset.i)));
     const $ = (s) => document.getElementById(s);
     const toast = (m) => { const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); };
@@ -390,7 +253,7 @@
               </div>
               <div class="track-details">
                 <div class="track-top-row">
-                  <span class="media-badge ${isLp ? 'lp' : 'cd'}">${isLp ? 'VINYL LP' : 'COMPACT DISC'}</span>
+                  <span class="media-badge ${isLp ? 'lp' : 'cd'}">추천</span>
                   <span class="track-title">${esc(t.title)}</span>
                 </div>
                 ${t.composer ? `<div class="track-composer">${esc(t.composer)} · ${esc(t.period || '클래식')}</div>` : ''}
@@ -414,7 +277,7 @@
             </div>
             <div class="track-details">
               <div class="track-top-row">
-                <span class="media-badge custom">STREAM</span>
+                <span class="media-badge custom">주소</span>
                 <span class="track-title">${esc(u.title || u.src)}</span>
               </div>
               <div class="track-story">${esc(u.src)}</div>
@@ -432,7 +295,7 @@
             </div>
             <div class="track-details">
               <div class="track-top-row">
-                <span class="media-badge custom">LOCAL</span>
+                <span class="media-badge custom">내 파일</span>
                 <span class="track-title">${esc(l.title)}</span>
               </div>
               <div class="track-story">내 기기 보관 파일</div>
@@ -496,7 +359,7 @@
     $("mshuffle").onchange = () => prefs.update((p) => { p.music.shuffle = $("mshuffle").checked; });
 
     // ---------------- 액자 기본 설정 (frame.js 와 같은 저장소)
-    const FDEF = { mode: "fit", interval: 30, lower: "auto", docent: false, rate: 0.9, shuffle: false, clock: false };
+    const FDEF = { mode: "fit", orient: "landscape", dur: "docent", lower: "auto", docent: true, rate: 1, order: "list", docFirst: true, clock: false, autostart: false };
     function drawFrame() {
       const s = Object.assign({}, FDEF, store.get("frame", {}));
       document.querySelectorAll(".seg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(s[g.dataset.key]) === b.dataset.v))));
@@ -504,9 +367,9 @@
     }
     document.querySelectorAll(".seg").forEach((g) => g.addEventListener("click", (ev) => {
       const b = ev.target.closest("button"); if (!b) return;
-      const s = Object.assign({}, FDEF, store.get("frame", {})); s[g.dataset.key] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; store.set("frame", s); drawFrame();
+      const s = Object.assign({}, FDEF, store.get("frame", {})); s[g.dataset.key] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; s.v = 3; store.set("frame", s); drawFrame();
     }));
-    document.querySelectorAll("[data-fkey]").forEach((c) => c.addEventListener("change", () => { const s = Object.assign({}, FDEF, store.get("frame", {})); s[c.dataset.fkey] = c.checked; store.set("frame", s); }));
+    document.querySelectorAll("[data-fkey]").forEach((c) => c.addEventListener("change", () => { const s = Object.assign({}, FDEF, store.get("frame", {})); s[c.dataset.fkey] = c.checked; s.v = 3; store.set("frame", s); }));
 
     // ---------------- 즐겨찾기
     function drawFavs() {

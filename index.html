@@ -3,358 +3,303 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0c0c0d">
-  <meta name="description" content="세계 미술관의 명화를 전체화면 디지털 액자로. 작품 정보와 음성 도슨트가 함께합니다.">
+  <meta name="theme-color" content="#F5F2EC">
+  <meta name="description" content="세계 미술관의 공개 소장품을 거실 액자로. 미술관·작가·테마·시대로 고르고, 음성 도슨트와 포커스 스크립트로 한 점씩 깊게 봅니다.">
+  <meta property="og:title" content="렛츠아트 · 거실 액자 미술관">
+  <meta property="og:description" content="미술관·작가·테마로 골라 TV와 태블릿을 액자로. 음성 도슨트와 음악이 함께합니다.">
+  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/1920px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <title>렛츠아트 · 디지털 액자 미술관</title>
+  <link rel="preconnect" href="https://upload.wikimedia.org">
+  <link rel="preconnect" href="https://pub-685f237e5a544431bee558c5b29f3291.r2.dev">
+  <title>렛츠아트 · 거실 액자 미술관</title>
   <link rel="stylesheet" href="assets/app/app.css">
-  <style>
-    /* Interactive Hero Canvas & Glass Controls */
-    #heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; opacity: 0.55; }
-    .hero-glass-actions { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
-    .hero-tool-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 14px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.9);
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      cursor: pointer; text-decoration: none;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .hero-tool-btn:hover {
-      background: rgba(37, 99, 235, 0.6);
-      border-color: rgba(147, 197, 253, 0.6);
-      color: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
-    }
-    .hero-tool-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
-    .hero-now {
-      background: rgba(12, 12, 14, 0.45);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-right: 3px solid #38bdf8;
-      border-radius: 12px;
-      padding: 14px 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      transition: all 0.25s ease;
-    }
-    .hero-now:hover {
-      background: rgba(12, 12, 14, 0.65);
-      border-color: rgba(255, 255, 255, 0.3);
-      border-right-color: #60a5fa;
-      transform: translateX(-4px);
-    }
-
-    .hero { position: relative; height: var(--hero-h); overflow: hidden; background: #000; }
-    .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease; }
-    .hero-slide.on { opacity: 1; }
-    .hero-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.03); }
-    .hero-slide.on img { animation: hb 14s ease-out forwards; }
-    @keyframes hb { to { transform: scale(1.12); } }
-    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,0) 70%), linear-gradient(0deg, rgba(12,12,13,1) 0%, rgba(12,12,13,0) 28%); }
-    .hero-copy { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: 14%; max-width: 620px; }
-    .hero-copy .eyebrow { font-size: 13px; letter-spacing: .14em; color: rgba(255,255,255,.7); font-weight: 600; }
-    .hero-copy h1 { font-family: var(--font-serif); font-size: clamp(36px, 5.4vw, 72px); line-height: 1.15; margin: 12px 0 16px; letter-spacing: -0.02em; }
-    .hero-copy p { font-size: clamp(15px, 1.4vw, 18px); color: rgba(255,255,255,.85); max-width: 46ch; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .hero-now { position: absolute; z-index: 2; right: var(--gutter); bottom: 14%; text-align: right; max-width: 360px; padding-right: 16px; border-right: 2px solid rgba(255,255,255,.8); }
-    .hero-now small { display: block; font-size: 12px; letter-spacing: .1em; color: rgba(255,255,255,.6); }
-    .hero-now strong { display: block; font-family: var(--font-serif); font-size: 20px; line-height: 1.35; margin-top: 4px; }
-    .hero-now span { display: block; color: rgba(255,255,255,.75); font-size: 14px; }
-    .hero-dots { position: absolute; z-index: 2; left: var(--gutter); bottom: 7%; display: flex; gap: 6px; }
-    .hero-dots i { width: 28px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.25); }
-    .hero-dots i.on { background: #fff; }
-    .continue { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); max-width: 560px; }
-    .continue img { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; }
-    .continue div { flex: 1; }
-    .continue strong { display: block; font-size: 16px; }
-    .artist-card { text-align: center; display: block; }
-    .artist-card .ph { aspect-ratio: 1; border-radius: 999px; overflow: hidden; background: var(--surface-2); }
-    .artist-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-    .artist-card:hover img { transform: scale(1.06); }
-    .artist-card strong { display: block; margin-top: 10px; font-size: 15px; }
-    .artist-card span { color: var(--muted); font-size: 13px; }
-    .museum-card .label strong { font-size: 21px; }
-    .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .how div { padding-top: 16px; border-top: 1px solid var(--line-strong); }
-    .how b { display: block; font-size: 17px; margin-bottom: 6px; }
-    .how p { color: var(--muted); font-size: 14px; }
-    @media (max-width: 820px) {
-      .hero-copy { bottom: 11%; }
-      .hero-now { display: none; }
-      .hero-dots { bottom: 5%; }
-      .how { grid-template-columns: 1fr; }
-      .row.artists { grid-auto-columns: 30%; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/app/home.css">
 </head>
 <body>
-    <section class="hero" aria-label="오늘의 명작">
-    <canvas id="heroCanvas"></canvas>
-    <div id="heroSlides"></div>
-    <div class="hero-copy">
-      <p class="eyebrow">DIGITAL FRAME MUSEUM</p>
-      <h1>오늘, 거실에<br>미술관을 걸어요</h1>
-      <p>세계 미술관의 명화를 화면 가득 띄우고, 도슨트의 목소리로 작품 이야기를 들어보세요.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" id="ctaFrame" href="frame.html"><span data-i="play"></span>액자 시작</a>
-        <a class="btn btn-ghost btn-lg" id="ctaDocent" href="frame.html?docent=1"><span data-i="headphones"></span>도슨트와 함께 보기</a>
-      </div>
-      <div class="hero-glass-actions">
-        <button class="hero-tool-btn" id="btnHeroRandom" onclick="window.shuffleHeroArtwork()" title="새로운 걸작 무작위 발견" aria-label="다른 작품 무작위로 보기">
-          <svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20l17-17M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-          <span>랜덤 걸작 발견</span>
-        </button>
-        <button class="hero-tool-btn" onclick="window.stepHero(-1)" title="이전 작품" aria-label="이전 작품">
-          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <button class="hero-tool-btn" onclick="window.stepHero(1)" title="다음 작품" aria-label="다음 작품">
-          <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </div>
-    </div>
-<a class="hero-now" id="heroNow" href="#"><small>지금 보는 작품</small><strong></strong><span></span></a>
-    <div class="hero-dots" id="heroDots" aria-hidden="true"></div>
+  <a class="sr-only" href="#main">본문으로 건너뛰기</a>
+
+  <section class="hx" id="hero" aria-roledescription="carousel" aria-label="오늘의 미술관 산책">
+    <div id="heroBgs"></div>
+    <div class="cnt"><span aria-live="polite"><b id="heroIdx">01</b> / <span id="heroTotal">05</span></span>
+      <button type="button" id="heroToggle" aria-label="자동 넘김 멈춤"></button></div>
+    <div class="hc" id="heroText"></div>
+    <div class="credit" id="heroCredit"></div>
+    <div class="rail" id="heroRail" role="tablist" aria-label="슬라이드 고르기"></div>
   </section>
 
-  <main class="wrap">
-    <section class="section" id="continueSec" hidden>
-      <div class="section-head"><div><h2>이어서 감상하기</h2></div></div>
-      <a class="continue" id="continueCard" href="#"></a>
-    </section>
+  <main id="main">
+    <div class="wrap">
+      <!-- 지금의 무드: 시간대에 맞춘 테마 + 음악 -->
+      <div class="moodbar" id="moodbar" aria-live="polite"></div>
 
-    <section class="section">
-      <div class="section-head">
-        <div><h2>주제별 액자</h2><p>누르면 바로 액자로 재생됩니다</p></div>
-        <a class="more" href="explore.html?tab=theme">전체 보기 →</a>
-      </div>
-      <div class="row cols-5" id="themeRow"></div>
-    </section>
+      <!-- 오늘의 한 점 + 도슨트 하이라이트 -->
+      <section class="sec" aria-label="오늘의 한 점과 도슨트">
+        <div class="duo">
+          <article class="today" id="today"><div class="ph skeleton" style="min-height:400px"></div><div class="tx"></div></article>
+          <aside class="doc" aria-labelledby="docH">
+            <h3 id="docH">도슨트 하이라이트</h3>
+            <div class="sub"><span id="docSub">음성 해설과 포커스 스크립트가 있는 작품</span><a href="explore.html?tab=docent">모두 →</a></div>
+            <div id="docList"></div>
+          </aside>
+        </div>
+      </section>
 
-    <section class="section">
-      <div class="section-head">
-        <div><h2>미술관 산책</h2><p>각 미술관이 공개한 소장품 기준</p></div>
-        <a class="more" href="explore.html?tab=museum">전체 보기 →</a>
-      </div>
-      <div class="row" id="museumRow" style="grid-auto-columns:minmax(280px,1fr)"></div>
-    </section>
+      <section class="sec" id="museums" aria-labelledby="musH">
+        <div class="sh"><div><div class="ey">Museum</div><h2 id="musH">미술관</h2><p>공개 소장품을 매일 오전 6시에 새로 받아오는 미술관</p></div><div class="r"><a class="more-link" href="explore.html?tab=museum" id="musAll">모두 보기 →</a></div></div>
+        <div class="mus" id="musBig"></div>
+        <div class="subhd"><b>명작 소장처</b><span>대표작으로 만나는 세계의 미술관</span></div>
+        <div class="mus2" id="musSmall"></div>
+      </section>
 
-    <section class="section">
-      <div class="section-head">
-        <div><h2>작가의 방</h2><p>작품이 많은 작가부터</p></div>
-        <a class="more" href="explore.html?tab=artist">전체 보기 →</a>
-      </div>
-      <div class="row cols-6 artists" id="artistRow"></div>
-    </section>
+      <section class="sec" id="artists" aria-labelledby="artH">
+        <div class="sh"><div><div class="ey">Artist</div><h2 id="artH">작가</h2><p>작가 한 명의 방을 통째로 액자에 걸어 보세요</p></div><div class="r"><a class="more-link" href="explore.html?tab=artist" id="artAll">모두 보기 →</a></div></div>
+        <div class="ptabs art-tabs" id="artTabs" role="tablist" aria-label="작가 묶음"></div>
+        <div class="arts" id="artGrid" role="tabpanel"></div>
+      </section>
 
-    <section class="section" id="photoSec" hidden>
-      <div class="section-head">
-        <div><h2>풍경 사진 액자</h2><p>명화와 별도로 모은 고화질 풍경 사진</p></div>
-        <a class="more" href="explore.html?tab=theme">전체 보기 →</a>
-      </div>
-      <div class="row" id="photoRow" style="grid-auto-columns:minmax(260px,1fr)"></div>
-    </section>
-    <section class="section">
-      <div class="section-head"><div><h2>이렇게 감상해요</h2></div></div>
-      <div class="how">
-        <div><b>1. 액자를 켜요</b><p>TV·태블릿·모니터에서 액자를 시작하면 전체화면으로 바뀌고 화면이 꺼지지 않아요.</p></div>
-        <div><b>2. 보는 방식을 골라요</b><p>작품 전체를 보는 ‘전체보기’, 천천히 다가가는 ‘시네마틱’, 화면을 채우는 ‘꽉 채우기’.</p></div>
-        <div><b>3. 도슨트를 들어요</b><p>하단 자막(로어서드)과 함께 음성 해설이 흐르고, 해설이 끝나면 다음 작품으로 넘어가요.</p></div>
-      </div>
-    </section>
+      <section class="sec" id="themes" aria-labelledby="thH">
+        <div class="sh"><div><div class="ey">Theme</div><h2 id="thH">테마</h2><p id="thSub">비슷한 결의 테마끼리 묶었어요</p></div><div class="r"><a class="more-link" href="explore.html?tab=theme">테마 모두 보기 →</a></div></div>
+        <div class="themes" id="themeGrid"></div>
+      </section>
+
+      <section class="sec" id="eras" aria-labelledby="eraH" hidden>
+        <div class="sh"><div><div class="ey">Era</div><h2 id="eraH">시대로 걷기</h2><p>동양과 서양을 한 줄의 시간 위에</p></div><div class="r"><a class="more-link" href="explore.html?tab=era">시대 모두 보기 →</a></div></div>
+        <div class="eras" id="eraRow"></div>
+      </section>
+
+      <section class="sec" id="moods" aria-labelledby="moodH">
+        <div class="sh"><div><div class="ey">Mood &amp; Music</div><h2 id="moodH">무드와 음악</h2><p>그림과 음악을 한 묶음으로, 시간에 맞춰</p></div><div class="r"><a class="more-link" href="settings.html#music">내 음악으로 만들기 →</a></div></div>
+        <div class="moods" id="moodGrid"></div>
+      </section>
+
+      <section class="band" aria-labelledby="bandH">
+        <div class="tx">
+          <div class="ey2">FRAME MODE · 액자모드</div>
+          <h2 id="bandH">TV와 태블릿이<br>오늘 밤의 미술관이 됩니다</h2>
+          <div class="feat">
+            <div>테마 · 미술관 · 작가로 고르기<span>고른 묶음이 그대로 재생목록</span></div>
+            <div>내가 고른 음악<span>도슨트가 나올 땐 음악을 낮춰요</span></div>
+            <div>가로 · 세로 피봇<span>세로 TV, 태블릿 거치대까지</span></div>
+            <div>구간 반복 도슨트<span>포커스 스크립트로 원하는 문장부터</span></div>
+          </div>
+          <a class="btn btn-white btn-lg" href="frame.html"><i class="tri"></i>액자모드 시작하기</a>
+        </div>
+        <a class="pv" id="bandPv" href="frame.html?list=theme%3Anight&amp;start=art_starry_night&amp;go=1" aria-label="별이 빛나는 밤 액자로 보기">
+          <div class="amb" style="background-image:url('https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_starry_night.webp')"></div>
+          <img src="https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_starry_night.webp" alt="" loading="lazy" decoding="async">
+          <div class="lt"><b>별이 빛나는 밤</b>빈센트 반 고흐 · 1889<div class="pg"><i class="on" style="width:9%"></i><i class="on" style="width:22%"></i><i style="width:18%"></i><i style="width:51%"></i></div></div>
+        </a>
+      </section>
+    </div>
   </main>
 
   <script src="assets/app/core.js"></script>
   <script>
-  (async function () {
-    const { icon, esc, img, fmt } = LA;
+  (function () {
+    "use strict";
+    const { esc, fmt, img, fattr, frameUrl, workUrl, collectionUrl, icon } = LA;
     LA.header("home", { overlay: true });
-    document.querySelectorAll("[data-i]").forEach((s) => (s.outerHTML = icon(s.dataset.i)));
-
-    // 계절 추천 주제
-    const m = new Date().getMonth() + 1;
-    const seasonal = m === 12 ? ["christmas", "winter", "night"] : m <= 2 ? ["winter", "night"] : m <= 5 ? ["spring", "flowers"] : m <= 8 ? ["summer", "sea"] : ["autumn", "landscape"];
-    const rank = (id) => { const i = seasonal.indexOf(id); return i < 0 ? 99 : i; };
-
-    // Fisher-Yates Array Shuffle
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-
-    // Interactive Constellation Background on Hero Canvas
-    function initHeroCanvas() {
-      const cv = document.getElementById("heroCanvas");
-      if (!cv) return;
-      const ctx = cv.getContext("2d");
-      let w = cv.width = cv.parentElement.offsetWidth;
-      let h = cv.height = cv.parentElement.offsetHeight;
-      window.addEventListener("resize", () => {
-        w = cv.width = cv.parentElement.offsetWidth;
-        h = cv.height = cv.parentElement.offsetHeight;
-      });
-      const pts = Array.from({ length: 42 }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-        r: Math.random() * 2 + 1
-      }));
-      let mouse = { x: -1000, y: -1000, radius: 140 };
-      cv.parentElement.addEventListener("mousemove", (e) => {
-        const r = cv.getBoundingClientRect();
-        mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-      });
-      cv.parentElement.addEventListener("mouseleave", () => { mouse.x = -1000; mouse.y = -1000; });
-      function step() {
-        ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < pts.length; i++) {
-          const p = pts[i];
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0 || p.x > w) p.vx *= -1;
-          if (p.y < 0 || p.y > h) p.vy *= -1;
-          const dx = mouse.x - p.x, dy = mouse.y - p.y;
-          const d = Math.sqrt(dx*dx + dy*dy);
-          if (d < mouse.radius) {
-            const f = (mouse.radius - d) / mouse.radius;
-            p.x += (dx / d) * f * 1.5; p.y += (dy / d) * f * 1.5;
-          }
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(147, 197, 253, 0.65)";
-          ctx.fill();
-          for (let j = i + 1; j < pts.length; j++) {
-            const p2 = pts[j];
-            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-            if (dist < 110) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = `rgba(147, 197, 253, ${(1 - dist/110) * 0.22})`;
-              ctx.lineWidth = 0.8;
-              ctx.stroke();
-            }
-          }
-        }
-        requestAnimationFrame(step);
-      }
-      step();
-    }
-    initHeroCanvas();
-
-    // 히어로: 접속할 때마다 다양한 명작을 랜덤하게 셔플하여 순환
-    LA.list("special:highlights").then((hl) => {
-      // 한국어 도슨트 해설이 있는 260여 점의 명작 원장 중 무작위 셔플
-      // 이용조건이 확인된 작품을 먼저 (u=1 은 이용조건 확인 중인 외부 갤러리 자료), 모자라면 나머지로 채움
-      const okItems = hl.items.filter((x) => x.s && !x.u);
-      const eligible = okItems.length >= 12 ? okItems : okItems.concat(hl.items.filter((x) => x.s && x.u));
-      let items = shuffle(eligible).slice(0, 12);
-      const box = document.getElementById("heroSlides");
-      let k = 0;
-      let slideTimer = null;
-
-      function renderSlides() {
-        box.innerHTML = items.map((x, i) => `<div class="hero-slide${i === k ? " on" : ""}">${img(x.im, x.t + " — " + x.a, "", LA.fattr(x) + ' data-ax="0.66" ' + (i === k ? 'fetchpriority="high" ' : "") + 'onload="LA.focus(this)"')}</div>`).join("");
-        document.getElementById("heroDots").innerHTML = items.map((_, i) => `<i class="${i === k ? "on" : ""}"></i>`).join("");
-        paint();
-      }
-
-      const now = document.getElementById("heroNow");
-      const paint = () => {
-        const x = items[k];
-        if (!x) return;
-        now.querySelector("strong").textContent = x.t;
-        now.querySelector("span").textContent = [x.a, x.y].filter(Boolean).join(", ");
-        now.href = LA.workUrl(x.i, "special:highlights");
-        document.getElementById("ctaFrame").href = LA.frameUrl({ list: "special:highlights", start: x.i });
-        document.getElementById("ctaDocent").href = LA.frameUrl({ list: "special:highlights", start: x.i, docent: true });
-      };
-
-      function goTo(nextIndex) {
-        const s = box.children, d = document.getElementById("heroDots").children;
-        if (s[k]) s[k].classList.remove("on");
-        if (d[k]) d[k].classList.remove("on");
-        k = (nextIndex + items.length) % items.length;
-        if (s[k]) s[k].classList.add("on");
-        if (d[k]) d[k].classList.add("on");
-        paint();
-      }
-
-      function resetInterval() {
-        if (slideTimer) clearInterval(slideTimer);
-        slideTimer = setInterval(() => goTo(k + 1), 7000);
-      }
-
-      window.stepHero = (dir) => {
-        goTo(k + dir);
-        resetInterval();
-      };
-
-      window.shuffleHeroArtwork = () => {
-        items = shuffle(eligible).slice(0, 12);
-        k = 0;
-        renderSlides();
-        resetInterval();
-      };
-
-      renderSlides();
-      resetInterval();
-    });
-
-    // 이어서 감상하기
-    const last = LA.store.get("lastWork");
-    if (last && last.id) {
-      document.getElementById("continueSec").hidden = false;
-      const c = document.getElementById("continueCard");
-      c.href = LA.frameUrl({ list: last.list, start: last.id });
-      c.innerHTML = `${img(last.th, "")}<div><strong>${esc(last.t)}</strong><span class="muted">${esc(last.a)}</span></div>${icon("play")}`;
-    }
-
-    const f = await LA.facets();
-    // 명화 주제와 풍경 사진은 따로 (홈은 명화 중심, 사진은 아래 별도 줄)
-    const themes = f.themes.filter((t) => t.group !== "photo").sort((a, b) => rank(a.id) - rank(b.id));
-    const photoThemes = f.themes.filter((t) => t.group === "photo");
-    const photoSec = document.getElementById("photoSec");
-    if (photoThemes.length && photoSec) {
-      photoSec.hidden = false;
-      document.getElementById("photoRow").innerHTML = photoThemes.map((t) => `
-      <a class="card landscape" href="${LA.frameUrl({ list: "theme:" + t.id })}" aria-label="${esc(t.name)} 사진 액자 재생">
-        ${img(t.thumb, "", "media")}<div class="scrim"></div>
-        <span class="play">${icon("play")}</span>
-        <div class="label"><strong>${esc(t.name)}</strong><span>${fmt(t.count)}장</span></div>
-      </a>`).join("");
-    }
-    document.getElementById("themeRow").innerHTML = themes.map((t) => `
-      <a class="card" href="${LA.frameUrl({ list: "theme:" + t.id })}" aria-label="${esc(t.name)} 액자 재생">
-        ${img(t.thumb, "", "media")}<div class="scrim"></div>
-        <span class="play">${icon("play")}</span>
-        <div class="label"><strong>${esc(t.name)}</strong><span>${esc(t.desc)} · ${fmt(t.count)}${t.group === "photo" ? "장" : "점"}</span></div>
-      </a>`).join("");
-    // 작품이 충분한 미술관만 따로 세우고, 소장 작품이 적은 곳은 '큐레이션 명작' 한 장으로 묶는다
-    const mp = (f.collections || []).find((c) => c.id === "special:masterpieces");
-    document.getElementById("museumRow").innerHTML = f.museums.filter((x) => !x.minor && x.count >= 50).map((x) => `
-      <a class="card landscape museum-card" href="${LA.collectionUrl("museum", x.id)}">
-        ${img(x.cover, "", "media")}<div class="scrim"></div>
-        <div class="label"><strong>${esc(x.name)}</strong><span>${esc(x.city)}${x.city ? " · " : ""}${fmt(x.count)}점</span></div>
-      </a>`).join("") + (mp && mp.count ? `
-      <a class="card landscape museum-card" href="${LA.collectionUrl("special", "masterpieces")}">
-        ${img(mp.cover || mp.thumb, "", "media")}<div class="scrim"></div>
-        <div class="label"><strong>${esc(mp.name)}</strong><span>루브르·프라도·MoMA 등 · ${fmt(mp.count)}점</span></div>
-      </a>` : "");
-    document.getElementById("artistRow").innerHTML = f.artists.slice(0, 18).map((a) => `
-      <a class="artist-card" href="${LA.collectionUrl("artist", a.id)}">
-        <div class="ph">${img(a.avatar || a.thumb, "")}</div>
-        <strong>${esc(a.name)}</strong><span>${fmt(a.count)}점</span>
-      </a>`).join("");
-
     LA.footer();
     LA.registerSW();
+
+    const C = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
+    // ---------------------------------------------------------- 히어로: 미술관 건물과 명작 (사진 출처는 화면에 표시)
+    const HERO = [
+      { kind: "미술관 산책", place: "프랑스 파리 · 루브르 박물관", title: "루브르의 밤,<br>모나리자를 거실에",
+        desc: "박물관이 문을 닫은 시간. 모나리자와 루브르의 명작을 음성 도슨트와 함께 액자로 감상하세요.",
+        img: C + "2/28/Cour_Napol%C3%A9on_at_night_-_Louvre.jpg/1920px-Cour_Napol%C3%A9on_at_night_-_Louvre.jpg", pos: "50% 62%",
+        credit: "사진 Benh LIEU SONG · CC BY 2.5", creditUrl: "https://commons.wikimedia.org/wiki/File:Cour_Napol%C3%A9on_at_night_-_Louvre.jpg",
+        frame: { list: "museum:louvre", start: "art_mona_lisa" }, more: ["미술관 둘러보기", "explore.html?tab=museum"], rail: ["루브르 박물관", "미술관"] },
+      { kind: "오늘의 명작", place: "시카고 미술관 · 1884–86", title: "그랑드 자트 섬의<br>일요일 오후",
+        desc: "수십만 개의 점으로 그린 센 강의 오후. 조르주 쇠라의 대표작을 가까이에서, 천천히.",
+        img: C + "7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/1920px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg", pos: "50% 55%",
+        credit: "조르주 쇠라 · 퍼블릭 도메인", creditUrl: "https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg",
+        frame: { list: "artist:a-georges-seurat", start: "art_seurat_grande_jatte" }, more: ["작품 이야기", workUrl("art_seurat_grande_jatte")], rail: ["그랑드 자트 섬", "작품 · 쇠라"] },
+      { kind: "미술관 산책", place: "미국 뉴욕 · 메트로폴리탄 미술관", title: "메트로폴리탄의<br>공개 소장품을 매일",
+        desc: "CC0로 공개된 메트의 명화가 매일 아침 새로 들어옵니다. 오늘 들어온 작품부터 액자로 걸어 보세요.",
+        img: C + "3/30/Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg/1920px-Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg", pos: "50% 50%",
+        credit: "사진 Hugo Schneider · CC BY-SA 2.0", creditUrl: "https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art_(The_Met)_-_Central_Park,_NYC.jpg",
+        frame: { list: "museum:met" }, more: ["소장품 보기", collectionUrl("museum", "met")], rail: ["메트로폴리탄", "미술관"] },
+      { kind: "한국의 미", place: "겸재 정선 · 1751 · 국보", title: "비 갠 인왕산,<br>인왕제색도",
+        desc: "장맛비가 그친 뒤 물기를 머금은 바위산. 조선 진경산수의 정점을 한국의 미 테마와 함께.",
+        img: C + "a/a7/Inwangjesaekdo.jpg/1920px-Inwangjesaekdo.jpg", pos: "50% 45%",
+        credit: "정선 · 퍼블릭 도메인", creditUrl: "https://commons.wikimedia.org/wiki/File:Inwangjesaekdo.jpg",
+        frame: { list: "theme:korean", start: "asian_jeongseon_inwang" }, more: ["한국의 미 테마", collectionUrl("theme", "korean")], rail: ["인왕제색도", "작품 · 정선"] },
+      { kind: "바다와 물", place: "가쓰시카 호쿠사이 · 1831년경", title: "가나가와 해변의<br>높은 파도 아래",
+        desc: "후지산을 삼킬 듯한 파도. 바다와 물을 그린 명화를 쇼팽의 녹턴과 함께 걸어 보세요.",
+        img: C + "a/a5/Tsunami_by_hokusai_19th_century.jpg/1920px-Tsunami_by_hokusai_19th_century.jpg", pos: "50% 40%",
+        credit: "가쓰시카 호쿠사이 · 퍼블릭 도메인", creditUrl: "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg",
+        frame: { list: "theme:sea", start: "asian_hokusai_great_wave", music: "chopin_nocturne" }, more: ["바다와 물 테마", collectionUrl("theme", "sea")], rail: ["높은 파도 아래", "작품 · 호쿠사이"] },
+    ];
+    const hero = document.getElementById("hero"), bgs = document.getElementById("heroBgs"), rail = document.getElementById("heroRail");
+    const DUR = 8000;
+    let cur = -1, timer = 0, t0 = 0, paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    bgs.innerHTML = HERO.map((h, i) => `<div class="sl-bg" data-i="${i}"><img ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" src="${esc(h.img)}" alt="" style="object-position:${h.pos}" referrerpolicy="no-referrer"></div>`).join("");
+    rail.innerHTML = HERO.map((h, i) => `<button type="button" role="tab" data-i="${i}" aria-label="${i + 1}번째: ${esc(h.rail[0])}"><div class="im"><img src="${esc(h.img.replace("/1920px-", "/330px-"))}" alt="" loading="lazy" style="object-position:${h.pos}" referrerpolicy="no-referrer"></div><div class="bar"><i></i></div><span class="lb">${esc(h.rail[0])}<small>${esc(h.rail[1])}</small></span></button>`).join("");
+    document.getElementById("heroTotal").textContent = String(HERO.length).padStart(2, "0");
+    function go(i) {
+      i = (i + HERO.length) % HERO.length;
+      if (i === cur) return;
+      const h = HERO[i], first = cur < 0;
+      cur = i;
+      bgs.querySelectorAll(".sl-bg").forEach((el) => el.classList.toggle("on", +el.dataset.i === i));
+      rail.querySelectorAll("button").forEach((b) => { b.setAttribute("aria-current", +b.dataset.i === i ? "true" : "false"); b.setAttribute("aria-selected", +b.dataset.i === i); b.querySelector(".bar i").style.width = "0"; });
+      document.getElementById("heroIdx").textContent = String(i + 1).padStart(2, "0");
+      const render = () => {
+        document.getElementById("heroText").innerHTML = `
+          <div class="k"><b>${esc(h.kind)}</b>${esc(h.place)}</div>
+          <h1>${h.title}</h1>
+          <p>${esc(h.desc)}</p>
+          <div class="cta"><a class="btn btn-white" href="${esc(frameUrl(Object.assign({ go: 1 }, h.frame)))}"><i class="tri"></i>액자로 보기</a><a class="btn btn-glass" href="${esc(h.more[1])}">${esc(h.more[0])}</a></div>`;
+        document.getElementById("heroCredit").innerHTML = `<a href="${esc(h.creditUrl)}" rel="noopener" target="_blank">${esc(h.credit)}</a>`;
+        hero.classList.remove("switching");
+      };
+      if (first) render(); else { hero.classList.add("switching"); setTimeout(render, 280); }
+      t0 = performance.now();
+    }
+    function tick(now) {
+      if (!paused && cur >= 0) {
+        const p = Math.min(1, (now - t0) / DUR);
+        const b = rail.querySelector(`button[data-i="${cur}"] .bar i`);
+        if (b) b.style.width = (p * 100).toFixed(1) + "%";
+        if (p >= 1) go(cur + 1);
+      }
+      timer = requestAnimationFrame(tick);
+    }
+    const tgl = document.getElementById("heroToggle");
+    const setPaused = (v) => { paused = v; tgl.innerHTML = icon(v ? "play" : "pause"); tgl.setAttribute("aria-label", v ? "자동 넘김 시작" : "자동 넘김 멈춤"); if (!v) t0 = performance.now(); };
+    tgl.addEventListener("click", () => setPaused(!paused));
+    rail.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { go(+b.dataset.i); } });
+    hero.addEventListener("focusin", () => setPaused(true));
+    let sx = null;
+    hero.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener("touchend", (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) t0 = performance.now(); });
+    setPaused(paused); go(0); timer = requestAnimationFrame(tick);
+
+    // ---------------------------------------------------------- 공통 조각
+    const ph = (it, cls, extra) => img(it.im || it.th || it.cover || it.thumb, "", cls || "", (it.f ? fattr(it) + ' onload="LA.focus(this)"' : "") + (extra || ""));
+    const thumb = (it) => img(it.th || it.thumb || it.im, "", "", it.f ? fattr(it) + ' onload="LA.focus(this)"' : "");
+    const pb = (sm) => `<span class="pb${sm ? " sm" : ""}" aria-hidden="true"><i class="tri"></i></span>`;
+    const fu = (o) => esc(frameUrl(Object.assign({ go: 1 }, o)));
+
+    Promise.all([LA.facets(), LA.stats(), LA.list("special:docent").catch(() => null), LA.get("eras.json").catch(() => null)]).then(([F, ST, DOC, ERAS]) => {
+      const themeById = Object.fromEntries(F.themes.map((t) => [t.id, t]));
+      const artistById = Object.fromEntries(F.artists.map((a) => [a.id, a]));
+
+      // ---------- 지금의 무드
+      const moodBar = (m) => {
+        const t = themeById[m.list.split(":")[1]] || {};
+        const now = new Date(); const tm = now.toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit" });
+        document.getElementById("moodbar").innerHTML = `
+          <a class="th" href="${fu({ list: m.list, music: m.music, start: m.start })}" aria-hidden="true" tabindex="-1">${img(m.cover || t.thumb || t.cover, "", "")}</a>
+          <div><div class="k"><i></i>${esc(tm)} · 지금의 무드</div><h3>${esc(m.name)}</h3><div class="m">${esc(t.name || "")} ${fmt(t.count)}점 · <b>♪ ${esc(LA.musicShort(m.music))}</b></div></div>
+          <div class="others"><em>다른 무드</em>${LA.MOODS.filter((x) => x.id !== m.id).map((x) => `<button type="button" data-m="${x.id}">${esc(x.name)}</button>`).join("")}</div>
+          <a class="btn btn-teal go" href="${fu({ list: m.list, music: m.music, start: m.start })}"><i class="tri"></i>이 무드로 액자 시작</a>`;
+      };
+      moodBar(LA.moodNow());
+      document.getElementById("moodbar").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (b) moodBar(LA.MOODS.find((x) => x.id === b.dataset.m)); });
+
+      // ---------- 오늘의 한 점 (도슨트가 있는 작품 중 날짜로 고정 선택) + 도슨트 하이라이트
+      const docItems = (DOC && DOC.items) || [];
+      const todayPool = docItems.filter((x) => x.im && x.s);
+      const T = LA.dayPick(todayPool, "today");
+      if (T) {
+        const d = new Date();
+        const el = document.getElementById("today");
+        el.innerHTML = `<a class="ph" href="${fu({ list: "special:docent", start: T.i, docent: 1 })}" aria-label="${esc(T.t)} 액자로 보기">${ph(T, "", ' loading="eager"')}${pb()}</a>
+          <div class="tx"><div class="ey2">오늘의 한 점 · ${d.getMonth() + 1}월 ${d.getDate()}일</div>
+            <h3>${esc(T.t)}</h3><div class="by">${esc(T.a || "")}<span>${esc(T.y || "")}</span></div>
+            <p class="q" id="todayQ"></p>
+            <div class="act"><a class="btn btn-dark" href="${fu({ list: "special:docent", start: T.i })}"><i class="tri"></i>액자로 걸기</a><a class="btn btn-line" href="${fu({ list: "special:docent", start: T.i, docent: 1 })}">${icon("headphones")}도슨트 듣기</a><a class="btn btn-line" href="${esc(workUrl(T.i, "home"))}">작품 이야기</a></div></div>`;
+        LA.work(T.i).then((w) => {
+          const q = w && (w.caption || (w.body && w.body[0] && w.body[0].p) || "");
+          document.getElementById("todayQ").textContent = String(q || "").split("\n")[0];
+        }).catch(() => {});
+      }
+      const docShow = docItems.filter((x) => x.i !== (T && T.i)).sort((a, b) => (b.d ? 1 : 0) - (a.d ? 1 : 0)).slice(0, 5);
+      document.getElementById("docSub").textContent = DOC && DOC.meta && DOC.meta.with_audio ? `음성 해설 ${fmt(DOC.meta.with_audio)}점 · 포커스 스크립트 ${fmt(docItems.length)}점` : "음성 해설과 포커스 스크립트가 있는 작품";
+      document.getElementById("docList").innerHTML = docShow.map((x) => `<a class="dr" href="${fu({ list: "special:docent", start: x.i, docent: 1 })}">
+          <span class="th">${thumb(x)}</span><span class="nm"><b>${esc(x.t)}</b><span>${esc(x.a || "")}</span></span>
+          <span class="du" title="${x.d ? "음성 해설 길이" : "예상 낭독 시간"}">${x.d ? LA.fmtDur(x.d) : x.e ? "약 " + LA.fmtDur(x.e) : ""}</span><span class="pp" aria-hidden="true"><i class="tri"></i></span></a>`).join("");
+
+      // ---------- 미술관
+      const lc = (ST.last_collect && ST.last_collect.sources) || {};
+      const big = F.museums.filter((m) => ["met", "cma", "aic"].includes(m.id)).sort((a, b) => ["met", "cma", "aic"].indexOf(a.id) - ["met", "cma", "aic"].indexOf(b.id));
+      document.getElementById("musAll").textContent = `${fmt(F.museums.length)}곳 모두 보기 →`;
+      document.getElementById("musBig").innerHTML = big.map((m) => {
+        const n = lc[m.id] && lc[m.id].status === "success" ? lc[m.id].new || 0 : 0;
+        return `<a class="mu" href="${fu({ list: "museum:" + m.id })}">
+          <div class="ph">${img(m.cover || m.thumb, "", "")}${n ? `<span class="tg badge ok">오늘 ${fmt(n)}점 추가</span>` : ""}${pb()}</div>
+          <div class="bd"><div><h3>${esc(m.name.replace(/\s*\(.*\)$/, ""))}</h3><div class="ci">${esc(m.city || "")}</div></div><div class="ct"><b>${fmt(m.count)}</b><span>작품</span></div></div></a>`;
+      }).join("");
+      const smallIds = ["louvre", "moma", "prado", "uffizi", "nmk"];
+      const small = smallIds.map((id) => F.museums.find((m) => m.id === id)).filter(Boolean);
+      Promise.all(small.map((m) => LA.list("museum:" + m.id).catch(() => null))).then((ls) => {
+        document.getElementById("musSmall").innerHTML = small.map((m, i) => {
+          const pref = { louvre: "art_mona_lisa", moma: "art_starry_night", nmk: "asian_shin_yunbok_beauty" }[m.id];
+          const items = ((ls[i] && ls[i].items) || []).slice().sort((a, b) => (b.i === pref) - (a.i === pref));
+          const top = items[0];
+          return `<a class="m2" href="${fu({ list: "museum:" + m.id, start: items[0] && items[0].i })}"><div class="ph">${top ? ph(top) : img(m.cover || m.thumb, "", "")}${pb(1)}</div>
+            <h4>${esc(m.name.replace(/\s*\(.*\)$/, "").replace(/^(파리|마드리드|피렌체|빈|오슬로) /, ""))}</h4><p>${esc(items.slice(0, 2).map((x) => x.t.replace(/\s*\(.*\)$/, "")).join(", ") || m.city || "")}</p></a>`;
+        }).join("");
+      });
+
+      // ---------- 작가 (작품 많은 작가 + 사조별)
+      const movOf = (id) => (LA.MOVEMENTS.find((mv) => mv.ids.includes(id)) || {}).name;
+      const tabs = [{ id: "top", name: "작품 많은 작가", ids: F.artists.slice(0, 6).map((a) => a.id) }].concat(LA.MOVEMENTS);
+      document.getElementById("artAll").textContent = `${fmt(F.artists.length)}명 모두 보기 →`;
+      const artTabs = document.getElementById("artTabs");
+      artTabs.innerHTML = tabs.map((t, i) => `<button type="button" role="tab" data-t="${t.id}" aria-selected="${i === 0}">${esc(t.name)}</button>`).join("");
+      const showArt = (tid) => {
+        const t = tabs.find((x) => x.id === tid);
+        artTabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === tid));
+        const as = t.ids.map((id) => artistById[id]).filter(Boolean).slice(0, 6);
+        document.getElementById("artGrid").innerHTML = as.map((a) => `<a class="ar" href="${fu({ list: "artist:" + a.id })}">
+          <div class="ph">${img(a.thumb || a.avatar, "", "")}${pb(1)}</div>
+          <div class="av">${img(a.avatar || a.thumb, "", "")}</div>
+          <h4>${esc(a.name)}</h4><p>${esc(movOf(a.id) || (a.life || "").replace("활동기 ", ""))} · ${fmt(a.count)}점</p></a>`).join("");
+      };
+      artTabs.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) showArt(b.dataset.t); });
+      showArt("top");
+
+      // ---------- 테마 4묶음
+      const grp = (g) => F.themes.filter((t) => t.group === g || (g === "culture" && t.group === "mood"));
+      const season = LA.seasonNow();
+      const GROUPS = [
+        { g: "season", feat: season, lab: "지금 이 계절" },
+        { g: "subject", feat: "portrait", lab: "사람의 얼굴과 내면" },
+        { g: "culture", feat: "korean", lab: "조선과 근현대" },
+        { g: "photo", feat: "p-space", lab: "허블 · 웹 망원경" },
+      ];
+      document.getElementById("thSub").textContent = `비슷한 결의 테마끼리 묶었어요 · ${fmt(F.themes.length)}개 테마`;
+      document.getElementById("themeGrid").innerHTML = GROUPS.map((G) => {
+        const ts = grp(G.g); const f = themeById[G.feat] || ts[0]; if (!f) return "";
+        const rest = ts.filter((t) => t.id !== f.id).sort((a, b) => b.count - a.count).slice(0, 3);
+        return `<div class="tg4"><a class="big" href="${fu({ list: "theme:" + f.id })}">${img(f.cover || f.thumb, "", "")}<div class="lab"><span>${esc(G.lab)}</span><b>${esc(f.name)}</b></div>${pb()}</a>
+          <div class="gh">${esc(LA.THEME_GROUPS[G.g])}<span>${ts.length}개</span></div>
+          <ul>${rest.map((t) => `<li><a href="${fu({ list: "theme:" + t.id })}">${esc(t.name)}<span>${fmt(t.count)}</span></a></li>`).join("")}</ul></div>`;
+      }).join("");
+
+      // ---------- 시대
+      const eras = ERAS && ERAS.eras;
+      if (eras && eras.length) {
+        document.getElementById("eras").hidden = false;
+        document.getElementById("eraRow").innerHTML = eras.map((e) => `<a class="era${e.scope === "korean" ? " kr" : ""}" href="${fu({ list: "era:" + e.id })}">
+          <div class="ph">${e.cover || e.thumb ? img(e.thumb || e.cover, "", "", e.f ? `data-f="${e.f.join(",")}" onload="LA.focus(this)"` : "") : ""}${pb(1)}</div>
+          <div class="yr">${e.from} — ${e.to}</div><h4>${esc(e.name)} <small class="tnum">${fmt(e.count)}</small></h4><p>${esc((e.artists || []).slice(0, 2).map((n) => n.split(" ").slice(-1)[0]).join(", "))}</p></a>`).join("");
+      }
+
+      // ---------- 무드와 음악
+      const nowId = LA.moodNow().id;
+      document.getElementById("moodGrid").innerHTML = LA.MOODS.map((m) => {
+        const t = themeById[m.list.split(":")[1]] || {};
+        return `<a class="mood" href="${fu({ list: m.list, music: m.music, start: m.start })}">${img(m.cover || t.cover || t.thumb, "", "")}${m.id === nowId ? '<span class="badge ok">지금</span>' : ""}${pb()}
+          <div class="t"><div class="tm">${esc(m.time)} · ${esc(t.name || "")} ${fmt(t.count)}점</div><h3>${esc(m.name)}</h3><div class="mu2">♪ ${esc(LA.musicShort(m.music))}</div></div></a>`;
+      }).join("");
+    }).catch((e) => { console.warn("홈 데이터", e); });
   })();
   </script>
 </body>
