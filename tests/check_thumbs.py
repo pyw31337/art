@@ -30,6 +30,8 @@ def cards():
     for t in f.get("themes") or []:
         yield "테마", t, NEED
     for m in f.get("museums") or []:
+        if m.get("minor"):
+            continue  # 소장품이 적은 곳은 카드가 아니라 이름 칩으로만 보인다 (썸네일 없음)
         yield "미술관", m, NEED_LG
     for c in f.get("collections") or []:
         yield "컬렉션", c, NEED
