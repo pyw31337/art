@@ -44,7 +44,7 @@
 작품 (work.html?id=…&from=<listRef>)                          ← 해설 · 도슨트 듣기 · 출처
 ```
 
-구 주소(`artwork.html`, `themes.html`, `museum.html`, `artist.html`, `timeline.html`, `medium.html`, `dimensions.html`)는 새 주소로 자동 이동한다. 공개 저장소에 비밀번호가 노출돼 있던 `admin.html` 은 삭제했다.
+구 주소(`artwork.html`, `themes.html`, `museum.html`, `artist.html`, `timeline.html`, `medium.html`, `dimensions.html`)는 새 주소로 자동 이동한다. 공개 저장소에 비밀번호가 노출돼 있던 관리자 화면(`admin.html`, `admin/index.html`)은 2026-12-02 에 모두 삭제했다 (예전 기본 비밀번호는 git 기록에 남아 있으므로 다른 곳에서도 쓰지 않는다). 수집·빌드 상태는 공개해도 되는 실측값만 읽기 전용으로 보여준다.
 
 ## 3. 데이터 설계
 

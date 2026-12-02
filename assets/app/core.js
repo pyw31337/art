@@ -405,7 +405,7 @@
   async function footer() {
     const f = document.createElement("footer");
     f.className = "la-footer";
-    f.innerHTML = '<div class="wrap"><p>이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 루브르·우피치·프라도 각 미술관 공식 오픈 아카이브. 작품별 출처와 이용조건은 상세 화면에 표시합니다.</p><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:8px;"><p style="margin:0;">© Let\'s Art · 렛츠 패밀리 에코시스템</p><a href="' + BASE + 'admin/index.html" style="font-size:12px; color:rgba(255,255,255,0.4); text-decoration:none; padding:3px 8px; border-radius:4px; border:1px solid rgba(255,255,255,0.1); transition:all 0.2s ease;" onmouseover="this.style.color=\'#93b4ff\';this.style.borderColor=\'#93b4ff\'" onmouseout="this.style.color=\'rgba(255,255,255,0.4)\';this.style.borderColor=\'rgba(255,255,255,0.1)\'">시스템 관제</a></div></div>';
+    f.innerHTML = '<div class="wrap"><p>이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 루브르·우피치·프라도 각 미술관 공식 오픈 아카이브. 작품별 출처와 이용조건은 상세 화면에 표시합니다.</p><p style="margin-top:8px;">© Let\'s Art · 렛츠 패밀리 에코시스템</p></div>';
     document.body.appendChild(f);
   }
 
