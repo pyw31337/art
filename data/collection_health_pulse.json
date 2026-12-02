@@ -1,29 +1,29 @@
 {
   "version": "4.0.0",
-  "last_monitored_at": "2026-12-02T17:23:59+00:00",
-  "collector_sources_attempted": 7,
-  "collector_sources_succeeded": 6,
-  "pipeline_health_score": 85.7,
-  "last_run_new_works": 750,
-  "total_artworks_indexed": 59107,
+  "last_monitored_at": "2026-12-02T19:06:50+00:00",
+  "collector_sources_attempted": 3,
+  "collector_sources_succeeded": 2,
+  "pipeline_health_score": 66.7,
+  "last_run_new_works": 200,
+  "total_artworks_indexed": 59225,
   "by_source": {
     "eco": 7865,
     "curated": 34,
-    "cma": 4632,
+    "cma": 4650,
     "aic": 2178,
     "met": 10488,
     "wd": 24438,
     "nga": 5422,
     "eu": 1650,
     "si": 1650,
-    "emu": 750
+    "emu": 850
   },
   "by_rights": {
     "unverified": 7865,
     "curated": 34,
-    "cc0": 22682,
+    "cc0": 22700,
     "pd": 26440,
     "open": 1336,
-    "kogl": 750
+    "kogl": 850
   }
 }

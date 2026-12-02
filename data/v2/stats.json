@@ -1,23 +1,23 @@
 {
-  "built_at": "2026-12-02T17:23:59+00:00",
-  "works": 59107,
-  "photos": 24776,
+  "built_at": "2026-12-02T19:06:50+00:00",
+  "works": 59225,
+  "photos": 24949,
   "photos_by_source": {
-    "commons": 17753,
+    "commons": 17926,
     "nasa": 2101,
     "unsplash": 4606,
     "nps": 316
   },
   "photos_by_tier": {
-    "0": 8349,
+    "0": 8403,
     "1": 2323,
-    "2": 13320,
-    "3": 784
+    "2": 13428,
+    "3": 795
   },
-  "with_korean_docent": 982,
-  "with_wikipedia": 694,
-  "with_voice_audio": 24,
-  "with_videos": 14859,
+  "with_korean_docent": 1330,
+  "with_wikipedia": 1011,
+  "with_voice_audio": 27,
+  "with_videos": 14708,
   "images_on_r2": 0,
   "museums": 134,
   "artists": 4276,
@@ -25,83 +25,63 @@
   "by_genre": {
     "modern": 11078,
     "print": 2540,
-    "painting": 35038,
-    "object": 5680,
+    "painting": 35056,
+    "object": 5780,
     "sculpture": 1166,
     "photo_art": 3605,
-    "photo": 24600,
-    "contemporary": 176
+    "photo": 24734,
+    "contemporary": 215
   },
   "museums_50plus": 92,
   "topics": 119,
   "by_source": {
     "eco": 7865,
     "curated": 34,
-    "cma": 4632,
+    "cma": 4650,
     "aic": 2178,
     "met": 10488,
     "wd": 24438,
     "nga": 5422,
     "eu": 1650,
     "si": 1650,
-    "emu": 750
+    "emu": 850
   },
   "by_rights": {
     "unverified": 7865,
     "curated": 34,
-    "cc0": 22682,
+    "cc0": 22700,
     "pd": 26440,
     "open": 1336,
-    "kogl": 750
+    "kogl": 850
   },
-  "highlights": 709,
+  "highlights": 821,
   "highlights_unverified": 409,
-  "objects": 6846,
+  "objects": 6946,
   "major_museums": 92,
   "palettes": 7632,
   "excluded_unverified": false,
   "last_collect": {
-    "node": "ci",
-    "started_at": "2026-12-02T16:39:03+00:00",
+    "node": "home-imac",
+    "started_at": "2026-12-02T17:25:50+00:00",
     "sources": {
       "aic": {
         "status": "success",
-        "new": 150,
-        "seconds": 7.7
+        "new": 100,
+        "seconds": 4.2
       },
       "cma": {
         "status": "success",
-        "new": 150,
-        "seconds": 19.4
+        "new": 100,
+        "seconds": 4.6
       },
       "met": {
         "status": "failed",
         "new": 0,
-        "error": "GET 실패: https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=snowy&tags=true&hasImages=true&isPublicDomain=true&l (HTTP Error 403: Forbidden)"
-      },
-      "nga": {
-        "status": "success",
-        "new": 0,
-        "seconds": 0.0
-      },
-      "wd": {
-        "status": "success",
-        "new": 150,
-        "seconds": 563.1
-      },
-      "si": {
-        "status": "success",
-        "new": 150,
-        "seconds": 3.8
-      },
-      "eu": {
-        "status": "success",
-        "new": 150,
-        "seconds": 5.0
+        "error": "GET 실패: https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=%2A&hasImages=true&isPublicDomain=true&medium=Painti (HTTP Error 403: Forbidden)"
       }
     },
-    "finished_at": "2026-12-02T16:49:40+00:00",
-    "total_new": 750,
-    "catalog_total": 50933
+    "finished_at": "2026-12-02T17:27:04+00:00",
+    "total_new": 200,
+    "catalog_total": 50383
   }
 }
