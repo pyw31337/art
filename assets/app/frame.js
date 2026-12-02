@@ -10,18 +10,25 @@
   });
 
   // ------------------------------------------------------------ 상태
-  const DEFAULTS = { mode: "fit", interval: 30, lower: "auto", docent: false, rate: 0.9, shuffle: false, clock: false };
-  const S = Object.assign({}, DEFAULTS, store.get("frame", {}));
+  // 기본 전환 간격 3분 (벽에 걸어 두는 액자 기준 · 삼성 무료 스트림은 작품당 5분)
+  const DEFAULTS = { mode: "fit", interval: 180, lower: "auto", docent: false, rate: 0.9, shuffle: false, clock: false,
+                     caption: "classic", mat: "off", bigText: false, night: false, autostart: false };
+  const saved = store.get("frame", {});
+  // 예전 기본값(30초)을 그대로 쓰던 설정은 새 기본값(3분)으로 한 번 옮긴다 (직접 고른 다른 값은 유지)
+  if (!saved.v && saved.interval === 30) delete saved.interval;
+  if (saved.interval === 15) saved.interval = 30; // 15초 선택지는 없앴다
+  const S = Object.assign({}, DEFAULTS, saved);
   if (qs("mode")) S.mode = qs("mode");
   if (qs("docent") === "1") S.docent = true;
   if (qs("interval")) S.interval = Number(qs("interval")) || S.interval;
   if (qs("shuffle") === "1") S.shuffle = true;
-  const save = () => store.set("frame", { mode: S.mode, interval: S.interval, lower: S.lower, docent: S.docent, rate: S.rate, shuffle: S.shuffle, clock: S.clock });
+  const save = () => store.set("frame", { v: 2, mode: S.mode, interval: S.interval, lower: S.lower, docent: S.docent, rate: S.rate, shuffle: S.shuffle, clock: S.clock,
+                                          caption: S.caption, mat: S.mat, bigText: S.bigText, night: S.night, autostart: S.autostart });
 
   let listRef = qs("list") || store.get("lastList", "special:highlights");
   let list = null, order = [], pos = 0, playing = true, slot = 0, currentWork = null;
   let timer = null, progT0 = 0, progDur = 0, lowerTimer = null, detail = null, showToken = 0;
-  const docent = new LA.Docent({ rate: S.rate, onLine: onDocentLine, onEnd: onDocentEnd });
+  const docent = new LA.Docent({ rate: S.rate, onLine: onDocentLine, onEnd: onDocentEnd, onState: onDocentState });
   // 도슨트 재생바 (컨트롤이 보일 때 함께 표시): 이 작품 해설의 총 길이·현재 위치·원하는 위치로 이동
   const dbar = new LA.DocentBar(document.getElementById("frameDbar"), docent, {
     onSeek: () => { clearTimeout(timer); }, // 사용자가 위치를 옮기면 해설이 끝날 때까지 다음 작품으로 넘어가지 않음
@@ -179,6 +186,10 @@
 
   // ------------------------------------------------------------ 로어서드
   function renderLower(item, d) {
+    // 스크린리더에는 작품이 바뀔 때 제목·작가만 한 번 알린다 (자막 줄마다 읽지 않음)
+    const say = `작품: ${item.t}${item.a ? ", " + item.a : ""}`;
+    if ($("#srLive").textContent !== say) $("#srLive").textContent = say;
+    if (d) setMatColor(slides[slot], d.palette);
     $("#lTitle").textContent = item.t;
     $("#lTitle").classList.toggle("long", (item.t || "").length > 34);
     const sub = d && d.title_en && d.title_en !== item.t ? ` · ${d.title_en}` : "";
@@ -236,6 +247,11 @@
     cap.textContent = line.t;
     $("#lower").classList.add("show");
   }
+  function onDocentState(state, mode) {
+    if (state !== "playing") return;
+    $("#voiceNote").textContent = mode === "audio" ? "지금 해설: 미리 녹음한 신경망 음성"
+      : mode === "speech" ? "지금 해설: 이 기기의 내장 음성 (기기마다 음질이 달라요)" : "지금 해설: 음성 없이 자막만";
+  }
   function onDocentEnd() {
     if (!playing) return;
     if (S.lower === "auto") lowerTimer = setTimeout(() => $("#lower").classList.remove("show"), 4000);
@@ -280,6 +296,11 @@
   function applySettings() {
     body.classList.remove("mode-fit", "mode-fill", "mode-cinematic");
     body.classList.add("mode-" + S.mode);
+    body.classList.toggle("caption-quiet", S.caption === "quiet");
+    body.classList.toggle("big-text", !!S.bigText);
+    body.classList.toggle("mat-on", S.mat !== "off");
+    applyNight();
+    slides.forEach(layoutMat);
     $("#modeIcon").innerHTML = icon(MODES[S.mode][0]);
     $("#modeLabel").textContent = MODES[S.mode][1];
     $("#btnDocent").setAttribute("aria-pressed", String(S.docent));
@@ -294,6 +315,51 @@
     save();
   }
   function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1700); }
+
+  // ------------------------------------------------------------ 매트 (전체보기에서 그림 둘레 여백)
+  // 그림이 실제로 그려지는 크기를 계산해 그 둘레에 매트를 깔고, 그림은 매트 폭만큼 작게 (CSS --mat-s)
+  const MAT_COLORS = { ivory: "#efe9dd", white: "#f6f6f4", charcoal: "#2b2a28" };
+  function layoutMat(el) {
+    if (!el) return;
+    const im = el.querySelector(".art"), mat = el.querySelector(".mat");
+    if (!im || !mat) return;
+    if (S.mode !== "fit" || S.mat === "off" || !im.naturalWidth) { mat.style.display = "none"; el.style.removeProperty("--mat-s"); return; }
+    const bw = im.offsetWidth, bh = im.offsetHeight, r = im.naturalWidth / im.naturalHeight;
+    if (!bw || !bh) return;
+    const pw = Math.min(bw, bh * r), ph = pw / r;              // 매트 없이 그려질 그림 크기
+    const m = Math.round(Math.min(bw, bh) * 0.055);            // 매트 폭
+    const sc = Math.min(1, (bw - 2 * m) / pw, (bh - 2 * m) / ph);
+    const w = pw * sc + 2 * m, h = ph * sc + 2 * m;
+    el.style.setProperty("--mat-s", sc.toFixed(4));
+    Object.assign(mat.style, { display: "block", width: w + "px", height: h + "px",
+      left: im.offsetLeft + (bw - w) / 2 + "px", top: im.offsetTop + (bh - h) / 2 + "px" });
+    if (S.mat !== "auto") mat.style.background = MAT_COLORS[S.mat] || MAT_COLORS.ivory;
+    else if (!mat.dataset.auto) mat.style.background = MAT_COLORS.ivory;
+  }
+  /** '작품 색에 맞춤': 작품 팔레트에서 가장 밝은 색을 아이보리 쪽으로 섞어 은은한 매트 색으로 */
+  function setMatColor(el, palette) {
+    const mat = el && el.querySelector(".mat");
+    if (!mat) return;
+    delete mat.dataset.auto;
+    if (S.mat !== "auto" || !palette || !palette.length) { layoutMat(el); return; }
+    const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    const best = palette.map(rgb).filter((c) => c.every((v) => !isNaN(v))).sort((a, b) => lum(b) - lum(a))[0];
+    if (!best) { layoutMat(el); return; }
+    const base = [239, 233, 221], mix = best.map((v, i) => Math.round(base[i] * 0.72 + v * 0.28));
+    mat.style.background = `rgb(${mix.join(",")})`;
+    mat.dataset.auto = "1";
+    layoutMat(el);
+  }
+  slides.forEach((el) => el.querySelector(".art").addEventListener("load", () => layoutMat(el)));
+  addEventListener("resize", () => slides.forEach(layoutMat));
+
+  // ------------------------------------------------------------ 야간 자동 어둡게 (22시~7시)
+  function applyNight() {
+    const h = new Date().getHours();
+    body.classList.toggle("night", !!S.night && (h >= 22 || h < 7));
+  }
+  setInterval(applyNight, 60000);
 
   // ------------------------------------------------------------ 컨트롤 자동 숨김
   let idleT = null;
@@ -324,11 +390,32 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && $("#gate").hidden) keepAwake(); });
 
   // ------------------------------------------------------------ 패널
+  // 패널은 대화상자처럼: 열면 패널 안으로 포커스를 옮기고, Tab 은 패널 안에서만 돌고, 닫으면 연 버튼으로 돌려준다
+  let sheetOpener = null;
+  const focusables = (el) => [...el.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((x) => !x.disabled && x.offsetParent !== null);
   function openSheet(id) {
+    if (!document.querySelector(".sheet:not([hidden])")) sheetOpener = document.activeElement;
     document.querySelectorAll(".sheet").forEach((s) => (s.hidden = s.id !== id));
     wake();
+    const sh = document.getElementById(id);
+    requestAnimationFrame(() => { const f = focusables(sh); (f[1] || f[0] || sh).focus(); });
   }
-  function closeSheets() { document.querySelectorAll(".sheet").forEach((s) => (s.hidden = true)); }
+  function closeSheets() {
+    const wasOpen = !!document.querySelector(".sheet:not([hidden])");
+    document.querySelectorAll(".sheet").forEach((s) => (s.hidden = true));
+    if (wasOpen && sheetOpener && document.contains(sheetOpener)) { try { sheetOpener.focus(); } catch (e) { /* 무시 */ } }
+    sheetOpener = null;
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const sh = document.querySelector(".sheet:not([hidden])");
+    if (!sh) return;
+    const f = focusables(sh);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    else if (!sh.contains(document.activeElement)) { e.preventDefault(); f[0].focus(); }
+  });
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeSheets));
 
   function renderInfo() {
@@ -462,6 +549,7 @@
     if (k === "interval" && !S.docent) schedule(S.interval * 1000);
     if (k === "mode") setKenBurns(slides[slot], currentWork);
     if (k === "lower") showLower(true);
+    if (k === "mat" || k === "mode") setMatColor(slides[slot], detail && detail.palette);
   }));
   document.querySelectorAll("input[data-key]").forEach((i) => i.addEventListener("change", () => {
     S[i.dataset.key] = i.checked; applySettings();
@@ -469,7 +557,8 @@
   }));
 
   addEventListener("keydown", (e) => {
-    if (e.target.closest("input, textarea")) return;
+    if (e.target.closest("input, textarea") && e.key !== "Escape") return; // 입력 중에도 Esc 로는 패널을 닫을 수 있게
+    if (e.key !== "Escape" && document.querySelector(".sheet:not([hidden])") && e.target.closest(".sheet")) return; // 패널 안에서는 버튼 조작이 우선
     const k = e.key;
     if (k === "ArrowRight" || k === "PageDown") show(1);
     else if (k === "ArrowLeft" || k === "PageUp") show(-1);
@@ -542,6 +631,10 @@
     el.querySelector(".art").src = first.im;
     el.querySelector(".bg").style.backgroundImage = `url("${first.th || first.im}")`;
     el.classList.add("on");
-    if (qs("autostart") === "1") { $("#gate").hidden = true; keepAwake(); show(0); }
+    if (qs("autostart") === "1" || S.autostart) {
+      // 시작 화면 없이 바로 재생. 전체화면·음성은 브라우저 정책상 화면을 한 번 눌러야 켜질 수 있다
+      $("#gate").hidden = true; keepAwake(); show(0);
+      addEventListener("pointerdown", () => { enterFs(); LA.Docent.unlock(); }, { once: true });
+    }
   })();
 })();

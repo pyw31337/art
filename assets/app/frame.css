@@ -44,6 +44,46 @@
 @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(59,130,246,0); } }
 
 .clock { position: fixed; top: calc(3.5vh + env(safe-area-inset-top)); right: 4vw; z-index: 9; font-size: clamp(22px, 2.6vw, 40px); font-weight: 300; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.85); text-shadow: 0 2px 16px rgba(0,0,0,.6); }
+/* ---------------------------------------------------------------- 보기 옵션 (매트·조용한 캡션·큰 글씨·야간) */
+/* 매트: 전체보기에서 그림 둘레 여백. 그림은 --mat-s 만큼 작게, 그림자는 매트로 */
+.slide .mat { position: absolute; display: none; background: #efe9dd; box-shadow: 0 30px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.06); pointer-events: none; }
+.mode-fit.mat-on .slide .art { transform: scale(var(--mat-s, 1)); filter: none; }
+.mode-fit.mat-on .slide .art { box-shadow: none; }
+body:not(.mode-fit) .slide .mat { display: none !important; }
+
+/* 조용한 캡션: 미술관 벽 라벨처럼 오른쪽 아래에 작게, 그림을 덮는 큰 그라데이션 없이 */
+.caption-quiet .lower { left: auto; right: 0; max-width: min(460px, 92vw); padding: 0 4vw calc(4vh + env(safe-area-inset-bottom)); background: none; }
+.caption-quiet .lower-inner { padding: 12px 16px; border-left: 0; border-radius: 10px; background: rgba(12,12,13,.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.caption-quiet .lower h1 { font-size: clamp(16px, 1.5vw, 22px); margin: 2px 0; text-shadow: none; }
+.caption-quiet .lower h1.long { font-size: clamp(15px, 1.3vw, 19px); }
+.caption-quiet .lower .artist { font-size: clamp(13px, 1.05vw, 16px); }
+.caption-quiet .lower .kicker { font-size: 11px; }
+.caption-quiet .lower .caption { font-size: clamp(13px, 1.1vw, 16px); margin-top: 8px; }
+.caption-quiet .lower .caption:not(.speaking) { display: none; }
+.caption-quiet .vignette { background: none; }
+
+/* TV 큰 글씨: 3m 거리에서도 읽히게 정보·자막 약 1.5배 */
+.big-text .lower h1 { font-size: clamp(36px, 5.2vw, 84px); }
+.big-text .lower h1.long { font-size: clamp(30px, 3.6vw, 56px); }
+.big-text .lower .artist { font-size: clamp(22px, 2.3vw, 33px); }
+.big-text .lower .kicker { font-size: clamp(16px, 1.6vw, 22px); }
+.big-text .lower .caption { font-size: clamp(22px, 2.3vw, 32px); max-width: 52ch; }
+.big-text .clock { font-size: clamp(32px, 3.8vw, 60px); }
+.big-text.caption-quiet .lower { max-width: min(640px, 94vw); }
+.big-text .sheet-body, .big-text .seg button, .big-text .toggle { font-size: 17px; }
+
+/* 대비: 밝은 그림 위에서도 글자가 읽히게 하단 그라데이션을 조금 더 진하게 + 글자 그림자 */
+.lower { background: linear-gradient(180deg, transparent, rgba(0,0,0,.55) 35%, rgba(0,0,0,.82)); }
+.lower .artist, .lower .caption, .lower .kicker { text-shadow: 0 1px 12px rgba(0,0,0,.65); }
+
+/* 야간: 밤에는 화면 밝기·채도를 낮춰 눈부심·번인 줄이기 */
+.night .stage, .night .lower, .night .clock, .night .credit { filter: brightness(.55) saturate(.8); transition: filter 2s ease; }
+
+/* 키보드 포커스가 잘 보이게 */
+.ctl:focus-visible, .seg button:focus-visible, .pick:focus-visible, .toggle input:focus-visible, .btn:focus-visible { outline: 3px solid #93b4ff; outline-offset: 2px; }
+.chrome-on.caption-quiet .lower { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+.chrome-on.docent-on.caption-quiet .lower { padding-bottom: calc(160px + env(safe-area-inset-bottom)); }
+
 .progress { position: fixed; left: 0; right: 0; bottom: 0; height: 2px; z-index: 11; background: rgba(255,255,255,.08); }
 .progress i { display: block; height: 100%; width: 0; background: rgba(255,255,255,.55); }
 
