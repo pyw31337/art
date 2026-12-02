@@ -1,212 +1,499 @@
-/* Let's Art v2 — 디지털 액자 플레이어 */
+/* 렛츠아트 액자모드 v2 — 설정 화면 + 플레이어
+   - 설정: 무엇을(테마·미술관·작가·무드·시대·내 컬렉션) · 음악(추천·내 파일·없음, 도슨트 중 볼륨) · 방향(가로/세로 피봇) · 보기(작품 전체/시네마틱)
+   - 플레이어: 로어서드 · 도슨트 자막 · 챕터/문장 눈금 재생바 · 드래그 이동 · A–B 구간 반복 · 문장 반복 · 포커스 스크립트 서랍
+   - 유지: 초점 크롭(focal), 매트·조용한 캡션·TV 큰 글씨·야간·바로 시작, 즐겨찾기, 배경음악 더킹, 오프라인 저장, 화면 꺼짐 방지 */
 (function () {
   "use strict";
-  const { icon, esc, qs, store } = LA;
+  const { icon, esc, qs, store, fmt } = LA;
   const $ = (s) => document.querySelector(s);
+  const P = $("#player"), R = $("#rotor"), body = document.body;
+  document.querySelectorAll("button, a, label").forEach((el) => { if (el.innerHTML.includes("__")) el.innerHTML = el.innerHTML.replace(/__([a-z]+)__/g, (_, n) => icon(n)); });
 
-  // __icon__ 자리표시자를 SVG 로 치환
-  document.querySelectorAll("button, a").forEach((el) => {
-    el.innerHTML = el.innerHTML.replace(/__([a-z]+)__/g, (_, n) => icon(n));
-  });
-
-  // ------------------------------------------------------------ 상태
-  // 기본 전환 간격 3분 (벽에 걸어 두는 액자 기준 · 삼성 무료 스트림은 작품당 5분)
-  const DEFAULTS = { mode: "fit", interval: 180, lower: "auto", docent: false, rate: 0.9, shuffle: false, clock: false,
-                     caption: "classic", mat: "off", bigText: false, night: false, autostart: false };
+  // ============================================================ 설정값
+  const DEFAULTS = { mode: "fit", dur: "docent", interval: 180, lower: "auto", docent: true, voice: "voice", rate: 1, order: "list", docFirst: true,
+    clock: false, caption: "classic", mat: "off", bigText: false, night: false, autostart: false, orient: "", rotate: 90, musicSrc: "pick" };
   const saved = store.get("frame", {});
-  // 예전 기본값(30초)을 그대로 쓰던 설정은 새 기본값(3분)으로 한 번 옮긴다 (직접 고른 다른 값은 유지)
-  if (!saved.v && saved.interval === 30) delete saved.interval;
-  if (saved.interval === 15) saved.interval = 30; // 15초 선택지는 없앴다
+  if (saved.v !== 3) { // 예전 설정(v2) 옮기기
+    if (saved.shuffle) saved.order = "shuffle";
+    if (saved.interval && !saved.dur) saved.dur = saved.docent ? "docent" : saved.interval;
+    if (saved.mode === "fill") saved.mode = "cinematic";
+  }
   const S = Object.assign({}, DEFAULTS, saved);
-  if (qs("mode")) S.mode = qs("mode");
-  if (qs("docent") === "1") S.docent = true;
-  if (qs("interval")) S.interval = Number(qs("interval")) || S.interval;
-  if (qs("shuffle") === "1") S.shuffle = true;
-  const save = () => store.set("frame", { v: 2, mode: S.mode, interval: S.interval, lower: S.lower, docent: S.docent, rate: S.rate, shuffle: S.shuffle, clock: S.clock,
-                                          caption: S.caption, mat: S.mat, bigText: S.bigText, night: S.night, autostart: S.autostart });
+  if (qs("mode")) S.mode = qs("mode") === "fill" ? "fill" : qs("mode") === "cinematic" ? "cinematic" : "fit";
+  if (qs("docent") === "1") { S.docent = true; if (S.voice === "off") S.voice = "voice"; }
+  if (qs("interval")) S.dur = Number(qs("interval")) || S.dur;
+  if (qs("shuffle") === "1") S.order = "shuffle";
+  if (qs("orient")) S.orient = qs("orient") === "portrait" ? "portrait" : "landscape";
+  if (!S.orient) S.orient = innerHeight > innerWidth ? "portrait" : "landscape";
+  const GO = qs("go") === "1" || qs("autostart") === "1", START = qs("start");
+  const recMusic = qs("music"); // 무드가 고른 곡 (첫 곡으로)
+  if (recMusic && recMusic !== "off") S.musicSrc = "pick";
+  if (recMusic === "off") S.musicSrc = "off";
+  const save = () => store.set("frame", Object.assign({}, S, { v: 3 }));
 
   let listRef = qs("list") || store.get("lastList", "special:highlights");
-  let list = null, order = [], pos = 0, playing = true, slot = 0, currentWork = null;
-  let timer = null, progT0 = 0, progDur = 0, lowerTimer = null, detail = null, showToken = 0;
-  const docent = new LA.Docent({ rate: S.rate, onLine: onDocentLine, onEnd: onDocentEnd, onState: onDocentState });
-  // 도슨트 재생바 (컨트롤이 보일 때 함께 표시): 이 작품 해설의 총 길이·현재 위치·원하는 위치로 이동
-  const dbar = new LA.DocentBar(document.getElementById("frameDbar"), docent, {
-    onSeek: () => { clearTimeout(timer); }, // 사용자가 위치를 옮기면 해설이 끝날 때까지 다음 작품으로 넘어가지 않음
-  });
+  let list = null, order = [], pos = 0, playing = false, slot = 0, currentWork = null, detail = null, showToken = 0;
+  let timer = null, progT0 = 0, progDur = 0, workT0 = 0, lowerTimer = null, started = false;
+  let lines = [], chapters = [], tl = null, scriptOn = false, sentenceLoop = false, abState = 0, abA = null;
+  const fd = (ms) => LA.fmtDur((ms || 0) / 1000);
+  const MODE_NAME = { fit: "작품 전체", cinematic: "시네마틱 줌인", fill: "꽉 채우기" };
 
-  const slides = [...document.querySelectorAll(".slide")];
-  const body = document.body;
+  // ============================================================ 도슨트
+  const docent = new LA.Docent({ rate: S.rate, textOnly: S.voice === "text", onLine: onDocentLine, onEnd: onDocentEnd, onState: onDocentState, onLoop: (n) => syncLoopUI(n) });
 
-  // ------------------------------------------------------------ 재생목록
-  async function loadList(ref, startId) {
-    try {
-      list = await LA.list(ref);
-    } catch (e) {
-      ref = "special:highlights";
-      list = await LA.list(ref);
-    }
-    list = lighten(list);
-    listRef = ref;
-    store.set("lastList", ref);
-    order = list.items.map((_, i) => i);
-    if (S.shuffle) shuffle(order);
-    else if (S.docent && !startId) prioritizeDocent();
-    pos = 0;
-    if (startId) {
-      const idx = list.items.findIndex((x) => x.i === startId);
-      if (idx >= 0) pos = order.indexOf(idx);
-    }
-    $("#btnList").textContent = list.title + " · " + LA.fmt(list.count) + "점";
-    $("#gateList").textContent = list.title + " · " + LA.fmt(list.count) + "점";
-    const u = new URL(location.href);
-    u.searchParams.set("list", ref);
-    u.searchParams.delete("start");
-    history.replaceState(null, "", u);
-  }
-  // 데이터 절약 모드·느린 회선(2G/3G)에서는 메트 원본(1~4MB) 대신 웹용 크기를 받는다
+  // ============================================================ 데이터 · 재생목록
   function lighten(l) {
     const c = navigator.connection || {};
     if (!(c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || ""))) return l;
-    return Object.assign({}, l, { items: l.items.map((x) => (x.im && x.im.includes("images.metmuseum.org/") && x.im.includes("/original/")
-      ? Object.assign({}, x, { im: x.im.replace("/original/", "/web-large/") }) : x)) });
+    return Object.assign({}, l, { items: l.items.map((x) => (x.im && x.im.includes("images.metmuseum.org/") && x.im.includes("/original/") ? Object.assign({}, x, { im: x.im.replace("/original/", "/web-large/") }) : x)) });
   }
-  function shuffle(a) {
-    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-    // 사진은 품질 단계(q: 0 알찬·전문 → 3 저해상도)를 지킨 채 같은 단계 안에서만 섞는다
-    if (list && list.items.some((x) => x.q != null)) {
-      const q = (k) => { const v = list.items[k].q; return v == null ? 0 : v; };
-      a.sort((x, y) => q(x) - q(y));
-    }
-    return a;
+  const yearOf = (x) => { const m = String(x.y || "").match(/\d{3,4}/); return m ? Number(m[0]) : 9999; };
+  function buildOrder(startId) {
+    const items = list.items;
+    order = items.map((_, i) => i);
+    if (S.order === "shuffle") {
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      if (items.some((x) => x.q != null)) order.sort((a, b) => (items[a].q || 0) - (items[b].q || 0)); // 사진은 품질 단계 안에서만 섞기
+    } else if (S.order === "chrono") order.sort((a, b) => yearOf(items[a]) - yearOf(items[b]));
+    else if (S.order === "artist") order.sort((a, b) => String(items[a].a || "").localeCompare(String(items[b].a || ""), "ko") || yearOf(items[a]) - yearOf(items[b]));
+    if (S.docFirst && S.docent && items.some((x) => x.s)) order.sort((a, b) => (items[b].s ? 1 : 0) - (items[a].s ? 1 : 0)); // 안정 정렬 → 묶음 안 순서 유지
+    pos = 0;
+    if (startId) { const k = items.findIndex((x) => x.i === startId); if (k >= 0) pos = Math.max(0, order.indexOf(k)); }
   }
-  // 도슨트 모드: 한국어 해설이 있는 작품(s=1)을 앞으로 (순서는 그대로 유지한 채)
-  function prioritizeDocent() {
-    if (!list || !list.items.some((x) => x.s)) return;
-    order.sort((x, y) => (list.items[y].s ? 1 : 0) - (list.items[x].s ? 1 : 0));
+  async function loadList(ref, startId) {
+    try { list = await LA.list(ref); } catch (e) { ref = "special:highlights"; list = await LA.list(ref); }
+    if (!list.items || !list.items.length) { ref = "special:highlights"; list = await LA.list(ref); }
+    list = lighten(list);
+    listRef = ref;
+    store.set("lastList", ref);
+    buildOrder(startId);
+    const u = new URL(location.href);
+    u.searchParams.set("list", ref);
+    ["start", "go", "music", "docent", "mode", "orient", "autostart"].forEach((k) => u.searchParams.delete(k));
+    history.replaceState(null, "", u);
+    return list;
   }
   const cur = () => list.items[order[pos]];
+  const listTitle = () => (list && (list.title || (list.meta && list.meta.name))) || "재생목록";
 
-  // ------------------------------------------------------------ 이미지 표시
+  // ============================================================ 1) 설정 화면
+  let F = null, ERAS = null, srcTab = "theme", srcAll = false, startIdForSetup = START;
+  let pickedMood = recMusic ? LA.MOODS.find((m) => m.music === recMusic) || { music: recMusic } : null;
+  const TABS = [["theme", "테마"], ["museum", "미술관"], ["artist", "작가"], ["mood", "무드"], ["era", "시대"], ["mine", "내 컬렉션"]];
+  function refTab(ref) {
+    const t = String(ref).split(":")[0];
+    return t === "theme" || t === "museum" || t === "artist" || t === "era" ? t : "mine";
+  }
+  const R2T = "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/";
+  function srcCards(tab) {
+    const pf = LA.prefs.get();
+    if (tab === "theme") {
+      const season = LA.seasonNow();
+      return [...F.themes].sort((a, b) => (b.id === season) - (a.id === season) || (a.group === "photo") - (b.group === "photo") || b.count - a.count)
+        .map((t) => ({ ref: "theme:" + t.id, name: t.name + (t.group === "photo" ? " · 사진" : ""), c: fmt(t.count) + (t.group === "photo" ? "장" : "점"), th: t.thumb || t.cover }));
+    }
+    if (tab === "museum") return F.museums.map((m) => ({ ref: "museum:" + m.id, name: m.name.replace(/\s*\(.*\)$/, ""), c: fmt(m.count) + "점", th: m.thumb || m.cover }));
+    if (tab === "artist") return F.artists.map((a) => ({ ref: "artist:" + a.id, name: a.name, c: fmt(a.count) + "점", th: a.thumb || a.avatar }));
+    if (tab === "era") return ((ERAS && ERAS.eras) || []).map((e) => ({ ref: "era:" + e.id, name: e.name, c: `${e.from}–${e.to} · ${fmt(e.count)}점`, th: e.thumb || e.cover }));
+    if (tab === "mood") {
+      const now = LA.moodNow().id;
+      return LA.MOODS.map((m) => { const t = F.themes.find((x) => "theme:" + x.id === m.list) || {}; return { ref: m.list, name: m.name, c: `${m.time} · ♪ ${LA.musicShort(m.music)}`, th: m.cover || t.thumb, mood: m, now: m.id === now }; });
+    }
+    const out = [];
+    pf.playlists.forEach((pl) => out.push({ ref: "my:" + pl.id, name: pl.name, c: `${pl.sources.length}개 묶음`, th: "" }));
+    if (pf.favorites.length) out.push({ ref: "special:favorites", name: "즐겨찾기", c: fmt(pf.favorites.length) + "점", th: pf.favorites[0].th });
+    out.push({ ref: "special:docent", name: "도슨트 하이라이트", c: "음성·자막 해설", th: R2T + "art_mona_lisa.webp" });
+    out.push({ ref: "special:highlights", name: "오늘의 명작", c: "이용조건 확인 작품 우선", th: R2T + "art_starry_night.webp" });
+    (F.collections || []).forEach((c) => out.push({ ref: c.id, name: c.name, c: fmt(c.count) + "점", th: c.thumb }));
+    out.push({ ref: "special:mix", name: "전체 셔플", c: "무작위 800점", th: R2T + "art_klimt_the_kiss.webp" });
+    return out;
+  }
+  function renderTabs() {
+    $("#srcTabs").innerHTML = TABS.filter(([k]) => k !== "era" || (ERAS && ERAS.eras && ERAS.eras.length))
+      .map(([k, n]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${k === srcTab}">${n}</button>`).join("");
+  }
+  function renderSrc() {
+    const cards = srcCards(srcTab);
+    const lim = srcAll ? (srcTab === "artist" ? 60 : 200) : 8;
+    const k = cards.findIndex((c) => c.ref === listRef);
+    if (k >= lim) cards.unshift(cards.splice(k, 1)[0]); // 고른 묶음은 항상 보이게
+    $("#srcGrid").innerHTML = cards.length ? cards.slice(0, lim).map((c) => `<button type="button" class="sc" role="option" data-ref="${esc(c.ref)}" aria-selected="${c.ref === listRef}"${c.mood ? ` data-mood="${c.mood.id}"` : ""}>
+        <span class="im">${c.th ? LA.img(c.th, "") : ""}${c.now ? '<span class="mood-n">지금</span>' : ""}</span><b>${esc(c.name)}</b><span class="c">${esc(c.c)}</span></button>`).join("")
+      : `<p class="src-empty">아직 만든 재생목록이 없어요. 작품 화면의 ♡ 로 즐겨찾기를 모으거나 <a href="settings.html">내 액자</a>에서 재생목록을 만들어 보세요.</p>`;
+    const more = $("#srcMore");
+    more.hidden = cards.length <= 8;
+    more.textContent = srcAll ? "접기" : `${srcTab === "artist" ? "작가 60명" : "전체 " + fmt(cards.length) + "개"} 보기`;
+  }
+  async function pickList(ref, mood) {
+    $("#goStart").disabled = true;
+    $("#selList").textContent = "불러오는 중…";
+    await loadList(ref, startIdForSetup);
+    startIdForSetup = null;
+    if (mood) { pickedMood = mood; S.musicSrc = "pick"; }
+    document.querySelectorAll("#srcGrid .sc").forEach((b) => b.setAttribute("aria-selected", b.dataset.ref === ref));
+    $("#goStart").disabled = false;
+    renderTracks(); syncSetup();
+  }
+
+  // ---------- 음악
+  const preview = new Audio();
+  let previewId = null;
+  preview.addEventListener("ended", () => { previewId = null; renderTracks(); });
+  const duck = () => { const m = LA.prefs.get().music; return m.duckLevel == null ? 25 : m.duckLevel; };
+  async function renderTracks() {
+    const m = LA.prefs.get().music;
+    const el = $("#tracks");
+    $("#musicAdd").hidden = S.musicSrc !== "mine";
+    document.querySelectorAll(".duck").forEach((d) => (d.hidden = S.musicSrc === "off"));
+    if (S.musicSrc === "off") { el.innerHTML = `<p class="empty-t">음악 없이 작품과 도슨트만 들어요.</p>`; return; }
+    if (S.musicSrc === "pick") {
+      const rec = pickedMood && pickedMood.music;
+      const ms = [...LA.BUILTIN_MUSIC].sort((a, b) => (b.id === rec) - (a.id === rec));
+      el.innerHTML = ms.map((t, i) => `<div class="tr${t.id === rec ? " rec" : ""}"><span class="no">${String(i + 1).padStart(2, "0")}</span>
+        <label for="bi_${t.id}" style="min-width:0;cursor:pointer"><b>${esc(t.title.replace(/\s*\(.*\)\s*$/, ""))}${t.id === rec ? " · 이 무드 추천" : ""}</b><small>${esc(t.composer)} · ${esc(t.period)}</small></label>
+        <button type="button" class="pv-btn" data-pv="${t.id}" aria-pressed="${previewId === t.id}" aria-label="미리 듣기">${icon(previewId === t.id ? "pause" : "play")}</button>
+        <input type="checkbox" id="bi_${t.id}" data-bi="${t.id}" ${(m.builtin || []).includes(t.id) ? "checked" : ""} aria-label="재생목록에 넣기"></div>`).join("");
+      return;
+    }
+    const locals = await LA.localMusic.list();
+    const rows = locals.map((l) => ({ k: "local", id: l.id, t: l.title, sub: "내 파일 · 이 기기에만 저장" }))
+      .concat((m.urls || []).map((u) => ({ k: "url", id: u.src, t: u.title || u.src, sub: "주소 · " + u.src })));
+    el.innerHTML = rows.length ? rows.map((r, i) => `<div class="tr"><span class="no">${String(i + 1).padStart(2, "0")}</span><div style="min-width:0"><b>${esc(r.t)}</b><small>${esc(r.sub)}</small></div>
+        <button type="button" class="rm" data-rm="${r.k}" data-id="${esc(r.id)}">빼기</button><span></span></div>`).join("")
+      : `<p class="empty-t">아직 넣은 음악이 없어요. 내 기기의 음악 파일(mp3·m4a 등)을 넣으면 이 기기에만 저장돼요.</p>`;
+  }
+  $("#tracks").addEventListener("click", async (e) => {
+    const pv = e.target.closest("[data-pv]");
+    if (pv) {
+      const t = LA.musicById(pv.dataset.pv);
+      if (previewId === t.id) { preview.pause(); previewId = null; }
+      else { preview.src = LA.BASE + t.src; preview.volume = 0.6; preview.play().catch(() => {}); previewId = t.id; }
+      renderTracks(); return;
+    }
+    const rm = e.target.closest("[data-rm]");
+    if (rm) {
+      if (rm.dataset.rm === "local") await LA.localMusic.remove(rm.dataset.id);
+      else LA.prefs.update((p) => { p.music.urls = p.music.urls.filter((u) => u.src !== rm.dataset.id); });
+      renderTracks(); syncSetup();
+    }
+  });
+  $("#tracks").addEventListener("change", (e) => {
+    const b = e.target.closest("[data-bi]"); if (!b) return;
+    LA.prefs.update((p) => { const s = new Set(p.music.builtin || []); if (b.checked) s.add(b.dataset.bi); else s.delete(b.dataset.bi); p.music.builtin = [...s]; });
+    syncSetup();
+  });
+  $("#musicFile").addEventListener("change", async (e) => {
+    for (const f of e.target.files) { try { await LA.localMusic.add(f); } catch (err) { /* 저장 공간 부족 등 */ } }
+    e.target.value = ""; renderTracks(); syncSetup();
+  });
+  $("#musicUrlBtn").addEventListener("click", function onUrl() {
+    const b = $("#musicUrlBtn");
+    const f = document.createElement("form");
+    f.className = "add-btn"; f.id = "musicUrlForm"; f.style.cssText = "padding:0 8px;gap:8px";
+    f.innerHTML = `<input type="url" required placeholder="https://… .mp3" style="flex:1;height:36px" aria-label="음악 주소"><button class="btn btn-sm btn-teal" type="submit">넣기</button>`;
+    b.replaceWith(f); f.querySelector("input").focus();
+    f.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const src = f.querySelector("input").value.trim(); if (!src) return;
+      LA.prefs.update((p) => { if (!p.music.urls.some((u) => u.src === src)) p.music.urls.push({ src, title: decodeURIComponent(src.split("/").pop() || src) }); });
+      f.querySelector("input").value = ""; renderTracks(); syncSetup();
+    });
+  });
+  $("#duckLevel").addEventListener("input", (e) => { LA.prefs.update((p) => { p.music.duckLevel = Number(e.target.value); p.music.duck = Number(e.target.value) < 100; }); $("#duckOut").textContent = e.target.value + "%"; });
+  $("#musicVol").addEventListener("input", (e) => { LA.prefs.update((p) => { p.music.volume = Number(e.target.value) / 100; }); $("#volOut").textContent = e.target.value + "%"; });
+  async function musicTracks() {
+    const m = LA.prefs.get().music;
+    if (S.musicSrc === "off") return [];
+    if (S.musicSrc === "pick") {
+      const rec = pickedMood && pickedMood.music;
+      let ids = (m.builtin || []).slice();
+      if (m.shuffle) ids.sort(() => Math.random() - 0.5);
+      if (rec) ids = [rec].concat(ids.filter((x) => x !== rec));
+      return ids.map((id) => LA.musicById(id)).filter(Boolean).map((t) => ({ title: LA.musicShort(t.id), src: LA.BASE + t.src }));
+    }
+    const q = (m.urls || []).map((u) => ({ title: u.title || u.src, src: u.src }));
+    for (const l of await LA.localMusic.list()) q.push({ title: l.title, local: l.id });
+    return q;
+  }
+
+  // ---------- 요약 · 미리보기
+  const durName = () => (S.dur === "docent" ? (S.docent ? "도슨트 길이만큼" : "3분") : S.dur >= 60 ? `${S.dur / 60}분` : `${S.dur}초`);
+  const vpPortrait = () => innerHeight > innerWidth;
+  function setPressed(sel, v) { document.querySelectorAll(sel + " [data-v]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === String(v)))); }
+  async function syncSetup() {
+    if (!list) return;
+    const n = list.count || list.items.length;
+    const ORD = { list: "추천순", shuffle: "랜덤", chrono: "연대순", artist: "작가별" };
+    $("#selList").textContent = `${listTitle()} · ${fmt(n)}점`;
+    $("#sumList").textContent = `${listTitle()} · ${fmt(n)}점 · ${ORD[S.order] || ""}`;
+    const tracks = await musicTracks();
+    const mName = S.musicSrc === "off" ? "음악 없이" : tracks.length
+      ? `${S.musicSrc === "mine" ? "내 음악" : "추천"} ${tracks.length}곡${pickedMood && pickedMood.music && S.musicSrc === "pick" ? " · " + LA.musicShort(pickedMood.music) + "부터" : ""}` : "고른 곡 없음";
+    $("#selMusic").textContent = mName; $("#sumMusic").textContent = mName;
+    const oName = S.orient === "portrait" ? "세로 피봇" : "가로";
+    $("#selOrient").textContent = oName;
+    $("#sumScreen").textContent = `${oName} · ${MODE_NAME[S.mode]}`;
+    $("#selMode").textContent = MODE_NAME[S.mode];
+    $("#sumDocent").textContent = !S.docent ? "끄기" : `${S.voice === "text" ? "자막만" : "음성 + 자막"} · ${S.rate.toFixed(1)}×`;
+    $("#sumDur").textContent = durName();
+    $("#rotRow").hidden = (S.orient === "portrait") === vpPortrait();
+    $("#rotNote").textContent = vpPortrait() ? "지금 화면은 세로예요. 화면을 가로로 눕혔다면 회전 방향을 골라 주세요." : "지금 화면은 가로예요. 화면을 세로로 세웠다면 회전 방향을 골라 주세요.";
+    setPressed("#optRotate", S.rotate); setPressed("#optOrder", S.order); setPressed("#musicSrc", S.musicSrc);
+    setPressed("#optDur", S.dur); setPressed("#optVoice", S.docent ? S.voice : "off");
+    $("#optDocFirst").checked = !!S.docFirst;
+    document.querySelectorAll("#orientCards .ocard").forEach((b) => b.setAttribute("aria-checked", b.dataset.v === S.orient));
+    document.querySelectorAll("#modeCards .ocard").forEach((b) => b.setAttribute("aria-checked", b.dataset.v === (S.mode === "fill" ? "cinematic" : S.mode)));
+    const m = LA.prefs.get().music, vol = Math.round((m.volume == null ? 0.35 : m.volume) * 100);
+    $("#duckLevel").value = duck(); $("#duckOut").textContent = duck() + "%";
+    $("#musicVol").value = vol; $("#volOut").textContent = vol + "%";
+    const it = list.items[order[pos]] || list.items[0];
+    if (it) {
+      const sc = $("#pvScreen");
+      sc.classList.toggle("portrait", S.orient === "portrait");
+      sc.classList.toggle("fit", S.mode === "fit");
+      sc.classList.toggle("cin", S.mode !== "fit");
+      const src = it.th || it.im;
+      if ($("#pvImg").dataset.src !== src) {
+        ["#pvImg", "#devL", "#devP", "#vpFit", "#vpCin"].forEach((s) => { $(s).dataset.src = src; $(s).referrerPolicy = "no-referrer"; $(s).src = src; });
+        $("#pvAmb").style.backgroundImage = $("#vpFitBg").style.backgroundImage = `url("${src}")`;
+      }
+      $("#pvTitle").textContent = it.t; $("#pvBy").textContent = [it.a, it.y].filter(Boolean).join(" · ");
+      $("#pvTag").textContent = `미리보기 · ${oName} · ${S.mode === "fit" ? "작품 전체" : "시네마틱"}`;
+    }
+    save();
+  }
+  function bindSeg(sel, fn) { $(sel).addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { fn(b.dataset.v); syncSetup(); } }); }
+  bindSeg("#optOrder", (v) => { S.order = v; if (list) buildOrder(cur() && cur().i); });
+  bindSeg("#musicSrc", (v) => { S.musicSrc = v; renderTracks(); });
+  bindSeg("#optRotate", (v) => { S.rotate = Number(v); });
+  bindSeg("#optDur", (v) => { S.dur = v === "docent" ? "docent" : Number(v); });
+  bindSeg("#optVoice", (v) => { if (v === "off") S.docent = false; else { S.docent = true; S.voice = v; docent.textOnly = v === "text"; } applySettings(); });
+  bindSeg("#orientCards", (v) => { S.orient = v; });
+  bindSeg("#modeCards", (v) => { S.mode = v; applySettings(); });
+  $("#optDocFirst").addEventListener("change", (e) => { S.docFirst = e.target.checked; if (list) buildOrder(); syncSetup(); });
+  $("#srcTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; srcTab = b.dataset.t; srcAll = false; renderTabs(); renderSrc(); });
+  $("#srcGrid").addEventListener("click", (e) => { const b = e.target.closest(".sc"); if (b) pickList(b.dataset.ref, b.dataset.mood ? LA.MOODS.find((m) => m.id === b.dataset.mood) : null); });
+  $("#srcMore").addEventListener("click", () => { srcAll = !srcAll; renderSrc(); });
+  addEventListener("resize", () => { if (!started) syncSetup(); });
+
+  // ---------- 거실 TV로 보내기: Presentation API(크롬캐스트 등) → 공유 → 주소 복사
+  function shareUrl() {
+    return LA.frameUrl({ list: listRef, mode: S.mode, orient: S.orient, go: 1, docent: S.docent ? 1 : 0, music: S.musicSrc === "off" ? "off" : pickedMood && pickedMood.music });
+  }
+  $("#goCast").addEventListener("click", async () => {
+    const url = new URL(shareUrl(), location.href).toString(), note = $("#castNote");
+    try {
+      if (window.PresentationRequest) { await new PresentationRequest([url]).start(); note.textContent = "TV에서 액자를 열었어요."; return; }
+    } catch (e) { /* 연결할 TV가 없거나 취소 → 아래 방법으로 */ }
+    try { if (navigator.share) { await navigator.share({ title: "렛츠아트 액자", url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); note.innerHTML = `액자 주소를 복사했어요. TV 브라우저에서 열어 주세요.<br><small style="word-break:break-all">${esc(url)}</small>`; }
+    catch (e) { note.innerHTML = `TV 브라우저에서 이 주소를 열어 주세요.<br><small style="word-break:break-all">${esc(url)}</small>`; }
+  });
+
+  // ============================================================ 공통 설정 묶음 (세부 설정 · 플레이어 설정 패널)
+  const segH = (key, opts) => `<div class="ptabs sm" data-key="${key}" role="group">${opts.map(([v, n]) => `<button type="button" data-v="${v}">${n}</button>`).join("")}</div>`;
+  const togH = (key, label) => `<label class="toggle"><input type="checkbox" data-key="${key}"> ${label}</label>`;
+  const settingsHTML = (inPlayer) => `<div class="sx">
+    ${inPlayer ? `<div class="f"><span>보기 방식</span>${segH("mode", [["fit", "작품 전체"], ["cinematic", "시네마틱 줌인"], ["fill", "꽉 채우기"]])}</div>
+    <div class="f"><span>화면 방향</span>${segH("orient", [["landscape", "가로"], ["portrait", "세로 피봇"]])}</div>
+    <div class="f"><span>화면 회전 (화면 방향과 기기 방향이 다를 때)</span>${segH("rotate", [["90", "시계 방향 90°"], ["-90", "반시계 방향 90°"], ["0", "돌리지 않음"]])}</div>
+    <div class="f"><span>작품당 시간</span>${segH("dur", [["docent", "도슨트 끝날 때까지"], ["30", "30초"], ["60", "1분"], ["180", "3분"], ["300", "5분"], ["600", "10분"]])}<small>도슨트가 없는 작품은 3분 뒤에 넘어가요.</small></div>
+    <div class="f"><span>음성 도슨트</span>${segH("voice", [["voice", "음성 + 자막"], ["text", "자막만"]])}<small id="voiceNote"></small></div>
+    <div class="f"><span>도슨트 속도</span>${segH("rate", [["0.8", "0.8×"], ["0.9", "0.9×"], ["1", "1.0×"], ["1.1", "1.1×"], ["1.2", "1.2×"]])}</div>` : ""}
+    <div class="f"><span>작품 정보 (로어서드)</span>${segH("lower", [["auto", "처음 12초"], ["always", "항상"], ["off", "숨김"]])}</div>
+    <div class="f"><span>작품 정보 모양</span>${segH("caption", [["classic", "크게"], ["quiet", "조용한 캡션"]])}</div>
+    <div class="f"><span>매트 (그림 둘레 여백) · 작품 전체에서</span>${segH("mat", [["off", "없음"], ["auto", "작품 색에 맞춤"], ["ivory", "아이보리"], ["white", "화이트"], ["charcoal", "차콜"]])}</div>
+    <div class="f tg">${togH("bigText", "TV 큰 글씨")}${togH("clock", "시계 표시")}${togH("night", "밤에는 자동으로 어둡게 (22시~7시)")}${togH("autostart", "다음부터 설정 없이 바로 재생")}</div>
+    <div class="f"><span>오프라인 저장</span><button class="btn btn-line btn-sm" type="button" data-offline>지금 재생목록을 이 기기에 저장 (최대 ${LA.OFFLINE_MAX}점)</button><small data-offline-note>인터넷이 끊기거나 미술관 서버가 멈춰도 저장한 작품은 계속 보여줘요.</small></div>
+    ${inPlayer ? `<p class="keys">리모컨·키보드: ← → 문장 이동(도슨트 중) · ↑ ↓ 작품 넘기기 · Space 재생/정지 · R 문장 반복 · A 구간 반복 · D 도슨트 · S 스크립트 · M 보기 방식 · O 방향 · I 해설 · F 전체화면</p>` : ""}
+  </div>`;
+  document.querySelectorAll("[data-settings]").forEach((el) => { el.innerHTML = settingsHTML(!!el.closest("#player")); });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-settings] [data-key] [data-v]");
+    if (b) {
+      const k = b.parentElement.dataset.key, v = b.dataset.v;
+      if (k === "rate") { S.rate = Number(v); docent.rate = S.rate; }
+      else if (k === "rotate") S.rotate = Number(v);
+      else if (k === "dur") S.dur = v === "docent" ? "docent" : Number(v);
+      else if (k === "voice") { S.voice = v; docent.textOnly = v === "text"; if (started && S.docent) startDocent(); }
+      else S[k] = v;
+      applySettings();
+      if (k === "mode" && currentWork) { setKenBurns(slides[slot], currentWork); setMatColor(slides[slot], detail && detail.palette); }
+      if (k === "mat") setMatColor(slides[slot], detail && detail.palette);
+      if (k === "orient" || k === "rotate") { layout(); resv(); }
+      if (k === "lower") showLower(true);
+      if (k === "dur" && started && !docentActive()) schedule(intervalMs());
+      if (!started) syncSetup();
+      return;
+    }
+    const off = e.target.closest("[data-offline]");
+    if (off) saveOffline(off);
+  });
+  document.addEventListener("change", (e) => {
+    const i = e.target.closest("[data-settings] input[data-key]"); if (!i) return;
+    S[i.dataset.key] = i.checked; applySettings();
+  });
+  async function saveOffline(btn) {
+    const note = btn.parentElement.querySelector("[data-offline-note]");
+    btn.disabled = true;
+    try {
+      if (!list) await loadList(listRef);
+      note.textContent = "저장 준비 중…";
+      const r = await LA.saveOffline(listRef, order.map((k) => list.items[k]), (p) => { note.textContent = `저장 중 ${p.done} / ${p.total}`; });
+      note.textContent = `저장 완료 · ${listTitle()} (${Math.min(LA.OFFLINE_MAX, list.items.length)}점)` + (r.failed ? ` · ${r.failed}개는 받지 못했어요` : "");
+    } catch (err) { note.textContent = err.message || "저장하지 못했어요."; }
+    finally { btn.disabled = false; }
+  }
+
+  // ============================================================ 2) 플레이어 배치 (가로/세로 · 회전 · 크기 단위 --u)
+  const slides = [...document.querySelectorAll(".slide")];
+  function setPressedAll(key, v) {
+    const seg = "#seg" + key[0].toUpperCase() + key.slice(1);
+    document.querySelectorAll(`[data-key="${key}"] [data-v], ${seg} [data-v]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === String(v))));
+  }
+  function layout() {
+    const vw = innerWidth, vh = innerHeight, vp = vh > vw;
+    const want = S.orient === "portrait", need = want !== vp;
+    R.classList.remove("r90", "r-90", "pillar", "wide");
+    let W = vw, H = vh;
+    if (need && S.rotate) { R.classList.add(S.rotate > 0 ? "r90" : "r-90"); W = vh; H = vw; }
+    else if (need && want) { R.classList.add("pillar"); W = Math.round((vh * 9) / 16); }
+    else if (need) { R.classList.add("wide"); H = Math.round((vw * 9) / 16); }
+    const portrait = H > W;
+    const u = Math.max(0.42, Math.min(1.6, portrait ? Math.min(W / 1080, H / 1920) : Math.min(W / 1920, H / 1080)));
+    P.style.setProperty("--u", u.toFixed(3));
+    P.classList.toggle("portrait", portrait);
+    P.classList.toggle("narrow", W < 760);
+    setPressedAll("orient", S.orient);
+    if (currentWork) { layoutSlide(slides[slot], currentWork); setTimeout(() => slides.forEach(layoutMat), 650); $("#lKick").textContent = portrait ? `${listTitle()} · ${pos + 1} / ${fmt(order.length)}` : "지금 걸린 작품"; }
+    requestAnimationFrame(renderBar);
+  }
+  addEventListener("resize", () => { clearTimeout(layout.t); layout.t = setTimeout(() => { if (started) { layout(); resv(); } }, 120); });
+
+  // ============================================================ 작품 표시
   function preload(src) { return new Promise((res, rej) => { const im = new Image(); im.referrerPolicy = "no-referrer"; im.onload = () => res(im); im.onerror = rej; im.src = src; }); }
-
   async function show(step = 0, tries = 0) {
     if (!list || !list.items.length) return;
     clearTimeout(timer);
-    docent.stop();
+    docent.stop(); docent.setLoop(null); sentenceLoop = false; abState = 0; abA = null;
     pos = (pos + step + order.length) % order.length;
     const token = ++showToken;
     const item = cur();
-    currentWork = item;
+    currentWork = item; detail = null; lines = []; chapters = []; tl = null;
+    P.classList.add("no-script"); resv();
+    renderLower(item, null); setSub(-1);
+    renderScript(); renderBar(); syncLoopUI();
     let pre = null;
-    try {
-      pre = await preload(item.im);
-    } catch (e) {
-      if (tries < 5 && token === showToken) return show(step || 1, tries + 1); // 깨진 이미지는 건너뜀
-    }
+    try { pre = await preload(item.im); }
+    catch (e) { if (tries < 5 && token === showToken) return show(step || 1, tries + 1); }
     if (token !== showToken) return;
     slot = 1 - slot;
     const el = slides[slot], other = slides[1 - slot];
     const img = el.querySelector(".art");
-    img.src = item.im;
-    img.alt = `${item.t} — ${item.a}`;
-    el.dataset.iw = (pre && pre.naturalWidth) || "";
-    el.dataset.ih = (pre && pre.naturalHeight) || "";
+    img.referrerPolicy = "no-referrer";
+    img.src = item.im; img.alt = `${item.t} — ${item.a || ""}`;
+    el.dataset.iw = (pre && pre.naturalWidth) || ""; el.dataset.ih = (pre && pre.naturalHeight) || "";
     el.querySelector(".bg").style.backgroundImage = `url("${item.th || item.im}")`;
     setKenBurns(el, item);
-    // 애니메이션 재시작
     img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
-    el.classList.add("on");
-    other.classList.remove("on");
+    el.classList.add("on"); other.classList.remove("on");
     store.set("lastWork", { list: listRef, id: item.i, t: item.t, a: item.a, th: item.th });
-
-    renderLower(item, null);
-    detail = null;
-    LA.work(item.i).then((d) => { if (token === showToken) { detail = d; renderLower(item, d); syncDbar(); if (S.docent && playing) startDocent(); } }).catch(() => {});
-    if (!S.docent) schedule(S.interval * 1000);
-    else schedule(Math.max(S.interval, 20) * 1000 + 60000); // 도슨트가 끝나면 onDocentEnd 가 앞당김
-    // 다음 작품 미리 받기
+    workT0 = performance.now();
+    schedule(intervalMs()); // 해설이 있으면 prepareDocent 가 다시 정한다
+    renderNext();
+    LA.work(item.i).then((d) => {
+      if (token !== showToken) return;
+      detail = d; renderLower(item, d); setMatColor(el, d && d.palette);
+      prepareDocent();
+    }).catch(() => {});
     const nxt = list.items[order[(pos + 1) % order.length]];
     if (nxt) preload(nxt.im).catch(() => {});
   }
-
-
-  // ------------------------------------------------------------ 주인공 중심 크롭 & Ken Burns
-  // 예전: 제목 키워드로 '인물화면 위 28%' 같은 고정값 + 무작위 흔들림 → 전신 초상(마담 X 등)은 얼굴이 잘리고 몸통만 보였다.
-  // 지금: 작품마다 이미지에서 실측한 초점(item.f: 얼굴/돌출 영역)을 기준으로
-  //   · 꽉 채우기  — 화면을 가장자리까지 채우고, 얼굴은 화면 위쪽 40% 지점(보호 상자가 들어가면 전부 보이게)
-  //   · 시네마틱  — 같은 cover 배율(시작·줌 끝 모두 화면을 채움) + 초점을 고정점으로 천천히 다가감
-  //                 보호 상자가 안 맞아도 배율을 낮춰 검은 띠를 만들지 않고, 얼굴을 우선 영역에 둔다
-  //   · 전체보기  — 자르지 않음 (기존과 동일)
+  // 주인공 중심 크롭: 작품마다 실측한 초점(item.f)을 기준으로 cover 배치 + 초점을 고정점으로 Ken Burns
   function layoutSlide(el, item) {
     const img = el.querySelector(".art");
-    const mode = S.mode;
     const iw = Number(el.dataset.iw) || img.naturalWidth, ih = Number(el.dataset.ih) || img.naturalHeight;
-    const reset = () => {
-      ["left", "top", "width", "height", "inset", "transformOrigin"].forEach((k) => (img.style[k] = ""));
-      el.classList.remove("boxed");
-    };
-    if (mode === "fit" || !iw || !ih) { reset(); return null; }
+    const reset = () => { ["left", "top", "width", "height", "inset", "transformOrigin", "right", "bottom"].forEach((k) => (img.style[k] = "")); el.classList.remove("boxed"); };
+    if (S.mode === "fit" || !iw || !ih) { reset(); return null; }
     const W = el.clientWidth || innerWidth, H = el.clientHeight || innerHeight;
-    const fc = LA.focalOf(item, iw / ih);
-    const L = LA.cropLayout(iw, ih, W, H, fc, mode === "cinematic" ? "cinematic" : "cover");
-    img.style.inset = "auto";
-    img.style.left = L.left.toFixed(1) + "px";
-    img.style.top = L.top.toFixed(1) + "px";
-    img.style.width = L.w.toFixed(1) + "px";
-    img.style.height = L.h.toFixed(1) + "px";
-    img.style.transformOrigin = `${L.fx.toFixed(1)}px ${L.fy.toFixed(1)}px`;
-    el.classList.toggle("boxed", !L.covers); // 화면을 다 채우지 않으면 흐린 배경을 깐다
+    const L = LA.cropLayout(iw, ih, W, H, LA.focalOf(item, iw / ih), S.mode === "cinematic" ? "cinematic" : "cover");
+    Object.assign(img.style, { inset: "auto", right: "auto", bottom: "auto", left: L.left.toFixed(1) + "px", top: L.top.toFixed(1) + "px", width: L.w.toFixed(1) + "px", height: L.h.toFixed(1) + "px", transformOrigin: `${L.fx.toFixed(1)}px ${L.fy.toFixed(1)}px` });
+    el.classList.toggle("boxed", !L.covers);
     return L;
   }
-
   function setKenBurns(el, item) {
-    const dur = Math.max(S.interval, 20) + 4;
-    el.style.setProperty("--dur", dur + "s");
+    el.style.setProperty("--dur", Math.max(30, intervalMs() / 1000) + 6 + "s");
     const L = layoutSlide(el, item || currentWork);
-    // 초점(얼굴·주제)을 고정점으로 확대 → 주인공 쪽으로 다가가고, 보호 상자는 끝까지 화면 안에 남는다
     const zmax = L ? L.zmax : 1.12;
-    const s1 = Math.max(1.0, Math.min(zmax, 1.08 + Math.random() * 0.06));
     el.style.setProperty("--s0", "1");
-    el.style.setProperty("--s1", s1.toFixed(3));
+    el.style.setProperty("--s1", Math.max(1.0, Math.min(zmax, 1.08 + Math.random() * 0.06)).toFixed(3));
   }
-  addEventListener("resize", () => { clearTimeout(layoutSlide.t); layoutSlide.t = setTimeout(() => { if (currentWork) layoutSlide(slides[slot], currentWork); }, 150); });
+  const MAT_COLORS = { ivory: "#efe9dd", white: "#f6f6f4", charcoal: "#2b2a28" };
+  function layoutMat(el) {
+    const im = el && el.querySelector(".art"), mat = el && el.querySelector(".mat");
+    if (!im || !mat) return;
+    if (S.mode !== "fit" || S.mat === "off" || !im.naturalWidth) { mat.style.display = "none"; el.style.removeProperty("--mat-s"); return; }
+    const bw = im.offsetWidth, bh = im.offsetHeight, r = im.naturalWidth / im.naturalHeight;
+    if (!bw || !bh) return;
+    const pw = Math.min(bw, bh * r), ph = pw / r, m = Math.round(Math.min(bw, bh) * 0.055);
+    const sc = Math.min(1, (bw - 2 * m) / pw, (bh - 2 * m) / ph);
+    const w = pw * sc + 2 * m, h = ph * sc + 2 * m;
+    el.style.setProperty("--mat-s", sc.toFixed(4));
+    Object.assign(mat.style, { display: "block", width: w + "px", height: h + "px", left: im.offsetLeft + (bw - w) / 2 + "px", top: im.offsetTop + (bh - h) / 2 + "px" });
+    if (S.mat !== "auto") mat.style.background = MAT_COLORS[S.mat] || MAT_COLORS.ivory;
+    else if (!mat.dataset.auto) mat.style.background = MAT_COLORS.ivory;
+  }
+  function setMatColor(el, palette) {
+    const mat = el && el.querySelector(".mat"); if (!mat) return;
+    delete mat.dataset.auto;
+    if (S.mat === "auto" && palette && palette.length) {
+      const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+      const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+      const best = palette.map(rgb).filter((c) => c.every((v) => !isNaN(v))).sort((a, b) => lum(b) - lum(a))[0];
+      if (best) { const base = [239, 233, 221]; mat.style.background = `rgb(${best.map((v, i) => Math.round(base[i] * 0.72 + v * 0.28)).join(",")})`; mat.dataset.auto = "1"; }
+    }
+    layoutMat(el);
+  }
+  slides.forEach((el) => el.querySelector(".art").addEventListener("load", () => setTimeout(() => layoutMat(el), 650)));
 
-  // ------------------------------------------------------------ 로어서드
+  // ============================================================ 로어서드 · 다음 작품
   function renderLower(item, d) {
-    // 스크린리더에는 작품이 바뀔 때 제목·작가만 한 번 알린다 (자막 줄마다 읽지 않음)
     const say = `작품: ${item.t}${item.a ? ", " + item.a : ""}`;
     if ($("#srLive").textContent !== say) $("#srLive").textContent = say;
-    if (d) setMatColor(slides[slot], d.palette);
+    const n = `${listTitle()} · ${pos + 1} / ${fmt(order.length)}`;
+    $("#btnList").textContent = n;
+    $("#lKick").textContent = P.classList.contains("portrait") ? n : "지금 걸린 작품";
     $("#lTitle").textContent = item.t;
-    $("#lTitle").classList.toggle("long", (item.t || "").length > 34);
-    const sub = d && d.title_en && d.title_en !== item.t ? ` · ${d.title_en}` : "";
-    $("#lArtist").textContent = (item.a || "") + sub;
-    $("#lMuseum").textContent = d && d.kind === "photo" ? "PHOTO · " + (d.source_label || "") : (d && d.museum_name) || item.m || "";
-    $("#lYear").textContent = item.y ? String(item.y) : "";
-    const cap = $("#lCaption");
-    if (!cap.classList.contains("speaking")) cap.textContent = d ? d.caption || "" : "";
-    // 사진은 작가·라이선스 표기가 이용 조건이라 로어서드를 숨겨도 오른쪽 아래에 작게 남긴다
-    $("#credit").textContent = d && d.kind === "photo" ? d.credit : "";
+    $("#lTitle").classList.toggle("long", (item.t || "").length > 26);
+    const museum = d ? (d.kind === "photo" ? "사진 · " + (d.source_label || "") : d.museum_name || item.m) : item.m;
+    const meta = [item.a, (d && d.year) || item.y, d && d.medium && String(d.medium).replace(/\s*\(.*\)$/, ""), d && d.dims, museum].filter(Boolean).map(String);
+    $("#lMeta").textContent = [...new Set(meta)].join(" · ");
+    const cap = d ? d.caption || (d.body && d.body[0] && String(d.body[0].p).split(/\n/)[0]) || "" : "";
+    $("#lDesc").textContent = cap.length > 160 ? cap.slice(0, 158) + "…" : cap;
+    $("#credit").textContent = d && d.kind === "photo" ? d.credit || "" : "";
     syncFav();
     showLower(true);
   }
   function showLower(fresh) {
-    const lw = $("#lower");
     clearTimeout(lowerTimer);
-    if (S.lower === "off" && !(S.docent && docent.state === "playing")) { lw.classList.remove("show"); return; }
-    lw.classList.add("show");
-    if (S.lower === "auto" && fresh && !S.docent) lowerTimer = setTimeout(() => lw.classList.remove("show"), 10000);
+    const speaking = docentActive();
+    const hide = S.lower === "off" && !speaking;
+    P.classList.toggle("lower-hidden", hide);
+    if (!hide && S.lower === "auto" && fresh && !speaking) lowerTimer = setTimeout(() => { if (!docentActive()) P.classList.add("lower-hidden"); }, 12000);
+  }
+  function renderNext() {
+    const nx = list.items[order[(pos + 1) % order.length]];
+    $("#nextUp").hidden = !nx || order.length < 2;
+    if (!nx) return;
+    $("#nextImg").referrerPolicy = "no-referrer";
+    $("#nextImg").src = nx.th || nx.im; $("#nextTitle").textContent = nx.t;
   }
 
-  // ------------------------------------------------------------ 도슨트
-  // 이번 감상에서 이미 들려준 작가 소개 (같은 작가 작품이 이어지면 같은 문단을 반복하지 않는다)
-  const heardArtists = new Set();
-  /** 이 작품에서 실제로 읽을 문장. g: meta(기본 정보)·artist(작가 소개)·en(영문 원문) — 빌드가 붙인 묶음 표시 */
+  // ============================================================ 3) 도슨트 · 챕터
+  const heardArtists = new Set(); // 이번 감상에서 이미 들려준 작가 소개 (같은 작가가 이어지면 반복하지 않음)
   function docentLines(d) {
-    const all = (d && d.docent) || [];
-    if (!all.length) return { lines: [], audio: null };
-    // 제목·연도·소장처 3줄뿐인 작품은 도슨트를 건너뛰고 자막 없이 감상 (리포트: 템플릿 해설 3,209점)
-    if (all.every((l) => l.g === "meta")) return { lines: [], audio: null };
+    const all = ((d && d.docent) || []).filter((l) => l && l.t);
+    if (!all.length || all.every((l) => l.g === "meta")) return { lines: [], audio: null };
     const key = d.artist_id || d.artist || "";
     const hasArtist = all.some((l) => l.g === "artist");
     if (hasArtist && key && heardArtists.has(key) && !d.audio) {
@@ -217,167 +504,416 @@
     if (hasArtist && key) heardArtists.add(key);
     return { lines: all, audio: d.audio || null };
   }
-  function startDocent() {
-    syncDbar();
-    const { lines, audio } = docentLines(detail);
-    if (!lines.length) { schedule(S.interval * 1000); syncDbar(true); return; }
-    clearTimeout(timer);
-    docent.stop();
-    docent.load(lines, audio);
-    dbar.refresh();
-    setTimeout(() => { if (S.docent && playing && detail) docent.play(lines, audio); }, 1200);
+  const CH_NAME = { meta: "소개", story: "작품 이야기", note: "큐레이터 해설", wiki: "백과사전 속 작품", artist: "작가 이야기", en: "영문 해설", take: "한 줄 정리" };
+  /** 챕터: 빌드가 붙인 묶음(g)으로 나누고, 4문장 넘는 묶음은 쪼갠다. 묶음 정보가 없으면 3문장씩 */
+  function buildChapters(ls) {
+    const out = [];
+    if (!ls.some((l) => l.g)) {
+      for (let i = 0; i < ls.length; i += 3) out.push({ name: "해설 " + (out.length + 1), from: i, to: Math.min(ls.length, i + 3) - 1 });
+      return out;
+    }
+    let i = 0;
+    while (i < ls.length) {
+      const g = ls[i].g || "body";
+      let j = i;
+      while (j + 1 < ls.length && (ls[j + 1].g || "body") === g) j++;
+      const name = CH_NAME[g] || (out.length ? "해설" : "소개");
+      const n = j - i + 1, parts = n > 4 ? Math.ceil(n / 4) : 1, per = Math.ceil(n / parts);
+      for (let k = 0; k < parts; k++) out.push({ name: parts > 1 ? `${name} ${k + 1}` : name, from: i + k * per, to: Math.min(j, i + (k + 1) * per - 1) });
+      i = j + 1;
+    }
+    return out;
   }
-  function onDocentLine(i, line) {
-    const cap = $("#lCaption");
-    if (!line) { cap.classList.remove("speaking"); cap.textContent = (detail && detail.caption) || ""; return; }
-    cap.classList.add("speaking");
-    cap.textContent = line.t;
-    $("#lower").classList.add("show");
+  const docentActive = () => S.docent && lines.length > 0 && docent.state !== "idle";
+  function resv() {
+    const p = P.classList.contains("portrait");
+    const has = S.docent && lines.length > 0;
+    P.style.setProperty("--resv", `calc(${has ? (p ? 850 : 356) : p ? 560 : 56}px * var(--u))`);
   }
+  function prepareDocent() {
+    const r = S.docent ? docentLines(detail) : { lines: [], audio: null };
+    lines = r.lines;
+    docent.textOnly = S.voice === "text";
+    docent.load(lines, r.audio);
+    chapters = lines.length ? buildChapters(lines) : [];
+    tl = lines.length ? docent.timeline() : null;
+    P.classList.toggle("no-script", !lines.length);
+    resv(); layoutMat(slides[slot]);
+    renderScript(); renderBar(); setSub(-1);
+    if (!lines.length) { schedule(intervalMs()); return; }
+    clearTimeout(timer); progDur = 0;
+    const token = showToken;
+    setTimeout(() => { if (token === showToken && playing && S.docent && docent.state === "idle") docent.play(lines, r.audio, 0); }, 1200);
+  }
+  function startDocent() { if (detail) { docent.stop(); prepareDocent(); } }
+  function quoteEm(t) { return esc(t).replace(/(“[^”]{1,60}”|‘[^’]{1,40}’|〈[^〉]{1,40}〉|《[^》]{1,40}》|「[^」]{1,40}」)/g, "<em>$1</em>"); }
+  function setSub(i) {
+    const L = (k) => (k >= 0 && k < lines.length ? lines[k] : null);
+    const c = L(i), p = L(i - 1), n = L(i + 1);
+    $("#subPrev").textContent = c && p ? p.t : "";
+    $("#subCur").innerHTML = c ? quoteEm(c.t) : lines.length ? `<span style="color:var(--dim)">${S.voice === "text" ? "자막 해설이" : "도슨트가"} 곧 시작돼요</span>` : "";
+    $("#subCur").lang = c && c.l === "en" ? "en" : "ko";
+    $("#subNext").textContent = c && n ? "다음 · " + n.t : "";
+    document.querySelectorAll("#scriptBody li").forEach((li) => { const k = Number(li.dataset.i); li.classList.toggle("cur", k === i); li.classList.toggle("done", k < i); });
+    if (i >= 0 && scriptOn && performance.now() - userScrollT > 4000) { const li = $(`#scriptBody li[data-i="${i}"]`); if (li) li.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    document.querySelectorAll("#pbLabels span").forEach((s) => { const ch = chapters[Number(s.dataset.c)]; s.classList.toggle("on", !!ch && i >= ch.from && i <= ch.to); });
+  }
+  function onDocentLine(i) { setSub(i); if (i >= 0) { clearTimeout(lowerTimer); P.classList.remove("lower-hidden"); } }
+  let voiceMode = "";
   function onDocentState(state, mode) {
-    if (state !== "playing") return;
-    $("#voiceNote").textContent = mode === "audio" ? "지금 해설: 미리 녹음한 신경망 음성"
-      : mode === "speech" ? "지금 해설: 이 기기의 내장 음성 (기기마다 음질이 달라요)" : "지금 해설: 음성 없이 자막만";
+    if (state === "playing") voiceMode = mode;
+    const vn = document.querySelector("#settingsPanel #voiceNote");
+    if (vn && state === "playing") vn.textContent = mode === "audio" ? "지금 해설: 미리 녹음한 신경망 음성" : mode === "speech" ? "지금 해설: 이 기기의 내장 음성 (기기마다 음질이 달라요)" : "지금 해설: 음성 없이 자막만";
+    duckTarget();
   }
   function onDocentEnd() {
-    if (!playing) return;
-    if (S.lower === "auto") lowerTimer = setTimeout(() => $("#lower").classList.remove("show"), 4000);
-    schedule(6000); // 해설이 끝나면 잠시 감상 후 다음 작품
+    setSub(-1);
+    duckTarget();
+    if (!playing || docent.loop) return;
+    if (S.lower === "auto") lowerTimer = setTimeout(() => P.classList.add("lower-hidden"), 4000);
+    const rest = S.dur === "docent" ? 6000 : Math.max(6000, intervalMs() - (performance.now() - workT0));
+    schedule(rest);
   }
-
-  // ------------------------------------------------------------ 타이머 & 진행바
+  const intervalMs = () => (S.dur === "docent" ? 180 : Number(S.dur) || 180) * 1000;
   function schedule(ms) {
     clearTimeout(timer);
     progT0 = performance.now(); progDur = ms;
     if (playing) timer = setTimeout(() => show(1), ms);
   }
-  (function tick() {
-    const p = $("#progress");
-    if (playing && progDur) p.style.width = Math.min(100, ((performance.now() - progT0) / progDur) * 100) + "%";
-    requestAnimationFrame(tick);
+
+  // ============================================================ 포커스 스크립트 서랍
+  let userScrollT = 0;
+  $("#scriptBody").addEventListener("wheel", () => (userScrollT = performance.now()), { passive: true });
+  $("#scriptBody").addEventListener("touchmove", () => (userScrollT = performance.now()), { passive: true });
+  const msAtLine = (i) => (tl ? tl.marks[i] || 0 : 0);
+  const chEnd = (ch) => (tl ? (ch.to + 1 < tl.marks.length ? tl.marks[ch.to + 1] : tl.dur) : 0);
+  function renderScript() {
+    const el = $("#scriptBody");
+    if (!lines.length) {
+      el.innerHTML = `<p class="ds" style="padding:20px 0">${S.docent ? "이 작품은 도슨트 해설이 없어요. 작품 정보는 ⓘ 에서 볼 수 있어요." : "도슨트가 꺼져 있어요. 아래 ‘도슨트’ 버튼으로 켤 수 있어요."}</p>`;
+      return;
+    }
+    el.innerHTML = chapters.map((ch, c) => `<section class="ch" data-c="${c}"><h4><button type="button" class="go-ch" data-seek="${ch.from}"><span class="n">${String(c + 1).padStart(2, "0")}</span>${esc(ch.name)}</button>
+        <span class="r">${fd(msAtLine(ch.from))}–${fd(chEnd(ch))}</span><button type="button" class="lp" data-loop="${c}" aria-pressed="false">⟲ 반복</button></h4>
+        <ul>${lines.slice(ch.from, ch.to + 1).map((l, k) => { const i = ch.from + k; return `<li data-i="${i}"${l.l === "en" ? ' lang="en"' : ""}><button type="button" data-seek="${i}"><span class="ts">${fd(msAtLine(i))}</span><p>${esc(l.t)}</p></button></li>`; }).join("")}</ul></section>`).join("");
+    syncLoopUI();
+  }
+  $("#scriptBody").addEventListener("click", (e) => {
+    const lp = e.target.closest("[data-loop]");
+    if (lp) { const ch = chapters[Number(lp.dataset.loop)]; if (isLoop(ch.from, ch.to)) clearLoop(); else setLoopIdx(ch.from, ch.to); return; }
+    const s = e.target.closest("[data-seek]");
+    if (s) seekLine(Number(s.dataset.seek));
+  });
+  function toggleScript(on) {
+    scriptOn = on == null ? !scriptOn : on;
+    $("#script").hidden = !scriptOn;
+    P.classList.toggle("script-open", scriptOn);
+    $("#btnScript").setAttribute("aria-pressed", String(scriptOn));
+    if (scriptOn) { const li = $("#scriptBody li.cur"); if (li) li.scrollIntoView({ block: "center" }); }
+    setTimeout(() => { layoutSlide(slides[slot], currentWork); layoutMat(slides[slot]); renderBar(); }, 50);
+  }
+  $("#btnScript").addEventListener("click", () => toggleScript());
+  document.querySelector("[data-close-script]").addEventListener("click", () => toggleScript(false));
+
+  // ============================================================ 구간 반복 · 문장 반복 · 속도
+  let loopIdx = null; // [from, to] 문장 범위
+  const isLoop = (a, b) => loopIdx && loopIdx[0] === a && loopIdx[1] === b;
+  function ensurePlaying() { if (!playing) setPlaying(true); if (docent.state === "idle" && lines.length) docent.play(lines, docent.audio, loopIdx ? loopIdx[0] : 0); }
+  function setLoopIdx(a, b, fromSentence) {
+    if (!tl) return;
+    loopIdx = [Math.min(a, b), Math.max(a, b)];
+    sentenceLoop = !!fromSentence;
+    const A = tl.marks[loopIdx[0]] || 0, B = loopIdx[1] + 1 < tl.marks.length ? tl.marks[loopIdx[1] + 1] : tl.dur;
+    docent.setLoop(A, B);
+    clearTimeout(timer);
+    ensurePlaying();
+    if (docent.i < loopIdx[0] || docent.i > loopIdx[1]) docent.seek(loopIdx[0]);
+    syncLoopUI(0);
+  }
+  function clearLoop() { loopIdx = null; sentenceLoop = false; abState = 0; abA = null; docent.setLoop(null); syncLoopUI(); }
+  function syncLoopUI(n) {
+    const on = !!loopIdx;
+    const rep = $("#subRep");
+    rep.hidden = !on;
+    if (on) {
+      const k = (docent.loop && docent.loop.n) || n || 0;
+      rep.textContent = sentenceLoop ? `⟲ 이 문장 반복 중 · ${k + 1}회째` : `⟲ 구간 반복 중 · ${loopIdx[0] + 1}–${loopIdx[1] + 1}번째 문장 · ${k + 1}회째`;
+    }
+    const ab = $("#btnAB");
+    ab.setAttribute("aria-pressed", String((on && !sentenceLoop) || abState === 1));
+    ab.textContent = abState === 1 ? "B 지점 누르기" : on && !sentenceLoop ? "구간 반복 해제" : "구간 반복 A–B";
+    $("#btnRepeat").setAttribute("aria-pressed", String(on && sentenceLoop));
+    $("#btnRepeat").textContent = on && sentenceLoop ? "문장 반복 해제" : "문장 반복";
+    document.querySelectorAll("#scriptBody .ch").forEach((s) => { const ch = chapters[Number(s.dataset.c)]; const m = !!ch && isLoop(ch.from, ch.to); s.classList.toggle("loop", m); const b = s.querySelector(".lp"); if (b) { b.setAttribute("aria-pressed", String(m)); b.textContent = m ? "⟲ 반복 중" : "⟲ 반복"; } });
+    $("#btnRate").textContent = S.rate.toFixed(1) + "×";
+  }
+  function pressAB() {
+    if (!lines.length) return;
+    if (loopIdx && !sentenceLoop) { clearLoop(); toast("구간 반복을 껐어요"); return; }
+    const i = Math.max(0, docent.i);
+    if (abState === 0) { abState = 1; abA = i; syncLoopUI(); toast(`A 지점 · ${i + 1}번째 문장`); ensurePlaying(); return; }
+    abState = 0; setLoopIdx(abA, i); toast(`${Math.min(abA, i) + 1}–${Math.max(abA, i) + 1}번째 문장을 반복해요`);
+  }
+  function pressRepeat() {
+    if (!lines.length) return;
+    if (loopIdx && sentenceLoop) { clearLoop(); toast("문장 반복을 껐어요"); return; }
+    const i = Math.max(0, docent.i);
+    abState = 0; setLoopIdx(i, i, true);
+  }
+  function cycleRate() {
+    const R5 = [0.8, 0.9, 1, 1.1, 1.2];
+    S.rate = R5[(R5.indexOf(S.rate) + 1) % R5.length] || 1;
+    docent.rate = S.rate; save();
+    tl = lines.length ? docent.timeline() : null;
+    if (loopIdx) setLoopIdx(loopIdx[0], loopIdx[1], sentenceLoop);
+    renderScript(); renderBar(); syncLoopUI(); setPressedAll("rate", S.rate);
+  }
+  $("#btnAB").addEventListener("click", pressAB);
+  $("#btnRepeat").addEventListener("click", pressRepeat);
+  $("#btnRate").addEventListener("click", cycleRate);
+  function seekLine(i) {
+    if (!lines.length) return;
+    if (loopIdx && (i < loopIdx[0] || i > loopIdx[1])) clearLoop();
+    clearTimeout(timer);
+    if (!playing) setPlaying(true);
+    docent.seek(i);
+    setSub(i);
+  }
+
+  // ============================================================ 재생바 (챕터 구간 · 문장 눈금 · 드래그)
+  const track = $("#pbTrack");
+  function renderBar() {
+    if (!lines.length || !tl) { track.innerHTML = ""; $("#pbLabels").innerHTML = ""; return; }
+    const segDur = (ch) => Math.max(1, chEnd(ch) - msAtLine(ch.from));
+    track.innerHTML = chapters.map((ch, c) => {
+      const a = msAtLine(ch.from), d = segDur(ch);
+      const ticks = [];
+      for (let i = ch.from + 1; i <= ch.to; i++) ticks.push(`<span class="tick" style="left:${(((msAtLine(i) - a) / d) * 100).toFixed(2)}%"></span>`);
+      return `<div class="sg" data-c="${c}" style="flex:${d.toFixed(0)} 1 0"><i></i>${ticks.join("")}</div>`;
+    }).join("") + `<span class="lz" hidden></span><span class="ab" data-ab="a" hidden>A</span><span class="ab" data-ab="b" hidden>B</span><span class="head"></span><span class="tip" hidden></span>`;
+    $("#pbLabels").innerHTML = chapters.map((ch, c) => `<span data-c="${c}" style="flex:${segDur(ch).toFixed(0)} 1 0">${esc(ch.name)}<b>${fd(msAtLine(ch.from))}</b></span>`).join("");
+    setSub(docent.i);
+  }
+  // 시간(ms) ↔ 트랙 안 x(px). 구간 사이 틈을 고려해 구간 단위로 계산 (offsetLeft 는 회전과 무관)
+  function xOf(ms) {
+    const sgs = track.querySelectorAll(".sg");
+    for (let c = 0; c < sgs.length; c++) {
+      const ch = chapters[c], a = msAtLine(ch.from), b = chEnd(ch);
+      if (ms <= b || c === sgs.length - 1) return sgs[c].offsetLeft + Math.max(0, Math.min(1, (ms - a) / Math.max(1, b - a))) * sgs[c].offsetWidth;
+    }
+    return 0;
+  }
+  function msAtX(x) {
+    const sgs = track.querySelectorAll(".sg");
+    for (let c = 0; c < sgs.length; c++) {
+      const s = sgs[c];
+      if (x <= s.offsetLeft + s.offsetWidth + 3 || c === sgs.length - 1) {
+        const ch = chapters[c], a = msAtLine(ch.from), b = chEnd(ch);
+        return a + Math.max(0, Math.min(1, (x - s.offsetLeft) / s.offsetWidth)) * (b - a);
+      }
+    }
+    return 0;
+  }
+  function localX(e) { // 화면 좌표 → 트랙 안 x (회전 고려)
+    const r = track.getBoundingClientRect();
+    if (R.classList.contains("r90")) return ((e.clientY - r.top) / r.height) * track.offsetWidth;
+    if (R.classList.contains("r-90")) return ((r.bottom - e.clientY) / r.height) * track.offsetWidth;
+    return e.clientX - r.left;
+  }
+  const lineAtMs = (ms) => { const m = tl.marks; let i = 0; while (i + 1 < m.length && m[i + 1] <= ms) i++; return i; };
+  function showTip(x, ms) {
+    const tip = track.querySelector(".tip"); if (!tip) return;
+    const i = lineAtMs(ms);
+    tip.hidden = false; tip.style.left = x + "px";
+    tip.textContent = `${fd(ms)} · ${lines[i].t.slice(0, 40)}${lines[i].t.length > 40 ? "…" : ""}`;
+  }
+  let dragging = false;
+  track.addEventListener("pointerdown", (e) => {
+    if (!tl) return;
+    dragging = true; track.setPointerCapture(e.pointerId);
+    showTip(localX(e), msAtX(localX(e)));
+  });
+  track.addEventListener("pointermove", (e) => { if (tl && (dragging || e.pointerType === "mouse")) showTip(localX(e), msAtX(localX(e))); });
+  track.addEventListener("pointerleave", () => { if (!dragging) { const t = track.querySelector(".tip"); if (t) t.hidden = true; } });
+  track.addEventListener("pointerup", (e) => {
+    if (!dragging) return;
+    dragging = false;
+    const t = track.querySelector(".tip"); if (t) t.hidden = true;
+    const ms = msAtX(localX(e));
+    if (loopIdx) { const i = lineAtMs(ms); if (i < loopIdx[0] || i > loopIdx[1]) clearLoop(); }
+    clearTimeout(timer);
+    if (!playing) setPlaying(true);
+    if (docent.state === "idle") docent.play(lines, docent.audio, lineAtMs(ms));
+    docent.seekMs(ms);
+  });
+  track.addEventListener("keydown", (e) => {
+    if (!tl) return;
+    const i = Math.max(0, docent.i);
+    if (e.key === "ArrowRight") { seekLine(Math.min(lines.length - 1, i + 1)); e.preventDefault(); e.stopPropagation(); }
+    if (e.key === "ArrowLeft") { seekLine(Math.max(0, i - 1)); e.preventDefault(); e.stopPropagation(); }
+    if (e.key === "Home") { seekLine(0); e.preventDefault(); e.stopPropagation(); }
+  });
+  $("#pbLabels").addEventListener("click", (e) => { const s = e.target.closest("[data-c]"); if (s) seekLine(chapters[Number(s.dataset.c)].from); });
+  (function tickBar() {
+    if (started) {
+      if (lines.length && tl) {
+        const now = docent.state === "idle" ? (docent._ended ? tl.dur : 0) : docent.position();
+        const sgs = track.querySelectorAll(".sg");
+        sgs.forEach((s, c) => {
+          const ch = chapters[c], a = msAtLine(ch.from), b = chEnd(ch);
+          s.firstChild.style.width = (Math.max(0, Math.min(1, (now - a) / Math.max(1, b - a))) * 100).toFixed(2) + "%";
+          s.classList.toggle("loop", !!loopIdx && ch.from >= loopIdx[0] && ch.to <= loopIdx[1]);
+        });
+        const head = track.querySelector(".head");
+        if (head) head.style.left = xOf(now) + "px";
+        const lz = track.querySelector(".lz"), A = track.querySelector('[data-ab="a"]'), B = track.querySelector('[data-ab="b"]');
+        if (lz) {
+          const on = !!loopIdx || abState === 1;
+          const a = loopIdx ? msAtLine(loopIdx[0]) : abA != null ? msAtLine(abA) : 0;
+          const b = loopIdx ? (loopIdx[1] + 1 < tl.marks.length ? tl.marks[loopIdx[1] + 1] : tl.dur) : a;
+          lz.hidden = !loopIdx; A.hidden = !on; B.hidden = !loopIdx;
+          if (on) { const xa = xOf(a), xb = xOf(b); lz.style.left = xa + "px"; lz.style.width = Math.max(2, xb - xa) + "px"; A.style.left = xa + "px"; B.style.left = xb + "px"; }
+        }
+        $("#pbTime").innerHTML = `<b>${fd(now)}</b> / ${fd(tl.dur)}`;
+        track.setAttribute("aria-valuenow", String(Math.round((now / tl.dur) * 100)));
+        track.setAttribute("aria-valuetext", `${fd(now)} / ${fd(tl.dur)}`);
+      } else if (list) {
+        const el = progDur ? Math.min(progDur, (playing ? performance.now() : pausedAt || performance.now()) - progT0) : 0;
+        $("#miniL").textContent = `작품 ${pos + 1} / ${fmt(order.length)}`;
+        $("#miniFill").style.width = progDur ? ((el / progDur) * 100).toFixed(2) + "%" : "0";
+        $("#miniR").textContent = playing ? `다음 작품까지 ${fd(Math.max(0, progDur - el))}` : "일시정지";
+        $("#pbTime").innerHTML = `<b>${fd(el)}</b> / ${fd(progDur)}`;
+      }
+    }
+    requestAnimationFrame(tickBar);
   })();
 
+  // ============================================================ 재생 · 정지
+  let pausedAt = 0;
   function setPlaying(v) {
     playing = v;
     $("#btnPlay").innerHTML = icon(v ? "pause" : "play");
     $("#btnPlay").setAttribute("aria-label", v ? "일시정지" : "재생");
     if (v) {
-      if (S.docent && docent.state === "paused") docent.resume();
-      else if (S.docent && detail && docent.state === "idle") startDocent();
-      else schedule(Math.max(4000, progDur - (performance.now() - progT0)));
-      if (bgmOn) bgm.play().catch(() => {});
+      const rest = progDur ? Math.max(4000, progDur - (pausedAt - progT0)) : intervalMs();
+      if (S.docent && lines.length && docent.state === "paused") docent.resume();
+      else if (S.docent && lines.length && docent.state === "idle" && !docent._ended) docent.play(lines, docent.audio, Math.max(0, docent.i));
+      else if (!docentActive()) schedule(rest);
+      if (bgmOn) bgm.play().catch(needTap);
     } else {
+      pausedAt = performance.now();
       clearTimeout(timer);
       docent.pause();
       bgm.pause();
     }
   }
 
-  // ------------------------------------------------------------ UI 상태 반영
-  const MODES = { fit: ["fit", "전체보기"], cinematic: ["cinema", "시네마틱"], fill: ["expand", "꽉 채우기"] };
-  function syncDbar(skip) {
-    const on = !skip && S.docent && detail && (detail.docent || []).some((l) => l.g !== "meta");
-    document.getElementById("frameDbar").hidden = !on;
-    body.classList.toggle("docent-on", !!on);
+  // ============================================================ 배경음악 (도슨트 중 볼륨 낮춤)
+  const bgm = new Audio();
+  bgm.preload = "auto";
+  let bgmQueue = [], bgmIdx = 0, bgmOn = false, bgmUrl = null;
+  async function bgmPlayCurrent() {
+    if (!bgmQueue.length) return;
+    const t = bgmQueue[bgmIdx % bgmQueue.length];
+    if (bgmUrl) { URL.revokeObjectURL(bgmUrl); bgmUrl = null; }
+    bgm.src = t.local ? (bgmUrl = await LA.localMusic.url(t.local)) : t.src;
+    $("#musicName").textContent = t.title;
+    bgm.play().catch(needTap);
   }
+  bgm.addEventListener("ended", () => { bgmIdx++; bgmPlayCurrent(); });
+  bgm.addEventListener("error", () => { if (bgmOn && bgmQueue.length > 1 && bgmIdx < bgmQueue.length * 2) { bgmIdx++; bgmPlayCurrent(); } });
+  async function setBgm(on) {
+    bgmOn = on;
+    $("#btnMusic").setAttribute("aria-pressed", String(on));
+    if (on) {
+      bgmQueue = await musicTracks();
+      if (!bgmQueue.length) { bgmOn = false; $("#btnMusic").setAttribute("aria-pressed", "false"); $("#musicName").textContent = "음악 꺼짐"; if (S.musicSrc !== "off") toast("고른 음악이 없어요 · 설정에서 곡을 골라 주세요"); return; }
+      bgm.volume = 0;
+      if (bgm.src && !bgm.ended) { bgm.play().catch(needTap); $("#musicName").textContent = (bgmQueue[bgmIdx % bgmQueue.length] || {}).title || "음악"; }
+      else bgmPlayCurrent();
+    } else { bgm.pause(); $("#musicName").textContent = "음악 꺼짐"; }
+    LA.prefs.update((p) => { p.music.enabled = on; });
+    duckTarget();
+  }
+  let bgmTarget = 0;
+  function duckTarget() {
+    const m = LA.prefs.get().music;
+    const vol = m.volume == null ? 0.35 : m.volume;
+    const speaking = docent.state === "playing" && voiceMode !== "text" && S.voice !== "text";
+    bgmTarget = speaking && m.duck !== false ? vol * (duck() / 100) : vol;
+    $("#musicDuck").textContent = bgmOn && speaking && duck() < 100 ? `· 도슨트 중 ${duck()}%` : "";
+  }
+  (function ease() { if (bgmOn) bgm.volume = Math.max(0, Math.min(1, bgm.volume + (bgmTarget - bgm.volume) * 0.08)); requestAnimationFrame(ease); })();
+  $("#btnMusic").addEventListener("click", () => { if (S.musicSrc === "off") S.musicSrc = "pick"; setBgm(!bgmOn); });
+
+  // 브라우저가 자동 재생을 막으면 한 번 눌러 달라고 안내
+  function needTap() { if (started) $("#tapHint").hidden = false; }
+  function unlockSound() {
+    $("#tapHint").hidden = true;
+    LA.Docent.unlock();
+    enterFs();
+    if (bgmOn) bgm.play().catch(() => {});
+    if (playing && S.docent && lines.length && docent.state !== "playing") docent.play(lines, docent.audio, Math.max(0, docent.i));
+  }
+  $("#tapBtn").addEventListener("click", unlockSound);
+
+  // ============================================================ 화면 상태 반영
   function applySettings() {
-    body.classList.remove("mode-fit", "mode-fill", "mode-cinematic");
-    body.classList.add("mode-" + S.mode);
-    body.classList.toggle("caption-quiet", S.caption === "quiet");
-    body.classList.toggle("big-text", !!S.bigText);
-    body.classList.toggle("mat-on", S.mat !== "off");
+    P.classList.remove("mode-fit", "mode-fill", "mode-cinematic");
+    P.classList.add("mode-" + S.mode);
+    P.classList.toggle("caption-quiet", S.caption === "quiet");
+    P.classList.toggle("big-text", !!S.bigText);
+    P.classList.toggle("mat-on", S.mat !== "off" && S.mode === "fit");
     applyNight();
     slides.forEach(layoutMat);
-    $("#modeIcon").innerHTML = icon(MODES[S.mode][0]);
-    $("#modeLabel").textContent = MODES[S.mode][1];
-    $("#btnDocent").setAttribute("aria-pressed", String(S.docent));
-    syncDbar();
+    $("#btnDocent").setAttribute("aria-pressed", String(!!S.docent));
     $("#clock").hidden = !S.clock;
     docent.rate = S.rate;
-    document.querySelectorAll(".seg").forEach((g) => {
-      const k = g.dataset.key;
-      g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(S[k]) === b.dataset.v)));
-    });
-    document.querySelectorAll("input[data-key]").forEach((i) => (i.checked = !!S[i.dataset.key]));
+    ["mode", "orient", "rotate", "dur", "rate", "lower", "caption", "mat"].forEach((k) => setPressedAll(k, S[k]));
+    setPressedAll("voice", S.voice);
+    $("#segMode [data-v='cinematic']").setAttribute("aria-pressed", String(S.mode !== "fit"));
+    document.querySelectorAll("[data-settings] input[data-key]").forEach((i) => (i.checked = !!S[i.dataset.key]));
+    syncLoopUI();
     save();
   }
-  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1700); }
-
-  // ------------------------------------------------------------ 매트 (전체보기에서 그림 둘레 여백)
-  // 그림이 실제로 그려지는 크기를 계산해 그 둘레에 매트를 깔고, 그림은 매트 폭만큼 작게 (CSS --mat-s)
-  const MAT_COLORS = { ivory: "#efe9dd", white: "#f6f6f4", charcoal: "#2b2a28" };
-  function layoutMat(el) {
-    if (!el) return;
-    const im = el.querySelector(".art"), mat = el.querySelector(".mat");
-    if (!im || !mat) return;
-    if (S.mode !== "fit" || S.mat === "off" || !im.naturalWidth) { mat.style.display = "none"; el.style.removeProperty("--mat-s"); return; }
-    const bw = im.offsetWidth, bh = im.offsetHeight, r = im.naturalWidth / im.naturalHeight;
-    if (!bw || !bh) return;
-    const pw = Math.min(bw, bh * r), ph = pw / r;              // 매트 없이 그려질 그림 크기
-    const m = Math.round(Math.min(bw, bh) * 0.055);            // 매트 폭
-    const sc = Math.min(1, (bw - 2 * m) / pw, (bh - 2 * m) / ph);
-    const w = pw * sc + 2 * m, h = ph * sc + 2 * m;
-    el.style.setProperty("--mat-s", sc.toFixed(4));
-    Object.assign(mat.style, { display: "block", width: w + "px", height: h + "px",
-      left: im.offsetLeft + (bw - w) / 2 + "px", top: im.offsetTop + (bh - h) / 2 + "px" });
-    if (S.mat !== "auto") mat.style.background = MAT_COLORS[S.mat] || MAT_COLORS.ivory;
-    else if (!mat.dataset.auto) mat.style.background = MAT_COLORS.ivory;
-  }
-  /** '작품 색에 맞춤': 작품 팔레트에서 가장 밝은 색을 아이보리 쪽으로 섞어 은은한 매트 색으로 */
-  function setMatColor(el, palette) {
-    const mat = el && el.querySelector(".mat");
-    if (!mat) return;
-    delete mat.dataset.auto;
-    if (S.mat !== "auto" || !palette || !palette.length) { layoutMat(el); return; }
-    const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-    const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-    const best = palette.map(rgb).filter((c) => c.every((v) => !isNaN(v))).sort((a, b) => lum(b) - lum(a))[0];
-    if (!best) { layoutMat(el); return; }
-    const base = [239, 233, 221], mix = best.map((v, i) => Math.round(base[i] * 0.72 + v * 0.28));
-    mat.style.background = `rgb(${mix.join(",")})`;
-    mat.dataset.auto = "1";
-    layoutMat(el);
-  }
-  slides.forEach((el) => el.querySelector(".art").addEventListener("load", () => layoutMat(el)));
-  addEventListener("resize", () => slides.forEach(layoutMat));
-
-  // ------------------------------------------------------------ 야간 자동 어둡게 (22시~7시)
-  function applyNight() {
-    const h = new Date().getHours();
-    body.classList.toggle("night", !!S.night && (h >= 22 || h < 7));
-  }
+  function applyNight() { const h = new Date().getHours(); P.classList.toggle("night", !!S.night && (h >= 22 || h < 7)); }
   setInterval(applyNight, 60000);
+  function tickClock() { const d = new Date(); $("#clock").textContent = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; }
+  setInterval(tickClock, 15000); tickClock();
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; R.appendChild(t); setTimeout(() => t.remove(), 1800); }
+  function syncFav() {
+    const it = list && list.items[order[pos]];
+    const on = !!it && LA.prefs.isFav(it.i);
+    $("#btnFav").setAttribute("aria-pressed", String(on));
+    $("#btnFav").setAttribute("aria-label", on ? "즐겨찾기 해제" : "즐겨찾기");
+  }
+  $("#btnFav").addEventListener("click", () => {
+    const it = cur(); if (!it) return;
+    const on = LA.prefs.toggleFav(Object.assign({ i: it.i, t: it.t, a: it.a, y: it.y, th: it.th, im: it.im, m: it.m }, it.f ? { f: it.f } : {}));
+    syncFav(); toast(on ? "즐겨찾기에 담았어요" : "즐겨찾기에서 뺐어요");
+  });
 
-  // ------------------------------------------------------------ 컨트롤 자동 숨김
+  // ============================================================ 컨트롤 자동 숨김 · 전체화면 · 화면 꺼짐 방지
   let idleT = null;
   function wake() {
-    $("#chrome").classList.add("show");
-    body.classList.add("chrome-on");
-    body.classList.remove("idle");
+    if (!started) return;
+    P.classList.remove("idle");
     clearTimeout(idleT);
-    idleT = setTimeout(() => { if (!document.querySelector(".sheet:not([hidden])")) { $("#chrome").classList.remove("show"); body.classList.remove("chrome-on"); body.classList.add("idle"); } }, 3200);
+    idleT = setTimeout(() => { if (!document.querySelector(".sheet:not([hidden])") && !dragging) P.classList.add("idle"); }, 3500);
   }
   ["mousemove", "pointerdown", "keydown"].forEach((e) => addEventListener(e, wake, { passive: true }));
-
-  // ------------------------------------------------------------ 전체화면 & 화면 꺼짐 방지
   function enterFs() {
-    const el = document.documentElement;
-    const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+    const el = document.documentElement, fn = el.requestFullscreen || el.webkitRequestFullscreen;
     if (fn && !document.fullscreenElement) { try { const r = fn.call(el); if (r && r.catch) r.catch(() => {}); } catch (e) { /* iOS 사파리 미지원 */ } }
   }
-  function toggleFs() {
-    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-    else enterFs();
-  }
+  function exitFs() { if (document.fullscreenElement || document.webkitFullscreenElement) { try { const r = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (r && r.catch) r.catch(() => {}); } catch (e) { /* 무시 */ } } }
+  function toggleFs() { if (document.fullscreenElement || document.webkitFullscreenElement) exitFs(); else enterFs(); }
   document.addEventListener("fullscreenchange", () => { $("#btnFs").innerHTML = icon(document.fullscreenElement ? "shrink" : "expand"); });
   let wakeLock = null;
-  async function keepAwake() {
-    try { if ("wakeLock" in navigator) { wakeLock = await navigator.wakeLock.request("screen"); } } catch (e) { /* 미지원 */ }
-  }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && $("#gate").hidden) keepAwake(); });
+  async function keepAwake() { try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch (e) { /* 미지원 */ } }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && started) keepAwake(); });
 
-  // ------------------------------------------------------------ 패널
-  // 패널은 대화상자처럼: 열면 패널 안으로 포커스를 옮기고, Tab 은 패널 안에서만 돌고, 닫으면 연 버튼으로 돌려준다
+  // ============================================================ 패널 (해설 · 설정) — 대화상자처럼 포커스 가두기
   let sheetOpener = null;
   const focusables = (el) => [...el.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((x) => !x.disabled && x.offsetParent !== null);
   function openSheet(id) {
@@ -395,235 +931,129 @@
   }
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Tab") return;
-    const sh = document.querySelector(".sheet:not([hidden])");
-    if (!sh) return;
-    const f = focusables(sh);
-    if (!f.length) return;
+    const sh = document.querySelector(".sheet:not([hidden])"); if (!sh) return;
+    const f = focusables(sh); if (!f.length) return;
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     else if (!sh.contains(document.activeElement)) { e.preventDefault(); f[0].focus(); }
   });
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeSheets));
-
   function renderInfo() {
-    const item = cur();
-    currentWork = item;
-    const d = detail || {};
+    const item = cur(), d = detail || {};
     const sections = (d.body || []).map((b) => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join("");
-    // 작가 소개는 같은 작가 작품마다 같은 글 → 작품 해설과 구분해서 맨 아래에
-    const note = d.artist_note && d.artist_note.p
-      ? `<div class="artist-note"><h4>작가에 대하여 · ${esc(item.a)}</h4><p>${esc(d.artist_note.p)}</p><p class="faint small">같은 작가의 다른 작품에도 함께 나오는 작가 소개입니다.</p></div>` : "";
-    const script = (d.docent || []).filter((l) => l.g !== "meta" || (d.docent || []).some((x) => x.g !== "meta"));
-    const transcript = script.length && script.some((l) => l.g !== "meta")
-      ? `<details class="transcript"><summary>도슨트 대본 전체 보기</summary><ol>${script.map((l) => `<li${l.l === "en" ? ' lang="en"' : ""}>${esc(l.t)}</li>`).join("")}</ol></details>` : "";
+    const note = d.artist_note && d.artist_note.p ? `<div class="artist-note"><h4>작가에 대하여 · ${esc(item.a)}</h4><p>${esc(d.artist_note.p)}</p></div>` : "";
     const rightsNote = d.rights === "unverified" ? '<p class="rights-note small">ⓘ 이용조건을 확인하고 있는 외부 디지털 갤러리 자료입니다.</p>' : "";
     const meta = [d.year || item.y, d.medium, d.dims, d.museum_name].filter(Boolean).map(esc).join(" · ");
-    $("#infoBody").innerHTML = `
-      <h3>${esc(item.t)}</h3>
-      ${d.title_en ? `<p class="faint">${esc(d.title_en)}</p>` : ""}
-      <p class="muted" style="margin-top:6px">${esc(item.a)}</p>
-      <p class="faint small" style="margin-top:6px">${meta}</p>
-      ${rightsNote}
+    $("#infoBody").innerHTML = `<h3>${esc(item.t)}</h3>${d.title_en ? `<p class="faint">${esc(d.title_en)}</p>` : ""}
+      <p class="muted" style="margin-top:6px">${esc(item.a || "")}</p><p class="faint small" style="margin-top:6px">${meta}</p>${rightsNote}
       ${sections || (d.desc_en ? `<h4>MUSEUM NOTE</h4><p lang="en">${esc(d.desc_en)}</p>` : '<p class="faint" style="margin-top:20px">아직 이 작품만의 해설이 없습니다.</p>')}
-      ${transcript}
-      ${note}
-      <p style="margin-top:24px"><a class="btn btn-ghost btn-sm" href="${LA.workUrl(item.i, listRef)}">작품 상세 보기 ${icon("arrow")}</a></p>`;
-  }
-
-  async function renderListPicker() {
-    const [f, hl, mix] = await Promise.all([LA.facets(), LA.list("special:highlights"), LA.list("special:mix")]);
-    const P = LA.prefs.get();
-    const card = (ref, title, sub, th) => `<button class="pick ${ref === listRef ? "is-current" : ""}" data-ref="${esc(ref)}">${LA.img(th, "")}<span>${esc(title)}<small>${esc(sub)}</small></span></button>`;
-    const month = new Date().getMonth() + 1;
-    const seasonal = month === 12 ? ["christmas", "winter"] : month <= 2 ? ["winter"] : month <= 5 ? ["spring"] : month <= 8 ? ["summer", "sea"] : ["autumn"];
-    const themes = [...f.themes].filter((t) => t.group !== "photo").sort((a, b) => seasonal.includes(b.id) - seasonal.includes(a.id));
-    const photoThemes = f.themes.filter((t) => t.group === "photo");
-    const mine = P.playlists.map((pl) => card("my:" + pl.id, pl.name, `${pl.sources.length}개 테마`, "")).join("")
-      + (P.favorites.length ? card("special:favorites", "즐겨찾기", `${P.favorites.length}점`, P.favorites[0].th) : "");
-    const colls = f.collections || [];
-    const mp = colls.find((c) => c.id === "special:masterpieces"), obj = colls.find((c) => c.id === "special:objects");
-    const majors = f.museums.filter((m) => !m.minor && m.count >= 50);
-    $("#listBody").innerHTML = `
-      <div class="pick-group"><h4>내 재생목록 <a href="settings.html" style="float:right;font-weight:600;color:var(--accent-hover)">만들기·편집 →</a></h4>
-        ${mine ? `<div class="pick-grid">${mine}</div>` : `<p class="faint small">‘내 액자’에서 원하는 테마를 골라 나만의 재생목록을 만들 수 있어요.</p>`}</div>
-      <div class="pick-group"><h4>추천</h4><div class="pick-grid">
-        ${card("special:highlights", "오늘의 명작", "이용조건 확인 작품 우선", (hl.items[1] || {}).th)}
-        ${card("special:mix", "전체 셔플", "무작위 800점", (mix.items[0] || {}).th)}
-        ${mp && mp.count ? card(mp.id, mp.name, LA.fmt(mp.count) + "점", mp.thumb) : ""}
-      </div></div>
-      <div class="pick-group"><h4>주제</h4><div class="pick-grid">${themes.map((t) => card("theme:" + t.id, t.name, LA.fmt(t.count) + "점", t.thumb)).join("")}</div></div>
-      <div class="pick-group"><h4>미술관</h4><div class="pick-grid">${majors.map((m) => card("museum:" + m.id, m.name, LA.fmt(m.count) + "점", m.thumb)).join("")}</div></div>
-      <div class="pick-group"><h4>작가</h4><div class="pick-grid">${f.artists.slice(0, 24).map((a) => card("artist:" + a.id, a.name, LA.fmt(a.count) + "점", a.thumb)).join("")}</div></div>
-      ${photoThemes.length ? `<div class="pick-group"><h4>풍경 사진 액자</h4><div class="pick-grid">${photoThemes.map((t) => card("theme:" + t.id, t.name, LA.fmt(t.count) + "장", t.thumb)).join("")}</div></div>` : ""}
-      ${obj && obj.count ? `<div class="pick-group"><h4>기타 컬렉션</h4><div class="pick-grid">${card(obj.id, obj.name, LA.fmt(obj.count) + "점", obj.thumb)}</div></div>` : ""}`;
-    $("#listBody").querySelectorAll(".pick").forEach((b) => b.addEventListener("click", async () => {
-      closeSheets();
-      await loadList(b.dataset.ref);
-      show(0);
-    }));
-  }
-
-  // ------------------------------------------------------------ 즐겨찾기
-  function syncFav() {
-    const it = list && list.items[order[pos]];
-    const on = !!it && LA.prefs.isFav(it.i);
-    $("#btnFav").setAttribute("aria-pressed", String(on));
-    $("#btnFav").setAttribute("aria-label", on ? "즐겨찾기 해제" : "즐겨찾기");
-  }
-  $("#btnFav").addEventListener("click", () => {
-    const it = cur(); if (!it) return;
-    const on = LA.prefs.toggleFav(Object.assign({ i: it.i, t: it.t, a: it.a, y: it.y, th: it.th, im: it.im, m: it.m }, it.f ? { f: it.f } : {}));
-    syncFav(); toast(on ? "즐겨찾기에 담았어요" : "즐겨찾기에서 뺐어요");
-  });
-
-  // ------------------------------------------------------------ 배경음악 (내 액자 설정)
-  const bgm = new Audio();
-  bgm.preload = "auto";
-  let bgmQueue = [], bgmIdx = 0, bgmOn = false, bgmUrl = null;
-  async function bgmLoad() { bgmQueue = await LA.musicQueue(); bgmIdx = 0; }
-  async function bgmPlayCurrent() {
-    if (!bgmQueue.length) return;
-    const t = bgmQueue[bgmIdx % bgmQueue.length];
-    if (bgmUrl) { URL.revokeObjectURL(bgmUrl); bgmUrl = null; }
-    bgm.src = t.local ? (bgmUrl = await LA.localMusic.url(t.local)) : t.src;
-    bgm.play().catch(() => {});
-  }
-  bgm.addEventListener("ended", () => { bgmIdx++; bgmPlayCurrent(); });
-  bgm.addEventListener("error", () => { if (bgmOn && bgmQueue.length > 1) { bgmIdx++; bgmPlayCurrent(); } });
-  async function setBgm(on, silent) {
-    bgmOn = on;
-    $("#btnMusic").setAttribute("aria-pressed", String(on));
-    if (on) {
-      if (!bgmQueue.length) await bgmLoad();
-      if (!bgmQueue.length) { toast("고른 음악이 없어요 · 내 액자에서 음악을 골라 주세요"); bgmOn = false; $("#btnMusic").setAttribute("aria-pressed", "false"); return; }
-      if (bgm.src) bgm.play().catch(() => {}); else bgmPlayCurrent();
-    } else bgm.pause();
-    LA.prefs.update((p) => { p.music.enabled = on; });
-    if (!silent) toast(on ? "배경음악 켜짐" : "배경음악 꺼짐");
-  }
-  // 도슨트가 말하는 동안 음악을 천천히 줄였다가, 끝나면 다시 올린다
-  setInterval(() => {
-    const m = LA.prefs.get().music;
-    const target = m.volume * (m.duck && S.docent && docent.state === "playing" ? 0.25 : 1);
-    bgm.volume = Math.max(0, Math.min(1, bgm.volume + (target - bgm.volume) * 0.25));
-  }, 120);
-  $("#btnMusic").addEventListener("click", () => setBgm(!bgmOn));
-
-  // ------------------------------------------------------------ 이벤트
-  $("#btnNext").addEventListener("click", () => show(1));
-  $("#btnPrev").addEventListener("click", () => show(-1));
-  $("#btnPlay").addEventListener("click", () => setPlaying(!playing));
-  $("#btnFs").addEventListener("click", toggleFs);
-  $("#btnMode").addEventListener("click", () => {
-    const k = Object.keys(MODES); S.mode = k[(k.indexOf(S.mode) + 1) % k.length]; applySettings(); setKenBurns(slides[slot]); toast(MODES[S.mode][1]);
-  });
-  $("#btnDocent").addEventListener("click", toggleDocent);
-  function toggleDocent() {
-    S.docent = !S.docent;
-    LA.Docent.unlock();
-    applySettings();
-    toast(S.docent ? "음성 도슨트 켜짐" : "음성 도슨트 꺼짐");
-    if (S.docent) startDocent(); else { docent.stop(); onDocentLine(-1, null); schedule(S.interval * 1000); showLower(true); }
+      ${note}<p style="margin-top:24px"><a class="btn btn-line btn-sm" href="${LA.workUrl(item.i, listRef)}">작품 상세 보기 ${icon("arrow")}</a></p>`;
   }
   $("#btnInfo").addEventListener("click", () => { renderInfo(); openSheet("infoPanel"); });
-  $("#btnSettings").addEventListener("click", () => openSheet("settingsPanel"));
-  $("#btnList").addEventListener("click", () => { renderListPicker(); openSheet("listPanel"); });
-  document.querySelectorAll(".seg").forEach((g) => g.addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    const k = g.dataset.key; const v = b.dataset.v;
-    S[k] = isNaN(Number(v)) ? v : Number(v);
-    applySettings();
-    if (k === "interval" && !S.docent) schedule(S.interval * 1000);
-    if (k === "mode") setKenBurns(slides[slot], currentWork);
-    if (k === "lower") showLower(true);
-    if (k === "mat" || k === "mode") setMatColor(slides[slot], detail && detail.palette);
-  }));
-  document.querySelectorAll("input[data-key]").forEach((i) => i.addEventListener("change", () => {
-    S[i.dataset.key] = i.checked; applySettings();
-    if (i.dataset.key === "shuffle") { const c = order[pos]; order = list.items.map((_, j) => j); if (S.shuffle) shuffle(order); pos = order.indexOf(c); }
-  }));
+  $("#btnSettings").addEventListener("click", () => { applySettings(); openSheet("settingsPanel"); });
 
-  addEventListener("keydown", (e) => {
-    if (e.target.closest("input, textarea") && e.key !== "Escape") return; // 입력 중에도 Esc 로는 패널을 닫을 수 있게
-    if (e.key !== "Escape" && document.querySelector(".sheet:not([hidden])") && e.target.closest(".sheet")) return; // 패널 안에서는 버튼 조작이 우선
-    const k = e.key;
-    if (k === "ArrowRight" || k === "PageDown") show(1);
-    else if (k === "ArrowLeft" || k === "PageUp") show(-1);
-    else if (k === " " || k === "Enter" && $("#gate").hidden) { e.preventDefault(); setPlaying(!playing); }
+  // ============================================================ 버튼 · 키 · 스와이프
+  const nextWork = () => { clearLoop(); show(1); };
+  const prevWork = () => { clearLoop(); show(-1); };
+  $("#btnPlay").addEventListener("click", () => setPlaying(!playing));
+  $("#btnNext").addEventListener("click", nextWork);
+  $("#btnPrev").addEventListener("click", prevWork);
+  $("#nextUp").addEventListener("click", nextWork);
+  $("#btnFs").addEventListener("click", toggleFs);
+  $("#btnExit").addEventListener("click", exitPlayer);
+  $("#btnList").addEventListener("click", exitPlayer);
+  function toggleDocent() {
+    S.docent = !S.docent;
+    if (S.voice === "off") S.voice = "voice";
+    clearLoop();
+    if (S.docent) startDocent(); else { docent.stop(); lines = []; chapters = []; tl = null; P.classList.add("no-script"); resv(); renderScript(); renderBar(); setSub(-1); schedule(Math.max(8000, intervalMs() - (performance.now() - workT0))); }
+    applySettings(); showLower(true);
+    toast(S.docent ? "도슨트를 켰어요" : "도슨트를 껐어요");
+  }
+  $("#btnDocent").addEventListener("click", toggleDocent);
+  $("#segMode").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; S.mode = b.dataset.v; applySettings(); if (currentWork) { setKenBurns(slides[slot], currentWork); setMatColor(slides[slot], detail && detail.palette); } });
+  $("#segOrient").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; S.orient = b.dataset.v; applySettings(); layout(); resv(); });
+  function cycleMode() { const M = ["fit", "cinematic", "fill"]; S.mode = M[(M.indexOf(S.mode) + 1) % M.length]; applySettings(); if (currentWork) setKenBurns(slides[slot], currentWork); setMatColor(slides[slot], detail && detail.palette); toast(MODE_NAME[S.mode]); }
+  document.addEventListener("keydown", (e) => {
+    if (!started || e.target.closest("input, textarea, select")) return;
+    if (document.querySelector(".sheet:not([hidden])") && e.key !== "Escape") return;
+    const k = e.key, hasDoc = lines.length > 0;
+    if (k === "ArrowRight") { hasDoc ? seekLine(Math.min(lines.length - 1, Math.max(0, docent.i) + 1)) : nextWork(); }
+    else if (k === "ArrowLeft") { hasDoc ? seekLine(Math.max(0, docent.i - 1)) : prevWork(); }
+    else if (k === "ArrowDown" || k === "PageDown" || k === "MediaTrackNext") nextWork();
+    else if (k === "ArrowUp" || k === "PageUp" || k === "MediaTrackPrevious") prevWork();
+    else if (k === " " || k === "MediaPlayPause") { if (e.target.closest("button")) return; setPlaying(!playing); }
+    else if (k === "r" || k === "R") pressRepeat();
+    else if (k === "a" || k === "A") pressAB();
     else if (k === "d" || k === "D") toggleDocent();
-    else if (k === "m" || k === "M") $("#btnMode").click();
-    else if (k === "i" || k === "I") $("#btnInfo").click();
+    else if (k === "s" || k === "S") toggleScript();
+    else if (k === "m" || k === "M") cycleMode();
+    else if (k === "o" || k === "O") { S.orient = S.orient === "portrait" ? "landscape" : "portrait"; applySettings(); layout(); resv(); }
+    else if (k === "i" || k === "I") { renderInfo(); openSheet("infoPanel"); }
     else if (k === "f" || k === "F") toggleFs();
-    else if (k === "Escape") closeSheets();
+    else if (k === "Escape") { if (document.querySelector(".sheet:not([hidden])")) closeSheets(); else if (scriptOn) toggleScript(false); else if (loopIdx) clearLoop(); else exitPlayer(); }
+    else return;
+    e.preventDefault();
   });
-  // 스와이프
-  let tx = null;
-  $("#stage").addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
-  $("#stage").addEventListener("touchend", (e) => {
-    if (tx == null) return;
-    const dx = e.changedTouches[0].clientX - tx; tx = null;
-    if (Math.abs(dx) > 60) show(dx < 0 ? 1 : -1);
+  let sw = null;
+  $("#stage").addEventListener("pointerdown", (e) => { sw = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  $("#stage").addEventListener("pointerup", (e) => {
+    if (!sw) return;
+    let dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+    if (R.classList.contains("r90")) [dx, dy] = [dy, -dx];
+    else if (R.classList.contains("r-90")) [dx, dy] = [-dy, dx];
+    const fast = performance.now() - sw.t < 700;
+    sw = null;
+    if (fast && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) (dx < 0 ? nextWork : prevWork)();
   });
 
-  // 시계
-  setInterval(() => { if (S.clock) $("#clock").textContent = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }); }, 1000);
-
-  // 음성 안내
-  setTimeout(() => {
-    $("#voiceNote").textContent = !LA.Docent.supported ? "이 브라우저는 음성 합성을 지원하지 않아 자막만 표시합니다."
-      : LA.Docent.hasVoice("ko") ? "기기의 한국어 음성으로 읽어 드립니다." : "한국어 음성이 설치되어 있지 않으면 자막만 표시됩니다.";
-  }, 800);
-
-  // ------------------------------------------------------------ 오프라인 저장
-  $("#btnOffline").addEventListener("click", async () => {
-    const note = $("#offlineNote"), btn = $("#btnOffline");
-    btn.disabled = true;
-    try {
-      note.textContent = "저장 준비 중…";
-      const r = await LA.saveOffline(listRef, order.map((k) => list.items[k]), (p) => { note.textContent = `저장 중 ${p.done} / ${p.total}`; });
-      note.textContent = `저장 완료 · ${list.title} (${Math.min(LA.OFFLINE_MAX, list.items.length)}점)` + (r.failed ? ` · ${r.failed}개는 받지 못했어요 (저장 공간·서버 상태)` : "");
-    } catch (e) {
-      note.textContent = e.message || "저장하지 못했어요.";
-    } finally { btn.disabled = false; }
-  });
-  (function () {
-    const o = store.get("offline");
-    if (o && o.ref) $("#offlineNote").textContent = `마지막 저장: ${o.ref.startsWith("my:") ? "내 재생목록" : o.ref} · ${o.count}점 · ${new Date(o.at).toLocaleDateString("ko-KR")}`;
-  })();
-
-  // ------------------------------------------------------------ 시작
-  function begin() {
-    S.docent = $("#gateDocent").checked;
-    LA.Docent.unlock();
-    enterFs();
+  // ============================================================ 시작 · 나가기
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  function begin(withGesture) {
+    started = true;
+    preview.pause(); previewId = null;
+    body.classList.remove("is-setup");
+    $("#setup").hidden = true; P.hidden = false;
+    if (themeMeta) themeMeta.content = "#0A0B0C";
+    if (withGesture) { LA.Docent.unlock(); enterFs(); }
     keepAwake();
-    $("#gate").hidden = true;
-    applySettings();
+    applySettings(); layout();
     setPlaying(true);
     show(0);
+    setBgm(S.musicSrc !== "off");
+    if (!withGesture) addEventListener("pointerdown", () => { enterFs(); LA.Docent.unlock(); }, { once: true });
     wake();
-    if (LA.prefs.get().music.enabled) setBgm(true, true); // 사용자 탭 안에서 시작해야 자동 재생이 허용된다
   }
-  $("#gateStart").addEventListener("click", begin);
+  function exitPlayer() {
+    if (!started) return;
+    started = false;
+    clearTimeout(timer); clearTimeout(lowerTimer);
+    docent.stop(); clearLoop();
+    setPlaying(false); bgm.pause(); bgmOn = false;
+    closeSheets(); toggleScript(false);
+    try { if (wakeLock) wakeLock.release(); } catch (e) { /* 무시 */ }
+    exitFs();
+    P.hidden = true; $("#setup").hidden = false; body.classList.add("is-setup");
+    if (themeMeta) themeMeta.content = "#F5F2EC";
+    $("#tapHint").hidden = true;
+    renderSrc(); renderTracks(); syncSetup();
+    $("#goStart").focus();
+  }
+  $("#goStart").addEventListener("click", () => begin(true));
 
   (async function init() {
-    LA.registerSW(); // 액자 주소로 바로 들어와도 오프라인 캐시가 동작하게
-    $("#gateDocent").checked = S.docent;
+    LA.registerSW();
     applySettings();
     $("#btnPlay").innerHTML = icon("pause");
-    await loadList(listRef, qs("start"));
-    // 시작 화면 뒤로 첫 작품을 미리 보여줌
-    const first = cur();
-    const el = slides[0];
-    const firstImg = el.querySelector(".art");
-    firstImg.onload = () => { if (!currentWork) { el.dataset.iw = firstImg.naturalWidth; el.dataset.ih = firstImg.naturalHeight; layoutSlide(el, first); } };
-    firstImg.src = first.im;
-    el.querySelector(".bg").style.backgroundImage = `url("${first.th || first.im}")`;
-    el.classList.add("on");
-    if (qs("autostart") === "1" || S.autostart) {
-      // 시작 화면 없이 바로 재생. 전체화면·음성은 브라우저 정책상 화면을 한 번 눌러야 켜질 수 있다
-      $("#gate").hidden = true; keepAwake(); show(0);
-      addEventListener("pointerdown", () => { enterFs(); LA.Docent.unlock(); }, { once: true });
-    }
+    try { [F, ERAS] = await Promise.all([LA.facets(), LA.get("eras.json").catch(() => null)]); }
+    catch (e) { F = { themes: [], museums: [], artists: [], collections: [] }; }
+    srcTab = refTab(listRef);
+    if (pickedMood && pickedMood.list === listRef) srcTab = "mood";
+    renderTabs();
+    await loadList(listRef, START);
+    startIdForSetup = null;
+    if (!pickedMood) pickedMood = LA.MOODS.find((m) => m.list === listRef) || null;
+    renderSrc(); renderTracks(); syncSetup();
+    if (GO || S.autostart) begin(false); // 바로 재생: 소리·전체화면은 브라우저 정책상 한 번 눌러야 켜질 수 있다
   })();
 })();

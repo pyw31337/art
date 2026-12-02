@@ -3,135 +3,186 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#F5F2EC">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="TV·태블릿·모니터를 액자로. 테마·미술관·작가·무드로 고르고 음악과 음성 도슨트, 포커스 스크립트와 함께 감상합니다.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <title>디지털 액자 · 렛츠아트</title>
+  <title>액자모드 · 렛츠아트</title>
   <link rel="stylesheet" href="assets/app/app.css">
   <link rel="stylesheet" href="assets/app/frame.css">
 </head>
-<body class="frame-body">
-  <main id="stage" class="stage" aria-live="off">
-    <div class="slide" data-slot="0"><div class="bg"></div><div class="mat" aria-hidden="true"></div><img class="art" alt=""></div>
-    <div class="slide" data-slot="1"><div class="bg"></div><div class="mat" aria-hidden="true"></div><img class="art" alt=""></div>
-    <div class="vignette"></div>
-  </main>
+<body class="frame-body is-setup">
 
-  <!-- 로어서드: 작품 정보 + 도슨트 자막 -->
-  <section id="lower" class="lower" aria-label="작품 정보">
-    <div class="lower-inner">
-      <p class="kicker"><span id="lMuseum"></span><span id="lYear"></span></p>
-      <h1 id="lTitle" class="serif"></h1>
-      <p id="lArtist" class="artist"></p>
-      <p id="lCaption" class="caption"></p>
-    </div>
-  </section>
+  <!-- ============================================================ 1) 설정 화면 (시작 버튼 = 전체화면·소리 허용에 필요한 사용자 동작) -->
+  <div id="setup" class="fsetup">
+    <header class="fs-head">
+      <a class="la-logo" href="index.html">렛츠아트</a>
+      <span class="crumb"><a href="index.html">홈</a> / <b>액자모드 설정</b></span>
+      <a class="close" href="index.html">닫기 <span aria-hidden="true">×</span></a>
+    </header>
+    <div class="fs-main">
+      <div class="fs-steps">
+        <h1>오늘 밤 어떤 액자를 걸까요?</h1>
+        <p class="lead">네 가지만 고르면 TV, 태블릿, 모니터가 액자가 됩니다.</p>
 
-  <p id="srLive" class="sr-only" aria-live="polite" aria-atomic="true"></p>
-  <div id="clock" class="clock" hidden></div>
-  <div id="credit" class="credit" aria-label="사진 출처"></div>
-  <div class="progress"><i id="progress"></i></div>
+        <section class="step" aria-labelledby="st1">
+          <div class="st-h"><span class="n">1</span><h2 id="st1">무엇을 걸까요</h2><span class="sel" id="selList">불러오는 중</span></div>
+          <div class="tabs" id="srcTabs" role="tablist" aria-label="고르는 기준"></div>
+          <div class="src" id="srcGrid" role="listbox" aria-label="재생목록"></div>
+          <button type="button" class="src-more" id="srcMore" hidden>더 보기</button>
+          <div class="opts">
+            <label class="toggle"><input type="checkbox" id="optDocFirst"> 도슨트 있는 작품 먼저</label>
+            <div class="ptabs sm" id="optOrder" role="group" aria-label="순서">
+              <button type="button" data-v="list">추천순</button><button type="button" data-v="shuffle">랜덤</button><button type="button" data-v="chrono">연대순</button><button type="button" data-v="artist">작가별</button>
+            </div>
+          </div>
+        </section>
 
-  <!-- 컨트롤 (움직임/터치 시 표시, 3초 후 자동 숨김) -->
-  <div id="chrome" class="chrome">
-    <div class="topbar">
-      <a class="ctl" id="btnExit" href="index.html" aria-label="액자 종료">__back__</a>
-      <div class="now"><span class="faint">재생목록</span><button id="btnList" class="list-name"></button></div>
-      <div class="spacer"></div>
-      <button class="ctl" id="btnSettings" aria-label="설정">__settings__</button>
-      <button class="ctl" id="btnFs" aria-label="전체화면">__expand__</button>
-    </div>
-    <div class="frame-dbar" id="frameDbar" hidden></div>
-    <div class="bottombar">
-      <button class="ctl pill" id="btnMode" aria-label="보기 방식 변경"><span id="modeIcon"></span><span id="modeLabel"></span></button>
-      <div class="transport">
-        <button class="ctl" id="btnPrev" aria-label="이전 작품">__prev__</button>
-        <button class="ctl big" id="btnPlay" aria-label="일시정지"></button>
-        <button class="ctl" id="btnNext" aria-label="다음 작품">__next__</button>
+        <section class="step" aria-labelledby="st2">
+          <div class="st-h"><span class="n">2</span><h2 id="st2">함께 들을 음악</h2><span class="sel" id="selMusic"></span></div>
+          <div class="seg" id="musicSrc" role="group" aria-label="음악">
+            <button type="button" data-v="pick">렛츠아트 추천</button><button type="button" data-v="mine">내 음악</button><button type="button" data-v="off">음악 없이</button>
+          </div>
+          <div class="tracks" id="tracks"></div>
+          <div class="add" id="musicAdd">
+            <label class="add-btn"><input type="file" id="musicFile" accept="audio/*" multiple hidden>+ 내 기기에서 음악 파일 추가</label>
+            <button type="button" class="add-btn" id="musicUrlBtn">+ 음악 주소(URL)로 추가</button>
+          </div>
+          <div class="duck"><label for="duckLevel">도슨트가 말할 때 음악 볼륨</label><input type="range" id="duckLevel" min="0" max="100" step="5"><b id="duckOut">25%</b></div>
+          <div class="duck"><label for="musicVol">음악 볼륨</label><input type="range" id="musicVol" min="0" max="100" step="5"><b id="volOut">35%</b></div>
+        </section>
+
+        <section class="step" aria-labelledby="st3">
+          <div class="st-h"><span class="n">3</span><h2 id="st3">화면 방향</h2><span class="sel" id="selOrient"></span></div>
+          <div class="two" id="orientCards" role="radiogroup" aria-label="화면 방향">
+            <button type="button" class="ocard" data-v="landscape" role="radio"><span class="dev l"><img alt="" id="devL"></span><span><b>가로 · 16:9</b><small>거실 TV, 모니터. 하단에 작품 정보와 자막.</small></span></button>
+            <button type="button" class="ocard" data-v="portrait" role="radio"><span class="dev p"><img alt="" id="devP"></span><span><b>세로 · 9:16 피봇</b><small>세로로 세운 TV, 태블릿. 초상화가 화면을 꽉 채워요.</small></span></button>
+          </div>
+          <div class="rot" id="rotRow" hidden>
+            <span id="rotNote">지금 화면은 가로예요. 화면을 돌려 세웠다면 회전 방향을 골라 주세요.</span>
+            <div class="ptabs sm" id="optRotate" role="group" aria-label="화면 회전"><button type="button" data-v="90">시계 방향 90°</button><button type="button" data-v="-90">반시계 방향 90°</button><button type="button" data-v="0">돌리지 않음</button></div>
+          </div>
+        </section>
+
+        <section class="step" aria-labelledby="st4">
+          <div class="st-h"><span class="n">4</span><h2 id="st4">보기 방식</h2><span class="sel" id="selMode"></span></div>
+          <div class="two" id="modeCards" role="radiogroup" aria-label="보기 방식">
+            <button type="button" class="ocard" data-v="fit" role="radio"><span class="vprev fit"><i class="amb" id="vpFitBg"></i><img alt="" id="vpFit"></span><span><b>작품 전체</b><small>잘림 없이 원본 비율 그대로. 여백은 작품 색으로.</small></span></button>
+            <button type="button" class="ocard" data-v="cinematic" role="radio"><span class="vprev cin"><img alt="" id="vpCin"><i class="fbox"></i></span><span><b>시네마틱 줌인</b><small>얼굴·주제를 중심으로 천천히 다가가요.</small></span></button>
+          </div>
+          <div class="row-opt"><em>작품당 시간</em><div class="ptabs sm" id="optDur" role="group" aria-label="작품당 시간"><button type="button" data-v="docent">도슨트 끝날 때까지</button><button type="button" data-v="30">30초</button><button type="button" data-v="60">1분</button><button type="button" data-v="180">3분</button><button type="button" data-v="300">5분</button></div></div>
+          <div class="row-opt"><em>음성 도슨트</em><div class="ptabs sm" id="optVoice" role="group" aria-label="음성 도슨트"><button type="button" data-v="voice">음성 + 자막</button><button type="button" data-v="text">자막만</button><button type="button" data-v="off">끄기</button></div></div>
+          <details class="more"><summary>세부 설정 · 매트, 큰 글씨, 시계, 밤 어둡게, 오프라인 저장</summary><div class="more-body" data-settings></div></details>
+        </section>
       </div>
-      <button class="ctl pill" id="btnDocent" aria-pressed="false" aria-label="음성 도슨트">__headphones__<span>도슨트</span></button>
-      <button class="ctl" id="btnFav" aria-pressed="false" aria-label="즐겨찾기">__heart__</button>
-      <button class="ctl" id="btnMusic" aria-pressed="false" aria-label="배경음악">__music__</button>
-      <button class="ctl" id="btnInfo" aria-label="작품 해설 보기">__info__</button>
+
+      <aside class="pv" aria-label="미리보기와 시작">
+        <div class="pvc">
+          <div class="screen" id="pvScreen"><i class="amb" id="pvAmb"></i><img class="a" id="pvImg" alt=""><i class="g"></i><span class="tag" id="pvTag">미리보기</span>
+            <div class="lt"><b id="pvTitle"></b><span id="pvBy"></span><div class="tk"><i class="on" style="flex:8"></i><i class="on" style="flex:20"></i><i style="flex:16"></i><i style="flex:27"></i><i style="flex:18"></i></div></div></div>
+          <dl class="sum">
+            <div><dt>작품</dt><dd id="sumList"></dd></div>
+            <div><dt>음악</dt><dd id="sumMusic"></dd></div>
+            <div><dt>화면</dt><dd id="sumScreen"></dd></div>
+            <div><dt>도슨트</dt><dd id="sumDocent"></dd></div>
+            <div class="tot"><dt>작품당</dt><dd id="sumDur"></dd></div>
+          </dl>
+          <button type="button" class="go" id="goStart"><i class="tri"></i>이 화면에서 액자 시작</button>
+          <button type="button" class="cast" id="goCast">거실 TV로 보내기</button>
+          <p class="tip" id="castNote">시작하면 전체화면으로 바뀌고 화면이 꺼지지 않아요.<br>리모컨 ◀ ▶ 로 문장 이동, 위·아래로 작품 넘기기.</p>
+        </div>
+      </aside>
     </div>
   </div>
 
-  <!-- 시작 화면: 전체화면/음성 재생은 사용자 탭이 있어야 허용됨 -->
-  <div id="gate" class="gate">
-    <div class="gate-inner">
-      <p class="faint" id="gateList">재생목록 불러오는 중</p>
-      <h2 class="serif">디지털 액자</h2>
-      <p class="muted">전체화면으로 작품을 감상합니다. 화면이 꺼지지 않도록 유지해요.</p>
-      <button id="gateStart" class="btn btn-primary btn-lg">__play__ 감상 시작</button>
-      <label class="gate-opt"><input type="checkbox" id="gateDocent"> 음성 도슨트와 함께</label>
+  <!-- ============================================================ 2) 액자 플레이어 -->
+  <div id="player" class="player" hidden>
+    <div id="rotor" class="rotor">
+      <main id="stage" class="stage" aria-live="off">
+        <div class="slide" data-slot="0"><div class="bg"></div><div class="mat" aria-hidden="true"></div><img class="art" alt=""></div>
+        <div class="slide" data-slot="1"><div class="bg"></div><div class="mat" aria-hidden="true"></div><img class="art" alt=""></div>
+        <div class="shade"></div>
+      </main>
+
+      <!-- 위: 브랜드 · 재생목록 · 보기 방식 · 방향 · 음악 · 포커스 스크립트 · 닫기 -->
+      <div class="ftop chrome-part" id="ftop">
+        <div class="brand">렛츠아트<button type="button" id="btnList" class="lname" aria-label="재생목록 바꾸기"></button></div>
+        <div class="ml"></div>
+        <div class="dseg" id="segMode" role="group" aria-label="보기 방식"><button type="button" data-v="fit">작품 전체</button><button type="button" data-v="cinematic">시네마틱</button></div>
+        <div class="dseg" id="segOrient" role="group" aria-label="화면 방향"><button type="button" data-v="landscape">가로</button><button type="button" data-v="portrait">세로</button></div>
+        <button type="button" class="dchip" id="btnMusic" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="musicName">음악 꺼짐</span><span class="dim" id="musicDuck"></span></button>
+        <button type="button" class="dchip" id="btnScript" aria-pressed="false" aria-controls="script">포커스 스크립트</button>
+        <button type="button" class="dchip ic" id="btnSettings" aria-label="액자 설정">__settings__</button>
+        <button type="button" class="dchip ic" id="btnFs" aria-label="전체화면">__expand__</button>
+        <button type="button" class="dchip ic x" id="btnExit" aria-label="액자 닫기">__close__</button>
+      </div>
+
+      <!-- 아래: 로어서드 + 자막 + 재생바 + 컨트롤 -->
+      <div class="fbottom" id="fbottom">
+        <section class="lower" id="lower" aria-label="지금 걸린 작품">
+          <div class="lt-k" id="lKick">지금 걸린 작품</div>
+          <h1 class="lt-t" id="lTitle"></h1>
+          <p class="lt-m" id="lMeta"></p>
+          <p class="lt-d" id="lDesc"></p>
+        </section>
+        <div class="right">
+          <div class="subs" id="subs" aria-live="off">
+            <div class="rep" id="subRep" hidden></div>
+            <div class="prev" id="subPrev"></div>
+            <div class="cur" id="subCur"></div>
+            <div class="next" id="subNext"></div>
+          </div>
+          <div class="pbar chrome-part" id="pbar">
+            <div class="labels" id="pbLabels" aria-hidden="true"></div>
+            <div class="track" id="pbTrack" role="slider" tabindex="0" aria-label="도슨트 재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            <div class="mini" id="pbMini"><span id="miniL"></span><div class="ln"><i id="miniFill"></i></div><span id="miniR"></span></div>
+          </div>
+          <div class="ctrlrow chrome-part">
+            <div class="ctrl">
+              <button type="button" class="skip" id="btnPrev" aria-label="이전 작품">__prev__</button>
+              <button type="button" class="pp" id="btnPlay" aria-label="일시정지"></button>
+              <button type="button" class="skip" id="btnNext" aria-label="다음 작품">__next__</button>
+              <span class="t" id="pbTime"><b>0:00</b> / 0:00</span>
+              <span class="sep"></span>
+              <button type="button" class="cb ol doc-only" id="btnAB" aria-pressed="false">구간 반복 A–B</button>
+              <button type="button" class="cb ol doc-only" id="btnRepeat" aria-pressed="false">문장 반복</button>
+              <button type="button" class="cb ol doc-only" id="btnRate" aria-label="도슨트 속도">1.0×</button>
+              <button type="button" class="cb ol" id="btnDocent" aria-pressed="false">__headphones__<span>도슨트</span></button>
+              <button type="button" class="cb ol ic" id="btnFav" aria-pressed="false" aria-label="즐겨찾기">__heart__</button>
+              <button type="button" class="cb ol ic" id="btnInfo" aria-label="작품 해설 보기">__info__</button>
+            </div>
+            <button type="button" class="nextup" id="nextUp" aria-label="다음 작품으로"><img alt="" id="nextImg"><span>다음 작품<b id="nextTitle"></b></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="clock" class="clock" hidden></div>
+      <div id="credit" class="credit" aria-label="사진 출처"></div>
+      <div id="tapHint" class="taphint" hidden><button type="button" id="tapBtn"><i class="tri"></i>화면을 눌러 소리 켜기</button></div>
+
+      <!-- 포커스 스크립트 서랍 -->
+      <aside class="drawer" id="script" hidden aria-labelledby="scriptH">
+        <div class="dr-h"><div><h3>FOCUS SCRIPT</h3><h2 id="scriptH">포커스 스크립트</h2><p class="ds">문장을 누르면 그 부분부터 · 챕터의 ⟲ 로 구간 반복</p></div><button type="button" class="dchip ic" data-close-script aria-label="스크립트 닫기">__close__</button></div>
+        <div class="dr-body" id="scriptBody"></div>
+      </aside>
+      <!-- 해설 패널 -->
+      <aside id="infoPanel" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="infoPanelTitle">
+        <div class="sheet-head"><strong id="infoPanelTitle">작품 해설</strong><button type="button" class="dchip ic" data-close aria-label="닫기">__close__</button></div>
+        <div class="sheet-body" id="infoBody"></div>
+      </aside>
+      <!-- 설정 패널 -->
+      <aside id="settingsPanel" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="settingsPanelTitle">
+        <div class="sheet-head"><strong id="settingsPanelTitle">액자 설정</strong><button type="button" class="dchip ic" data-close aria-label="닫기">__close__</button></div>
+        <div class="sheet-body" data-settings></div>
+      </aside>
     </div>
+
+    <p id="srLive" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
   </div>
-
-  <!-- 해설 패널 -->
-  <aside id="infoPanel" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="infoPanelTitle">
-    <div class="sheet-head"><strong id="infoPanelTitle">작품 해설</strong><button class="ctl" data-close aria-label="닫기">__close__</button></div>
-    <div class="sheet-body" id="infoBody"></div>
-  </aside>
-
-  <!-- 설정 패널 -->
-  <aside id="settingsPanel" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="settingsPanelTitle">
-    <div class="sheet-head"><strong id="settingsPanelTitle">액자 설정</strong><button class="ctl" data-close aria-label="닫기">__close__</button></div>
-    <div class="sheet-body">
-      <div class="field"><span>보기 방식</span>
-        <div class="seg" data-key="mode">
-          <button data-v="fit">전체보기</button><button data-v="cinematic">시네마틱</button><button data-v="fill">꽉 채우기</button>
-        </div>
-      </div>
-      <div class="field"><span>작품 전환 간격</span>
-        <div class="seg" data-key="interval">
-          <button data-v="30">30초</button><button data-v="60">1분</button><button data-v="180">3분</button><button data-v="300">5분</button><button data-v="600">10분</button>
-        </div>
-        <small class="faint">벽에 걸어 둘 때는 3~5분을 권해요. 도슨트를 켜면 해설이 끝난 뒤 넘어갑니다.</small>
-      </div>
-      <div class="field"><span>작품 정보 (로어서드)</span>
-        <div class="seg" data-key="lower">
-          <button data-v="auto">처음 10초</button><button data-v="always">항상</button><button data-v="off">숨김</button>
-        </div>
-      </div>
-      <div class="field"><span>작품 정보 모양</span>
-        <div class="seg" data-key="caption">
-          <button data-v="classic">크게 (하단)</button><button data-v="quiet">조용한 캡션 (구석에 작게)</button>
-        </div>
-      </div>
-      <div class="field"><span>매트 (그림 둘레 여백) · 전체보기에서</span>
-        <div class="seg" data-key="mat">
-          <button data-v="off">없음</button><button data-v="auto">작품 색에 맞춤</button><button data-v="ivory">아이보리</button><button data-v="white">화이트</button><button data-v="charcoal">차콜</button>
-        </div>
-      </div>
-      <div class="field"><span>도슨트 말하기 속도</span>
-        <div class="seg" data-key="rate">
-          <button data-v="0.8">0.8×</button><button data-v="0.85">0.85×</button><button data-v="0.9">0.9×</button><button data-v="1">1×</button><button data-v="1.1">1.1×</button><button data-v="1.2">1.2×</button>
-        </div>
-        <small class="faint" id="voiceNote"></small>
-      </div>
-      <div class="field row-2">
-        <label class="toggle"><input type="checkbox" data-key="shuffle"> 무작위 재생</label>
-        <label class="toggle"><input type="checkbox" data-key="clock"> 시계 표시</label>
-        <label class="toggle"><input type="checkbox" data-key="bigText"> TV 큰 글씨</label>
-        <label class="toggle"><input type="checkbox" data-key="night"> 밤에는 자동으로 어둡게 (22시~7시)</label>
-        <label class="toggle"><input type="checkbox" data-key="autostart"> 다음부터 시작 화면 없이 바로 재생</label>
-      </div>
-      <p class="faint small">단축키: ←/→ 이동 · Space 재생/정지 · D 도슨트 · M 보기 방식 · I 해설 · F 전체화면</p>
-      <div class="field" style="margin-top:22px"><span>오프라인 저장</span>
-        <button class="btn btn-ghost btn-sm" id="btnOffline" type="button">지금 재생목록을 이 기기에 저장 (최대 120점)</button>
-        <small class="faint" id="offlineNote">인터넷이 끊기거나 미술관 서버가 멈춰도 저장한 작품은 계속 보여줍니다.</small>
-      </div>
-    </div>
-  </aside>
-
-  <!-- 재생목록 선택 -->
-  <aside id="listPanel" class="sheet wide" hidden role="dialog" aria-modal="true" aria-labelledby="listPanelTitle">
-    <div class="sheet-head"><strong id="listPanelTitle">무엇을 감상할까요?</strong><button class="ctl" data-close aria-label="닫기">__close__</button></div>
-    <div class="sheet-body" id="listBody"></div>
-  </aside>
 
   <script src="assets/app/core.js"></script>
   <script src="assets/app/docent.js"></script>
