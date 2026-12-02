@@ -3,10 +3,10 @@
   "storage_limit_bytes": 9000000000,
   "class_a_monthly_limit": 800000,
   "max_uploads_per_run": 400,
-  "display_max_edge": 2400,
-  "display_quality": 86,
+  "display_max_edge": 1920,
+  "display_quality": 70,
   "thumb_max_edge": 480,
-  "thumb_quality": 80,
+  "thumb_quality": 70,
   "key_prefix": "att/v1/blobs/",
   "audio_limit_bytes": 2500000000,
   "cdn_sources": [

@@ -203,6 +203,8 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
         print(f"[materialize] 볼트에 이미 있는 원화 {len(reuse):,}점은 내려받지 않고 재사용")
 
     def prepare(wid):
+        from PIL import Image
+        import io
         rec = cat[wid]
         raw = None
         legacy = rec.get("vault_blob_sha256") or reuse.get(wid)
@@ -212,16 +214,21 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
             legacy = None
         if raw is None:
             raw = fetch(rec["remote_image_url"])
-        if media.is_webp(raw) and legacy:
-            from PIL import Image
-            import io
-            w, h = rec.get("width"), rec.get("height")
-            if not (w and h):
-                w, h = Image.open(io.BytesIO(raw)).size
-            disp = raw
-        else:
-            disp, w, h = media.to_webp(raw, int(cfg.get("display_max_edge", 2400)), int(cfg.get("display_quality", 86)))
-        thumb, _, _ = media.to_webp(disp, int(cfg.get("thumb_max_edge", 480)), int(cfg.get("thumb_quality", 80)))
+            ext = "webp" if media.is_webp(raw) else ("png" if raw[:8] == b"\x89PNG\r\n\x1a\n" else "jpg")
+            orig_dst = vault.root / "originals" / "sources" / f"{wid}.{ext}"
+            if not orig_dst.exists():
+                orig_dst.parent.mkdir(parents=True, exist_ok=True)
+                tmp = orig_dst.with_suffix(f".{wid}.{ext}.part")
+                tmp.write_bytes(raw)
+                tmp.replace(orig_dst)
+        edge = int(cfg.get("display_max_edge", 1920))
+        q = int(cfg.get("display_quality", 70))
+        disp, w, h = media.to_webp(raw, edge, q)
+        if media.is_webp(raw):
+            ow, oh = Image.open(io.BytesIO(raw)).size
+            if max(ow, oh) <= edge and len(raw) <= len(disp):
+                disp, w, h = raw, ow, oh
+        thumb, _, _ = media.to_webp(disp, int(cfg.get("thumb_max_edge", 480)), int(cfg.get("thumb_quality", 70)))
         return wid, disp, thumb, w, h
 
     if ephemeral and not (allowance and allowance > 0):
@@ -508,7 +515,7 @@ def main():
     ap.add_argument("--summarize", type=int, default=8, help="로컬 AI 로 프로필을 다듬을 작가 수 (0 이면 건너뜀)")
     ap.add_argument("--naturalize", type=int, default=30, help="로컬 LLM 으로 구어체로 다듬을 작품 수 (0 이면 건너뜀)")
     ap.add_argument("--audio-minutes", type=float, default=60, help="음성 생성에 쓰는 최대 시간(분)")
-    ap.add_argument("--standardize", type=int, default=1500, help="R2 4K 원화를 외장하드에 백업 후 2400px 로 재압축할 수 (0 이면 건너뜀)")
+    ap.add_argument("--standardize", type=int, default=1500, help="R2 원화를 외장하드에 백업 후 저용량 WebP(1920px/q70)로 재압축할 수 (0 이면 건너뜀)")
     ap.add_argument("--photos", type=int, default=30, help="풍경 사진 테마·소스별 신규 수집 상한 (0 이면 건너뜀)")
     ap.add_argument("--no-upload", action="store_true", help="R2 업로드 없이 외장하드에만 저장")
     ap.add_argument("--no-git", action="store_true", help="git pull/push 생략")
