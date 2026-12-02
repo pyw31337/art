@@ -3,410 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0c0c0d">
+  <meta name="theme-color" content="#F5F2EC">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <title>컬렉션 · 렛츠아트</title>
   <link rel="stylesheet" href="assets/app/app.css">
+  <link rel="stylesheet" href="assets/app/pages.css">
   <style>
-    /* ========================================================
-       ARTIST DOSSIER & PROFILE ACCORDION (상단 생애/이력 뷰어)
-       ======================================================== */
-    /* ------------------------------------------------------------
-       거장 전용 스토리 & 인터랙티브 타임라인 섹션 (매거진 에세이 스타일)
-       박스 테두리 남발 지양, 자연스러운 타이포그래피와 여백 중심
-    ------------------------------------------------------------ */
-    .artist-story-wrap {
-      margin: 24px 0 36px;
-      padding-bottom: 36px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      position: relative;
-    }
-    .artist-quote-box {
-      position: relative;
-      padding: 22px 28px 22px 34px;
-      margin-bottom: 28px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
-      border-left: 3px solid #60a5fa;
-      border-radius: 0 12px 12px 0;
-    }
-    .artist-quote-box::before {
-      content: "“";
-      position: absolute;
-      top: -8px;
-      left: 12px;
-      font-size: 46px;
-      font-family: var(--font-serif);
-      color: rgba(96, 165, 250, 0.25);
-      line-height: 1;
-    }
-    .artist-quote-text {
-      font-family: var(--font-serif);
-      font-size: clamp(15.5px, 1.8vw, 19px);
-      line-height: 1.6;
-      color: #f1f5f9;
-      font-style: italic;
-      word-break: keep-all;
-    }
-    .artist-headline-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .artist-headline {
-      font-size: clamp(20px, 2.4vw, 28px);
-      font-family: var(--font-serif);
-      color: #fff;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-    .artist-summary-p {
-      font-size: 15.5px;
-      line-height: 1.85;
-      color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 36px;
-      word-break: keep-all;
-      max-width: 960px;
-    }
-
-    /* ⓘ 출처 숨김 버튼 & 팝오버 */
-    .source-info-wrap { position: relative; display: inline-block; }
-    .source-info-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.45);
-      background: none;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      padding: 3px 10px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .source-info-btn:hover {
-      color: #93b4ff;
-      border-color: #93b4ff;
-      background: rgba(147, 180, 255, 0.08);
-    }
-    .source-popover {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: 32px;
-      z-index: 50;
-      width: 280px;
-      padding: 14px 16px;
-      background: #18181b;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 10px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.85);
-      line-height: 1.5;
-    }
-    .source-popover.active { display: block; }
-    .source-popover a { color: #60a5fa; text-decoration: underline; margin-top: 6px; display: inline-block; }
-
-    /* 인생 연표 타임라인 UI */
-    .section-subhead {
-      font-size: 15px;
-      font-weight: 600;
-      color: #93b4ff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 18px;
-      letter-spacing: 0.04em;
-    }
-    .timeline-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 36px;
-    }
-    .timeline-card {
-      position: relative;
-      padding: 14px 18px;
-      background: rgba(255, 255, 255, 0.025);
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      transition: all 0.2s ease;
-    }
-    .timeline-card:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(147, 180, 255, 0.3);
-      transform: translateY(-2px);
-    }
-    .timeline-card-header {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .timeline-card-year {
-      font-size: 17px;
-      font-weight: 700;
-      color: #60a5fa;
-      font-family: var(--font-serif);
-    }
-    .timeline-card-age {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.45);
-    }
-    .timeline-card-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-    .timeline-card-desc {
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.7);
-      line-height: 1.5;
-      word-break: keep-all;
-    }
-
-    /* 생애 5대 서사 챕터 */
-    .chapters-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-    .chapter-item {
-      padding: 20px 24px;
-      background: rgba(255, 255, 255, 0.02);
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      transition: background 0.2s ease;
-    }
-    .chapter-item:hover {
-      background: rgba(255, 255, 255, 0.04);
-    }
-    .chapter-top {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .chapter-badge {
-      font-size: 12px;
-      font-weight: 700;
-      color: #3b82f6;
-      letter-spacing: 0.08em;
-    }
-    .chapter-heading {
-      font-size: 16px;
-      font-weight: 600;
-      color: #fff;
-    }
-    .chapter-period {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.45);
-      margin-left: auto;
-    }
-    .chapter-p {
-      font-size: 14.5px;
-      line-height: 1.8;
-      color: rgba(255, 255, 255, 0.85);
-      word-break: keep-all;
-    }
-
-    /* 짧게 보기 → 펼쳐 보기 */
-    .artist-lead { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.75; color: #fff; font-weight: 500; word-break: keep-all; max-width: 72ch; margin-bottom: 10px; }
-    .more-block { margin-bottom: 28px; }
-    .more-block > summary, .tl-more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #93c5fd; padding: 4px 0; }
-    .more-block > summary::-webkit-details-marker, .tl-more > summary::-webkit-details-marker, .chapter-item > summary::-webkit-details-marker { display: none; }
-    .more-block > summary::after, .tl-more > summary::after { content: "＋"; font-size: 12px; }
-    .more-block[open] > summary::after, .tl-more[open] > summary::after { content: "－"; }
-    .more-block[open] > summary { margin-bottom: 8px; }
-    .more-block .artist-summary-p { color: rgba(255,255,255,.78); }
-    .timeline-card-title { font-size: 15.5px !important; font-weight: 600; line-height: 1.5; color: #fff; word-break: keep-all; }
-    .timeline-card-year { font-size: 22px !important; }
-    .tl-more { margin-top: 6px; }
-    .tl-more .timeline-card-desc { margin-top: 6px; }
-    .tl-sec { color: rgba(255,255,255,.4); margin-left: 6px; font-size: 12px; }
-    .chapter-item > summary { cursor: pointer; list-style: none; }
-    .chapter-heading { font-size: 18px !important; }
-    .chapter-toggle { margin-left: auto; width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); display: inline-grid; place-items: center; font-size: 13px; color: rgba(255,255,255,.7); }
-    .chapter-period + .chapter-toggle { margin-left: 8px; }
-    .chapter-toggle::before { content: "＋"; }
-    .chapter-item[open] .chapter-toggle::before { content: "－"; }
-    .chapter-lead { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.88); word-break: keep-all; }
-    .chapter-item[open] .chapter-lead { display: none; }  /* 펼치면 원문이 이어서 보인다 */
-    .chapter-item:not([open]) .chapter-p { display: none; }
-
-    /* 기본 정보 · 볼 수 있는 곳 · 더 알아보기 */
-    .artist-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 24px; margin: 4px 0 32px; }
-    .artist-facts div { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
-    .artist-facts dt { font-size: 12px; color: rgba(255,255,255,.5); margin-bottom: 4px; }
-    .artist-facts dd { font-size: 14.5px; color: #fff; line-height: 1.5; word-break: keep-all; }
-    .artist-places { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 8px; }
-    .artist-places li { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
-    .artist-places li > a:first-child { font-weight: 600; color: #fff; }
-    .artist-places span { color: rgba(255,255,255,.55); font-size: 13px; }
-    .artist-places .map { font-size: 12px; color: #93c5fd; }
-    .artist-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .artist-links a { font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.85); }
-    .artist-links a:hover { border-color: rgba(255,255,255,.4); color: #fff; }
-    a.archive-card { display: block; color: inherit; }
-
-    /* 역사 시각 아카이브 3단 */
-    .archive-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-bottom: 36px;
-    }
-    .archive-card {
-      background: rgba(0, 0, 0, 0.35);
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.2s ease;
-    }
-    .archive-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-    .archive-card-img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      display: block;
-      background: #111;
-    }
-    .archive-card-body {
-      padding: 12px 14px;
-    }
-    .archive-card-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-    .archive-card-desc {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.65);
-      line-height: 1.45;
-      word-break: keep-all;
-    }
-
-    /* 미술관 상세 도시에 카드 (RULE #78 규격 & 글래스모피즘) */
-    .museum-dossier-card {
-      margin-top: 20px;
-      max-width: 860px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 22px 26px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-    .museum-facts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px 20px;
-      margin: 16px 0;
-      padding: 16px;
-      background: rgba(0, 0, 0, 0.25);
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .m-fact-item dt {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.6);
-      letter-spacing: 0.04em;
-      margin-bottom: 3px;
-    }
-    .m-fact-item dd {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.95);
-      font-weight: 500;
-      word-break: keep-all;
-    }
-    .m-actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .m-action-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      color: #93b4ff;
-      background: rgba(147, 180, 255, 0.12);
-      border: 1px solid rgba(147, 180, 255, 0.25);
-      border-radius: 999px;
-      padding: 6px 14px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-    .m-action-btn:hover {
-      background: rgba(147, 180, 255, 0.22);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-    .m-highlights {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .m-highlight-badge {
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .artist-header-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      vertical-align: middle;
-      margin-right: 14px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    }
-
-    .c-hero { position: relative; overflow: hidden; min-height: var(--hero-h); display: flex; align-items: flex-end; background: #000; }
-    .c-hero .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55); }
-    /* 작가 초상화: 흐린 확대 배경 + 오른쪽에 선명한 초상 (세로 그림이 잘리지 않게) */
-    .c-hero.has-portrait .bgimg { filter: blur(26px) brightness(.42) saturate(1.1); transform: scale(1.15); }
-    /* 초상: 오른쪽 넓은 패널(화면의 약 60%)에 확대해 채우고 얼굴 쪽(위 22%)에 맞춘다. 왼쪽은 글자 쪽으로 부드럽게 사라짐 */
-    .c-hero .portrait { position: absolute; top: 0; right: 0; height: 100%; width: min(62%, 1100px); object-fit: cover; object-position: center 22%;
-      -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 22%, #000 45%); mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 22%, #000 45%); }
-    .c-hero.has-portrait .wrap > * { max-width: min(68ch, 46%); }
-    .c-hero .hero-credit { position: absolute; z-index: 2; right: var(--gutter); bottom: 12px; font-size: 12px; color: rgba(255,255,255,.55); }
+    /* 컬렉션(미술관·작가·테마·시대) — v2: 대표 이미지 머리말 + 종이 톤 본문 */
+    .c-hero { position: relative; overflow: hidden; min-height: clamp(380px, 42vw, 560px); display: flex; align-items: flex-end; background: #1b1d1f; color: #fff; }
+    .c-hero .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .c-hero.has-portrait .bgimg { filter: blur(26px) brightness(.6) saturate(1.1); transform: scale(1.15); }
+    .c-hero .portrait { position: absolute; top: 0; right: 0; height: 100%; width: min(58%, 1000px); object-fit: cover; object-position: center 22%; z-index: 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.6) 22%, #000 45%); mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.6) 22%, #000 45%); }
+    .c-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(8,10,12,.74) 0%, rgba(8,10,12,.32) 55%, rgba(8,10,12,0) 80%), linear-gradient(0deg, rgba(8,10,12,.62) 0%, rgba(8,10,12,0) 55%); }
+    .c-hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 72px; padding-bottom: 52px; }
+    .c-hero.has-portrait .wrap > * { max-width: min(64ch, 48%); }
+    .c-hero .kind { font-size: 13px; letter-spacing: .08em; color: var(--teal-ink); font-weight: 700; text-transform: uppercase; }
+    .c-hero h1 { font-family: var(--font-serif); font-size: clamp(34px, 4.8vw, 62px); font-weight: 600; letter-spacing: -0.05em; line-height: 1.14; margin: 12px 0 8px; }
+    .c-hero .sub { color: rgba(255,255,255,.82); font-size: 15px; }
+    .c-hero .desc { max-width: 62ch; color: rgba(255,255,255,.88); margin-top: 14px; font-size: 16px; line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .c-hero .hero-credit { position: absolute; z-index: 2; right: var(--gutter); bottom: 16px; font-size: 12px; color: rgba(255,255,255,.62); }
+    .c-hero .hero-credit:hover { color: #fff; }
+    .c-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .c-actions .btn-primary { background: #fff; color: var(--ink); }
+    .c-actions .btn-primary:hover { background: #F1EEE8; }
+    .c-actions .btn-ghost { border-color: rgba(255,255,255,.55); color: #fff; }
+    .c-actions .btn-ghost:hover { background: rgba(255,255,255,.12); border-color: #fff; }
     @media (max-width: 820px) {
+      .c-hero { min-height: 460px; }
       .c-hero .portrait { display: none; }
-      .c-hero.has-portrait .bgimg { filter: brightness(.5); transform: none; object-position: center 20%; }
+      .c-hero.has-portrait .bgimg { filter: brightness(.8); transform: none; object-position: center 20%; }
       .c-hero.has-portrait .wrap > * { max-width: none; }
+      .c-hero .wrap { padding-bottom: 36px; }
     }
-    .c-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 0%, rgba(12,12,13,.2) 60%, rgba(12,12,13,.4) 100%); }
-    .c-hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 48px; padding-bottom: 40px; }
-    .c-hero .kind { font-size: 13px; letter-spacing: .12em; color: rgba(255,255,255,.7); font-weight: 600; }
-    .c-hero h1 { font-family: var(--font-serif); font-size: clamp(32px, 5vw, 60px); line-height: 1.15; margin: 8px 0 6px; }
-    .c-hero .sub { color: rgba(255,255,255,.8); }
-    .c-hero .desc { max-width: 68ch; color: rgba(255,255,255,.85); margin-top: 14px; }
-    .c-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 32px 0 20px; flex-wrap: wrap; }
-    select.sort { height: 40px; padding: 0 12px; border-radius: 999px; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); font: inherit; font-size: 14px; }
+    .toolbar { margin: 40px 0 24px; }
     .more-wrap { text-align: center; margin-top: 40px; }
-    .work-tile .badge { margin-top: 6px; }
+    .work-tile .badge { margin-top: 8px; background: transparent; padding: 0; height: auto; color: var(--mute); }
+
+    /* 미술관 정보 (머리말 안) */
+    .museum-dossier-card { margin-top: 18px; }
+    .museum-facts-grid { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+    .m-fact-item dt { font-size: 12px; color: rgba(255,255,255,.6); font-weight: 600; }
+    .m-fact-item dd { font-size: 14px; color: #fff; font-weight: 600; margin-top: 2px; max-width: 34ch; }
+    .m-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .m-action-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); color: #fff; font-size: 13px; font-weight: 600; }
+    .m-action-btn:hover { background: rgba(255,255,255,.12); }
+    .m-action-btn .icon { width: 14px; height: 14px; }
+    .m-highlights { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .m-highlight-badge { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.85); border: 1px solid rgba(255,255,255,.25); padding: 3px 10px; border-radius: 999px; }
+    .artist-header-badge { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; display: inline-block; vertical-align: middle; margin-right: 14px; }
+
+    /* 작가의 삶과 예술 (본문 위) — 카드 대신 여백과 글자 위계로 */
+    .artist-story-wrap { margin: 56px 0 8px; padding-bottom: 48px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .artist-quote-box { position: relative; padding: 0 0 0 26px; margin-bottom: 30px; border-left: 3px solid var(--teal-d); }
+    .artist-quote-text { font-family: var(--font-serif); font-size: clamp(18px, 2vw, 24px); line-height: 1.6; color: var(--ink); letter-spacing: -0.03em; }
+    .artist-headline-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .artist-headline { font-family: var(--font-serif); font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.3; }
+    .artist-lead { font-size: 17px; line-height: 1.8; color: var(--ink-2); max-width: 70ch; }
+    .artist-summary-p { font-size: 15px; line-height: 1.85; color: var(--ink-2); max-width: 70ch; margin-top: 10px; white-space: pre-line; }
+    .source-info-wrap { position: relative; }
+    .source-info-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mute); font-weight: 600; }
+    .source-info-btn:hover { color: var(--ink); }
+    .source-info-btn .icon { width: 15px; height: 15px; }
+    .source-popover { display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 280px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px 16px; font-size: 13px; color: var(--ink-2); box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+    .source-popover.active { display: block; }
+    .source-popover p { color: var(--mute) !important; }
+    .source-popover a { display: inline-block; margin-top: 8px; color: var(--teal-d); font-weight: 700; }
+    .more-block { margin-top: 10px; }
+    .more-block > summary, .tl-more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--teal-d); }
+    .more-block > summary::-webkit-details-marker, .tl-more > summary::-webkit-details-marker, .chapter-item > summary::-webkit-details-marker { display: none; }
+    .more-block > summary::after, .tl-more > summary::after { content: "+"; font-weight: 600; }
+    .more-block[open] > summary::after, .tl-more[open] > summary::after { content: "–"; }
+    .artist-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px 28px; margin-top: 28px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .artist-facts dt { font-size: 12px; font-weight: 700; color: var(--faint); letter-spacing: .02em; }
+    .artist-facts dd { font-size: 15px; color: var(--ink); margin-top: 4px; }
+    .section-subhead { display: flex; align-items: center; gap: 10px; margin: 44px 0 18px; font-family: var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); }
+    .section-subhead .icon { width: 20px; height: 20px; color: var(--teal-d); }
+    .timeline-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 28px; }
+    .timeline-card { padding: 16px 0 18px; border-top: 2px solid var(--line); }
+    .timeline-card:hover { border-top-color: var(--teal-d); }
+    .timeline-card-header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .timeline-card-year { font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: var(--teal-d); font-variant-numeric: tabular-nums; }
+    .timeline-card-age { font-size: 12px; color: var(--faint); font-weight: 600; }
+    .timeline-card-title { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.5; margin-top: 6px; }
+    .timeline-card-desc { font-size: 14px; color: var(--ink-2); line-height: 1.7; margin-top: 8px; }
+    .tl-more { margin-top: 8px; }
+    .tl-more > summary { font-size: 13px; }
+    .tl-sec { color: var(--faint); margin-left: 4px; }
+    .chapters-stack { display: grid; gap: 0; border-top: 1px solid var(--line); }
+    .chapter-item { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .chapter-item > summary { cursor: pointer; list-style: none; }
+    .chapter-top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+    .chapter-badge { font-size: 13px; font-weight: 700; color: var(--teal-d); font-variant-numeric: tabular-nums; }
+    .chapter-heading { font-family: var(--font-serif); font-size: 20px; font-weight: 600; letter-spacing: -0.035em; color: var(--ink); }
+    .chapter-period { font-size: 13px; color: var(--faint); font-weight: 600; }
+    .chapter-toggle { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--teal-d); }
+    .chapter-toggle::before { content: "펼치기 +"; }
+    .chapter-item[open] .chapter-toggle::before { content: "접기 –"; }
+    .chapter-lead { font-size: 15px; color: var(--ink-2); line-height: 1.75; margin-top: 8px; max-width: 72ch; }
+    .chapter-item[open] .chapter-lead { display: none; }
+    .chapter-p { font-size: 15px; color: var(--ink-2); line-height: 1.85; margin-top: 10px; max-width: 72ch; white-space: pre-line; }
+    .chapter-item:not([open]) .chapter-p { display: none; }
+    .artist-places { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 28px; }
+    .artist-places li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .artist-places li > a:first-child { font-weight: 700; color: var(--ink); }
+    .artist-places span { color: var(--mute); font-size: 13px; }
+    .artist-places .map { margin-left: auto; color: var(--teal-d); font-size: 13px; font-weight: 600; }
+    .artist-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .artist-links a { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink-2); }
+    .artist-links a:hover { border-color: var(--ink-2); color: var(--ink); }
+    .archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px 20px; }
+    .archive-card { display: block; }
+    .archive-card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-sm); background: var(--bg-2); }
+    .archive-card-body { padding-top: 12px; }
+    .archive-card-title { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+    .archive-card:hover .archive-card-title { color: var(--teal-d); }
+    .archive-card-desc { font-size: 13px; color: var(--mute); margin-top: 4px; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -432,7 +145,7 @@
     const type = qs("type") || "theme", id = qs("id") || "";
     const ref = `${type}:${id}`;
     LA.header(type === "special" ? "home" : type, { list: ref });
-    const KIND = { museum: "MUSEUM · 미술관", theme: "THEME · 주제", artist: "ARTIST · 작가", special: "SELECTION" };
+    const KIND = { museum: "Museum · 미술관", theme: "Theme · 테마", artist: "Artist · 작가", era: "Era · 시대", special: "Selection · 큐레이션" };
     let data;
     try { data = await LA.list(ref); } catch (e) {
       document.getElementById("title").classList.remove("skeleton");
@@ -626,26 +339,12 @@
       if (mData) {
         document.getElementById("desc").style.display = "none";
         const mEl = document.getElementById("museumDossier");
+        const facts = [["설립", mData.founded], ["건축", [mData.architect, mData.style].filter(Boolean).join(" · ")], ["주소", mData.address || mData.city], ["관람 시간", mData.hours], ["입장료", mData.admission]]
+          .filter(([, v]) => v && String(v).trim() && v !== "-");
         mEl.innerHTML = `
           <div class="museum-dossier-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <span style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:#93b4ff; background:rgba(147,180,255,0.15); padding:4px 12px; border-radius:999px;">
-                ${icon("museum")} 미술관 건축 & 컬렉션 아카이브
-              </span>
-              <span style="font-size:12px; color:rgba(255,255,255,0.6);">${esc(mData.name_en || '')}</span>
-            </div>
-
-            <p style="margin:14px 0 0; font-size:15px; line-height:1.6; color:rgba(255,255,255,0.9); word-break:keep-all;">
-              ${esc(mData.intro || '')}
-            </p>
-
-            <dl class="museum-facts-grid">
-              <div class="m-fact-item"><dt>설립 연도</dt><dd>${esc(mData.founded || '-')}</dd></div>
-              <div class="m-fact-item"><dt>건축가 & 양식</dt><dd>${esc(mData.architect || '')} (${esc(mData.style || '')})</dd></div>
-              <div class="m-fact-item"><dt>상세 주소</dt><dd>${esc(mData.address || mData.city || '-')}</dd></div>
-              <div class="m-fact-item"><dt>관람 시간</dt><dd>${esc(mData.hours || '-')}</dd></div>
-              <div class="m-fact-item" style="grid-column:1 / -1;"><dt>입장료 안내</dt><dd>${esc(mData.admission || '-')}</dd></div>
-            </dl>
+            ${mData.intro ? `<p class="desc" style="margin-top:4px">${esc(mData.intro)}</p>` : ""}
+            ${facts.length ? `<dl class="museum-facts-grid" style="margin-top:18px">${facts.map(([k, v]) => `<div class="m-fact-item"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
 
             ${mData.highlights && mData.highlights.length ? `
               <div class="m-highlights">
@@ -655,8 +354,8 @@
             ` : ''}
 
             <div class="m-actions-row">
-              ${mData.maps_url ? `<a class="m-action-btn" href="${esc(mData.maps_url)}" target="_blank" rel="noopener">📍 Google 지도 길찾기 ↗</a>` : ''}
-              ${mData.streetview_url ? `<a class="m-action-btn" href="${esc(mData.streetview_url)}" target="_blank" rel="noopener">🏛️ 구글 스트리트 뷰로 건물 보기 ↗</a>` : ''}
+              ${mData.maps_url ? `<a class="m-action-btn" href="${esc(mData.maps_url)}" target="_blank" rel="noopener">지도에서 보기 ↗</a>` : ''}
+              ${mData.streetview_url ? `<a class="m-action-btn" href="${esc(mData.streetview_url)}" target="_blank" rel="noopener">스트리트 뷰로 건물 보기 ↗</a>` : ''}
             </div>
           </div>
         `;
