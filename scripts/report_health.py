@@ -74,10 +74,10 @@ def main() -> int:
         steps = {}
     failed_steps = [k for k, v in steps.items() if (v or {}).get("outcome") == "failure"]
     failed_steps += [f"{k} ({v})" for k, v in run_job_steps().items()]
-    failed_sources = [k for k, v in sources.items() if (v or {}).get("status") not in ("success", "partial", "blocked")]
-    warn_sources = [k for k, v in sources.items() if (v or {}).get("status") in ("partial", "blocked")]
+    failed_sources = [k for k, v in sources.items() if (v or {}).get("status") not in ("success", "partial", "blocked", "skipped")]
+    warn_sources = [k for k, v in sources.items() if (v or {}).get("status") in ("partial", "blocked", "skipped")]
 
-    icon = {"success": "✅", "partial": "⚠️ 부분", "blocked": "⛔ 차단", "failed": "❌ 실패"}
+    icon = {"success": "✅", "partial": "⚠️ 부분", "blocked": "⛔ 차단", "skipped": "⏭ 건너뜀", "failed": "❌ 실패"}
     rows = ["| 출처 | 결과 | 신규 | 메모 |", "|---|---|---|---|"]
     for k, v in sorted(sources.items()):
         v = v or {}

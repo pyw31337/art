@@ -266,7 +266,9 @@ def collect_met_v2(cursor: dict, budget: int, known: set):
     if "dept_idx" in cursor:
         cursor = {}
     cursor.pop("updated_at", None)
-    return met_src.collect(cursor, budget, known, workers=WORKERS)
+    # 이번 실행에 남은 시간만 met 에 준다 — 다른 소스(위키데이터·스미소니언·유로피아나)도 돌아야 한다
+    left = max(45.0, RUN_DEADLINE - time.time())
+    return met_src.collect(cursor, budget, known, workers=WORKERS, max_seconds=min(left, 300))
 
 
 def collect_nga(cursor: dict, budget: int, known: set):
@@ -310,6 +312,7 @@ def redact(msg: str) -> str:
 
 
 WORKERS = 4
+RUN_DEADLINE = float("inf")   # --max-seconds 로 정한 이번 실행 전체 시간 상한 (main 에서 설정)
 COLLECTORS = {"aic": collect_aic, "cma": collect_cma, "met": collect_met_v2, "nga": collect_nga, "wd": collect_wd,
               "si": collect_si, "eu": collect_eu}
 
@@ -319,11 +322,14 @@ def main() -> int:
     ap.add_argument("--per-source", type=int, default=150, help="소스별 이번 실행 신규 수집 상한")
     ap.add_argument("--sources", default=None, help="기본: ci 는 aic,cma,met,nga,wd · 맥 노드는 aic,cma,met (큰 CSV·위키데이터는 CI 가 맡는다)")
     ap.add_argument("--workers", type=int, default=4, help="메트 작품 정보 동시 요청 수")
+    ap.add_argument("--max-seconds", type=int, default=660,
+                    help="이번 실행 전체 시간 상한(초). 넘기면 다음 소스로 넘어가지 않고 커서를 저장하고 끝낸다")
     ap.add_argument("--node", default=None, help="노드 이름 (기본: LETSART_NODE / ~/.letsart_node / ci)")
     args = ap.parse_args()
 
-    global WORKERS
+    global WORKERS, RUN_DEADLINE
     WORKERS = max(1, args.workers)
+    RUN_DEADLINE = time.time() + max(60, args.max_seconds)
     node = catalog.current_node(args.node)
     works_path = catalog.node_dir(node) / "works.jsonl"
     state_path = catalog.state_dir(node) / "collector_state.json"
@@ -336,6 +342,10 @@ def main() -> int:
     if not args.sources:
         args.sources = "aic,cma,met,nga,wd,si,eu" if node == "ci" else "aic,cma,met"
     for src in [s.strip() for s in args.sources.split(",") if s.strip()]:
+        if time.time() > RUN_DEADLINE:
+            report["sources"][src] = {"status": "skipped", "new": 0, "error": "시간 상한(--max-seconds) 도달"}
+            print(f"[{node}/{src}] 시간 상한 도달 — 이번 실행에서는 건너뜁니다", file=sys.stderr)
+            continue
         t0 = time.time()
         try:
             new, cursor = COLLECTORS[src](state.get(src, {}), args.per_source, known)
@@ -366,7 +376,7 @@ def main() -> int:
     save(run_path, report, indent=2)
     print(f"총 신규 {report['total_new']}건, 카탈로그 {len(known)}건")
     # 부분 성공·차단도 진척이 있으므로 단계 자체는 실패시키지 않는다 (하드 실패만 exit 1 → 보고는 report_health 가 맡는다)
-    return 0 if any(s["status"] in ("success", "partial", "blocked") for s in report["sources"].values()) else 1
+    return 0 if any(s["status"] in ("success", "partial", "blocked", "skipped") for s in report["sources"].values()) else 1
 
 
 if __name__ == "__main__":

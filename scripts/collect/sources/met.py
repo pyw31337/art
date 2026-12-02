@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -86,7 +87,8 @@ def fetch_objects(ids: list[int], workers: int) -> list[dict]:
         return [o for o in ex.map(one, ids) if o]
 
 
-def collect(cursor: dict, budget: int, known: set, workers: int = 4, log=print) -> tuple[list, dict]:
+def collect(cursor: dict, budget: int, known: set, workers: int = 4, log=print,
+            max_seconds: float | None = None) -> tuple[list, dict]:
     """검색 1건·작품 1점의 실패로 소스 전체를 버리지 않는다.
 
     - 요청 하나가 403/타임아웃이면 그 단계만 커서를 남기고 다음 단계로 넘어간다 (다음 실행이 같은 자리에서 이어감).
@@ -95,6 +97,10 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 4, log=print) 
     """
     out: list[dict] = []
     stats = {"errors": 0, "attempts": 0, "blocked": 0, "blocked_in_row": 0}
+    deadline = (time.time() + max_seconds) if max_seconds else None
+
+    def out_of_time() -> bool:
+        return deadline is not None and time.time() > deadline
 
     def fetch(url: str):
         stats["attempts"] += 1
@@ -125,6 +131,8 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 4, log=print) 
     for name, q, cap in PHASES + [("topics", None, 10 ** 6)]:
         if len(out) >= budget:
             break
+        if out_of_time():
+            return finish()
         cur = cursor.setdefault(name, {})
         if cur.get("done"):
             continue
@@ -132,7 +140,7 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 4, log=print) 
         if name == "topics":
             words = vocab_words()
             wi = int(cur.get("word", 0))
-            while wi < len(words) and len(out) < budget:
+            while wi < len(words) and len(out) < budget and not out_of_time():
                 d = fetch(SEARCH + urllib.parse.urlencode({"q": words[wi], "tags": "true", "hasImages": "true",
                                                            "isPublicDomain": "true", "limit": TOPIC_PER_WORD}))
                 if d is None:
@@ -152,7 +160,7 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 4, log=print) 
             cur["word"] = 0 if wi >= len(words) else wi  # 한 바퀴 돌면 처음부터 (새로 공개된 작품 확인)
             continue
         offset = int(cur.get("offset", 0))
-        while len(out) < budget and got < cap:
+        while len(out) < budget and got < cap and not out_of_time():
             d = fetch(SEARCH + urllib.parse.urlencode({**q, "offset": offset, "limit": 100}))
             if d is None:
                 # 이 단계는 다음 실행이 같은 offset 에서 이어간다 (0건이어도 다른 단계는 계속)

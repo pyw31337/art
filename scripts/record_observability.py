@@ -29,8 +29,8 @@ stats = load(ROOT / "data/v2/stats.json") or {}
 palettes = load(ROOT / "data/enrich/palettes.json") or {}
 now = datetime.now(timezone.utc)
 sources = run.get("sources") or {}
-failed = [k for k, v in sources.items() if v.get("status") not in ("success", "partial", "blocked")]
-partial = [k for k, v in sources.items() if v.get("status") in ("partial", "blocked")]
+failed = [k for k, v in sources.items() if v.get("status") not in ("success", "partial", "blocked", "skipped")]
+partial = [k for k, v in sources.items() if v.get("status") in ("partial", "blocked", "skipped")]
 
 if not sources:
     collect_status = "not_started"
