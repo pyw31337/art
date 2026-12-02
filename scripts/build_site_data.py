@@ -23,6 +23,8 @@
   data/curated_behind_stories.json         작품 비하인드 스토리
   data/artwork_video_docent_registry.json  검증된 영상 도슨트
   data/enrich/palettes.json                실제 추출 팔레트
+  data/enrich/focal.json                   작품별 초점(얼굴·돌출 영역 실측) → 목록 항목의 "f"
+  data/enrich/focal_manual.json            초점 수동 보정 (실측보다 우선)
 
 환경변수:
   LETSART_EXCLUDE_UNVERIFIED=1   이용조건 미확인 원천(ECO)을 사이트에서 제외
@@ -284,6 +286,11 @@ def main():
     stories = load("curated_behind_stories.json", {}) or {}
     docent_reg = load("artwork_video_docent_registry.json", {}) or {}
     palettes = load("enrich/palettes.json", {}) or {}
+    # 작품별 초점(주인공 위치): scripts/enrich/focal_points.py 실측 + focal_manual.json 수동 보정(우선)
+    focal = load("enrich/focal.json", {}) or {}
+    for k, v in (load("enrich/focal_manual.json", {}) or {}).items():
+        if isinstance(v, list) and len(v) >= 6:
+            focal[k] = [round(float(x), 3) for x in v[:6]] + [3]
     last_run = cat_lib.latest_collect_run()
 
     works: dict[str, dict] = {}
@@ -624,6 +631,9 @@ def main():
             e["h"] = w["title_hanja"]  # 한자 원제 (e뮤지엄 소장처 매칭·검색용)
         if w.get("kind") == "photo":
             e["q"] = w["q"]  # 재생 순서 단계 (액자 셔플도 단계 안에서만 섞는다)
+        fp = focal.get(w["id"])
+        if fp and fp[6] != 0:
+            e["f"] = [round(x, 2) for x in fp[:6]] + [fp[6]]  # 초점 [cx,cy,x0,y0,x1,y1,k] — 액자·썸네일이 주인공 중심으로 자른다
         return e
 
     def write_list(kind, lid, items, title, extra=None):

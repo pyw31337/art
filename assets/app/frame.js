@@ -76,8 +76,9 @@
     const token = ++showToken;
     const item = cur();
     currentWork = item;
+    let pre = null;
     try {
-      await preload(item.im);
+      pre = await preload(item.im);
     } catch (e) {
       if (tries < 5 && token === showToken) return show(step || 1, tries + 1); // 깨진 이미지는 건너뜀
     }
@@ -87,6 +88,8 @@
     const img = el.querySelector(".art");
     img.src = item.im;
     img.alt = `${item.t} — ${item.a}`;
+    el.dataset.iw = (pre && pre.naturalWidth) || "";
+    el.dataset.ih = (pre && pre.naturalHeight) || "";
     el.querySelector(".bg").style.backgroundImage = `url("${item.th || item.im}")`;
     setKenBurns(el, item);
     // 애니메이션 재시작
@@ -105,63 +108,46 @@
     if (nxt) preload(nxt.im).catch(() => {});
   }
 
-  
-  // ------------------------------------------------------------ 스마트 포컬 크롭 (인물/스토리 중심 줌 & 9:16 버티컬 대응)
-  function getArtworkFocalPosition(item, imgElement) {
-    if (!item) return { ox: "50%", oy: "45%" };
-    const text = [
-      item.t, item.title, item.title_kr, item.title_en,
-      item.a, item.artist, item.artist_name_kr,
-      item.category_kr, item.medium, item.desc, item.behind_story
-    ].filter(Boolean).join(" ").toLowerCase();
 
-    const portraitKeywords = [
-      "초상화", "자화상", "인물화", "portrait", "self-portrait", "figure",
-      "여인", "소녀", "소년", "모나리자", "신사", "귀부인", "자화", "인물", "얼굴", "헤드", "peasant",
-      "woman", "girl", "boy", "lady", "man", "head", "madame"
-    ];
-
-    const isPortrait = portraitKeywords.some((kw) => text.includes(kw));
-    const isWindowVertical = window.innerHeight > window.innerWidth; // 모니터 9:16 버티컬 피봇 여부
-
-    let isImgVertical = false;
-    if (imgElement && imgElement.naturalHeight && imgElement.naturalWidth) {
-      isImgVertical = imgElement.naturalHeight > imgElement.naturalWidth * 1.05;
-    }
-
-    if (isPortrait) {
-      // 인물화의 경우 얼굴/상반신 중심 (수직 22%~28%)으로 포컬 유지하여 머리 잘림 원천 방지
-      return { ox: "50%", oy: isWindowVertical ? "22%" : "28%" };
-    } else if (isImgVertical || isWindowVertical) {
-      // 세로형 작품 또는 9:16 버티컬 피봇 모니터에서는 상단 32% 기준
-      return { ox: "50%", oy: "32%" };
-    } else {
-      return { ox: "50%", oy: "48%" };
-    }
+  // ------------------------------------------------------------ 주인공 중심 크롭 & Ken Burns
+  // 예전: 제목 키워드로 '인물화면 위 28%' 같은 고정값 + 무작위 흔들림 → 전신 초상(마담 X 등)은 얼굴이 잘리고 몸통만 보였다.
+  // 지금: 작품마다 이미지에서 실측한 초점(item.f: 얼굴/돌출 영역)을 기준으로
+  //   · 꽉 채우기  — 화면을 채우되 얼굴(보호 상자)은 절대 자르지 않고, 얼굴은 화면 위쪽 40% 지점에
+  //   · 시네마틱  — 같은 기준 + 그림의 절반 이상은 항상 보이게(나머지는 흐린 배경), 초점을 고정점으로 천천히 다가감
+  //   · 전체보기  — 자르지 않음 (기존과 동일)
+  function layoutSlide(el, item) {
+    const img = el.querySelector(".art");
+    const mode = S.mode;
+    const iw = Number(el.dataset.iw) || img.naturalWidth, ih = Number(el.dataset.ih) || img.naturalHeight;
+    const reset = () => {
+      ["left", "top", "width", "height", "inset", "transformOrigin"].forEach((k) => (img.style[k] = ""));
+      el.classList.remove("boxed");
+    };
+    if (mode === "fit" || !iw || !ih) { reset(); return null; }
+    const W = el.clientWidth || innerWidth, H = el.clientHeight || innerHeight;
+    const fc = LA.focalOf(item, iw / ih);
+    const L = LA.cropLayout(iw, ih, W, H, fc, mode === "cinematic" ? "cinematic" : "cover");
+    img.style.inset = "auto";
+    img.style.left = L.left.toFixed(1) + "px";
+    img.style.top = L.top.toFixed(1) + "px";
+    img.style.width = L.w.toFixed(1) + "px";
+    img.style.height = L.h.toFixed(1) + "px";
+    img.style.transformOrigin = `${L.fx.toFixed(1)}px ${L.fy.toFixed(1)}px`;
+    el.classList.toggle("boxed", !L.covers); // 화면을 다 채우지 않으면 흐린 배경을 깐다
+    return L;
   }
 
-    function setKenBurns(el, item) {
-    const r = () => (Math.random() * 2 - 1);
+  function setKenBurns(el, item) {
     const dur = Math.max(S.interval, 20) + 4;
     el.style.setProperty("--dur", dur + "s");
-
-    const artImg = el.querySelector(".art");
-    const focal = getArtworkFocalPosition(item || currentWork, artImg);
-
-    // 인물이나 작품 중심점을 기준으로 주변부만 줌인 (중앙 단순 크롭 방지)
-    const oxNum = parseFloat(focal.ox) || 50;
-    const oyNum = parseFloat(focal.oy) || 45;
-
-    // 미세한 시네마틱 드리프트 (자연스러운 캔 번스 효과)
-    el.style.setProperty("--ox", (oxNum + r() * 6).toFixed(1) + "%");
-    el.style.setProperty("--oy", (oyNum + r() * 6).toFixed(1) + "%");
-    el.style.setProperty("--s0", (1.04).toString());
-    el.style.setProperty("--s1", (1.15 + Math.random() * 0.08).toFixed(3));
-    el.style.setProperty("--tx0", (r() * 1.0) + "%");
-    el.style.setProperty("--ty0", (r() * 1.0) + "%");
-    el.style.setProperty("--tx1", (r() * 2.0) + "%");
-    el.style.setProperty("--ty1", (r() * 2.0) + "%");
+    const L = layoutSlide(el, item || currentWork);
+    // 초점(얼굴·주제)을 고정점으로 확대 → 주인공 쪽으로 다가가고, 보호 상자는 끝까지 화면 안에 남는다
+    const zmax = L ? L.zmax : 1.12;
+    const s1 = Math.max(1.0, Math.min(zmax, 1.08 + Math.random() * 0.06));
+    el.style.setProperty("--s0", "1");
+    el.style.setProperty("--s1", s1.toFixed(3));
   }
+  addEventListener("resize", () => { clearTimeout(layoutSlide.t); layoutSlide.t = setTimeout(() => { if (currentWork) layoutSlide(slides[slot], currentWork); }, 150); });
 
   // ------------------------------------------------------------ 로어서드
   function renderLower(item, d) {
@@ -350,7 +336,7 @@
   }
   $("#btnFav").addEventListener("click", () => {
     const it = cur(); if (!it) return;
-    const on = LA.prefs.toggleFav({ i: it.i, t: it.t, a: it.a, y: it.y, th: it.th, im: it.im, m: it.m });
+    const on = LA.prefs.toggleFav(Object.assign({ i: it.i, t: it.t, a: it.a, y: it.y, th: it.th, im: it.im, m: it.m }, it.f ? { f: it.f } : {}));
     syncFav(); toast(on ? "즐겨찾기에 담았어요" : "즐겨찾기에서 뺐어요");
   });
 
@@ -473,7 +459,9 @@
     // 시작 화면 뒤로 첫 작품을 미리 보여줌
     const first = cur();
     const el = slides[0];
-    el.querySelector(".art").src = first.im;
+    const firstImg = el.querySelector(".art");
+    firstImg.onload = () => { if (!currentWork) { el.dataset.iw = firstImg.naturalWidth; el.dataset.ih = firstImg.naturalHeight; layoutSlide(el, first); } };
+    firstImg.src = first.im;
     el.querySelector(".bg").style.backgroundImage = `url("${first.th || first.im}")`;
     el.classList.add("on");
     if (qs("autostart") === "1") { $("#gate").hidden = true; keepAwake(); show(0); }

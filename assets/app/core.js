@@ -417,24 +417,100 @@
 
   // ------------------------------------------------------------ 히어로 초점 맞추기
   // 넓은 히어로에 그림을 꽉 채울 때: 가로 그림은 정확히 가운데, 히어로보다 훨씬 세로로 긴 그림(인물화 등)은
-  // 얼굴이 있는 위쪽(높이 28%)을 기준으로 — 정가운데로 자르면 옷·몸통만 보인다
+  // ------------------------------------------------------------ 초점 크롭 (주인공 중심)
+  // item.f = [cx, cy, x0, y0, x1, y1, k] (0~1, scripts/enrich/focal_points.py 가 이미지에서 실측)
+  //   (cx, cy) 초점 · (x0..y1) 잘리면 안 되는 상자 · k: 0 중앙 · 1 얼굴 · 2 돌출 영역 · 3 수동 보정 · 4 머리 자리 추정
+  // 초점 정보가 아직 없는 작품은 '안전 기본값'(세로 그림은 위쪽 머리 자리 보호, 나머지는 중앙)을 쓴다.
+  function focalOf(item, ratio) {
+    const f = item && item.f;
+    if (Array.isArray(f) && f.length >= 6) return { cx: f[0], cy: f[1], x0: f[2], y0: f[3], x1: f[4], y1: f[5], k: f[6] == null ? 2 : f[6] };
+    if (ratio && ratio < 0.85) return { cx: 0.5, cy: 0.3, x0: 0.25, y0: 0.06, x1: 0.75, y1: 0.42, k: -1 };
+    return { cx: 0.5, cy: 0.5, x0: 0.5, y0: 0.5, x1: 0.5, y1: 0.5, k: 0 };
+  }
+  const parseF = (str) => (str ? String(str).split(",").map(Number) : null);
+  /** 그림 위 초점 정보를 img 태그 속성으로 (LA.focus 가 읽는다) */
+  const fattr = (item) => (item && Array.isArray(item.f) ? `data-f="${item.f.join(",")}"` : "");
+
+  /**
+   * 화면(W×H)에 그림(iw×ih)을 놓는 위치·배율을 계산한다.
+   *  mode "cover"    : 화면을 꽉 채우되 초점이 화면 안(얼굴은 위쪽 40% 지점)에 오도록 자른다.
+   *                    얼굴 상자가 들어가지 않을 만큼 극단적이면 그만큼만 덜 확대(나머지는 흐린 배경).
+   *  mode "cinematic": cover 와 같지만 그림의 절반 이상은 항상 보이게(기계적인 과도한 확대 금지).
+   *  mode "fixed"    : 배율은 cover 고정(object-fit: cover 썸네일), 위치만 초점 기준.
+   * 반환: { s, w, h, left, top, covers, fx, fy, zmax } — fx/fy 는 img 안에서 초점의 px 위치(Ken Burns 기준점),
+   *        zmax 는 보호 상자를 벗어나지 않고 더 확대할 수 있는 최대 배율.
+   */
+  function cropLayout(iw, ih, W, H, fc, mode, opt) {
+    opt = opt || {};
+    const hard = fc.k === 1 || fc.k === 3 || fc.k === 4 || fc.k === -1; // 얼굴·머리 자리·수동: 절대 자르지 않는 상자
+    const sc = Math.max(W / iw, H / ih), sn = Math.min(W / iw, H / ih);
+    let s = sc;
+    const bw = Math.max(1e-3, fc.x1 - fc.x0) * iw, bh = Math.max(1e-3, fc.y1 - fc.y0) * ih;
+    if (hard && mode !== "fixed") s = Math.min(s, 0.96 * Math.min(W / bw, H / bh));
+    if (mode === "cinematic") s = Math.min(s, Math.min(W / (iw * 0.5), H / (ih * 0.5)));
+    s = Math.max(sn, Math.min(sc, s));
+    const w = iw * s, h = ih * s;
+    const ax = opt.ax != null ? opt.ax : 0.5;
+    const ay = opt.ay != null ? opt.ay : (fc.k === 1 || fc.k === 4 || fc.k === -1 ? 0.4 : fc.k === 3 ? 0.42 : 0.5); // 얼굴은 화면 위쪽 40% 지점(머리 위 여백)
+    function place(len, view, c, b0, b1, a) {
+      if (len <= view + 0.5) return (view - len) / 2;
+      let p = view * a - c * len;                        // 초점을 기준점(a)에
+      if ((b1 - b0) * len <= view) {                      // 보호 상자가 들어가면 반드시 전부 안에
+        if (p + b0 * len < 0) p = -b0 * len;
+        if (p + b1 * len > view) p = view - b1 * len;
+      } else if (hard) {                                  // 상자가 더 크면(작은 타일의 단체 초상 등) 상자 중심에
+        p = view / 2 - ((b0 + b1) / 2) * len;
+      }
+      return Math.min(0, Math.max(view - len, p));        // 그림 밖 빈칸 금지
+    }
+    const left = place(w, W, fc.cx, fc.x0, fc.x1, ax);
+    const top = place(h, H, fc.cy, fc.y0, fc.y1, ay);
+    const fx = fc.cx * w, fy = fc.cy * h;
+    // Ken Burns: 초점을 고정점으로 z 배 확대할 때 보호 상자가 화면 밖으로 나가지 않는 최대 z
+    let zmax = 1.14;
+    if (hard) {
+      const ex = [[fc.x0 * w, 0, W], [fc.x1 * w, 0, W]], ey = [[fc.y0 * h, 0, H], [fc.y1 * h, 0, H]];
+      const lim = (o, fpos, e) => { // 화면 좌표 o + fpos + (e - fpos) * z 가 [0, view] 안
+        const d = e[0] - fpos, base = o + fpos;
+        if (Math.abs(d) < 1e-6) return Infinity;
+        return d > 0 ? (e[2] - base) / d : (base - e[1]) / -d;
+      };
+      ex.forEach((e) => { zmax = Math.min(zmax, lim(left, fx, e)); });
+      ey.forEach((e) => { zmax = Math.min(zmax, lim(top, fy, e)); });
+      zmax = Math.max(1, zmax);
+    }
+    return { s, w, h, left, top, covers: w >= W - 1 && h >= H - 1, fx, fy, zmax };
+  }
+
+  // 썸네일·히어로 <img object-fit:cover> 를 초점 중심으로 맞춘다 (onload="LA.focus(this)")
+  //  - data-f 가 있으면 실측 초점으로 정확한 object-position 계산 (박스가 넓든 좁든)
+  //  - 없으면 안전 기본값. 아주 세로로 긴 그림이 넓은 히어로에 오면 흐린 배경 + 그림 전체(기존 동작)
   function focus(el) {
     if (!el || !el.naturalWidth || el.dataset.focused) return;
     el.dataset.focused = "1";
     const box = el.parentElement || el;
-    const boxR = (box.clientWidth || 16) / (box.clientHeight || 9);
-    const r = el.naturalWidth / el.naturalHeight;
-    if (r < boxR * 0.5) {
+    const W = el.clientWidth || box.clientWidth || 16, H = el.clientHeight || box.clientHeight || 9;
+    const iw = el.naturalWidth, ih = el.naturalHeight, r = iw / ih, boxR = W / H;
+    const f = parseF(el.dataset.f);
+    const fc = focalOf(f ? { f } : null, r);
+    if (r < boxR * 0.5 && el.dataset.tall !== "crop") {
       // 아주 세로로 긴 그림(전신 인물화 등): 자르면 얼굴이 빠진다 → 흐린 확대 배경 + 그림 전체를 오른쪽에 세워서
       const bg = el.cloneNode();
       bg.removeAttribute("onload");
       bg.dataset.focused = "1";
       bg.className = (el.className || "") + " focus-bg";
+      bg.style.objectPosition = `${(fc.cx * 100).toFixed(1)}% ${(fc.cy * 100).toFixed(1)}%`;
       el.parentElement.insertBefore(bg, el);
       el.classList.add("focus-tall");
-    } else {
-      el.style.objectPosition = r < boxR * 0.8 ? "50% 25%" : "50% 50%";  // 조금 세로: 위쪽(얼굴), 가로: 정확히 가운데
+      return;
     }
+    const ax = el.dataset.ax ? Number(el.dataset.ax) : undefined;
+    // object-fit: cover 는 항상 꽉 채우므로(배율 고정) 위치만 초점 기준으로 % 환산
+    const L = cropLayout(iw, ih, W, H, fc, "fixed", { ax });
+    const px = L.w - W > 1 ? (-L.left / (L.w - W)) * 100 : 50, py = L.h - H > 1 ? (-L.top / (L.h - H)) * 100 : 50;
+    el.style.objectPosition = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
+    // 확대 애니메이션(Ken Burns)이 있는 곳은 초점을 고정점으로 → 주인공 쪽으로 다가간다
+    el.style.transformOrigin = `${(((L.left + L.fx) / W) * 100).toFixed(1)}% ${(((L.top + L.fy) / H) * 100).toFixed(1)}%`;
   }
 
   // ------------------------------------------------------------ 공통 히어로 배경 (오늘의 명작 중 가로로 넓은 작품 하나)
@@ -446,11 +522,11 @@
       const pool = l.items.filter((x) => x.im && x.r && x.r >= 1.25);
       const x = (pool.length ? pool : l.items)[Math.floor(Math.random() * Math.max(1, (pool.length || l.items.length)))];
       if (!x) return;
-      el.insertAdjacentHTML("afterbegin", img(x.im, "", "bgimg", 'loading="eager" fetchpriority="high" onload="LA.focus(this);this.classList.add(\'on\')"'));
+      el.insertAdjacentHTML("afterbegin", img(x.im, "", "bgimg", fattr(x) + ' loading="eager" fetchpriority="high" onload="LA.focus(this);this.classList.add(\'on\')"'));
       el.insertAdjacentHTML("beforeend", `<a class="credit" href="${esc(workUrl(x.i))}">${esc(x.t)} · ${esc(x.a)}</a>`);
     } catch (e) { /* 배경 없이도 동작 */ }
   }
 
-  window.LA = { BASE, heroBackdrop, focus, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
+  window.LA = { BASE, heroBackdrop, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC };
 })();

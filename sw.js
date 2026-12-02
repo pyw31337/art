@@ -2,7 +2,7 @@
 // - 앱 셸: 사전 캐시 (네트워크 우선, 실패 시 캐시)
 // - data/v2: 빌드 해시(?v=)가 주소에 들어가므로 캐시 우선
 // - 작품 이미지(R2·미술관 CDN): 캐시 우선 + 최대 400장 유지 → 오프라인 액자 재생
-const VERSION = "letsart-v2-8";
+const VERSION = "letsart-v2-9";
 const SHELL = `${VERSION}-shell`;
 const DATA = `${VERSION}-data`;
 const IMAGES = `${VERSION}-img`;

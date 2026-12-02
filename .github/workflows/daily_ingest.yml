@@ -92,6 +92,14 @@ jobs:
         timeout-minutes: 10
         run: python scripts/enrich/ko_title_dict.py --artists 300
 
+      - name: Focal points — faces & salient subject per artwork (incremental)
+        # 액자(시네마틱·꽉 채우기)·썸네일이 그림을 자를 때 얼굴·주인공이 잘리지 않도록 작품별 초점을 실측한다
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          pip install --quiet opencv-python-headless==4.10.0.84 onnxruntime==1.20.1 numpy
+          python scripts/enrich/focal_points.py --budget 1500 --workers 4
+
       - name: Extract real palettes (incremental)
         continue-on-error: true
         run: python scripts/enrich/extract_palettes.py --budget 400

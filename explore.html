@@ -151,7 +151,7 @@
           (museums.length ? `<p class="result-head">미술관</p><div class="chips">${museums.map((m) => `<a class="chip" href="${LA.collectionUrl("museum", m.id)}">${esc(m.name)} <small>${fmt(m.count)}</small></a>`).join("")}</div>` : "") +
           (artists.length ? `<p class="result-head">작가</p><div class="chips">${artists.map((a) => `<a class="chip" href="${LA.collectionUrl("artist", a.id)}">${esc(a.name)} <small>${fmt(a.count)}</small></a>`).join("")}</div>` : "") +
           `<p class="result-head">작품 ${works.length >= 200 ? "200+" : works.length}점</p>` +
-          (works.length ? `<div class="grid">${works.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i)}"><div class="frame">${img(w.th, w.t)}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.a)}</p></a>`).join("")}</div>` : `<p class="empty">검색 결과가 없습니다.</p>`);
+          (works.length ? `<div class="grid">${works.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i)}"><div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"')}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.a)}</p></a>`).join("")}</div>` : `<p class="empty">검색 결과가 없습니다.</p>`);
       };
       let t = null;
       document.getElementById("sq").addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 250); });
