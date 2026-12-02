@@ -506,7 +506,7 @@ def main():
             "title_hanja": a.get("title_cn") or "",
             "source_url": a.get("source_url") or "", "img": img, "thumb": thumb, "r2": bool(m and m.get("r2")),
             "w": (m or {}).get("w") or a.get("width"), "h": (m or {}).get("h") or a.get("height"),
-            "desc": "", "desc_en": clean(a.get("description_en") or a.get("alt_text")),
+            "desc": clean(a.get("desc")) if prefix == "emu" else "", "desc_en": clean(a.get("description_en") or a.get("alt_text")),
             "fun_en": clean(a.get("fun_fact_en")),
             "tags": " ".join(filter(None, [a.get("department"), a.get("classification"), a.get("style"), a.get("culture")])),
             "korean": bool(a.get("korean")) or "korea" in (a.get("culture") or "").lower(),
