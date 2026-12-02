@@ -34,6 +34,9 @@
       <!-- 지금의 무드: 시간대에 맞춘 테마 + 음악 -->
       <div class="moodbar" id="moodbar" aria-live="polite"></div>
 
+      <!-- 오늘의 테마: 명절·기념일 → 지금 날씨(서울) → 계절 -->
+      <section class="sec tt" id="todayTheme" aria-labelledby="ttH" hidden></section>
+
       <!-- 오늘의 한 점 + 도슨트 하이라이트 -->
       <section class="sec" aria-label="오늘의 한 점과 도슨트">
         <div class="duo">
@@ -263,6 +266,40 @@
           <a class="btn btn-teal go" href="${fu({ list: m.list, music: m.music, start: m.start })}"><i class="tri"></i>이 무드로 액자 시작</a>`;
       };
       moodBar(LA.moodNow());
+
+      // ---------- 오늘의 테마 (LA.todayTheme: 명절·기념일 기간 → 서울의 지금 날씨 → 계절)
+      (async () => {
+        const box = document.getElementById("todayTheme");
+        try {
+          const tt = await LA.todayTheme();
+          const t = tt && themeById[tt.theme];
+          if (!t) return;
+          const L = await LA.list("theme:" + t.id).catch(() => null);
+          const items = ((L && L.items) || []).filter((x) => x.th && !x.u);
+          const lead = items.find((x) => x.i === t.th_src) || items[0];
+          const rest = items.filter((x) => x !== lead && x.f && (!x.r || (x.r > 0.6 && x.r < 1.9))).slice(0, 12);
+          const two = [rest[0], rest[Math.min(rest.length - 1, 5)]].filter(Boolean);
+          const why = tt.reason === "holiday" ? `${tt.label || t.name} 기간`
+            : tt.reason === "weather" ? `${tt.place || "서울"} · 지금 ${tt.label || "날씨"}`
+            : `${t.name}의 계절`;
+          const kind = tt.reason === "holiday" ? "명절 · 기념일" : tt.reason === "weather" ? "오늘의 날씨" : "오늘의 계절";
+          const play = fu({ list: "theme:" + t.id, mode: "cinematic" });
+          box.innerHTML = `
+            <a class="tt-ph" href="${play}" aria-label="${esc(t.name)} 액자로 보기">
+              <span class="a">${img(t.cover || (lead && lead.im) || t.thumb, "", "", "", { w: 900, f: t.f || (lead && lead.f), fb: [t.thumb, lead && lead.th].filter(Boolean) })}</span>
+              ${two.map((x, k) => `<span class="b b${k + 1}">${img(x.th, "", "", "", { w: 320, f: x.f, fb: [x.im] })}</span>`).join("")}
+              ${pb()}
+            </a>
+            <div class="tt-tx">
+              <div class="ey"><i aria-hidden="true"></i>오늘의 테마 · ${esc(why)}</div>
+              <h2 id="ttH">${esc(t.name)}</h2>
+              <p class="d">${esc(t.desc || "")}</p>
+              <p class="m">${esc(kind)} · ${fmt(t.count)}점${lead ? ` · 대표작 〈${esc(lead.t)}〉` : ""}</p>
+              <div class="cta"><a class="btn btn-teal" href="${play}"><i class="tri"></i>오늘의 테마로 액자 시작</a><a class="btn btn-line" href="${esc(LA.collectionUrl("theme", t.id))}">작품 모두 보기</a></div>
+            </div>`;
+          box.hidden = false;
+        } catch (e) { /* 날씨·달력을 못 받으면 섹션을 숨긴 채로 */ }
+      })();
       document.getElementById("moodbar").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (b) moodBar(LA.MOODS.find((x) => x.id === b.dataset.m)); });
 
       // ---------- 오늘의 한 점 (도슨트가 있는 작품 중 날짜로 고정 선택) + 도슨트 하이라이트
