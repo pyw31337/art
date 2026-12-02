@@ -91,7 +91,10 @@ def base_record(src: str, oid, **kw) -> dict:
 
 # ---------------------------------------------------------------- AIC
 def collect_aic(cursor: dict, budget: int, known: set) -> tuple[list, dict]:
-    page = int(cursor.get("page", 1))
+    # AIC 검색 API 는 limit×page 가 1,000 을 넘으면 403 을 돌려준다 (page=11 에서 매번 실패하던 원인).
+    # → page 를 쓰지 않고 id 오름차순 + "마지막으로 본 id 보다 큰 것" 조건으로 넘긴다 (커서: after_id).
+    #   예전 커서 {"page": N} 는 after_id 0 부터 다시 훑는다 (이미 있는 작품은 id 로 걸러진다).
+    after = int(cursor.get("after_id", 0) or 0)
     out: list = []
     fields = ",".join([
         "id", "title", "artist_title", "artist_display", "date_display", "medium_display",
@@ -99,26 +102,29 @@ def collect_aic(cursor: dict, budget: int, known: set) -> tuple[list, dict]:
         "classification_title", "style_title", "place_of_origin", "thumbnail",
     ])
     q = {
-        "limit": 100, "page": page, "fields": fields,
+        "limit": 100, "page": 1, "fields": fields,
+        "sort[0][id]": "asc",
         "query[bool][must][0][term][is_public_domain]": "true",
         "query[bool][must][1][term][artwork_type_id]": "1",  # Painting
         "query[bool][must][2][exists][field]": "image_id",
     }
-    while len(out) < budget:
-        q["page"] = page
+    pages = 0
+    while len(out) < budget and pages < 40:
+        pages += 1
+        q["query[bool][must][3][range][id][gt]"] = str(after)
         url = "https://api.artic.edu/api/v1/artworks/search?" + urllib.parse.urlencode(q)
         # AIC 는 User-Agent 에 주소(+https://…)가 든 요청을 403 으로 막는다 → 짧은 UA + 권장 헤더로 출처 표시
         data = get_json(url, {"User-Agent": "LetsArt-Collector/2.0", "AIC-User-Agent": UA})
         rows = data.get("data") or []
         if not rows:
-            page = 1  # 전체를 다 돌았으면 처음부터 (신규 공개분 재확인)
+            after = 0  # 전체를 다 돌았으면 처음부터 (신규 공개분 재확인)
             break
         for a in rows:
-            if not a.get("image_id") or not a.get("is_public_domain"):
+            aid = int(a["id"])
+            if not a.get("image_id") or not a.get("is_public_domain") or f"aic_{aid}" in known:
+                after = max(after, aid)
                 continue
-            rid = f"aic_{a['id']}"
-            if rid in known:
-                continue
+            rid = f"aic_{aid}"
             iiif = f"https://www.artic.edu/iiif/2/{a['image_id']}"
             th = a.get("thumbnail") or {}
             out.append(base_record(
@@ -137,12 +143,11 @@ def collect_aic(cursor: dict, budget: int, known: set) -> tuple[list, dict]:
                 source_url=f"https://www.artic.edu/artworks/{a['id']}",
             ))
             known.add(rid)
+            after = max(after, aid)
             if len(out) >= budget:
                 break
-        else:
-            page += 1  # 페이지를 끝까지 처리했을 때만 다음 페이지로 (중단 시 같은 페이지 재방문, 중복은 id로 걸러짐)
         time.sleep(0.4)
-    return out, {"page": page}
+    return out, {"after_id": after}
 
 
 # ---------------------------------------------------------------- CMA

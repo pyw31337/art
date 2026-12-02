@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0c0d">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <title>수집 상태 · 렛츠아트</title>
+  <link rel="stylesheet" href="assets/app/app.css">
+  <style>
+    /* 공개 읽기 전용 상태 페이지: 빌드가 남긴 실측 파일만 보여 준다 (비밀번호·관리 기능 없음) */
+    .st-main { padding-top: 110px; padding-bottom: 60px; }
+    .st-main h1 { font-family: var(--font-serif); font-size: clamp(28px, 4vw, 40px); margin: 0 0 6px; }
+    .st-sub { color: rgba(255,255,255,.65); margin: 0 0 28px; }
+    .st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 30px; }
+    .st-kpi { background: var(--surface); border-radius: 14px; padding: 16px 18px; }
+    .st-kpi b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
+    .st-kpi span { color: rgba(255,255,255,.65); font-size: 13px; }
+    .st-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 14px; overflow: hidden; }
+    .st-table th, .st-table td { text-align: left; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 14px; vertical-align: top; }
+    .st-table th { color: rgba(255,255,255,.6); font-weight: 600; }
+    .st-table td.err { color: rgba(255,255,255,.6); font-size: 12px; word-break: break-all; }
+    .ok { color: #6ee7a8; } .bad { color: #fca5a5; } .warn { color: #fcd34d; }
+    .st-main h2 { font-size: 18px; margin: 34px 0 12px; }
+    .st-note { color: rgba(255,255,255,.55); font-size: 13px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <main class="st-main wrap" id="main">
+    <h1>수집·빌드 상태</h1>
+    <p class="st-sub" id="stSub">불러오는 중…</p>
+    <div class="st-grid" id="stKpi"></div>
+    <h2>마지막 수집 (출처별)</h2>
+    <table class="st-table" aria-describedby="stSub"><thead><tr><th>출처</th><th>결과</th><th>신규</th><th>메모</th></tr></thead><tbody id="stSrc"></tbody></table>
+    <h2>단계별 상태</h2>
+    <table class="st-table"><thead><tr><th>단계</th><th>상태</th><th>내용</th></tr></thead><tbody id="stStages"></tbody></table>
+    <p class="st-note">이 페이지는 매일 자동 빌드가 남긴 실측 파일(data/v2/stats.json, data/observability/latest.json)을 그대로 보여 줍니다. 관리 기능은 없습니다.</p>
+  </main>
+  <script src="assets/app/core.js"></script>
+  <script>
+  (async function () {
+    LA.header("home");
+    const $ = (id) => document.getElementById(id);
+    const esc = LA.esc, n = (v) => (v == null ? "-" : Number(v).toLocaleString("ko-KR"));
+    const kst = (iso) => { try { return new Date(iso).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" }) + " (한국 시간)"; } catch (e) { return iso || "-"; } };
+    const j = (p) => fetch(LA.BASE + p, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    const [s, o] = await Promise.all([j("data/v2/stats.json"), j("data/observability/latest.json")]);
+    const lc = s.last_collect || {}, src = lc.sources || {};
+    const failed = Object.keys(src).filter((k) => (src[k] || {}).status !== "success");
+    $("stSub").innerHTML = `마지막 빌드 ${esc(kst(s.built_at))} · ` + (failed.length
+      ? `<span class="bad">실패한 출처 ${failed.length}곳 (${esc(failed.join(", "))})</span>`
+      : `<span class="ok">모든 출처 정상</span>`);
+    const r = s.by_rights || {};
+    const kpis = [
+      ["명화", s.works], ["풍경 사진", s.photos], ["이용조건 확인", (r.cc0 || 0) + (r.pd || 0) + (r.curated || 0)], ["이용조건 확인 중", r.unverified],
+      ["한국어 해설", s.with_korean_docent], ["녹음된 음성 도슨트", s.with_voice_audio], ["색 팔레트", s.palettes], ["R2 고화질 이미지", s.images_on_r2],
+    ];
+    $("stKpi").innerHTML = kpis.map(([k, v]) => `<div class="st-kpi"><b>${n(v)}</b><span>${esc(k)}</span></div>`).join("");
+    $("stSrc").innerHTML = Object.keys(src).sort().map((k) => {
+      const v = src[k] || {}, good = v.status === "success";
+      return `<tr><td>${esc(k)}</td><td class="${good ? "ok" : "bad"}">${good ? "정상" : "실패"}</td><td>${n(v.new || 0)}</td><td class="err">${esc((v.error || "").slice(0, 200))}</td></tr>`;
+    }).join("") || `<tr><td colspan="4">기록 없음</td></tr>`;
+    const label = { collect: "수집", analyze: "분석", quality: "품질", publish: "배포" };
+    const cls = { success: "ok", partial: "warn" };
+    const word = { success: "정상", partial: "일부 실패", failed: "실패", failure: "실패" };
+    const st = o.stages || {};
+    $("stStages").innerHTML = Object.keys(st).map((k) => {
+      const v = st[k] || {};
+      const info = (v.detail === "palette extraction (cumulative)" ? "색 팔레트 추출 (누적)" : v.detail) || (v.failed_sources ? "실패: " + v.failed_sources.join(", ") : "") || (v.ok != null ? n(v.ok) + "건" : "");
+      return `<tr><td>${esc(label[k] || k)}</td><td class="${cls[v.status] || "bad"}">${esc(word[v.status] || v.status || "-")}</td><td>${esc(info)}</td></tr>`;
+    }).join("") || `<tr><td colspan="3">기록 없음</td></tr>`;
+    LA.footer();
+  })();
+  </script>
+</body>
+</html>

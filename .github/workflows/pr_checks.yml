@@ -1,0 +1,31 @@
+name: PR checks
+
+# PR 마다 사이트 데이터를 빌드해 보고, 빌드 결과가 기본 약속을 지키는지 점검한다.
+# (빌드 결과는 커밋하지 않는다 — 실제 데이터 갱신은 daily_ingest / rebuild_on_ledger 가 맡는다)
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install --quiet hanja==0.15.1
+      - name: Python syntax
+        run: python -m compileall -q scripts tests
+      - name: JS syntax
+        run: for f in assets/app/*.js sw.js; do node --check "$f"; done
+      - name: Build site data
+        run: python scripts/build_site_data.py
+      - name: Check build invariants
+        run: python tests/check_build.py
