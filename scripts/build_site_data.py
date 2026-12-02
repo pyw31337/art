@@ -428,6 +428,18 @@ def main():
             "korean": a.get("category") == "asian_art" and ("한국" in (a.get("location") or a.get("museum") or "")),
         }
 
+    # 잘못 올라간 대표 이미지 교정 (config/image_fixes.json) — 예전 이미지로 잰 초점은 버린다
+    try:
+        image_fixes = json.loads((ROOT / "config" / "image_fixes.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        image_fixes = {}
+    for wid, fx in image_fixes.items():
+        if wid.startswith("_") or wid not in works or not isinstance(fx, dict):
+            continue
+        works[wid]["img"] = fx.get("img") or works[wid]["img"]
+        works[wid]["thumb"] = fx.get("thumb") or fx.get("img") or works[wid]["thumb"]
+        focal.pop(wid, None)
+
     # ---------- 3) 오픈액세스 (Met / CMA / AIC)
     for a in federated:
         if not a.get("remote_image_url"):

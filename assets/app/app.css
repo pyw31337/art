@@ -92,7 +92,7 @@ button { background: none; border: 0; cursor: pointer; }
 .is-overlay:not(.is-scrolled) .la-search { border-color: rgba(255,255,255,.45); }
 .la-search:focus-within { border-color: var(--teal-d); width: min(320px, 28vw); }
 .la-search .icon { width: 16px; height: 16px; opacity: .75; }
-.la-search input { flex: 1; background: none; border: 0; font-size: 14px; outline: none; color: inherit; }
+.la-search input, .la-search input[type="search"] { flex: 1; height: 100%; padding: 0; border-radius: 0; background: none; border: 0; -webkit-appearance: none; appearance: none; font-size: 14px; outline: none; color: inherit; }
 .la-search input::placeholder { color: currentColor; opacity: .55; }
 .la-header .fbtn { height: 42px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
 .is-overlay:not(.is-scrolled) .fbtn { background: #fff; color: var(--ink); }
@@ -151,7 +151,7 @@ a:hover > .pb, a:hover .pb, .pb:hover { transform: scale(1.08); }
 
 /* ---------------------------------------------------------- 탭 · 칩 · 세그먼트 */
 .ptabs { display: flex; gap: 8px; flex-wrap: wrap; }
-.ptabs > * { font-size: 14px; font-weight: 600; color: var(--ink-2); padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; transition: .15s; }
+.ptabs > * { flex: none; font-size: 14px; font-weight: 600; color: var(--ink-2); padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; transition: .15s; }
 .ptabs > *:hover { border-color: var(--ink-2); }
 .ptabs > [aria-selected="true"], .ptabs > [aria-pressed="true"], .ptabs > .on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .tabs { display: flex; gap: 30px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
@@ -160,7 +160,7 @@ a:hover > .pb, a:hover .pb, .pb:hover { transform: scale(1.08); }
 .tabs a:hover, .tabs button:hover { color: var(--ink-2); }
 .tabs [aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.chip { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); font-weight: 600; font-size: 14px; white-space: nowrap; }
 .chip:hover { border-color: var(--ink-2); }
 .chip[aria-pressed="true"], .chip.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
 .chip small { font-weight: 500; opacity: .7; }
@@ -179,7 +179,7 @@ a:hover > .pb, a:hover .pb, .pb:hover { transform: scale(1.08); }
 .badge.flat { background: transparent; padding: 0; height: auto; color: var(--mute); font-weight: 600; }
 
 /* ---------------------------------------------------------- 카드 공통 */
-.ph { position: relative; overflow: hidden; background: var(--bg-2); }
+.ph { position: relative; overflow: hidden; background: var(--bg-2); display: block; }
 .ph > img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 a:hover .ph > img { transform: scale(1.035); }
 .ph .tg { position: absolute; left: 14px; top: 14px; z-index: 2; }
@@ -384,7 +384,9 @@ img.focus-tall { object-fit: contain !important; object-position: 50% 50% !impor
   .arts { grid-auto-columns: 42%; } .ar .ph { height: 130px; }
   .eras { grid-auto-columns: 40%; } .era .yr { margin-right: -12px; }
   .moods { grid-auto-columns: 66%; } .mood { height: 260px; }
-  .themes { grid-template-columns: 1fr; gap: 14px; }
+  .themes { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
+  .themes::-webkit-scrollbar { display: none; }
+  .themes > * { scroll-snap-align: start; }
   .ptabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
   .ptabs::-webkit-scrollbar { display: none; }
   .grid { columns: 2; column-gap: 12px; }

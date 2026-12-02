@@ -615,6 +615,36 @@
     } catch (e) { /* 배경 없이도 동작 */ }
   }
 
+  // ------------------------------------------------------------ 큐레이션 (사람이 고른 묶음 — 숫자는 모두 실제 데이터에서 읽는다)
+  // 무드 = 테마 목록 + 어울리는 음악. 시간대에 맞는 무드를 '지금의 무드'로 보여 준다 (날씨 데이터는 없어서 쓰지 않는다)
+  const MOODS = [
+    { id: "morning", time: "아침", from: 5, to: 11, name: "꽃 피는 아침", list: "theme:flowers", music: "bach_air", desc: "꽃과 정원, 맑은 빛의 그림", start: "met_436528", cover: "https://images.metmuseum.org/CRDImages/ep/web-large/DP346474.jpg" },
+    { id: "afternoon", time: "오후", from: 11, to: 17, name: "느긋한 들판", list: "theme:landscape", music: "bossa_antigua", desc: "바람이 지나가는 풍경화", start: "met_436535", cover: "https://images.metmuseum.org/CRDImages/ep/web-large/DP-42549-001.jpg" },
+    { id: "evening", time: "저녁", from: 17, to: 21, name: "물가의 저녁", list: "theme:sea", music: "chopin_nocturne", desc: "바다와 강, 물에 비친 빛", start: "met_436005", cover: "https://images.metmuseum.org/CRDImages/ep/web-large/DT1973.jpg" },
+    { id: "night", time: "밤", from: 21, to: 5, name: "잠들기 전 별빛", list: "theme:night", music: "clair_de_lune", desc: "밤과 별, 고요한 화면", start: "art_starry_night", cover: R2_FEATURED.replace("/thumbs/", "/") + "art_starry_night.webp" },
+  ];
+  function moodNow(d) {
+    const h = (d || new Date()).getHours();
+    return MOODS.find((m) => (m.from < m.to ? h >= m.from && h < m.to : h >= m.from || h < m.to)) || MOODS[0];
+  }
+  const musicById = (id) => BUILTIN_MUSIC.find((m) => m.id === id);
+  const musicShort = (id) => { const m = musicById(id); return m ? m.title.replace(/\s*\(.*\)\s*$/, "") : ""; };
+  // 사조별 작가 (facets.artists 의 id). 목록에 없는 id는 자동으로 빠진다
+  const MOVEMENTS = [
+    { id: "impression", name: "인상주의", ids: ["a-claude-monet", "a-auguste-renoir", "a-edgar-degas", "a-camille-pissarro", "a-alfred-sisley", "a-edouard-manet", "a-berthe-morisot", "a-mary-cassatt"] },
+    { id: "post", name: "후기 인상주의", ids: ["a-vincent-van-gogh", "a-paul-cezanne", "a-paul-gauguin", "a-georges-seurat", "a-henri-de-toulouse-lautrec", "a-paul-signac"] },
+    { id: "baroque", name: "바로크", ids: ["a-rembrandt-harmenszoon-van-rijn", "a-johannes-vermeer", "a-peter-paul-rubens", "a-diego-velazquez", "a-frans-hals", "a-caravaggio"] },
+    { id: "joseon", name: "조선", ids: ["a-0d8e19d0a2", "a-e2f36b8dbc", "a-c17cfd357b", "a-b20295b20d", "a-ee63b4f069", "a-ce6a415c06", "a-94a0e0e2c0"] },
+    { id: "fin", name: "세기말", ids: ["a-gustav-klimt", "a-edvard-munch", "a-egon-schiele"] },
+    { id: "renaissance", name: "르네상스", ids: ["a-leonardo-da-vinci", "a-sandro-botticelli", "a-albrecht-durer", "a-jan-van-eyck", "a-titian"] },
+  ];
+  const THEME_GROUPS = { season: "계절", subject: "소재", culture: "문화와 분위기", mood: "문화와 분위기", photo: "자연의 창 · 사진" };
+  function seasonNow(d) { const m = (d || new Date()).getMonth() + 1; return m === 12 ? "christmas" : m <= 2 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn"; }
+  const fmtDur = (sec) => { sec = Math.max(0, Math.round(sec || 0)); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; };
+  // 날짜로 정해지는 '오늘의' 선택 (같은 날에는 누구에게나 같은 작품)
+  const dayPick = (arr, salt) => (arr && arr.length ? arr[crc32(new Date().toLocaleDateString("ko-KR") + (salt || "")) % arr.length] : null);
+
   window.LA = { BASE, heroBackdrop, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
-                prefs, localMusic, musicQueue, BUILTIN_MUSIC };
+                prefs, localMusic, musicQueue, BUILTIN_MUSIC,
+                MOODS, moodNow, musicById, musicShort, MOVEMENTS, THEME_GROUPS, seasonNow, fmtDur, dayPick, crc32 };
 })();
