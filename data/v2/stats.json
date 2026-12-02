@@ -1,75 +1,87 @@
 {
-  "built_at": "2026-12-02T08:54:06+00:00",
-  "works": 57207,
-  "photos": 23441,
+  "built_at": "2026-12-02T11:58:56+00:00",
+  "works": 57882,
+  "photos": 23514,
   "photos_by_source": {
-    "commons": 16460,
+    "commons": 16533,
     "nasa": 2059,
     "unsplash": 4606,
     "nps": 316
   },
   "photos_by_tier": {
-    "0": 8099,
+    "0": 8111,
     "1": 2281,
-    "2": 12339,
-    "3": 722
+    "2": 12398,
+    "3": 724
   },
-  "with_korean_docent": 581,
+  "with_korean_docent": 750,
   "with_wikipedia": 694,
   "with_voice_audio": 22,
-  "with_videos": 14778,
+  "with_videos": 14782,
   "images_on_r2": 0,
-  "museums": 97,
-  "artists": 4196,
+  "museums": 112,
+  "artists": 4212,
   "themes": 76,
   "by_genre": {
-    "modern": 10966,
+    "modern": 10985,
     "print": 2465,
-    "painting": 33946,
-    "object": 5084,
+    "painting": 34265,
+    "object": 5421,
     "sculpture": 1154,
     "photo_art": 3592,
-    "photo": 23381,
-    "contemporary": 60
+    "photo": 23424,
+    "contemporary": 90
   },
-  "museums_50plus": 89,
-  "topics": 118,
+  "museums_50plus": 91,
+  "topics": 119,
   "by_source": {
     "eco": 7865,
     "curated": 34,
-    "cma": 4282,
-    "aic": 1828,
+    "cma": 4382,
+    "aic": 1928,
     "met": 10488,
     "wd": 24288,
     "nga": 5422,
     "eu": 1500,
-    "si": 1500
+    "si": 1500,
+    "emu": 475
   },
   "by_rights": {
     "unverified": 7865,
     "curated": 34,
-    "cc0": 22108,
-    "pd": 25994,
-    "open": 1206
+    "cc0": 22208,
+    "pd": 26094,
+    "open": 1206,
+    "kogl": 475
   },
   "highlights": 709,
   "highlights_unverified": 409,
-  "objects": 6238,
-  "major_museums": 89,
+  "objects": 6575,
+  "major_museums": 91,
   "palettes": 7632,
   "excluded_unverified": false,
   "last_collect": {
-    "node": "ci",
-    "started_at": "2026-12-02T08:14:52+00:00",
+    "node": "home-imac",
+    "started_at": "2026-12-02T10:33:21+00:00",
     "sources": {
-      "si": {
+      "aic": {
         "status": "success",
-        "new": 1500,
-        "seconds": 33.7
+        "new": 100,
+        "seconds": 3.1
+      },
+      "cma": {
+        "status": "success",
+        "new": 100,
+        "seconds": 5.6
+      },
+      "met": {
+        "status": "failed",
+        "new": 0,
+        "error": "GET 실패: https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=%2A&hasImages=true&isPublicDomain=true&medium=Painti (HTTP Error 403: Forbidden)"
       }
     },
-    "finished_at": "2026-12-02T08:15:26+00:00",
-    "total_new": 1500,
-    "catalog_total": 49108
+    "finished_at": "2026-12-02T10:34:34+00:00",
+    "total_new": 200,
+    "catalog_total": 49983
   }
 }
