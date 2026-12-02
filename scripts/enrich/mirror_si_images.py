@@ -130,18 +130,13 @@ def main() -> int:
     ledger = catalog.node_dir(NODE) / "media.jsonl"
     done = uploaded = skipped = 0
     bytes_up = 0
-    for w in targets:
-        if uploaded >= a.budget or (time.time() - t0) > a.max_seconds:
-            break
-        if int((fails.get(w["id"]) or {}).get("n", 0)) >= 3:
-            skipped += 1
-            continue
+
+    def prepare(w: dict):
         src = w.get("remote_image_url") or ""
         data = fetch(src)
         conv = to_webp(data, LONG_EDGE, QUALITY) if data else None
         if not conv:
-            fails[w["id"]] = {"n": int((fails.get(w["id"]) or {}).get("n", 0)) + 1, "at": catalog.now_iso()}
-            continue
+            return w, None
         webp, ww, hh = conv
         thumb_src = w.get("remote_thumb_url") or src
         tdata = fetch(thumb_src) if thumb_src != src else data
@@ -149,26 +144,43 @@ def main() -> int:
         if not tconv:
             tconv = to_webp(webp, THUMB_EDGE, THUMB_QUALITY)  # 썸네일을 못 받으면 원화를 줄여 쓴다
         if not tconv:
-            fails[w["id"]] = {"n": int((fails.get(w["id"]) or {}).get("n", 0)) + 1, "at": catalog.now_iso()}
-            continue
-        tw, tw_w, tw_h = tconv
-        sha = hashlib.sha256(webp).hexdigest()
-        tsha = hashlib.sha256(tw).hexdigest()
-        if not a.dry_run:
-            r2.put(f"att/v1/blobs/{sha}.webp", webp, "image/webp")
-            r2.put(f"att/v1/blobs/{tsha}.webp", tw, "image/webp")
-            catalog.append_jsonl(ledger, [{
-                "id": w["id"], "sha256": sha, "bytes": len(webp), "w": ww, "h": hh,
-                "thumb_sha256": tsha, "thumb_bytes": len(tw), "r2": True, "thumb_r2": True,
-                "uploads": 2, "node": NODE, "at": catalog.now_iso(), "source": "si_mirror",
-            }])
-            fails.pop(w["id"], None)  # 성공한 것은 실패 기록에서 뺀다
-        uploaded += 1
-        bytes_up += len(webp) + len(tw)
-        done += 1
-        if done % 25 == 0:
-            print(f"  … {done}점 ({round(time.time() - t0)}초, {bytes_up // 1024}KB)")
-            catalog.save_json(FAIL_PATH, fails)
+            return w, None
+        return w, (webp, ww, hh, tconv[0])
+
+    # 내려받기·변환은 4개씩 동시에 (R2 업로드는 순서대로 → 원장 순서가 흔들리지 않게)
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    queue = [w for w in targets if int((fails.get(w["id"]) or {}).get("n", 0)) < 3]
+    skipped = len(targets) - len(queue)
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for i in range(0, len(queue), 8):
+            if uploaded >= a.budget or (time.time() - t0) > a.max_seconds:
+                break
+            chunk = queue[i:i + 8]
+            for fut in as_completed([ex.submit(prepare, w) for w in chunk]):
+                w, payload = fut.result()
+                if payload is None:
+                    fails[w["id"]] = {"n": int((fails.get(w["id"]) or {}).get("n", 0)) + 1, "at": catalog.now_iso()}
+                    continue
+                webp, ww, hh, tw = payload
+                sha = hashlib.sha256(webp).hexdigest()
+                tsha = hashlib.sha256(tw).hexdigest()
+                if not a.dry_run:
+                    r2.put(f"att/v1/blobs/{sha}.webp", webp, "image/webp")
+                    r2.put(f"att/v1/blobs/{tsha}.webp", tw, "image/webp")
+                    catalog.append_jsonl(ledger, [{
+                        "id": w["id"], "sha256": sha, "bytes": len(webp), "w": ww, "h": hh,
+                        "thumb_sha256": tsha, "thumb_bytes": len(tw), "r2": True, "thumb_r2": True,
+                        "uploads": 2, "node": NODE, "at": catalog.now_iso(), "source": "si_mirror",
+                    }])
+                    fails.pop(w["id"], None)  # 성공한 것은 실패 기록에서 뺀다
+                uploaded += 1
+                bytes_up += len(webp) + len(tw)
+                done += 1
+                if done % 25 == 0:
+                    print(f"  … {done}점 ({round(time.time() - t0)}초, {bytes_up // 1024}KB)")
+                    catalog.save_json(FAIL_PATH, fails)
+                if uploaded >= a.budget or (time.time() - t0) > a.max_seconds:
+                    break
 
     if not a.dry_run:
         catalog.save_json(FAIL_PATH, fails)
