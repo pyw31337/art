@@ -1,44 +1,44 @@
 {
-  "built_at": "2026-12-02T11:58:56+00:00",
-  "works": 57882,
-  "photos": 23514,
+  "built_at": "2026-12-02T15:26:55+00:00",
+  "works": 58082,
+  "photos": 23700,
   "photos_by_source": {
-    "commons": 16533,
+    "commons": 16719,
     "nasa": 2059,
     "unsplash": 4606,
     "nps": 316
   },
   "photos_by_tier": {
-    "0": 8111,
+    "0": 8175,
     "1": 2281,
-    "2": 12398,
-    "3": 724
+    "2": 12508,
+    "3": 736
   },
   "with_korean_docent": 750,
   "with_wikipedia": 694,
-  "with_voice_audio": 22,
-  "with_videos": 14782,
+  "with_voice_audio": 24,
+  "with_videos": 14784,
   "images_on_r2": 0,
   "museums": 112,
-  "artists": 4212,
+  "artists": 4216,
   "themes": 76,
   "by_genre": {
-    "modern": 10985,
-    "print": 2465,
-    "painting": 34265,
+    "modern": 11004,
+    "print": 2466,
+    "painting": 34445,
     "object": 5421,
     "sculpture": 1154,
     "photo_art": 3592,
-    "photo": 23424,
-    "contemporary": 90
+    "photo": 23562,
+    "contemporary": 138
   },
   "museums_50plus": 91,
   "topics": 119,
   "by_source": {
     "eco": 7865,
     "curated": 34,
-    "cma": 4382,
-    "aic": 1928,
+    "cma": 4482,
+    "aic": 2028,
     "met": 10488,
     "wd": 24288,
     "nga": 5422,
@@ -49,8 +49,8 @@
   "by_rights": {
     "unverified": 7865,
     "curated": 34,
-    "cc0": 22208,
-    "pd": 26094,
+    "cc0": 22308,
+    "pd": 26194,
     "open": 1206,
     "kogl": 475
   },
@@ -62,17 +62,17 @@
   "excluded_unverified": false,
   "last_collect": {
     "node": "home-imac",
-    "started_at": "2026-12-02T10:33:21+00:00",
+    "started_at": "2026-12-02T13:58:16+00:00",
     "sources": {
       "aic": {
         "status": "success",
         "new": 100,
-        "seconds": 3.1
+        "seconds": 4.5
       },
       "cma": {
         "status": "success",
         "new": 100,
-        "seconds": 5.6
+        "seconds": 6.0
       },
       "met": {
         "status": "failed",
@@ -80,8 +80,8 @@
         "error": "GET 실패: https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=%2A&hasImages=true&isPublicDomain=true&medium=Painti (HTTP Error 403: Forbidden)"
       }
     },
-    "finished_at": "2026-12-02T10:34:34+00:00",
+    "finished_at": "2026-12-02T13:59:30+00:00",
     "total_new": 200,
-    "catalog_total": 49983
+    "catalog_total": 50183
   }
 }
