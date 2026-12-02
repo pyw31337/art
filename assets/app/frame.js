@@ -283,6 +283,51 @@
   }
   function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1700); }
 
+  // ------------------------------------------------------------ 매트 (전체보기에서 그림 둘레 여백)
+  // 그림이 실제로 그려지는 크기를 계산해 그 둘레에 매트를 깔고, 그림은 매트 폭만큼 작게 (CSS --mat-s)
+  const MAT_COLORS = { ivory: "#efe9dd", white: "#f6f6f4", charcoal: "#2b2a28" };
+  function layoutMat(el) {
+    if (!el) return;
+    const im = el.querySelector(".art"), mat = el.querySelector(".mat");
+    if (!im || !mat) return;
+    if (S.mode !== "fit" || S.mat === "off" || !im.naturalWidth) { mat.style.display = "none"; el.style.removeProperty("--mat-s"); return; }
+    const bw = im.offsetWidth, bh = im.offsetHeight, r = im.naturalWidth / im.naturalHeight;
+    if (!bw || !bh) return;
+    const pw = Math.min(bw, bh * r), ph = pw / r;              // 매트 없이 그려질 그림 크기
+    const m = Math.round(Math.min(bw, bh) * 0.055);            // 매트 폭
+    const sc = Math.min(1, (bw - 2 * m) / pw, (bh - 2 * m) / ph);
+    const w = pw * sc + 2 * m, h = ph * sc + 2 * m;
+    el.style.setProperty("--mat-s", sc.toFixed(4));
+    Object.assign(mat.style, { display: "block", width: w + "px", height: h + "px",
+      left: im.offsetLeft + (bw - w) / 2 + "px", top: im.offsetTop + (bh - h) / 2 + "px" });
+    if (S.mat !== "auto") mat.style.background = MAT_COLORS[S.mat] || MAT_COLORS.ivory;
+    else if (!mat.dataset.auto) mat.style.background = MAT_COLORS.ivory;
+  }
+  /** '작품 색에 맞춤': 작품 팔레트에서 가장 밝은 색을 아이보리 쪽으로 섞어 은은한 매트 색으로 */
+  function setMatColor(el, palette) {
+    const mat = el && el.querySelector(".mat");
+    if (!mat) return;
+    delete mat.dataset.auto;
+    if (S.mat !== "auto" || !palette || !palette.length) { layoutMat(el); return; }
+    const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    const best = palette.map(rgb).filter((c) => c.every((v) => !isNaN(v))).sort((a, b) => lum(b) - lum(a))[0];
+    if (!best) { layoutMat(el); return; }
+    const base = [239, 233, 221], mix = best.map((v, i) => Math.round(base[i] * 0.72 + v * 0.28));
+    mat.style.background = `rgb(${mix.join(",")})`;
+    mat.dataset.auto = "1";
+    layoutMat(el);
+  }
+  slides.forEach((el) => el.querySelector(".art").addEventListener("load", () => layoutMat(el)));
+  addEventListener("resize", () => slides.forEach(layoutMat));
+
+  // ------------------------------------------------------------ 야간 자동 어둡게 (22시~7시)
+  function applyNight() {
+    const h = new Date().getHours();
+    body.classList.toggle("night", !!S.night && (h >= 22 || h < 7));
+  }
+  setInterval(applyNight, 60000);
+
   // ------------------------------------------------------------ 컨트롤 자동 숨김
   let idleT = null;
   function wake() {
@@ -493,51 +538,6 @@
     $("#voiceNote").textContent = !LA.Docent.supported ? "이 브라우저는 음성 합성을 지원하지 않아 자막만 표시합니다."
       : LA.Docent.hasVoice("ko") ? "기기의 한국어 음성으로 읽어 드립니다." : "한국어 음성이 설치되어 있지 않으면 자막만 표시됩니다.";
   }, 800);
-
-  // ------------------------------------------------------------ 매트 (전체보기에서 그림 둘레 여백)
-  // 그림이 실제로 그려지는 크기를 계산해 그 둘레에 매트를 깔고, 그림은 매트 폭만큼 작게 (CSS --mat-s)
-  const MAT_COLORS = { ivory: "#efe9dd", white: "#f6f6f4", charcoal: "#2b2a28" };
-  function layoutMat(el) {
-    if (!el) return;
-    const im = el.querySelector(".art"), mat = el.querySelector(".mat");
-    if (!im || !mat) return;
-    if (S.mode !== "fit" || S.mat === "off" || !im.naturalWidth) { mat.style.display = "none"; el.style.removeProperty("--mat-s"); return; }
-    const bw = im.offsetWidth, bh = im.offsetHeight, r = im.naturalWidth / im.naturalHeight;
-    if (!bw || !bh) return;
-    const pw = Math.min(bw, bh * r), ph = pw / r;              // 매트 없이 그려질 그림 크기
-    const m = Math.round(Math.min(bw, bh) * 0.055);            // 매트 폭
-    const sc = Math.min(1, (bw - 2 * m) / pw, (bh - 2 * m) / ph);
-    const w = pw * sc + 2 * m, h = ph * sc + 2 * m;
-    el.style.setProperty("--mat-s", sc.toFixed(4));
-    Object.assign(mat.style, { display: "block", width: w + "px", height: h + "px",
-      left: im.offsetLeft + (bw - w) / 2 + "px", top: im.offsetTop + (bh - h) / 2 + "px" });
-    if (S.mat !== "auto") mat.style.background = MAT_COLORS[S.mat] || MAT_COLORS.ivory;
-    else if (!mat.dataset.auto) mat.style.background = MAT_COLORS.ivory;
-  }
-  /** '작품 색에 맞춤': 작품 팔레트에서 가장 밝은 색을 아이보리 쪽으로 섞어 은은한 매트 색으로 */
-  function setMatColor(el, palette) {
-    const mat = el && el.querySelector(".mat");
-    if (!mat) return;
-    delete mat.dataset.auto;
-    if (S.mat !== "auto" || !palette || !palette.length) { layoutMat(el); return; }
-    const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-    const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-    const best = palette.map(rgb).filter((c) => c.every((v) => !isNaN(v))).sort((a, b) => lum(b) - lum(a))[0];
-    if (!best) { layoutMat(el); return; }
-    const base = [239, 233, 221], mix = best.map((v, i) => Math.round(base[i] * 0.72 + v * 0.28));
-    mat.style.background = `rgb(${mix.join(",")})`;
-    mat.dataset.auto = "1";
-    layoutMat(el);
-  }
-  slides.forEach((el) => el.querySelector(".art").addEventListener("load", () => layoutMat(el)));
-  addEventListener("resize", () => slides.forEach(layoutMat));
-
-  // ------------------------------------------------------------ 야간 자동 어둡게 (22시~7시)
-  function applyNight() {
-    const h = new Date().getHours();
-    body.classList.toggle("night", !!S.night && (h >= 22 || h < 7));
-  }
-  setInterval(applyNight, 60000);
 
   // ------------------------------------------------------------ 시작
   function begin() {
