@@ -957,13 +957,27 @@
     try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), v })); } catch (e) { /* 무시 */ }
     return v;
   }
+  /** CC BY·BY-SA 이미지의 표시 의무(라이선스 + 저작자) → { text, url } · CC0/퍼블릭 도메인은 null */
+  function ccCredit(d) {
+    if (!d) return null;
+    if (Array.isArray(d.credit_links) && d.credit_links.length) { // Unsplash: Photo by <사진가> on Unsplash
+      const a1 = d.credit_links[0];
+      return { text: `Photo by ${a1.t} on Unsplash`, url: "", lic: "", links: d.credit_links };
+    }
+    let lic = String(d.license || (d.kind === "photo" ? d.rights : "") || "");
+    lic = lic.replace(/^KOGL Type (\d)$/i, "공공누리 제$1유형");
+    if (!/^(CC BY|공공누리)/i.test(lic)) return null;
+    let text = d.kind === "photo" && d.credit ? String(d.credit) : `이미지 ${lic}${d.credit ? " · " + d.credit : ""}`;
+    if (!text.includes(lic)) text += " · " + lic;
+    return { text, url: d.license_url || "", lic };
+  }
   function seasonNow(d) { const m = (d || new Date()).getMonth() + 1; return m === 12 ? "christmas" : m <= 2 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn"; }
   const fmtDur = (sec) => { sec = Math.max(0, Math.round(sec || 0)); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; };
   // 날짜로 정해지는 '오늘의' 선택 (같은 날에는 누구에게나 같은 작품)
   const dayPick = (arr, salt) => (arr && arr.length ? arr[crc32(new Date().toLocaleDateString("ko-KR") + (salt || "")) % arr.length] : null);
 
   window.LA = { BASE, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
-                searchTopics, searchList, matchConcepts, todayTheme, GENRE_NAMES,
+                searchTopics, searchList, matchConcepts, todayTheme, GENRE_NAMES, ccCredit,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC,
                 MOODS, moodNow, musicById, musicShort, MOVEMENTS, THEME_GROUPS, themeGroups, seasonNow, fmtDur, dayPick, crc32 };
 })();

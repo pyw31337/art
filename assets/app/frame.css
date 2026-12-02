@@ -378,7 +378,8 @@ details.more[open] summary::before { content: "−"; }
 
 /* 시계 · 사진 출처 · 소리 켜기 */
 .clock { position: absolute; right: calc(56px * var(--u)); top: calc(110px * var(--u)); z-index: 4; font-size: max(22px, calc(40px * var(--u))); font-weight: 300; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.85); text-shadow: 0 1px 14px rgba(0,0,0,.6); }
-.credit { position: absolute; right: calc(24px * var(--u)); bottom: 8px; z-index: 4; font-size: 11px; color: rgba(255,255,255,.5); max-width: 50%; text-align: right; }
+.credit { position: absolute; right: calc(24px * var(--u)); bottom: 8px; z-index: 4; font-size: max(11px, calc(12px * var(--u))); letter-spacing: -0.01em; color: rgba(255,255,255,.42); max-width: 50%; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .6s; }
+.lower-hidden .credit { opacity: .6; }
 .taphint { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 8; }
 .taphint button { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 26px; border-radius: 999px; background: rgba(243,241,236,.95); color: #111; font-weight: 800; font-size: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
 

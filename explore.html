@@ -80,11 +80,13 @@
       // 기타 컬렉션(공예·유물)은 카드 한 장짜리 섹션 대신 '소재'에 함께 둔다
       const subj = sections.find((x) => x.g.id === "subject");
       const objCard = obj && obj.count ? card({ href: LA.collectionUrl("special", "objects"), play: LA.frameUrl({ list: obj.id, go: 1 }), th: obj.thumb || obj.cover, fb: [obj.cover], f: obj.f, title: obj.name, meta: fmt(obj.count) + "점", desc: "도자기·유리·금속 공예처럼 전시실이 어울리는 소장품" }) : "";
-      view.innerHTML = sections.map(({ g, ts }, gi) => {
+      // 테마가 많아도(70여 개) 긴 목록이 되지 않게: 위에 그룹 바로가기 + 그룹마다 두 줄까지만, 나머지는 '모두 보기'
+      const jump = `<nav class="grp-jump" aria-label="테마 그룹 바로가기">${sections.map(({ g, ts }) => `<a href="#g-${esc(g.id)}">${esc(g.name)} <small>${ts.length}</small></a>`).join("")}</nav>`;
+      view.innerHTML = jump + sections.map(({ g, ts }, gi) => {
         const cards = ts.map((t) => tcard(t, PHOTO.has(g.id) ? "장" : "점")).join("") + (subj && g.id === "subject" ? objCard : "");
         const n = ts.length + (subj && g.id === "subject" && objCard ? 1 : 0);
         // 카드가 1~3장뿐인 그룹은 넓은 카드로 (혼자 남은 작은 카드가 어색하지 않게)
-        return `<section class="grp"${gi === 0 ? ' style="margin-top:36px"' : ""} id="g-${esc(g.id)}"><div class="grp-h"><h3>${esc(g.name)}</h3>${g.desc ? `<p>${esc(g.desc)}</p>` : `<span class="n">${n}개</span>`}</div>
+        return `<section class="grp" id="g-${esc(g.id)}"><div class="grp-h"><h3>${esc(g.name)} <small class="n">${n}</small></h3>${g.desc ? `<p>${esc(g.desc)}</p>` : ""}<button type="button" class="grp-more" hidden aria-expanded="false">모두 보기</button></div>
           <div class="xg${n <= 3 ? " few n" + n : ""}" data-n="${n}">${cards}</div></section>`;
       }).join("") + (!subj && objCard ? `<section class="grp"><div class="grp-h"><h3>컬렉션</h3></div><div class="xg few n1">${objCard}</div></section>` : "");
       // 마지막 줄에 카드 한두 장만 남지 않도록 그룹마다 열 수를 고른다 (예: 6장 → 3×2, 9장 → 5+4)
@@ -92,7 +94,8 @@
         const n = +g.dataset.n, gap = 20, W = g.clientWidth;
         const max = Math.max(2, Math.floor((W + gap) / (220 + gap)));
         let c = max;
-        if (n > max) {
+        if (n <= max) c = Math.max(2, n); // 한 줄로 끝나면 빈 칸 없이 꽉 채운다
+        else {
           // ① 딱 나눠떨어지거나 ② 마지막 줄이 거의 찬 열 수(최대·최대-1) → ③ 최대-2 로 딱 나눠떨어지면 → ④ 마지막 줄이 절반 이상
           const ks = [max, max - 1].filter((k) => k >= 2);
           c = ks.find((k) => n % k === 0) || ks.find((k) => n % k >= k - 1)
@@ -100,6 +103,18 @@
             || ks.find((k) => n % k >= Math.ceil(k / 2)) || max;
         }
         g.style.gridTemplateColumns = `repeat(${c}, minmax(0, 1fr))`;
+        // 두 줄까지만 (세 줄째부터는 '모두 보기')
+        const sec = g.closest(".grp"), bt = sec && sec.querySelector(".grp-more");
+        const lim = c * 2, open = g.dataset.open === "1";
+        [...g.children].forEach((el, i) => { el.hidden = !open && i >= lim; });
+        if (bt) { bt.hidden = n <= lim; bt.textContent = open ? "접기" : `모두 보기 ${n}`; bt.setAttribute("aria-expanded", String(open)); }
+      });
+      view.addEventListener("click", (e) => {
+        const bt = e.target.closest(".grp-more"); if (!bt) return;
+        const g = bt.closest(".grp").querySelector(".xg");
+        g.dataset.open = g.dataset.open === "1" ? "" : "1";
+        balance();
+        if (!g.dataset.open) bt.closest(".grp").scrollIntoView({ block: "start", behavior: "smooth" });
       });
       balance();
       addEventListener("resize", () => { clearTimeout(balance.t); balance.t = setTimeout(balance, 120); });
@@ -184,37 +199,70 @@
       draw();
     }
 
-    // ---------------------------------------------------------------- 검색
+    // ---------------------------------------------------------------- 검색 (통합: 명화부터 사진까지, 장르별로)
     if (tab === "search") {
-      head("검색", "작품명, 작가, 미술관 이름으로 찾아보세요.");
+      head("검색", "‘우산’, ‘고양이’, ‘비 오는 날’처럼 무엇이든 — 명화부터 조각·공예·사진까지 함께 찾아요.");
       view.innerHTML = `
-        <form class="toolbar" id="sf" role="search"><label class="fsearch">${icon("search")}<span class="sr-only">검색어</span><input id="sq" name="q" type="search" placeholder="작품명, 작가, 미술관" value="${esc(qs("q") || "")}" autofocus></label>
-          <label class="toggle"><input type="checkbox" id="sphoto"> 풍경 사진도 찾기</label></form>
+        <form class="toolbar" id="sf" role="search"><label class="fsearch">${icon("search")}<span class="sr-only">검색어</span><input id="sq" name="q" type="search" placeholder="작품명, 작가, 미술관, 또는 ‘우산’ 같은 주제어" value="${esc(qs("q") || "")}" autofocus></label></form>
         <div id="sres" aria-live="polite"></div>`;
       LA.warmSearch();
+      const GN = LA.GENRE_NAMES || {};
+      const GK = Object.keys(GN);
+      const tile = (w) => `<a class="sg-t" href="${LA.workUrl(w.i)}"><span class="ph">${img(w.th, w.t, "", "", { w: 280, f: w.f, r: w.r, fb: [w.im], tall: "crop" })}</span><span class="t">${esc(w.t)}</span><span class="a">${esc(w.a || "")}</span></a>`;
       let runId = 0;
       const run = async () => {
         const my = ++runId;
         const q = document.getElementById("sq").value.trim();
         const u = new URL(location.href); u.searchParams.set("tab", "search"); q ? u.searchParams.set("q", q) : u.searchParams.delete("q"); history.replaceState(null, "", u);
         const out = document.getElementById("sres");
-        if (!q) { out.innerHTML = `<p class="empty">찾고 싶은 작품이나 작가 이름을 입력하세요.</p>`; return; }
+        if (!q) {
+          out.innerHTML = `<div class="s-try"><p class="result-h">이렇게 찾아보세요</p><div class="chips">${["우산", "고양이", "비 오는 날", "눈", "달", "꽃병", "바다", "모네", "조각", "크리스마스"].map((x) => `<button type="button" class="chip" data-try="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>`;
+          return;
+        }
         out.innerHTML = `<p class="empty">찾는 중…</p>`;
         const ql = q.toLowerCase();
         const artists = f.artists.filter((a) => (a.name + " " + (a.name_en || "")).toLowerCase().includes(ql)).slice(0, 12);
-        const museums = f.museums.filter((m) => (m.name + " " + (m.name_en || "")).toLowerCase().includes(ql));
-        const works = await LA.search(q, 200, { photos: document.getElementById("sphoto").checked });
+        const museums = f.museums.filter((m) => (m.name + " " + (m.name_en || "") + " " + (m.city || "")).toLowerCase().includes(ql));
+        const themes = f.themes.filter((t) => (t.name + " " + (t.desc || "")).toLowerCase().includes(ql)).slice(0, 8);
+        const [works, topics] = await Promise.all([LA.search(q, 600), (LA.searchTopics ? LA.searchTopics(q) : Promise.resolve([])).catch(() => [])]);
         if (my !== runId) return;
-        out.innerHTML =
-          (museums.length ? `<p class="result-h">미술관</p><div class="chips">${museums.map((m) => `<a class="chip" href="${LA.collectionUrl("museum", m.id)}">${esc(m.name)} <small>${fmt(m.count)}</small></a>`).join("")}</div>` : "") +
-          (artists.length ? `<p class="result-h">작가</p><div class="chips">${artists.map((a) => `<a class="chip" href="${LA.collectionUrl("artist", a.id)}">${esc(a.name)} <small>${fmt(a.count)}</small></a>`).join("")}</div>` : "") +
-          `<p class="result-h">작품 ${works.length >= 200 ? "200점 이상" : works.length + "점"}</p>` +
-          (works.length ? `<div class="grid">${works.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i)}"><div class="frame">${img(w.th, w.t, "", "", { w: 260, f: w.f, tall: "crop" })}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.a)}</p></a>`).join("")}</div>` : `<p class="empty">검색 결과가 없습니다.</p>`);
+        const by = {};
+        works.forEach((w) => { const g = w.g && GN[w.g] ? w.g : "painting"; (by[g] = by[g] || []).push(w); });
+        const groups = GK.filter((g) => by[g] && by[g].length);
+        const n = works.length;
+        const play = LA.frameUrl({ list: "search:" + q, mode: "cinematic", go: 1 });
+        const strong = topics.filter((t) => t.score >= 2);
+        let h = "";
+        if (n || strong.length) {
+          h += `<section class="s-hero">
+            <div class="s-hero-tx"><p class="k">통합 검색</p><h2>‘${esc(q)}’ <span>${n >= 600 ? "600점 이상" : fmt(n) + "점"}</span></h2>
+              <p class="d">${groups.map((g) => `${esc(GN[g])} ${fmt(by[g].length)}`).join(" · ") || "주제 목록"}</p></div>
+            <a class="btn btn-teal s-play" href="${play}">${icon("play")}<span>액자로 보기</span></a>
+          </section>`;
+          if (strong.length) h += `<div class="chips s-topics">${strong.map((t) => `<a class="chip" href="${LA.frameUrl({ list: t.ref, mode: "cinematic", go: 1 })}">▶ ${esc(t.name)} 주제 <small>${fmt(t.count)}점</small></a>`).join("")}</div>`;
+          if (groups.length > 1) h += `<nav class="s-jump" aria-label="장르로 건너뛰기">${groups.map((g) => `<a href="#sg-${g}">${esc(GN[g])} <small>${fmt(by[g].length)}</small></a>`).join("")}</nav>`;
+        }
+        if (museums.length) h += `<p class="result-h">미술관</p><div class="chips">${museums.map((m) => `<a class="chip" href="${LA.collectionUrl("museum", m.id)}">${esc(m.name)} <small>${fmt(m.count)}</small></a>`).join("")}</div>`;
+        if (artists.length) h += `<p class="result-h">작가</p><div class="chips">${artists.map((a) => `<a class="chip" href="${LA.collectionUrl("artist", a.id)}">${esc(a.name)} <small>${fmt(a.count)}</small></a>`).join("")}</div>`;
+        if (themes.length) h += `<p class="result-h">테마</p><div class="chips">${themes.map((t) => `<a class="chip" href="${LA.collectionUrl("theme", t.id)}">${esc(t.name)} <small>${fmt(t.count)}</small></a>`).join("")}</div>`;
+        groups.forEach((g) => {
+          const L = by[g];
+          h += `<section class="sg" id="sg-${g}"><div class="sg-h"><h3>${esc(GN[g])}</h3><small>${fmt(L.length)}점</small>${L.length > 10 ? `<button type="button" class="sg-more" data-g="${g}">모두 보기</button>` : ""}</div>
+            <div class="sg-grid" data-g="${g}">${L.slice(0, 10).map(tile).join("")}</div></section>`;
+        });
+        if (!n && !museums.length && !artists.length && !themes.length) h += `<p class="empty">‘${esc(q)}’ 검색 결과가 없어요. 다른 낱말이나 영어로도 찾아보세요.</p>`;
+        out.innerHTML = h;
+        out.querySelectorAll(".sg-more").forEach((bt) => bt.addEventListener("click", () => {
+          const grid = out.querySelector(`.sg-grid[data-g="${bt.dataset.g}"]`);
+          const open = bt.dataset.open === "1";
+          grid.innerHTML = (open ? by[bt.dataset.g].slice(0, 10) : by[bt.dataset.g].slice(0, 200)).map(tile).join("");
+          bt.dataset.open = open ? "" : "1"; bt.textContent = open ? "모두 보기" : "접기";
+        }));
       };
       let t = null;
-      document.getElementById("sq").addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 250); });
+      document.getElementById("sq").addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 280); });
       document.getElementById("sf").addEventListener("submit", (e) => { e.preventDefault(); run(); });
-      document.getElementById("sphoto").addEventListener("change", run);
+      document.getElementById("sres").addEventListener("click", (e) => { const b = e.target.closest("[data-try]"); if (!b) return; document.getElementById("sq").value = b.dataset.try; run(); });
       run();
     }
 

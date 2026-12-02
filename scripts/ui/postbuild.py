@@ -91,6 +91,9 @@ def acceptable(x: dict, local: dict, want_face=False) -> bool:
     if host_score(src, local) < 2 or x.get("u") or src in LOW:
         return False
     r = x.get("r")
+    e = local.get(src) or local.get(x.get("th") or "")
+    if e and e.get("src_w") and e.get("src_h"):  # 실제로 받은 파일의 비율이 더 정확하다
+        r = e["src_w"] / e["src_h"]
     if r and (r > 2.0 or r < 0.62):
         return False
     if x.get("q") not in (None, 0):
@@ -101,7 +104,20 @@ def acceptable(x: dict, local: dict, want_face=False) -> bool:
     return True
 
 
-def pick(items, used: set, local: dict, want_face=False, scan=400, keep: dict | None = None):
+def pick(items, used: set, local: dict, want_face=False, scan=400, keep: dict | None = None, rel=None):
+    # 주제 테마(날씨·명절·오브제·장르…)는 목록 앞쪽이 인기 명화라 주제와 무관할 수 있다 →
+    # 제목에 주제어가 들어간(장르 테마는 장르가 맞는) 작품을 먼저 본다
+    if rel:
+        sc = [(rel(x), k, x) for k, x in enumerate(items[:1500])]
+        hits = [x for v, k, x in sorted((t for t in sc if t[0]), key=lambda t: (-t[0], t[1]))]
+        if keep:
+            urls = {keep.get("thumb"), keep.get("cover")} - {None, ""}
+            for x in hits:
+                if (x.get("th") in urls or x.get("im") in urls) and x.get("i") not in used and acceptable(x, local, want_face):
+                    return x
+        for x in hits:
+            if x.get("i") not in used and acceptable(x, local, want_face):
+                return x
     # 사람이 고른(빌드가 정한) 대표 그림이 괜찮으면 그대로 둔다
     if keep:
         urls = {keep.get("thumb"), keep.get("cover")} - {None, ""}
@@ -209,6 +225,58 @@ def derive_themes(out: Path, facets: dict, log):
 
 
 # ------------------------------------------------------------------ 2) 대표 썸네일
+GENRE_OF_THEME = {"d-objet": "object", "g-sculpture": "sculpture", "g-photo-art": "photo_art", "g-print": "print", "g-craft": "object",
+                  "g-modern": "modern", "g-contemporary": "contemporary"}
+AMBIGUOUS = {"santa", "산타", "san", "star", "stars", "light", "night", "day", "new", "moon"}  # 제목에서 다른 뜻으로 흔한 낱말 (Santa Maria…)
+TOPIC_GROUPS = {"weather", "holiday", "daily", "genre", "object"}
+
+
+def relevance(theme: dict, vocab: dict):
+    """테마 이름·설명의 낱말 → 통합 검색 어휘(한/영 동의어) → 제목 정규식. 장르 테마는 장르 일치."""
+    tid = theme.get("id") or ""
+    if tid in GENRE_OF_THEME:
+        g = GENRE_OF_THEME[tid]
+        return lambda x: x.get("g") == g
+    if theme.get("group") not in TOPIC_GROUPS and not theme.get("mixed"):
+        return None
+    def tokens(text):
+        out = set()
+        for w in re.split(r"[\s,·—/–\-()]+", text or ""):
+            w = w.strip()
+            if w:
+                out.add(w)
+                out.add(re.sub(r"(의|와|과|이|가|을|를|은|는|에|날)$", "", w))
+        return out
+
+    def regex_for(toks):
+        words = set()
+        for c in vocab.get("concepts") or []:
+            ko = [k for k in c.get("ko") or [] if k]
+            if any(k in toks for k in ko):
+                words.update(w.lower() for w in ko + (c.get("en") or []))
+        words = {w for w in words if len(w) >= 2 and w not in AMBIGUOUS}
+        if not words:
+            return None
+        en = sorted((w for w in words if re.match(r"[a-z]", w)), key=len, reverse=True)
+        ko = sorted((w for w in words if not re.match(r"[a-z]", w)), key=len, reverse=True)
+        parts = []
+        if en:
+            parts.append(r"\b(?:" + "|".join(map(re.escape, en)) + r")\b")
+        if ko:
+            parts.append("|".join(map(re.escape, ko)))
+        return re.compile("|".join(parts), re.I)
+
+    # 이름에서 나온 주제어가 먼저, 설명(desc)에서 나온 낱말은 그다음
+    r1 = regex_for(tokens(theme.get("name")))
+    r2 = regex_for(tokens(theme.get("desc")))
+    if not r1 and not r2:
+        return None
+    txt = lambda x: f"{x.get('t') or ''} {x.get('h') or ''}"
+    f = lambda x: 2 if (r1 and r1.search(txt(x))) else 1 if (r2 and r2.search(txt(x))) else 0
+    f.ranked = True
+    return f
+
+
 def choose_thumbs(out: Path, facets: dict, log):
     idx = _load(THUMBS / "index.json", {}) or {}
     local = idx.get("files", {})
@@ -224,14 +292,27 @@ def choose_thumbs(out: Path, facets: dict, log):
     groups = [("theme", t["id"], t) for t in facets.get("themes") or []]
     groups += [("era", e["id"], e) for e in eras.get("eras") or []]
     groups += [(c["id"].partition(":")[0], c["id"].partition(":")[2], c) for c in facets.get("collections") or []]
+    def wide_photo(m):  # 띠처럼 가로로 긴 건물 사진(파노라마)은 카드에서 흐려진다 → 대표작으로
+        for u in (m.get("cover"), m.get("thumb")):
+            e = local.get(u or "")
+            if e and e.get("src_w") and e.get("src_h") and e["src_w"] / e["src_h"] > 2.1:
+                return True
+        return False
     groups += [("museum", m["id"], m) for m in facets.get("museums") or []
-               if not (m.get("building_photo") and m.get("thumb") and "artic.edu" not in m["thumb"])]  # 미술관 건물 사진은 그대로
+               if not (m.get("building_photo") and m.get("thumb") and "artic.edu" not in m["thumb"] and not wide_photo(m))]  # 미술관 건물 사진은 그대로
+    vocab = _load(out / "search" / "vocab.json", {}) or {}
+    n_rel = 0
     for kind, lid, entry in groups:
-        x = pick(items_of(kind, lid), used, local, want_face=(kind == "theme" and lid == "portrait"), keep=entry)
+        rel = relevance(entry, vocab) if kind == "theme" else None
+        x = pick(items_of(kind, lid), used, local, want_face=(kind == "theme" and lid == "portrait"), keep=entry, rel=rel)
+        if rel and x and rel(x):
+            n_rel += 1
         if x:
             used.add(x["i"]); apply_card(entry, x, local); n += 1
     # 미술관 건물 사진 카드도 저장소 고화질 사본이 있으면 그것으로
     for m in facets.get("museums") or []:
+        if wide_photo(m):
+            continue
         loc = local.get(m.get("cover") or "") or local.get(m.get("thumb") or "")
         if loc:
             m["thumb"] = loc["path"]
@@ -252,6 +333,7 @@ def choose_thumbs(out: Path, facets: dict, log):
             a.pop("th_src", None)
     if eras:
         _dump(out / "eras.json", eras)
+    log(f"주제어가 맞는 대표 그림 {n_rel}개")
     log(f"대표 썸네일 {n}개 고름 (저장소 고화질 {sum(1 for v in local.values())}장 사용 가능)")
 
 
