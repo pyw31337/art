@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261202T014651Z",
-  "observed_at": "2026-12-02T01:46:51.529024+00:00",
+  "run_id": "art-20261202T025539Z",
+  "observed_at": "2026-12-02T02:55:39.207518+00:00",
   "service_id": "art",
   "source": "met+cma+aic open access",
   "stages": {
@@ -29,7 +29,7 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-02T01:46:29+00:00"
+      "built_at": "2026-12-02T02:55:19+00:00"
     }
   },
   "counts": {
