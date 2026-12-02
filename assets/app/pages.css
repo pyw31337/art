@@ -148,3 +148,20 @@ select.sort { height: 40px; padding: 0 34px 0 14px; border-radius: 999px; backgr
   .sg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
   .s-jump { top: 56px; }
 }
+
+/* ---------- 테마 탭: 그룹 바로가기 + 두 줄까지만 ---------- */
+.grp-jump { position: sticky; top: var(--header-h, 64px); z-index: 6; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 28px 0 8px; padding: 10px 0; background: var(--bg, #fff); border-bottom: 1px solid var(--line); }
+.grp-jump::-webkit-scrollbar { display: none; }
+.grp-jump a { flex: none; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.grp-jump a:hover { background: var(--bg-2); }
+.grp-jump small { color: var(--faint); font-weight: 600; margin-left: 2px; }
+.grp { scroll-margin-top: calc(var(--header-h, 64px) + 64px); }
+.grp-jump + .grp { margin-top: 30px; }
+.grp-h { justify-content: flex-start; }
+.grp-h h3 small.n { margin-left: 6px; font-family: var(--font-sans, inherit); }
+.grp-h p { flex: 1 1 auto; text-align: right; }
+.grp-h .grp-more { flex: none; margin-left: 16px; font-size: 14px; font-weight: 700; color: var(--teal-d); }
+.grp-h p + .grp-more { margin-left: 16px; }
+.grp-h h3 + .grp-more { margin-left: auto; }
+.xg > [hidden] { display: none !important; }
+@media (max-width: 640px) { .grp-h { flex-wrap: wrap; } .grp-h p { flex-basis: 100%; order: 3; text-align: left; } .grp-h .grp-more { margin-left: auto; } }

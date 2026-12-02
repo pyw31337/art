@@ -80,11 +80,13 @@
       // 기타 컬렉션(공예·유물)은 카드 한 장짜리 섹션 대신 '소재'에 함께 둔다
       const subj = sections.find((x) => x.g.id === "subject");
       const objCard = obj && obj.count ? card({ href: LA.collectionUrl("special", "objects"), play: LA.frameUrl({ list: obj.id, go: 1 }), th: obj.thumb || obj.cover, fb: [obj.cover], f: obj.f, title: obj.name, meta: fmt(obj.count) + "점", desc: "도자기·유리·금속 공예처럼 전시실이 어울리는 소장품" }) : "";
-      view.innerHTML = sections.map(({ g, ts }, gi) => {
+      // 테마가 많아도(70여 개) 긴 목록이 되지 않게: 위에 그룹 바로가기 + 그룹마다 두 줄까지만, 나머지는 '모두 보기'
+      const jump = `<nav class="grp-jump" aria-label="테마 그룹 바로가기">${sections.map(({ g, ts }) => `<a href="#g-${esc(g.id)}">${esc(g.name)} <small>${ts.length}</small></a>`).join("")}</nav>`;
+      view.innerHTML = jump + sections.map(({ g, ts }, gi) => {
         const cards = ts.map((t) => tcard(t, PHOTO.has(g.id) ? "장" : "점")).join("") + (subj && g.id === "subject" ? objCard : "");
         const n = ts.length + (subj && g.id === "subject" && objCard ? 1 : 0);
         // 카드가 1~3장뿐인 그룹은 넓은 카드로 (혼자 남은 작은 카드가 어색하지 않게)
-        return `<section class="grp"${gi === 0 ? ' style="margin-top:36px"' : ""} id="g-${esc(g.id)}"><div class="grp-h"><h3>${esc(g.name)}</h3>${g.desc ? `<p>${esc(g.desc)}</p>` : `<span class="n">${n}개</span>`}</div>
+        return `<section class="grp" id="g-${esc(g.id)}"><div class="grp-h"><h3>${esc(g.name)} <small class="n">${n}</small></h3>${g.desc ? `<p>${esc(g.desc)}</p>` : ""}<button type="button" class="grp-more" hidden aria-expanded="false">모두 보기</button></div>
           <div class="xg${n <= 3 ? " few n" + n : ""}" data-n="${n}">${cards}</div></section>`;
       }).join("") + (!subj && objCard ? `<section class="grp"><div class="grp-h"><h3>컬렉션</h3></div><div class="xg few n1">${objCard}</div></section>` : "");
       // 마지막 줄에 카드 한두 장만 남지 않도록 그룹마다 열 수를 고른다 (예: 6장 → 3×2, 9장 → 5+4)
@@ -92,7 +94,8 @@
         const n = +g.dataset.n, gap = 20, W = g.clientWidth;
         const max = Math.max(2, Math.floor((W + gap) / (220 + gap)));
         let c = max;
-        if (n > max) {
+        if (n <= max) c = Math.max(2, n); // 한 줄로 끝나면 빈 칸 없이 꽉 채운다
+        else {
           // ① 딱 나눠떨어지거나 ② 마지막 줄이 거의 찬 열 수(최대·최대-1) → ③ 최대-2 로 딱 나눠떨어지면 → ④ 마지막 줄이 절반 이상
           const ks = [max, max - 1].filter((k) => k >= 2);
           c = ks.find((k) => n % k === 0) || ks.find((k) => n % k >= k - 1)
@@ -100,6 +103,18 @@
             || ks.find((k) => n % k >= Math.ceil(k / 2)) || max;
         }
         g.style.gridTemplateColumns = `repeat(${c}, minmax(0, 1fr))`;
+        // 두 줄까지만 (세 줄째부터는 '모두 보기')
+        const sec = g.closest(".grp"), bt = sec && sec.querySelector(".grp-more");
+        const lim = c * 2, open = g.dataset.open === "1";
+        [...g.children].forEach((el, i) => { el.hidden = !open && i >= lim; });
+        if (bt) { bt.hidden = n <= lim; bt.textContent = open ? "접기" : `모두 보기 ${n}`; bt.setAttribute("aria-expanded", String(open)); }
+      });
+      view.addEventListener("click", (e) => {
+        const bt = e.target.closest(".grp-more"); if (!bt) return;
+        const g = bt.closest(".grp").querySelector(".xg");
+        g.dataset.open = g.dataset.open === "1" ? "" : "1";
+        balance();
+        if (!g.dataset.open) bt.closest(".grp").scrollIntoView({ block: "start", behavior: "smooth" });
       });
       balance();
       addEventListener("resize", () => { clearTimeout(balance.t); balance.t = setTimeout(balance, 120); });
