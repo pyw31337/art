@@ -76,8 +76,18 @@ scripts/record_observability.py            실측값 기록 → data/observabili
 | `facets.json` | 미술관·주제·작가 목록과 실제 작품 수 | 약 40KB |
 | `lists/<type>/<id>.json` | 액자 재생목록·컬렉션 그리드 | 수 KB ~ 100KB |
 | `works/<nnn>.json` | 작품 상세 + 도슨트 스크립트 (128 샤드, crc32) | 샤드당 약 30KB |
-| `search.json` | 검색 인덱스. 검색할 때만 로딩 | 약 320KB |
+| `search/paintings.json` | 명화 검색 색인 (반복되는 작가·미술관 이름을 사전으로 압축, `scripts/lib/search_index.py` 로 읽기). 검색창을 누를 때 미리 받음 | 원본 약 1.5MB |
+| `search/photos.json` | 풍경 사진 검색 색인. '풍경 사진도 찾기'를 켰을 때만 받음 | 원본 약 3.4MB |
+| `search.json` | (예전 형식) 한 파일 검색 색인 — 새 빌드는 만들지 않고, 화면은 새 파일이 없을 때만 이걸 읽는다 | 원본 약 9MB |
 | `stats.json` | 실측 통계 (푸터 표시) | <1KB |
+
+### 운영 점검 (2026-12 추가)
+- `status.html`: 수집·빌드 상태를 공개해도 되는 실측값(`stats.json`, `data/observability/latest.json`)만 읽기 전용으로 보여 준다. 관리 기능·비밀번호 없음.
+- `scripts/report_health.py`: 매일 수집 뒤 실행 요약(GitHub Actions Summary)에 출처별 결과 표를 남기고, 실패한 출처·단계가 있으면 라벨 `pipeline-health` 이슈를 연다(정상화되면 자동으로 닫음). Secrets 에 `LETSART_ALERT_WEBHOOK` 을 넣으면 Slack/Discord 로도 보낸다.
+- `scripts/update_readme_stats.py`: README 의 데이터 숫자를 빌드 실측값으로 자동 갱신.
+- `tests/check_build.py` + `.github/workflows/pr_checks.yml`: PR 마다 빌드 후 비밀번호 박힌 관리자 페이지 없음 · 검색 색인 모양 · 오늘의 명작 앞 300점의 이용조건 확인 여부를 점검.
+- 시카고 미술관(AIC) 검색 API 는 `limit × page` 가 1,000 을 넘으면 403 을 준다. 그래서 수집기가 매번 11페이지에서 실패했다 → id 오름차순 + `id > 마지막 id` 조건으로 넘기도록 바꿨다(커서 `after_id`).
+- 예전 일회성 스크립트 보관소 `scripts/archive/`(37개, 실행 금지)와 쓰이지 않던 루트 `manifest.json`(페이지는 `manifest.webmanifest` 사용)은 삭제했다. 필요하면 git 기록에서 꺼낼 수 있다. `CLAUDE.md` 는 `AGENTS.md` 를 가리키는 링크로 바꿔 두 문서가 어긋나지 않게 했다.
 
 > 이전에는 모든 페이지가 53MB 원본을 `?v=Date.now()` 로 매번 새로 받았다. 이제 홈 첫 화면은 약 200KB(비압축)다.
 

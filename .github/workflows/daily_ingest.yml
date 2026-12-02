@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # 수집 실패 시 점검 이슈를 열고, 정상화되면 닫는다
 
 concurrency:
   group: daily-ingest
@@ -52,20 +53,24 @@ jobs:
         run: pip install --quiet Pillow==11.0.0 boto3==1.35.99 edge-tts==7.0.2 hanja==0.15.1
 
       - name: Discover new open-access works
+        id: collect
         continue-on-error: true
         run: python scripts/collect/open_access_collector.py --per-source "${{ github.event.inputs.per_source || '150' }}"
 
       - name: Collect scenic photos (Wikimedia Commons / NASA / Pexels·Unsplash if keys)
+        id: photos
         continue-on-error: true
         timeout-minutes: 15
         run: python scripts/collect/photo_collector.py --per-theme 120
 
       - name: Grade photos (Featured / Quality, original size)
+        id: photo_grades
         continue-on-error: true
         timeout-minutes: 10
         run: python scripts/enrich/photo_grades.py --budget 2500
 
       - name: Collect commentary videos (YouTube)
+        id: videos
         continue-on-error: true
         run: python scripts/media/collect_youtube.py
 
@@ -73,30 +78,36 @@ jobs:
         run: python scripts/build_site_data.py
 
       - name: Enrich with Wikidata / Wikipedia
+        id: wiki
         continue-on-error: true
         timeout-minutes: 15
         run: python scripts/enrich/wiki_enrich.py --works 1500 --titled 400 --artists 200
 
       - name: Artist profiles (Wikidata facts & portraits, Wikipedia life sections)
+        id: artists
         continue-on-error: true
         timeout-minutes: 25
         run: python scripts/enrich/artist_profiles.py --facts 900 --find 120 --wiki 450
 
       - name: Korean holdings (e-museum OPEN API)
+        id: emuseum
         continue-on-error: true
         timeout-minutes: 10
         run: python scripts/enrich/emuseum_holdings.py --max-calls 600
 
       - name: Korean title dictionary (Wikidata, monthly refresh per artist)
+        id: ko_titles
         continue-on-error: true
         timeout-minutes: 10
         run: python scripts/enrich/ko_title_dict.py --artists 300
 
       - name: Extract real palettes (incremental)
+        id: palettes
         continue-on-error: true
         run: python scripts/enrich/extract_palettes.py --budget 400
 
       - name: Cache artist thumbnails to R2 (240px WebP)
+        id: avatars
         continue-on-error: true
         timeout-minutes: 20
         run: |
@@ -107,6 +118,7 @@ jobs:
         run: python scripts/build_site_data.py
 
       - name: Check R2 connection & measure usage (needs R2 secrets)
+        id: r2
         # R2 키가 실제로 동작하는지 매일 확인하고, 무료 한도 계산용 실사용량을 기록한다 (목록 조회 1,000개당 1회)
         if: env.R2_ACCESS_KEY != ''
         continue-on-error: true
@@ -114,6 +126,7 @@ jobs:
         run: python scripts/node/letsart_node.py measure-r2 --no-git
 
       - name: Generate neural voice docent (needs R2 secrets)
+        id: voice
         # 참고: Microsoft 무료 음성 서버는 GitHub 서버 IP 를 403 으로 막는 경우가 있다 → 연속 5회 실패하면 바로 멈춤.
         # 음성은 주로 집 아이맥(가정 회선, Chatterbox)이 만든다.
         if: env.R2_ACCESS_KEY != ''
@@ -128,12 +141,27 @@ jobs:
         if: always()
         run: python scripts/record_observability.py
 
+      - name: Update README numbers
+        if: always()
+        continue-on-error: true
+        run: python scripts/update_readme_stats.py
+
+      - name: Report pipeline health (job summary + issue)
+        # continue-on-error 로 묻히던 실패를 실행 요약과 GitHub 이슈(라벨 pipeline-health)로 남긴다
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STEP_OUTCOMES: ${{ toJSON(steps) }}
+          LETSART_ALERT_WEBHOOK: ${{ secrets.LETSART_ALERT_WEBHOOK }}   # 선택 — Slack/Discord 웹훅 주소
+        run: python scripts/report_health.py
+
       - name: Commit and push
         if: always()
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
-          git add data/ w/ sitemap.xml
+          git add data/ w/ sitemap.xml README.md
           if git diff --staged --quiet; then
             echo "변경 없음"
           else

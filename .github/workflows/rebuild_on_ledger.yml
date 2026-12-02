@@ -33,11 +33,12 @@ jobs:
           pip install --quiet hanja==0.15.1   # 한자 제목 → 한글 읽기 (없으면 제목이 한자로 돌아간다)
           python scripts/build_site_data.py
           python scripts/record_observability.py
+          python scripts/update_readme_stats.py || true
       - name: Commit and push
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
-          git add data/ w/ sitemap.xml
+          git add data/ w/ sitemap.xml README.md
           if ! git diff --staged --quiet; then
             git commit -q -m "chore(build): rebuild after node upload"
             for i in 1 2 3 4; do

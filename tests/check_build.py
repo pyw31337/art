@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""빌드 결과 점검 — `python scripts/build_site_data.py` 다음에 실행한다 (PR 마다 CI 가 자동 실행).
+
+실패하면 0 이 아닌 값으로 끝나고 무엇이 왜 틀렸는지 한국어로 찍는다.
+예전 형식 데이터(search.json 한 파일)와 새 형식(search/paintings.json + photos.json) 모두 받아들인다.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+V2 = ROOT / "data" / "v2"
+fails: list = []
+notes: list = []
+
+
+def check(ok: bool, msg: str):
+    (notes if ok else fails).append(("✅ " if ok else "❌ ") + msg)
+
+
+def load(p: Path):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+# 1) 보안: 화면에 비밀번호를 박아 둔 관리자 페이지가 없어야 한다
+gate = re.compile(r"DEFAULT_PW\s*=|마스터 비밀번호|password\s*===?\s*['\"]\w+['\"]", re.I)
+bad = [str(p.relative_to(ROOT)) for p in ROOT.glob("*.html") if gate.search(p.read_text(encoding="utf-8", errors="ignore"))]
+bad += [str(p.relative_to(ROOT)) for p in (ROOT / "admin").glob("*.html")] if (ROOT / "admin").exists() else []
+check(not bad, f"비밀번호가 박힌 관리자 페이지 없음 {bad or ''}")
+
+# 2) 필수 데이터 파일
+for f in ["manifest.json", "stats.json", "facets.json", "lists/special/highlights.json"]:
+    check((V2 / f).exists(), f"data/v2/{f} 존재")
+stats = load(V2 / "stats.json") if (V2 / "stats.json").exists() else {}
+check(int(stats.get("works", 0)) > 1000, f"작품 수가 1,000점 넘음 ({stats.get('works')})")
+
+# 3) 검색 색인 모양
+new = V2 / "search" / "paintings.json"
+if new.exists():
+    for name in ["paintings", "photos"]:
+        p = V2 / "search" / f"{name}.json"
+        check(p.exists(), f"검색 색인 search/{name}.json 존재")
+        if p.exists():
+            d = load(p)
+            ok = isinstance(d, dict) and isinstance(d.get("rows"), list) and len(d["rows"]) > 0
+            check(ok, f"search/{name}.json 에 rows 가 있음 ({len(d.get('rows', [])) if isinstance(d, dict) else '?'})")
+            check(p.stat().st_size < 6_000_000, f"search/{name}.json 이 6MB 미만 ({p.stat().st_size / 1e6:.1f}MB)")
+    check(not (V2 / "search.json").exists() or (V2 / "search.json").stat().st_size < 12_000_000, "예전 search.json 이 남아 있다면 12MB 미만")
+else:
+    p = V2 / "search.json"
+    check(p.exists(), "검색 색인(search.json) 존재 — 예전 형식")
+
+# 4) 오늘의 명작: 앞쪽 300점은 이용조건이 확인된 작품이어야 한다 (새 형식 데이터에 u 표시가 있을 때만)
+hl = V2 / "lists" / "special" / "highlights.json"
+if hl.exists():
+    items = load(hl).get("items") or []
+    check(len(items) >= 100, f"오늘의 명작 {len(items)}점 (100점 이상)")
+    if any("u" in it for it in items):
+        head = items[:300]
+        unv = sum(1 for it in head if it.get("u"))
+        check(unv == 0, f"오늘의 명작 앞 300점 중 이용조건 미확인 {unv}점 (0이어야 함)")
+    else:
+        notes.append("… 오늘의 명작 이용조건 표시(u)가 없는 예전 형식 데이터 — 비율 검사는 건너뜀")
+
+# 5) 작품 상세 샤드 하나를 열어 형식 확인
+shards = sorted((V2 / "works").glob("*.json"))
+check(len(shards) > 0, f"작품 샤드 {len(shards)}개")
+if shards:
+    d = load(shards[0])
+    sample = next(iter(d.values())) if isinstance(d, dict) and d else {}
+    check(bool(sample.get("title") or sample.get("t")), "작품 샤드에 제목이 있음")
+
+print("\n".join(notes + fails))
+if fails:
+    print(f"\n점검 실패 {len(fails)}건")
+    sys.exit(1)
+print("\n모든 점검 통과")
