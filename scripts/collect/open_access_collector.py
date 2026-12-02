@@ -18,6 +18,8 @@
 from __future__ import annotations
 
 import argparse
+import os
+import re
 import json
 import sys
 import time
@@ -31,6 +33,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from lib import catalog  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts" / "collect"))
 from sources import met as met_src, nga as nga_src, wikidata_museums as wd_src  # noqa: E402
+from sources import europeana as eu_src, smithsonian as si_src  # noqa: E402
 
 UA = "LetsArt-OpenAccessCollector/2.0 (+https://github.com/pyw31337/art)"
 
@@ -277,8 +280,38 @@ def collect_wd(cursor: dict, budget: int, known: set):
     return wd_src.collect(cursor, budget, known, per_museum=25)
 
 
+def collect_si(cursor: dict, budget: int, known: set):
+    """스미소니언 오픈액세스 CC0 (키 SMITHSONIAN_API_KEY — GitHub 시크릿, 시간당 1,000회 중 실행당 300회)."""
+    key = os.environ.get("SMITHSONIAN_API_KEY", "").strip()
+    cursor.pop("updated_at", None)
+    if not key:
+        print("[si] SMITHSONIAN_API_KEY 가 없어 건너뜁니다.")
+        return [], cursor
+    return si_src.collect(key, cursor, budget, known, max_calls=300), cursor
+
+
+def collect_eu(cursor: dict, budget: int, known: set):
+    """유로피아나 열린 이용조건(PD·CC0·CC BY·BY-SA) 이미지 (키 EUROPEANA_API_KEY — GitHub 시크릿)."""
+    key = os.environ.get("EUROPEANA_API_KEY", "").strip()
+    cursor.pop("updated_at", None)
+    if not key:
+        print("[eu] EUROPEANA_API_KEY 가 없어 건너뜁니다.")
+        return [], cursor
+    return eu_src.collect(key, cursor, budget, known, max_calls=120), cursor
+
+
+def redact(msg: str) -> str:
+    """오류 문구에 요청 주소(키 포함)가 섞여 원장·로그에 남지 않게 키 값을 가린다."""
+    for k in ("SMITHSONIAN_API_KEY", "EUROPEANA_API_KEY", "DATA_GO_KR_SERVICE_KEY", "UNSPLASH_ACCESS_KEY"):
+        v = os.environ.get(k, "").strip()
+        if v:
+            msg = msg.replace(v, "***").replace(urllib.parse.quote(v, safe=""), "***")
+    return re.sub(r"(api_key|wskey|serviceKey)=[^&\s]+", r"\1=***", msg)
+
+
 WORKERS = 4
-COLLECTORS = {"aic": collect_aic, "cma": collect_cma, "met": collect_met_v2, "nga": collect_nga, "wd": collect_wd}
+COLLECTORS = {"aic": collect_aic, "cma": collect_cma, "met": collect_met_v2, "nga": collect_nga, "wd": collect_wd,
+              "si": collect_si, "eu": collect_eu}
 
 
 def main() -> int:
@@ -301,7 +334,7 @@ def main() -> int:
     report = {"node": node, "started_at": now_iso(), "sources": {}}
 
     if not args.sources:
-        args.sources = "aic,cma,met,nga,wd" if node == "ci" else "aic,cma,met"
+        args.sources = "aic,cma,met,nga,wd,si,eu" if node == "ci" else "aic,cma,met"
     for src in [s.strip() for s in args.sources.split(",") if s.strip()]:
         t0 = time.time()
         try:
@@ -314,8 +347,8 @@ def main() -> int:
             report["sources"][src] = {"status": "success", "new": len(new), "seconds": round(time.time() - t0, 1)}
             print(f"[{node}/{src}] 신규 {len(new)}건 (커서 {cursor})")
         except Exception as e:  # noqa: BLE001
-            report["sources"][src] = {"status": "failed", "new": 0, "error": str(e)[:300]}
-            print(f"[{node}/{src}] 실패: {e}", file=sys.stderr)
+            report["sources"][src] = {"status": "failed", "new": 0, "error": redact(str(e))[:300]}
+            print(f"[{node}/{src}] 실패: {redact(str(e))}", file=sys.stderr)
 
     report["finished_at"] = now_iso()
     report["total_new"] = sum(s["new"] for s in report["sources"].values())
