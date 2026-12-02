@@ -56,6 +56,18 @@ function relayout() {
   const d = id ? await LA.work(id).catch(() => null) : null;
   if (!d) { LA.footer(); return; }
 
+  // ------------------------------------------------------------ CC BY 이미지: 라이선스·저작자를 그림 아래 작게
+  (function ccLine() {
+    const cc = LA.ccCredit(d), st = $("stage");
+    if (!cc || !st || document.querySelector(".w-cc")) return;
+    const p = document.createElement("p");
+    p.className = "w-cc";
+    const txt = esc(cc.text);
+    p.innerHTML = cc.url ? txt.replace(esc(cc.lic), `<a href="${esc(cc.url)}" target="_blank" rel="noopener license">${esc(cc.lic)}</a>`) : txt;
+    p.addEventListener("click", (e) => e.stopPropagation());
+    st.appendChild(p); // 그림 칸 아래쪽에 겹쳐 (두 칸 높이는 그대로)
+  })();
+
   // ------------------------------------------------------------ 작가 아바타 뱃지 주입
   (async function renderArtistBadge() {
     try {

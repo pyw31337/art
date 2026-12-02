@@ -686,7 +686,7 @@
     $("#lMeta").textContent = [...new Set(meta)].join(" · ");
     const cap = d ? d.caption || (d.body && d.body[0] && String(d.body[0].p).split(/\n/)[0]) || "" : "";
     $("#lDesc").textContent = cap.length > 160 ? cap.slice(0, 158) + "…" : cap;
-    $("#credit").textContent = d && d.kind === "photo" ? d.credit || "" : "";
+    { const cc = LA.ccCredit(d); $("#credit").textContent = cc ? cc.text : d && d.kind === "photo" ? d.credit || "" : ""; }
     syncFav();
     showLower(true);
   }
