@@ -15,13 +15,13 @@
 </head>
 <body class="frame-body">
   <main id="stage" class="stage" aria-live="off">
-    <div class="slide" data-slot="0"><div class="bg"></div><img class="art" alt=""></div>
-    <div class="slide" data-slot="1"><div class="bg"></div><img class="art" alt=""></div>
+    <div class="slide" data-slot="0"><div class="bg"></div><div class="mat" aria-hidden="true"></div><img class="art" alt=""></div>
+    <div class="slide" data-slot="1"><div class="bg"></div><div class="mat" aria-hidden="true"></div><img class="art" alt=""></div>
     <div class="vignette"></div>
   </main>
 
   <!-- 로어서드: 작품 정보 + 도슨트 자막 -->
-  <section id="lower" class="lower" aria-live="polite">
+  <section id="lower" class="lower" aria-label="작품 정보">
     <div class="lower-inner">
       <p class="kicker"><span id="lMuseum"></span><span id="lYear"></span></p>
       <h1 id="lTitle" class="serif"></h1>
@@ -30,6 +30,7 @@
     </div>
   </section>
 
+  <p id="srLive" class="sr-only" aria-live="polite" aria-atomic="true"></p>
   <div id="clock" class="clock" hidden></div>
   <div id="credit" class="credit" aria-label="사진 출처"></div>
   <div class="progress"><i id="progress"></i></div>
@@ -70,14 +71,14 @@
   </div>
 
   <!-- 해설 패널 -->
-  <aside id="infoPanel" class="sheet" hidden aria-label="작품 해설">
-    <div class="sheet-head"><strong>작품 해설</strong><button class="ctl" data-close aria-label="닫기">__close__</button></div>
+  <aside id="infoPanel" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="infoPanelTitle">
+    <div class="sheet-head"><strong id="infoPanelTitle">작품 해설</strong><button class="ctl" data-close aria-label="닫기">__close__</button></div>
     <div class="sheet-body" id="infoBody"></div>
   </aside>
 
   <!-- 설정 패널 -->
-  <aside id="settingsPanel" class="sheet" hidden aria-label="액자 설정">
-    <div class="sheet-head"><strong>액자 설정</strong><button class="ctl" data-close aria-label="닫기">__close__</button></div>
+  <aside id="settingsPanel" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="settingsPanelTitle">
+    <div class="sheet-head"><strong id="settingsPanelTitle">액자 설정</strong><button class="ctl" data-close aria-label="닫기">__close__</button></div>
     <div class="sheet-body">
       <div class="field"><span>보기 방식</span>
         <div class="seg" data-key="mode">
@@ -86,13 +87,23 @@
       </div>
       <div class="field"><span>작품 전환 간격</span>
         <div class="seg" data-key="interval">
-          <button data-v="15">15초</button><button data-v="30">30초</button><button data-v="60">1분</button><button data-v="180">3분</button><button data-v="600">10분</button>
+          <button data-v="30">30초</button><button data-v="60">1분</button><button data-v="180">3분</button><button data-v="300">5분</button><button data-v="600">10분</button>
         </div>
-        <small class="faint">도슨트를 켜면 해설이 끝난 뒤 넘어갑니다.</small>
+        <small class="faint">벽에 걸어 둘 때는 3~5분을 권해요. 도슨트를 켜면 해설이 끝난 뒤 넘어갑니다.</small>
       </div>
       <div class="field"><span>작품 정보 (로어서드)</span>
         <div class="seg" data-key="lower">
           <button data-v="auto">처음 10초</button><button data-v="always">항상</button><button data-v="off">숨김</button>
+        </div>
+      </div>
+      <div class="field"><span>작품 정보 모양</span>
+        <div class="seg" data-key="caption">
+          <button data-v="classic">크게 (하단)</button><button data-v="quiet">조용한 캡션 (구석에 작게)</button>
+        </div>
+      </div>
+      <div class="field"><span>매트 (그림 둘레 여백) · 전체보기에서</span>
+        <div class="seg" data-key="mat">
+          <button data-v="off">없음</button><button data-v="auto">작품 색에 맞춤</button><button data-v="ivory">아이보리</button><button data-v="white">화이트</button><button data-v="charcoal">차콜</button>
         </div>
       </div>
       <div class="field"><span>도슨트 말하기 속도</span>
@@ -104,14 +115,17 @@
       <div class="field row-2">
         <label class="toggle"><input type="checkbox" data-key="shuffle"> 무작위 재생</label>
         <label class="toggle"><input type="checkbox" data-key="clock"> 시계 표시</label>
+        <label class="toggle"><input type="checkbox" data-key="bigText"> TV 큰 글씨</label>
+        <label class="toggle"><input type="checkbox" data-key="night"> 밤에는 자동으로 어둡게 (22시~7시)</label>
+        <label class="toggle"><input type="checkbox" data-key="autostart"> 다음부터 시작 화면 없이 바로 재생</label>
       </div>
       <p class="faint small">단축키: ←/→ 이동 · Space 재생/정지 · D 도슨트 · M 보기 방식 · I 해설 · F 전체화면</p>
     </div>
   </aside>
 
   <!-- 재생목록 선택 -->
-  <aside id="listPanel" class="sheet wide" hidden aria-label="재생목록 선택">
-    <div class="sheet-head"><strong>무엇을 감상할까요?</strong><button class="ctl" data-close aria-label="닫기">__close__</button></div>
+  <aside id="listPanel" class="sheet wide" hidden role="dialog" aria-modal="true" aria-labelledby="listPanelTitle">
+    <div class="sheet-head"><strong id="listPanelTitle">무엇을 감상할까요?</strong><button class="ctl" data-close aria-label="닫기">__close__</button></div>
     <div class="sheet-body" id="listBody"></div>
   </aside>
 
