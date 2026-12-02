@@ -303,6 +303,8 @@ def choose_thumbs(out: Path, facets: dict, log):
     vocab = _load(out / "search" / "vocab.json", {}) or {}
     n_rel = 0
     for kind, lid, entry in groups:
+        if entry.get("cover_fixed"):
+            continue  # 큐레이션 대표 이미지(config/themes.json cover_ids)는 그대로 둔다
         rel = relevance(entry, vocab) if kind == "theme" else None
         x = pick(items_of(kind, lid), used, local, want_face=(kind == "theme" and lid == "portrait"), keep=entry, rel=rel)
         if rel and x and rel(x):

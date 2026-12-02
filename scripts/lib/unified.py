@@ -97,7 +97,8 @@ def tag_item(w: dict, m: Matcher) -> list[str]:
     # 한 글자 한국어 태그(예: '배' — 배(船)/배(腹))는 뜻이 갈려서 쓰지 않는다
     subj = [x for x in (w.get("subj") or []) if not re.fullmatch(r"[가-힣]", x or "")]
     en = " ".join(filter(None, [title, " ".join(subj), w.get("object_name") or ""]))
-    ko = " ".join(filter(None, [w.get("title") if re.search(r"[가-힣]", w.get("title") or "") else "", " ".join(subj)]))
+    # 한국어 태그는 통째로만 맞춘다 ('부처꽃' 태그가 '부처'로 잡히지 않게) — 부분 일치는 한국어 제목에만
+    ko = w.get("title") if re.search(r"[가-힣]", w.get("title") or "") else ""
     found = set(m.match(en, ko, subj + list(w.get("topics_kw") or [])))
     desc = w.get("desc_en") or ""
     if desc and w.get("kind") == "photo":
@@ -153,6 +154,17 @@ def interleave(items: list[dict], key=lambda w: w.get("genre_code")) -> list[dic
     return out
 
 
+def on_topic(w: dict, t: dict) -> bool:
+    """사진 검색 결과는 느슨하다(‘lunar new year’ → 웨딩드레스·방글라데시 습지) → 제목·설명에 검색어 낱말이나 테마 개념이 있어야 테마에 넣는다."""
+    if w.get("kind") != "photo":
+        return True
+    if set(t.get("concepts") or []) & set(w.get("kw") or []):
+        return True
+    words = [x for x in re.findall(r"[a-z]+", (w.get("topic_q") or "").lower()) if len(x) > 3]
+    text = f"{w.get('title') or ''} {w.get('desc_en') or ''}".lower()
+    return any(re.search(r"\b" + x, text) for x in words)
+
+
 def theme_members(t: dict, items: list[dict]) -> list[dict]:
     concepts = set(t.get("concepts") or [])
     genres = set(t.get("genres") or [])
@@ -171,7 +183,8 @@ def theme_members(t: dict, items: list[dict]) -> list[dict]:
             out.append(w)
             continue
         if t["id"] in (w.get("topics") or []):
-            out.append(w)
+            if w.get("topic_q") not in (t.get("drop_q") or []) and on_topic(w, t):  # 예전 검색어로 들어온 엉뚱한 사진(예: 'kite flying' → 솔개) 제외
+                out.append(w)
             continue
         if genres and g in genres:
             if years and not (w.get("year_n") and years[0] <= w["year_n"] <= years[1]):

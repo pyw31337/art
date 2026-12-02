@@ -740,7 +740,7 @@ def main():
     wd_origin = load("enrich/wd_origin.json", {}) or {}
     for w in everything:
         if w.get("kind") == "photo":
-            w["subj"] = [w.get("topic_q")] if w.get("topic_q") else []
+            w["subj"] = []  # 검색어(topic_q)를 태그로 쓰면 느슨한 검색 결과가 모두 그 주제로 잡힌다 → 제목·설명으로만
         else:
             nat = " ".join(((profiles.get(w.get("artist_id") or "") or {}).get("facts") or {}).get("nationality") or [])
             w["origin"] = " ".join(filter(None, [w.get("origin"), wd_origin.get(w["id"]), nat, "korean 한국" if w.get("korean") else "",
@@ -750,15 +750,23 @@ def main():
         w["nsfw"] = unified.is_sensitive(w)
     theme_ids = {t["id"]: t for t in themes}
     new_theme_counts = {}
+    ev_by_id = {w["id"]: w for w in everything}
+    tcfg_by_id = {t["id"]: t for t in tcfg.get("themes", [])}
     for t in tcfg.get("themes", []):
         members = unified.theme_members(t, everything)
+        # 큐레이션: pin_ids(맨 앞에 둘 작품) · cover_ids(대표 이미지 후보, 앞에서부터) — config/themes.json
+        pins = [ev_by_id[i] for i in (t.get("cover_ids") or []) + (t.get("pin_ids") or []) if i in ev_by_id]
+        if pins:
+            pin_set = {w["id"] for w in pins}
+            members = list({w["id"]: w for w in pins}.values()) + [w for w in members if w["id"] not in pin_set]
         if t["id"] in theme_ids:  # 예전 주제(예: 성탄)는 그룹·이름을 새 정의로 바꾸고 작품을 합친다
             old_ids = {w["id"] for w in by_theme[t["id"]]}
             members = by_theme[t["id"]] + [w for w in members if w["id"] not in old_ids]
         if len(members) < 12:
             new_theme_counts[t["id"]] = len(members)
             continue
-        members = unified.interleave(sorted(members, key=unified.quality), key=lambda w: w.get("genre_code"))[:THEME_MAX]
+        npin = len(pins)
+        members = members[:npin] + unified.interleave(sorted(members[npin:], key=unified.quality), key=lambda w: w.get("genre_code"))[:THEME_MAX - npin]
         by_theme[t["id"]] = members
         meta = {"id": t["id"], "name": t["name"], "group": t["group"], "desc": t.get("desc", ""), "count": len(members), "mixed": 1}
         if t["id"] in theme_ids:
@@ -772,6 +780,10 @@ def main():
         items = by_theme.get(t["id"]) or []
         pool = [w for w in items[:400] if not w.get("object") or t["group"] in ("genre", "daily")]
         best = unified.pick_cover(pool or items[:400], focal, prefer_face=t["id"] in ("portrait",))
+        fixed = [ev_by_id[i] for i in ((tcfg_by_id.get(t["id"]) or {}).get("cover_ids") or []) if i in ev_by_id]
+        if fixed:
+            best = fixed[0]
+            t["cover_fixed"] = 1  # 사람이 고른 대표 이미지 — 화면 후처리(scripts/ui/postbuild.py)도 바꾸지 않는다
         if best:
             t["cover"], t["thumb"] = best["img"], unified.sharp_thumb(best)
             t["cover_id"] = best["id"]

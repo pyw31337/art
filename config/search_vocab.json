@@ -231,16 +231,27 @@
    "id": "seollal",
    "ko": [
     "설날",
-    "설",
     "세배",
     "떡국",
-    "연날리기"
+    "연날리기",
+    "세화",
+    "까치호랑이",
+    "까치와 호랑이",
+    "호작도",
+    "윷놀이",
+    "널뛰기",
+    "설빔",
+    "복조리"
    ],
    "en": [
     "lunar new year",
     "korean new year",
     "seollal",
-    "chinese new year"
+    "chinese new year",
+    "tiger and magpie",
+    "tiger, magpie",
+    "tiger, magpies",
+    "magpie and tiger"
    ]
   },
   {
@@ -248,15 +259,22 @@
    "ko": [
     "추석",
     "한가위",
-    "보름달",
     "송편",
-    "강강술래"
+    "강강술래",
+    "벼타작",
+    "타작",
+    "추수",
+    "풍년",
+    "보름달"
    ],
    "en": [
     "chuseok",
     "mid-autumn festival",
     "harvest moon",
-    "full moon festival"
+    "full moon festival",
+    "threshing",
+    "harvest",
+    "harvesters"
    ]
   },
   {
@@ -268,15 +286,33 @@
     "연등회",
     "부처",
     "불상",
+    "불화",
+    "탱화",
+    "괘불",
+    "보살",
+    "관음",
+    "관세음",
+    "여래",
+    "석가",
+    "아미타",
+    "미륵",
+    "반가사유",
     "사찰"
    ],
    "en": [
     "buddha",
+    "buddhas",
     "buddhist",
+    "bodhisattva",
+    "shakyamuni",
+    "amitabha",
+    "amida",
+    "avalokiteshvara",
+    "guanyin",
+    "kannon",
+    "maitreya",
     "lotus lantern",
-    "lantern festival",
-    "temple",
-    "bodhisattva"
+    "buddhist temple"
    ]
   },
   {
@@ -1580,6 +1616,19 @@
    "en": [
     "windmill",
     "windmills"
+   ]
+  },
+  {
+   "id": "fullmoon",
+   "ko": [
+    "보름달",
+    "만월",
+    "둥근 달"
+   ],
+   "en": [
+    "full moon",
+    "harvest moon",
+    "autumn moon"
    ]
   }
  ]
