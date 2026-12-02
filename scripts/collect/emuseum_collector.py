@@ -60,6 +60,8 @@ class Api:
         self.calls += 1
         last = None
         for i in range(3):
+            if self.deadline and time.time() > self.deadline:
+                break
             wait = 45
             if self.deadline:
                 wait = max(12, min(45, self.deadline - time.time()))

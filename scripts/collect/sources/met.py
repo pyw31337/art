@@ -27,7 +27,7 @@ PHASES = [
     ("photos", {"q": "*", "hasImages": "true", "isPublicDomain": "true", "departmentId": "19"}, 1500),
 ]
 TOPIC_PER_WORD = 40
-MAX_CONSECUTIVE_BLOCKS = 3   # 403 이 연속으로 이만큼 나오면 이번 실행은 접는다 (IP 차단 시 오래 매달리지 않게)
+MAX_CONSECUTIVE_FAILS = 3   # 연속 실패(403·타임아웃)가 이만큼이면 이번 실행은 접는다 (IP 차단·지연 시 오래 매달리지 않게)
 
 
 def vocab_words() -> list[str]:
@@ -96,7 +96,7 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 4, log=print,
     - 커서에 errors/attempts 를 남겨 호출부(open_access_collector)가 '부분 성공'으로 기록하게 한다.
     """
     out: list[dict] = []
-    stats = {"errors": 0, "attempts": 0, "blocked": 0, "blocked_in_row": 0}
+    stats = {"errors": 0, "attempts": 0, "blocked": 0, "fails_in_row": 0}
     deadline = (time.time() + max_seconds) if max_seconds else None
 
     def out_of_time() -> bool:
@@ -105,17 +105,17 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 4, log=print,
     def fetch(url: str):
         stats["attempts"] += 1
         try:
-            d = get_json(url, retries=3, timeout=30)
-            stats["blocked_in_row"] = 0
+            d = get_json(url, retries=2, timeout=25)
+            stats["fails_in_row"] = 0
             return d
         except Blocked as e:
             stats["errors"] += 1
             stats["blocked"] += 1
-            stats["blocked_in_row"] += 1
+            stats["fails_in_row"] += 1
             log(f"  ! met 403 차단: {str(e)[:90]}")
         except RuntimeError as e:
             stats["errors"] += 1
-            stats["blocked_in_row"] = 0
+            stats["fails_in_row"] += 1   # 타임아웃도 '연속 실패'로 센다 — 403 만 세면 느린 응답에서 단계를 다 쓴다
             log(f"  ! met 요청 실패: {str(e)[:90]}")
         return None
 
@@ -126,7 +126,7 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 4, log=print,
         return out, cursor
 
     def give_up() -> bool:
-        return stats["blocked_in_row"] >= MAX_CONSECUTIVE_BLOCKS
+        return stats["fails_in_row"] >= MAX_CONSECUTIVE_FAILS
 
     for name, q, cap in PHASES + [("topics", None, 10 ** 6)]:
         if len(out) >= budget:
