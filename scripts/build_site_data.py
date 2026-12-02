@@ -727,6 +727,7 @@ def main():
                                                  "japanese" if "asian" in (w.get("themes") or []) and re.search(r"ukiyo|hokusai|hiroshige|japan", (w.get("tags") or "") + w.get("title_en", ""), re.I) else ""]))
         w["genre_code"] = unified.genre_of(w)
         w["kw"] = unified.tag_item(w, matcher)
+        w["nsfw"] = unified.is_sensitive(w)
     theme_ids = {t["id"]: t for t in themes}
     new_theme_counts = {}
     for t in tcfg.get("themes", []):
@@ -845,6 +846,8 @@ def main():
     # 주제 목록 (검색어 → 개념 → 명화·사진·오브제 전부): lists/topic/<개념>.json — 화면 검색이 이 목록을 그대로 보여주고 액자로 재생한다
     by_kw = defaultdict(list)
     for w in everything:
+        if w.get("nsfw"):
+            continue  # 주제 목록은 액자로 바로 재생되므로 노출이 큰 작품은 뺀다 (검색 결과에는 남음)
         for c in w.get("kw") or []:
             by_kw[c].append(w)
     topic_index = []

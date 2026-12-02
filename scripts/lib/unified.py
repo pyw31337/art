@@ -83,17 +83,34 @@ DESC_SKIP = {"autumn", "light", "work", "spring", "table", "window", "child", "w
              "music", "sea", "river", "forest", "garden", "field", "mountain", "sun", "cloud", "wind", "night", "photography", "quiet", "sleep"}
 
 
+SENSITIVE = re.compile(r"\b(nudity|nude|nudes|naked|areola|nipples?|breasts?|genitalia|vulva|penis|pubic|erotic\w*)\b|누드|나체|나부", re.I)
+
+
+def is_sensitive(w: dict) -> bool:
+    """노출이 큰 작품 — 날씨·일상·명절처럼 액자에 자동으로 도는 테마·주제 목록에서는 뺀다(검색·작가·미술관 목록에는 그대로)."""
+    return bool(SENSITIVE.search(" ".join(filter(None, [w.get("title_en"), w.get("title"), " ".join(w.get("subj") or [])]))))
+
+
 def tag_item(w: dict, m: Matcher) -> list[str]:
     """작품/사진 하나 → 개념 id 목록."""
     title = " ".join(filter(None, [w.get("title"), w.get("title_en")]))
-    subj = list(w.get("subj") or [])
+    # 한 글자 한국어 태그(예: '배' — 배(船)/배(腹))는 뜻이 갈려서 쓰지 않는다
+    subj = [x for x in (w.get("subj") or []) if not re.fullmatch(r"[가-힣]", x or "")]
     en = " ".join(filter(None, [title, " ".join(subj), w.get("object_name") or ""]))
     ko = " ".join(filter(None, [w.get("title") if re.search(r"[가-힣]", w.get("title") or "") else "", " ".join(subj)]))
     found = set(m.match(en, ko, subj + list(w.get("topics_kw") or [])))
     desc = w.get("desc_en") or ""
     if desc and w.get("kind") == "photo":
         found |= {c for c in m.match(desc[:400], "") if c not in DESC_SKIP}
+    blob = " ".join([title, " ".join(subj), (w.get("desc_en") or "")[:400]])
+    for c, rx in NEGATIVE.items():
+        if c in found and rx.search(blob):
+            found.discard(c)
     return sorted(found)
+
+
+# 같은 낱말이 다른 뜻일 때 (예: 'Parasol' 버섯 = 큰갓버섯)
+NEGATIVE = {"umbrella": re.compile(r"mushroom|macrolepiota|fung|pilz|champignon|\bpine\b", re.I)}
 
 
 def genre_of(w: dict) -> str:
@@ -144,6 +161,8 @@ def theme_members(t: dict, items: list[dict]) -> list[dict]:
     out = []
     for w in items:
         g = w.get("genre_code")
+        if w.get("nsfw"):
+            continue
         if origin:
             if w.get("kind") == "photo" or not origin.search(w.get("origin") or ""):
                 continue
