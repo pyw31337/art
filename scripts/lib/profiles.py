@@ -179,7 +179,9 @@ def life_text(f: dict) -> str:
 
 def _sentences(text: str) -> list[str]:
     text = re.sub(r"\s+", " ", text or "")
-    return [s.strip() for s in re.split(r"(?<=[.다요])\s+(?=[^\s])", text) if len(s.strip()) > 12]
+    from lib import textfix
+    text = textfix.fix_text(text)
+    return [s.strip() for s in textfix.merge_fragments(re.split(r"(?<=[.다요])\s+(?=[^\s])", text)) if len(s.strip()) > 12]
 
 
 def lead(text: str, limit: int = 170, max_sent: int = 2) -> str:

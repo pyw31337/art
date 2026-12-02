@@ -96,6 +96,28 @@ if shards:
     sample = next(iter(d.values())) if isinstance(d, dict) and d else {}
     check(bool(sample.get("title") or sample.get("t")), "작품 샤드에 제목이 있음")
 
+# 6) 도슨트 문장 나누기: 이름 머리글자(P.)에서 자막이 끊기지 않아야 한다 ('이 작품은 릴리 P.' / '블리스 유산의…' 회귀 방지)
+split_bad = []
+for sh in shards:
+    for wid, w in load(sh).items():
+        for l in w.get("docent") or []:
+            if l.get("l") == "ko" and re.search(r"(?:^|\s)[A-Z]\.$", l.get("t", "")):
+                split_bad.append(f"{wid}: {l['t'][-30:]}")
+check(not split_bad, f"도슨트 문장이 이름 머리글자에서 끊기지 않음 ({len(split_bad)}건) {split_bad[:3] if split_bad else ''}")
+fixed_bad = [str(p.name) for p in shards if "미영 P. 블리스" in p.read_text(encoding="utf-8")]
+check(not fixed_bad, f"알려진 원문 오기('미영 P. 블리스')가 교정됨 {fixed_bad[:3] if fixed_bad else ''}")
+
+# 7) 홈·탐색이 쓰는 묶음: 시대 · 도슨트 하이라이트
+eras = V2 / "eras.json"
+if eras.exists():
+    ev = load(eras).get("eras") or []
+    check(len(ev) >= 4, f"시대 묶음 {len(ev)}개 (4개 이상)")
+    for e in ev:
+        check((V2 / "lists" / "era" / f"{e['id']}.json").exists(), f"시대 목록 lists/era/{e['id']}.json 존재")
+dl = V2 / "lists" / "special" / "docent.json"
+if dl.exists():
+    check(len(load(dl).get("items") or []) >= 10, "도슨트 하이라이트 10점 이상")
+
 print("\n".join(notes + fails))
 if fails:
     print(f"\n점검 실패 {len(fails)}건")
