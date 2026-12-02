@@ -420,6 +420,9 @@
     if (o.start) u.set("start", o.start);
     if (o.docent) u.set("docent", "1");
     if (o.mode) u.set("mode", o.mode);
+    if (o.music) u.set("music", o.music);
+    if (o.orient) u.set("orient", o.orient);
+    if (o.go) u.set("go", "1");
     return BASE + "frame.html" + (u.toString() ? "?" + u : "");
   }
   // 작품마다 정적 상세 페이지가 있다 (w/<작품ID>.html)
@@ -432,49 +435,70 @@
   }
 
   // ------------------------------------------------------------ 레이아웃
+  // 메뉴: 홈 · 미술관 · 작가 · 테마 · 시대 · 도슨트 · 내 액자 (모바일은 하단 탭바 5칸 + 가운데 액자 버튼)
   const NAV = [
-    ["home", "홈", "index.html", "home"],
-    ["museum", "미술관", "explore.html?tab=museum", "museum"],
-    ["theme", "주제", "explore.html?tab=theme", "theme"],
-    ["artist", "작가", "explore.html?tab=artist", "artist"],
-    ["settings", "내 액자", "settings.html", "settings"],
+    ["home", "홈", "index.html"],
+    ["museum", "미술관", "explore.html?tab=museum"],
+    ["artist", "작가", "explore.html?tab=artist"],
+    ["theme", "테마", "explore.html?tab=theme"],
+    ["era", "시대", "explore.html?tab=era"],
+    ["docent", "도슨트", "explore.html?tab=docent"],
+    ["settings", "내 액자", "settings.html"],
   ];
+  const TABBAR = [["home", "홈", "index.html", "home"], ["explore", "탐색", "explore.html?tab=museum", "search"], ["frame", "액자", null, null], ["mood", "무드", "index.html#moods", "music"], ["settings", "내 액자", "settings.html", "heart"]];
   function header(active, opts = {}) {
     const h = document.createElement("header");
     h.className = "la-header" + (opts.overlay ? " is-overlay" : "");
     h.innerHTML = `
-      <a class="la-logo" href="${BASE}index.html" aria-label="렛츠아트 홈"><b>Let's Art</b><span>렛츠아트</span></a>
+      <a class="la-logo" href="${BASE}index.html" aria-label="렛츠아트 홈">렛츠아트</a>
       <nav class="la-nav" aria-label="주요 메뉴">${NAV.map(([k, label, href]) => `<a href="${BASE}${href}" ${k === active ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
       <div class="spacer"></div>
       <form class="la-search" role="search" action="${BASE}explore.html">
+        <input type="hidden" name="tab" value="search">
         ${icon("search")}<label class="sr-only" for="la-q">작품·작가 검색</label>
-        <input id="la-q" name="q" type="search" placeholder="작품, 작가, 미술관 검색" value="${esc(qs("q") || "")}">
+        <input id="la-q" name="q" type="search" placeholder="작품, 작가, 미술관" value="${esc(qs("q") || "")}">
       </form>
-      <a class="icon-btn mobile-search" href="${BASE}explore.html?tab=search" aria-label="검색">${icon("search")}</a>
-      <a class="btn btn-primary btn-sm" href="${frameUrl({ list: opts.list })}">${icon("frame")}<span>액자 시작</span></a>`;
+      <a class="m-search" href="${BASE}explore.html?tab=search" aria-label="검색">${icon("search")}</a>
+      <a class="fbtn" href="${frameUrl({ list: opts.list })}"><i class="tri" aria-hidden="true"></i>액자모드</a>`;
     document.body.prepend(h);
     h.querySelector("#la-q").addEventListener("focus", warmSearch, { once: true }); // 검색창을 누르면 인덱스를 미리 받기
-    if (!matchMedia("(max-width: 820px)").matches) h.querySelector(".mobile-search").remove();
-    if (opts.overlay) {
-      const onScroll = () => h.classList.toggle("is-scrolled", scrollY > 40);
-      addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    }
+    const onScroll = () => h.classList.toggle("is-scrolled", scrollY > (opts.overlay ? 60 : 4));
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
     const tb = document.createElement("nav");
     tb.className = "la-tabbar";
     tb.setAttribute("aria-label", "하단 메뉴");
-    tb.innerHTML =
-      NAV.map(([k, label, href, ic]) => `<a href="${BASE}${href}" ${k === active ? 'aria-current="page"' : ""}>${icon(ic)}<span>${label}</span></a>`).join("") +
-      `<a class="frame-tab" href="${frameUrl({ list: opts.list })}">${icon("frame")}<span>액자</span></a>`;
+    const tabActive = active === "home" || active === "settings" ? active : active ? "explore" : "";
+    tb.innerHTML = TABBAR.map(([k, label, href, ic]) => k === "frame"
+      ? `<a class="frame-tab" href="${frameUrl({ list: opts.list })}" aria-label="액자모드 시작"><i class="fr"><i class="tri"></i></i><span>액자</span></a>`
+      : `<a href="${BASE}${href}" ${k === tabActive ? 'aria-current="page"' : ""}>${icon(ic)}<span>${label}</span></a>`).join("");
     document.body.appendChild(tb);
     return h;
   }
 
+  // 렛츠 패밀리: 렛츠허브(관제 대시보드)가 이 사이트의 data/observability/latest.json 을 읽어 상태를 표시한다
+  const FAMILY = {
+    hub: "https://pyw31337.github.io/lets/",
+    showcase: "https://pyw31337.github.io/all/",
+    people: "https://pyw31337.github.io/people/",
+  };
   async function footer() {
     const f = document.createElement("footer");
     f.className = "la-footer";
-    f.innerHTML = '<div class="wrap"><p>이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 루브르·우피치·프라도 각 미술관 공식 오픈 아카이브. 작품별 출처와 이용조건은 상세 화면에 표시합니다.</p><p style="margin-top:8px;">© Let\'s Art · 렛츠 패밀리 에코시스템</p></div>';
+    f.innerHTML = `<div class="wrap">
+      <div class="ft">
+        <div><div class="logo">렛츠아트</div><p>세계 미술관의 공개 소장품을 거실 액자로.<br>음성 도슨트와 포커스 스크립트로 한 점씩 깊게 봅니다.</p><p class="stats" id="ftStats"></p></div>
+        <div><h5>둘러보기</h5><ul><li><a href="${BASE}explore.html?tab=museum">미술관</a></li><li><a href="${BASE}explore.html?tab=artist">작가</a></li><li><a href="${BASE}explore.html?tab=theme">테마</a></li><li><a href="${BASE}explore.html?tab=era">시대</a></li><li><a href="${BASE}explore.html?tab=docent">도슨트</a></li></ul></div>
+        <div><h5>액자</h5><ul><li><a href="${frameUrl()}">액자모드 시작</a></li><li><a href="${BASE}settings.html">내 액자 · 음악</a></li><li><a href="${frameUrl({ list: "special:favorites" })}">즐겨찾기 재생</a></li></ul></div>
+        <div><h5>렛츠 패밀리</h5><ul><li><a href="${FAMILY.hub}" rel="noopener">렛츠허브 · 운영 관제</a></li><li><a href="${FAMILY.showcase}" rel="noopener">전체 서비스</a></li><li><a href="${FAMILY.people}" rel="noopener">렛츠피플 · 인물</a></li><li><a href="${BASE}admin/" data-admin-link>관리자</a></li></ul></div>
+      </div>
+      <div class="legal"><span>이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.</span><span>© 렛츠아트 · Let's Art</span></div>
+    </div>`;
     document.body.appendChild(f);
+    stats().then((st) => {
+      const el = f.querySelector("#ftStats");
+      if (el && st) el.innerHTML = `<span>작품 <b>${fmt(st.works)}</b></span><span>사진 <b>${fmt(st.photos)}</b></span><span>미술관 <b>${fmt(st.museums)}</b></span><span>작가 <b>${fmt(st.artists)}</b></span>`;
+    }).catch(() => {});
   }
 
   function registerSW() {
