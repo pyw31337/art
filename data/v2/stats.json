@@ -1,25 +1,25 @@
 {
-  "built_at": "2026-12-02T22:47:33+00:00",
+  "built_at": "2026-12-02T22:51:07+00:00",
   "works": 59624,
-  "photos": 25812,
+  "photos": 25979,
   "photos_by_source": {
-    "commons": 18753,
+    "commons": 18920,
     "nasa": 2137,
     "unsplash": 4606,
     "nps": 316
   },
   "photos_by_tier": {
-    "0": 8480,
+    "0": 8510,
     "1": 2359,
-    "2": 14140,
-    "3": 833
+    "2": 14272,
+    "3": 838
   },
   "with_korean_docent": 1429,
   "with_wikipedia": 1011,
-  "with_voice_audio": 27,
+  "with_voice_audio": 30,
   "with_videos": 14709,
-  "images_on_r2": 11001,
-  "images_on_r2_original": 9001,
+  "images_on_r2": 11240,
+  "images_on_r2_original": 8840,
   "museums": 134,
   "artists": 4292,
   "themes": 76,
@@ -30,8 +30,8 @@
     "object": 5880,
     "sculpture": 1166,
     "photo_art": 3605,
-    "photo": 25553,
-    "contemporary": 259
+    "photo": 25711,
+    "contemporary": 268
   },
   "museums_50plus": 92,
   "topics": 119,
@@ -63,17 +63,17 @@
   "excluded_unverified": false,
   "last_collect": {
     "node": "home-imac",
-    "started_at": "2026-12-02T17:25:50+00:00",
+    "started_at": "2026-12-02T20:47:03+00:00",
     "sources": {
       "aic": {
         "status": "success",
         "new": 100,
-        "seconds": 4.2
+        "seconds": 6.0
       },
       "cma": {
         "status": "success",
         "new": 100,
-        "seconds": 4.6
+        "seconds": 3.9
       },
       "met": {
         "status": "failed",
@@ -81,8 +81,8 @@
         "error": "GET 실패: https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=%2A&hasImages=true&isPublicDomain=true&medium=Painti (HTTP Error 403: Forbidden)"
       }
     },
-    "finished_at": "2026-12-02T17:27:04+00:00",
+    "finished_at": "2026-12-02T20:48:10+00:00",
     "total_new": 200,
-    "catalog_total": 50383
+    "catalog_total": 51526
   }
 }
