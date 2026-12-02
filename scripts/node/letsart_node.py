@@ -285,6 +285,33 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
                 print(f"  … {stats['processed']}/{len(batch)} (R2 {stats['uploaded']})")
     catalog.append_jsonl(ledger, rows)
     catalog.append_jsonl(vault_ledger, rows)
+
+    # R2 여유가 없을 때 '외장하드에만' 기록된 미술관 CDN 기관 작품: 여유가 생기면 썸네일만 채워 올린다 (원화는 미술관 주소)
+    if cdn_sources and not ephemeral and allowance is not None and allowance > 0:
+        fill, done_now = [], catalog.load_media()
+        for wid, rec in done_now.items():
+            if rec.get("r2") or rec.get("thumb_r2") or wid not in cat or not on_cdn(wid):
+                continue
+            tsha = rec.get("thumb_sha256")
+            if not tsha or not vault.has(tsha, "thumbs"):
+                continue
+            if stats["uploaded"] >= max_up or allowance <= int(rec.get("thumb_bytes") or 0):
+                break
+            try:
+                ops = int(r2.put(f"{prefix}{tsha}.webp", vault.blob(tsha, "thumbs").read_bytes(), "image/webp"))
+            except Exception as e:  # noqa: BLE001
+                print(f"  ! R2 썸네일 채우기 실패 {wid}: {e}", file=sys.stderr)
+                continue
+            allowance -= int(rec.get("thumb_bytes") or 0)
+            stats["uploaded"] += 1
+            fill.append({**{k: rec.get(k) for k in ("id", "sha256", "bytes", "w", "h", "thumb_sha256", "thumb_bytes")},
+                         "r2": False, "thumb_r2": True, "cdn": True, "uploads": ops, "backfill": True,
+                         "node": node, "at": catalog.now_iso()})
+        if fill:
+            catalog.append_jsonl(ledger, fill)
+            catalog.append_jsonl(vault_ledger, fill)
+            stats["thumb_backfill"] = len(fill)
+            print(f"[materialize] 예전에 외장하드에만 둔 미술관 작품 썸네일 {len(fill)}점을 R2 에 채웠습니다")
     print(f"[materialize] 완료 {stats}")
     return stats
 
