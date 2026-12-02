@@ -229,8 +229,8 @@ def main():
         print("  ! 위키데이터 조회 중단:", e, file=sys.stderr)
 
     # 한국어 제목 작품 & 작가 목록은 빌드 결과(data/v2)에서 가져온다
-    search = catalog.load_json(ROOT / "data/v2/search.json", {"rows": []}) or {"rows": []}
-    titled = [(r[0], r[1], r[3]) for r in search["rows"] if re.search(r"[가-힣]", r[1] or "") and not r[0].startswith(("met_", "aic_", "cma_"))]
+    from lib.search_index import load_rows  # 검색 인덱스(명화) → [id, title, title_en, artist, …]
+    titled = [(r[0], r[1], r[3]) for r in load_rows(ROOT, ("paintings",)) if re.search(r"[가-힣]", r[1] or "") and not r[0].startswith(("met_", "aic_", "cma_"))]
     facets = catalog.load_json(ROOT / "data/v2/facets.json", {"artists": []}) or {"artists": []}
     alist = [(x["id"], x["name"], x.get("name_en") or (x["name"] if not re.search(r"[가-힣]", x["name"]) else "")) for x in facets["artists"]]
     try:

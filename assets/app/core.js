@@ -89,7 +89,9 @@
   // ------------------------------------------------------------ 개인 설정 (localStorage, 파일로 내보내기/가져오기)
   // 구조: { version, playlists:[{id,name,sources:[ref…],shuffle}], favorites:[{i,t,a,y,th,im,m}], music:{…} }
   // 액자 화면 설정(보기 방식·간격 등)은 store "frame" 에 따로 있고 내보내기 파일에 함께 담긴다.
-    const BUILTIN_MUSIC = [
+    // 배경음악 카드 커버: 저장소에 없는 assets/featured 대신 R2 에 있는 대표작 썸네일 (예전 경로는 404)
+  const R2_FEATURED = "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/";
+  const BUILTIN_MUSIC = [
     {
       id: "gymnopedie",
       title: "에릭 사티 · 짐노페디 1번 (Gymnopédie No.1)",
@@ -97,7 +99,7 @@
       period: "근대 프랑스 아방가르드",
       story: "고대 스파르타의 나체 제전 짐노페디아에서 영감을 얻어 작곡된 신비롭고 고요한 피아노 명곡. 장식적 기교를 배제하고 담담하고 투명한 선율로 명화의 여백과 내면을 깊이 있게 음미하게 해줍니다.",
       src: "assets/audio/bgm_gymnopedie.mp3",
-      cover: "assets/featured/thumbs/art_starry_night.webp",
+      cover: R2_FEATURED + "art_starry_night.webp",
       mediaType: "lp"
     },
     {
@@ -107,7 +109,7 @@
       period: "프랑스 인상주의 음악",
       story: "폴 베를렌의 시 '달빛'에서 영감을 받아 작곡된 베르가마스크 모음곡 3악장. 물결 위에 부서지는 은빛 달빛처럼 영롱한 인상주의 화풍과 완벽한 공명을 이루는 불후의 피아노 서정시입니다.",
       src: "assets/audio/bgm_clair_de_lune.mp3",
-      cover: "assets/featured/thumbs/art_mona_lisa.webp",
+      cover: R2_FEATURED + "art_mona_lisa.webp",
       mediaType: "cd"
     },
     {
@@ -117,7 +119,7 @@
       period: "바로크 시대",
       story: "관현악 모음곡 3번 D장조 BWV 1068의 2악장 아리아. 바이올리니스트 아우구스트 빌헬미가 가장 낮은 G선 하나만으로 연주하도록 편곡하여 장엄하면서도 애절한 영혼의 울림을 전합니다.",
       src: "assets/audio/bgm_bach_air.mp3",
-      cover: "assets/featured/thumbs/paint_sargent_001.webp",
+      cover: R2_FEATURED + "paint_sargent_001.webp",
       mediaType: "lp"
     },
     {
@@ -127,7 +129,7 @@
       period: "낭만주의 음악",
       story: "피아노의 시인 쇼팽이 20세 무렵 작곡한 가장 사랑받는 야상곡. 밤의 우아함과 낭만적 서정, 부드럽게 흐르는 멜로디가 갤러리 감상의 몰입도를 극대화합니다.",
       src: "assets/audio/bgm_chopin_nocturne.mp3",
-      cover: "assets/featured/thumbs/art_klimt_the_kiss.webp",
+      cover: R2_FEATURED + "art_klimt_the_kiss.webp",
       mediaType: "cd"
     },
     {
@@ -137,7 +139,7 @@
       period: "쿨 재즈 / 보사노바",
       story: "라틴의 따뜻한 보사노바 리듬과 서정적인 알토 색소폰 멜로디가 어우러져 현대 미술과 갤러리 라운지의 여유로운 분위기를 자아내는 감각적인 곡입니다.",
       src: "assets/audio/bgm_bossa_antigua.mp3",
-      cover: "assets/featured/thumbs/art_picasso_demoiselles.webp",
+      cover: R2_FEATURED + "art_picasso_demoiselles.webp",
       mediaType: "lp"
     },
     {
@@ -147,7 +149,7 @@
       period: "모던 앰비언트 / 칠아웃",
       story: "미술관의 깊은 공간감과 고요한 발걸음을 연상시키는 절제된 어쿠스틱 사운드로, 온전히 작품의 조형적 디테일에 집중할 수 있도록 돕습니다.",
       src: "assets/audio/bgm_backbay_lounge.mp3",
-      cover: "assets/featured/thumbs/sculpt_rodin_thinker.webp",
+      cover: R2_FEATURED + "sculpt_rodin_thinker.webp",
       mediaType: "cd"
     },
   ];
@@ -242,6 +244,39 @@
     const shard = await get(`works/${String(n).padStart(3, "0")}.json`);
     return shard[id] || null;
   }
+  const OFFLINE_MAX = 120;
+  /** 오프라인 저장용: 작품들의 상세 데이터 파일(샤드) 주소 */
+  async function workDataUrls(ids) {
+    const m = await manifest();
+    const set = new Set(ids.map((id) => `${BASE}data/v2/works/${String(crc32(id) % (m.shards || 128)).padStart(3, "0")}.json?v=${m.build}`));
+    return [...set];
+  }
+  /** 재생목록을 이 기기에 저장 (서비스 워커가 있는 https 에서만). onProgress({done,total,failed}) */
+  async function saveOffline(ref, items, onProgress) {
+    const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
+    const sw = reg && (reg.active || reg.waiting || reg.installing);
+    if (!sw) throw new Error("이 브라우저(또는 주소)에서는 오프라인 저장을 쓸 수 없어요.");
+    // 다른 사이트 이미지는 브라우저가 실제보다 크게 계산해(작품당 수 MB) 저장 공간 한도에 빨리 닿는다 → 120점, 큰 이미지만
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    const m = await manifest();
+    const pick = items.slice(0, OFFLINE_MAX);
+    const [type, id] = String(ref).split(":");
+    const data = [`${BASE}data/v2/facets.json?v=${m.build}`];
+    if (type !== "my" && !(type === "special" && id === "favorites")) data.push(`${BASE}data/v2/lists/${type}/${id}.json?v=${m.build}`);
+    const urls = [...data, ...(await workDataUrls(pick.map((x) => x.i))), ...pick.map((x) => x.im).filter(Boolean)];
+    const key = ref + ":" + Date.now();
+    return new Promise((resolve) => {
+      const onMsg = (ev) => {
+        const d = ev.data || {};
+        if (d.type !== "offline-progress" || d.key !== key) return;
+        onProgress && onProgress(d);
+        if (d.done >= d.total) { navigator.serviceWorker.removeEventListener("message", onMsg); store.set("offline", { ref, count: pick.length, at: Date.now() }); resolve(d); }
+      };
+      navigator.serviceWorker.addEventListener("message", onMsg);
+      sw.postMessage({ type: "offline-save", key, urls });
+    });
+  }
+
   // ------------------------------------------------------------ 검색 (다국어/별칭/공백 무관 정규화)
   const SEARCH_ALIASES = {
     "다빈치": ["da vinci", "leonardo", "레오나르도", "다빈치"],
@@ -306,7 +341,46 @@
     "matisse": ["matisse", "마티스"]
   };
 
-  async function search(q, limit = 120) {
+  // 검색 인덱스 v2 (data/v2/search/<paintings|photos>.json) → 검색용 행으로 한 번만 풀어 둔다.
+  // 새 인덱스가 아직 없는 빌드(예전 데이터)에서는 search.json 하나를 그대로 쓴다.
+  const searchCache = new Map();
+  function unpackSearch(idx) {
+    if (!idx || idx.v !== 2) {
+      return (idx && idx.rows ? idx.rows : []).map((r) => ({
+        hay: (r[1] + " " + r[2] + " " + r[3] + " " + r[4] + " " + r[6]).toLowerCase(),
+        hayClean: (r[1] + r[2] + r[3] + r[4] + r[6]).toLowerCase().replace(/\s+/g, ""),
+        hit: { i: r[0], t: r[1], a: r[3], th: r[5], m: r[6] },
+      }));
+    }
+    return idx.rows.map((r) => {
+      const [a, aEn] = idx.artists[r[3]] || ["", ""];
+      const m = idx.museums[r[4]] || "";
+      let rest = r[6] || "";
+      if (rest.includes("*")) { const seg = rest.split("/"); rest = rest.replace("*", seg[seg.length - 2] || ""); }
+      const text = [r[1], r[2], a, aEn, m];
+      return {
+        hay: text.join(" ").toLowerCase(),
+        hayClean: text.join("").toLowerCase().replace(/\s+/g, ""),
+        hit: { i: r[0], t: r[1], a, th: (idx.prefixes[r[5]] || "") + rest, m },
+      };
+    });
+  }
+  function searchIndex(part) {
+    if (!searchCache.has(part)) {
+      const p = get(`search/${part}.json`).then(unpackSearch).catch((e) => {
+        if (part !== "paintings") throw e;
+        return get("search.json").then(unpackSearch); // 예전 빌드 호환
+      });
+      searchCache.set(part, p);
+      p.catch(() => searchCache.delete(part));
+    }
+    return searchCache.get(part);
+  }
+  /** 검색창에 들어가면 미리 받아 두기 (첫 검색 지연 줄이기) */
+  function warmSearch() { searchIndex("paintings").catch(() => {}); }
+
+  /** opts.photos: 풍경 사진까지 찾기 (사진 인덱스는 이때만 받는다) */
+  async function search(q, limit = 120, opts = {}) {
     const rawQ = (q || "").trim().toLowerCase();
     if (!rawQ) return [];
     const qClean = rawQ.replace(/\s+/g, "");
@@ -324,25 +398,18 @@
     }
     const queryList = [...queries].filter(Boolean);
 
-    const idx = await get("search.json");
     const out = [];
-    for (const r of idx.rows) {
-      const hay = (r[1] + " " + r[2] + " " + r[3] + " " + r[4] + " " + r[6]).toLowerCase();
-      const hayClean = (r[1] + r[2] + r[3] + r[4] + r[6]).toLowerCase().replace(/\s+/g, "");
-
-      let matched = false;
-      for (const qItem of queryList) {
-        if (hay.includes(qItem) || hayClean.includes(qItem)) {
-          matched = true;
-          break;
+    const scan = (rows) => {
+      for (const r of rows) {
+        if (out.length >= limit) return;
+        for (const qItem of queryList) {
+          if (r.hay.includes(qItem) || r.hayClean.includes(qItem)) { out.push(r.hit); break; }
         }
       }
-
-      if (matched) {
-        out.push({ i: r[0], t: r[1], a: r[3], th: r[5], m: r[6] });
-        if (out.length >= limit) break;
-      }
-    }
+    };
+    scan(await searchIndex("paintings"));
+    // 풍경 사진은 따로 요청할 때만 (사진 인덱스가 명화의 2배 이상 크다)
+    if (opts.photos && out.length < limit) scan(await searchIndex("photos").catch(() => []));
     return out;
   }
 
@@ -386,6 +453,7 @@
       <a class="icon-btn mobile-search" href="${BASE}explore.html?tab=search" aria-label="검색">${icon("search")}</a>
       <a class="btn btn-primary btn-sm" href="${frameUrl({ list: opts.list })}">${icon("frame")}<span>액자 시작</span></a>`;
     document.body.prepend(h);
+    h.querySelector("#la-q").addEventListener("focus", warmSearch, { once: true }); // 검색창을 누르면 인덱스를 미리 받기
     if (!matchMedia("(max-width: 820px)").matches) h.querySelector(".mobile-search").remove();
     if (opts.overlay) {
       const onScroll = () => h.classList.toggle("is-scrolled", scrollY > 40);
@@ -451,6 +519,6 @@
     } catch (e) { /* 배경 없이도 동작 */ }
   }
 
-  window.LA = { BASE, heroBackdrop, focus, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
+  window.LA = { BASE, heroBackdrop, focus, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC };
 })();

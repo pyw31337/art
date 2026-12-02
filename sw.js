@@ -2,7 +2,10 @@
 // - 앱 셸: 사전 캐시 (네트워크 우선, 실패 시 캐시)
 // - data/v2: 빌드 해시(?v=)가 주소에 들어가므로 캐시 우선
 // - 작품 이미지(R2·미술관 CDN): 캐시 우선 + 최대 400장 유지 → 오프라인 액자 재생
-const VERSION = "letsart-v2-8";
+// - '오프라인 저장'(액자 설정)으로 받은 재생목록: 별도 캐시(la-offline), 앱을 업데이트해도 지우지 않음
+//   → 미술관 서버나 우리 서버가 멈춰도 저장한 목록은 계속 보여준다 (Electric Objects 서버 종료 사례의 교훈)
+const VERSION = "letsart-v2-9";
+const OFFLINE = "la-offline";
 const SHELL = `${VERSION}-shell`;
 const DATA = `${VERSION}-data`;
 const IMAGES = `${VERSION}-img`;
@@ -34,7 +37,7 @@ self.addEventListener("fetch", (e) => {
 
   if (IMAGE_HOSTS.some((h) => url.hostname.endsWith(h)) && req.destination === "image") {
     e.respondWith(caches.open(IMAGES).then(async (c) => {
-      const hit = await c.match(req);
+      const hit = (await c.match(req)) || (await caches.open(OFFLINE).then((o) => o.match(req.url)));
       if (hit) return hit;
       const res = await fetch(req);
       if (res && (res.ok || res.type === "opaque")) { c.put(req, res.clone()); trim(IMAGES, 400); }
@@ -48,9 +51,16 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(caches.open(DATA).then(async (c) => {
       const hit = await c.match(req);
       if (hit) return hit;
-      const res = await fetch(req);
-      if (res.ok) { c.put(req, res.clone()); trim(DATA, 300); }
-      return res;
+      try {
+        const res = await fetch(req);
+        if (res.ok) { c.put(req, res.clone()); trim(DATA, 300); }
+        return res;
+      } catch (err) {
+        // 오프라인: 빌드 번호(?v=)가 달라도 저장해 둔 같은 파일로
+        const off = await caches.open(OFFLINE).then((o) => o.match(url.pathname, { ignoreSearch: true }));
+        if (off) return off;
+        throw err;
+      }
     }));
     return;
   }
@@ -59,4 +69,40 @@ self.addEventListener("fetch", (e) => {
     if (res.ok && (req.mode === "navigate" || url.pathname.includes("/assets/"))) caches.open(SHELL).then((c) => c.put(req, res.clone()));
     return res;
   }).catch(() => caches.match(req, { ignoreSearch: req.mode === "navigate" }).then((r) => r || caches.match(BASE + "index.html"))));
+});
+
+// ------------------------------------------------------------ 재생목록 오프라인 저장
+// 페이지 → { type: "offline-save", key, urls: [이미지·데이터 주소…] } / { type: "offline-clear" } / { type: "offline-status" }
+// 진행 상황은 { type: "offline-progress", key, done, total, failed } 로 돌려준다.
+self.addEventListener("message", (e) => {
+  const msg = e.data || {};
+  const reply = (m) => { if (e.source) e.source.postMessage(m); };
+  if (msg.type === "offline-save" && Array.isArray(msg.urls)) {
+    e.waitUntil((async () => {
+      const c = await caches.open(OFFLINE);
+      let done = 0, failed = 0;
+      const urls = msg.urls.slice(0, 600);
+      const queue = urls.slice();
+      const worker = async () => {
+        while (queue.length) {
+          const u = queue.shift();
+          try {
+            if (!(await c.match(u, { ignoreSearch: u.includes("/data/v2/") }))) {
+              const same = new URL(u, self.location).origin === self.location.origin;
+              const res = await fetch(u, same ? {} : { mode: "no-cors", referrerPolicy: "no-referrer" });
+              if (res && (res.ok || res.type === "opaque")) await c.put(same ? new URL(u, self.location).pathname : u, res);
+              else failed++;
+            }
+          } catch (err) { failed++; }
+          done++;
+          if (done % 5 === 0 || done === urls.length) reply({ type: "offline-progress", key: msg.key, done, total: urls.length, failed });
+        }
+      };
+      await Promise.all([worker(), worker(), worker(), worker()]);
+    })());
+  } else if (msg.type === "offline-clear") {
+    e.waitUntil(caches.delete(OFFLINE).then(() => reply({ type: "offline-cleared" })));
+  } else if (msg.type === "offline-status") {
+    e.waitUntil(caches.open(OFFLINE).then((c) => c.keys()).then((k) => reply({ type: "offline-status", count: k.length })));
+  }
 });

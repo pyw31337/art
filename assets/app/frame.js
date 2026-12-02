@@ -38,6 +38,7 @@
       ref = "special:highlights";
       list = await LA.list(ref);
     }
+    list = lighten(list);
     listRef = ref;
     store.set("lastList", ref);
     order = list.items.map((_, i) => i);
@@ -53,6 +54,13 @@
     u.searchParams.set("list", ref);
     u.searchParams.delete("start");
     history.replaceState(null, "", u);
+  }
+  // 데이터 절약 모드·느린 회선(2G/3G)에서는 메트 원본(1~4MB) 대신 웹용 크기를 받는다
+  function lighten(l) {
+    const c = navigator.connection || {};
+    if (!(c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || ""))) return l;
+    return Object.assign({}, l, { items: l.items.map((x) => (x.im && x.im.includes("images.metmuseum.org/") && x.im.includes("/original/")
+      ? Object.assign({}, x, { im: x.im.replace("/original/", "/web-large/") }) : x)) });
   }
   function shuffle(a) {
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -450,6 +458,23 @@
       : LA.Docent.hasVoice("ko") ? "기기의 한국어 음성으로 읽어 드립니다." : "한국어 음성이 설치되어 있지 않으면 자막만 표시됩니다.";
   }, 800);
 
+  // ------------------------------------------------------------ 오프라인 저장
+  $("#btnOffline").addEventListener("click", async () => {
+    const note = $("#offlineNote"), btn = $("#btnOffline");
+    btn.disabled = true;
+    try {
+      note.textContent = "저장 준비 중…";
+      const r = await LA.saveOffline(listRef, order.map((k) => list.items[k]), (p) => { note.textContent = `저장 중 ${p.done} / ${p.total}`; });
+      note.textContent = `저장 완료 · ${list.title} (${Math.min(LA.OFFLINE_MAX, list.items.length)}점)` + (r.failed ? ` · ${r.failed}개는 받지 못했어요 (저장 공간·서버 상태)` : "");
+    } catch (e) {
+      note.textContent = e.message || "저장하지 못했어요.";
+    } finally { btn.disabled = false; }
+  });
+  (function () {
+    const o = store.get("offline");
+    if (o && o.ref) $("#offlineNote").textContent = `마지막 저장: ${o.ref.startsWith("my:") ? "내 재생목록" : o.ref} · ${o.count}점 · ${new Date(o.at).toLocaleDateString("ko-KR")}`;
+  })();
+
   // ------------------------------------------------------------ 시작
   function begin() {
     S.docent = $("#gateDocent").checked;
@@ -466,6 +491,7 @@
   $("#gateStart").addEventListener("click", begin);
 
   (async function init() {
+    LA.registerSW(); // 액자 주소로 바로 들어와도 오프라인 캐시가 동작하게
     $("#gateDocent").checked = S.docent;
     applySettings();
     $("#btnPlay").innerHTML = icon("pause");
