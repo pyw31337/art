@@ -193,6 +193,40 @@ MEDIUM_KO = [
 ]
 
 
+
+def generate_ko_title(title: str) -> str:
+    """공식 한글명이 없을 때 간단한 규칙으로 한글 제목을 만든다. 원제는 별도로 병기된다."""
+    if not title:
+        return ""
+    t = title.strip()
+    # 자주 나오는 패턴
+    rules = [
+        (r"(?i)\bthe starry night\b", "별이 빛나는 밤"),
+        (r"(?i)\bsunflowers?\b", "해바라기"),
+        (r"(?i)\bwater lilies\b", "수련"),
+        (r"(?i)\bthe scream\b", "절규"),
+        (r"(?i)\bimpression, sunrise\b", "인상, 해돋이"),
+        (r"(?i)\bself[- ]portrait\b", "자화상"),
+        (r"(?i)\bportrait of\b", "초상"),
+        (r"(?i)\blandscape\b", "풍경"),
+        (r"(?i)\bstill life\b", "정물"),
+        (r"(?i)\bnude\b", "누드"),
+        (r"(?i)\bflowers?\b", "꽃"),
+        (r"(?i)\bsea\b|\bseascape\b", "바다"),
+        (r"(?i)\bmountain\b", "산"),
+        (r"(?i)\briver\b", "강"),
+        (r"(?i)\bcity\b", "도시"),
+        (r"(?i)\bstreet\b", "거리"),
+    ]
+    for pat, ko in rules:
+        if re.search(pat, t):
+            return ko
+    # 너무 긴 영어 제목은 그대로 두지 않고 짧게
+    if len(t) > 60:
+        return t[:40].rsplit(" ", 1)[0] + "…"
+    return ""  # 생성 실패 시 원제 유지
+
+
 def medium_ko(m: str) -> str:
     if not m:
         return ""
@@ -588,6 +622,13 @@ def main():
             if not w.get("title_en"):
                 w["title_en"] = w["title"]
             w["title"] = kor
+        # 빈 한글 제목 채우기: 공식·사전에 없으면 간단한 규칙으로 생성 (원제는 항상 병기)
+        if not re.search(r"[가-힣]", w.get("title") or ""):
+            gen = generate_ko_title(w.get("title_en") or w.get("title") or "")
+            if gen:
+                if not w.get("title_en"):
+                    w["title_en"] = w["title"]
+                w["title"] = gen
         # 소장처 후보 (위키데이터 P195): 영어 원제 또는 한국어 제목으로
         w["_col"] = ko_cols.get((w.get("artist_id") or "", title_key(en_title))) or ko_cols.get((w.get("artist_id") or "", ko_key(w["title"])))
         wa = wiki_artists.get(w["artist_id"] or "") or {}

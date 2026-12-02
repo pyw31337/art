@@ -1,83 +1,75 @@
 {
-  "built_at": "2026-12-02T07:48:41+00:00",
-  "works": 54007,
-  "photos": 22619,
+  "built_at": "2026-12-02T08:59:55+00:00",
+  "works": 57207,
+  "photos": 23441,
   "photos_by_source": {
     "commons": 16460,
     "nasa": 2059,
-    "unsplash": 3784,
+    "unsplash": 4606,
     "nps": 316
   },
   "photos_by_tier": {
-    "0": 7277,
+    "0": 8099,
     "1": 2281,
     "2": 12339,
     "3": 722
   },
   "with_korean_docent": 581,
   "with_wikipedia": 694,
-  "with_voice_audio": 18,
-  "with_videos": 14776,
+  "with_voice_audio": 21,
+  "with_videos": 14778,
   "images_on_r2": 0,
-  "museums": 86,
-  "artists": 4007,
+  "museums": 96,
+  "artists": 4196,
   "themes": 76,
   "by_genre": {
-    "modern": 10338,
-    "print": 1937,
-    "painting": 32662,
-    "object": 4810,
-    "sculpture": 1043,
-    "photo_art": 3217,
-    "photo": 22559,
+    "modern": 10966,
+    "print": 2465,
+    "painting": 33946,
+    "object": 5084,
+    "sculpture": 1154,
+    "photo_art": 3592,
+    "photo": 23381,
     "contemporary": 60
   },
-  "museums_50plus": 80,
-  "topics": 118,
+  "museums_50plus": 89,
+  "topics": 119,
   "by_source": {
     "eco": 7865,
     "curated": 34,
-    "cma": 4182,
-    "aic": 1728,
+    "cma": 4282,
+    "aic": 1828,
     "met": 10488,
     "wd": 24288,
-    "nga": 5422
+    "nga": 5422,
+    "eu": 1500,
+    "si": 1500
   },
   "by_rights": {
     "unverified": 7865,
     "curated": 34,
-    "cc0": 20092,
-    "pd": 25636,
-    "open": 380
+    "cc0": 22108,
+    "pd": 25994,
+    "open": 1206
   },
   "highlights": 709,
   "highlights_unverified": 409,
-  "objects": 5853,
-  "major_museums": 80,
+  "objects": 6238,
+  "major_museums": 89,
   "palettes": 7632,
   "excluded_unverified": false,
   "last_collect": {
-    "node": "home-imac",
-    "started_at": "2026-12-02T03:46:01+00:00",
+    "node": "ci",
+    "started_at": "2026-12-02T08:14:52+00:00",
     "sources": {
-      "aic": {
+      "si": {
         "status": "success",
-        "new": 100,
-        "seconds": 8.2
-      },
-      "cma": {
-        "status": "success",
-        "new": 100,
-        "seconds": 5.5
-      },
-      "met": {
-        "status": "success",
-        "new": 0,
-        "seconds": 308.3
+        "new": 1500,
+        "seconds": 33.7
       }
     },
-    "finished_at": "2026-12-02T03:51:23+00:00",
-    "total_new": 200,
-    "catalog_total": 8485
+    "finished_at": "2026-12-02T08:15:26+00:00",
+    "total_new": 1500,
+    "catalog_total": 49108
   }
 }
