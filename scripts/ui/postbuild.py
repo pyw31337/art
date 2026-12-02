@@ -101,7 +101,19 @@ def acceptable(x: dict, local: dict, want_face=False) -> bool:
     return True
 
 
-def pick(items, used: set, local: dict, want_face=False, scan=400, keep: dict | None = None):
+def pick(items, used: set, local: dict, want_face=False, scan=400, keep: dict | None = None, rel=None):
+    # 주제 테마(날씨·명절·오브제·장르…)는 목록 앞쪽이 인기 명화라 주제와 무관할 수 있다 →
+    # 제목에 주제어가 들어간(장르 테마는 장르가 맞는) 작품을 먼저 본다
+    if rel:
+        hits = [x for x in items[:1500] if rel(x)]
+        if keep:
+            urls = {keep.get("thumb"), keep.get("cover")} - {None, ""}
+            for x in hits:
+                if (x.get("th") in urls or x.get("im") in urls) and x.get("i") not in used and acceptable(x, local, want_face):
+                    return x
+        for x in hits:
+            if x.get("i") not in used and acceptable(x, local, want_face):
+                return x
     # 사람이 고른(빌드가 정한) 대표 그림이 괜찮으면 그대로 둔다
     if keep:
         urls = {keep.get("thumb"), keep.get("cover")} - {None, ""}
@@ -209,6 +221,45 @@ def derive_themes(out: Path, facets: dict, log):
 
 
 # ------------------------------------------------------------------ 2) 대표 썸네일
+GENRE_OF_THEME = {"d-objet": "object", "g-sculpture": "sculpture", "g-photo-art": "photo_art", "g-print": "print", "g-craft": "object",
+                  "g-modern": "modern", "g-contemporary": "contemporary"}
+TOPIC_GROUPS = {"weather", "holiday", "daily", "genre", "object"}
+
+
+def relevance(theme: dict, vocab: dict):
+    """테마 이름·설명의 낱말 → 통합 검색 어휘(한/영 동의어) → 제목 정규식. 장르 테마는 장르 일치."""
+    tid = theme.get("id") or ""
+    if tid in GENRE_OF_THEME:
+        g = GENRE_OF_THEME[tid]
+        return lambda x: x.get("g") == g
+    if theme.get("group") not in TOPIC_GROUPS and not theme.get("mixed"):
+        return None
+    toks = set()
+    for w in re.split(r"[\s,·—/–\-()]+", f"{theme.get('name') or ''} {theme.get('desc') or ''}"):
+        w = w.strip()
+        if not w:
+            continue
+        toks.add(w)
+        toks.add(re.sub(r"(의|와|과|이|가|을|를|은|는|에|날)$", "", w))
+    words = set()
+    for c in vocab.get("concepts") or []:
+        ko = [k for k in c.get("ko") or [] if k]
+        if any(k in toks for k in ko):
+            words.update(w.lower() for w in ko + (c.get("en") or []) if len(w) >= 1)
+    words = {w for w in words if len(w) >= 2 or re.match(r"[가-힣]", w)}
+    if not words:
+        return None
+    en = sorted((w for w in words if re.match(r"[a-z]", w)), key=len, reverse=True)
+    ko = sorted((w for w in words if not re.match(r"[a-z]", w)), key=len, reverse=True)
+    parts = []
+    if en:
+        parts.append(r"\b(?:" + "|".join(map(re.escape, en)) + r")\b")
+    if ko:
+        parts.append("|".join(map(re.escape, ko)))
+    rx = re.compile("|".join(parts), re.I)
+    return lambda x: bool(rx.search(f"{x.get('t') or ''} {x.get('h') or ''}"))
+
+
 def choose_thumbs(out: Path, facets: dict, log):
     idx = _load(THUMBS / "index.json", {}) or {}
     local = idx.get("files", {})
@@ -226,8 +277,13 @@ def choose_thumbs(out: Path, facets: dict, log):
     groups += [(c["id"].partition(":")[0], c["id"].partition(":")[2], c) for c in facets.get("collections") or []]
     groups += [("museum", m["id"], m) for m in facets.get("museums") or []
                if not (m.get("building_photo") and m.get("thumb") and "artic.edu" not in m["thumb"])]  # 미술관 건물 사진은 그대로
+    vocab = _load(out / "search" / "vocab.json", {}) or {}
+    n_rel = 0
     for kind, lid, entry in groups:
-        x = pick(items_of(kind, lid), used, local, want_face=(kind == "theme" and lid == "portrait"), keep=entry)
+        rel = relevance(entry, vocab) if kind == "theme" else None
+        x = pick(items_of(kind, lid), used, local, want_face=(kind == "theme" and lid == "portrait"), keep=entry, rel=rel)
+        if rel and x and rel(x):
+            n_rel += 1
         if x:
             used.add(x["i"]); apply_card(entry, x, local); n += 1
     # 미술관 건물 사진 카드도 저장소 고화질 사본이 있으면 그것으로
@@ -252,6 +308,7 @@ def choose_thumbs(out: Path, facets: dict, log):
             a.pop("th_src", None)
     if eras:
         _dump(out / "eras.json", eras)
+    log(f"주제어가 맞는 대표 그림 {n_rel}개")
     log(f"대표 썸네일 {n}개 고름 (저장소 고화질 {sum(1 for v in local.values())}장 사용 가능)")
 
 
