@@ -112,7 +112,7 @@
     $("#srcTabs").innerHTML = TABS.filter(([k]) => k !== "era" || (ERAS && ERAS.eras && ERAS.eras.length))
       .map(([k, n]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${k === srcTab}">${n}</button>`).join("");
   }
-  let srcQ = "";
+  let srcQ = "", srcSearchTok = 0;
   const norm = (x) => String(x || "").toLowerCase().normalize("NFKC").replace(/[\s·・,.'"()\-–—]/g, "");
   const TAB_NAME = Object.fromEntries(TABS);
   function cardMatch(c, q) {
@@ -136,8 +136,28 @@
       let h = here.length ? `<p class="src-h">${esc(TAB_NAME[srcTab])}에서 <small>${fmt(here.length)}개</small></p>` + here.slice(0, srcAll ? 200 : 12).map((c) => scHTML(c)).join("")
         : `<p class="src-h">${esc(TAB_NAME[srcTab])}에는 ‘${esc(srcQ)}’와 맞는 묶음이 없어요</p>`;
       others.forEach((g) => { h += `<p class="src-h">${esc(g.n)}에서 <small>${fmt(g.cards.length)}개</small>${g.cards.length > 4 ? `<button type="button" class="go" data-tab="${g.k}">${esc(g.n)} 탭에서 모두 보기</button>` : ""}</p>` + g.cards.slice(0, 4).map((c) => scHTML(c, g.n)).join(""); });
-      if (!here.length && !others.length) h = `<p class="src-empty">‘${esc(srcQ)}’와 맞는 테마·미술관·작가가 없어요. 다른 낱말로 찾아보세요.</p>`;
-      grid.innerHTML = h;
+      const none = !here.length && !others.length;
+      grid.innerHTML = `<div class="src-works" id="srcWorks" style="display:contents"><p class="src-h">작품에서 찾는 중…</p></div>` + (none ? "" : h);
+      // 통합 검색: 명화부터 사진까지 '우산' 이 들어간 작품 전부 → 한 번에 액자로 (list=search:우산), 맞는 주제 목록도
+      const myQ = srcQ, tok = ++srcSearchTok;
+      Promise.all([LA.search(myQ, 600).catch(() => []), (LA.searchTopics ? LA.searchTopics(myQ) : Promise.resolve([])).catch(() => [])]).then(([works, topics]) => {
+        if (tok !== srcSearchTok) return;
+        const box = $("#srcWorks"); if (!box) return;
+        const GN = LA.GENRE_NAMES || {};
+        const cnt = {}; works.forEach((w) => { const g = w.g && GN[w.g] ? w.g : "painting"; cnt[g] = (cnt[g] || 0) + 1; });
+        const gtxt = Object.keys(GN).filter((g) => cnt[g]).map((g) => `${GN[g]} ${fmt(cnt[g])}`).slice(0, 4).join(" · ");
+        const cards = [];
+        if (works.length) {
+          const w0 = works.find((w) => w.f && w.th) || works[0];
+          cards.push({ ref: "search:" + myQ, name: `‘${myQ}’ 모두`, c: `${works.length >= 600 ? "600점 이상" : fmt(works.length) + "점"} · ${gtxt}`, th: w0.th, f: w0.f, fb: [w0.im] });
+        }
+        topics.filter((t) => t.score >= 2).slice(0, 3).forEach((t, k) => {
+          const w = works[Math.min(works.length - 1, 1 + k * 7)];
+          cards.push({ ref: t.ref, name: `${t.name} 주제`, c: `${fmt(t.count)}점 · 명화·사진·오브제`, th: w ? w.th : "", f: w && w.f, fb: w ? [w.im] : [] });
+        });
+        box.innerHTML = cards.length ? `<p class="src-h">작품 전체에서 <small>명화부터 사진까지 · 누르면 액자 목록으로</small></p>` + cards.map((c) => scHTML(c, "검색")).join("")
+          : (none ? `<p class="src-empty">‘${esc(myQ)}’와 맞는 작품·테마·미술관·작가가 없어요. 다른 낱말로 찾아보세요.</p>` : "");
+      });
       more.hidden = here.length <= 12;
       more.textContent = srcAll ? "접기" : `${esc(TAB_NAME[srcTab])} 결과 ${fmt(here.length)}개 모두 보기`;
       return;
@@ -301,7 +321,9 @@
   $("#srcTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; srcTab = b.dataset.t; srcAll = false; renderTabs(); renderSrc(); });
   $("#srcGrid").addEventListener("click", (e) => { const b = e.target.closest(".sc"); if (b) pickList(b.dataset.ref, b.dataset.mood ? LA.MOODS.find((m) => m.id === b.dataset.mood) : null); });
   $("#srcMore").addEventListener("click", () => { srcAll = !srcAll; renderSrc(); });
-  $("#srcQ").addEventListener("input", (e) => { srcQ = e.target.value.trim(); srcAll = false; $("#srcQx").hidden = !srcQ; renderSrc(); });
+  let srcQT = null;
+  $("#srcQ").addEventListener("focus", () => LA.warmSearch && LA.warmSearch(), { once: true });
+  $("#srcQ").addEventListener("input", (e) => { clearTimeout(srcQT); srcQT = setTimeout(() => { srcQ = e.target.value.trim(); srcAll = false; $("#srcQx").hidden = !srcQ; renderSrc(); }, 220); });
   $("#srcQ").addEventListener("keydown", (e) => { if (e.key === "Escape") { e.target.value = ""; srcQ = ""; $("#srcQx").hidden = true; renderSrc(); } e.stopPropagation(); });
   $("#srcQx").addEventListener("click", () => { $("#srcQ").value = ""; srcQ = ""; $("#srcQx").hidden = true; renderSrc(); $("#srcQ").focus(); });
   $("#srcGrid").addEventListener("click", (e) => { const g = e.target.closest("[data-tab]"); if (!g) return; e.stopPropagation(); srcTab = g.dataset.tab; srcAll = true; renderTabs(); renderSrc(); }, true);
