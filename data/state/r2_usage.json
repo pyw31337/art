@@ -1,25 +1,25 @@
 {
-  "measured_at": "2026-12-01T23:53:54+00:00",
+  "measured_at": "2026-12-02T00:59:50+00:00",
   "measured_by": "office-macmini",
-  "objects": 17041,
-  "bytes": 11251299315,
+  "objects": 17045,
+  "bytes": 2852982745,
   "bucket": "letsart-masterpieces",
   "by_prefix": {
     "uhd · .webp": {
       "objects": 7858,
-      "bytes": 11055217820
+      "bytes": 2656177118
     },
     "thumbnails · .webp": {
       "objects": 7858,
       "bytes": 104513228
     },
     "att/v1/blobs · .webp": {
-      "objects": 1237,
-      "bytes": 69742016
+      "objects": 1240,
+      "bytes": 69847460
     },
     "att/v1/blobs · .m4a": {
-      "objects": 18,
-      "bytes": 11480845
+      "objects": 19,
+      "bytes": 12099533
     },
     "featured · .webp": {
       "objects": 68,
