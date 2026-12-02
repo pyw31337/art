@@ -31,3 +31,5 @@ jobs:
         run: python scripts/record_observability.py && python scripts/build_admin_status.py
       - name: Check build invariants
         run: python tests/check_build.py
+      - name: Check thumbnail resolution (카드 썸네일 저해상도·차단 호스트 점검)
+        run: python tests/check_thumbs.py

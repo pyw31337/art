@@ -47,7 +47,7 @@
     const stats = (pairs) => { document.getElementById("pgStats").innerHTML = pairs.filter((p) => p[0] != null).map(([n, l]) => `<span><b>${typeof n === "number" ? fmt(n) : esc(n)}</b>${esc(l)}</span>`).join(""); };
     // 카드: 사진·글을 누르면 작품 목록, 재생 배지를 누르면 액자로
     const card = (o) => `<div class="xc"><a class="cover" href="${o.href}" aria-label="${esc(o.title)} 작품 보기"></a>
-      <div class="ph">${img(o.th, "")}${o.tag ? `<span class="tg badge ${o.tagCls || ""}">${esc(o.tag)}</span>` : ""}<a class="pb" href="${o.play}" aria-label="${esc(o.title)} 액자로 재생"><i class="tri"></i></a></div>
+      <div class="ph">${img(o.th, "", "", "", { w: o.lg ? 480 : 320, f: o.f, r: o.r, fb: o.fb })}${o.tag ? `<span class="tg badge ${o.tagCls || ""}">${esc(o.tag)}</span>` : ""}<a class="pb" href="${o.play}" aria-label="${esc(o.title)} 액자로 재생"><i class="tri"></i></a></div>
       <div class="tx"><h4>${esc(o.title)}</h4>${o.meta ? `<p class="m">${esc(o.meta)}</p>` : ""}${o.desc ? `<p class="d">${esc(o.desc)}</p>` : ""}</div></div>`;
     let f;
     try { f = await LA.facets(); } catch (e) { view.innerHTML = `<p class="empty">목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>`; LA.footer(); return; }
@@ -60,9 +60,9 @@
       stats([[f.museums.length, "곳"], [f.museums.reduce((s, m) => s + (m.count || 0), 0), "점"]]);
       const mp = (f.collections || []).find((c) => c.id === "special:masterpieces");
       view.innerHTML = `<section class="grp" style="margin-top:36px"><div class="grp-h"><h3>오픈액세스 미술관</h3><span class="n">매일 새로 받아와요</span></div>
-          <div class="xg lg">${major.map((m) => card({ href: LA.collectionUrl("museum", m.id), play: LA.frameUrl({ list: "museum:" + m.id, go: 1 }), th: m.cover || m.thumb, title: m.name, meta: `${m.city || m.name_en || ""} · ${fmt(m.count)}점`, desc: m.desc })).join("")}</div></section>
+          <div class="xg lg">${major.map((m) => card({ lg: 1, href: LA.collectionUrl("museum", m.id), play: LA.frameUrl({ list: "museum:" + m.id, go: 1 }), th: m.thumb || m.cover, fb: [m.cover], f: m.f, title: m.name, meta: `${m.city || m.name_en || ""} · ${fmt(m.count)}점`, desc: m.desc })).join("")}</div></section>
         ${mp && mp.count ? `<section class="grp"><div class="grp-h"><h3>명작 소장처</h3><span class="n">${fmt(mp.count)}점</span></div>
-          <div class="xg lg">${card({ href: LA.collectionUrl("special", "masterpieces"), play: LA.frameUrl({ list: mp.id, go: 1 }), th: mp.cover || mp.thumb, title: mp.name, meta: `여러 미술관의 대표작 · ${fmt(mp.count)}점`, desc: minor.map((m) => m.name).slice(0, 6).join(" · ") + " 등 소장 작품이 적은 곳의 명작을 한곳에 모았습니다." })}</div></section>` : ""}
+          <div class="xg lg">${card({ lg: 1, href: LA.collectionUrl("special", "masterpieces"), play: LA.frameUrl({ list: mp.id, go: 1 }), th: mp.thumb || mp.cover, fb: [mp.cover], f: mp.f, title: mp.name, meta: `여러 미술관의 대표작 · ${fmt(mp.count)}점`, desc: minor.map((m) => m.name).slice(0, 6).join(" · ") + " 등 소장 작품이 적은 곳의 명작을 한곳에 모았습니다." })}</div></section>` : ""}
         ${minor.length ? `<section class="grp"><div class="grp-h"><h3>소장처별로 보기</h3><p>수집이 늘어나면 위 카드로 올라갑니다</p></div>
           <div class="chips">${minor.map((m) => `<a class="chip" href="${LA.collectionUrl("museum", m.id)}">${esc(m.name)} <small>${fmt(m.count)}</small></a>`).join("")}</div></section>` : ""}`;
     }
@@ -70,16 +70,39 @@
     // ---------------------------------------------------------------- 테마
     if (tab === "theme") {
       head("테마", "비슷한 결의 테마끼리 묶었어요. 여러 테마를 묶은 나만의 재생목록은 내 액자에서 만들 수 있어요.");
-      const groups = [["season", "계절"], ["mood", "분위기"], ["subject", "소재"], ["culture", "문화권"], ["photo", "풍경 사진 액자", "명화와 따로 모은 세계의 풍경·도시·밤하늘 사진"]];
-      stats([[f.themes.filter((t) => t.group !== "photo").length, "개 명화 테마"], [f.themes.filter((t) => t.group === "photo").length || null, "개 사진 테마"]]);
+      // 그룹 순서·이름: 데이터(facets.theme_groups)가 정하면 그것을, 없으면 아래 기본값. 모르는 그룹도 맨 뒤에 그대로 보여 준다.
+      const G = LA.themeGroups(f);
+      const PHOTO = new Set(G.filter((g) => g.photo).map((g) => g.id));
+      stats([[f.themes.filter((t) => !PHOTO.has(t.group)).length, "개 테마"], [f.themes.filter((t) => PHOTO.has(t.group)).length || null, "개 사진 테마"]]);
       const obj = (f.collections || []).find((c) => c.id === "special:objects");
-      view.innerHTML = groups.map(([g, label, sub], gi) => {
-        const ts = f.themes.filter((t) => t.group === g);
-        if (!ts.length) return "";
-        return `<section class="grp"${gi === 0 ? ' style="margin-top:36px"' : ""}><div class="grp-h"><h3>${label}</h3>${sub ? `<p>${sub}</p>` : `<span class="n">${ts.length}개</span>`}</div>
-          <div class="xg">${ts.map((t) => card({ href: LA.collectionUrl("theme", t.id), play: LA.frameUrl({ list: "theme:" + t.id, go: 1 }), th: t.thumb || t.cover, title: t.name, meta: `${fmt(t.count)}${g === "photo" ? "장" : "점"}`, desc: t.desc })).join("")}</div></section>`;
-      }).join("") + (obj && obj.count ? `<section class="grp"><div class="grp-h"><h3>기타 컬렉션</h3><p>칼·유리·도자기처럼 전시실이 어울리는 소장품</p></div>
-          <div class="xg">${card({ href: LA.collectionUrl("special", "objects"), play: LA.frameUrl({ list: obj.id, go: 1 }), th: obj.thumb, title: obj.name, meta: fmt(obj.count) + "점" })}</div></section>` : "");
+      const tcard = (t, unit) => card({ href: LA.collectionUrl("theme", t.id), play: LA.frameUrl({ list: "theme:" + t.id, go: 1 }), th: t.thumb || t.cover, fb: [t.cover], f: t.f, r: t.r, title: t.name, meta: `${fmt(t.count)}${unit}`, desc: t.desc });
+      const sections = G.map((g) => ({ g, ts: f.themes.filter((t) => t.group === g.id && t.count > 0) })).filter((x) => x.ts.length);
+      // 기타 컬렉션(공예·유물)은 카드 한 장짜리 섹션 대신 '소재'에 함께 둔다
+      const subj = sections.find((x) => x.g.id === "subject");
+      const objCard = obj && obj.count ? card({ href: LA.collectionUrl("special", "objects"), play: LA.frameUrl({ list: obj.id, go: 1 }), th: obj.thumb || obj.cover, fb: [obj.cover], f: obj.f, title: obj.name, meta: fmt(obj.count) + "점", desc: "도자기·유리·금속 공예처럼 전시실이 어울리는 소장품" }) : "";
+      view.innerHTML = sections.map(({ g, ts }, gi) => {
+        const cards = ts.map((t) => tcard(t, PHOTO.has(g.id) ? "장" : "점")).join("") + (subj && g.id === "subject" ? objCard : "");
+        const n = ts.length + (subj && g.id === "subject" && objCard ? 1 : 0);
+        // 카드가 1~3장뿐인 그룹은 넓은 카드로 (혼자 남은 작은 카드가 어색하지 않게)
+        return `<section class="grp"${gi === 0 ? ' style="margin-top:36px"' : ""} id="g-${esc(g.id)}"><div class="grp-h"><h3>${esc(g.name)}</h3>${g.desc ? `<p>${esc(g.desc)}</p>` : `<span class="n">${n}개</span>`}</div>
+          <div class="xg${n <= 3 ? " few n" + n : ""}" data-n="${n}">${cards}</div></section>`;
+      }).join("") + (!subj && objCard ? `<section class="grp"><div class="grp-h"><h3>컬렉션</h3></div><div class="xg few n1">${objCard}</div></section>` : "");
+      // 마지막 줄에 카드 한두 장만 남지 않도록 그룹마다 열 수를 고른다 (예: 6장 → 3×2, 9장 → 5+4)
+      const balance = () => view.querySelectorAll(".xg[data-n]:not(.few)").forEach((g) => {
+        const n = +g.dataset.n, gap = 20, W = g.clientWidth;
+        const max = Math.max(2, Math.floor((W + gap) / (220 + gap)));
+        let c = max;
+        if (n > max) {
+          // ① 딱 나눠떨어지거나 ② 마지막 줄이 거의 찬 열 수(최대·최대-1) → ③ 최대-2 로 딱 나눠떨어지면 → ④ 마지막 줄이 절반 이상
+          const ks = [max, max - 1].filter((k) => k >= 2);
+          c = ks.find((k) => n % k === 0) || ks.find((k) => n % k >= k - 1)
+            || (max - 2 >= 2 && n % (max - 2) === 0 && n <= (max - 2) * 2 ? max - 2 : 0)
+            || ks.find((k) => n % k >= Math.ceil(k / 2)) || max;
+        }
+        g.style.gridTemplateColumns = `repeat(${c}, minmax(0, 1fr))`;
+      });
+      balance();
+      addEventListener("resize", () => { clearTimeout(balance.t); balance.t = setTimeout(balance, 120); });
     }
 
     // ---------------------------------------------------------------- 시대
@@ -90,7 +113,7 @@
       const eras = (E && E.eras) || [];
       stats([[eras.length || null, "개 시대"], [eras.reduce((s, e) => s + (e.count || 0), 0) || null, "점"]]);
       view.innerHTML = eras.length ? `<div class="eg" style="margin-top:36px">${eras.map((e) => `<div class="ec xc"><a class="cover" href="${LA.collectionUrl("era", e.id)}" aria-label="${esc(e.name)} 작품 보기"></a>
-          <div class="ph">${img(e.thumb || e.cover, "", "", e.f ? `data-f="${e.f.join(",")}" onload="LA.focus(this)"` : "")}<a class="pb" href="${LA.frameUrl({ list: "era:" + e.id, go: 1 })}" aria-label="${esc(e.name)} 액자로 재생"><i class="tri"></i></a></div>
+          <div class="ph">${img(e.thumb || e.cover, "", "", "", { w: 360, f: e.f, fb: [e.cover] })}<a class="pb" href="${LA.frameUrl({ list: "era:" + e.id, go: 1 })}" aria-label="${esc(e.name)} 액자로 재생"><i class="tri"></i></a></div>
           <span class="yr">${e.from}–${e.to}${e.scope === "korean" ? " · 한국" : ""}</span><h4>${esc(e.name)}<small>${fmt(e.count)}점</small></h4>
           <p>${esc(e.desc || "")}</p>${(e.artists || []).length ? `<p class="who">${esc(e.artists.slice(0, 4).join(" · "))}</p>` : ""}</div>`).join("")}</div>`
         : `<p class="empty">시대별 목록을 준비하고 있어요.</p>`;
@@ -104,7 +127,7 @@
       const items = (L && L.items) || [];
       const audio = (L && L.meta && L.meta.with_audio) || items.filter((x) => x.d).length;
       stats([[items.length || null, "점"], [audio || null, "점은 녹음한 음성"]]);
-      const row = (x) => `<a href="${LA.frameUrl({ list: "special:docent", start: x.i, docent: 1, go: 1 })}"><span class="th">${img(x.th, "", "", LA.fattr(x) + ' onload="LA.focus(this)"')}</span>
+      const row = (x) => `<a href="${LA.frameUrl({ list: "special:docent", start: x.i, docent: 1, go: 1 })}"><span class="th">${img(x.th, "", "", "", { w: 120, f: x.f, fb: [x.im] })}</span>
           <span><b>${esc(x.t)}</b><small>${esc([x.a, x.y].filter(Boolean).join(" · "))}</small></span>
           <span class="r">${x.d || x.e ? (x.d ? "" : "약 ") + LA.fmtDur(x.d || x.e) : ""}${x.n ? ` · ${x.n}문장` : ""}<em>${x.d ? "녹음한 음성" : "기기 음성 · 자막"}</em></span></a>`;
       view.innerHTML = items.length ? `<div class="toolbar"><p class="note">${audio ? `녹음한 음성이 있는 ${audio}점을 먼저 보여 드려요.` : ""}</p>
@@ -140,7 +163,7 @@
         let list = f.artists.filter((a) => (few || a.count >= 10 || mvSet) && (!mvSet || mvSet.has(a.id)) && (!q || (a.name + " " + (a.name_en || "")).toLowerCase().includes(q)) && (key === "전체" || initial(a.name) === key));
         if (document.getElementById("asort").value === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "ko"));
         document.getElementById("agrid").innerHTML = list.length ? list.slice(0, 300).map((a) => `
-          <a href="${LA.collectionUrl("artist", a.id)}"><div class="ph">${img(a.avatar || a.thumb, "")}</div>
+          <a href="${LA.collectionUrl("artist", a.id)}"><div class="ph">${img(a.avatar || a.thumb, "", "", "", { w: 160, f: a.avatar ? null : a.f, fb: [a.thumb] })}</div>
           <b>${esc(a.name)}</b><span>${a.life ? esc(a.life) + " · " : ""}${fmt(a.count)}점</span></a>`).join("")
           : `<p class="empty" style="grid-column:1/-1">조건에 맞는 작가가 없습니다.</p>`;
       };
@@ -186,7 +209,7 @@
           (museums.length ? `<p class="result-h">미술관</p><div class="chips">${museums.map((m) => `<a class="chip" href="${LA.collectionUrl("museum", m.id)}">${esc(m.name)} <small>${fmt(m.count)}</small></a>`).join("")}</div>` : "") +
           (artists.length ? `<p class="result-h">작가</p><div class="chips">${artists.map((a) => `<a class="chip" href="${LA.collectionUrl("artist", a.id)}">${esc(a.name)} <small>${fmt(a.count)}</small></a>`).join("")}</div>` : "") +
           `<p class="result-h">작품 ${works.length >= 200 ? "200점 이상" : works.length + "점"}</p>` +
-          (works.length ? `<div class="grid">${works.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i)}"><div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"')}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.a)}</p></a>`).join("")}</div>` : `<p class="empty">검색 결과가 없습니다.</p>`);
+          (works.length ? `<div class="grid">${works.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i)}"><div class="frame">${img(w.th, w.t, "", "", { w: 260, f: w.f, tall: "crop" })}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.a)}</p></a>`).join("")}</div>` : `<p class="empty">검색 결과가 없습니다.</p>`);
       };
       let t = null;
       document.getElementById("sq").addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 250); });

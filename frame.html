@@ -30,7 +30,10 @@
 
         <section class="step" aria-labelledby="st1">
           <div class="st-h"><span class="n">1</span><h2 id="st1">무엇을 걸까요</h2><span class="sel" id="selList">불러오는 중</span></div>
-          <div class="tabs" id="srcTabs" role="tablist" aria-label="고르는 기준"></div>
+          <div class="src-bar">
+            <div class="tabs" id="srcTabs" role="tablist" aria-label="고르는 기준"></div>
+            <label class="src-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="srcQ" placeholder="테마·미술관·작가 찾기" aria-label="무엇을 걸까요 안에서 찾기" autocomplete="off" enterkeyhint="search"><button type="button" class="x" id="srcQx" aria-label="지우기" hidden>×</button></label>
+          </div>
           <div class="src" id="srcGrid" role="listbox" aria-label="재생목록"></div>
           <button type="button" class="src-more" id="srcMore" hidden>더 보기</button>
           <div class="opts">
@@ -73,7 +76,7 @@
             <button type="button" class="ocard" data-v="fit" role="radio"><span class="vprev fit"><i class="amb" id="vpFitBg"></i><img alt="" id="vpFit"></span><span><b>작품 전체</b><small>잘림 없이 원본 비율 그대로. 여백은 작품 색으로.</small></span></button>
             <button type="button" class="ocard" data-v="cinematic" role="radio"><span class="vprev cin"><img alt="" id="vpCin"><i class="fbox"></i></span><span><b>시네마틱 줌인</b><small>얼굴·주제를 중심으로 천천히 다가가요.</small></span></button>
           </div>
-          <div class="row-opt"><em>작품당 시간</em><div class="ptabs sm" id="optDur" role="group" aria-label="작품당 시간"><button type="button" data-v="docent">도슨트 끝날 때까지</button><button type="button" data-v="30">30초</button><button type="button" data-v="60">1분</button><button type="button" data-v="180">3분</button><button type="button" data-v="300">5분</button></div></div>
+          <div class="row-opt"><em>작품당 시간</em><div class="ptabs sm" id="optDur" role="group" aria-label="작품당 시간"><button type="button" data-v="docent">도슨트 끝날 때까지</button><button type="button" data-v="30">30초</button><button type="button" data-v="60">1분</button><button type="button" data-v="180">3분</button><button type="button" data-v="300">5분</button><button type="button" data-v="600">10분</button><button type="button" data-v="1800">30분</button><button type="button" data-v="3600">1시간</button></div></div>
           <div class="row-opt"><em>음성 도슨트</em><div class="ptabs sm" id="optVoice" role="group" aria-label="음성 도슨트"><button type="button" data-v="voice">음성 + 자막</button><button type="button" data-v="text">자막만</button><button type="button" data-v="off">끄기</button></div></div>
           <details class="more"><summary>세부 설정 · 매트, 큰 글씨, 시계, 밤 어둡게, 오프라인 저장</summary><div class="more-body" data-settings></div></details>
         </section>

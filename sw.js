@@ -4,7 +4,7 @@
 // - 작품 이미지(R2·미술관 CDN): 캐시 우선 + 최대 400장 유지 → 오프라인 액자 재생
 // - '오프라인 저장'(액자 설정)으로 받은 재생목록: 별도 캐시(la-offline), 앱을 업데이트해도 지우지 않음
 //   → 미술관 서버나 우리 서버가 멈춰도 저장한 목록은 계속 보여준다 (Electric Objects 서버 종료 사례의 교훈)
-const VERSION = "letsart-v2-12";
+const VERSION = "letsart-v2-13";
 const OFFLINE = "la-offline";
 const SHELL = `${VERSION}-shell`;
 const DATA = `${VERSION}-data`;

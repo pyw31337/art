@@ -105,39 +105,102 @@
     LA.registerSW();
 
     const C = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
+    const CF = "https://commons.wikimedia.org/wiki/File:";
     // ---------------------------------------------------------- 히어로: 미술관 건물과 명작 (사진 출처는 화면에 표시)
-    const HERO = [
+    // 방문할 때마다 미술관 2곳 + 명작 3점을 무작위로 골라 순서도 섞는다 (같은 화면만 보지 않도록)
+    const MUSEUM_SLIDES = [
       { kind: "미술관 산책", place: "프랑스 파리 · 루브르 박물관", title: "루브르의 밤,<br>모나리자를 거실에",
         desc: "박물관이 문을 닫은 시간. 모나리자와 루브르의 명작을 음성 도슨트와 함께 액자로 감상하세요.",
         img: C + "2/28/Cour_Napol%C3%A9on_at_night_-_Louvre.jpg/1920px-Cour_Napol%C3%A9on_at_night_-_Louvre.jpg", pos: "50% 62%",
-        credit: "사진 Benh LIEU SONG · CC BY 2.5", creditUrl: "https://commons.wikimedia.org/wiki/File:Cour_Napol%C3%A9on_at_night_-_Louvre.jpg",
+        credit: "사진 Benh LIEU SONG · CC BY 2.5", creditUrl: CF + "Cour_Napol%C3%A9on_at_night_-_Louvre.jpg",
         frame: { list: "museum:louvre", start: "art_mona_lisa" }, more: ["미술관 둘러보기", "explore.html?tab=museum"], rail: ["루브르 박물관", "미술관"] },
-      { kind: "오늘의 명작", place: "시카고 미술관 · 1884–86", title: "그랑드 자트 섬의<br>일요일 오후",
-        desc: "수십만 개의 점으로 그린 센 강의 오후. 조르주 쇠라의 대표작을 가까이에서, 천천히.",
-        img: C + "7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/1920px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg", pos: "50% 55%",
-        credit: "조르주 쇠라 · 퍼블릭 도메인", creditUrl: "https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg",
-        frame: { list: "artist:a-georges-seurat", start: "art_seurat_grande_jatte" }, more: ["작품 이야기", workUrl("art_seurat_grande_jatte")], rail: ["그랑드 자트 섬", "작품 · 쇠라"] },
       { kind: "미술관 산책", place: "미국 뉴욕 · 메트로폴리탄 미술관", title: "메트로폴리탄의<br>공개 소장품을 매일",
         desc: "CC0로 공개된 메트의 명화가 매일 아침 새로 들어옵니다. 오늘 들어온 작품부터 액자로 걸어 보세요.",
         img: C + "3/30/Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg/1920px-Metropolitan_Museum_of_Art_%28The_Met%29_-_Central_Park%2C_NYC.jpg", pos: "50% 50%",
-        credit: "사진 Hugo Schneider · CC BY-SA 2.0", creditUrl: "https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art_(The_Met)_-_Central_Park,_NYC.jpg",
+        credit: "사진 Hugo Schneider · CC BY-SA 2.0", creditUrl: CF + "Metropolitan_Museum_of_Art_(The_Met)_-_Central_Park,_NYC.jpg",
         frame: { list: "museum:met" }, more: ["소장품 보기", collectionUrl("museum", "met")], rail: ["메트로폴리탄", "미술관"] },
+      { kind: "미술관 산책", place: "미국 시카고 · 시카고 미술관", title: "사자상이 지키는<br>시카고 미술관",
+        desc: "미시간 애비뉴의 두 사자상 너머, 인상주의와 근대 회화의 보고. 퍼블릭 도메인 소장품을 액자로 걸어 보세요.",
+        img: C + "f/f8/Art_Institute_of_Chicago_%2851575570710%29.jpg/1920px-Art_Institute_of_Chicago_%2851575570710%29.jpg", pos: "50% 55%",
+        credit: "사진 ajay_suresh · CC BY 2.0", creditUrl: CF + "Art_Institute_of_Chicago_(51575570710).jpg",
+        frame: { list: "museum:aic" }, more: ["소장품 보기", collectionUrl("museum", "aic")], rail: ["시카고 미술관", "미술관"] },
+      { kind: "미술관 산책", place: "스페인 마드리드 · 프라도 미술관", title: "프라도의 오후,<br>벨라스케스의 방",
+        desc: "시녀들과 고야의 검은 그림이 걸린 스페인 회화의 심장. 프라도의 명작을 거실 액자로.",
+        img: C + "6/68/Museo_del_Prado_2016_%2825185969599%29.jpg/1920px-Museo_del_Prado_2016_%2825185969599%29.jpg", pos: "50% 55%",
+        credit: "사진 Emilio J. Rodríguez Posada · CC BY-SA 2.0", creditUrl: CF + "Museo_del_Prado_2016_(25185969599).jpg",
+        frame: { list: "museum:prado" }, more: ["미술관 둘러보기", "explore.html?tab=museum"], rail: ["프라도 미술관", "미술관"] },
+      { kind: "미술관 산책", place: "이탈리아 피렌체 · 우피치 미술관", title: "피렌체 우피치,<br>비너스가 태어난 곳",
+        desc: "메디치 가문이 모은 르네상스의 보물 창고. 보티첼리의 비너스부터 천천히 걸어 보세요.",
+        img: C + "d/d7/Florence%2C_Italy_-_panoramio_%28125%29.jpg/1920px-Florence%2C_Italy_-_panoramio_%28125%29.jpg", pos: "50% 50%",
+        credit: "사진 Arek N. · CC BY-SA 3.0", creditUrl: CF + "Florence,_Italy_-_panoramio_(125).jpg",
+        frame: { list: "museum:uffizi", start: "art_botticelli_venus" }, more: ["미술관 둘러보기", "explore.html?tab=museum"], rail: ["우피치 미술관", "미술관"] },
+      { kind: "미술관 산책", place: "오스트리아 빈 · 벨베데레 궁전", title: "벨베데레 궁전,<br>황금빛 입맞춤 앞에서",
+        desc: "바로크 궁전에 걸린 클림트의 키스. 세기말 빈의 화려한 빛을 거실 액자로.",
+        img: C + "f/f8/Wien_-_Schloss_Belvedere%2C_oberes_%281%29.JPG/1920px-Wien_-_Schloss_Belvedere%2C_oberes_%281%29.JPG", pos: "50% 55%",
+        credit: "사진 C.Stadler/Bwag · CC BY-SA 4.0", creditUrl: CF + "Wien_-_Schloss_Belvedere,_oberes_(1).JPG",
+        frame: { list: "museum:belvedere", start: "art_klimt_the_kiss" }, more: ["미술관 둘러보기", "explore.html?tab=museum"], rail: ["벨베데레 궁전", "미술관"] },
+      { kind: "미술관 산책", place: "노르웨이 오슬로 · 국립미술관", title: "오슬로 국립미술관,<br>뭉크의 절규를 만나다",
+        desc: "피오르 앞에 새로 문을 연 북유럽 최대의 미술관. 뭉크와 노르웨이 풍경화를 액자로.",
+        img: C + "5/5c/Nye_Nasjonalmuseet_%282022%29_%282%29.jpg/1920px-Nye_Nasjonalmuseet_%282022%29_%282%29.jpg", pos: "50% 50%",
+        credit: "사진 Premeditated · CC BY-SA 4.0", creditUrl: CF + "Nye_Nasjonalmuseet_(2022)_(2).jpg",
+        frame: { list: "museum:oslo" }, more: ["미술관 둘러보기", "explore.html?tab=museum"], rail: ["오슬로 국립미술관", "미술관"] },
+      { kind: "미술관 산책", place: "서울 용산 · 국립중앙박물관", title: "국립중앙박물관,<br>한국의 미를 한 점씩",
+        desc: "인왕제색도와 달항아리, 고려청자까지. 한국의 미 테마를 음성 도슨트와 함께 걸어 보세요.",
+        img: C + "3/32/Front_view_of_national_museum_of_korea.jpg/1920px-Front_view_of_national_museum_of_korea.jpg", pos: "50% 55%",
+        credit: "사진 Jinah78 · CC BY-SA 3.0", creditUrl: CF + "Front_view_of_national_museum_of_korea.jpg",
+        frame: { list: "theme:korean" }, more: ["한국의 미 테마", collectionUrl("theme", "korean")], rail: ["국립중앙박물관", "박물관"] },
+      { kind: "미술관 산책", place: "프랑스 파리 · 로댕 미술관", title: "로댕의 정원,<br>생각하는 사람 곁에서",
+        desc: "비롱 저택의 장미 정원과 조각들. 로댕과 근대 조각의 시간을 천천히.",
+        img: C + "3/39/L%27h%C3%B4tel_Biron_%28mus%C3%A9e_Rodin%29_%C3%A0_Paris%2C_13_juin_2021_01.jpg/1920px-L%27h%C3%B4tel_Biron_%28mus%C3%A9e_Rodin%29_%C3%A0_Paris%2C_13_juin_2021_01.jpg", pos: "50% 55%",
+        credit: "사진 Jean-Pierre Dalbéra · CC BY 2.0", creditUrl: CF + "L%27h%C3%B4tel_Biron_(mus%C3%A9e_Rodin)_%C3%A0_Paris,_13_juin_2021_01.jpg",
+        frame: { list: "museum:louvre_paris" }, more: ["미술관 둘러보기", "explore.html?tab=museum"], rail: ["로댕 미술관", "미술관"] },
+    ];
+    const ART_SLIDES = [
+      { kind: "오늘의 명작", place: "시카고 미술관 · 1884–86", title: "그랑드 자트 섬의<br>일요일 오후",
+        desc: "수십만 개의 점으로 그린 센 강의 오후. 조르주 쇠라의 대표작을 가까이에서, 천천히.",
+        img: C + "7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/1920px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg", pos: "50% 55%",
+        credit: "조르주 쇠라 · 퍼블릭 도메인", creditUrl: CF + "A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg",
+        frame: { list: "artist:a-georges-seurat", start: "art_seurat_grande_jatte" }, more: ["작품 이야기", workUrl("art_seurat_grande_jatte")], rail: ["그랑드 자트 섬", "작품 · 쇠라"] },
       { kind: "한국의 미", place: "겸재 정선 · 1751 · 국보", title: "비 갠 인왕산,<br>인왕제색도",
         desc: "장맛비가 그친 뒤 물기를 머금은 바위산. 조선 진경산수의 정점을 한국의 미 테마와 함께.",
         img: C + "a/a7/Inwangjesaekdo.jpg/1920px-Inwangjesaekdo.jpg", pos: "50% 45%",
-        credit: "정선 · 퍼블릭 도메인", creditUrl: "https://commons.wikimedia.org/wiki/File:Inwangjesaekdo.jpg",
+        credit: "정선 · 퍼블릭 도메인", creditUrl: CF + "Inwangjesaekdo.jpg",
         frame: { list: "theme:korean", start: "asian_jeongseon_inwang" }, more: ["한국의 미 테마", collectionUrl("theme", "korean")], rail: ["인왕제색도", "작품 · 정선"] },
       { kind: "바다와 물", place: "가쓰시카 호쿠사이 · 1831년경", title: "가나가와 해변의<br>높은 파도 아래",
         desc: "후지산을 삼킬 듯한 파도. 바다와 물을 그린 명화를 쇼팽의 녹턴과 함께 걸어 보세요.",
         img: C + "a/a5/Tsunami_by_hokusai_19th_century.jpg/1920px-Tsunami_by_hokusai_19th_century.jpg", pos: "50% 40%",
-        credit: "가쓰시카 호쿠사이 · 퍼블릭 도메인", creditUrl: "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg",
+        credit: "가쓰시카 호쿠사이 · 퍼블릭 도메인", creditUrl: CF + "Tsunami_by_hokusai_19th_century.jpg",
         frame: { list: "theme:sea", start: "asian_hokusai_great_wave", music: "chopin_nocturne" }, more: ["바다와 물 테마", collectionUrl("theme", "sea")], rail: ["높은 파도 아래", "작품 · 호쿠사이"] },
+      { kind: "밤과 별", place: "빈센트 반 고흐 · 1889", title: "생레미의 밤,<br>별이 빛나는 밤",
+        desc: "소용돌이치는 하늘 아래 잠든 마을. 드뷔시의 달빛과 함께 밤의 그림을 걸어 보세요.",
+        img: C + "e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1920px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg", pos: "50% 40%",
+        credit: "빈센트 반 고흐 · 퍼블릭 도메인", creditUrl: CF + "Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+        frame: { list: "theme:night", start: "art_starry_night", music: "clair_de_lune" }, more: ["밤과 별 테마", collectionUrl("theme", "night")], rail: ["별이 빛나는 밤", "작품 · 반 고흐"] },
+      { kind: "르네상스", place: "산드로 보티첼리 · 1485년경", title: "바다에서 태어난<br>비너스",
+        desc: "조개껍데기를 타고 해안에 닿는 사랑의 여신. 르네상스의 첫 봄을 액자로.",
+        img: C + "0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1920px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg", pos: "50% 35%",
+        credit: "산드로 보티첼리 · 퍼블릭 도메인", creditUrl: CF + "Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+        frame: { list: "era:renaissance", start: "art_botticelli_venus" }, more: ["르네상스 시대", collectionUrl("era", "renaissance")], rail: ["비너스의 탄생", "작품 · 보티첼리"] },
+      { kind: "겨울", place: "피터르 브뤼헐 · 1565", title: "눈 덮인 마을,<br>사냥꾼의 귀가",
+        desc: "얼어붙은 연못과 까마귀, 지친 사냥개들. 겨울 테마의 명화를 바흐와 함께.",
+        img: C + "d/d8/Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_%28Winter%29_-_Google_Art_Project.jpg/1920px-Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_%28Winter%29_-_Google_Art_Project.jpg", pos: "50% 50%",
+        credit: "피터르 브뤼헐 · 퍼블릭 도메인", creditUrl: CF + "Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg",
+        frame: { list: "theme:winter", music: "bach_air" }, more: ["겨울 테마", collectionUrl("theme", "winter")], rail: ["눈 속의 사냥꾼", "작품 · 브뤼헐"] },
+      { kind: "축제와 환희", place: "오귀스트 르누아르 · 1876", title: "물랭 드 라 갈레트의<br>무도회",
+        desc: "나뭇잎 사이로 쏟아지는 햇살과 춤추는 사람들. 몽마르트르의 일요일 오후를 액자로.",
+        img: C + "2/21/Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg/1920px-Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg", pos: "50% 45%",
+        credit: "오귀스트 르누아르 · 퍼블릭 도메인", creditUrl: CF + "Pierre-Auguste_Renoir,_Le_Moulin_de_la_Galette.jpg",
+        frame: { list: "artist:a-auguste-renoir" }, more: ["르누아르의 방", collectionUrl("artist", "a-auguste-renoir")], rail: ["물랭 드 라 갈레트", "작품 · 르누아르"] },
     ];
+    const shuffled = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const pickM = shuffled(MUSEUM_SLIDES).slice(0, 2), pickA = shuffled(ART_SLIDES).slice(0, 3);
+    // 미술관 · 명작이 번갈아 나오게: 첫 장은 둘 중 무작위
+    const HERO = Math.random() < 0.5 ? [pickM[0], pickA[0], pickA[1], pickM[1], pickA[2]] : [pickA[0], pickM[0], pickA[1], pickA[2], pickM[1]];
     const hero = document.getElementById("hero"), bgs = document.getElementById("heroBgs"), rail = document.getElementById("heroRail");
     const DUR = 8000;
     let cur = -1, timer = 0, t0 = 0, paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
     bgs.innerHTML = HERO.map((h, i) => `<div class="sl-bg" data-i="${i}"><img ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" src="${esc(h.img)}" alt="" style="object-position:${h.pos}" referrerpolicy="no-referrer"></div>`).join("");
-    rail.innerHTML = HERO.map((h, i) => `<button type="button" role="tab" data-i="${i}" aria-label="${i + 1}번째: ${esc(h.rail[0])}"><div class="im"><img src="${esc(h.img.replace("/1920px-", "/330px-"))}" alt="" loading="lazy" style="object-position:${h.pos}" referrerpolicy="no-referrer"></div><div class="bar"><i></i></div><span class="lb">${esc(h.rail[0])}<small>${esc(h.rail[1])}</small></span></button>`).join("");
+    rail.innerHTML = HERO.map((h, i) => `<button type="button" role="tab" data-i="${i}" aria-label="${i + 1}번째: ${esc(h.rail[0])}"><div class="im"><img src="${esc(h.img.replace("/1920px-", "/250px-"))}" alt="" loading="lazy" style="object-position:${h.pos}" referrerpolicy="no-referrer"></div><div class="bar"><i></i></div><span class="lb">${esc(h.rail[0])}<small>${esc(h.rail[1])}</small></span></button>`).join("");
     document.getElementById("heroTotal").textContent = String(HERO.length).padStart(2, "0");
     function go(i) {
       i = (i + HERO.length) % HERO.length;
@@ -180,8 +243,8 @@
     setPaused(paused); go(0); timer = requestAnimationFrame(tick);
 
     // ---------------------------------------------------------- 공통 조각
-    const ph = (it, cls, extra) => img(it.im || it.th || it.cover || it.thumb, "", cls || "", (it.f ? fattr(it) + ' onload="LA.focus(this)"' : "") + (extra || ""));
-    const thumb = (it) => img(it.th || it.thumb || it.im, "", "", it.f ? fattr(it) + ' onload="LA.focus(this)"' : "");
+    const ph = (it, cls, extra, w) => img(it.im || it.th || it.cover || it.thumb, "", cls || "", extra || "", { w: w || 720, f: it.f, fb: [it.th || it.thumb] });
+    const thumb = (it) => img(it.th || it.thumb || it.im, "", "", "", { w: 120, f: it.f, fb: [it.im] });
     const pb = (sm) => `<span class="pb${sm ? " sm" : ""}" aria-hidden="true"><i class="tri"></i></span>`;
     const fu = (o) => esc(frameUrl(Object.assign({ go: 1 }, o)));
 
@@ -194,7 +257,7 @@
         const t = themeById[m.list.split(":")[1]] || {};
         const now = new Date(); const tm = now.toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit" });
         document.getElementById("moodbar").innerHTML = `
-          <a class="th" href="${fu({ list: m.list, music: m.music, start: m.start })}" aria-hidden="true" tabindex="-1">${img(m.cover || t.thumb || t.cover, "", "")}</a>
+          <a class="th" href="${fu({ list: m.list, music: m.music, start: m.start })}" aria-hidden="true" tabindex="-1">${img(m.cover || t.thumb || t.cover, "", "", "", { w: 160, fb: [t.thumb] })}</a>
           <div><div class="k"><i></i>${esc(tm)} · 지금의 무드</div><h3>${esc(m.name)}</h3><div class="m">${esc(t.name || "")} ${fmt(t.count)}점 · <b>♪ ${esc(LA.musicShort(m.music))}</b></div></div>
           <div class="others"><em>다른 무드</em>${LA.MOODS.filter((x) => x.id !== m.id).map((x) => `<button type="button" data-m="${x.id}">${esc(x.name)}</button>`).join("")}</div>
           <a class="btn btn-teal go" href="${fu({ list: m.list, music: m.music, start: m.start })}"><i class="tri"></i>이 무드로 액자 시작</a>`;
@@ -232,7 +295,7 @@
       document.getElementById("musBig").innerHTML = big.map((m) => {
         const n = lc[m.id] && lc[m.id].status === "success" ? lc[m.id].new || 0 : 0;
         return `<a class="mu" href="${fu({ list: "museum:" + m.id })}">
-          <div class="ph">${img(m.cover || m.thumb, "", "")}${n ? `<span class="tg badge ok">오늘 ${fmt(n)}점 추가</span>` : ""}${pb()}</div>
+          <div class="ph">${img(m.thumb || m.cover, "", "", "", { w: 560, f: m.f, fb: [m.cover] })}${n ? `<span class="tg badge ok">오늘 ${fmt(n)}점 추가</span>` : ""}${pb()}</div>
           <div class="bd"><div><h3>${esc(m.name.replace(/\s*\(.*\)$/, ""))}</h3><div class="ci">${esc(m.city || "")}</div></div><div class="ct"><b>${fmt(m.count)}</b><span>작품</span></div></div></a>`;
       }).join("");
       const smallIds = ["louvre", "moma", "prado", "uffizi", "nmk"];
@@ -242,7 +305,7 @@
           const pref = { louvre: "art_mona_lisa", moma: "art_starry_night", nmk: "asian_shin_yunbok_beauty" }[m.id];
           const items = ((ls[i] && ls[i].items) || []).slice().sort((a, b) => (b.i === pref) - (a.i === pref));
           const top = items[0];
-          return `<a class="m2" href="${fu({ list: "museum:" + m.id, start: items[0] && items[0].i })}"><div class="ph">${top ? ph(top) : img(m.cover || m.thumb, "", "")}${pb(1)}</div>
+          return `<a class="m2" href="${fu({ list: "museum:" + m.id, start: items[0] && items[0].i })}"><div class="ph">${top ? ph(top, "", "", 360) : img(m.thumb || m.cover, "", "", "", { w: 360, fb: [m.cover] })}${pb(1)}</div>
             <h4>${esc(m.name.replace(/\s*\(.*\)$/, "").replace(/^(파리|마드리드|피렌체|빈|오슬로) /, ""))}</h4><p>${esc(items.slice(0, 2).map((x) => x.t.replace(/\s*\(.*\)$/, "")).join(", ") || m.city || "")}</p></a>`;
         }).join("");
       });
@@ -258,8 +321,8 @@
         artTabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === tid));
         const as = t.ids.map((id) => artistById[id]).filter(Boolean).slice(0, 6);
         document.getElementById("artGrid").innerHTML = as.map((a) => `<a class="ar" href="${fu({ list: "artist:" + a.id })}">
-          <div class="ph">${img(a.thumb || a.avatar, "", "")}${pb(1)}</div>
-          <div class="av">${img(a.avatar || a.thumb, "", "")}</div>
+          <div class="ph">${img(a.thumb || a.avatar, "", "", "", { w: 300, f: a.f, fb: [a.avatar] })}${pb(1)}</div>
+          <div class="av">${img(a.avatar || a.thumb, "", "", "", { w: 56, fb: [a.thumb] })}</div>
           <h4>${esc(a.name)}</h4><p>${esc(movOf(a.id) || (a.life || "").replace("활동기 ", ""))} · ${fmt(a.count)}점</p></a>`).join("");
       };
       artTabs.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) showArt(b.dataset.t); });
@@ -278,7 +341,7 @@
       document.getElementById("themeGrid").innerHTML = GROUPS.map((G) => {
         const ts = grp(G.g); const f = themeById[G.feat] || ts[0]; if (!f) return "";
         const rest = ts.filter((t) => t.id !== f.id).sort((a, b) => b.count - a.count).slice(0, 3);
-        return `<div class="tg4"><a class="big" href="${fu({ list: "theme:" + f.id })}">${img(f.cover || f.thumb, "", "")}<div class="lab"><span>${esc(G.lab)}</span><b>${esc(f.name)}</b></div>${pb()}</a>
+        return `<div class="tg4"><a class="big" href="${fu({ list: "theme:" + f.id })}">${img(f.thumb || f.cover, "", "", "", { w: 420, f: f.f, fb: [f.cover] })}<div class="lab"><span>${esc(G.lab)}</span><b>${esc(f.name)}</b></div>${pb()}</a>
           <div class="gh">${esc(LA.THEME_GROUPS[G.g])}<span>${ts.length}개</span></div>
           <ul>${rest.map((t) => `<li><a href="${fu({ list: "theme:" + t.id })}">${esc(t.name)}<span>${fmt(t.count)}</span></a></li>`).join("")}</ul></div>`;
       }).join("");
@@ -288,7 +351,7 @@
       if (eras && eras.length) {
         document.getElementById("eras").hidden = false;
         document.getElementById("eraRow").innerHTML = eras.map((e) => `<a class="era${e.scope === "korean" ? " kr" : ""}" href="${fu({ list: "era:" + e.id })}">
-          <div class="ph">${e.cover || e.thumb ? img(e.thumb || e.cover, "", "", e.f ? `data-f="${e.f.join(",")}" onload="LA.focus(this)"` : "") : ""}${pb(1)}</div>
+          <div class="ph">${e.cover || e.thumb ? img(e.thumb || e.cover, "", "", "", { w: 260, f: e.f, fb: [e.cover] }) : ""}${pb(1)}</div>
           <div class="yr">${e.from} — ${e.to}</div><h4>${esc(e.name)} <small class="tnum">${fmt(e.count)}</small></h4><p>${esc((e.artists || []).slice(0, 2).map((n) => n.split(" ").slice(-1)[0]).join(", "))}</p></a>`).join("");
       }
 
@@ -296,7 +359,7 @@
       const nowId = LA.moodNow().id;
       document.getElementById("moodGrid").innerHTML = LA.MOODS.map((m) => {
         const t = themeById[m.list.split(":")[1]] || {};
-        return `<a class="mood" href="${fu({ list: m.list, music: m.music, start: m.start })}">${img(m.cover || t.cover || t.thumb, "", "")}${m.id === nowId ? '<span class="badge ok">지금</span>' : ""}${pb()}
+        return `<a class="mood" href="${fu({ list: m.list, music: m.music, start: m.start })}">${img(m.cover || t.thumb || t.cover, "", "", "", { w: 420, fb: [t.thumb, t.cover] })}${m.id === nowId ? '<span class="badge ok">지금</span>' : ""}${pb()}
           <div class="t"><div class="tm">${esc(m.time)} · ${esc(t.name || "")} ${fmt(t.count)}점</div><h3>${esc(m.name)}</h3><div class="mu2">♪ ${esc(LA.musicShort(m.music))}</div></div></a>`;
       }).join("");
     }).catch((e) => { console.warn("홈 데이터", e); });

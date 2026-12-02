@@ -26,6 +26,23 @@ select.sort { height: 40px; padding: 0 34px 0 14px; border-radius: 999px; backgr
 .xg { display: grid; gap: 28px 20px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .xg.lg { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 36px 24px; }
 .xg.sm { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+/* 카드가 1~3장뿐인 그룹: 넓은 카드로 채워 혼자 남은 작은 카드가 없게 */
+.xg.few.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.xg.few.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.xg.few.n2 .xc .ph, .xg.few.n3 .xc .ph { aspect-ratio: 16 / 9; }
+.xg.few.n1 { grid-template-columns: minmax(0, 1fr); }
+.xg.few.n1 .xc { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.xg.few.n1 .xc .ph { aspect-ratio: 21 / 9; }
+.xg.few.n1 .xc .tx { padding-top: 0; }
+.xg.few.n1 .xc h4 { font-size: 28px; }
+.xg.few.n1 .xc .d { -webkit-line-clamp: 4; font-size: 15px; }
+@media (max-width: 760px) {
+  .xg.few.n2, .xg.few.n3 { grid-template-columns: minmax(0, 1fr); }
+  .xg.few.n1 .xc { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .xg.few.n1 .xc .ph { aspect-ratio: 16 / 10; }
+  .xg.few.n1 .xc .tx { padding-top: 14px; }
+  .xg.few.n1 .xc h4 { font-size: 20px; }
+}
 .xc { display: block; position: relative; }
 .xc .ph { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; background: var(--bg-2); }
 .xg.lg .xc .ph { aspect-ratio: 16 / 10; }

@@ -90,11 +90,11 @@
     if (tab === "theme") {
       const season = LA.seasonNow();
       return [...F.themes].sort((a, b) => (b.id === season) - (a.id === season) || (a.group === "photo") - (b.group === "photo") || b.count - a.count)
-        .map((t) => ({ ref: "theme:" + t.id, name: t.name + (t.group === "photo" ? " · 사진" : ""), c: fmt(t.count) + (t.group === "photo" ? "장" : "점"), th: t.thumb || t.cover }));
+        .map((t) => ({ ref: "theme:" + t.id, name: t.name + (t.group === "photo" ? " · 사진" : ""), c: fmt(t.count) + (t.group === "photo" ? "장" : "점"), th: t.thumb || t.cover, f: t.f, fb: [t.cover] }));
     }
-    if (tab === "museum") return F.museums.map((m) => ({ ref: "museum:" + m.id, name: m.name.replace(/\s*\(.*\)$/, ""), c: fmt(m.count) + "점", th: m.thumb || m.cover }));
-    if (tab === "artist") return F.artists.map((a) => ({ ref: "artist:" + a.id, name: a.name, c: fmt(a.count) + "점", th: a.thumb || a.avatar }));
-    if (tab === "era") return ((ERAS && ERAS.eras) || []).map((e) => ({ ref: "era:" + e.id, name: e.name, c: `${e.from}–${e.to} · ${fmt(e.count)}점`, th: e.thumb || e.cover }));
+    if (tab === "museum") return F.museums.map((m) => ({ ref: "museum:" + m.id, name: m.name.replace(/\s*\(.*\)$/, ""), c: fmt(m.count) + "점", th: m.thumb || m.cover, f: m.f, fb: [m.cover] }));
+    if (tab === "artist") return F.artists.map((a) => ({ ref: "artist:" + a.id, name: a.name, c: fmt(a.count) + "점", th: a.thumb || a.avatar, f: a.f, fb: [a.avatar] }));
+    if (tab === "era") return ((ERAS && ERAS.eras) || []).map((e) => ({ ref: "era:" + e.id, name: e.name, c: `${e.from}–${e.to} · ${fmt(e.count)}점`, th: e.thumb || e.cover, f: e.f, fb: [e.cover] }));
     if (tab === "mood") {
       const now = LA.moodNow().id;
       return LA.MOODS.map((m) => { const t = F.themes.find((x) => "theme:" + x.id === m.list) || {}; return { ref: m.list, name: m.name, c: `${m.time} · ♪ ${LA.musicShort(m.music)}`, th: m.cover || t.thumb, mood: m, now: m.id === now }; });
@@ -103,7 +103,7 @@
     pf.playlists.forEach((pl) => out.push({ ref: "my:" + pl.id, name: pl.name, c: `${pl.sources.length}개 묶음`, th: "" }));
     if (pf.favorites.length) out.push({ ref: "special:favorites", name: "즐겨찾기", c: fmt(pf.favorites.length) + "점", th: pf.favorites[0].th });
     out.push({ ref: "special:docent", name: "도슨트 하이라이트", c: "음성·자막 해설", th: R2T + "art_mona_lisa.webp" });
-    out.push({ ref: "special:highlights", name: "오늘의 명작", c: "이용조건 확인 작품 우선", th: R2T + "art_starry_night.webp" });
+    out.push({ ref: "special:highlights", name: "오늘의 명작", c: "매일 바뀌는 대표작", th: R2T + "art_starry_night.webp" });
     (F.collections || []).forEach((c) => out.push({ ref: c.id, name: c.name, c: fmt(c.count) + "점", th: c.thumb }));
     out.push({ ref: "special:mix", name: "전체 셔플", c: "무작위 800점", th: R2T + "art_klimt_the_kiss.webp" });
     return out;
@@ -112,15 +112,42 @@
     $("#srcTabs").innerHTML = TABS.filter(([k]) => k !== "era" || (ERAS && ERAS.eras && ERAS.eras.length))
       .map(([k, n]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${k === srcTab}">${n}</button>`).join("");
   }
+  let srcQ = "";
+  const norm = (x) => String(x || "").toLowerCase().normalize("NFKC").replace(/[\s·・,.'"()\-–—]/g, "");
+  const TAB_NAME = Object.fromEntries(TABS);
+  function cardMatch(c, q) {
+    const extra = c.ref.startsWith("artist:") ? (F.artists.find((a) => "artist:" + a.id === c.ref) || {}).name_en
+      : c.ref.startsWith("museum:") ? [(F.museums.find((m) => "museum:" + m.id === c.ref) || {}).name_en, (F.museums.find((m) => "museum:" + m.id === c.ref) || {}).city].join(" ")
+      : c.ref.startsWith("theme:") ? (F.themes.find((t) => "theme:" + t.id === c.ref) || {}).desc : "";
+    const hay = norm(c.name + " " + (extra || "") + " " + (c.mood ? c.mood.name + c.mood.time : ""));
+    return hay.includes(q);
+  }
+  function scHTML(c, tag) {
+    return `<button type="button" class="sc" role="option" data-ref="${esc(c.ref)}" aria-selected="${c.ref === listRef}"${c.mood ? ` data-mood="${c.mood.id}"` : ""}>
+        <span class="im">${c.th ? LA.img(c.th, "", "", "", { w: 220, f: c.f, fb: c.fb }) : ""}${c.now ? '<span class="mood-n">지금</span>' : ""}${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</span><b>${esc(c.name)}</b><span class="c">${esc(c.c)}</span></button>`;
+  }
   function renderSrc() {
+    const grid = $("#srcGrid"), more = $("#srcMore");
+    const q = norm(srcQ);
+    if (q) { // 검색: 지금 탭에서 거르고, 다른 탭에서 맞는 것도 함께
+      const here = srcCards(srcTab).filter((c) => cardMatch(c, q));
+      const others = TABS.filter(([k]) => k !== srcTab && (k !== "era" || (ERAS && ERAS.eras && ERAS.eras.length)))
+        .map(([k, n]) => ({ k, n, cards: srcCards(k).filter((c) => cardMatch(c, q)) })).filter((g) => g.cards.length);
+      let h = here.length ? `<p class="src-h">${esc(TAB_NAME[srcTab])}에서 <small>${fmt(here.length)}개</small></p>` + here.slice(0, srcAll ? 200 : 12).map((c) => scHTML(c)).join("")
+        : `<p class="src-h">${esc(TAB_NAME[srcTab])}에는 ‘${esc(srcQ)}’와 맞는 묶음이 없어요</p>`;
+      others.forEach((g) => { h += `<p class="src-h">${esc(g.n)}에서 <small>${fmt(g.cards.length)}개</small>${g.cards.length > 4 ? `<button type="button" class="go" data-tab="${g.k}">${esc(g.n)} 탭에서 모두 보기</button>` : ""}</p>` + g.cards.slice(0, 4).map((c) => scHTML(c, g.n)).join(""); });
+      if (!here.length && !others.length) h = `<p class="src-empty">‘${esc(srcQ)}’와 맞는 테마·미술관·작가가 없어요. 다른 낱말로 찾아보세요.</p>`;
+      grid.innerHTML = h;
+      more.hidden = here.length <= 12;
+      more.textContent = srcAll ? "접기" : `${esc(TAB_NAME[srcTab])} 결과 ${fmt(here.length)}개 모두 보기`;
+      return;
+    }
     const cards = srcCards(srcTab);
     const lim = srcAll ? (srcTab === "artist" ? 60 : 200) : 8;
     const k = cards.findIndex((c) => c.ref === listRef);
     if (k >= lim) cards.unshift(cards.splice(k, 1)[0]); // 고른 묶음은 항상 보이게
-    $("#srcGrid").innerHTML = cards.length ? cards.slice(0, lim).map((c) => `<button type="button" class="sc" role="option" data-ref="${esc(c.ref)}" aria-selected="${c.ref === listRef}"${c.mood ? ` data-mood="${c.mood.id}"` : ""}>
-        <span class="im">${c.th ? LA.img(c.th, "") : ""}${c.now ? '<span class="mood-n">지금</span>' : ""}</span><b>${esc(c.name)}</b><span class="c">${esc(c.c)}</span></button>`).join("")
+    grid.innerHTML = cards.length ? cards.slice(0, lim).map((c) => scHTML(c)).join("")
       : `<p class="src-empty">아직 만든 재생목록이 없어요. 작품 화면의 ♡ 로 즐겨찾기를 모으거나 <a href="settings.html">내 액자</a>에서 재생목록을 만들어 보세요.</p>`;
-    const more = $("#srcMore");
     more.hidden = cards.length <= 8;
     more.textContent = srcAll ? "접기" : `${srcTab === "artist" ? "작가 60명" : "전체 " + fmt(cards.length) + "개"} 보기`;
   }
@@ -217,7 +244,7 @@
   }
 
   // ---------- 요약 · 미리보기
-  const durName = () => (S.dur === "docent" ? (S.docent ? "도슨트 길이만큼" : "3분") : S.dur >= 60 ? `${S.dur / 60}분` : `${S.dur}초`);
+  const durName = () => (S.dur === "docent" ? (S.docent ? "도슨트 길이만큼" : "3분") : S.dur >= 3600 ? `${S.dur / 3600}시간` : S.dur >= 60 ? `${S.dur / 60}분` : `${S.dur}초`);
   const vpPortrait = () => innerHeight > innerWidth;
   function setPressed(sel, v) { document.querySelectorAll(sel + " [data-v]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === String(v)))); }
   async function syncSetup() {
@@ -274,6 +301,10 @@
   $("#srcTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; srcTab = b.dataset.t; srcAll = false; renderTabs(); renderSrc(); });
   $("#srcGrid").addEventListener("click", (e) => { const b = e.target.closest(".sc"); if (b) pickList(b.dataset.ref, b.dataset.mood ? LA.MOODS.find((m) => m.id === b.dataset.mood) : null); });
   $("#srcMore").addEventListener("click", () => { srcAll = !srcAll; renderSrc(); });
+  $("#srcQ").addEventListener("input", (e) => { srcQ = e.target.value.trim(); srcAll = false; $("#srcQx").hidden = !srcQ; renderSrc(); });
+  $("#srcQ").addEventListener("keydown", (e) => { if (e.key === "Escape") { e.target.value = ""; srcQ = ""; $("#srcQx").hidden = true; renderSrc(); } e.stopPropagation(); });
+  $("#srcQx").addEventListener("click", () => { $("#srcQ").value = ""; srcQ = ""; $("#srcQx").hidden = true; renderSrc(); $("#srcQ").focus(); });
+  $("#srcGrid").addEventListener("click", (e) => { const g = e.target.closest("[data-tab]"); if (!g) return; e.stopPropagation(); srcTab = g.dataset.tab; srcAll = true; renderTabs(); renderSrc(); }, true);
   addEventListener("resize", () => { if (!started) syncSetup(); });
 
   // ---------- 거실 TV로 보내기: Presentation API(크롬캐스트 등) → 공유 → 주소 복사
@@ -297,7 +328,7 @@
     ${inPlayer ? `<div class="f"><span>보기 방식</span>${segH("mode", [["fit", "작품 전체"], ["cinematic", "시네마틱 줌인"], ["fill", "꽉 채우기"]])}</div>
     <div class="f"><span>화면 방향</span>${segH("orient", [["landscape", "가로"], ["portrait", "세로 피봇"]])}</div>
     <div class="f"><span>화면 회전 (화면 방향과 기기 방향이 다를 때)</span>${segH("rotate", [["90", "시계 방향 90°"], ["-90", "반시계 방향 90°"], ["0", "돌리지 않음"]])}</div>
-    <div class="f"><span>작품당 시간</span>${segH("dur", [["docent", "도슨트 끝날 때까지"], ["30", "30초"], ["60", "1분"], ["180", "3분"], ["300", "5분"], ["600", "10분"]])}<small>도슨트가 없는 작품은 3분 뒤에 넘어가요.</small></div>
+    <div class="f"><span>작품당 시간</span>${segH("dur", [["docent", "도슨트 끝날 때까지"], ["30", "30초"], ["60", "1분"], ["180", "3분"], ["300", "5분"], ["600", "10분"], ["1800", "30분"], ["3600", "1시간"]])}<small>도슨트가 없는 작품은 3분 뒤에 넘어가요.</small></div>
     <div class="f"><span>음성 도슨트</span>${segH("voice", [["voice", "음성 + 자막"], ["text", "자막만"]])}<small id="voiceNote"></small></div>
     <div class="f"><span>도슨트 속도</span>${segH("rate", [["0.8", "0.8×"], ["0.9", "0.9×"], ["1", "1.0×"], ["1.1", "1.1×"], ["1.2", "1.2×"]])}</div>` : ""}
     <div class="f"><span>작품 정보 (로어서드)</span>${segH("lower", [["auto", "처음 12초"], ["always", "항상"], ["off", "숨김"]])}</div>
@@ -371,7 +402,53 @@
   addEventListener("resize", () => { clearTimeout(layout.t); layout.t = setTimeout(() => { if (started) { layout(); resv(); } }, 120); });
 
   // ============================================================ 작품 표시
-  function preload(src) { return new Promise((res, rej) => { const im = new Image(); im.referrerPolicy = "no-referrer"; im.onload = () => res(im); im.onerror = rej; im.src = src; }); }
+  // ---------- 미리 받기: 다음 4점 + 이전 1점을 화면 해상도로 받아 디코딩까지 끝내 둔다 (작은 LRU 캐시)
+  const IMG_CACHE_MAX = 10;
+  const imgCache = new Map(); // src → Promise<HTMLImageElement> (Map 순서 = 최근 사용 순)
+  const slowNet = () => { const c = navigator.connection || {}; return !!(c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || "")); };
+  function preload(src, prio) {
+    if (!src) return Promise.reject(new Error("no src"));
+    if (imgCache.has(src)) { const hit = imgCache.get(src); imgCache.delete(src); imgCache.set(src, hit); return hit; }
+    const p = new Promise((res, rej) => {
+      const im = new Image();
+      im.referrerPolicy = "no-referrer";
+      im.decoding = "async";
+      if (prio) try { im.fetchPriority = prio; } catch (e) { /* 미지원 */ }
+      im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => res(im));
+      im.onerror = rej;
+      im.src = src;
+    });
+    p.catch(() => imgCache.delete(src));
+    imgCache.set(src, p);
+    while (imgCache.size > IMG_CACHE_MAX) imgCache.delete(imgCache.keys().next().value);
+    return p;
+  }
+  const audioWarm = new Map(); // 다음 작품의 녹음 도슨트(mp3) 앞부분을 미리
+  function warmAudio(url) {
+    if (!url || audioWarm.has(url)) return;
+    const a = new Audio(); a.preload = "auto"; a.src = new URL(url, location.href).toString();
+    audioWarm.set(url, a);
+    while (audioWarm.size > 3) { const k = audioWarm.keys().next().value; audioWarm.get(k).src = ""; audioWarm.delete(k); }
+  }
+  let preT = null;
+  function preloadAround() {
+    clearTimeout(preT);
+    const myPos = pos;
+    // 지금 작품이 다 보인 뒤 차례로 (지금 그림과 대역폭을 다투지 않게)
+    preT = setTimeout(async () => {
+      if (!list || myPos !== pos) return;
+      const n = order.length, ahead = slowNet() ? 2 : 4;
+      const ks = []; for (let k = 1; k <= Math.min(ahead, n - 1); k++) ks.push((pos + k) % n);
+      if (n > 2) ks.push((pos - 1 + n) % n);
+      for (const [j, k] of ks.entries()) {
+        if (myPos !== pos) return;
+        const it = list.items[order[k]];
+        if (!it) continue;
+        try { await preload(it.im, j === 0 ? "auto" : "low"); } catch (e) { /* 다음 차례에서 건너뜀 */ }
+        if (j < 2) LA.work(it.i).then((d) => { if (S.docent && S.voice === "voice" && d && d.audio && d.audio.url) warmAudio(d.audio.url); }).catch(() => {});
+      }
+    }, 900);
+  }
   async function show(step = 0, tries = 0) {
     if (!list || !list.items.length) return;
     clearTimeout(timer);
@@ -383,20 +460,29 @@
     P.classList.add("no-script"); resv();
     renderLower(item, null); setSub(-1);
     renderScript(); renderBar(); syncLoopUI();
+    LA.work(item.i).catch(() => {}); // 상세(해설) 데이터는 그림과 동시에
     let pre = null;
-    try { pre = await preload(item.im); }
+    try { pre = await preload(item.im, "high"); }
     catch (e) { if (tries < 5 && token === showToken) return show(step || 1, tries + 1); }
     if (token !== showToken) return;
     slot = 1 - slot;
     const el = slides[slot], other = slides[1 - slot];
-    const img = el.querySelector(".art");
-    img.referrerPolicy = "no-referrer";
-    img.src = item.im; img.alt = `${item.t} — ${item.a || ""}`;
+    // 디코딩이 끝난 이미지를 그대로 끼워 넣는다 → 다음 작품이 바로 뜬다
+    const old = el.querySelector(".art");
+    let img = old;
+    if (pre) {
+      img = pre.isConnected ? pre.cloneNode() : pre;
+      img.className = "art"; img.removeAttribute("style");
+      img.referrerPolicy = "no-referrer";
+      if (img !== old) { old.replaceWith(img); img.addEventListener("load", () => setTimeout(() => layoutMat(el), 650)); }
+    } else { img.referrerPolicy = "no-referrer"; img.src = item.im; }
+    img.alt = `${item.t} — ${item.a || ""}`;
     el.dataset.iw = (pre && pre.naturalWidth) || ""; el.dataset.ih = (pre && pre.naturalHeight) || "";
     el.querySelector(".bg").style.backgroundImage = `url("${item.th || item.im}")`;
     setKenBurns(el, item);
-    img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
+    setTimeout(() => layoutMat(el), 30);
     el.classList.add("on"); other.classList.remove("on");
+    camFadeOut(other);
     store.set("lastWork", { list: listRef, id: item.i, t: item.t, a: item.a, th: item.th });
     workT0 = performance.now();
     schedule(intervalMs()); // 해설이 있으면 prepareDocent 가 다시 정한다
@@ -406,28 +492,136 @@
       detail = d; renderLower(item, d); setMatColor(el, d && d.palette);
       prepareDocent();
     }).catch(() => {});
-    const nxt = list.items[order[(pos + 1) % order.length]];
-    if (nxt) preload(nxt.im).catch(() => {});
+    preloadAround();
   }
-  // 주인공 중심 크롭: 작품마다 실측한 초점(item.f)을 기준으로 cover 배치 + 초점을 고정점으로 Ken Burns
+  // 주인공 중심 크롭: 작품마다 실측한 초점(item.f)을 기준으로 cover 배치
+  //  - 꽉 채우기(fill): 고정 · 시네마틱: 아래 카메라가 매 프레임 확대·이동 (transform 만 바꿔 GPU 합성)
   function layoutSlide(el, item) {
     const img = el.querySelector(".art");
     const iw = Number(el.dataset.iw) || img.naturalWidth, ih = Number(el.dataset.ih) || img.naturalHeight;
-    const reset = () => { ["left", "top", "width", "height", "inset", "transformOrigin", "right", "bottom"].forEach((k) => (img.style[k] = "")); el.classList.remove("boxed"); };
-    if (S.mode === "fit" || !iw || !ih) { reset(); return null; }
+    const reset = () => { ["left", "top", "width", "height", "inset", "transformOrigin", "right", "bottom", "transform"].forEach((k) => (img.style[k] = "")); el.classList.remove("boxed"); };
+    if (S.mode === "fit" || !iw || !ih) { reset(); camStop(el); return null; }
     const W = el.clientWidth || innerWidth, H = el.clientHeight || innerHeight;
     const L = LA.cropLayout(iw, ih, W, H, LA.focalOf(item, iw / ih), S.mode === "cinematic" ? "cinematic" : "cover");
-    Object.assign(img.style, { inset: "auto", right: "auto", bottom: "auto", left: L.left.toFixed(1) + "px", top: L.top.toFixed(1) + "px", width: L.w.toFixed(1) + "px", height: L.h.toFixed(1) + "px", transformOrigin: `${L.fx.toFixed(1)}px ${L.fy.toFixed(1)}px` });
+    if (S.mode === "cinematic") {
+      Object.assign(img.style, { inset: "auto", right: "auto", bottom: "auto", left: "0px", top: "0px", width: L.w.toFixed(1) + "px", height: L.h.toFixed(1) + "px", transformOrigin: "0 0" });
+      el.classList.remove("boxed");
+      const c = cams.get(el);
+      if (c && c.item === item) Object.assign(c, { W, H, L }), camApply(c);
+      return L;
+    }
+    camStop(el);
+    Object.assign(img.style, { inset: "auto", right: "auto", bottom: "auto", left: L.left.toFixed(1) + "px", top: L.top.toFixed(1) + "px", width: L.w.toFixed(1) + "px", height: L.h.toFixed(1) + "px", transformOrigin: `${L.fx.toFixed(1)}px ${L.fy.toFixed(1)}px`, transform: "" });
     el.classList.toggle("boxed", !L.covers);
     return L;
   }
   function setKenBurns(el, item) {
-    el.style.setProperty("--dur", Math.max(30, intervalMs() / 1000) + 6 + "s");
-    const L = layoutSlide(el, item || currentWork);
-    const zmax = L ? L.zmax : 1.12;
-    el.style.setProperty("--s0", "1");
-    el.style.setProperty("--s1", Math.max(1.0, Math.min(zmax, 1.08 + Math.random() * 0.06)).toFixed(3));
+    item = item || currentWork;
+    camStop(el);
+    const L = layoutSlide(el, item);
+    if (S.mode === "cinematic" && L) camStart(el, item, L);
   }
+
+  // ============================================================ 시네마틱 카메라
+  // 작품마다(id 로 정해지는 무작위) 서로 다른 카메라 연출을 이어 붙인다:
+  //   밀어 들어가기(push-in) · 가로/세로로 훑기(pan·tilt) · 천천히 떠돌기(drift) · 물러나기(pull-back)
+  // 상태 = { s: cover 대비 배율(≥1), cx, cy: 화면 가운데에 올 그림 위 점(0~1) } → 매 프레임 cover 를 벗어나지 않게 잘라
+  // translate3d + scale 로 그린다. 그림 가장자리(빈칸)는 절대 보이지 않는다. 재생을 멈추면 카메라도 멈춘다.
+  const cams = new Map();
+  const REDUCE = matchMedia("(prefers-reduced-motion: reduce)");
+  let camRun = false;
+  function rng(seed) { let h = (LA.crc32(String(seed)) || 1) >>> 0; return () => { h ^= h << 13; h >>>= 0; h ^= h >>> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; }; }
+  const ease = (u) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, u)));
+  const lerp = (a, b, u) => a + (b - a) * u;
+  function camRange(c, s) { // 배율 s 에서 화면 가운데로 올 수 있는 점의 범위
+    const hx = c.W / (2 * c.L.w * s), hy = c.H / (2 * c.L.h * s);
+    return { x0: Math.min(0.5, hx), x1: Math.max(0.5, 1 - hx), y0: Math.min(0.5, hy), y1: Math.max(0.5, 1 - hy) };
+  }
+  function camClamp(c, st) {
+    const r = camRange(c, st.s);
+    return { s: st.s, cx: Math.min(r.x1, Math.max(r.x0, st.cx)), cy: Math.min(r.y1, Math.max(r.y0, st.cy)) };
+  }
+  function shotLen() {
+    // 작품당 시간에 맞춘 한 컷의 길이: 짧게 보면 한 컷으로 끝까지, 길게 보면(10분~1시간) 30~45초 컷을 계속 이어 붙인다
+    const D = (S.dur === "docent" ? (tl && tl.dur ? tl.dur / 1000 + 6 : 180) : intervalMs() / 1000);
+    if (D <= 50) return (D + 4) * 1000;
+    const n = Math.max(1, Math.round(D / 38));
+    return Math.min(46, Math.max(28, D / n)) * 1000;
+  }
+  function camStart(el, item, L) {
+    const iw = Number(el.dataset.iw), ih = Number(el.dataset.ih);
+    const fc = LA.focalOf(item, iw / ih);
+    const W = el.clientWidth || innerWidth, H = el.clientHeight || innerHeight;
+    const day = new Date().toDateString();
+    const c = { el, img: el.querySelector(".art"), item, fc, L, W, H, rnd: rng(item.i + day), shots: [], t: 0, last: performance.now(), fading: false };
+    // 화면 해상도보다 작은 그림은 덜 확대 (흐려 보이지 않게)
+    const dens = iw / L.w * (window.devicePixelRatio || 1);
+    const hard = fc.k === 1 || fc.k === 3 || fc.k === 4 || fc.k === -1;
+    c.zcap = Math.max(1.08, Math.min(1.34, hard ? Math.max(1.12, L.zmax + 0.12) : 1.3, dens > 0 ? Math.max(1.1, 0.85 + dens * 0.45) : 1.3));
+    c.amp = REDUCE.matches ? 0.5 : 1;
+    // 처음 구도: cover 배치(얼굴은 화면 위쪽 40%) 그대로에서 출발
+    c.C0 = { cx: (W / 2 - L.left) / L.w, cy: (H / 2 - L.top) / L.h };
+    c.P = { cx: fc.cx, cy: fc.cy };
+    const spareX = L.w / W, spareY = L.h / H; // 1 보다 크면 그 방향으로 훑을 여유
+    const r = c.rnd();
+    c.plan = spareX > 1.25 ? ["pan", "push", "drift", "pull", "drift"] : spareY > 1.25 ? (hard ? ["push", "tilt", "drift", "pull", "drift"] : ["tilt", "push", "drift", "pull"])
+      : r < 0.4 ? ["push", "drift", "pull", "drift", "push"] : r < 0.7 ? ["drift", "push", "drift", "pull"] : ["pull", "drift", "push", "drift"];
+    cams.set(el, c);
+    c.state0 = camClamp(c, { s: 1, cx: c.C0.cx, cy: c.C0.cy });
+    camApply(c);
+    if (!camRun) { camRun = true; requestAnimationFrame(camTick); }
+  }
+  function camNextShot(c) {
+    const r = c.rnd, k = c.shots.length, z = c.zcap, A = c.amp;
+    const from = k ? c.shots[k - 1].to : c.state0;
+    const type = c.plan[k % c.plan.length];
+    const zIn = 1 + (z - 1) * (0.72 + 0.28 * r()) * A;
+    const near = (u) => ({ cx: lerp(from.cx, c.P.cx, u), cy: lerp(from.cy, c.P.cy, u) });
+    let to;
+    if (type === "push") to = Object.assign({ s: Math.max(from.s + 0.06 * A, zIn) }, near(0.85));
+    else if (type === "pull") to = { s: 1 + (z - 1) * 0.12, cx: lerp(c.P.cx, c.C0.cx, 0.6), cy: lerp(c.P.cy, c.C0.cy, 0.6) };
+    else if (type === "pan" || type === "tilt") {
+      const s1 = Math.max(from.s, 1 + 0.06 * A), rg = camRange(c, s1);
+      if (type === "pan") { const toRight = from.cx < 0.5 ? 1 : 0; to = { s: s1 + 0.04 * A, cx: lerp(from.cx, toRight ? rg.x1 : rg.x0, 0.55 * A + 0.25), cy: lerp(from.cy, c.P.cy, 0.5) }; }
+      else { const up = c.P.cy < from.cy; to = { s: s1 + 0.04 * A, cy: lerp(from.cy, up ? Math.max(rg.y0, c.P.cy) : rg.y1, 0.6 * A + 0.2), cx: lerp(from.cx, c.P.cx, 0.5) }; }
+    } else { // drift: 초점 주변을 천천히 (보호 상자 안의 다른 점으로)
+      const fc = c.fc, bx = Math.max(0.06, (fc.x1 - fc.x0) / 2), by = Math.max(0.06, (fc.y1 - fc.y0) / 2);
+      const ang = r() * Math.PI * 2;
+      to = { s: Math.min(z, Math.max(1.04, from.s + (r() - 0.45) * 0.08 * A)), cx: c.P.cx + Math.cos(ang) * bx * 0.9 * A, cy: c.P.cy + Math.sin(ang) * by * 0.7 * A };
+    }
+    to.s = Math.min(z, Math.max(1, to.s));
+    to = camClamp(c, to);
+    // 너무 작게 움직이면 연출이 안 보인다 → 최소 이동량 보장 (배율 4% 또는 화면 6%)
+    const moved = Math.abs(to.s - from.s) / 0.04 + Math.hypot((to.cx - from.cx) * c.L.w / c.W, (to.cy - from.cy) * c.L.h / c.H) / 0.06;
+    if (moved < 1) to = camClamp(c, { s: Math.min(z, from.s + (from.s < (1 + z) / 2 ? 0.07 : -0.07) * A), cx: to.cx, cy: to.cy });
+    const t0 = k ? c.shots[k - 1].t1 : 0;
+    c.shots.push({ from, to, t0, t1: t0 + shotLen() * (0.85 + 0.3 * r()) });
+  }
+  function camState(c) {
+    while (!c.shots.length || c.t >= c.shots[c.shots.length - 1].t1) camNextShot(c);
+    const sh = c.shots.find((x) => c.t < x.t1) || c.shots[c.shots.length - 1];
+    const u = ease((c.t - sh.t0) / (sh.t1 - sh.t0));
+    return camClamp(c, { s: lerp(sh.from.s, sh.to.s, u), cx: lerp(sh.from.cx, sh.to.cx, u), cy: lerp(sh.from.cy, sh.to.cy, u) });
+  }
+  function camApply(c) {
+    const st = camState(c), w = c.L.w * st.s, h = c.L.h * st.s;
+    const X = Math.min(0, Math.max(c.W - w, c.W / 2 - st.cx * w)), Y = Math.min(0, Math.max(c.H - h, c.H / 2 - st.cy * h));
+    c.img.style.transform = `translate3d(${X.toFixed(2)}px, ${Y.toFixed(2)}px, 0) scale(${st.s.toFixed(5)})`;
+    c.now = st;
+  }
+  function camTick(now) {
+    if (!cams.size) { camRun = false; return; }
+    cams.forEach((c) => {
+      const dt = Math.min(100, now - c.last); c.last = now;
+      if ((playing || c.fading) && !document.hidden) c.t += dt;
+      camApply(c);
+    });
+    requestAnimationFrame(camTick);
+  }
+  function camStop(el) { const c = cams.get(el); if (c) { cams.delete(el); } }
+  function camFadeOut(el) { const c = cams.get(el); if (!c) return; c.fading = true; setTimeout(() => { if (cams.get(el) === c && !el.classList.contains("on")) cams.delete(el); }, 1800); }
+  LA._cam = { cams, state: () => { const c = cams.get(slides[slot]); return c && c.now; } }; // 점검용
+
   const MAT_COLORS = { ivory: "#efe9dd", white: "#f6f6f4", charcoal: "#2b2a28" };
   function layoutMat(el) {
     const im = el && el.querySelector(".art"), mat = el && el.querySelector(".mat");
@@ -486,7 +680,8 @@
     $("#nextUp").hidden = !nx || order.length < 2;
     if (!nx) return;
     $("#nextImg").referrerPolicy = "no-referrer";
-    $("#nextImg").src = nx.th || nx.im; $("#nextTitle").textContent = nx.t;
+    { const ni = $("#nextImg"); ni.dataset.fb = nx.th && nx.im && nx.th !== nx.im ? nx.im : ""; ni.classList.remove("img-miss"); ni.onerror = () => LA.imgFail(ni); ni.src = nx.th || nx.im; }
+    $("#nextTitle").textContent = nx.t;
   }
 
   // ============================================================ 3) 도슨트 · 챕터
@@ -942,10 +1137,9 @@
     const item = cur(), d = detail || {};
     const sections = (d.body || []).map((b) => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join("");
     const note = d.artist_note && d.artist_note.p ? `<div class="artist-note"><h4>작가에 대하여 · ${esc(item.a)}</h4><p>${esc(d.artist_note.p)}</p></div>` : "";
-    const rightsNote = d.rights === "unverified" ? '<p class="rights-note small">ⓘ 이용조건을 확인하고 있는 외부 디지털 갤러리 자료입니다.</p>' : "";
     const meta = [d.year || item.y, d.medium, d.dims, d.museum_name].filter(Boolean).map(esc).join(" · ");
     $("#infoBody").innerHTML = `<h3>${esc(item.t)}</h3>${d.title_en ? `<p class="faint">${esc(d.title_en)}</p>` : ""}
-      <p class="muted" style="margin-top:6px">${esc(item.a || "")}</p><p class="faint small" style="margin-top:6px">${meta}</p>${rightsNote}
+      <p class="muted" style="margin-top:6px">${esc(item.a || "")}</p><p class="faint small" style="margin-top:6px">${meta}</p>
       ${sections || (d.desc_en ? `<h4>MUSEUM NOTE</h4><p lang="en">${esc(d.desc_en)}</p>` : '<p class="faint" style="margin-top:20px">아직 이 작품만의 해설이 없습니다.</p>')}
       ${note}<p style="margin-top:24px"><a class="btn btn-line btn-sm" href="${LA.workUrl(item.i, listRef)}">작품 상세 보기 ${icon("arrow")}</a></p>`;
   }
