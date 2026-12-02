@@ -168,13 +168,25 @@
    "id": "h-seollal",
    "name": "설날",
    "group": "holiday",
-   "desc": "한 해의 첫날, 세배와 연날리기",
+   "desc": "새해 첫날의 세화 — 까치호랑이, 세배와 윷놀이",
    "concepts": [
     "seollal"
    ],
    "photo_q": [
-    "lunar new year",
+    "korean lunar new year",
     "hanbok",
+    "korean traditional new year",
+    "yut nori"
+   ],
+   "cover_ids": [
+    "wd_Q20880268"
+   ],
+   "pin_ids": [
+    "wd_Q20880283",
+    "cma_151005",
+    "cma_160126"
+   ],
+   "drop_q": [
     "kite flying",
     "chinese new year lanterns"
    ]
@@ -183,34 +195,42 @@
    "id": "h-chuseok",
    "name": "추석",
    "group": "holiday",
-   "desc": "보름달 아래 풍요로운 한가위",
+   "desc": "보름달 아래 풍요로운 한가위 — 추수와 둥근 달",
    "concepts": [
     "chuseok",
-    "moon"
+    "fullmoon"
    ],
    "photo_q": [
-    "full moon",
+    "full moon night",
     "harvest moon",
-    "rice field autumn",
-    "persimmon"
+    "rice harvest korea",
+    "persimmon tree autumn"
+   ],
+   "cover_ids": [
+    "cma_161671"
+   ],
+   "pin_ids": [
+    "met_56898",
+    "nga_178273",
+    "met_36742"
    ]
   },
   {
    "id": "h-buddha",
    "name": "부처님오신날",
    "group": "holiday",
-   "desc": "연등과 사찰, 부처의 얼굴",
+   "desc": "연등과 사찰, 불화와 보살의 얼굴",
    "concepts": [
-    "buddha",
-    "lantern",
-    "lotus"
+    "buddha"
    ],
    "photo_q": [
-    "lotus lantern",
-    "buddhist temple lantern",
-    "temple korea",
+    "lotus lantern festival",
+    "buddhist lantern korea",
+    "korean buddhist temple",
     "buddha statue"
-   ]
+   ],
+   "cover_ids": [],
+   "pin_ids": []
   },
   {
    "id": "h-halloween",

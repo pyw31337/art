@@ -114,6 +114,13 @@ def sentences(text: str, limit_chars: int = 520) -> list[str]:
     if not text:
         return []
     parts = textfix.split_sentences(text)  # 'P.' 같은 이름 머리글자·약어에서는 나누지 않는다
+    merged = []
+    for p in parts:  # 한국어 문장 속 머리글자('로스앤젤레스의 J. 폴 게티')에서 끊긴 것은 다음 문장과 잇는다
+        if merged and re.search(r"(?:^|\s)[A-Z]\.$", merged[-1].strip()):
+            merged[-1] = merged[-1].rstrip() + " " + p.lstrip()
+        else:
+            merged.append(p)
+    parts = merged
     out, total = [], 0
     for p in parts:
         p = p.strip()
@@ -314,6 +321,14 @@ def is_object(dept: str, cls: str, medium: str) -> bool:
 EXTRA_MUSEUMS = {
     "europeana": {"name_kr": "유로피아나", "name_en": "Europeana", "city": "유럽 여러 기관",
                   "description": "유럽 3,000여 문화기관의 디지털 소장품을 한곳에 모은 EU 문화유산 플랫폼. 퍼블릭 도메인·CC0·CC BY 처럼 자유롭게 쓸 수 있는 이미지만 모았습니다 (제공 기관은 작품마다 표시)."},
+    "smithsonian": {"name_kr": "스미소니언 협회 (기타 소장품)", "name_en": "Smithsonian Institution", "city": "미국 워싱턴 D.C.",
+                    "description": "스미소니언 박물관들의 오픈액세스 CC0 소장품 가운데 미술관 밖(자연사·기록 등)에서 온 이미지."},
+    "si_african": {"name_kr": "스미소니언 국립 아프리카 미술관", "name_en": "National Museum of African Art", "city": "미국 워싱턴 D.C.",
+                   "description": "아프리카 전통·현대 미술을 모은 스미소니언 미술관. 오픈액세스 CC0 이미지."},
+    "si_nmaahc": {"name_kr": "스미소니언 국립 흑인 역사문화 박물관", "name_en": "National Museum of African American History and Culture", "city": "미국 워싱턴 D.C.",
+                  "description": "미국 흑인의 역사와 문화를 사진·기록으로 전하는 국립 박물관. 오픈액세스 CC0 이미지."},
+    "si_nmah": {"name_kr": "스미소니언 국립 미국사 박물관", "name_en": "National Museum of American History", "city": "미국 워싱턴 D.C.",
+                "description": "미국의 생활사·디자인·사진을 모은 국립 박물관. 오픈액세스 CC0 이미지."},
     "si_saam": {"name_kr": "스미소니언 미국 미술관", "name_en": "Smithsonian American Art Museum", "city": "미국 워싱턴 D.C.",
                 "description": "미국 미술 300여 년을 아우르는 스미소니언의 미술관. 오픈액세스 CC0 이미지."},
     "si_npg": {"name_kr": "스미소니언 국립 초상화 갤러리", "name_en": "National Portrait Gallery", "city": "미국 워싱턴 D.C.",
@@ -492,6 +507,11 @@ def main():
                   else "kogl" if lic.startswith("kogl") else "cc0")  # kogl: 공공누리 (e뮤지엄) — 유형은 license
         t_ko, t_en = clean(a.get("title") or a.get("title_en")), clean(a.get("title_en"))
         genre = a.get("genre") or ""
+        if prefix == "si":
+            # 스미소니언: 미술·사진·디자인 유닛만 미술관으로, 그 밖(식물표본·시설 등)은 '스미소니언'으로 묶는다
+            src = {"si_nmaa": "si_asian", "si_fsg": "si_asian"}.get(src, src)
+            if src not in EXTRA_MUSEUMS and src not in ("si_african", "si_nmaahc", "si_nmah"):
+                src = "smithsonian"
         works[a["id"]] = {
             "id": a["id"], "title": t_ko, "title_en": t_en if t_en and t_en != t_ko else "",
             "artist": ko or ("작가 미상" if is_unknown(en) else en), "artist_en": "" if is_unknown(en) else en,
@@ -610,7 +630,9 @@ def main():
         meta = {**EXTRA_MUSEUMS.get(mid, {}), **mus_meta.get(mid, {})}
         label = meta.get("name_kr") or strip_paren(items[0].get("museum_label") or mid)
         # 대표 이미지: 미술관 사진 → 없으면 해설 있는 회화 → 회화
-        rep = sorted(items, key=lambda x: (x.get("story") is None and x.get("review") is None, "painting" not in (x.get("tags") or "").lower() and x["source"] != "curated"))[0]
+        def _ratio_bad(x):  # 두루마리처럼 아주 길쭉한 그림은 카드에서 띠처럼 흐려진다
+            return bool(x.get("w") and x.get("h")) and not (0.6 <= x["w"] / x["h"] <= 2.2)
+        rep = sorted(items, key=lambda x: (_ratio_bad(x), x.get("story") is None and x.get("review") is None, "painting" not in (x.get("tags") or "").lower() and x["source"] != "curated"))[0]
         cover = meta.get("image") or rep["img"]
         museums.append({
             "id": mid, "name": label, "name_en": meta.get("name_en") or "", "city": meta.get("city") or "",
@@ -740,7 +762,7 @@ def main():
     wd_origin = load("enrich/wd_origin.json", {}) or {}
     for w in everything:
         if w.get("kind") == "photo":
-            w["subj"] = [w.get("topic_q")] if w.get("topic_q") else []
+            w["subj"] = []  # 검색어(topic_q)를 태그로 쓰면 느슨한 검색 결과가 모두 그 주제로 잡힌다 → 제목·설명으로만
         else:
             nat = " ".join(((profiles.get(w.get("artist_id") or "") or {}).get("facts") or {}).get("nationality") or [])
             w["origin"] = " ".join(filter(None, [w.get("origin"), wd_origin.get(w["id"]), nat, "korean 한국" if w.get("korean") else "",
@@ -750,15 +772,23 @@ def main():
         w["nsfw"] = unified.is_sensitive(w)
     theme_ids = {t["id"]: t for t in themes}
     new_theme_counts = {}
+    ev_by_id = {w["id"]: w for w in everything}
+    tcfg_by_id = {t["id"]: t for t in tcfg.get("themes", [])}
     for t in tcfg.get("themes", []):
         members = unified.theme_members(t, everything)
+        # 큐레이션: pin_ids(맨 앞에 둘 작품) · cover_ids(대표 이미지 후보, 앞에서부터) — config/themes.json
+        pins = [ev_by_id[i] for i in (t.get("cover_ids") or []) + (t.get("pin_ids") or []) if i in ev_by_id]
+        if pins:
+            pin_set = {w["id"] for w in pins}
+            members = list({w["id"]: w for w in pins}.values()) + [w for w in members if w["id"] not in pin_set]
         if t["id"] in theme_ids:  # 예전 주제(예: 성탄)는 그룹·이름을 새 정의로 바꾸고 작품을 합친다
             old_ids = {w["id"] for w in by_theme[t["id"]]}
             members = by_theme[t["id"]] + [w for w in members if w["id"] not in old_ids]
         if len(members) < 12:
             new_theme_counts[t["id"]] = len(members)
             continue
-        members = unified.interleave(sorted(members, key=unified.quality), key=lambda w: w.get("genre_code"))[:THEME_MAX]
+        npin = len(pins)
+        members = members[:npin] + unified.interleave(sorted(members[npin:], key=unified.quality), key=lambda w: w.get("genre_code"))[:THEME_MAX - npin]
         by_theme[t["id"]] = members
         meta = {"id": t["id"], "name": t["name"], "group": t["group"], "desc": t.get("desc", ""), "count": len(members), "mixed": 1}
         if t["id"] in theme_ids:
@@ -772,6 +802,10 @@ def main():
         items = by_theme.get(t["id"]) or []
         pool = [w for w in items[:400] if not w.get("object") or t["group"] in ("genre", "daily")]
         best = unified.pick_cover(pool or items[:400], focal, prefer_face=t["id"] in ("portrait",))
+        fixed = [ev_by_id[i] for i in ((tcfg_by_id.get(t["id"]) or {}).get("cover_ids") or []) if i in ev_by_id]
+        if fixed:
+            best = fixed[0]
+            t["cover_fixed"] = 1  # 사람이 고른 대표 이미지 — 화면 후처리(scripts/ui/postbuild.py)도 바꾸지 않는다
         if best:
             t["cover"], t["thumb"] = best["img"], unified.sharp_thumb(best)
             t["cover_id"] = best["id"]
@@ -1424,6 +1458,13 @@ def detail(w: dict, audio_map: dict) -> dict:
     if w.get("fun_en"):
         d["fun_en"] = w["fun_en"]
     lines, is_spoken = docent_lib.effective(w["id"], docent_script(w), SPOKEN)
+    fixed = []
+    for l in lines:  # 노드가 다듬은 구어체 줄도 머리글자('J.')에서 끊겼으면 다음 줄과 잇는다
+        if fixed and fixed[-1].get("l") == l.get("l") and re.search(r"(?:^|\s)[A-Z]\.$", fixed[-1].get("t", "").strip()):
+            fixed[-1] = {**fixed[-1], "t": fixed[-1]["t"].rstrip() + " " + l.get("t", "").lstrip()}
+        else:
+            fixed.append(l)
+    lines = fixed
     d["docent"] = lines
     if is_spoken:
         d["spoken"] = 1

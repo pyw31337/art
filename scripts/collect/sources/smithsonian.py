@@ -20,7 +20,7 @@ API = "https://api.si.edu/openaccess/api/v1.0/search"
 UNITS = {
     "SAAM": ("si_saam", "스미소니언 미국 미술관", "Smithsonian American Art Museum", "painting"),
     "NPG": ("si_npg", "스미소니언 국립 초상화 갤러리", "National Portrait Gallery", "painting"),
-    "FSG": ("si_asian", "스미소니언 국립 아시아 미술관", "National Museum of Asian Art", ""),
+    "NMAA": ("si_asian", "스미소니언 국립 아시아 미술관", "National Museum of Asian Art", ""),
     "CHNDM": ("si_cooper", "쿠퍼 휴잇 스미소니언 디자인 박물관", "Cooper Hewitt, Smithsonian Design Museum", "object"),
     "HMSG": ("si_hirshhorn", "허시혼 미술관", "Hirshhorn Museum and Sculpture Garden", "modern"),
     "NMAfA": ("si_african", "스미소니언 국립 아프리카 미술관", "National Museum of African Art", "object"),
@@ -98,12 +98,13 @@ def collect(key: str, cursor: dict, budget: int, known: set, max_calls: int = 30
     jobs = [("unit", u, f'unit_code:{u} AND online_media_type:Images AND media_usage:CC0') for u in UNITS]
     try:
         vocab = json.load(open(__import__("pathlib").Path(__file__).resolve().parents[3] / "config/search_vocab.json"))["concepts"]
-        jobs += [("topic", c["id"], f'"{c["en"][0]}" AND online_media_type:Images AND media_usage:CC0') for c in vocab if c.get("en")]
+        units = " OR ".join(f"unit_code:{u}" for u in UNITS)  # 주제 검색도 미술·사진·디자인 유닛 안에서만 (식물표본·시설 사진 제외)
+        jobs += [("topic", c["id"], f'"{c["en"][0]}" AND ({units}) AND online_media_type:Images AND media_usage:CC0') for c in vocab if c.get("en")]
     except (OSError, ValueError, KeyError):
         pass
     per_job = max(30, budget // 12)
     for kind, jid, q in jobs:
-        cur = cursor.setdefault(f"{kind}:{jid}", {"start": 0})
+        cur = cursor.setdefault(f"{kind}{'u' if kind == 'topic' else ''}:{jid}", {"start": 0})  # 주제 검색은 유닛 제한 뒤 새 커서(topicu)
         if cur.get("done"):
             continue
         got = 0
