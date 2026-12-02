@@ -1,16 +1,16 @@
 {
   "node": "home-imac",
-  "started_at": "2026-12-02T17:25:50+00:00",
+  "started_at": "2026-12-02T20:47:03+00:00",
   "sources": {
     "aic": {
       "status": "success",
       "new": 100,
-      "seconds": 4.2
+      "seconds": 6.0
     },
     "cma": {
       "status": "success",
       "new": 100,
-      "seconds": 4.6
+      "seconds": 3.9
     },
     "met": {
       "status": "failed",
@@ -18,7 +18,7 @@
       "error": "GET 실패: https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=%2A&hasImages=true&isPublicDomain=true&medium=Painti (HTTP Error 403: Forbidden)"
     }
   },
-  "finished_at": "2026-12-02T17:27:04+00:00",
+  "finished_at": "2026-12-02T20:48:10+00:00",
   "total_new": 200,
-  "catalog_total": 50383
+  "catalog_total": 51526
 }
