@@ -174,7 +174,7 @@
     $("related").hidden = false;
     $("relTitle").textContent = d.artist_id ? `${d.artist}의 다른 작품` : `${l.title}의 다른 작품`;
     $("relMore").href = LA.collectionUrl(...relRef.split(":"));
-    $("relRow").innerHTML = others.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i, from)}"><div class="frame">${img(w.th, w.t)}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.y || "")}</p></a>`).join("");
+    $("relRow").innerHTML = others.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i, from)}"><div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"')}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.y || "")}</p></a>`).join("");
   }).catch(() => {});
 
   LA.footer();

@@ -10,6 +10,8 @@ on:
       - 'data/catalog/**'
       - 'data/media/manual_links.json'
       - 'data/media/channels.json'
+      - 'data/enrich/focal.json'          # 작품별 초점(얼굴·주인공) 갱신 → 목록 항목 "f" 반영
+      - 'data/enrich/focal_manual.json'
   workflow_dispatch:
 
 permissions:

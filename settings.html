@@ -511,7 +511,7 @@
     // ---------------- 즐겨찾기
     function drawFavs() {
       const fv = prefs.get().favorites;
-      $("favs").innerHTML = fv.length ? fv.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i)}"><div class="frame">${img(w.th, w.t)}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.a || "")}</p></a>`).join("")
+      $("favs").innerHTML = fv.length ? fv.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i)}"><div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"')}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.a || "")}</p></a>`).join("")
         : `<p class="empty" style="grid-column:1/-1">아직 즐겨찾기한 작품이 없습니다.</p>`;
       $("playFav").hidden = !fv.length;
     }

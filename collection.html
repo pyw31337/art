@@ -676,10 +676,11 @@
         // 원본이 1280px 보다 작으면 위키미디어가 큰 썸네일을 거절한다 → 원본 주소로 한 번 더
         if (!triedOrig && meta.portrait_orig) { triedOrig = true; hero.querySelectorAll(".bgimg,.portrait").forEach((n) => { n.src = meta.portrait_orig; }); return; }
         hero.classList.remove("has-portrait"); hero.querySelectorAll(".bgimg,.portrait").forEach((n) => n.remove());
-        const c = meta.cover || (data.items[0] && data.items[0].im); if (c) hero.insertAdjacentHTML("afterbegin", img(c, "", "bgimg", 'loading="eager" onload="LA.focus(this)"')); });
+        const c = meta.cover || (data.items[0] && data.items[0].im); const ci = data.items.find((x) => x.im === c || x.th === c); if (c) hero.insertAdjacentHTML("afterbegin", img(c, "", "bgimg", LA.fattr(ci) + ' loading="eager" onload="LA.focus(this)"')); });
     } else {
       const cover = meta.cover || (data.items[0] && data.items[0].im);
-      if (cover) hero.insertAdjacentHTML("afterbegin", img(cover, "", "bgimg", 'loading="eager" fetchpriority="high" onload="LA.focus(this)"'));
+      const coverItem = data.items.find((x) => x.im === cover || x.th === cover);
+      if (cover) hero.insertAdjacentHTML("afterbegin", img(cover, "", "bgimg", LA.fattr(coverItem) + ' loading="eager" fetchpriority="high" onload="LA.focus(this)"'));
       if (type === "artist" && data.items[0]) hero.insertAdjacentHTML("beforeend", `<a class="hero-credit" href="${LA.workUrl(data.items[0].i, ref)}">대표작 · ${esc(data.items[0].t)}</a>`);
     }
     document.getElementById("actions").innerHTML = `
@@ -698,7 +699,7 @@
       const chunk = items.slice(shown, shown + PAGE);
       grid.insertAdjacentHTML("beforeend", chunk.map((w) => `
         <a class="work-tile" href="${LA.workUrl(w.i, ref)}">
-          <div class="frame">${img(w.th, w.t)}</div>
+          <div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"')}</div>
           <p class="t">${esc(w.t)}</p>
           <p class="a">${esc(type === "artist" ? (w.y || "") + (w.m ? " · " + w.m : "") : w.a + (w.y ? ", " + w.y : ""))}</p>
           ${w.s ? '<span class="badge docent">한국어 해설</span>' : ""}
