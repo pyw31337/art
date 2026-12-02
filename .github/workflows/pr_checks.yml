@@ -24,8 +24,10 @@ jobs:
       - name: Python syntax
         run: python -m compileall -q scripts tests
       - name: JS syntax
-        run: for f in assets/app/*.js sw.js; do node --check "$f"; done
+        run: for f in assets/app/*.js admin/*.js sw.js; do node --check "$f"; done
       - name: Build site data
         run: python scripts/build_site_data.py
+      - name: Build admin status (/admin · 렛츠허브 공용 JSON)
+        run: python scripts/record_observability.py && python scripts/build_admin_status.py
       - name: Check build invariants
         run: python tests/check_build.py

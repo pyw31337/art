@@ -82,7 +82,7 @@ scripts/record_observability.py            실측값 기록 → data/observabili
 | `stats.json` | 실측 통계 (푸터 표시) | <1KB |
 
 ### 운영 점검 (2026-12 추가)
-- `status.html`: 수집·빌드 상태를 공개해도 되는 실측값(`stats.json`, `data/observability/latest.json`)만 읽기 전용으로 보여 준다. 관리 기능·비밀번호 없음.
+- `admin/`: 읽기 전용 관리 화면. 자세한 내용은 [ADMIN.md](ADMIN.md). `status.html` 은 여기로 넘기는 안내 페이지.
 - `scripts/report_health.py`: 매일 수집 뒤 실행 요약(GitHub Actions Summary)에 출처별 결과 표를 남기고, 실패한 출처·단계가 있으면 라벨 `pipeline-health` 이슈를 연다(정상화되면 자동으로 닫음). Secrets 에 `LETSART_ALERT_WEBHOOK` 을 넣으면 Slack/Discord 로도 보낸다.
 - `scripts/update_readme_stats.py`: README 의 데이터 숫자를 빌드 실측값으로 자동 갱신.
 - `tests/check_build.py` + `.github/workflows/pr_checks.yml`: PR 마다 빌드 후 비밀번호 박힌 관리자 페이지 없음 · 검색 색인 모양 · 오늘의 명작 앞 300점의 이용조건 확인 여부를 점검.

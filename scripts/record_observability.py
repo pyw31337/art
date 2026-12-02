@@ -57,6 +57,13 @@ payload = {
                "images_on_r2": stats.get("images_on_r2"), "with_voice_audio": stats.get("with_voice_audio"),
                "with_wikipedia": stats.get("with_wikipedia"), "with_videos": stats.get("with_videos")},
     "collector_node": run.get("node"),
+    # 렛츠허브가 이 서비스의 상세(관리 화면·상태 JSON)로 바로 이어지게 하는 공개 주소 (원장 계약의 선택 항목)
+    "links": {
+        "admin": "https://pyw31337.github.io/art/admin/",
+        "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
+        "site": "https://pyw31337.github.io/art/",
+        "repo": "https://github.com/pyw31337/art",
+    },
 }
 out = ROOT / "data/observability/latest.json"
 out.parent.mkdir(parents=True, exist_ok=True)

@@ -149,6 +149,11 @@ jobs:
         if: always()
         run: python scripts/record_observability.py
 
+      - name: Build admin status (/admin · 렛츠허브 공용 JSON)
+        if: always()
+        continue-on-error: true
+        run: python scripts/build_admin_status.py
+
       - name: Update README numbers
         if: always()
         continue-on-error: true

@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261202T035114Z",
-  "observed_at": "2026-12-02T03:51:14.398647+00:00",
+  "run_id": "art-20261202T041839Z",
+  "observed_at": "2026-12-02T04:18:39.076076+00:00",
   "service_id": "art",
   "source": "met+cma+aic open access",
   "stages": {
@@ -47,5 +47,11 @@
     "with_wikipedia": 694,
     "with_videos": 7508
   },
-  "collector_node": "home-imac"
+  "collector_node": "home-imac",
+  "links": {
+    "admin": "https://pyw31337.github.io/art/admin/",
+    "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
+    "site": "https://pyw31337.github.io/art/",
+    "repo": "https://github.com/pyw31337/art"
+  }
 }
