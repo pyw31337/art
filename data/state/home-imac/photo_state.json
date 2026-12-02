@@ -3,17 +3,14 @@
     "p-mountains": {
       "Featured pictures of mountains": {
         "continue": {
-          "gcmcontinue": "file|4d542e20534841535441202d20574545442c2043414c49464f524e49412e4a5047|180635027",
+          "gcmcontinue": "file|5741544552205245464c454354494f4e204f4620544845204d4f554e5441494e53204f462056414e47205649454e4720574954482043524550555343554c415220524159532e4a5047|91768505",
           "continue": "gcmcontinue||"
         },
         "done": false
       },
       "Featured pictures of lakes": {
-        "continue": {
-          "gcmcontinue": "file|4c414b452053454c494745522e204f53544153484b4f562e2056494557204f4620564f524f4e49592049534c414e442e4a5047|107133106",
-          "continue": "gcmcontinue||"
-        },
-        "done": false
+        "continue": null,
+        "done": true
       },
       "Featured pictures of glaciers": {
         "continue": null,
@@ -21,7 +18,7 @@
       },
       "Featured pictures of landscapes": {
         "continue": {
-          "gcmcontinue": "file|464552524f43415252494c20454e20454c2053414c415220444520434152434f54452c204348494c452c20323031362d30322d30392c2044442037302e4a5047|47641448",
+          "gcmcontinue": "file|4b52414e4a202d2050414e4f52414d412030332e4a5047|45078592",
           "continue": "gcmcontinue||"
         },
         "done": false
@@ -52,7 +49,7 @@
       },
       "Featured pictures of trees": {
         "continue": {
-          "gcmcontinue": "file|4841494e20454943484520484552425354203132313639362e4a5047|81063742",
+          "gcmcontinue": "file|5241555745524420284652494553205241455244292e2032362d30322d323032352e20284143544d2e29204a50472030382e4a5047|163291772",
           "continue": "gcmcontinue||"
         },
         "done": false
@@ -83,7 +80,7 @@
     "p-city": {
       "Featured pictures of cityscapes": {
         "continue": {
-          "gcmcontinue": "file|43454e54524f204445204349454e4349412c204d4143414f2c20323031332d30382d30382c2044442030392e4a5047|27766839",
+          "gcmcontinue": "file|4652414e4b4655525420564f4d20474f455448455455524d2e4a5047|135462348",
           "continue": "gcmcontinue||"
         },
         "done": false
@@ -102,7 +99,7 @@
       },
       "Featured pictures of bridges": {
         "continue": {
-          "gcmcontinue": "file|5055454e544520474f4245524e41444f52204e4f4252452044452043415256414c484f2c204d4143414f2c20323031332d30382d30382c2044442030352e4a5047|27692436",
+          "gcmcontinue": "file|57524f434c41572d204d4f5354204752554e57414c445a4b492e4a5047|35291914",
           "continue": "gcmcontinue||"
         },
         "done": false
@@ -110,11 +107,8 @@
     },
     "p-sky": {
       "Featured pictures of sunsets": {
-        "continue": {
-          "gcmcontinue": "file|53554e534554204f5645522054484520494345204f462042524f464a4f5244454e20312e4a5047|116006997",
-          "continue": "gcmcontinue||"
-        },
-        "done": false
+        "continue": null,
+        "done": true
       },
       "Featured pictures of sunrises": {
         "continue": null,
@@ -171,25 +165,25 @@
   "commons_qi": {
     "p-mountains": {
       "mountain lake": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       },
       "alpine landscape": {
-        "offset": 100,
-        "done": false
+        "offset": 0,
+        "done": true
       },
       "mountain panorama": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       }
     },
     "p-sea": {
       "sea coast": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       },
       "beach sunset": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       },
       "cliffs ocean": {
@@ -199,49 +193,49 @@
     },
     "p-forest": {
       "forest path": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       },
       "meadow landscape": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       },
       "autumn forest": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       }
     },
     "p-waterfall": {
       "waterfall": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       },
       "river canyon": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       }
     },
     "p-city": {
       "city skyline": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       },
       "old town square": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       },
       "cathedral exterior": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       }
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       },
       "sunrise landscape": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       }
     },
@@ -251,32 +245,32 @@
         "done": true
       },
       "milky way": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       },
       "city at night": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       }
     },
     "p-winter": {
       "snow landscape": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       },
       "winter forest": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       }
     },
     "p-desert": {
       "sand dunes": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       },
       "desert landscape": {
-        "offset": 100,
-        "done": false
+        "offset": 0,
+        "done": true
       }
     }
   },
@@ -305,35 +299,35 @@
   "nasa": {
     "p-night": {
       "aurora from space station": {
-        "page": 3,
+        "page": 4,
         "done": false
       },
       "milky way": {
-        "page": 3,
+        "page": 4,
         "done": false
       }
     },
     "p-space": {
       "nebula hubble": {
-        "page": 3,
-        "done": false
+        "page": 4,
+        "done": true
       },
       "galaxy webb": {
-        "page": 3,
-        "done": false
+        "page": 4,
+        "done": true
       },
       "earth from space": {
-        "page": 2,
+        "page": 3,
         "done": false
       },
       "star cluster": {
-        "page": 2,
+        "page": 3,
         "done": false
       }
     }
   },
   "nps": {
-    "fetched": "2026-12-01",
+    "fetched": "2026-12-02",
     "left": 0,
     "seen": [
       "nps_0042923eb57c186c",
@@ -349,6 +343,7 @@
       "nps_012915c23b0c2ad7",
       "nps_01375365a9057b46",
       "nps_014b25837765c3f3",
+      "nps_01989d46e9a1aa51",
       "nps_01b43bdf7f4457ce",
       "nps_01bfe3ecd93d5948",
       "nps_01cee4fe263ea626",
@@ -1002,6 +997,7 @@
       "nps_3f701413f30ac5ce",
       "nps_3f71ab1766cce4af",
       "nps_3fa05a7ac0fb9a7c",
+      "nps_3fc6600ca743db90",
       "nps_3fc88fc1374d7dd7",
       "nps_3fcecb56856ca2b7",
       "nps_3fd2eae3703132ae",
@@ -1020,6 +1016,7 @@
       "nps_413f77d2d3f764e4",
       "nps_41421086a75f2f28",
       "nps_41572413f7ab3b7f",
+      "nps_4183d603ee7f0fa3",
       "nps_41c541ef1070780c",
       "nps_41df2b9f062cd9c2",
       "nps_41f1b440d6b5981d",
@@ -1489,6 +1486,7 @@
       "nps_7126e4f8deb585a5",
       "nps_712d94558cd5b059",
       "nps_715090cb6ff7096a",
+      "nps_7180bc97632c9d93",
       "nps_718c1f0dad66428f",
       "nps_718f9068d11a8f35",
       "nps_7193c7eea851b2b4",
@@ -1656,6 +1654,7 @@
       "nps_805f93a2ffa51d67",
       "nps_8069b87c92d65358",
       "nps_80a4b743637aa77a",
+      "nps_80ba594af1fcded5",
       "nps_80c09969d88d8f33",
       "nps_80c735bd69201731",
       "nps_80cf02dbeaf252fb",
@@ -1819,6 +1818,7 @@
       "nps_9192e37645a979c3",
       "nps_919f45bd0610134e",
       "nps_91c67ce48e760e76",
+      "nps_91d87727c1ccc098",
       "nps_9220e1366448f408",
       "nps_922572622fc93e39",
       "nps_924492d30f632558",
@@ -2760,6 +2760,7 @@
       "nps_f17b4139b1b27b11",
       "nps_f186294804639ee7",
       "nps_f1b64ca5a2ae7364",
+      "nps_f1bd2b11ee37a356",
       "nps_f226b4c8ef513b81",
       "nps_f2318ec074c0d8ee",
       "nps_f23dc68c37703060",
@@ -2788,6 +2789,7 @@
       "nps_f4d6a30b1d59ec82",
       "nps_f4db70c1943f93e0",
       "nps_f4ef24cb0aff2b57",
+      "nps_f4f0870720b92022",
       "nps_f51ab8cc49ee4e08",
       "nps_f51c470ef991483c",
       "nps_f526c020a32e41a1",
