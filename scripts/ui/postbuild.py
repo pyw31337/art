@@ -245,6 +245,11 @@ def choose_thumbs(out: Path, facets: dict, log):
             if x.get("f"):
                 a["f"] = x["f"]
             a["th_src"] = x["i"]
+        if "artic.edu" in (a.get("thumb") or "") and a.get("avatar") and "artic.edu" not in a["avatar"]:
+            # 시카고 미술관(AIC) 이미지는 브라우저에서 막히는 일이 잦다 → 저장소(R2) 사본이 있으면 그것을 대표로
+            a["thumb"] = a["avatar"]
+            a.pop("f", None)
+            a.pop("th_src", None)
     if eras:
         _dump(out / "eras.json", eras)
     log(f"대표 썸네일 {n}개 고름 (저장소 고화질 {sum(1 for v in local.values())}장 사용 가능)")
