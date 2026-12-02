@@ -21,7 +21,7 @@ _빌드 2026-12-02 기준 실측 · `scripts/update_readme_stats.py` 가 자동�
 - 마지막 수집: 신규 100점 · 실패한 출처: aic
 <!-- stats:end -->
 
-- 매일 06:00(KST) 메트로폴리탄·클리블랜드·시카고 미술관 오픈액세스에서 신규 작품을 수집합니다. 수집이 실패하면 GitHub 이슈와 실행 요약에 남고, 현재 상태는 [status.html](https://pyw31337.github.io/art/status.html) 에서 볼 수 있습니다.
+- 매일 06:00(KST) 메트로폴리탄·클리블랜드·시카고 미술관 오픈액세스에서 신규 작품을 수집합니다. 수집이 실패하면 GitHub 이슈와 실행 요약에 남고, 현재 상태는 [관리 화면(/admin)](https://pyw31337.github.io/art/admin/)에서 볼 수 있습니다. (예전 status.html 은 /admin 으로 넘어갑니다)
 - 회사 맥미니·집 아이맥이 원화를 외장하드에 저장하고 R2 에 올립니다 (중복 없이 나눠 처리) → [운영 가이드](docs/COLLECTION_OPERATIONS.md)
 
 ## 구조
@@ -41,7 +41,8 @@ scripts/media/    유튜브 해설 채널 수집
 config/           노드 분담 · R2 무료 티어 예산
 design/mockups/   메인 화면 시안 B, C
 docs/SITE_ARCHITECTURE.md  기획 · 정보구조 · 설계
-status.html       수집·빌드 상태 (공개, 읽기 전용)
+admin/            관리 화면 (읽기 전용 · 화면 잠금) — 개요·수집·배포·품질·저장소·렛츠허브 연동
+status.html       /admin 으로 넘기는 안내 페이지
 tests/            빌드 결과 점검 (PR 마다 자동 실행)
 ```
 

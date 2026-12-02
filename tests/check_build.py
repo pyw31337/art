@@ -23,11 +23,36 @@ def load(p: Path):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-# 1) 보안: 화면에 비밀번호를 박아 둔 관리자 페이지가 없어야 한다
-gate = re.compile(r"DEFAULT_PW\s*=|마스터 비밀번호|password\s*===?\s*['\"]\w+['\"]", re.I)
-bad = [str(p.relative_to(ROOT)) for p in ROOT.glob("*.html") if gate.search(p.read_text(encoding="utf-8", errors="ignore"))]
-bad += [str(p.relative_to(ROOT)) for p in (ROOT / "admin").glob("*.html")] if (ROOT / "admin").exists() else []
-check(not bad, f"비밀번호가 박힌 관리자 페이지 없음 {bad or ''}")
+# 1) 보안: 비밀번호 원문·토큰이 박힌 페이지가 없어야 한다.
+#    관리자 화면(admin/)은 허용하되 '해시만' 저장하는 화면 잠금(WebCrypto)이어야 한다 — 원문 비밀번호·비밀키는 계속 막는다.
+gate = re.compile(r"DEFAULT_PW\s*=|마스터 비밀번호|초기 (?:마스터 )?비밀번호\s*[:：]|password\s*[:=]=*\s*['\"][^'\"]{1,}['\"]|pass(?:word)?[\"']?\s*[:=]\s*[\"']\d{3,}[\"']", re.I)
+secret = re.compile(r"ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|AIza[0-9A-Za-z_-]{30,}|(?:secret|token|api[_-]?key)[\"']?\s*[:=]\s*[\"'][A-Za-z0-9_\-]{16,}[\"']", re.I)
+read = lambda p: p.read_text(encoding="utf-8", errors="ignore")
+bad = [str(p.relative_to(ROOT)) for p in ROOT.glob("*.html") if gate.search(read(p)) or secret.search(read(p))]
+check(not bad, f"비밀번호·비밀키가 박힌 공개 페이지 없음 {bad or ''}")
+
+ADMIN = ROOT / "admin"
+if ADMIN.exists():
+    files = [p for p in ADMIN.rglob("*") if p.is_file() and p.suffix in {".html", ".js", ".css", ".json"}]
+    bad = [str(p.relative_to(ROOT)) for p in files if gate.search(read(p)) or secret.search(read(p))]
+    check(not bad, f"관리자 화면에 비밀번호 원문·비밀키 없음 {bad or ''}")
+    # 비밀번호 원문 숫자(0602)는 코드·문서·데이터 어디에도 없어야 한다 (해시만 허용). 이 점검 파일 자신은 제외.
+    plain = [str(p.relative_to(ROOT)) for p in list(ADMIN.rglob("*")) + list((ROOT / "data" / "admin").glob("*")) if p.is_file() and "0602" in read(p)]
+    check(not plain, f"관리자 화면·데이터에 초기 비밀번호 원문 없음 {plain or ''}")
+    auth = ADMIN / "auth.js"
+    txt = read(auth) if auth.exists() else ""
+    check(bool(re.search(r"hash:\s*\"[0-9a-f]{64}\"", txt)) and "PBKDF2" in txt and "crypto.subtle" in txt, "관리자 잠금은 해시(PBKDF2-SHA256, 64자 hex)만 저장")
+    idx = read(ADMIN / "index.html") if (ADMIN / "index.html").exists() else ""
+    check("noindex" in idx, "관리자 화면에 noindex 가 있음")
+    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
+    check("/admin" not in sm and "status.html" not in sm, "사이트맵에 관리자·상태 페이지가 없음")
+    st = ROOT / "status.html"
+    check(st.exists() and "admin/" in read(st), "status.html 은 /admin 으로 넘겨 줌")
+    sj = ROOT / "data" / "admin" / "status.json"
+    if sj.exists():
+        d = load(sj)
+        check(d.get("schema") == "lets_art_admin_status_v1" and isinstance(d.get("totals", {}).get("works"), int), "data/admin/status.json 형식(렛츠허브·관리 화면 공용)")
+        check(not secret.search(read(sj)) and "/Volumes/" not in read(sj) and ".local" not in read(sj), "status.json 에 비밀값·내 컴퓨터 경로·호스트명 없음")
 
 # 2) 필수 데이터 파일
 for f in ["manifest.json", "stats.json", "facets.json", "lists/special/highlights.json"]:

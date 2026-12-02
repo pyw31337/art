@@ -1,0 +1,462 @@
+{
+ "schema": "lets_art_admin_status_v1",
+ "service_id": "art",
+ "service_name": "렛츠아트",
+ "generated_at": "2026-12-02T04:18:39+00:00",
+ "build": {
+  "id": "3f2d07874f9f",
+  "built_at": "2026-12-02T03:50:50+00:00",
+  "age_hours": 0.5,
+  "shards": 128
+ },
+ "overall": {
+  "level": "attention",
+  "high": 2,
+  "medium": 3,
+  "low": 2
+ },
+ "totals": {
+  "works": 16184,
+  "photos": 19017,
+  "items": 35201,
+  "museums": 12,
+  "major_museums": 3,
+  "artists": 1003,
+  "themes": 26,
+  "highlights": 709,
+  "objects": 1289
+ },
+ "rights": {
+  "by_rights": {
+   "unverified": 7865,
+   "curated": 34,
+   "cc0": 6657,
+   "pd": 1628
+  },
+  "verified": 8319,
+  "unverified": 7865,
+  "verified_pct": 51.4
+ },
+ "coverage": {
+  "docent_ko": {
+   "n": 539,
+   "of": 16184,
+   "pct": 3.3
+  },
+  "voice": {
+   "n": 22,
+   "of": 16184,
+   "pct": 0.1
+  },
+  "focal": {
+   "n": 33356,
+   "of": 35201,
+   "pct": 94.8
+  },
+  "palette": {
+   "n": 7632,
+   "of": 16184,
+   "pct": 47.2
+  },
+  "rights_verified": {
+   "n": 8319,
+   "of": 16184,
+   "pct": 51.4
+  },
+  "wikipedia": {
+   "n": 694,
+   "of": 16184,
+   "pct": 4.3
+  },
+  "video": {
+   "n": 7508,
+   "of": 16184,
+   "pct": 46.4
+  }
+ },
+ "collect": {
+  "started_at": "2026-12-02T00:03:27+00:00",
+  "finished_at": "2026-12-02T00:08:52+00:00",
+  "node": "home-imac",
+  "total_new": 100,
+  "catalog_total": 8335,
+  "sources": [
+   {
+    "id": "aic",
+    "stored": 1628,
+    "status": "failed",
+    "new": 0,
+    "seconds": null,
+    "error": "GET 실패: https://api.artic.edu/api/v1/artworks/search?limit=100&page=11&fields=id%2Ctitle%2Cartist_title%2Cartist_display%2Cdate_display%2Cmedium_display%2Cdimen",
+    "cursor": {
+     "page": 10
+    },
+    "cursor_updated_at": "2026-12-01T05:58:55+00:00",
+    "cursor_age_hours": 22.3,
+    "auto": true
+   },
+   {
+    "id": "cma",
+    "stored": 4082,
+    "status": "success",
+    "new": 100,
+    "seconds": 4.5,
+    "error": null,
+    "cursor": {
+     "skip": 3180
+    },
+    "cursor_updated_at": "2026-12-02T00:03:43+00:00",
+    "cursor_age_hours": 4.2,
+    "auto": true
+   },
+   {
+    "id": "curated",
+    "stored": 34,
+    "status": "manual",
+    "new": null,
+    "seconds": null,
+    "error": null,
+    "cursor": null,
+    "cursor_updated_at": null,
+    "cursor_age_hours": null,
+    "auto": false
+   },
+   {
+    "id": "eco",
+    "stored": 7865,
+    "status": "manual",
+    "new": null,
+    "seconds": null,
+    "error": null,
+    "cursor": null,
+    "cursor_updated_at": null,
+    "cursor_age_hours": null,
+    "auto": false
+   },
+   {
+    "id": "met",
+    "stored": 2575,
+    "status": "success",
+    "new": 0,
+    "seconds": 308.4,
+    "error": null,
+    "cursor": {
+     "dept_idx": 1,
+     "offset": 900
+    },
+    "cursor_updated_at": "2026-12-02T00:08:52+00:00",
+    "cursor_age_hours": 4.2,
+    "auto": true
+   }
+  ],
+  "stages": {
+   "collect": {
+    "status": "partial",
+    "ok": 100,
+    "failed_sources": [
+     "aic"
+    ]
+   },
+   "analyze": {
+    "status": "success",
+    "ok": 7632,
+    "detail": "palette extraction (cumulative)"
+   },
+   "quality": {
+    "status": "success",
+    "with_korean_docent": 539
+   },
+   "publish": {
+    "status": "success",
+    "built_at": "2026-12-02T03:50:50+00:00"
+   }
+  },
+  "nodes": [
+   {
+    "id": "home-imac",
+    "label": "집 아이맥 (M1) — 주 노드",
+    "active": true,
+    "ephemeral": null,
+    "roles": [
+     "audio",
+     "discover",
+     "materialize",
+     "naturalize",
+     "photos",
+     "standardize"
+    ],
+    "finished_at": "2026-12-02T01:45:44+00:00",
+    "age_hours": 2.5,
+    "vault_free_gb": 404.1,
+    "vault_total_gb": 536.7,
+    "materialize": {
+     "processed": 300,
+     "uploaded": 0,
+     "vault_only": 300,
+     "failed": 0
+    },
+    "voice_engine": "chatterbox"
+   },
+   {
+    "id": "office-macmini",
+    "label": "회사 맥미니 (M2) — 12월 말 반납 전까지 보조",
+    "active": true,
+    "ephemeral": true,
+    "roles": [
+     "audio",
+     "materialize",
+     "naturalize"
+    ],
+    "finished_at": "2026-12-02T03:24:41+00:00",
+    "age_hours": 0.9,
+    "vault_free_gb": 4018.5,
+    "vault_total_gb": 5000.6,
+    "materialize": {
+     "processed": 0,
+     "uploaded": 0,
+     "vault_only": 0,
+     "failed": 0
+    },
+    "voice_engine": null
+   }
+  ]
+ },
+ "museums": [
+  {
+   "id": "cma",
+   "name": "클리블랜드 미술관",
+   "city": "미국 클리블랜드",
+   "count": 4082,
+   "auto": true,
+   "building_photo": true
+  },
+  {
+   "id": "met",
+   "name": "메트로폴리탄 미술관 (The Met)",
+   "city": "미국 뉴욕 (New York, USA)",
+   "count": 2576,
+   "auto": true,
+   "building_photo": true
+  },
+  {
+   "id": "aic",
+   "name": "시카고 미술관",
+   "city": "미국 시카고",
+   "count": 1630,
+   "auto": true,
+   "building_photo": true
+  },
+  {
+   "id": "moma",
+   "name": "뉴욕 근대미술관 (MoMA)",
+   "city": "미국 뉴욕 맨해튼 (Manhattan, New York)",
+   "count": 8,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "british_museum",
+   "name": "피츠윌리엄 박물관",
+   "city": "",
+   "count": 4,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "nmk",
+   "name": "국립중앙박물관 & 간송미술관",
+   "city": "대한민국 서울 용산 (Seoul, Korea)",
+   "count": 4,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "louvre",
+   "name": "파리 루브르 박물관",
+   "city": "프랑스 파리 (Paris, France)",
+   "count": 3,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "louvre_paris",
+   "name": "파리 로댕 미술관",
+   "city": "",
+   "count": 2,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "uffizi",
+   "name": "피렌체 우피치 미술관",
+   "city": "이탈리아 피렌체 (Florence, Italy)",
+   "count": 1,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "prado",
+   "name": "마드리드 프라도 미술관",
+   "city": "스페인 마드리드 (Madrid, Spain)",
+   "count": 1,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "oslo",
+   "name": "오슬로 노르웨이 국립미술관",
+   "city": "",
+   "count": 1,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "belvedere",
+   "name": "빈 벨베데레 궁전 미술관",
+   "city": "",
+   "count": 1,
+   "auto": false,
+   "building_photo": true
+  }
+ ],
+ "issues": [
+  {
+   "severity": "high",
+   "key": "source-aic",
+   "title": "AIC 수집 실패",
+   "detail": "GET 실패: https://api.artic.edu/api/v1/artworks/search?limit=100&page=11&fields=id%2Ctitle%2Cartist_title%2Cartist_display%2Cdate_display%2Cmedium_display%2Cdimen",
+   "count": null,
+   "action": {
+    "label": "수집 워크플로 보기",
+    "url": "https://github.com/pyw31337/art/actions/workflows/daily_ingest.yml"
+   }
+  },
+  {
+   "severity": "high",
+   "key": "rights-unverified",
+   "title": "이용조건을 확인하지 못한 작품",
+   "detail": "작품의 48.6% — 공개·재사용 전에 출처 확인이 필요합니다.",
+   "count": 7865,
+   "action": null
+  },
+  {
+   "severity": "medium",
+   "key": "focal-missing",
+   "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
+   "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
+   "count": 1845,
+   "action": null
+  },
+  {
+   "severity": "medium",
+   "key": "docent-gap",
+   "title": "한국어 해설이 없는 작품",
+   "detail": "해설 보유율 3.3% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다.",
+   "count": 15645,
+   "action": null
+  },
+  {
+   "severity": "medium",
+   "key": "museum-thin",
+   "title": "작품 10점 미만 미술관",
+   "detail": "뉴욕 근대미술관 (MoMA), 피츠윌리엄 박물관, 국립중앙박물관 & 간송미술관, 파리 루브르 박물관, 파리 로댕 미술관, 피렌체 우피치 미술관 …",
+   "count": 9,
+   "action": {
+    "label": "미술관 확대 계획",
+    "url": "https://github.com/pyw31337/art/blob/main/docs/COLLECTION_OPERATIONS.md"
+   }
+  },
+  {
+   "severity": "low",
+   "key": "voice-gap",
+   "title": "녹음된 음성 도슨트가 적음",
+   "detail": "22점 / 16184점",
+   "count": 16162,
+   "action": null
+  },
+  {
+   "severity": "low",
+   "key": "dlq",
+   "title": "수집 실패 대기열(DLQ)",
+   "detail": "원본 요청이 막혀 건너뛴 작품입니다 (Met 403 등).",
+   "count": 84,
+   "action": null
+  }
+ ],
+ "storage": {
+  "site_bytes": 489335446,
+  "site_limit_bytes": 1000000000,
+  "breakdown": {
+   "data": 250847717,
+   "w": 174932469,
+   "assets": 60730469,
+   "app": 2824791
+  },
+  "r2": {
+   "measured_at": "2026-12-02T00:59:50+00:00",
+   "age_hours": 3.3,
+   "bucket": "letsart-masterpieces",
+   "objects": 17045,
+   "bytes": 2852982745,
+   "limit_bytes": 9000000000,
+   "used_pct": 31.7,
+   "audio_limit_bytes": 2500000000,
+   "by_prefix": [
+    {
+     "name": "uhd · .webp",
+     "objects": 7858,
+     "bytes": 2656177118
+    },
+    {
+     "name": "thumbnails · .webp",
+     "objects": 7858,
+     "bytes": 104513228
+    },
+    {
+     "name": "att/v1/blobs · .webp",
+     "objects": 1240,
+     "bytes": 69847460
+    },
+    {
+     "name": "att/v1/blobs · .m4a",
+     "objects": 19,
+     "bytes": 12099533
+    },
+    {
+     "name": "featured · .webp",
+     "objects": 68,
+     "bytes": 9739278
+    },
+    {
+     "name": "att/v1/blobs · .mp3",
+     "objects": 1,
+     "bytes": 606096
+    },
+    {
+     "name": "(루트) · .txt",
+     "objects": 1,
+     "bytes": 32
+    }
+   ]
+  }
+ },
+ "hub": {
+  "observability_url": "https://raw.githubusercontent.com/pyw31337/art/main/data/observability/latest.json",
+  "status_url": "https://pyw31337.github.io/art/data/admin/status.json",
+  "status_raw_url": "https://raw.githubusercontent.com/pyw31337/art/main/data/admin/status.json",
+  "admin_url": "https://pyw31337.github.io/art/admin/",
+  "hub_url": "https://pyw31337.github.io/lets/",
+  "observability_schema": "lets_observability_v1",
+  "observability_run_id": "art-20261202T041839Z",
+  "observability_observed_at": "2026-12-02T04:18:39.076076+00:00"
+ },
+ "links": {
+  "site": "https://pyw31337.github.io/art/",
+  "repo": "https://github.com/pyw31337/art",
+  "actions": "https://github.com/pyw31337/art/actions",
+  "issues": "https://github.com/pyw31337/art/issues",
+  "pulls": "https://github.com/pyw31337/art/pulls",
+  "pages_settings": "https://github.com/pyw31337/art/settings/pages",
+  "docs": "https://github.com/pyw31337/art/tree/main/docs"
+ }
+}
