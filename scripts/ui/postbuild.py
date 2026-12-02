@@ -91,6 +91,9 @@ def acceptable(x: dict, local: dict, want_face=False) -> bool:
     if host_score(src, local) < 2 or x.get("u") or src in LOW:
         return False
     r = x.get("r")
+    e = local.get(src) or local.get(x.get("th") or "")
+    if e and e.get("src_w") and e.get("src_h"):  # 실제로 받은 파일의 비율이 더 정확하다
+        r = e["src_w"] / e["src_h"]
     if r and (r > 2.0 or r < 0.62):
         return False
     if x.get("q") not in (None, 0):
@@ -275,8 +278,14 @@ def choose_thumbs(out: Path, facets: dict, log):
     groups = [("theme", t["id"], t) for t in facets.get("themes") or []]
     groups += [("era", e["id"], e) for e in eras.get("eras") or []]
     groups += [(c["id"].partition(":")[0], c["id"].partition(":")[2], c) for c in facets.get("collections") or []]
+    def wide_photo(m):  # 띠처럼 가로로 긴 건물 사진(파노라마)은 카드에서 흐려진다 → 대표작으로
+        for u in (m.get("cover"), m.get("thumb")):
+            e = local.get(u or "")
+            if e and e.get("src_w") and e.get("src_h") and e["src_w"] / e["src_h"] > 2.1:
+                return True
+        return False
     groups += [("museum", m["id"], m) for m in facets.get("museums") or []
-               if not (m.get("building_photo") and m.get("thumb") and "artic.edu" not in m["thumb"])]  # 미술관 건물 사진은 그대로
+               if not (m.get("building_photo") and m.get("thumb") and "artic.edu" not in m["thumb"] and not wide_photo(m))]  # 미술관 건물 사진은 그대로
     vocab = _load(out / "search" / "vocab.json", {}) or {}
     n_rel = 0
     for kind, lid, entry in groups:
@@ -288,6 +297,8 @@ def choose_thumbs(out: Path, facets: dict, log):
             used.add(x["i"]); apply_card(entry, x, local); n += 1
     # 미술관 건물 사진 카드도 저장소 고화질 사본이 있으면 그것으로
     for m in facets.get("museums") or []:
+        if wide_photo(m):
+            continue
         loc = local.get(m.get("cover") or "") or local.get(m.get("thumb") or "")
         if loc:
             m["thumb"] = loc["path"]

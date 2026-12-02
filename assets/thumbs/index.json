@@ -1,11 +1,53 @@
 {
  "files": {
+  "https://api.nga.gov/iiif/0dd57cd1-91db-4e04-a709-6fb236d266d1/full/!1920,1920/0/default.jpg": {
+   "h": 727,
+   "path": "assets/thumbs/87c23429ed3c5ab11e27.webp",
+   "src_h": 1363,
+   "src_w": 1920,
+   "w": 1024
+  },
   "https://images-assets.nasa.gov/image/NHQ202201080010/NHQ202201080010~large.jpg": {
    "h": 802,
    "path": "assets/thumbs/98b4da0769f531dddc69.webp",
    "src_h": 1503,
    "src_w": 1920,
    "w": 1024
+  },
+  "https://images.metmuseum.org/CRDImages/as/original/1986_501_7.jpg": {
+   "h": 700,
+   "path": "assets/thumbs/374be7873678ae07b936.webp",
+   "src_h": 700,
+   "src_w": 495,
+   "w": 495
+  },
+  "https://images.metmuseum.org/CRDImages/as/original/DP105303_CRD.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/3919bb9b9fba63fcf81c.webp",
+   "src_h": 1372,
+   "src_w": 3001,
+   "w": 1509
+  },
+  "https://images.metmuseum.org/CRDImages/as/original/DP156184.jpg": {
+   "h": 1540,
+   "path": "assets/thumbs/d03eced91aae24688258.webp",
+   "src_h": 3879,
+   "src_w": 2318,
+   "w": 920
+  },
+  "https://images.metmuseum.org/CRDImages/dp/original/DP805380.jpg": {
+   "h": 1373,
+   "path": "assets/thumbs/fe6f239aab9800bef778.webp",
+   "src_h": 3625,
+   "src_w": 2429,
+   "w": 920
+  },
+  "https://images.metmuseum.org/CRDImages/eg/original/DP-38628-001.jpg": {
+   "h": 1262,
+   "path": "assets/thumbs/be18c432bb93abf11132.webp",
+   "src_h": 4000,
+   "src_w": 2915,
+   "w": 920
   },
   "https://images.metmuseum.org/CRDImages/ep/original/DP-13139-001.jpg": {
    "h": 690,
@@ -19,6 +61,13 @@
    "path": "assets/thumbs/2bbba4b24e817b9de733.webp",
    "src_h": 4000,
    "src_w": 2985,
+   "w": 920
+  },
+  "https://images.metmuseum.org/CRDImages/ep/original/DP-16589-001.jpg": {
+   "h": 1258,
+   "path": "assets/thumbs/39e83189782792c51030.webp",
+   "src_h": 4000,
+   "src_w": 2926,
    "w": 920
   },
   "https://images.metmuseum.org/CRDImages/ep/original/DP-21959-001.jpg": {
@@ -49,6 +98,13 @@
    "src_w": 3885,
    "w": 995
   },
+  "https://images.metmuseum.org/CRDImages/ep/original/DP104986.jpg": {
+   "h": 750,
+   "path": "assets/thumbs/b8241645bea0769981c5.webp",
+   "src_h": 1659,
+   "src_w": 2265,
+   "w": 1024
+  },
   "https://images.metmuseum.org/CRDImages/ep/original/DP119115.jpg": {
    "h": 755,
    "path": "assets/thumbs/60fc836af64716dadba3.webp",
@@ -70,6 +126,20 @@
    "src_w": 2697,
    "w": 920
   },
+  "https://images.metmuseum.org/CRDImages/ep/original/DP159188.jpg": {
+   "h": 747,
+   "path": "assets/thumbs/52bff8148ab881bf692e.webp",
+   "src_h": 2858,
+   "src_w": 3919,
+   "w": 1024
+  },
+  "https://images.metmuseum.org/CRDImages/ep/original/DP169568.jpg": {
+   "h": 764,
+   "path": "assets/thumbs/86b2d49a824b6aa49b07.webp",
+   "src_h": 1461,
+   "src_w": 1959,
+   "w": 1024
+  },
   "https://images.metmuseum.org/CRDImages/ep/original/DP296427.jpg": {
    "h": 834,
    "path": "assets/thumbs/c806c574cea09e9080dc.webp",
@@ -84,6 +154,13 @@
    "src_w": 3801,
    "w": 1024
   },
+  "https://images.metmuseum.org/CRDImages/ep/original/DT8855.jpg": {
+   "h": 1258,
+   "path": "assets/thumbs/aed119b9709857a762fc.webp",
+   "src_h": 3722,
+   "src_w": 2723,
+   "w": 920
+  },
   "https://images.metmuseum.org/CRDImages/ep/original/dp130799.jpg": {
    "h": 1171,
    "path": "assets/thumbs/2eb686eb7bfbabc36a70.webp",
@@ -91,12 +168,68 @@
    "src_w": 2994,
    "w": 920
   },
+  "https://images.metmuseum.org/CRDImages/es/original/DP-42913-001.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/227bde24c4a87818bc7e.webp",
+   "src_h": 2140,
+   "src_w": 4000,
+   "w": 1290
+  },
+  "https://images.metmuseum.org/CRDImages/es/original/DP158808.jpg": {
+   "h": 1228,
+   "path": "assets/thumbs/bdd04ab33f5b619297b6.webp",
+   "src_h": 3880,
+   "src_w": 2908,
+   "w": 920
+  },
+  "https://images.metmuseum.org/CRDImages/gr/original/DP263942.jpg": {
+   "h": 1063,
+   "path": "assets/thumbs/bb8302cacc8f742b1377.webp",
+   "src_h": 1930,
+   "src_w": 1671,
+   "w": 920
+  },
+  "https://images.metmuseum.org/CRDImages/ph/original/DP339371.jpg": {
+   "h": 748,
+   "path": "assets/thumbs/fe200170162ac3740e66.webp",
+   "src_h": 1966,
+   "src_w": 2691,
+   "w": 1024
+  },
+  "https://images.metmuseum.org/CRDImages/ph/original/DT1158.jpg": {
+   "h": 919,
+   "path": "assets/thumbs/2ae3ff506724531c9526.webp",
+   "src_h": 3401,
+   "src_w": 3789,
+   "w": 1024
+  },
+  "https://images.metmuseum.org/CRDImages/ph/original/DT1172.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/5ab3f7fc28a48bb91d01.webp",
+   "src_h": 861,
+   "src_w": 1905,
+   "w": 1527
+  },
   "https://images.unsplash.com/photo-1445265059070-c6d7f44a0952?ixid=M3wxMTQ4NTc3fDB8MXxzZWFyY2h8NjV8fHN1bnNldCUyMHNreSUyMGNsb3Vkc3xlbnwwfDB8fHwxNzk1OTk4NDQwfDA&ixlib=rb-4.1.0&w=2400&q=80&fm=jpg&fit=max": {
    "h": 690,
    "path": "assets/thumbs/7fbd788be0089b9ec965.webp",
    "src_h": 1600,
    "src_w": 2400,
    "w": 1035
+  },
+  "https://images.unsplash.com/photo-1445359179985-460648949e10?ixid=M3wxMTQ4NTc3fDB8MXxzZWFyY2h8NTZ8fGNpdHklMjBhcmNoaXRlY3R1cmUlMjBza3lsaW5lfGVufDB8MHx8fDE3OTU5OTc5OTF8MA&ixlib=rb-4.1.0&w=2400&q=80&fm=jpg&fit=max": {
+   "h": 768,
+   "path": "assets/thumbs/3ec16ce039375de04183.webp",
+   "src_h": 1800,
+   "src_w": 2400,
+   "w": 1024
+  },
+  "https://images.unsplash.com/photo-1569924258982-35c18788f481?ixid=M3wxMTQ4NTc3fDB8MXxzZWFyY2h8ODN8fGRlc2VydCUyMGR1bmVzfGVufDB8MHx8fDE3OTU5OTg0Nzh8MA&ixlib=rb-4.1.0&w=2400&q=80&fm=jpg&fit=max": {
+   "h": 690,
+   "path": "assets/thumbs/adda066b64cd99c36f47.webp",
+   "src_h": 1350,
+   "src_w": 2400,
+   "w": 1227
   },
   "https://images.unsplash.com/photo-1653580650559-9998f8a2e062?ixid=M3wxMTQ4NTc3fDB8MXxzZWFyY2h8MjY3fHxvY2VhbiUyMGNvYXN0JTIwc2VhfGVufDB8MHx8fDE3OTYwMTMxNjd8MA&ixlib=rb-4.1.0&w=2400&q=80&fm=jpg&fit=max": {
    "h": 690,
@@ -140,6 +273,13 @@
    "src_w": 2400,
    "w": 1035
   },
+  "https://images.unsplash.com/photo-1790521901534-a9ef6773ab14?ixid=M3wxMTQ4NTc3fDB8MXxzZWFyY2h8NTA5fHxzdW5zZXQlMjBza3klMjBjbG91ZHN8ZW58MHwwfHx8MTc5NjExODcyMnww&ixlib=rb-4.1.0&w=2400&q=80&fm=jpg&fit=max": {
+   "h": 690,
+   "path": "assets/thumbs/7a12f7e3e4d4557dfbc8.webp",
+   "src_h": 1601,
+   "src_w": 2400,
+   "w": 1034
+  },
   "https://openaccess-cdn.clevelandart.org/1920.1991/1920.1991_web.jpg": {
    "h": 978,
    "path": "assets/thumbs/3bb6283184596b6d928d.webp",
@@ -174,6 +314,20 @@
    "src_h": 1581,
    "src_w": 3400,
    "w": 1484
+  },
+  "https://openaccess-cdn.clevelandart.org/1962.279.236.a/1962.279.236.a_print.jpg": {
+   "h": 1390,
+   "path": "assets/thumbs/3120a131bac91b3ee492.webp",
+   "src_h": 3400,
+   "src_w": 2250,
+   "w": 920
+  },
+  "https://openaccess-cdn.clevelandart.org/1963.582/1963.582_print.jpg": {
+   "h": 967,
+   "path": "assets/thumbs/5ffbc487176ddd6c1945.webp",
+   "src_h": 3212,
+   "src_w": 3400,
+   "w": 1024
   },
   "https://openaccess-cdn.clevelandart.org/1987.39/1987.39_print.jpg": {
    "h": 1080,
@@ -287,6 +441,13 @@
    "src_w": 1200,
    "w": 1200
   },
+  "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/arch_tadao_ando_church_of_light.webp": {
+   "h": 1227,
+   "path": "assets/thumbs/58155611df7cb25a5ac0.webp",
+   "src_h": 1400,
+   "src_w": 1050,
+   "w": 920
+  },
   "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_botticelli_venus.webp": {
    "h": 690,
    "path": "assets/thumbs/5b13254bae9d7840e666.webp",
@@ -350,6 +511,13 @@
    "src_w": 1280,
    "w": 1035
   },
+  "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/cont_art_yayoi_kusama.webp": {
+   "h": 814,
+   "path": "assets/thumbs/53f76ddc3c80ec7f3fa5.webp",
+   "src_h": 1018,
+   "src_w": 1280,
+   "w": 1024
+  },
   "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/paint_picasso_guitarist.webp": {
    "h": 1370,
    "path": "assets/thumbs/bbf7678edfecbf171471.webp",
@@ -371,12 +539,544 @@
    "src_w": 1277,
    "w": 934
   },
+  "https://upload.wikimedia.org/wikipedia/commons/7/73/Alexandra_Exter_-_City_at_Night.jpg": {
+   "h": 1160,
+   "path": "assets/thumbs/a4945f2fba4f1a1c6077.webp",
+   "src_h": 1200,
+   "src_w": 952,
+   "w": 920
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/a/ad/Claude_Monet_-_Water_Lilies_and_Japanese_Bridge.jpg": {
+   "h": 978,
+   "path": "assets/thumbs/de3d383bf9fdae726387.webp",
+   "src_h": 1242,
+   "src_w": 1300,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/b/ba/Leonardo%2C_testa_di_cristo%2C_1494_circa%2C_pinacoteca_di_brera.jpg": {
+   "h": 1164,
+   "path": "assets/thumbs/810a4e18aae290531a03.webp",
+   "src_h": 2064,
+   "src_w": 1631,
+   "w": 920
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1920px-Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg": {
+   "h": 791,
+   "path": "assets/thumbs/8cb27929fe8a44404201.webp",
+   "src_h": 1483,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg/1920px-La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg": {
+   "h": 819,
+   "path": "assets/thumbs/3cf09c9929baf42de4fd.webp",
+   "src_h": 1536,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Aerial_Getty_Museum.jpg/1280px-Aerial_Getty_Museum.jpg": {
+   "h": 726,
+   "path": "assets/thumbs/8c83c08aef2eaef7eb21.webp",
+   "src_h": 907,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Housmfa.jpg/1280px-Housmfa.jpg": {
+   "h": 768,
+   "path": "assets/thumbs/edd0d6895abad89c7dc8.webp",
+   "src_h": 960,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/La_Boh%C3%A9mienne_endormie.jpg/1920px-La_Boh%C3%A9mienne_endormie.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/b994470a041400b902e5.webp",
+   "src_h": 1227,
+   "src_w": 1920,
+   "w": 1080
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Lilacs_in_the_Sun%2C_1872.jpg/1920px-Lilacs_in_the_Sun%2C_1872.jpg": {
+   "h": 788,
+   "path": "assets/thumbs/09696218a7e594c3d448.webp",
+   "src_h": 1478,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Art_museum_Ateneum_in_Kluuvi%2C_Helsinki%2C_Finland%2C_2014.jpg/1280px-Art_museum_Ateneum_in_Kluuvi%2C_Helsinki%2C_Finland%2C_2014.jpg": {
+   "h": 698,
+   "path": "assets/thumbs/f766dffb52731acea8b6.webp",
+   "src_h": 872,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/MSK19122008.JPG/1280px-MSK19122008.JPG": {
+   "h": 690,
+   "path": "assets/thumbs/56aabd9e94bf95be9759.webp",
+   "src_h": 770,
+   "src_w": 1280,
+   "w": 1147
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Lady_Tjepu_-_Google_Art_Project.jpg/1920px-Lady_Tjepu_-_Google_Art_Project.jpg": {
+   "h": 1377,
+   "path": "assets/thumbs/cea4014121e35813be15.webp",
+   "src_h": 2874,
+   "src_w": 1920,
+   "w": 920
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Rijksmuseum_in_Amsterdam.jpg/1280px-Rijksmuseum_in_Amsterdam.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/b4b18cf17ddda21c793b.webp",
+   "src_h": 793,
+   "src_w": 1280,
+   "w": 1114
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Whistlers_Mother_high_res.jpg/1920px-Whistlers_Mother_high_res.jpg": {
+   "h": 911,
+   "path": "assets/thumbs/f01e2ba1d1fb99cd3eac.webp",
+   "src_h": 1708,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Friedrich%2C_Caspar_David_-_Wanderer_%C3%BCber_dem_Nebelmeer.jpg/1920px-Friedrich%2C_Caspar_David_-_Wanderer_%C3%BCber_dem_Nebelmeer.jpg": {
+   "h": 1172,
+   "path": "assets/thumbs/9adc4a98fec98577bc2a.webp",
+   "src_h": 2446,
+   "src_w": 1920,
+   "w": 920
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/AlteNationalgalerie_1a.jpg/1280px-AlteNationalgalerie_1a.jpg": {
+   "h": 768,
+   "path": "assets/thumbs/fc577551827e417e59b9.webp",
+   "src_h": 960,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg/1920px-Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg": {
+   "h": 743,
+   "path": "assets/thumbs/7ec3fbab8925a7bdf3f8.webp",
+   "src_h": 1394,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/William_Herschel_Telescope_and_Comet_Tsuchinshan%E2%80%93ATLAS.jpg/1920px-William_Herschel_Telescope_and_Comet_Tsuchinshan%E2%80%93ATLAS.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/8e2aed877bbe2653f949.webp",
+   "src_h": 1280,
+   "src_w": 1920,
+   "w": 1035
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/2008-0601-DC-NatlPortGall.jpg/1280px-2008-0601-DC-NatlPortGall.jpg": {
+   "h": 748,
+   "path": "assets/thumbs/ce21e9e4e3c6b57053b6.webp",
+   "src_h": 935,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Abu%27l_-_The_St._Petersburg_Album-_Allegorical_representation_of_Emperor_Jahangir_and_Shah_-_Google_Art_Project.jpg/1920px-Abu%27l_-_The_St._Petersburg_Album-_Allegorical_representation_of_Emperor_Jahangir_and_Shah_-_Google_Art_Project.jpg": {
+   "h": 1337,
+   "path": "assets/thumbs/fc656c8837c7e060508e.webp",
+   "src_h": 2790,
+   "src_w": 1920,
+   "w": 920
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Kulturforum.Berlin.Portal.jpg/1280px-Kulturforum.Berlin.Portal.jpg": {
+   "h": 512,
+   "path": "assets/thumbs/a1e7cb298ce7fa3d7c30.webp",
+   "src_h": 512,
+   "src_w": 1280,
+   "w": 1280
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/1920px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg": {
+   "h": 1059,
+   "path": "assets/thumbs/bd117b6e37e2a2e4768e.webp",
+   "src_h": 2210,
+   "src_w": 1920,
+   "w": 920
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Silver_Lake_Mammoth_September_2016_001.jpg/1920px-Silver_Lake_Mammoth_September_2016_001.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/6051adbc22bfc99fb200.webp",
+   "src_h": 1280,
+   "src_w": 1920,
+   "w": 1035
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Wien_Kunsthistorisches_Museum.jpg/1280px-Wien_Kunsthistorisches_Museum.jpg": {
+   "h": 768,
+   "path": "assets/thumbs/1aad11beedbefce7e0d9.webp",
+   "src_h": 960,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Manneporte_en_soir.jpg/1920px-Manneporte_en_soir.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/64302f5d89dff8ec7844.webp",
+   "src_h": 1206,
+   "src_w": 1920,
+   "w": 1099
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Staedel-Frankfurt-2013-Ffm-862-867.jpg/1280px-Staedel-Frankfurt-2013-Ffm-862-867.jpg": {
+   "h": 607,
+   "path": "assets/thumbs/9499ce6c3594b31e9ba4.webp",
+   "src_h": 607,
+   "src_w": 1280,
+   "w": 1280
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg/1920px-La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg": {
+   "h": 833,
+   "path": "assets/thumbs/93bcb4efcc9c94671be8.webp",
+   "src_h": 1562,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Francisco_de_Goya_y_Lucientes_-_Los_fusilamientos_del_tres_de_mayo_-_1814.jpg/1920px-Francisco_de_Goya_y_Lucientes_-_Los_fusilamientos_del_tres_de_mayo_-_1814.jpg": {
+   "h": 781,
+   "path": "assets/thumbs/be61b1e78485d23cb36e.webp",
+   "src_h": 1465,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/1920px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg": {
+   "h": 1024,
+   "path": "assets/thumbs/a7aa57907f5e33649240.webp",
+   "src_h": 1927,
+   "src_w": 1920,
+   "w": 1020
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Yale_Center_for_British_Art.jpg/1280px-Yale_Center_for_British_Art.jpg": {
+   "h": 768,
+   "path": "assets/thumbs/f806fd438eedad1c0e3a.webp",
+   "src_h": 960,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Hovhannes_Aivazovsky_-_The_Ninth_Wave_-_Google_Art_Project.jpg/1920px-Hovhannes_Aivazovsky_-_The_Ninth_Wave_-_Google_Art_Project.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/614081a03e9f8dba640e.webp",
+   "src_h": 1290,
+   "src_w": 1920,
+   "w": 1027
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Munich_Subway_Station_Georg-Brauchle-Ring%2C_April_2017.jpg/1920px-Munich_Subway_Station_Georg-Brauchle-Ring%2C_April_2017.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/77364ae0ddb88be9b2f4.webp",
+   "src_h": 1286,
+   "src_w": 1920,
+   "w": 1030
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Residenzschloss_Dresden.jpg/1280px-Residenzschloss_Dresden.jpg": {
+   "h": 817,
+   "path": "assets/thumbs/ccb2c8aadbbb0e339e1f.webp",
+   "src_h": 1021,
+   "src_w": 1280,
+   "w": 1024
+  },
   "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Ruine_Aggstein_20211024.jpg/1920px-Ruine_Aggstein_20211024.jpg": {
    "h": 736,
    "path": "assets/thumbs/93abf09055d7f7024a10.webp",
    "src_h": 1380,
    "src_w": 1920,
    "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/St_louis_Art_Museum.jpg/1280px-St_louis_Art_Museum.jpg": {
+   "h": 767,
+   "path": "assets/thumbs/f89f49d37034d42e3d38.webp",
+   "src_h": 959,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Alfred_Sisley_-_The_Seine_at_Port-Marly%2C_Piles_of_Sand_-_1933.1177_-_Art_Institute_of_Chicago.jpg/1920px-Alfred_Sisley_-_The_Seine_at_Port-Marly%2C_Piles_of_Sand_-_1933.1177_-_Art_Institute_of_Chicago.jpg": {
+   "h": 744,
+   "path": "assets/thumbs/632e9ac0f8dda4be3031.webp",
+   "src_h": 1395,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Mus%C3%A9e_Fabre_-_panoramio.jpg/1280px-Mus%C3%A9e_Fabre_-_panoramio.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/141863482e125b0edb2e.webp",
+   "src_h": 853,
+   "src_w": 1280,
+   "w": 1035
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Walters-museum-building_1.jpg/1280px-Walters-museum-building_1.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/c7c3e3a7f209fa082cbe.webp",
+   "src_h": 850,
+   "src_w": 1280,
+   "w": 1039
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Frederic_Remington_-_A_New_Year_on_the_Cimarron_-_Google_Art_Project.jpg/1920px-Frederic_Remington_-_A_New_Year_on_the_Cimarron_-_Google_Art_Project.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/0b393a5e0db4750f2dc6.webp",
+   "src_h": 1285,
+   "src_w": 1920,
+   "w": 1031
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Caravaggio_-_Supper_at_Emmaus_-_National_Gallery_London.jpeg/1920px-Caravaggio_-_Supper_at_Emmaus_-_National_Gallery_London.jpeg": {
+   "h": 729,
+   "path": "assets/thumbs/0b9f8f10f70a803a9334.webp",
+   "src_h": 1366,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Site_of_the_Retiro_and_the_Prado_in_Madrid_49_%2829684554308%29.jpg/1280px-Site_of_the_Retiro_and_the_Prado_in_Madrid_49_%2829684554308%29.jpg": {
+   "h": 768,
+   "path": "assets/thumbs/f32f8da86db2a0152c90.webp",
+   "src_h": 960,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/MFABoston1.jpg/1280px-MFABoston1.jpg": {
+   "h": 768,
+   "path": "assets/thumbs/cb547e369c7f8bf15ea1.webp",
+   "src_h": 960,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Statens_Museum_for_Kunst%2C_K%C3%B8benhavn.jpg/1280px-Statens_Museum_for_Kunst%2C_K%C3%B8benhavn.jpg": {
+   "h": 640,
+   "path": "assets/thumbs/416034453b7026b786b3.webp",
+   "src_h": 640,
+   "src_w": 1280,
+   "w": 1280
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Vasily_Surikov_-_Taking_a_Snow_Town_-_Google_Art_Project.jpg/1920px-Vasily_Surikov_-_Taking_a_Snow_Town_-_Google_Art_Project.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/f27dbb544a2b0e30d457.webp",
+   "src_h": 1009,
+   "src_w": 1920,
+   "w": 1313
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Ashmolean_Museum_in_July_2014.jpg/1280px-Ashmolean_Museum_in_July_2014.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/b7d3e794c1ea48196142.webp",
+   "src_h": 850,
+   "src_w": 1280,
+   "w": 1039
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Granite_boulder_formations_near_the_Monsanto_Castle_at_sunrise%2C_Aldeia_de_Monsanto%2C_Portugal_%282%29_julesvernex2-3.jpg/1920px-Granite_boulder_formations_near_the_Monsanto_Castle_at_sunrise%2C_Aldeia_de_Monsanto%2C_Portugal_%282%29_julesvernex2-3.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/9142c4c36ab16e6cc4f4.webp",
+   "src_h": 1249,
+   "src_w": 1920,
+   "w": 1061
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg/1920px-Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg": {
+   "h": 694,
+   "path": "assets/thumbs/4b20c514fdb1eb5f71d5.webp",
+   "src_h": 1302,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ilja_Jefimowitsch_Repin_-_Reply_of_the_Zaporozhian_Cossacks_-_Yorck.jpg/1920px-Ilja_Jefimowitsch_Repin_-_Reply_of_the_Zaporozhian_Cossacks_-_Yorck.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/17d43ac02e0a5ae6b6a5.webp",
+   "src_h": 1135,
+   "src_w": 1920,
+   "w": 1167
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Winter_Palace_Panorama_4.jpg/1280px-Winter_Palace_Panorama_4.jpg": {
+   "h": 459,
+   "path": "assets/thumbs/b381f21c2422ed17fed6.webp",
+   "src_h": 459,
+   "src_w": 1280,
+   "w": 1280
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Budapest_Fine_Arts_Museum_R01.jpg/1280px-Budapest_Fine_Arts_Museum_R01.jpg": {
+   "h": 1128,
+   "path": "assets/thumbs/263642384b6083afb0f1.webp",
+   "src_h": 1569,
+   "src_w": 1280,
+   "w": 920
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Spb_06-2012_MichaelPalace.jpg/1280px-Spb_06-2012_MichaelPalace.jpg": {
+   "h": 580,
+   "path": "assets/thumbs/4c3f7f26d22e69303404.webp",
+   "src_h": 580,
+   "src_w": 1280,
+   "w": 1280
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Muzeum_Narodowe_w_Warszawie.jpg/1280px-Muzeum_Narodowe_w_Warszawie.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/03212fa7c16601821f75.webp",
+   "src_h": 771,
+   "src_w": 1280,
+   "w": 1146
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Philadelphia_Museum_of_Art%2C_main_building.jpg/1280px-Philadelphia_Museum_of_Art%2C_main_building.jpg": {
+   "h": 731,
+   "path": "assets/thumbs/35f7e27db19ddf4e4f09.webp",
+   "src_h": 914,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg/1920px-John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg": {
+   "h": 697,
+   "path": "assets/thumbs/7fb45416db81bc0d2420.webp",
+   "src_h": 1306,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Edvard_Munch_-_Starry_Night_%281893_Getty%29.jpg/1920px-Edvard_Munch_-_Starry_Night_%281893_Getty%29.jpg": {
+   "h": 994,
+   "path": "assets/thumbs/b84b2865a4772acc0658.webp",
+   "src_h": 1863,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Wen_Zhengming_-_Autumn_Mountains_-_1948.103_-_Art_Institute_of_Chicago.jpg/1920px-Wen_Zhengming_-_Autumn_Mountains_-_1948.103_-_Art_Institute_of_Chicago.jpg": {
+   "h": 433,
+   "path": "assets/thumbs/60f68b0f1cae0be8a0ad.webp",
+   "src_h": 462,
+   "src_w": 1920,
+   "w": 1800
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Detroit_Institute_of_Arts_July_2018_1.jpg/1280px-Detroit_Institute_of_Arts_July_2018_1.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/960e4018afdbe503678b.webp",
+   "src_h": 853,
+   "src_w": 1280,
+   "w": 1035
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Blue_Water_Lilies_-_Google_Art_Project.jpg/1920px-Claude_Monet_-_Blue_Water_Lilies_-_Google_Art_Project.jpg": {
+   "h": 1019,
+   "path": "assets/thumbs/12afae86694ea156684b.webp",
+   "src_h": 1910,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Altstadt_Z%C3%BCrich_2015.jpg/1920px-Altstadt_Z%C3%BCrich_2015.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/e3a526622f58a5f6afcc.webp",
+   "src_h": 1047,
+   "src_w": 1920,
+   "w": 1265
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Karl%C5%A1tejn_in_winter.jpg/1920px-Karl%C5%A1tejn_in_winter.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/9a08e7a7d76554d9ac80.webp",
+   "src_h": 1268,
+   "src_w": 1920,
+   "w": 1045
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/House_facade_in_%C3%8Ele_d%27Orl%C3%A9ans%2C_Quebec_city%2C_Quebec%2C_Canada202204-23.jpg/1920px-House_facade_in_%C3%8Ele_d%27Orl%C3%A9ans%2C_Quebec_city%2C_Quebec%2C_Canada202204-23.jpg": {
+   "h": 738,
+   "path": "assets/thumbs/306430187c101f384425.webp",
+   "src_h": 1383,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Golden_Gate_Park_San_Francisco_December_2016_006.jpg/1920px-Golden_Gate_Park_San_Francisco_December_2016_006.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/aecc4bc418d25998a086.webp",
+   "src_h": 1280,
+   "src_w": 1920,
+   "w": 1035
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Clark_Art_Institute%2C_Williamstown%2C_MA_-_main_entrance.JPG/1280px-Clark_Art_Institute%2C_Williamstown%2C_MA_-_main_entrance.JPG": {
+   "h": 768,
+   "path": "assets/thumbs/52d25c2c8a69d7b0f7e1.webp",
+   "src_h": 960,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/MuseeDOrsay.jpg/1280px-MuseeDOrsay.jpg": {
+   "h": 342,
+   "path": "assets/thumbs/feb12f8de0b45a74c83d.webp",
+   "src_h": 342,
+   "src_w": 1280,
+   "w": 1280
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Tate_Britain_%285822081512%29_%282%29.jpg/1280px-Tate_Britain_%285822081512%29_%282%29.jpg": {
+   "h": 745,
+   "path": "assets/thumbs/30d71efd993817de8254.webp",
+   "src_h": 931,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Highsmithmaycompanywilshire.jpg/1280px-Highsmithmaycompanywilshire.jpg": {
+   "h": 806,
+   "path": "assets/thumbs/91bbabf757a9ac24af2c.webp",
+   "src_h": 1007,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Moscow_05-2012_TretyakovGallery.jpg/1280px-Moscow_05-2012_TretyakovGallery.jpg": {
+   "h": 658,
+   "path": "assets/thumbs/ab35bb5dd9e65756a75c.webp",
+   "src_h": 658,
+   "src_w": 1280,
+   "w": 1280
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_%28Winter%29_-_Google_Art_Project.jpg/1920px-Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_%28Winter%29_-_Google_Art_Project.jpg": {
+   "h": 729,
+   "path": "assets/thumbs/703df256eb9b908b3b89.webp",
+   "src_h": 1366,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Minneapolis_Institute_of_Arts.jpg/1280px-Minneapolis_Institute_of_Arts.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/8d8726a16de5e62ae8a0.webp",
+   "src_h": 848,
+   "src_w": 1280,
+   "w": 1042
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Nationalmuseum_September_2014_01.jpg/1280px-Nationalmuseum_September_2014_01.jpg": {
+   "h": 819,
+   "path": "assets/thumbs/40391fddd7b86d2257b3.webp",
+   "src_h": 1024,
+   "src_w": 1280,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Dog_Lying_in_the_Snow_by_Franz_Marc_%28SM_2085%29.png/1920px-Dog_Lying_in_the_Snow_by_Franz_Marc_%28SM_2085%29.png": {
+   "h": 690,
+   "path": "assets/thumbs/ca34606f5f171c956349.webp",
+   "src_h": 1140,
+   "src_w": 1920,
+   "w": 1162
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Indy-Art-Museum-Szmurlo.jpg/1280px-Indy-Art-Museum-Szmurlo.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/c2d44ac6ccc05145f5fd.webp",
+   "src_h": 857,
+   "src_w": 1280,
+   "w": 1031
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Royal_Museums_of_Fine_Arts_of_Belgium_20180629.jpg/1280px-Royal_Museums_of_Fine_Arts_of_Belgium_20180629.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/6afc7337a66e9427cce8.webp",
+   "src_h": 853,
+   "src_w": 1280,
+   "w": 1035
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1920px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg": {
+   "h": 811,
+   "path": "assets/thumbs/4f757916f054ca38a715.webp",
+   "src_h": 1520,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Black-winged_Kite_in_Baruipur_November_2025_by_Tisha_Mukherjee_01.jpg/1920px-Black-winged_Kite_in_Baruipur_November_2025_by_Tisha_Mukherjee_01.jpg": {
+   "h": 732,
+   "path": "assets/thumbs/a7c484451bfa34a55352.webp",
+   "src_h": 1372,
+   "src_w": 1920,
+   "w": 1024
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Pierre-Auguste_Renoir%2C_The_Umbrellas%2C_ca._1881-86.jpg/1920px-Pierre-Auguste_Renoir%2C_The_Umbrellas%2C_ca._1881-86.jpg": {
+   "h": 1447,
+   "path": "assets/thumbs/2d8d85b3920794e1ada9.webp",
+   "src_h": 3020,
+   "src_w": 1920,
+   "w": 920
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/1920px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg": {
+   "h": 1371,
+   "path": "assets/thumbs/13b0d877eb9bebb69dc7.webp",
+   "src_h": 2861,
+   "src_w": 1920,
+   "w": 920
   },
   "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Matanuska-Susitna_Borough%2C_Alaska.jpg/1920px-Matanuska-Susitna_Borough%2C_Alaska.jpg": {
    "h": 690,
@@ -385,15 +1085,40 @@
    "src_w": 1920,
    "w": 1035
   },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Direktion_der_Bayerischen_Staatsgem%C3%A4ldesammlungen_-_Schild_cut.jpg/1280px-Direktion_der_Bayerischen_Staatsgem%C3%A4ldesammlungen_-_Schild_cut.jpg": {
+   "h": 1077,
+   "path": "assets/thumbs/1c8821b2f6ce2ef6bc03.webp",
+   "src_h": 1499,
+   "src_w": 1280,
+   "w": 920
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/WLM14ES_-_Palau_Nacional_i_seu_del_MNAC_de_Barcelona_-_MARIA_ROSA_FERRE.jpg/1280px-WLM14ES_-_Palau_Nacional_i_seu_del_MNAC_de_Barcelona_-_MARIA_ROSA_FERRE.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/e3945e9a42b097d4cbc0.webp",
+   "src_h": 831,
+   "src_w": 1280,
+   "w": 1063
+  },
   "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/View_of_Scheveningen_sands%2C_by_Hendrick_van_Anthonissen.jpg/1920px-View_of_Scheveningen_sands%2C_by_Hendrick_van_Anthonissen.jpg": {
    "h": 690,
    "path": "assets/thumbs/8cedca46e55da22db890.webp",
    "src_h": 1053,
    "src_w": 1920,
    "w": 1258
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Haltern_am_See%2C_Westruper_Heide_--_2025_--_8721.jpg/1920px-Haltern_am_See%2C_Westruper_Heide_--_2025_--_8721.jpg": {
+   "h": 690,
+   "path": "assets/thumbs/aeb3891829cbf96eb774.webp",
+   "src_h": 1280,
+   "src_w": 1920,
+   "w": 1035
   }
  },
  "low": {
+  "https://images.metmuseum.org/CRDImages/as/original/1986_501_7.jpg": [
+   495,
+   700
+  ],
   "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_dali_persistence_of_memory.webp": [
    371,
    268
@@ -401,6 +1126,10 @@
   "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/asian_shin_yunbok_beauty.webp": [
    400,
    1050
+  ],
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/MuseeDOrsay.jpg/1280px-MuseeDOrsay.jpg": [
+   1280,
+   342
   ]
  }
 }
