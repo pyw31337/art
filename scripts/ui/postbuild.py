@@ -108,7 +108,8 @@ def pick(items, used: set, local: dict, want_face=False, scan=400, keep: dict | 
     # 주제 테마(날씨·명절·오브제·장르…)는 목록 앞쪽이 인기 명화라 주제와 무관할 수 있다 →
     # 제목에 주제어가 들어간(장르 테마는 장르가 맞는) 작품을 먼저 본다
     if rel:
-        hits = [x for x in items[:1500] if rel(x)]
+        sc = [(rel(x), k, x) for k, x in enumerate(items[:1500])]
+        hits = [x for v, k, x in sorted((t for t in sc if t[0]), key=lambda t: (-t[0], t[1]))]
         if keep:
             urls = {keep.get("thumb"), keep.get("cover")} - {None, ""}
             for x in hits:
@@ -226,6 +227,7 @@ def derive_themes(out: Path, facets: dict, log):
 # ------------------------------------------------------------------ 2) 대표 썸네일
 GENRE_OF_THEME = {"d-objet": "object", "g-sculpture": "sculpture", "g-photo-art": "photo_art", "g-print": "print", "g-craft": "object",
                   "g-modern": "modern", "g-contemporary": "contemporary"}
+AMBIGUOUS = {"santa", "산타", "san", "star", "stars", "light", "night", "day", "new", "moon"}  # 제목에서 다른 뜻으로 흔한 낱말 (Santa Maria…)
 TOPIC_GROUPS = {"weather", "holiday", "daily", "genre", "object"}
 
 
@@ -237,30 +239,42 @@ def relevance(theme: dict, vocab: dict):
         return lambda x: x.get("g") == g
     if theme.get("group") not in TOPIC_GROUPS and not theme.get("mixed"):
         return None
-    toks = set()
-    for w in re.split(r"[\s,·—/–\-()]+", f"{theme.get('name') or ''} {theme.get('desc') or ''}"):
-        w = w.strip()
-        if not w:
-            continue
-        toks.add(w)
-        toks.add(re.sub(r"(의|와|과|이|가|을|를|은|는|에|날)$", "", w))
-    words = set()
-    for c in vocab.get("concepts") or []:
-        ko = [k for k in c.get("ko") or [] if k]
-        if any(k in toks for k in ko):
-            words.update(w.lower() for w in ko + (c.get("en") or []) if len(w) >= 1)
-    words = {w for w in words if len(w) >= 2 or re.match(r"[가-힣]", w)}
-    if not words:
+    def tokens(text):
+        out = set()
+        for w in re.split(r"[\s,·—/–\-()]+", text or ""):
+            w = w.strip()
+            if w:
+                out.add(w)
+                out.add(re.sub(r"(의|와|과|이|가|을|를|은|는|에|날)$", "", w))
+        return out
+
+    def regex_for(toks):
+        words = set()
+        for c in vocab.get("concepts") or []:
+            ko = [k for k in c.get("ko") or [] if k]
+            if any(k in toks for k in ko):
+                words.update(w.lower() for w in ko + (c.get("en") or []))
+        words = {w for w in words if len(w) >= 2 and w not in AMBIGUOUS}
+        if not words:
+            return None
+        en = sorted((w for w in words if re.match(r"[a-z]", w)), key=len, reverse=True)
+        ko = sorted((w for w in words if not re.match(r"[a-z]", w)), key=len, reverse=True)
+        parts = []
+        if en:
+            parts.append(r"\b(?:" + "|".join(map(re.escape, en)) + r")\b")
+        if ko:
+            parts.append("|".join(map(re.escape, ko)))
+        return re.compile("|".join(parts), re.I)
+
+    # 이름에서 나온 주제어가 먼저, 설명(desc)에서 나온 낱말은 그다음
+    r1 = regex_for(tokens(theme.get("name")))
+    r2 = regex_for(tokens(theme.get("desc")))
+    if not r1 and not r2:
         return None
-    en = sorted((w for w in words if re.match(r"[a-z]", w)), key=len, reverse=True)
-    ko = sorted((w for w in words if not re.match(r"[a-z]", w)), key=len, reverse=True)
-    parts = []
-    if en:
-        parts.append(r"\b(?:" + "|".join(map(re.escape, en)) + r")\b")
-    if ko:
-        parts.append("|".join(map(re.escape, ko)))
-    rx = re.compile("|".join(parts), re.I)
-    return lambda x: bool(rx.search(f"{x.get('t') or ''} {x.get('h') or ''}"))
+    txt = lambda x: f"{x.get('t') or ''} {x.get('h') or ''}"
+    f = lambda x: 2 if (r1 and r1.search(txt(x))) else 1 if (r2 and r2.search(txt(x))) else 0
+    f.ranked = True
+    return f
 
 
 def choose_thumbs(out: Path, facets: dict, log):
