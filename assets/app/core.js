@@ -430,8 +430,63 @@
   const collectionUrl = (type, id) => `${BASE}collection.html?type=${type}&id=${encodeURIComponent(id)}`;
 
   // ------------------------------------------------------------ 이미지
-  function img(src, alt, cls, extra) {
-    return `<img src="${esc(src)}" alt="${esc(alt || "")}" class="${cls || ""}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.style.opacity=0" ${extra || ""}>`;
+  // 저장소 안 썸네일(assets/thumbs/…)은 페이지 깊이(w/ 상세 등)와 상관없이 BASE 기준으로
+  const resolveSrc = (src) => (src && /^assets\//.test(src) ? BASE + src : src || "");
+  const DPR = () => Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+  const WM_BUCKETS = [250, 330, 500, 960, 1280, 1920];   // 위키미디어 표준 썸네일 폭 (그 밖의 폭은 거절·지연될 수 있음)
+  const AIC_BUCKETS = [200, 400, 600, 843];
+  /**
+   * 화면에 보일 크기(css px)에 맞춰 원천 이미지 주소의 해상도를 고른다 (2배 화면 기준).
+   * cssW: 보일 폭, opt.h: 보일 높이, opt.r: 그림 비율(가로/세로) — 파노라마처럼 납작한 그림이 cover 로 잘릴 때 필요한 폭까지 계산
+   */
+  function sized(src, cssW, opt) {
+    src = resolveSrc(src);
+    if (!src || !cssW) return src;
+    opt = opt || {};
+    let need = cssW;
+    if (opt.h && opt.r) need = Math.max(cssW, opt.h * opt.r);
+    need = Math.round(need * DPR());
+    let m;
+    if ((m = src.match(/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/.+\/)(\d+)px-([^/]+)$/))) {
+      const b = WM_BUCKETS.find((x) => x >= need) || 1920;
+      return +m[2] === b ? src : `${m[1]}${b}px-${m[3]}`;
+    }
+    if ((m = src.match(/^(https:\/\/www\.artic\.edu\/iiif\/2\/[^/]+\/full\/)(\d+),(\/0\/default\.jpg)$/))) {
+      const b = AIC_BUCKETS.find((x) => x >= need) || 843;
+      return `${m[1]}${b},${m[3]}`;
+    }
+    if (/^https:\/\/images\.unsplash\.com\//.test(src)) {
+      const u = new URL(src); u.searchParams.set("w", String(Math.min(2400, Math.ceil(need / 100) * 100))); u.searchParams.set("q", "80"); return u.toString();
+    }
+    if (/^https:\/\/images-assets\.nasa\.gov\/.+~(small|thumb)\.jpg$/.test(src) && need > 600) return src.replace(/~(small|thumb)\.jpg$/, "~medium.jpg");
+    if (/\.r2\.dev\/thumbnails\/\d+\.webp$/.test(src) && need > 320) return src.replace("/thumbnails/", "/uhd/");
+    if (/\.r2\.dev\/featured\/thumbs\//.test(src) && need > 560) return src.replace("/featured/thumbs/", "/featured/");
+    if (/^https:\/\/images\.metmuseum\.org\/CRDImages\/.+\/web-large\//.test(src) && need > 900) return src.replace("/web-large/", "/original/");
+    return src;
+  }
+  /**
+   * <img> 태그. 썸네일은 모두 여기로 — 해상도 맞춤(sized) · 주인공 초점(LA.focus) · 깨진 이미지 대체.
+   * opts: { w: 보일 폭(css px), h, r, fb: [대체 이미지 주소…], f: 초점 배열, eager, tall }
+   */
+  function img(src, alt, cls, extra, opts) {
+    opts = opts || {};
+    const orig = resolveSrc(src);
+    const best = opts.w ? sized(orig, opts.w, opts) : orig;
+    const fb = [best !== orig ? orig : "", ...(opts.fb || []).map(resolveSrc)].filter((u, i, a) => u && u !== best && a.indexOf(u) === i);
+    extra = extra || "";
+    const f = Array.isArray(opts.f) && !/data-f=/.test(extra) ? ` data-f="${opts.f.join(",")}"` : "";
+    const onload = /onload=/.test(extra) ? "" : ' onload="LA.focus(this)"';
+    const lazy = opts.eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+    return `<img src="${esc(best)}" alt="${esc(alt || "")}" class="${cls || ""}" ${lazy} decoding="async" referrerpolicy="no-referrer"${fb.length ? ` data-fb="${esc(fb.join("|"))}"` : ""}${f}${opts.tall ? ` data-tall="${opts.tall}"` : ""} onerror="LA.imgFail(this)"${onload} ${extra}>`;
+  }
+  /** 이미지가 안 열리면 대체 주소를 차례로 → 모두 실패하면 빈칸 대신 종이 톤 자리표시 */
+  function imgFail(el) {
+    const fb = (el.dataset.fb || "").split("|").filter(Boolean);
+    if (fb.length) { el.dataset.fb = fb.slice(1).join("|"); delete el.dataset.focused; el.src = fb[0]; return; }
+    el.onerror = null;
+    el.classList.add("img-miss");
+    const box = el.parentElement;
+    if (box) box.classList.add("ph-miss");
   }
 
   // ------------------------------------------------------------ 레이아웃
@@ -581,7 +636,9 @@
     const iw = el.naturalWidth, ih = el.naturalHeight, r = iw / ih, boxR = W / H;
     const f = parseF(el.dataset.f);
     const fc = focalOf(f ? { f } : null, r);
-    if (r < boxR * 0.5 && el.dataset.tall !== "crop") {
+    // 얼굴(1)·수동 보정(3) 초점이 있으면 그 상자를 중심으로 자른다 (전신 초상도 얼굴이 카드에 크게 보이게)
+    const faceKnown = f && (fc.k === 1 || fc.k === 3);
+    if (r < boxR * 0.5 && el.dataset.tall !== "crop" && !faceKnown) {
       // 아주 세로로 긴 그림(전신 인물화 등): 자르면 얼굴이 빠진다 → 흐린 확대 배경 + 그림 전체를 오른쪽에 세워서
       const bg = el.cloneNode();
       bg.removeAttribute("onload");
@@ -644,7 +701,7 @@
   // 날짜로 정해지는 '오늘의' 선택 (같은 날에는 누구에게나 같은 작품)
   const dayPick = (arr, salt) => (arr && arr.length ? arr[crc32(new Date().toLocaleDateString("ko-KR") + (salt || "")) % arr.length] : null);
 
-  window.LA = { BASE, heroBackdrop, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
+  window.LA = { BASE, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC,
                 MOODS, moodNow, musicById, musicShort, MOVEMENTS, THEME_GROUPS, seasonNow, fmtDur, dayPick, crc32 };
 })();
