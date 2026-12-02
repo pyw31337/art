@@ -1,0 +1,715 @@
+{
+ "_doc": "통합 테마 정의 (build_site_data.py 가 읽는다). concepts = config/search_vocab.json 의 개념 id — 제목·주제어·그려진 대상·미술관 태그·사진 설명이 그 개념에 맞으면 테마에 넣는다. photo_q = 위키미디어 공용 '우수 사진' 검색어 (scripts/collect/photo_collector.py --sources topics). culture 테마는 origin(국적·문화·화파) 정규식과 연도 범위로 고른다. 같은 그룹 안 테마는 명화·사진·오브제를 함께 담는다.",
+ "groups": [
+  {
+   "id": "weather",
+   "name": "날씨",
+   "desc": "창밖 날씨와 어울리는 작품과 사진"
+  },
+  {
+   "id": "holiday",
+   "name": "명절·기념일",
+   "desc": "설날·추석·크리스마스 같은 날의 액자"
+  },
+  {
+   "id": "daily",
+   "name": "오브제·일상",
+   "desc": "사물과 일상의 순간을 담은 정물·사진"
+  },
+  {
+   "id": "genre",
+   "name": "장르",
+   "desc": "명화 밖의 갤러리 — 현대미술·조각·사진·판화·공예"
+  },
+  {
+   "id": "mood",
+   "name": "분위기",
+   "desc": ""
+  },
+  {
+   "id": "culture",
+   "name": "문화권",
+   "desc": ""
+  },
+  {
+   "id": "season",
+   "name": "계절",
+   "desc": ""
+  },
+  {
+   "id": "subject",
+   "name": "소재",
+   "desc": ""
+  },
+  {
+   "id": "photo",
+   "name": "풍경",
+   "desc": "명화와 따로 모은 세계의 풍경·도시·밤하늘 사진"
+  }
+ ],
+ "themes": [
+  {
+   "id": "w-rain",
+   "name": "비 오는 날",
+   "group": "weather",
+   "desc": "빗소리와 젖은 거리, 우산을 쓴 사람들",
+   "concepts": [
+    "rain",
+    "umbrella"
+   ],
+   "photo_q": [
+    "rain street umbrella",
+    "rainy day",
+    "raindrops window",
+    "rain city night"
+   ]
+  },
+  {
+   "id": "w-snow",
+   "name": "눈 오는 날",
+   "group": "weather",
+   "desc": "소복이 쌓인 눈과 하얀 고요",
+   "concepts": [
+    "snow"
+   ],
+   "photo_q": [
+    "snowfall",
+    "snowy village",
+    "snow covered trees",
+    "snowy street"
+   ]
+  },
+  {
+   "id": "w-fog",
+   "name": "안개 낀 날",
+   "group": "weather",
+   "desc": "안개와 물안개 속 흐릿한 풍경",
+   "concepts": [
+    "fog"
+   ],
+   "photo_q": [
+    "fog landscape",
+    "misty morning",
+    "foggy forest",
+    "mist lake"
+   ]
+  },
+  {
+   "id": "w-sunny",
+   "name": "맑은 날",
+   "group": "weather",
+   "desc": "파란 하늘과 쏟아지는 햇살",
+   "concepts": [
+    "sunny"
+   ],
+   "photo_q": [
+    "sunny meadow",
+    "blue sky summer",
+    "sunlight garden"
+   ]
+  },
+  {
+   "id": "w-storm",
+   "name": "바람과 폭풍",
+   "group": "weather",
+   "desc": "거센 바람, 파도, 번개",
+   "concepts": [
+    "storm",
+    "wind"
+   ],
+   "photo_q": [
+    "storm clouds",
+    "lightning",
+    "stormy sea"
+   ]
+  },
+  {
+   "id": "w-cloud",
+   "name": "구름 많은 날",
+   "group": "weather",
+   "desc": "흐린 하늘과 흘러가는 구름",
+   "concepts": [
+    "cloud"
+   ],
+   "photo_q": [
+    "dramatic clouds",
+    "overcast landscape"
+   ]
+  },
+  {
+   "id": "christmas",
+   "name": "크리스마스",
+   "group": "holiday",
+   "desc": "성탄의 이야기와 반짝이는 겨울 축제",
+   "concepts": [
+    "christmas"
+   ],
+   "photo_q": [
+    "christmas market",
+    "christmas tree lights",
+    "christmas decoration"
+   ]
+  },
+  {
+   "id": "h-newyear",
+   "name": "새해",
+   "group": "holiday",
+   "desc": "해돋이와 불꽃, 새로운 시작",
+   "concepts": [
+    "newyear"
+   ],
+   "photo_q": [
+    "fireworks",
+    "new year fireworks",
+    "sunrise over sea"
+   ]
+  },
+  {
+   "id": "h-seollal",
+   "name": "설날",
+   "group": "holiday",
+   "desc": "한 해의 첫날, 세배와 연날리기",
+   "concepts": [
+    "seollal"
+   ],
+   "photo_q": [
+    "lunar new year",
+    "hanbok",
+    "kite flying",
+    "chinese new year lanterns"
+   ]
+  },
+  {
+   "id": "h-chuseok",
+   "name": "추석",
+   "group": "holiday",
+   "desc": "보름달 아래 풍요로운 한가위",
+   "concepts": [
+    "chuseok",
+    "moon"
+   ],
+   "photo_q": [
+    "full moon",
+    "harvest moon",
+    "rice field autumn",
+    "persimmon"
+   ]
+  },
+  {
+   "id": "h-buddha",
+   "name": "부처님오신날",
+   "group": "holiday",
+   "desc": "연등과 사찰, 부처의 얼굴",
+   "concepts": [
+    "buddha",
+    "lantern",
+    "lotus"
+   ],
+   "photo_q": [
+    "lotus lantern",
+    "buddhist temple lantern",
+    "temple korea",
+    "buddha statue"
+   ]
+  },
+  {
+   "id": "h-halloween",
+   "name": "할로윈",
+   "group": "holiday",
+   "desc": "호박, 유령, 해골의 으스스한 밤",
+   "concepts": [
+    "halloween",
+    "skull"
+   ],
+   "photo_q": [
+    "pumpkin",
+    "jack-o'-lantern",
+    "halloween"
+   ]
+  },
+  {
+   "id": "h-love",
+   "name": "사랑의 날",
+   "group": "holiday",
+   "desc": "연인과 입맞춤, 장미",
+   "concepts": [
+    "valentine",
+    "wedding",
+    "rose"
+   ],
+   "photo_q": [
+    "couple love",
+    "red roses"
+   ]
+  },
+  {
+   "id": "d-objet",
+   "name": "오브제",
+   "group": "daily",
+   "desc": "눈길을 붙드는 사물 하나",
+   "concepts": [
+    "vase",
+    "pottery",
+    "clock",
+    "lantern",
+    "mirror",
+    "candle",
+    "hat",
+    "fan",
+    "toy",
+    "jewel",
+    "map"
+   ],
+   "photo_q": [
+    "still life object",
+    "ceramic vase",
+    "antique clock",
+    "glass bottles"
+   ]
+  },
+  {
+   "id": "d-table",
+   "name": "테이블 위",
+   "group": "daily",
+   "desc": "식탁과 탁자 위에 놓인 것들",
+   "concepts": [
+    "table",
+    "bread",
+    "fruit",
+    "wine"
+   ],
+   "photo_q": [
+    "table setting",
+    "breakfast table",
+    "food on table",
+    "wine glass table"
+   ]
+  },
+  {
+   "id": "d-window",
+   "name": "창가",
+   "group": "daily",
+   "desc": "창가에 드는 빛과 바깥 풍경",
+   "concepts": [
+    "window"
+   ],
+   "photo_q": [
+    "window light",
+    "window view",
+    "windowsill plants"
+   ]
+  },
+  {
+   "id": "d-coffee-book",
+   "name": "커피와 책",
+   "group": "daily",
+   "desc": "한 잔의 커피, 한 권의 책",
+   "concepts": [
+    "coffee",
+    "tea",
+    "book",
+    "reading",
+    "letter"
+   ],
+   "photo_q": [
+    "coffee cup",
+    "books library",
+    "reading book",
+    "tea cup"
+   ]
+  },
+  {
+   "id": "d-vase",
+   "name": "꽃병",
+   "group": "daily",
+   "desc": "꽃병에 꽂힌 꽃",
+   "concepts": [
+    "vase",
+    "flower"
+   ],
+   "photo_q": [
+    "flowers in vase",
+    "bouquet vase"
+   ]
+  },
+  {
+   "id": "d-moment",
+   "name": "일상의 순간",
+   "group": "daily",
+   "desc": "산책, 낮잠, 소풍 — 평범한 하루",
+   "concepts": [
+    "walk",
+    "sleep",
+    "picnic",
+    "bath",
+    "work",
+    "child",
+    "cafe",
+    "market"
+   ],
+   "photo_q": [
+    "people walking street",
+    "market stall",
+    "children playing",
+    "street life"
+   ]
+  },
+  {
+   "id": "d-nightcity",
+   "name": "도시의 밤",
+   "group": "daily",
+   "desc": "불 켜진 거리와 도시의 야경",
+   "concepts": [
+    "nightcity"
+   ],
+   "photo_q": [
+    "city at night",
+    "night street lights",
+    "neon street"
+   ]
+  },
+  {
+   "id": "d-architecture",
+   "name": "건축 디테일",
+   "group": "daily",
+   "desc": "계단, 문, 창, 기둥 — 건축의 결",
+   "concepts": [
+    "architecture",
+    "stairs",
+    "door",
+    "bridge"
+   ],
+   "photo_q": [
+    "spiral staircase",
+    "architecture detail",
+    "ornate door",
+    "cathedral interior"
+   ]
+  },
+  {
+   "id": "m-music",
+   "name": "음악이 흐르는",
+   "group": "mood",
+   "desc": "악기와 노래가 들리는 그림 — 액자 음악과 함께",
+   "concepts": [
+    "music"
+   ],
+   "photo_q": [
+    "piano",
+    "violin",
+    "street musician"
+   ]
+  },
+  {
+   "id": "d-cat",
+   "name": "고양이",
+   "group": "daily",
+   "desc": "고양이와 함께 있는 그림·사진",
+   "concepts": [
+    "cat"
+   ],
+   "photo_q": [
+    "cat portrait",
+    "cat sleeping"
+   ]
+  },
+  {
+   "id": "d-dog",
+   "name": "개와 강아지",
+   "group": "daily",
+   "desc": "충직한 친구, 개",
+   "concepts": [
+    "dog"
+   ],
+   "photo_q": [
+    "dog portrait"
+   ]
+  },
+  {
+   "id": "d-bicycle",
+   "name": "자전거와 탈것",
+   "group": "daily",
+   "desc": "자전거, 기차, 배와 자동차",
+   "concepts": [
+    "bicycle",
+    "train",
+    "car",
+    "boat"
+   ],
+   "photo_q": [
+    "bicycle street",
+    "vintage train",
+    "sailboat"
+   ]
+  },
+  {
+   "id": "m-calm",
+   "name": "고요한 시간",
+   "group": "mood",
+   "desc": "저녁 물가와 달빛, 안개처럼 조용한 화면",
+   "concepts": [
+    "quiet",
+    "lake",
+    "fog",
+    "moon"
+   ],
+   "photo_q": [
+    "calm lake reflection",
+    "quiet morning"
+   ]
+  },
+  {
+   "id": "m-warm",
+   "name": "따뜻함",
+   "group": "mood",
+   "desc": "난롯가, 등불, 다정한 사람들",
+   "concepts": [
+    "warmth",
+    "candle",
+    "mother",
+    "lantern"
+   ],
+   "photo_q": [
+    "fireplace",
+    "candlelight",
+    "warm light"
+   ]
+  },
+  {
+   "id": "m-light",
+   "name": "빛과 그림자",
+   "group": "mood",
+   "desc": "빛이 그리는 명암의 드라마",
+   "concepts": [
+    "shadow",
+    "light"
+   ],
+   "photo_q": [
+    "light and shadow",
+    "sunbeam forest",
+    "shadow pattern"
+   ]
+  },
+  {
+   "id": "m-solitude",
+   "name": "사색과 고독",
+   "group": "mood",
+   "desc": "홀로 생각에 잠긴 사람, 편지와 책",
+   "concepts": [
+    "solitude",
+    "letter",
+    "book"
+   ],
+   "photo_q": [
+    "lonely tree",
+    "empty street",
+    "alone"
+   ]
+  },
+  {
+   "id": "m-joy",
+   "name": "축제와 환희",
+   "group": "mood",
+   "desc": "춤과 잔치, 함께 웃는 사람들",
+   "concepts": [
+    "festival",
+    "dance",
+    "wedding"
+   ],
+   "photo_q": [
+    "festival",
+    "carnival",
+    "fireworks"
+   ]
+  },
+  {
+   "id": "m-dreamy",
+   "name": "몽환",
+   "group": "mood",
+   "desc": "꿈결 같은 빛과 색",
+   "concepts": [
+    "moon",
+    "fog",
+    "angel"
+   ],
+   "photo_q": [
+    "dreamy landscape",
+    "aurora"
+   ]
+  },
+  {
+   "id": "c-western",
+   "name": "서양 고전",
+   "group": "culture",
+   "desc": "르네상스부터 19세기까지 유럽의 명화",
+   "origin": "\\b(italian|italy|french|france|dutch|flemish|german|germany|spanish|spain|british|english|netherlandish|netherlands|european|florence|venice|holy roman empire|austria)\\b|이탈리아|프랑스|네덜란드|독일|스페인|영국",
+   "years": [
+    1300,
+    1879
+   ]
+  },
+  {
+   "id": "c-italy",
+   "name": "르네상스 이탈리아",
+   "group": "culture",
+   "desc": "피렌체·베네치아·로마의 거장들",
+   "origin": "\\b(italian|italy|florentine|florence|venetian|venice|sienese|siena|roman|papal states|duchy of milan|duchy of mantua|kingdom of naples|naples|bologna|genoa|lombard|tuscany)\\b|이탈리아",
+   "years": [
+    1300,
+    1650
+   ]
+  },
+  {
+   "id": "c-flemish",
+   "name": "플랑드르와 네덜란드",
+   "group": "culture",
+   "desc": "빛과 일상의 화가들",
+   "origin": "\\b(flemish|dutch|netherlandish|netherlands|belgian|belgium|holland|flanders|brabant|dutch republic|spanish netherlands|southern netherlands|habsburg netherlands|dutch golden age)\\b|네덜란드|벨기에|플랑드르"
+  },
+  {
+   "id": "c-france",
+   "name": "프랑스",
+   "group": "culture",
+   "desc": "살롱부터 인상주의까지",
+   "origin": "\\b(french|france|kingdom of france|french (first|second|third) republic|impressionism|post-impressionism)\\b|프랑스"
+  },
+  {
+   "id": "c-spain",
+   "name": "스페인",
+   "group": "culture",
+   "desc": "벨라스케스·고야의 나라",
+   "origin": "\\b(spanish|spain|crown of castile|castile|aragon|seville)\\b|스페인"
+  },
+  {
+   "id": "c-britain",
+   "name": "영국",
+   "group": "culture",
+   "desc": "컨스터블·터너의 하늘",
+   "origin": "\\b(british|english|scottish|england|britain|great britain|united kingdom|scotland|ireland|irish|welsh)\\b|영국"
+  },
+  {
+   "id": "c-germanic",
+   "name": "독일과 중부 유럽",
+   "group": "culture",
+   "desc": "뒤러부터 클림트까지",
+   "origin": "\\b(german|germany|prussia|kingdom of prussia|bavaria|kingdom of bavaria|saxony|holy roman empire|austria|austrian|austria-hungary|swiss|switzerland)\\b|독일|오스트리아|스위스"
+  },
+  {
+   "id": "c-nordic",
+   "name": "북유럽",
+   "group": "culture",
+   "desc": "긴 밤과 맑은 빛의 북쪽 나라",
+   "origin": "\\b(norwegian|swedish|danish|finnish|norway|sweden|denmark|finland|iceland|skagen)\\b|노르웨이|스웨덴|덴마크|핀란드"
+  },
+  {
+   "id": "c-russia",
+   "name": "러시아와 동유럽",
+   "group": "culture",
+   "desc": "광활한 대지와 깊은 감정",
+   "origin": "\\b(russian|russia|russian empire|soviet union|polish|poland|hungarian|hungary|czech|bohemia|ukraine|ukrainian)\\b|러시아|폴란드|헝가리"
+  },
+  {
+   "id": "c-japan",
+   "name": "일본 미술",
+   "group": "culture",
+   "desc": "우키요에와 병풍, 수묵의 일본 회화",
+   "origin": "\\b(japan|japanese|edo|meiji|ukiyo|ukiyo-e)\\b|일본"
+  },
+  {
+   "id": "c-china",
+   "name": "중국 서화",
+   "group": "culture",
+   "desc": "산수와 화조, 문인의 먹과 붓 — 도자까지",
+   "origin": "\\b(china|chinese|ming|qing|song dynasty|yuan dynasty|tang dynasty|qing dynasty|ming dynasty)\\b|중국"
+  },
+  {
+   "id": "c-islamic",
+   "name": "이슬람 세계",
+   "group": "culture",
+   "desc": "세밀화와 문양, 페르시아와 오스만",
+   "origin": "\\b(islamic|persian|persia|iran|ottoman|turkish|turkey|mughal|arab|safavid|timurid|egypt|egyptian|syria|syrian)\\b|이란|페르시아|오스만"
+  },
+  {
+   "id": "c-india",
+   "name": "인도와 남아시아",
+   "group": "culture",
+   "desc": "라지푸트·무굴 세밀화와 신들",
+   "origin": "\\b(india|indian(?! ink)|rajput|rajasthan|mughal|nepal|nepalese|tibet|tibetan|pahari|deccan)\\b|인도"
+  },
+  {
+   "id": "c-americas",
+   "name": "아메리카",
+   "group": "culture",
+   "desc": "미국 풍경화부터 중남미 미술까지",
+   "origin": "\\b(american|united states|mexican|mexico|peru|peruvian|canadian|canada|brazil|hudson river school)\\b|미국|멕시코"
+  },
+  {
+   "id": "g-modern",
+   "name": "근현대 미술",
+   "group": "genre",
+   "desc": "인상주의 이후, 형태와 색이 자유로워진 그림",
+   "genres": [
+    "modern"
+   ]
+  },
+  {
+   "id": "g-contemporary",
+   "name": "현대미술·설치",
+   "group": "genre",
+   "desc": "공공미술, 설치 작품, 조각 공원",
+   "genres": [
+    "contemporary"
+   ],
+   "concepts": [
+    "installation",
+    "abstract"
+   ],
+   "photo_q": [
+    "installation art",
+    "contemporary art sculpture",
+    "sculpture park",
+    "public art sculpture",
+    "art museum interior"
+   ]
+  },
+  {
+   "id": "g-sculpture",
+   "name": "조각",
+   "group": "genre",
+   "desc": "대리석과 청동으로 빚은 사람과 신",
+   "genres": [
+    "sculpture"
+   ],
+   "concepts": [
+    "sculpture"
+   ]
+  },
+  {
+   "id": "g-photo-art",
+   "name": "작가 사진",
+   "group": "genre",
+   "desc": "19~20세기 사진가들의 흑백 사진",
+   "genres": [
+    "photo_art"
+   ]
+  },
+  {
+   "id": "g-print",
+   "name": "판화와 드로잉",
+   "group": "genre",
+   "desc": "우키요에, 에칭, 소묘",
+   "genres": [
+    "print"
+   ]
+  },
+  {
+   "id": "g-craft",
+   "name": "공예와 오브제",
+   "group": "genre",
+   "desc": "도자기, 유리, 금속, 직물 — 손으로 만든 아름다움",
+   "genres": [
+    "object"
+   ]
+  }
+ ]
+}

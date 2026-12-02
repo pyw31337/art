@@ -182,6 +182,40 @@ def commons_qi(theme_id: str, words: list[str], cursor: dict, budget: int, known
     return out
 
 
+def topic_themes() -> list[tuple[str, list[str]]]:
+    """config/themes.json 의 오브제·일상·날씨·명절·분위기 테마 → (테마 id, 공용 검색어들)."""
+    try:
+        cfg = json.loads((ROOT / "config" / "themes.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [(t["id"], t["photo_q"]) for t in cfg.get("themes", []) if t.get("photo_q")]
+
+
+def commons_topics(theme_id: str, words: list[str], cursor: dict, budget: int, known: set) -> list[dict]:
+    """주제 사진(오브제·일상·날씨·명절): 알찬 사진 → 우수 사진 순으로 검색. 테마 id 는 topics 에 기록
+    (빌드가 config/themes.json 규칙으로 명화·사진을 함께 묶는다)."""
+    out = []
+    for w in words:
+        if len(out) >= budget:
+            break
+        for cat, grade in (("Featured_pictures_on_Wikimedia_Commons", "featured"), ("Quality_images", "quality")):
+            key = f"{grade}:{w}"
+            cur = cursor.get(key) or {}
+            if cur.get("done") or len(out) >= budget:
+                continue
+            q = {**COMMONS_PROPS, "generator": "search", "gsrnamespace": "6", "gsrlimit": "50",
+                 "gsrsearch": f'incategory:"{cat}" filetype:bitmap {w}', "gsroffset": str(cur.get("offset", 0))}
+            d = http_json("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(q))
+            rows = _commons_rows(d, theme_id, known, grade)
+            for r in rows:
+                r["themes"], r["topics"], r["topic_q"] = [], [theme_id], w
+            out += rows
+            nxt = ((d.get("continue") or {}).get("gsroffset"))
+            cursor[key] = {"offset": nxt or 0, "done": nxt is None or int(nxt) >= 600}
+            time.sleep(1.0)
+    return out
+
+
 # ------------------------------------------------------------------ NASA
 def nasa(theme_id: str, queries: list[str], cursor: dict, budget: int, known: set) -> list[dict]:
     out = []
@@ -401,7 +435,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--node")
     ap.add_argument("--per-theme", type=int, default=40, help="테마·소스별 이번 실행 신규 상한")
-    ap.add_argument("--sources", default="commons,commons_qi,nasa,pexels,unsplash,nps")
+    ap.add_argument("--sources", default="commons,commons_qi,nasa,pexels,unsplash,nps,topics")  # topics: 오브제·일상·날씨·명절 주제 사진 (config/themes.json)
+    ap.add_argument("--per-topic", type=int, default=30, help="주제 사진(오브제·일상·날씨·명절) 테마별 이번 실행 신규 상한")
     ap.add_argument("--nps-budget", type=int, default=150, help="NPS 이번 실행 신규 상한 (원본을 받아 썸네일을 만드므로 적당히)")
     a = ap.parse_args()
     node = catalog.current_node(a.node)
@@ -427,6 +462,19 @@ def main():
             total += len(rows)
             if rows:
                 print(f"  {src}/{name}: +{len(rows)}")
+    if "topics" in srcs:
+        for tid, words in topic_themes():
+            cur = state.setdefault("topics", {}).setdefault(tid, {})
+            try:
+                rows = commons_topics(tid, words, cur, a.per_topic, known)
+            except Exception as e:  # noqa: BLE001
+                print(f"  ! topics/{tid}: {e}", file=sys.stderr)
+                continue
+            catalog.append_jsonl(ledger, rows)
+            catalog.save_json(state_path, state)
+            total += len(rows)
+            if rows:
+                print(f"  topics/{tid}: +{len(rows)}")
     if "nps" in srcs:
         cur = state.setdefault("nps", {})
         try:

@@ -42,7 +42,7 @@ else:
 
 # 렛츠허브(LetsHub, pyw31337/lets)가 이 원장을 5분마다 읽어 관제 화면에 표시한다. note 는 허브의 '상세' 줄에 그대로 나온다
 # → "수집 원장에 성공 근거가 없습니다" 같은 일반 문구 대신 어느 출처가 왜 실패했는지 실측으로 적는다.
-SRC_KO = {"met": "메트로폴리탄", "cma": "클리블랜드", "aic": "시카고"}
+SRC_KO = {"met": "메트로폴리탄", "cma": "클리블랜드", "aic": "시카고", "nga": "워싱턴 내셔널 갤러리", "wd": "세계 미술관(위키데이터)"}
 def _short(err: str) -> str:
     err = str(err or "")
     for key, label in (("403", "접근 차단(403)"), ("429", "요청 제한(429)"), ("timed out", "시간 초과"), ("Timeout", "시간 초과"), ("GET 실패", "응답 실패")):
@@ -64,7 +64,7 @@ payload = {
     "run_id": f"art-{now.strftime('%Y%m%dT%H%M%SZ')}",
     "observed_at": now.isoformat(),
     "service_id": "art",
-    "source": "met+cma+aic open access",
+    "source": "met+cma+aic+nga+wikidata(80 museums) open access",
     "stages": {
         "collect": {"status": collect_status, "ok": run.get("total_new"),
                     "per_source": {k: v.get("new") for k, v in sources.items()}, "failed_sources": failed},
@@ -74,7 +74,9 @@ payload = {
     },
     "counts": {"records": stats.get("works"), "increment": run.get("total_new"), "by_source": stats.get("by_source"),
                "images_on_r2": stats.get("images_on_r2"), "with_voice_audio": stats.get("with_voice_audio"),
-               "with_wikipedia": stats.get("with_wikipedia"), "with_videos": stats.get("with_videos")},
+               "with_wikipedia": stats.get("with_wikipedia"), "with_videos": stats.get("with_videos"),
+               "museums": stats.get("museums"), "museums_50plus": stats.get("museums_50plus"), "photos": stats.get("photos"),
+               "by_genre": stats.get("by_genre"), "themes": stats.get("themes"), "topics": stats.get("topics")},
     "collector_node": run.get("node"),
     "note": " · ".join(note_parts) or None,
     # 렛츠허브가 이 서비스의 상세(관리 화면·상태 JSON)로 바로 이어지게 하는 공개 주소 (원장 계약의 선택 항목)

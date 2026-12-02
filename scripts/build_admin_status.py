@@ -75,6 +75,26 @@ def tracked_dir_bytes(names: list[str]) -> dict:
     return out
 
 
+SRC_LABEL = {"met": "메트로폴리탄 (회화·대표 소장품·사진·주제어)", "cma": "클리블랜드", "aic": "시카고", "nga": "워싱턴 내셔널 갤러리 (오픈데이터)",
+             "wd": "세계 미술관 80여 곳 (위키데이터·위키미디어 공용)", "eco": "ECO 디지털 갤러리", "curated": "렛츠아트 큐레이션"}
+
+
+def brief(v):
+    """커서 값 요약 (중첩 dict 는 화면 한 줄로): 미술관별 개수 → '82곳 · 합계 N', 단계별 → '단계: 누적'."""
+    if isinstance(v, dict):
+        if v and all(isinstance(x, (int, float)) for x in v.values()):
+            return f"{len(v)}곳 · 합계 {int(sum(v.values())):,}"
+        parts = []
+        for k, x in v.items():
+            if isinstance(x, dict):
+                x = x.get("got", x.get("offset", x.get("word", "…")))
+            parts.append(f"{k}:{x}")
+        return " ".join(parts)[:120]
+    if isinstance(v, list):
+        return f"{len(v)}개"
+    return v
+
+
 def main():
     stats = load(DATA / "v2/stats.json", {})
     facets = load(DATA / "v2/facets.json", {})
@@ -113,7 +133,8 @@ def main():
             "new": run.get("new"),
             "seconds": run.get("seconds"),
             "error": (run.get("error") or "")[:160] or None,
-            "cursor": {k: v for k, v in cur.items() if k not in ("updated_at", "node")} or None,
+            "label": SRC_LABEL.get(key, key.upper()),
+            "cursor": {k: brief(v) for k, v in cur.items() if k not in ("updated_at", "node")} or None,
             "cursor_updated_at": cur.get("updated_at"),
             "cursor_age_hours": age_hours(cur.get("updated_at")),
             "auto": key in sources_run,
@@ -233,6 +254,7 @@ def main():
             "low": sum(i["severity"] == "low" for i in issues),
         },
         "totals": {"works": works, "photos": photos, "items": total_items, "museums": stats.get("museums"), "major_museums": stats.get("major_museums"),
+                   "museums_50plus": stats.get("museums_50plus"), "by_genre": stats.get("by_genre"), "topics": stats.get("topics"),
                    "artists": stats.get("artists"), "themes": stats.get("themes"), "highlights": stats.get("highlights"), "objects": stats.get("objects")},
         "rights": {"by_rights": rights, "verified": verified, "unverified": unver, "verified_pct": cov["rights_verified"]["pct"]},
         "coverage": cov,
