@@ -1,24 +1,14 @@
 {
   "node": "ci",
-  "started_at": "2026-12-01T09:47:37+00:00",
+  "started_at": "2026-12-02T08:13:04+00:00",
   "sources": {
-    "aic": {
-      "status": "failed",
-      "new": 0,
-      "error": "GET 실패: https://api.artic.edu/api/v1/artworks/search?limit=100&page=11&fields=id%2Ctitle%2Cartist_title%2Cartist_display%2Cdate_display%2Cmedium_display%2Cdimensions%2Cimage_id%2Cis_public_domain%2Cdepartment_title%2Cartwork_type_title%2Cclassification_title%2Cstyle_title%2Cplace_of_origin%2Cthumbna"
-    },
-    "cma": {
+    "eu": {
       "status": "success",
-      "new": 150,
-      "seconds": 5.8
-    },
-    "met": {
-      "status": "failed",
-      "new": 0,
-      "error": "GET 실패: https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&departmentId=1&q=%2A&offset=1200&limit=100 (HTTP Error 403: Forbidden)"
+      "new": 1500,
+      "seconds": 26.8
     }
   },
-  "finished_at": "2026-12-01T09:51:42+00:00",
-  "total_new": 150,
-  "catalog_total": 8022
+  "finished_at": "2026-12-02T08:13:30+00:00",
+  "total_new": 1500,
+  "catalog_total": 47608
 }

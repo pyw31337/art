@@ -123,5 +123,81 @@
     },
     "next_check": "2026-12-09T06:04:45.504254+00:00",
     "updated_at": "2026-12-02T06:04:45+00:00"
+  },
+  "eu": {
+    "what:painting": {
+      "cursor": "AoREQ3uBn5fioAM/LS8xMTAxL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fdGhlb2NoYXJha2lzXzAwMDE2M18xMDMxNjI=",
+      "done": false
+    },
+    "what:photograph": {
+      "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfMTAyMjM=",
+      "done": false
+    },
+    "what:drawing": {
+      "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfNDgwMTI=",
+      "done": false
+    },
+    "topic:umbrella": {
+      "cursor": "AoREQn/C96iWogM4LzE2NTIvQk9UQU5ZWFdBR1gxMDk3NjYy",
+      "done": false
+    },
+    "topic:rain": {
+      "cursor": "AoREQnuygL/GoQM2LzE2MjQvQk9UQU5ZWExYMjY4MDM3MQ==",
+      "done": false
+    },
+    "topic:snow": {
+      "cursor": "AoREQ3nJq7+jkQM4LzExOTAvSU5QX3Bvc3RjYXJkc18zNjI5",
+      "done": false
+    },
+    "topic:fog": {
+      "cursor": "AoREQnuygL/GoQM2LzE2MjQvQk9UQU5ZWExYMzkzMDMxNA==",
+      "done": false
+    },
+    "topic:sunny": {
+      "cursor": "AoREQXiOzt3+mgM/Cy8yMDU5MjA5LzI4NjNfMTExMjgzOTYzODRfMWJmZjFlZGIyYl9vX2pwZw==",
+      "done": false
+    },
+    "topic:storm": {
+      "cursor": "AoREQn/6xtWNngM2LzEzOTAvQk9UQU5ZWFVYMTc3MzQyMg==",
+      "done": false
+    },
+    "topic:wind": {
+      "cursor": "AoREQn/C96iWogM2LzE2NTIvQk9UQU5ZWExYMjcyMzk0MA==",
+      "done": false
+    },
+    "topic:cloud": {
+      "cursor": "AoREQnHW17nQlwM2LzEzNjEvQk9UQU5ZWFVYMTQxMTU1OA==",
+      "done": false
+    },
+    "topic:rainbow": {
+      "cursor": "AoREQnLMn7nQlwM2LzEzNTcvQk9UQU5ZWExYMTcwNjc3Mg==",
+      "done": false
+    },
+    "topic:moon": {
+      "cursor": "AoREQn/C96iWogM2LzE2NTIvQk9UQU5ZWExYMTA2MzUzMA==",
+      "done": false
+    },
+    "topic:star": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfNTQ3OTJmOWIxMjk2NGVlNjhlNjE4NzBkYzU4MGI5OGQ=",
+      "done": false
+    },
+    "topic:sun": {
+      "cursor": "AoREQ3OG0pK2lgM/Bi8yMDQ4MjMwL2V1cm9wZWFuYV9mYXNoaW9uXzExOTAwNDM5NzM=",
+      "done": false
+    },
+    "topic:night": {
+      "cursor": "AoREQ3aHk+a0igM0LzIwNjM2MDQvREVOXzI4MF8wMDU=",
+      "done": false
+    },
+    "topic:christmas": {
+      "cursor": "AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV84YzA3NWFkYl85Zjk1XzRiYjJfYjU2Yl84ZmJlMjAyMmIyMTg=",
+      "done": false
+    },
+    "topic:newyear": {
+      "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
+      "done": false
+    },
+    "rr": 18,
+    "updated_at": "2026-12-02T08:13:30+00:00"
   }
 }
