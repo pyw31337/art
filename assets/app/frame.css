@@ -5,25 +5,23 @@
 .stage { position: fixed; inset: 0; overflow: hidden; background: #000; }
 .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
 .slide.on { opacity: 1; }
-.slide .bg { position: absolute; inset: -8%; background-size: cover; background-position: center; filter: blur(48px) brightness(.42) saturate(1.15); transform: scale(1.1); }
+.slide .bg { position: absolute; inset: -8%; background-size: cover; background-position: center; filter: blur(48px) brightness(.72) saturate(1.2); transform: scale(1.1); }
 .slide .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 
 /* 전체보기: 여백을 둔 액자 */
 .mode-fit .slide .art { inset: 4vh 4vw; width: calc(100% - 8vw); height: calc(100% - 8vh); filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
-/* 꽉 채우기 */
-.mode-fill .slide .art { object-fit: cover; }
-.mode-fill .slide .bg { display: none; }
-/* 시네마틱: 꽉 채운 뒤 천천히 줌·패닝 (Ken Burns) */
-.mode-cinematic .slide .art {
-  object-fit: cover;
-  object-position: var(--ox, 50%) var(--oy, 45%);
-  transform-origin: var(--ox, 50%) var(--oy, 45%);
-}
+/* 꽉 채우기 · 시네마틱: frame.js(layoutSlide)가 작품별 초점(얼굴·주제)을 기준으로 위치·크기를 px 로 지정한다.
+   (예전처럼 object-fit: cover + 고정 % 로 자르면 전신 초상의 얼굴이 잘린다)
+   화면을 다 채우지 않는 경우(.boxed)에만 흐린 배경을 깐다. */
+.mode-fill .slide .art, .mode-cinematic .slide .art { object-fit: fill; }
+.mode-fill .slide .bg, .mode-cinematic .slide .bg { display: none; }
+.mode-fill .slide.boxed .bg, .mode-cinematic .slide.boxed .bg { display: block; }
+.mode-fill .slide.boxed .art, .mode-cinematic .slide.boxed .art { filter: drop-shadow(0 30px 60px rgba(0,0,0,.55)); }
+/* 시네마틱: 초점을 고정점(transform-origin)으로 천천히 확대 (Ken Burns) → 주인공 쪽으로 다가간다 */
 .mode-cinematic .slide.on .art { animation: kenburns var(--dur, 30s) ease-in-out forwards; }
-.mode-cinematic .slide .bg { display: none; }
 @keyframes kenburns {
-  from { transform: scale(var(--s0, 1.02)) translate3d(var(--tx0, 0), var(--ty0, 0), 0); }
-  to { transform: scale(var(--s1, 1.16)) translate3d(var(--tx1, 0), var(--ty1, 0), 0); }
+  from { transform: scale(var(--s0, 1)); }
+  to { transform: scale(var(--s1, 1.1)); }
 }
 .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45) 100%); }
 .mode-cinematic .vignette { background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, transparent 18%, transparent 62%, rgba(0,0,0,.7) 100%); }
@@ -187,11 +185,6 @@ body:not(.mode-fit) .slide .mat { display: none !important; }
     width: calc(100% - 8vw);
     height: calc(100% - 26vh);
     object-fit: contain;
-  }
-  .mode-cinematic .slide .art,
-  .mode-fill .slide .art {
-    object-fit: cover;
-    object-position: var(--ox, 50%) var(--oy, 30%);
   }
   .lower {
     padding-bottom: calc(28px + env(safe-area-inset-bottom));
