@@ -130,6 +130,10 @@ def probe(api: Api):
 
 
 def kogl_type(f: dict) -> int | None:
+    """공공누리 유형: 응답 필드 glsv (1~4, 'OPEN-API 가이드' 명세). 없으면 다른 필드에서 문구로 찾는다."""
+    g = str(f.get("glsv") or "").strip()
+    if g in ("1", "2", "3", "4"):
+        return int(g)
     blob = " ".join(f"{k}={v}" for k, v in f.items() if not re.search(r"img", k, re.I))
     m = re.search(r"(?:공공누리|KOGL)[^0-9]{0,12}([1-4])\s*유형|제\s*([1-4])\s*유형|(?:kogl|copyright|license)\w*=\s*(?:type)?\s*0?([1-4])\b", blob, re.I)
     if not m:
@@ -221,6 +225,10 @@ def main():
             wid = "emu_" + str(f.get("id") or "")
             if wid == "emu_" or wid in known:
                 continue
+            if str(f.get("glsv") or "").strip() not in ("1", "2", "3", "4"):
+                stat["no_kogl"] += 1  # 공공누리 유형이 없는 소장품은 상세 조회도 하지 않는다 (호출 절약)
+                known.add(wid)
+                continue
             if not (f.get("imgThumUriL") or f.get("imgUri") or f.get("imgThumUriM")):
                 stat["no_img"] += 1
                 known.add(wid)
@@ -266,13 +274,16 @@ def main():
             new_rows.append({
                 "id": wid, "museum": mname, "museum_id": museum_slug(d.get("museumCode", ""), mname), "museum_en": "",
                 "source": "e뮤지엄 (국립중앙박물관 운영)", "title": title, "title_en": d.get("nameEn") or "", "title_cn": d.get("nameCn") or "",
-                "artist": d.get("author") or "작가 미상", "artist_en": "", "year": d.get("periodName") or d.get("period") or "",
-                "nationality": d.get("nationalityName") or "", "medium": d.get("materialName") or d.get("material") or "",
-                "dimensions": d.get("sizeInfo") or d.get("size") or "", "classification": d.get("purposeName") or "",
+                "artist": re.sub(r"\s*\([^)]*\)\s*$", "", d.get("author") or "") or "작가 미상", "artist_en": "",
+                "year": d.get("nationalityName2") or d.get("periodName") or "",
+                "nationality": d.get("nationalityName1") or "", "medium": d.get("materialName1") or d.get("materialName") or "",
+                "dimensions": d.get("sizeInfo") or "", "classification": " · ".join(filter(None, [d.get("purposeName3"), d.get("purposeName4")])),
+                "designation": d.get("designationInfo") or "",
                 "relic_no": d.get("relicNo") or "", "desc": (d.get("desc") or "")[:1200],
                 "remote_image_url": public_url(k1), "remote_thumb_url": public_url(k2), "width": w, "height": h,
                 "license": f"KOGL Type {kt}", "kogl": kt, "license_url": KOGL_URL.format(kt),
-                "no_crop": kt in (3, 4), "credit": f"{mname} · e뮤지엄", "korean": True, "genre": "object" if not re.search(r"화|도|그림|병풍|첩|초상|서예|글씨", title) else "",
+                "no_crop": kt in (3, 4), "credit": f"{mname} · e뮤지엄", "korean": (d.get("nationalityName1") or "한국") == "한국",
+                "genre": "painting" if re.search(r"회화|서예|글씨|탁본", " ".join(str(d.get(k) or "") for k in ("purposeName2", "purposeName3", "purposeName4"))) else "object",
                 "source_url": f"https://www.emuseum.go.kr/detail?relicId={d.get('id')}", "harvested_at": catalog.now_iso(), "collected_by": node,
             })
             stat["new"] += 1

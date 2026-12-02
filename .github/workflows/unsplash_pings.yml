@@ -1,0 +1,44 @@
+name: Unsplash download events (hourly)
+
+# Unsplash API 가이드라인: 사이트에서 쓰는 사진마다 download_location 을 한 번 호출한다.
+# 데모 키는 시간당 50회라 매시간 45회씩 대기열(data/state/ci/unsplash_state.json)을 처리한다.
+# 원장(data/catalog)은 바꾸지 않으므로 사이트 재빌드를 일으키지 않는다.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unsplash-pings   # 매일 수집(daily-ingest)의 대기 실행을 밀어내지 않게 따로
+  cancel-in-progress: false
+
+env:
+  LETSART_NODE: ci
+  UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download events + photographer links
+        run: python scripts/collect/unsplash_collector.py --pings-only --max-calls 45
+      - name: Commit and push
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add data/state/ci/unsplash_state.json data/enrich/unsplash_meta.json
+          if git diff --staged --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -q -m "chore(unsplash): 다운로드 알림 처리"
+          for i in 1 2 3 4; do
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q && break
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done

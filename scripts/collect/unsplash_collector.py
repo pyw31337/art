@@ -120,6 +120,8 @@ def main():
     ap.add_argument("--max-calls", type=int, default=45, help="이번 실행 최대 API 호출 수 (데모 키는 시간당 50회)")
     ap.add_argument("--reserve", type=int, default=3, help="남겨 둘 요청 수")
     ap.add_argument("--per-query", type=int, default=30)
+    ap.add_argument("--pings-only", action="store_true", help="새 검색 없이 다운로드 알림·예전 사진 보강만 (매시간 실행용)")
+    ap.add_argument("--max-pending", type=int, default=300, help="알림 대기열이 이보다 많으면 새 검색을 쉬고 알림부터")
     a = ap.parse_args()
     key = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
     if not key:
@@ -159,7 +161,7 @@ def main():
     # 1) 이전에 사용 중인데 알리지 못한 다운로드 이벤트부터 (대기열의 절반까지)
     ping_some(max(1, a.max_calls // 3))
     # 2) 새 검색 — 테마를 돌아가며 (커서: 테마·검색어별 다음 쪽)
-    qs = queries()
+    qs = [] if (a.pings_only or len(pending) > a.max_pending) else queries()
     start = int(state.get("rr", 0)) % max(1, len(qs))
     order = qs[start:] + qs[:start]
     used = 0
@@ -194,7 +196,8 @@ def main():
         by_theme[tid] = by_theme.get(tid, 0) + len(rows)
         cur["page"] += 1
         cur["done"] = cur["page"] > min(int(d.get("total_pages") or 1), 10)
-    state["rr"] = (start + used) % max(1, len(qs))
+    if qs:
+        state["rr"] = (start + used) % max(1, len(qs))
     # 3) 예전에 받은 사진: 사진가 프로필 링크·download_location 채우기 → 다운로드 이벤트 대기열
     for pid in old:
         if not c.ok() or c.calls >= a.max_calls - max(3, a.max_calls // 6):
