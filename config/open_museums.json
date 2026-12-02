@@ -1,0 +1,1241 @@
+{
+ "_doc": "위키데이터(소장처 P195) + 위키미디어 공용(퍼블릭 도메인 원화 사진)으로 작품을 모으는 미술관 목록. scripts/collect/sources/wikidata_museums.py 가 읽는다. qids 첫 번째가 대표 항목. cap=이 미술관에서 모을 최대 작품 수(유명한 작품=위키백과 언어판이 많은 작품부터).",
+ "museums": [
+  {
+   "id": "louvre",
+   "qids": [
+    "Q3044768",
+    "Q19675"
+   ],
+   "name": "파리 루브르 박물관",
+   "name_en": "Louvre Museum",
+   "city": "프랑스 파리",
+   "photo": "Cour Napoléon at night - Louvre.jpg",
+   "url": "https://www.louvre.fr/",
+   "kowiki": "루브르 박물관",
+   "enwiki": "Louvre",
+   "cap": 400,
+   "desc": "루브르 박물관은 프랑스 파리의 중심가인 리볼리가에 있는 국립 박물관이다. 소장품의 수와 질 면에서 메트로폴리탄 미술관, 대영박물관과 함께 세계적으로 손꼽히는 박물관이다. 현재의 건물은 루브르 궁전을 개조한 것으로, 파리의 센강 주변을 포함하여 세계유산으로 지정되어 있다."
+  },
+  {
+   "id": "orsay",
+   "qids": [
+    "Q23402"
+   ],
+   "name": "파리 오르세 미술관",
+   "name_en": "Musée d'Orsay",
+   "city": "프랑스 파리",
+   "photo": "MuseeDOrsay.jpg",
+   "url": "https://www.musee-orsay.fr",
+   "kowiki": "오르세 미술관",
+   "enwiki": "Musée d'Orsay",
+   "cap": 400,
+   "desc": "오르세 미술관은 프랑스 파리의 센강 좌안에 있는 박물관이다. 1898년부터 1900년까지 건설된 보자르 양식의 옛 오르세역 건물에 자리하고 있다."
+  },
+  {
+   "id": "orangerie",
+   "qids": [
+    "Q726781"
+   ],
+   "name": "파리 오랑주리 미술관",
+   "name_en": "Musée de l'Orangerie",
+   "city": "프랑스 파리",
+   "photo": "2011-12-Musee de lorangerie.jpg",
+   "url": "https://www.musee-orangerie.fr",
+   "kowiki": "오랑주리 미술관",
+   "enwiki": "Musée de l'Orangerie",
+   "cap": 400,
+   "desc": "오랑주리 미술관은 프랑스 파리에 있는 인상파와 후기 인상주의 미술관이다."
+  },
+  {
+   "id": "marmottan",
+   "qids": [
+    "Q1327886"
+   ],
+   "name": "파리 마르모탕 모네 미술관",
+   "name_en": "Musée Marmottan Monet",
+   "city": "프랑스 파리",
+   "photo": "Paris.- Musée Marmottan Monet.jpg",
+   "url": "https://www.marmottan.fr",
+   "kowiki": "마르모탕 모네 미술관",
+   "enwiki": "Musée Marmottan Monet",
+   "cap": 400,
+   "desc": "마르모탕 모네 미술관은 프랑스 파리에 있는, 화가 클로드 모네에게 헌정된 미술관이다. 이 미술관 컬렉션은 모네의 1872년 작품인 《인상, 해돋이》를 포함하여 300점 이상의 인상주의 및 후기인상주의 회화가 특징이다."
+  },
+  {
+   "id": "petit_palais",
+   "qids": [
+    "Q59546080"
+   ],
+   "name": "파리 프티 팔레 시립미술관",
+   "name_en": "Musée des Beaux-Arts de la ville de Paris",
+   "city": "프랑스 파리",
+   "photo": "Petit Palais @ Paris (34081651763).jpg",
+   "url": "https://www.petitpalais.paris.fr",
+   "kowiki": null,
+   "enwiki": null,
+   "cap": 400,
+   "desc": "1900년 파리 만국박람회 때 지은 궁전 건물에 자리한 파리 시립 미술관이다. 쿠르베·모네·세잔 등 19세기 프랑스 회화와 공예품을 무료로 공개한다."
+  },
+  {
+   "id": "lyon",
+   "qids": [
+    "Q511"
+   ],
+   "name": "리옹 미술관",
+   "name_en": "Museum of Fine Arts of Lyon",
+   "city": "프랑스 리옹",
+   "photo": "Avant du musée des Beaux-Arts (Lyon, 2026).jpg",
+   "url": "https://www.mba-lyon.fr/",
+   "kowiki": "리옹 미술관",
+   "enwiki": "Museum of Fine Arts of Lyon",
+   "cap": 400,
+   "desc": "리옹 미술관은 프랑스 리옹시에 위치한 미술관이다."
+  },
+  {
+   "id": "fabre",
+   "qids": [
+    "Q1519002"
+   ],
+   "name": "몽펠리에 파브르 미술관",
+   "name_en": "Musée Fabre",
+   "city": "프랑스 몽펠리에",
+   "photo": "Musée Fabre - panoramio.jpg",
+   "url": "https://www.museefabre.fr/",
+   "kowiki": "파브르 미술관",
+   "enwiki": "Musée Fabre",
+   "cap": 400,
+   "desc": "파브르 미술관은 프랑스의 남부 도시인 몽펠리에에 있는 미술관이며 1825년에 몽펠리에 출신의 화가 프랑수아자비에 파브르에 의해 설립되었다. 2003년부터 2007년 1월까지 6,120만 유로를 들여 보수 공사를 진행했으며 2007년 1월에 재개관했다. 파브르 미술관은 몽펠리에의 주요 명소 중 하나이며 몽펠리에의 주요 광장인 코메디 광장 인근에 위치해 있다."
+  },
+  {
+   "id": "rouen",
+   "qids": [
+    "Q3086934"
+   ],
+   "name": "루앙 미술관",
+   "name_en": "Musée des Beaux-Arts de Rouen",
+   "city": "프랑스 루앙",
+   "photo": "Rouen, Musée des Beaux-Arts.jpg",
+   "url": "https://mbarouen.fr/",
+   "kowiki": "루앙 미술관",
+   "enwiki": "Musée des Beaux-Arts de Rouen",
+   "cap": 400,
+   "desc": "루앙 미술관은 프랑스 북서부 노르망디의 루앙에 위치한 미술관이다. 1801년 나폴레옹 보나파르트에 의해 설립되었으며, 루이 소바조가 설계하여 1877년에서 1888년 사이에 지어진 건물 내에 있다."
+  },
+  {
+   "id": "uffizi",
+   "qids": [
+    "Q51252",
+    "Q29286"
+   ],
+   "name": "피렌체 우피치 미술관",
+   "name_en": "Uffizi Gallery",
+   "city": "이탈리아 피렌체",
+   "photo": "Florence, Italy - panoramio (125).jpg",
+   "url": "https://www.uffizi.it/",
+   "kowiki": "우피치 미술관",
+   "enwiki": "Uffizi",
+   "cap": 400,
+   "desc": "우피치 미술관은 이탈리아 토스카나주 피렌체에 위치한 미술관이다. 피렌체 역사 지구에 있는 시뇨리아 광장에서 가까운 위치에 있다. 이탈리아에서 가장 중요한 박물관 중 하나이자 가장 큰 미술관 중 한 곳으로도 알려져 있다. 이탈리아 르네상스 시기의 뛰어난 작품들을 소장하고 있다."
+  },
+  {
+   "id": "brera",
+   "qids": [
+    "Q150066"
+   ],
+   "name": "밀라노 브레라 미술관",
+   "name_en": "Pinacoteca di Brera",
+   "city": "이탈리아 밀라노",
+   "photo": "Milan - Pinacothèque de Brera - Cour intérieure.jpg",
+   "url": "https://pinacotecabrera.org/",
+   "kowiki": "브레라 미술관",
+   "enwiki": "Pinacoteca di Brera",
+   "cap": 400,
+   "desc": "브레라 미술관는 이탈리아 밀라노의 브레라궁에 위치한 미술관으로, 13세기부터 20세기까지 이탈리아 회화의 정수를 보여주는 소장품들을 전시하고 있다."
+  },
+  {
+   "id": "accademia_venice",
+   "qids": [
+    "Q338330"
+   ],
+   "name": "베네치아 아카데미아 미술관",
+   "name_en": "Gallerie dell'Accademia",
+   "city": "이탈리아 베네치아",
+   "photo": "Accademia (Venice).jpg",
+   "url": "http://www.gallerieaccademia.it/",
+   "kowiki": "아카데미아 미술관 (베네치아)",
+   "enwiki": "Gallerie dell'Accademia",
+   "cap": 400,
+   "desc": "아카데미아 미술관은 이탈리아 베네치아에 있는 미술관이다."
+  },
+  {
+   "id": "borghese",
+   "qids": [
+    "Q841506"
+   ],
+   "name": "로마 보르게세 미술관",
+   "name_en": "Galleria Borghese",
+   "city": "이탈리아 로마",
+   "photo": "Roma Museo Borghese.jpg",
+   "url": "https://galleriaborghese.cultura.gov.it/",
+   "kowiki": "보르게세 미술관",
+   "enwiki": "Galleria Borghese",
+   "cap": 400,
+   "desc": "보르게세 미술관은 이탈리아 로마의 보르게세 공원에 있는 미술관이다. 이탈리아에서 바티칸 박물관 다음으로 소장품이 많다. 시피오네 보르게세의 미술 컬렉션이 전시되어 있다."
+  },
+  {
+   "id": "capodimonte",
+   "qids": [
+    "Q290549"
+   ],
+   "name": "나폴리 카포디몬테 미술관",
+   "name_en": "Museo di Capodimonte",
+   "city": "이탈리아 나폴리",
+   "photo": "Reggia di Capodimonte 1.JPG",
+   "url": "https://capodimonte.cultura.gov.it/",
+   "kowiki": "카포디몬테 미술관",
+   "enwiki": "Museo di Capodimonte",
+   "cap": 400,
+   "desc": "카포디몬테 미술관은 조반니 안토니오 메드라노가 디자인한 이탈리아 나폴리의 웅장한 부르봉가 궁전인 카포디몬테 궁전에 위치한 미술관이다. 이 미술관은 다른 이탈리아 회화 학교의 여러 중요한 작품과 중요한 고대 로마 조각품을 포함하여 나폴리 회화 및 장식 예술의 주요 저장소이다."
+  },
+  {
+   "id": "prado",
+   "qids": [
+    "Q160112"
+   ],
+   "name": "마드리드 프라도 미술관",
+   "name_en": "Museo del Prado",
+   "city": "스페인 마드리드",
+   "photo": "Museo del Prado 2016 (25185969599).jpg",
+   "url": "https://www.museodelprado.es/",
+   "kowiki": "프라도 미술관",
+   "enwiki": "Museo del Prado",
+   "cap": 400,
+   "desc": "프라도 미술관은 스페인 마드리드에 있는 세계적인 미술관 중 하나이다. 15세기 이후 스페인 왕실에서 수집한 미술 작품을 전시하고 있다. 그림과 조각을 위한 전용 박물관으로 설립되었으며 5,000개 이상의 그림과 2,000개 이상의 판화, 1,000개 이상의 주화와 메달 그리고 2천 개 이상의 장식물과 예술 작품이 전시되어 있다."
+  },
+  {
+   "id": "thyssen",
+   "qids": [
+    "Q176251"
+   ],
+   "name": "마드리드 티센보르네미사 미술관",
+   "name_en": "Thyssen-Bornemisza Museum",
+   "city": "스페인 마드리드",
+   "photo": "Site of the Retiro and the Prado in Madrid 49 (29684554308).jpg",
+   "url": "https://www.museothyssen.org/",
+   "kowiki": "티센보르네미사 미술관",
+   "enwiki": "Thyssen-Bornemisza Museum",
+   "cap": 400,
+   "desc": "티센보르네미사 미술관은 스페인 마드리드에 위치한 미술관이다."
+  },
+  {
+   "id": "mnac",
+   "qids": [
+    "Q861252"
+   ],
+   "name": "바르셀로나 카탈루냐 미술관",
+   "name_en": "Museu Nacional d'Art de Catalunya",
+   "city": "스페인 바르셀로나",
+   "photo": "WLM14ES - Palau Nacional i seu del MNAC de Barcelona - MARIA ROSA FERRE.jpg",
+   "url": "https://www.museunacional.cat/ca",
+   "kowiki": "카탈루냐 미술관",
+   "enwiki": "Museu Nacional d'Art de Catalunya",
+   "cap": 400,
+   "desc": "카탈루냐 미술관은 1934년에 설립된 카탈루냐 지방 바르셀로나에 위치한 미술관이다."
+  },
+  {
+   "id": "bilbao",
+   "qids": [
+    "Q127064"
+   ],
+   "name": "빌바오 미술관",
+   "name_en": "Bilbao Fine Arts Museum",
+   "city": "스페인 빌바오",
+   "photo": "Ampliación del Museo de Bellas Artes de Bilbao (2026) 7.jpg",
+   "url": "https://bilbaomuseoa.eus/",
+   "kowiki": "빌바오 미술관",
+   "enwiki": "Museo de Bellas Artes de Bilbao",
+   "cap": 400,
+   "desc": "빌바오 미술관은 스페인 빌바오에 위치한 미술관이다."
+  },
+  {
+   "id": "national_gallery",
+   "qids": [
+    "Q180788"
+   ],
+   "name": "런던 내셔널 갤러리",
+   "name_en": "National Gallery",
+   "city": "영국 런던",
+   "photo": "Galería Nacional, Londres, Inglaterra, 2014-08-07, DD 036.JPG",
+   "url": "https://www.nationalgallery.org.uk",
+   "kowiki": "내셔널 갤러리",
+   "enwiki": "National Gallery",
+   "cap": 400,
+   "desc": "내셔널 갤러리는 대영 박물관과 함께 영국 최대의 미술관 중 하나이다. 내셔널 갤러리는 영국 런던 중심부 웨스트민스터 시의 트라팔가 광장에 있는 미술관으로, 1824년에 창설되었다. 수장품의 범위는 시대적으로 초기 르네상스에서 19세기 후반에 이르고, 영국뿐만 아니라 각국의 명작품을 골고루 수장하고 있는 것으로도 알려져 있다."
+  },
+  {
+   "id": "tate",
+   "qids": [
+    "Q430682"
+   ],
+   "name": "런던 테이트",
+   "name_en": "Tate",
+   "city": "영국 런던",
+   "photo": "Tate Britain (5822081512) (2).jpg",
+   "url": "http://www.tate.org.uk",
+   "kowiki": "테이트",
+   "enwiki": "Tate",
+   "cap": 400,
+   "desc": "테이트는 네 개의 미술관 네트워크를 통해 영국의 영국 미술의 국가 소장품과 국제 근현대 미술 작품을 소장하고 있는 기관이다. 정부 기관은 아니지만, 영국 영국 디지털·문화·미디어·스포츠부의 지원을 받고 있다. 흔히 테이트 미술관이라고도 불린다."
+  },
+  {
+   "id": "wallace",
+   "qids": [
+    "Q1327919"
+   ],
+   "name": "런던 월리스 컬렉션",
+   "name_en": "Wallace Collection",
+   "city": "영국 런던",
+   "photo": "Manchester House, home of the Wallace Collectiion.jpg",
+   "url": "http://www.wallacecollection.org",
+   "kowiki": "월리스 컬렉션",
+   "enwiki": "Wallace Collection",
+   "cap": 400,
+   "desc": "월리스 컬렉션은 영국 런던 맨체스터 광장에 위치한 박물관으로, 하트퍼드 후작인 시모어 가문의 옛 타운하우스인 하트퍼드 하우스에 들어서 있다. 월리스 컬렉션이라는 명칭은 18세기와 19세기에 하트퍼드 후작과 함께 광범위한 컬렉션을 구축한 리처드 월리스 경의 이름을 따서 지어졌다."
+  },
+  {
+   "id": "courtauld",
+   "qids": [
+    "Q12110695"
+   ],
+   "name": "런던 코톨드 갤러리",
+   "name_en": "Courtauld Gallery",
+   "city": "영국 런던",
+   "photo": "Somerset House, Strand.jpg",
+   "url": "https://courtauld.ac.uk/gallery",
+   "kowiki": "코톨드 갤러리",
+   "enwiki": "Courtauld Gallery",
+   "cap": 400,
+   "desc": "코톨드 갤러리는 런던 중심부의 스트랜드에 있는 서머싯 하우스 내에 위치한 미술관이다. 이곳은 사무엘 코톨드 트러스트의 소장품을 소장하고 있으며, 런던 대학교의 자치 대학인 코톨드 미술 연구소의 하부 조직으로 운영된다."
+  },
+  {
+   "id": "vam",
+   "qids": [
+    "Q213322"
+   ],
+   "name": "런던 빅토리아 앨버트 박물관",
+   "name_en": "Victoria and Albert Museum",
+   "city": "영국 런던",
+   "photo": "Victoria & Albert Museum Entrance, London, UK - Diliff.jpg",
+   "url": "https://www.vam.ac.uk/",
+   "kowiki": "빅토리아 앨버트 박물관",
+   "enwiki": "Victoria and Albert Museum",
+   "cap": 400,
+   "desc": "빅토리아 앨버트 박물관은 영국 런던의 사우스켄싱턴에 있는 미술관이다. 영국 왕립박물관 중의 하나로, 중세부터 근대에 걸친 유럽 미술을 중심으로 동양미술 작품에 이르기까지 광범위하게 소장하고 있다. 특히 장식미술 공예분야에서는 세계적 규모와 내용을 자랑한다. 1852년 말버러 하우스에 개설된 산업박물관을 모체로 하여 발족하였다."
+  },
+  {
+   "id": "british_museum",
+   "qids": [
+    "Q6373"
+   ],
+   "name": "런던 대영박물관",
+   "name_en": "British Museum",
+   "city": "영국 런던",
+   "photo": "British Museum from NE 2 (cropped).JPG",
+   "url": "https://www.britishmuseum.org/",
+   "kowiki": "대영박물관",
+   "enwiki": "British Museum",
+   "cap": 400,
+   "desc": "대영박물관 또는 영국박물관은 영국의 런던 블룸즈베리에 위치해 있는 영국 최대의 국립 공공박물관이다. 대영박물관은 과거 영국이 제국주의 시대부터 전세계 모든 대륙에서 수집한 방대한 유물들을 소장 및 전시하고 있다. 대영박물관은 인류시작부터 현재까지의 역사, 미술, 문화와 관련된 유물 및 소장품이 대략 8백만여점에 달한다."
+  },
+  {
+   "id": "fitzwilliam",
+   "qids": [
+    "Q1421440"
+   ],
+   "name": "케임브리지 피츠윌리엄 박물관",
+   "name_en": "Fitzwilliam Museum",
+   "city": "영국 케임브리지",
+   "photo": "FitzwilliamMuseum.jpg",
+   "url": "http://www.fitzmuseum.cam.ac.uk/",
+   "kowiki": "피츠윌리엄 박물관",
+   "enwiki": "Fitzwilliam Museum",
+   "cap": 400,
+   "desc": "피츠윌리엄 박물관은 잉글랜드 케임브리지에 소재한 케임브리지 대학교의 미술 및 골돌품 박물관이다. 1816년에 설립되었으며 서유럽에서 가장 좋은 골동품 및 현대 미술 컬렉션을 소장하고 있다."
+  },
+  {
+   "id": "ashmolean",
+   "qids": [
+    "Q636400"
+   ],
+   "name": "옥스퍼드 애슈몰린 박물관",
+   "name_en": "Ashmolean Museum",
+   "city": "영국 옥스퍼드",
+   "photo": "Ashmolean Museum in July 2014.jpg",
+   "url": "https://www.ashmolean.org/",
+   "kowiki": "애슈몰린 박물관",
+   "enwiki": "Ashmolean Museum",
+   "cap": 400,
+   "desc": "애슈몰린 박물관은 잉글랜드 옥스퍼드에 소재한 옥스퍼드 대학교의 미술 및 고고학 박물관이다. 전세계 최초의 대학 박물관이다. 이 박물관 부서에는 30,000점 이상의 유물이 있다."
+  },
+  {
+   "id": "nat_gal_scotland",
+   "qids": [
+    "Q942713"
+   ],
+   "name": "에든버러 스코틀랜드 국립미술관",
+   "name_en": "Scottish National Gallery",
+   "city": "영국 에든버러",
+   "photo": "Scottish National Gallery - aerial - 2025-04-19 01.jpg",
+   "url": "https://www.nationalgalleries.org/visit/scottish-national-gallery",
+   "kowiki": "스코틀랜드 국립미술관",
+   "enwiki": "Scottish National Gallery",
+   "cap": 400,
+   "desc": "내셔널은 스코틀랜드의 국립미술관이다. 에든버러 중심부 프린세스 스트리트 인근 더 마운드에 위치한다. 이 건물은 윌리엄 헨리 플레이페어가 신고전주의 건축 양식으로 설계했으며, 1859년에 처음으로 대중에게 공개되었다."
+  },
+  {
+   "id": "rijksmuseum",
+   "qids": [
+    "Q190804"
+   ],
+   "name": "암스테르담 국립미술관 (레이크스)",
+   "name_en": "Rijksmuseum",
+   "city": "네덜란드 암스테르담",
+   "photo": "Rijksmuseum in Amsterdam.jpg",
+   "url": "https://www.rijksmuseum.nl/",
+   "kowiki": "암스테르담 국립미술관",
+   "enwiki": "Rijksmuseum",
+   "cap": 400,
+   "desc": "암스테르담 국립미술관은 네덜란드의 국립박물관으로, 네덜란드의 예술과 역사를 전문으로 하며 암스테르담에 위치한다. 이 미술관은 암스테르담 자위트 자치구의 뮈세윔플레인에 위치하며, 반 고흐 미술관, 암스테르담 시립 미술관, 콘세르트헤바우와 인접해 있다."
+  },
+  {
+   "id": "van_gogh",
+   "qids": [
+    "Q224124"
+   ],
+   "name": "암스테르담 반 고흐 미술관",
+   "name_en": "Van Gogh Museum",
+   "city": "네덜란드 암스테르담",
+   "photo": "Van Gogh Museum.jpg",
+   "url": "http://www.vangoghmuseum.nl/",
+   "kowiki": "반 고흐 미술관",
+   "enwiki": "Van Gogh Museum",
+   "cap": 400,
+   "desc": "반 고흐 미술관은 네덜란드 암스테르담 남부의 뮈세윔플레인 광장에 있는, 빈센트 반 고흐와 그의 동시대 예술가들의 작품을 전문으로 다루는 미술관이다. 암스테르담 시립 미술관, 암스테르담 국립미술관, 콘세르트헤바우와 인접해 있다."
+  },
+  {
+   "id": "mauritshuis",
+   "qids": [
+    "Q221092"
+   ],
+   "name": "헤이그 마우리츠하위스",
+   "name_en": "Mauritshuis",
+   "city": "네덜란드 헤이그",
+   "photo": "Mauritshuis Museum (14346890947).jpg",
+   "url": "https://www.mauritshuis.nl",
+   "kowiki": "마우리츠하위스",
+   "enwiki": "Mauritshuis",
+   "cap": 400,
+   "desc": "마우리츠하위스는 네덜란드 헤이그에 있는 미술관이다. 브라질 총독 마우리츠의 이름에 연유한 이 미술관은 루이 보나파르트 당시의 헤이그 국립 미술관의 콜렉션을 모태로 하여 1820년에 개관되었다."
+  },
+  {
+   "id": "frans_hals",
+   "qids": [
+    "Q574961"
+   ],
+   "name": "하를럼 프란스 할스 미술관",
+   "name_en": "Frans Hals Museum",
+   "city": "네덜란드 하를럼",
+   "photo": "Oudemannenhuis toegangspoort (Haarlem).JPG",
+   "url": "https://www.franshalsmuseum.nl/en/",
+   "kowiki": "프란스 할스 미술관",
+   "enwiki": "Frans Hals Museum",
+   "cap": 400,
+   "desc": "프란스 할스 미술관은 1862년에 설립된 네덜란드 노르트홀란트주 하를럼 시에 위치한 미술관으로, 하를럼 미술관으로도 알려져 있다. 이 미술관의 소장품은 16세기부터 축적된 하를럼 시 자체의 풍부한 컬렉션을 기반으로 한다. 미술관은 10여 점이 넘는 프란스 할스의 그림을 포함하여 수백 점의 회화를 소유하고 있으며, 미술관의 이름은 할스에게서 따왔다."
+  },
+  {
+   "id": "kroller",
+   "qids": [
+    "Q1051928"
+   ],
+   "name": "크뢸러 뮐러 미술관",
+   "name_en": "Kröller-Müller Museum",
+   "city": "네덜란드 오테를로",
+   "photo": "Entrance Kröller-Müller Museum.JPG",
+   "url": "http://www.kmm.nl",
+   "kowiki": "크뢸러 뮐러 미술관",
+   "enwiki": "Kröller-Müller Museum",
+   "cap": 400,
+   "desc": "크뢸러 뮐러 미술관은 네덜란드 오테를로의 호허 벨뤼베 국립공원에 위치한 국립 미술관이자 조각공원이다. 미술 수집가 헬레네 크뢸러 뮐러가 남편과 함께 소유했던 광활한 부지 안에 설립한 이 미술관은 1938년에 개관했다."
+  },
+  {
+   "id": "fine_arts_belgium",
+   "qids": [
+    "Q377500"
+   ],
+   "name": "브뤼셀 벨기에 왕립미술관",
+   "name_en": "Royal Museums of Fine Arts of Belgium",
+   "city": "벨기에 브뤼셀",
+   "photo": "Royal Museums of Fine Arts of Belgium 20180629.jpg",
+   "url": "http://www.fine-arts-museum.be",
+   "kowiki": "벨기에 왕립미술관",
+   "enwiki": "Royal Museums of Fine Arts of Belgium",
+   "cap": 400,
+   "desc": "벨기에 왕립미술관은 벨기에의 수도 브뤼셀에 있는 미술관이다."
+  },
+  {
+   "id": "ghent",
+   "qids": [
+    "Q2365880"
+   ],
+   "name": "헨트 미술관",
+   "name_en": "Museum of Fine Arts Ghent (MSK)",
+   "city": "벨기에 헨트",
+   "photo": "MSK19122008.JPG",
+   "url": "https://www.mskgent.be/en/",
+   "kowiki": "헨트 미술관",
+   "enwiki": "Museum of Fine Arts, Ghent",
+   "cap": 400,
+   "desc": "헨트 미술관은 벨기에 헨트에 있는 미술관이다."
+  },
+  {
+   "id": "khm",
+   "qids": [
+    "Q95569"
+   ],
+   "name": "빈 미술사 박물관",
+   "name_en": "Kunsthistorisches Museum",
+   "city": "오스트리아 빈",
+   "photo": "Wien Kunsthistorisches Museum.jpg",
+   "url": "https://www.khm.at/",
+   "kowiki": "빈 미술사 박물관",
+   "enwiki": "Kunsthistorisches Museum",
+   "cap": 400,
+   "desc": "빈 미술사 박물관은 오스트리아의 빈에 있는 박물관이다. 대대의 오스트리아 황제의 콜렉션을 중심으로 한 총합적인 미술관인데, 현재의 건물은 고트프리트 젬퍼의 설계에 의해 1891년에 개관하였다. 고대, 중세의 조각이나 공예품 등에도 명작이 적지 않지만 뭐니뭐니해도 중심은 회화로서, 질적 수준에서는 유럽 1·2위를 다투고 있다."
+  },
+  {
+   "id": "belvedere",
+   "qids": [
+    "Q303139"
+   ],
+   "name": "빈 벨베데레 미술관",
+   "name_en": "Belvedere",
+   "city": "오스트리아 빈",
+   "photo": "Wien - Schloss Belvedere, oberes (1).JPG",
+   "url": "https://www.belvedere.at/",
+   "kowiki": "오스트리아 벨베데레 미술관",
+   "enwiki": "Österreichische Galerie Belvedere",
+   "cap": 400,
+   "desc": "오스트리아 벨베데레 미술관은 오스트리아 빈의 벨베데레 궁전에 있는 박물관이다."
+  },
+  {
+   "id": "bstgs",
+   "qids": [
+    "Q812285",
+    "Q154568",
+    "Q170152"
+   ],
+   "name": "뮌헨 알테·노이에 피나코테크",
+   "name_en": "Bavarian State Painting Collections",
+   "city": "독일 뮌헨",
+   "photo": "Direktion der Bayerischen Staatsgemäldesammlungen - Schild cut.jpg",
+   "url": "http://www.pinakothek.de/",
+   "kowiki": null,
+   "enwiki": "Bavarian State Painting Collections",
+   "cap": 400,
+   "desc": "뮌헨의 알테 피나코테크와 노이에 피나코테크를 운영하는 바이에른 국립회화관이다. 뒤러·루벤스부터 19세기 낭만주의와 인상주의까지 유럽 회화의 큰 흐름을 소장한다."
+  },
+  {
+   "id": "lenbachhaus",
+   "qids": [
+    "Q262234"
+   ],
+   "name": "뮌헨 렌바흐하우스",
+   "name_en": "Lenbachhaus",
+   "city": "독일 뮌헨",
+   "photo": "Lenbachhaus, 2023.jpg",
+   "url": "http://www.lenbachhaus.de/",
+   "kowiki": null,
+   "enwiki": "Lenbachhaus",
+   "cap": 400,
+   "desc": "뮌헨의 시립 미술관으로, 칸딘스키와 프란츠 마르크가 이끈 '청기사' 화가들의 작품을 세계에서 가장 많이 소장하고 있다."
+  },
+  {
+   "id": "gemaeldegalerie",
+   "qids": [
+    "Q165631"
+   ],
+   "name": "베를린 국립회화관",
+   "name_en": "Gemäldegalerie Berlin",
+   "city": "독일 베를린",
+   "photo": "Kulturforum.Berlin.Portal.jpg",
+   "url": "http://www.smb.museum/gg",
+   "kowiki": "회화관 (베를린)",
+   "enwiki": "Gemäldegalerie, Berlin",
+   "cap": 400,
+   "desc": "회화관은 베를린에 있는 미술관이다."
+  },
+  {
+   "id": "alte_nationalgalerie",
+   "qids": [
+    "Q162111"
+   ],
+   "name": "베를린 구 국립미술관",
+   "name_en": "Alte Nationalgalerie",
+   "city": "독일 베를린",
+   "photo": "AlteNationalgalerie 1a.jpg",
+   "url": "http://www.smb.museum/museen-und-einrichtungen/alte-nationalgalerie/home.html",
+   "kowiki": "구 국립미술관",
+   "enwiki": "Alte Nationalgalerie",
+   "cap": 400,
+   "desc": "구 국립미술관은 독일 베를린에 있는 미술관이다. 유네스코가 지정한 세계유산의 하나인 박물관섬에 위치해있다."
+  },
+  {
+   "id": "skd",
+   "qids": [
+    "Q653002",
+    "Q4890"
+   ],
+   "name": "드레스덴 알테 마이스터 회화관",
+   "name_en": "Staatliche Kunstsammlungen Dresden",
+   "city": "독일 드레스덴",
+   "photo": "Residenzschloss Dresden.jpg",
+   "url": "http://www.skd.museum/",
+   "kowiki": null,
+   "enwiki": "Staatliche Kunstsammlungen Dresden",
+   "cap": 400,
+   "desc": "드레스덴 국립미술관 연합의 대표 전시관으로, 라파엘로의 〈시스티나의 성모〉와 페르메이르의 〈창가에서 편지를 읽는 여인〉을 소장한 알테 마이스터 회화관을 포함한다."
+  },
+  {
+   "id": "staedel",
+   "qids": [
+    "Q163804"
+   ],
+   "name": "프랑크푸르트 슈테델 미술관",
+   "name_en": "Städel Museum",
+   "city": "독일 프랑크푸르트",
+   "photo": "Staedel-Frankfurt-2013-Ffm-862-867.jpg",
+   "url": "https://www.staedelmuseum.de/",
+   "kowiki": "슈테델 미술관",
+   "enwiki": "Städel",
+   "cap": 400,
+   "desc": "슈테델 미술관은 프랑크푸르트의 미술관으로, 독일에서 가장 중요한 컬렉션을 보유한 곳 중 하나이다. 이 미술관은 마인강 변의 작센하우젠 구역에 있는 무제움스우퍼에 위치해 있다. 슈테델 미술관은 3,100점의 회화, 660점의 조각, 4,600점 이상의 사진 및 100,000점 이상의 도면과 판화를 소장하고 있다."
+  },
+  {
+   "id": "wallraf",
+   "qids": [
+    "Q700959"
+   ],
+   "name": "쾰른 발라프리하르츠 미술관",
+   "name_en": "Wallraf–Richartz Museum",
+   "city": "독일 쾰른",
+   "photo": "Koeln wallraff richartz mus.jpg",
+   "url": "http://wallraf.museum",
+   "kowiki": "발라프리하르츠 미술관",
+   "enwiki": "Wallraf–Richartz Museum",
+   "cap": 400,
+   "desc": "발라프리하르츠 미술관은 독일 쾰른에 있는 미술관으로, 중세부터 20세기 초반까지의 미술품을 소장하고 있다. 쾰른의 3대 박물관 중 하나이다."
+  },
+  {
+   "id": "kunsthalle_hamburg",
+   "qids": [
+    "Q169542"
+   ],
+   "name": "함부르크 미술관",
+   "name_en": "Hamburger Kunsthalle",
+   "city": "독일 함부르크",
+   "photo": "Hamburger-kunsthalle-alter-treppenaufgang.jpg",
+   "url": "https://www.hamburger-kunsthalle.de/",
+   "kowiki": "함부르크 미술관",
+   "enwiki": "Hamburger Kunsthalle",
+   "cap": 400,
+   "desc": "함부르크 미술관은 독일 함부르크의 미술관으로 독일 최대 규모의 미술관 가운데 하나이다. 1869년 개관한 본관과 1921년 완공된 쿠페살관, 1997년 완공된 게겐바르트 갤러리 의 3동이 연결된 형태로 구성되어 있다. 함부르크 구시가지의 중앙역과 알스터호수 사이에 위치해 있다."
+  },
+  {
+   "id": "kunstmuseum_basel",
+   "qids": [
+    "Q194626"
+   ],
+   "name": "바젤 시립미술관",
+   "name_en": "Kunstmuseum Basel",
+   "city": "스위스 바젤",
+   "photo": "Basel - 2017 - Kunstmuseum Basel - Altbau.jpg",
+   "url": "https://kunstmuseumbasel.ch/",
+   "kowiki": "바젤 시립 미술관",
+   "enwiki": "Kunstmuseum Basel",
+   "cap": 400,
+   "desc": "바젤 시립 미술관은 세계에서 가장 오래된 공공 미술 컬렉션을 소장하고 있으며, 일반적으로 스위스에서 가장 중요한 미술관으로 여겨진다. 이곳은 국가적 중요성을 지닌 스위스 문화재로 등재되어 있다."
+  },
+  {
+   "id": "oslo",
+   "qids": [
+    "Q1132918"
+   ],
+   "name": "오슬로 노르웨이 국립미술관",
+   "name_en": "National Museum of Art, Architecture and Design",
+   "city": "노르웨이 오슬로",
+   "photo": "Nasjonalgalleriet oslo.jpg",
+   "url": "https://www.nasjonalmuseet.no",
+   "kowiki": "노르웨이 국립박물관",
+   "enwiki": "National Museum of Norway",
+   "cap": 400,
+   "desc": "노르웨이 국립박물관, 공식 명칭 국립 예술, 건축, 디자인 박물관은 노르웨이 오슬로에 위치한 박물관으로, 노르웨이 국립 미술, 건축, 디자인 소장품을 소장하고 있다."
+  },
+  {
+   "id": "nationalmuseum_se",
+   "qids": [
+    "Q842858"
+   ],
+   "name": "스톡홀름 스웨덴 국립미술관",
+   "name_en": "Nationalmuseum",
+   "city": "스웨덴 스톡홀름",
+   "photo": "Nationalmuseum September 2014 01.jpg",
+   "url": "http://www.nationalmuseum.se",
+   "kowiki": "국립미술관 (스웨덴)",
+   "enwiki": "Nationalmuseum",
+   "cap": 400,
+   "desc": "국립미술관은 스웨덴 스톡홀름에 위치한 미술관이다."
+  },
+  {
+   "id": "smk",
+   "qids": [
+    "Q671384"
+   ],
+   "name": "코펜하겐 덴마크 국립미술관 (SMK)",
+   "name_en": "Statens Museum for Kunst",
+   "city": "덴마크 코펜하겐",
+   "photo": "Statens Museum for Kunst, København.jpg",
+   "url": "https://www.smk.dk",
+   "kowiki": "국립미술관 (덴마크)",
+   "enwiki": "National Gallery of Denmark",
+   "cap": 400,
+   "desc": "덴마크 국립미술관은 덴마크 코펜하겐에 있는 미술관이다."
+  },
+  {
+   "id": "glyptotek",
+   "qids": [
+    "Q1140507"
+   ],
+   "name": "코펜하겐 글립토테크",
+   "name_en": "Ny Carlsberg Glyptotek",
+   "city": "덴마크 코펜하겐",
+   "photo": "Main entrance, Ny Carlsberg Glyptotek.jpg",
+   "url": "http://www.glyptoteket.dk/",
+   "kowiki": "글립토테크 미술관",
+   "enwiki": "Ny Carlsberg Glyptotek",
+   "cap": 400,
+   "desc": "신 카를스베르크 글립토테크 미술관은 1882년 코펜하겐에 설립된 미술관이다. 미술관의 소장품들은 미술관의 건립자이자 칼스버그의 2대 사장 칼 야콥슨의 개인 콜렉션들이다."
+  },
+  {
+   "id": "fng",
+   "qids": [
+    "Q2983474",
+    "Q754507"
+   ],
+   "name": "헬싱키 핀란드 국립미술관 (아테네움)",
+   "name_en": "Finnish National Gallery",
+   "city": "핀란드 헬싱키",
+   "photo": "Art museum Ateneum in Kluuvi, Helsinki, Finland, 2014.jpg",
+   "url": "http://www.fng.fi",
+   "kowiki": null,
+   "enwiki": "Finnish National Gallery",
+   "cap": 400,
+   "desc": "헬싱키의 아테네움 미술관을 중심으로 한 핀란드 국립미술관이다. 핀란드 황금기 회화와 고흐·세잔 등 유럽 근대 회화를 함께 소장한다."
+  },
+  {
+   "id": "hermitage",
+   "qids": [
+    "Q132783"
+   ],
+   "name": "상트페테르부르크 에르미타시 미술관",
+   "name_en": "Hermitage Museum",
+   "city": "러시아 상트페테르부르크",
+   "photo": "Winter Palace Panorama 4.jpg",
+   "url": "https://hermitagemuseum.org",
+   "kowiki": "에르미타시 박물관",
+   "enwiki": "Hermitage Museum",
+   "cap": 400,
+   "desc": "에르미타시 박물관은 러시아 상트페테르부르크에 있는 미술관으로, 정식명칭은 국립 에르미타시 박물관이다. 영국의 대영 박물관과 프랑스의 루브르 박물관과 더불어 세계 3대 박물관에 손꼽힌다."
+  },
+  {
+   "id": "russian_museum",
+   "qids": [
+    "Q211043"
+   ],
+   "name": "상트페테르부르크 러시아 미술관",
+   "name_en": "Russian Museum",
+   "city": "러시아 상트페테르부르크",
+   "photo": "Spb 06-2012 MichaelPalace.jpg",
+   "url": "http://en.rusmuseum.ru/",
+   "kowiki": "러시아 미술관",
+   "enwiki": "Russian Museum",
+   "cap": 400,
+   "desc": "러시아 미술관은 러시아 상트페테르부르크에 있는 미술관이다."
+  },
+  {
+   "id": "tretyakov",
+   "qids": [
+    "Q183334"
+   ],
+   "name": "모스크바 트레티야코프 미술관",
+   "name_en": "Tretyakov Gallery",
+   "city": "러시아 모스크바",
+   "photo": "Moscow 05-2012 TretyakovGallery.jpg",
+   "url": "https://www.tretyakovgallery.ru",
+   "kowiki": "트레티야코프 미술관",
+   "enwiki": "Tretyakov Gallery",
+   "cap": 400,
+   "desc": "국립 트레티야코프 미술관은 러시아 모스크바에 있는 미술관으로, 세계에서 러시아 미술 작품을 가장 많이 소장한 곳으로 평가받는다."
+  },
+  {
+   "id": "pushkin",
+   "qids": [
+    "Q4872"
+   ],
+   "name": "모스크바 푸시킨 미술관",
+   "name_en": "Pushkin Museum of Fine Arts",
+   "city": "러시아 모스크바",
+   "photo": "Gmii.jpg",
+   "url": "http://www.arts-museum.ru",
+   "kowiki": "푸시킨 미술관",
+   "enwiki": "Pushkin Museum",
+   "cap": 400,
+   "desc": "푸시킨 국립 미술관은 모스크바 최대의 유럽 미술 전문 박물관이다."
+  },
+  {
+   "id": "warsaw",
+   "qids": [
+    "Q153306"
+   ],
+   "name": "바르샤바 국립미술관",
+   "name_en": "National Museum in Warsaw",
+   "city": "폴란드 바르샤바",
+   "photo": "Muzeum Narodowe w Warszawie.jpg",
+   "url": "https://www.mnw.art.pl/",
+   "kowiki": "바르샤바 국립미술관",
+   "enwiki": "National Museum in Warsaw",
+   "cap": 400,
+   "desc": "바르샤바 국립미술관은 폴란드의 수도 바르샤바에 있는 미술관이다."
+  },
+  {
+   "id": "budapest",
+   "qids": [
+    "Q840886"
+   ],
+   "name": "부다페스트 미술관",
+   "name_en": "Museum of Fine Arts, Budapest",
+   "city": "헝가리 부다페스트",
+   "photo": "Budapest Fine Arts Museum R01.jpg",
+   "url": "https://www.szepmuveszeti.hu",
+   "kowiki": "부다페스트 미술관",
+   "enwiki": "Museum of Fine Arts (Budapest)",
+   "cap": 400,
+   "desc": "부다페스트 미술관은 헝가리 부다페스트에 위치한 미술관이다. 2015년 2월 16일, 미술관은 수리를 위해 문을 닫았다. 2018년 3월에 재개관할 예정에 있으며, 그동안 몇 작품은 헝가리 국립미술관에 이관되었다."
+  },
+  {
+   "id": "hungarian_ng",
+   "qids": [
+    "Q252071"
+   ],
+   "name": "부다페스트 헝가리 국립미술관",
+   "name_en": "Hungarian National Gallery",
+   "city": "헝가리 부다페스트",
+   "photo": "Budapest, Royal Palace Complex, Hungarian National Gallery \"B\" Wing from the Hunyadi Courtyard and the Horse Wrangler Statue.jpg",
+   "url": "http://www.mng.hu",
+   "kowiki": "헝가리 국립미술관",
+   "enwiki": "Hungarian National Gallery",
+   "cap": 400,
+   "desc": "헝가리 국립미술관은 헝가리 부다페스트에 위치한 미술관이다. 1957년에 설립되었으며, 부다 성 내에 위치하고 있다. 소장 분야는 헝가리 미술 전체에 이르러, 19세기부터 20세기에 걸쳐 파리 등 서구에서 활약한 헝가리 미술가의 물건도 많이 포함되어 있다."
+  },
+  {
+   "id": "mfa_boston",
+   "qids": [
+    "Q49133"
+   ],
+   "name": "보스턴 미술관",
+   "name_en": "Museum of Fine Arts Boston",
+   "city": "미국 보스턴",
+   "photo": "MFABoston1.jpg",
+   "url": "http://www.mfa.org/",
+   "kowiki": "보스턴 미술관",
+   "enwiki": "Museum of Fine Arts, Boston",
+   "cap": 400,
+   "desc": "보스턴 미술관은 미국 매사추세츠주 보스턴의 미술관이다. 뉴욕의 메트로폴리탄 미술관, 시카고의 시카고 미술관과 함께 미국의 3대 미술관 중 하나로 손꼽힌다."
+  },
+  {
+   "id": "philadelphia",
+   "qids": [
+    "Q510324"
+   ],
+   "name": "필라델피아 미술관",
+   "name_en": "Philadelphia Museum of Art",
+   "city": "미국 필라델피아",
+   "photo": "Philadelphia Museum of Art, main building.jpg",
+   "url": "https://www.philamuseum.org/",
+   "kowiki": "필라델피아 미술관",
+   "enwiki": "Philadelphia Museum of Art",
+   "cap": 400,
+   "desc": "필라델피아 미술관은 1876년 필라델피아에서 열린 센테니얼 박람회를 위해 설립된 미술관이다. 미술관의 본관 건물은 1928년에 완공되었으며, 벤저민 프랭클린 파크웨이의 북서쪽 끝인 이킨스 오벌에 위치한 페어마운트라는 언덕 위에 자리잡고 있다. 이 미술관은 유럽, 미국, 아시아 기원의 주요 소장품을 포함하여 24만 점 이상의 물품을 소장하고 있다."
+  },
+  {
+   "id": "saam",
+   "qids": [
+    "Q1192305"
+   ],
+   "name": "워싱턴 스미스소니언 미국미술관",
+   "name_en": "Smithsonian American Art Museum",
+   "city": "미국 워싱턴 D.C.",
+   "photo": "2008-0601-DC-NatlPortGall.jpg",
+   "url": "http://americanart.si.edu/",
+   "kowiki": "스미스소니언 미술관",
+   "enwiki": "Smithsonian American Art Museum",
+   "cap": 400,
+   "desc": "스미스소니언 아메리칸아트 미술관은 미국 워싱턴 D.C.에 있는 미술관이며, 1858년에 설립된 미국 최초의 국립박물관이다."
+  },
+  {
+   "id": "freer",
+   "qids": [
+    "Q1075126"
+   ],
+   "name": "워싱턴 프리어 미술관",
+   "name_en": "Freer Gallery of Art",
+   "city": "미국 워싱턴 D.C.",
+   "photo": "Freer Gallery of Art - desc-front of building closeup - from-DC1.jpg",
+   "url": "http://www.freersackler.si.edu/",
+   "kowiki": "프리어 미술관",
+   "enwiki": "Freer Gallery of Art",
+   "cap": 400,
+   "desc": "프리어 미술관은 미국 워싱턴 D.C.에 위치한 미술관이다. 수도 중심의 내셔널 몰에 있으며, 스미스소니언 협회가 관리, 운영하는 박물관 중 하나이다. 인접한 아서 M. 새클러 갤러리와 마찬가지로 한국을 포함한 일본 중국 및 인도를 중심으로 한 아시아의 고미술품이 전시되어 있는 미술관이다."
+  },
+  {
+   "id": "brooklyn",
+   "qids": [
+    "Q632682"
+   ],
+   "name": "뉴욕 브루클린 미술관",
+   "name_en": "Brooklyn Museum",
+   "city": "미국 뉴욕",
+   "photo": "Brooklyn Museum June 2008 sunset jeh.JPG",
+   "url": "https://www.brooklynmuseum.org/",
+   "kowiki": "브루클린 미술관",
+   "enwiki": "Brooklyn Museum",
+   "cap": 400,
+   "desc": "브루클린 미술관은 뉴욕 브루클린에 위치한 미술관이다. 박물관의 미술 컬렉션은 뉴욕에서 두 번째로 큰 박물관이 되었다."
+  },
+  {
+   "id": "moma",
+   "qids": [
+    "Q188740"
+   ],
+   "name": "뉴욕 근대미술관 (MoMA)",
+   "name_en": "Museum of Modern Art",
+   "city": "미국 뉴욕",
+   "photo": "MoMa NY USA 1.jpg",
+   "url": "https://www.moma.org/",
+   "kowiki": "뉴욕 근대미술관",
+   "enwiki": "Museum of Modern Art",
+   "cap": 400,
+   "desc": "근대미술관은 미국 뉴욕시에 위치한 근현대 전문 미술관이다. 세계적으로 강력한 영향력을 갖고있는 근대미술관으로, 영문 명칭의 머리글자를 취해 모마라고도 불린다."
+  },
+  {
+   "id": "ycba",
+   "qids": [
+    "Q6352575"
+   ],
+   "name": "예일 영국미술센터",
+   "name_en": "Yale Center for British Art",
+   "city": "미국 뉴헤이븐",
+   "photo": "Yale Center for British Art.jpg",
+   "url": "http://britishart.yale.edu",
+   "kowiki": null,
+   "enwiki": "Yale Center for British Art",
+   "cap": 400,
+   "desc": "미국 예일 대학교에 있는 영국 미술 전문 미술관으로, 영국 밖에서 가장 큰 영국 미술 컬렉션을 소장하고 있다."
+  },
+  {
+   "id": "clark",
+   "qids": [
+    "Q1465805"
+   ],
+   "name": "클라크 미술관",
+   "name_en": "Clark Art Institute",
+   "city": "미국 윌리엄스타운",
+   "photo": "Clark Art Institute, Williamstown, MA - main entrance.JPG",
+   "url": "http://www.clarkart.edu/",
+   "kowiki": "클라크 미술관",
+   "enwiki": "Clark Art Institute",
+   "cap": 400,
+   "desc": "스털링 및 프랜신 클라크 미술관, 일반적으로 클라크 미술관라고 불리는 이곳은 미국 매사추세츠주 윌리엄스타운에 위치한 미술관이자 연구 기관이다. 이곳의 소장품은 14세기부터 20세기 초까지의 유럽 및 미국 회화, 조각, 판화, 드로잉, 사진, 장식 미술로 구성되어 있다. 클라크는 매사추세츠 현대미술관 및 윌리엄스 칼리지 미술관과 함께 버크셔스 지역의 삼대 미술관이다."
+  },
+  {
+   "id": "walters",
+   "qids": [
+    "Q210081"
+   ],
+   "name": "볼티모어 월터스 미술관",
+   "name_en": "Walters Art Museum",
+   "city": "미국 볼티모어",
+   "photo": "Walters-museum-building 1.jpg",
+   "url": "https://thewalters.org/",
+   "kowiki": "월터스 미술관",
+   "enwiki": "Walters Art Museum",
+   "cap": 400,
+   "desc": "월터스 미술관은 미국 메릴랜드주 볼티모어의 마운트 버넌 지역에 위치한 공립 미술관이다. 1934년에 설립 및 개관하였으며, 주요 미국 예술품 및 조각품 수집가인 윌리엄 톰슨 월터스와 그의 아들 헨리 월터스가 19세기 중반부터 대규모로 수집한 소장품을 보유하고 있다."
+  },
+  {
+   "id": "dia",
+   "qids": [
+    "Q1201549"
+   ],
+   "name": "디트로이트 미술관",
+   "name_en": "Detroit Institute of Arts",
+   "city": "미국 디트로이트",
+   "photo": "Detroit Institute of Arts July 2018 1.jpg",
+   "url": "http://www.dia.org/",
+   "kowiki": "디트로이트 미술관",
+   "enwiki": "Detroit Institute of Arts",
+   "cap": 400,
+   "desc": "디트로이트 미술관은 미국 미시간주 디트로이트 미드타운에 위치한 미술관이다. 이곳은 미국 내에서 가장 크고 중요한 미술 컬렉션이다."
+  },
+  {
+   "id": "toledo",
+   "qids": [
+    "Q1743116"
+   ],
+   "name": "털리도 미술관",
+   "name_en": "Toledo Museum of Art",
+   "city": "미국 털리도",
+   "photo": "Toledo Museum of Art exterior 02.jpg",
+   "url": "https://www.toledomuseum.org/",
+   "kowiki": "털리도 미술관",
+   "enwiki": "Toledo Museum of Art",
+   "cap": 400,
+   "desc": "털리도 미술관은 미국 오하이오주 털리도의 올드 웨스트 엔드 인근에 위치한 국제적으로 알려진 미술관이다. 3만 점 이상의 작품을 소장하고 있다. 45개의 갤러리를 갖춘 이 미술관의 면적은 280,000 square feet에 달하며, 현재 26,000 m2 규모의 캠퍼스에 대한 대규모 다개년 확장 계획을 진행 중이다."
+  },
+  {
+   "id": "indianapolis",
+   "qids": [
+    "Q1117704"
+   ],
+   "name": "인디애나폴리스 미술관",
+   "name_en": null,
+   "city": "미국 인디애나폴리스",
+   "photo": "Indy-Art-Museum-Szmurlo.jpg",
+   "url": "http://www.imamuseum.org",
+   "kowiki": "인디애나폴리스 미술관",
+   "enwiki": "Indianapolis Museum of Art",
+   "cap": 400,
+   "desc": "인디애나폴리스 미술관은 152에이커 규모의 뉴필즈 캠퍼스에 위치한 종합 박물관이자 미술관이다. 뉴필즈 캠퍼스는 릴리 하우스, 버주니어 B. 페어뱅크스 예술 및 자연 공원, 뉴필즈 정원 등으로 구성된다. 이 미술관은 인디애나폴리스 도심에서 북쪽으로 약 3마일, 크라운 힐 묘지 북서쪽에 자리 잡고 있다."
+  },
+  {
+   "id": "mia",
+   "qids": [
+    "Q1700481"
+   ],
+   "name": "미니애폴리스 미술관",
+   "name_en": "Minneapolis Institute of Art",
+   "city": "미국 미니애폴리스",
+   "photo": "Minneapolis Institute of Arts.jpg",
+   "url": "http://www.artsmia.org/",
+   "kowiki": "미니애폴리스 미술관",
+   "enwiki": "Minneapolis Institute of Art",
+   "cap": 400,
+   "desc": "미니애폴리스 미술관은 미국 미네소타주 미니애폴리스에 위치한 미술관이다. 5,000년의 세계 역사를 대표하는 10만 점 이상의 예술 작품을 소장하고 있는 미니애폴리스 미술관은 미국에서 가장 큰 미술관 중 하나이다. 이 미술관의 소장품은 약 5,000년에 걸쳐 있으며 6개 대륙의 다양한 문화를 담고있다."
+  },
+  {
+   "id": "slam",
+   "qids": [
+    "Q1760539"
+   ],
+   "name": "세인트루이스 미술관",
+   "name_en": "Saint Louis Art Museum",
+   "city": "미국 세인트루이스",
+   "photo": "St louis Art Museum.jpg",
+   "url": "http://www.slam.org/",
+   "kowiki": "세인트루이스 미술관",
+   "enwiki": "Saint Louis Art Museum",
+   "cap": 400,
+   "desc": "세인트루이스 미술관은 미국의 주요 미술관 중 하나로, 세계 각지의 회화, 조각, 문화재, 고대 걸작들이 전시되어 있다. 3층짜리 건물인 세인트루이스 미술관은 미주리주 세인트루이스의 포레스트 파크에 있으며, 매년 최대 50만 명의 사람들이 방문한다. 세인트루이스시의 문화세금 구역 보조금을 통해 입장료는 무료이다."
+  },
+  {
+   "id": "nelson_atkins",
+   "qids": [
+    "Q1976985"
+   ],
+   "name": "캔자스시티 넬슨 앳킨스 미술관",
+   "name_en": "The Nelson-Atkins Museum of Art",
+   "city": "미국 캔자스시티",
+   "photo": "Nelson-Atkins X9.jpg",
+   "url": "https://www.nelson-atkins.org/",
+   "kowiki": "넬슨 아킨스 미술관",
+   "enwiki": "Nelson-Atkins Museum of Art",
+   "cap": 400,
+   "desc": "넬슨 아킨스 미술관은 미주리주 캔자스시티에 있는 미술관으로, 거의 모든 대륙과 문화권을 아우르는 백과사전적 예술 컬렉션, 특히 방대한 동양 미술 컬렉션으로 유명하다."
+  },
+  {
+   "id": "mfah",
+   "qids": [
+    "Q1565911"
+   ],
+   "name": "휴스턴 미술관",
+   "name_en": "Museum of Fine Arts, Houston",
+   "city": "미국 휴스턴",
+   "photo": "Housmfa.jpg",
+   "url": "http://www.mfah.org/",
+   "kowiki": "휴스턴 미술관",
+   "enwiki": "Museum of Fine Arts, Houston",
+   "cap": 400,
+   "desc": "휴스턴 미술관은 미국 텍사스주 휴스턴에 있는 미술관이다. 미술관의 소장품은 64,000점 가까이 되어 세계 각국의 6,000년 전부터 현대에 이르기 다양한 작품을 수집하고 있다."
+  },
+  {
+   "id": "lacma",
+   "qids": [
+    "Q1641836"
+   ],
+   "name": "로스앤젤레스 카운티 미술관 (LACMA)",
+   "name_en": "Los Angeles County Museum of Art",
+   "city": "미국 로스앤젤레스",
+   "photo": "Highsmithmaycompanywilshire.jpg",
+   "url": "http://www.lacma.org",
+   "kowiki": "로스앤젤레스 카운티 미술관",
+   "enwiki": "Los Angeles County Museum of Art",
+   "cap": 400,
+   "desc": "로스앤젤레스 카운티 미술관은 미국 캘리포니아주 로스앤젤레스에 위치한 미술관이다."
+  },
+  {
+   "id": "getty",
+   "qids": [
+    "Q731126"
+   ],
+   "name": "로스앤젤레스 J. 폴 게티 미술관",
+   "name_en": "J. Paul Getty Museum",
+   "city": "미국 로스앤젤레스",
+   "photo": "Aerial Getty Museum.jpg",
+   "url": "http://www.getty.edu/museum/",
+   "kowiki": "J. 폴 게티 미술관",
+   "enwiki": "J. Paul Getty Museum",
+   "cap": 400,
+   "desc": "J. 폴 게티 미술관은 게티 재단이 운영하는 미술관으로, 게티 센터, 게티 빌라의 총칭이다. 캘리포니아주 로스앤젤레스에 위치하고 있다."
+  },
+  {
+   "id": "famsf",
+   "qids": [
+    "Q1416890"
+   ],
+   "name": "샌프란시스코 미술관",
+   "name_en": "Fine Arts Museums of San Francisco",
+   "city": "미국 샌프란시스코",
+   "photo": "M. H. de Young Memorial Museum.jpg",
+   "url": "https://www.famsf.org/",
+   "kowiki": "샌프란시스코 미술관",
+   "enwiki": "Fine Arts Museums of San Francisco",
+   "cap": 400,
+   "desc": "샌프란시스코 미술관은 골든게이트 공원의 드 영 미술관과 링컨 파크의 리전 오브 아너 미술관로 구성된 샌프란시스코 시에서 가장 큰 공공 미술 기관이다. FAMSF의 2022년 통합 방문객 수는 1,158,264명으로, 미국에서 다섯 번째로 방문객이 많은 미술 기관이었다."
+  },
+  {
+   "id": "art_gallery_nsw",
+   "qids": [
+    "Q705551"
+   ],
+   "name": "시드니 뉴사우스웨일스 주립미술관",
+   "name_en": "Art Gallery of New South Wales",
+   "city": "오스트레일리아 시드니",
+   "photo": "NSWAG.jpg",
+   "url": "http://www.artgallery.nsw.gov.au/",
+   "kowiki": "뉴사우스웨일스 주립 미술관",
+   "enwiki": "Art Gallery of New South Wales",
+   "cap": 400,
+   "desc": "뉴사우스웨일스 주립 미술관은 시드니의 도메인 지역에 위치한 미술관으로 1871년 설립된 빅토리아 국립 미술관에 이어 오스트레일리아에서 두 번째로 큰 미술관이다."
+  },
+  {
+   "id": "ngv",
+   "qids": [
+    "Q1464509"
+   ],
+   "name": "멜버른 빅토리아 국립미술관",
+   "name_en": "National Gallery of Victoria",
+   "city": "오스트레일리아 멜버른",
+   "photo": "National Gallery of Victoria from Eurkea Tower.jpg",
+   "url": "https://www.ngv.vic.gov.au/",
+   "kowiki": "빅토리아 국립미술관",
+   "enwiki": "National Gallery of Victoria",
+   "cap": 400,
+   "desc": "빅토리아 국립미술관은 오스트레일리아 빅토리아주 멜버른 중심가에 위치한 국립미술관이다. 세계 최고의 다양한 호주 예술작품들을 소장하고 있으며 호주 원주민의 현대작품도 상설 전시하고 있다. 1861년에 설립된, 오스트레일리아에서 가장 오래되고 가장 크고 가장 방문객 수가 많은 미술관이다."
+  },
+  {
+   "id": "tokyo_nm",
+   "qids": [
+    "Q653433"
+   ],
+   "name": "도쿄 국립박물관",
+   "name_en": "Tokyo National Museum",
+   "city": "일본 도쿄",
+   "photo": "Tokyo National Museum, Honkan 2010.jpg",
+   "url": "https://www.tnm.jp/",
+   "kowiki": "도쿄 국립박물관",
+   "enwiki": "Tokyo National Museum",
+   "cap": 400,
+   "desc": "도쿄 국립박물관은 일본과 동양의 고고 유물, 미술품 등의 문화재를 수집 보관, 전시 공개, 조사 연구, 보급 등의 목적으로 독립행정법인 국립문화재기구가 운영하는 박물관이다. 또한 사단법인 일본공예회의 본부가 있다. 1872년에 설립된 일본에서 가장 오래된 박물관으로 도쿄도 다이토구 우에노 공원 내에 있다."
+  },
+  {
+   "id": "nmwa_tokyo",
+   "qids": [
+    "Q1362629"
+   ],
+   "name": "도쿄 국립서양미술관",
+   "name_en": "National Museum of Western Art",
+   "city": "일본 도쿄",
+   "photo": "National museum of western art05s3200.jpg",
+   "url": "http://www.nmwa.go.jp/",
+   "kowiki": "국립서양미술관",
+   "enwiki": "National Museum of Western Art",
+   "cap": 400,
+   "desc": "국립서양미술관은 서양 전통의 미술을 전문으로 하는 일본의 주요 공공 미술관으로, 도쿄도 다이토구 우에노 공원 안에 위치해 있으며 1959년에 설립되었다. 본관은 프랑스의 건축가 르코르뷔지에의 작품으로 1998년 일본의 공공 건축 100선에 소개되었다."
+  },
+  {
+   "id": "palace_museum",
+   "qids": [
+    "Q2047427"
+   ],
+   "name": "베이징 고궁박물원",
+   "name_en": "The Palace Museum",
+   "city": "중국 베이징",
+   "photo": "Forbidden City Beijing Shenwumen Gate.JPG",
+   "url": "http://www.dpm.org.cn/",
+   "kowiki": "고궁박물원",
+   "enwiki": "Palace Museum",
+   "cap": 400,
+   "desc": "고궁박물원은 베이징 고궁박물원이라고도 하며, 중화인민공화국 베이징시 중심부에 위치한 자금성에 자리 잡은 대규모 국립 박물관이다. 720,000 제곱미터 규모의 이 박물관은 명나라와 청나라의 황실 궁전을 그대로 간직하고 있으며, 1924년 중국의 마지막 황제인 선통제가 쫓겨난 후 1925년에 일반에 공개되었다."
+  },
+  {
+   "id": "npm_taipei",
+   "qids": [
+    "Q540668"
+   ],
+   "name": "타이베이 국립고궁박물원",
+   "name_en": "National Palace Museum",
+   "city": "대만 타이베이",
+   "photo": "NationalPalace MuseumFrontView.jpg",
+   "url": "http://www.npm.gov.tw",
+   "kowiki": "국립고궁박물원",
+   "enwiki": "National Palace Museum",
+   "cap": 400,
+   "desc": "국립고궁박물원은 타이베이 고궁이라고도 불리며, 중화민국 타이베이시에 본원을 둔 국립박물관이다. 1925년 베이징시에서 설립되었으며, 1965년 타이베이 스린구에 재건립되었다. 이후 2015년 자이현 타이바오시에 남부분원를 확장 개관했다."
+  },
+  {
+   "id": "nmk",
+   "qids": [
+    "Q494407"
+   ],
+   "name": "국립중앙박물관",
+   "name_en": "National Museum of Korea",
+   "city": "대한민국 서울",
+   "photo": "Front view of national museum of korea.jpg",
+   "url": "http://www.museum.go.kr/",
+   "kowiki": "국립중앙박물관",
+   "enwiki": "National Museum of Korea",
+   "cap": 400,
+   "desc": "국립중앙박물관은 대한민국 서울특별시 용산구 서빙고로 137번지에 위치한 국립박물관이다. 1909년 대한제국 시절 개관한 창경궁의 제실박물관을 모태로 하고 있으며, 일제강점기 조선총독부 박물관 시절을 거쳐 1945년 8·15 광복 직후 설립된 '국립박물관'이 조선총독부 박물관의 소장품을 인수하는 형식으로 역사를 이어나갔다."
+  }
+ ]
+}

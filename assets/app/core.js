@@ -83,6 +83,7 @@
     const [type, id] = String(ref || "special:highlights").split(":");
     if (type === "my") return myList(id);                       // 내 재생목록 (이 브라우저 설정)
     if (type === "special" && id === "favorites") return favList(); // 즐겨찾기
+    if (type === "search") return searchList(decodeURIComponent(String(ref).slice(7))); // 검색 결과 재생목록 ('search:우산')
     return get(`lists/${type}/${id}.json`);
   }
 
@@ -492,12 +493,80 @@
       let rest = r[6] || "";
       if (rest.includes("*")) { const seg = rest.split("/"); rest = rest.replace("*", seg[seg.length - 2] || ""); }
       const text = [r[1], r[2], a, aEn, m];
+      const th = (idx.prefixes[r[5]] || "") + rest;
+      const hit = { i: r[0], t: r[1], a, th, m };
+      // 확장 열 (v2 뒤): 7 주제어 번호 · 8 장르 · 9 큰 이미지(썸네일과의 차이) · 10 가로/세로 비 · 11 연도
+      if (r.length > 7) {
+        const im = imgFromDiff(th, r[9]);
+        if (im) hit.im = im;
+        if (r[10]) hit.r = r[10];
+        if (r[11]) hit.y = r[11];
+        const g = GENRE_KEYS[r[8]];
+        if (g && g !== "painting") hit.g = g;
+        if (g === "photo") hit.q = 2;
+      }
       return {
         hay: text.join(" ").toLowerCase(),
         hayClean: text.join("").toLowerCase().replace(/\s+/g, ""),
-        hit: { i: r[0], t: r[1], a, th: (idx.prefixes[r[5]] || "") + rest, m },
+        kw: r[7] ? r[7].split(" ").map(Number) : [],
+        hit,
       };
     });
+  }
+  // 빌드(unified.GENRES)와 같은 순서
+  const GENRE_KEYS = ["painting", "modern", "print", "sculpture", "photo_art", "object", "photo", "contemporary"];
+  const GENRE_NAMES = { painting: "명화", modern: "근현대 미술", print: "판화·드로잉", sculpture: "조각", photo_art: "작가 사진", object: "공예·오브제", photo: "풍경·주제 사진", contemporary: "현대미술·설치" };
+  /** 'p.s.mid' → 썸네일 앞 p글자 + mid + 뒤 s글자, '=' → 썸네일 그대로, '!url' → 주소 그대로 */
+  function imgFromDiff(th, d) {
+    if (!d) return "";
+    if (d === "=") return th;
+    if (d[0] === "!") return d.slice(1);
+    const a = d.indexOf("."), b = d.indexOf(".", a + 1);
+    if (a < 0 || b < 0) return "";
+    const p = +d.slice(0, a), sfx = +d.slice(a + 1, b);
+    return th.slice(0, p) + d.slice(b + 1) + (sfx ? th.slice(th.length - sfx) : "");
+  }
+  // 통합 검색 어휘 (data/v2/search/vocab.json): '우산' ↔ umbrella·parasol 처럼 한/영 동의어를 개념 하나로
+  let vocabP = null;
+  function vocab() {
+    if (!vocabP) vocabP = get("search/vocab.json").catch(() => ({ parts: ["paintings", "photos"], concepts: [] }));
+    return vocabP;
+  }
+  const normQ = (x) => String(x || "").trim().toLowerCase();
+  /** 검색어와 맞는 개념들: 동의어와 같거나, 검색어가 동의어를 품거나, 동의어가 검색어로 시작(두 글자 이상) */
+  async function matchConcepts(q) {
+    const v = await vocab();
+    const k = normQ(q), kc = k.replace(/\s+/g, "");
+    if (!kc) return [];
+    const out = [];
+    (v.concepts || []).forEach((c, idx) => {
+      const words = [...(c.ko || []), ...(c.en || [])].map(normQ);
+      let score = 0;
+      for (const w of words) {
+        const wc = w.replace(/\s+/g, "");
+        if (wc === kc) { score = Math.max(score, 3); break; }
+        if (kc.length >= 2 && wc.length >= 2 && (wc.startsWith(kc) || (kc.includes(wc) && wc.length >= Math.min(3, kc.length)))) score = Math.max(score, wc.startsWith(kc) ? 2 : 1);
+      }
+      if (score && c.n) out.push({ id: c.id, idx, name: (c.ko || [])[0] || c.id, ko: c.ko, en: c.en, count: c.n, score, ref: "topic:" + c.id });
+    });
+    return out.sort((a, b) => b.score - a.score || b.count - a.count).slice(0, 6);
+  }
+  /** 검색어에 맞는 주제 묶음 (검색 화면 상단 '주제' 칩 · 액자 재생 버튼용) */
+  async function searchTopics(q) { return matchConcepts(q); }
+  /** 검색 결과 전체를 액자 재생목록으로: 맞는 주제 목록(명화·사진·오브제 전부) + 제목·작가 검색 결과 */
+  async function searchList(q) {
+    const topics = (await matchConcepts(q)).filter((c) => c.score >= 2);
+    const seen = new Set();
+    const items = [];
+    for (const c of topics.slice(0, 2)) {
+      try {
+        const l = await get(`lists/topic/${c.id}.json`);
+        for (const it of l.items || []) if (!seen.has(it.i)) { seen.add(it.i); items.push(it); }
+      } catch (e) { /* 주제 목록이 없으면 건너뜀 */ }
+    }
+    for (const h of await search(q, 600)) if (h.im && !seen.has(h.i)) { seen.add(h.i); items.push(h); }
+    return { type: "search", id: q, title: `‘${q}’ 검색`, count: items.length, items,
+             meta: { desc: topics.length ? `${topics.map((c) => c.name).join(" · ")} 주제의 명화·사진·오브제` : "제목·작가·소장처 검색 결과", topics } };
   }
   function searchIndex(part) {
     if (!searchCache.has(part)) {
@@ -511,7 +580,7 @@
     return searchCache.get(part);
   }
   /** 검색창에 들어가면 미리 받아 두기 (첫 검색 지연 줄이기) */
-  function warmSearch() { searchIndex("paintings").catch(() => {}); }
+  function warmSearch() { searchIndex("paintings").catch(() => {}); vocab(); }
 
   /** opts.photos: 풍경 사진까지 찾기 (사진 인덱스는 이때만 받는다) */
   async function search(q, limit = 120, opts = {}) {
@@ -530,20 +599,31 @@
         });
       }
     }
+    // 주제어(개념) 동의어도 함께: '우산' → umbrella · parasol · 양산
+    const concepts = await matchConcepts(rawQ);
+    const strong = concepts.filter((c) => c.score >= 2);
+    const kwSet = new Set(strong.map((c) => c.idx));
+    for (const c of strong) for (const w of [...(c.ko || []), ...(c.en || [])]) { const x = normQ(w); if (x.length >= 2) queries.add(x); }
     const queryList = [...queries].filter(Boolean);
 
     const out = [];
+    const seen = new Set();
     const scan = (rows) => {
       for (const r of rows) {
         if (out.length >= limit) return;
-        for (const qItem of queryList) {
-          if (r.hay.includes(qItem) || r.hayClean.includes(qItem)) { out.push(r.hit); break; }
-        }
+        if (seen.has(r.hit.i)) continue;
+        let ok = kwSet.size && r.kw && r.kw.some((k) => kwSet.has(k));
+        if (!ok) for (const qItem of queryList) { if (r.hay.includes(qItem) || r.hayClean.includes(qItem)) { ok = true; break; } }
+        if (ok) { out.push(r.hit); seen.add(r.hit.i); }
       }
     };
-    scan(await searchIndex("paintings"));
-    // 풍경 사진은 따로 요청할 때만 (사진 인덱스가 명화의 2배 이상 크다)
-    if (opts.photos && out.length < limit) scan(await searchIndex("photos").catch(() => []));
+    // 명화 → 조각·사진·공예 → 풍경·주제 사진 순서로 (opts.photos === false 이면 풍경 사진 인덱스는 받지 않는다)
+    const v = await vocab();
+    const parts = (v.parts && v.parts.length ? v.parts : ["paintings", "photos"]).filter((p) => !(p === "photos" && opts.photos === false));
+    for (const part of parts) {
+      if (out.length >= limit) break;
+      scan(await searchIndex(part).catch(() => []));
+    }
     return out;
   }
 
@@ -853,12 +933,37 @@
     return out;
   }
   const THEME_GROUPS = { season: "계절", subject: "소재", culture: "문화와 분위기", mood: "문화와 분위기", photo: "풍경 · 사진" };
+  /** 오늘 어울리는 테마: ① 명절·기념일 기간 → ② 지금 날씨(Open-Meteo, 키 불필요; 위치는 opts.lat/lon, 없으면 서울) → ③ 계절.
+   *  반환 { theme, label, reason: "holiday"|"weather"|"season" } — 30분 동안 이 브라우저에 기억 */
+  async function todayTheme(opts = {}) {
+    const key = "la-today-theme";
+    try { const c = JSON.parse(sessionStorage.getItem(key) || "null"); if (c && Date.now() - c.at < 30 * 60 * 1000 && !opts.lat) return c.v; } catch (e) { /* 무시 */ }
+    let v = null;
+    try {
+      const cal = await get("calendar.json");
+      const today = new Date().toLocaleDateString("sv-SE"); // YYYY-MM-DD (현지)
+      const h = (cal.holidays || []).find((x) => x.from <= today && today <= x.to);
+      if (h) v = { theme: h.theme, label: h.label, reason: "holiday" };
+      if (!v && cal.open_meteo) {
+        const p = cal.default_place || { lat: 37.5665, lon: 126.978, name: "서울" };
+        const url = cal.open_meteo.replace("{lat}", opts.lat ?? p.lat).replace("{lon}", opts.lon ?? p.lon);
+        const r = await fetch(url).then((x) => x.json());
+        const code = r && r.current ? r.current.weather_code : null;
+        const w = (cal.weather || []).find((x) => x.codes.includes(code));
+        if (w) v = { theme: w.theme, label: w.label, reason: "weather", place: opts.lat ? "" : p.name };
+      }
+    } catch (e) { /* 날씨를 못 받으면 계절로 */ }
+    if (!v) v = { theme: seasonNow(), label: "", reason: "season" };
+    try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), v })); } catch (e) { /* 무시 */ }
+    return v;
+  }
   function seasonNow(d) { const m = (d || new Date()).getMonth() + 1; return m === 12 ? "christmas" : m <= 2 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "autumn"; }
   const fmtDur = (sec) => { sec = Math.max(0, Math.round(sec || 0)); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; };
   // 날짜로 정해지는 '오늘의' 선택 (같은 날에는 누구에게나 같은 작품)
   const dayPick = (arr, salt) => (arr && arr.length ? arr[crc32(new Date().toLocaleDateString("ko-KR") + (salt || "")) % arr.length] : null);
 
   window.LA = { BASE, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
+                searchTopics, searchList, matchConcepts, todayTheme, GENRE_NAMES,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC,
                 MOODS, moodNow, musicById, musicShort, MOVEMENTS, THEME_GROUPS, themeGroups, seasonNow, fmtDur, dayPick, crc32 };
 })();

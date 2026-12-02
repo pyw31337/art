@@ -2,8 +2,9 @@
 """
 렛츠아트 오픈액세스 작품 수집기 (CI 전용, 외장하드 불필요)
 
-- 대상: 시카고 미술관(AIC, Public Domain), 클리블랜드 미술관(CMA, CC0), 메트로폴리탄(Met, Public Domain)
-- 회화 중심(디지털 액자용)으로 매일 소스별 일정량만 증분 수집한다 (RULE #76).
+- 대상: 시카고 미술관(AIC, Public Domain), 클리블랜드 미술관(CMA, CC0), 메트로폴리탄(Met, 퍼블릭 도메인 — 회화·대표 소장품·사진·주제어),
+        워싱턴 내셔널 갤러리(NGA 오픈데이터, CC0), 세계 미술관 80여 곳(위키데이터 소장처 + 위키미디어 공용 퍼블릭 도메인 원화 — config/open_museums.json)
+- 회화 중심(디지털 액자용) + 사진·조각·공예(멀티 장르 검색)로 매일 소스별 일정량만 증분 수집한다 (RULE #76).
 - 여러 노드(GitHub Actions, 회사 맥미니, 집 아이맥)가 함께 수집해도 충돌·중복이 없도록
   노드마다 자기 원장에만 쓴다:  data/catalog/<node>/works.jsonl
   커서:                         data/state/<node>/collector_state.json
@@ -28,6 +29,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from lib import catalog  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts" / "collect"))
+from sources import met as met_src, nga as nga_src, wikidata_museums as wd_src  # noqa: E402
 
 UA = "LetsArt-OpenAccessCollector/2.0 (+https://github.com/pyw31337/art)"
 
@@ -255,16 +258,39 @@ def _clean(s):
     return re.sub(r"<[^>]+>", "", str(s)).strip() or None
 
 
-COLLECTORS = {"aic": collect_aic, "cma": collect_cma, "met": collect_met}
+def collect_met_v2(cursor: dict, budget: int, known: set):
+    # 예전 커서({dept_idx, offset})는 버리고 단계별 커서로 (이미 받은 작품은 ID 로 걸러진다)
+    if "dept_idx" in cursor:
+        cursor = {}
+    cursor.pop("updated_at", None)
+    return met_src.collect(cursor, budget, known, workers=WORKERS)
+
+
+def collect_nga(cursor: dict, budget: int, known: set):
+    cursor.pop("updated_at", None)
+    return nga_src.collect(cursor, budget, known)
+
+
+def collect_wd(cursor: dict, budget: int, known: set):
+    cursor.pop("updated_at", None)
+    # 하루 예산을 미술관 여러 곳에 고르게 (미술관당 최대 25점씩 돌아가며)
+    return wd_src.collect(cursor, budget, known, per_museum=25)
+
+
+WORKERS = 4
+COLLECTORS = {"aic": collect_aic, "cma": collect_cma, "met": collect_met_v2, "nga": collect_nga, "wd": collect_wd}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-source", type=int, default=150, help="소스별 이번 실행 신규 수집 상한")
-    ap.add_argument("--sources", default="aic,cma,met")
+    ap.add_argument("--sources", default=None, help="기본: ci 는 aic,cma,met,nga,wd · 맥 노드는 aic,cma,met (큰 CSV·위키데이터는 CI 가 맡는다)")
+    ap.add_argument("--workers", type=int, default=4, help="메트 작품 정보 동시 요청 수")
     ap.add_argument("--node", default=None, help="노드 이름 (기본: LETSART_NODE / ~/.letsart_node / ci)")
     args = ap.parse_args()
 
+    global WORKERS
+    WORKERS = max(1, args.workers)
     node = catalog.current_node(args.node)
     works_path = catalog.node_dir(node) / "works.jsonl"
     state_path = catalog.state_dir(node) / "collector_state.json"
@@ -274,6 +300,8 @@ def main() -> int:
     state = load(state_path, {})
     report = {"node": node, "started_at": now_iso(), "sources": {}}
 
+    if not args.sources:
+        args.sources = "aic,cma,met,nga,wd" if node == "ci" else "aic,cma,met"
     for src in [s.strip() for s in args.sources.split(",") if s.strip()]:
         t0 = time.time()
         try:

@@ -71,6 +71,15 @@ if new.exists():
             ok = isinstance(d, dict) and isinstance(d.get("rows"), list) and len(d["rows"]) > 0
             check(ok, f"search/{name}.json 에 rows 가 있음 ({len(d.get('rows', [])) if isinstance(d, dict) else '?'})")
             check(p.stat().st_size < 6_000_000, f"search/{name}.json 이 6MB 미만 ({p.stat().st_size / 1e6:.1f}MB)")
+    voc = V2 / "search" / "vocab.json"
+    if voc.exists():
+        v = load(voc)
+        check(len(v.get("concepts", [])) >= 50, f"통합 검색 어휘 50개 이상 ({len(v.get('concepts', []))})")
+        for part in v.get("parts", []):
+            p = V2 / "search" / f"{part}.json"
+            check(p.exists() and p.stat().st_size < 6_000_000, f"검색 조각 search/{part}.json 존재·6MB 미만")
+        um = V2 / "lists" / "topic" / "umbrella.json"
+        check(um.exists() and load(um).get("count", 0) >= 10, "주제 목록 '우산'(umbrella)에 작품 10점 이상")
     check(not (V2 / "search.json").exists() or (V2 / "search.json").stat().st_size < 12_000_000, "예전 search.json 이 남아 있다면 12MB 미만")
 else:
     p = V2 / "search.json"

@@ -8,10 +8,11 @@ from __future__ import annotations
 import json
 from html import escape as h
 
-RIGHTS = {"cc0": "CC0 퍼블릭 도메인", "pd": "퍼블릭 도메인", "curated": "각 미술관 공개 이미지",
+RIGHTS = {"cc0": "CC0 퍼블릭 도메인", "pd": "퍼블릭 도메인", "open": "공개 라이선스", "curated": "각 미술관 공개 이미지",
           "unverified": "외부 디지털 갤러리"}
 SOURCES = {"met": "메트로폴리탄 미술관 오픈액세스", "cma": "클리블랜드 미술관 오픈액세스", "aic": "시카고 미술관 오픈액세스",
-           "eco": "ECO 디지털 갤러리", "curated": "렛츠아트 큐레이션"}
+           "eco": "ECO 디지털 갤러리", "curated": "렛츠아트 큐레이션",
+           "nga": "워싱턴 내셔널 갤러리 오픈데이터", "wd": "위키미디어 공용 · 위키데이터"}
 
 
 def visit_block(d: dict) -> str:
@@ -93,6 +94,14 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
         src = [f"사진: {h(artist)}", lic, h(d.get("source_label", ""))]
     else:
         src = [f"출처: {h(SOURCES.get(d.get('source', ''), d.get('source', '')))}", h(RIGHTS.get(d.get("rights", ""), d.get("rights", "")))]
+        if d.get("rights") == "open" and d.get("license"):
+            # CC BY/BY-SA 사진 파일: 라이선스·촬영자(제공처) 표시 의무
+            lic = h(d["license"])
+            if d.get("license_url"):
+                lic = f'<a href="{h(d["license_url"])}" target="_blank" rel="noopener">{lic}</a>'
+            src[1] = f"이미지 {lic}" + (f" · {h(d['credit'])}" if d.get("credit") else "")
+        if d.get("image_page"):
+            src.append(f'<a href="{h(d["image_page"])}" target="_blank" rel="noopener">원본 이미지</a>')
     if d.get("source_url"):
         src.append(f'<a href="{h(d["source_url"])}" target="_blank" rel="noopener">원문 보기</a>')
     for s in d.get("sources", []):

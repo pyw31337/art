@@ -2,6 +2,7 @@ name: Daily Open Access Ingest
 
 # 매일 06:00 KST (노드 이름: ci)
 #  1) 오픈액세스 신규 작품 발견 → data/catalog/ci/works.jsonl
+#     (시카고·클리블랜드·메트[회화·대표 소장품·사진·주제어]·워싱턴 NGA·세계 미술관 80여 곳[위키데이터+위키미디어 공용])
 #  2) 풍경 사진(위키미디어 알찬 사진·NASA·키가 있으면 Pexels/Unsplash), 위키백과 해설 보강, 유튜브 해설 영상 수집
 #  3) 사이트 데이터·작품별 페이지 빌드 → 팔레트 추출
 #  4) (R2 Secrets 가 있으면) 신경망 음성 도슨트 생성·업로드
@@ -55,13 +56,14 @@ jobs:
       - name: Discover new open-access works
         id: collect
         continue-on-error: true
-        run: python scripts/collect/open_access_collector.py --per-source "${{ github.event.inputs.per_source || '150' }}"
+        timeout-minutes: 25
+        run: python scripts/collect/open_access_collector.py --per-source "${{ github.event.inputs.per_source || '150' }}" --sources aic,cma,met,nga,wd
 
       - name: Collect scenic photos (Wikimedia Commons / NASA / Pexels·Unsplash if keys)
         id: photos
         continue-on-error: true
         timeout-minutes: 15
-        run: python scripts/collect/photo_collector.py --per-theme 120
+        run: python scripts/collect/photo_collector.py --per-theme 120 --per-topic 30
 
       - name: Grade photos (Featured / Quality, original size)
         id: photo_grades
@@ -88,6 +90,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 25
         run: python scripts/enrich/artist_profiles.py --facts 900 --find 120 --wiki 450
+
+      - name: Origin of world-museum works (Wikidata, for culture themes)
+        id: wd_origin
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/enrich/wd_origin.py --budget 3000
 
       - name: Korean holdings (e-museum OPEN API)
         id: emuseum

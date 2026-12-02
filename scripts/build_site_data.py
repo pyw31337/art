@@ -54,6 +54,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from lib import catalog as cat_lib  # noqa: E402
 from lib.r2 import public_url  # noqa: E402
 from collect.photo_collector import PHOTO_THEMES  # noqa: E402
+from lib import unified  # noqa: E402
 PHOTO_THEME_NAMES = {t[0]: (t[1], t[2]) for t in PHOTO_THEMES}
 from lib import docent as docent_lib  # noqa: E402
 from lib import profiles as prof_lib  # noqa: E402
@@ -262,18 +263,23 @@ def classify(w: dict, extra_text: str) -> list[str]:
 
 
 # ------------------------------------------------------------------ 미술관
-MUSEUM_ALIAS = {"chicago": "aic", "artic": "aic", "cleveland": "cma"}
+MUSEUM_ALIAS = {"chicago": "aic", "artic": "aic", "cleveland": "cma",
+                "british_museum": "fitzwilliam"}  # 예전 큐레이션 'british_museum' 항목은 실제로 피츠윌리엄 박물관 소장작
 
 # ------------------------------------------------------------------ 이용조건 단계 (기본 추천·셔플은 확인된 작품부터)
 # 0: 미술관이 CC0·퍼블릭 도메인으로 공개 (메트·클리블랜드·시카고)
 # 1: 렛츠아트 큐레이션 (R2 원본, 각 미술관 공개 이미지)
 # 2: 이용조건 확인 중 (ECO 디지털 갤러리) → 데이터는 그대로 두고, 기본 노출 순서만 뒤로 보낸다
-RIGHTS_TIER = {"cc0": 0, "pd": 0, "curated": 1}
+RIGHTS_TIER = {"cc0": 0, "pd": 0, "open": 0, "curated": 1}
 
 
 def rights_tier(w: dict) -> int:
     return RIGHTS_TIER.get(w.get("rights") or "", 2)
 
+
+# 통합 테마·주제 목록 한 파일에 담는 최대 작품 수 (목록 파일 크기·저장소 용량 관리 — 좋은 작품부터 담는다)
+THEME_MAX = 1500
+TOPIC_MAX = 800
 
 # 작품이 이보다 적은 소장처는 '미술관' 목록 맨 위에 따로 세우지 않고 '큐레이션 명작' 한 묶음으로 보여준다
 MINOR_MUSEUM_MAX = 49
@@ -308,6 +314,8 @@ def is_object(dept: str, cls: str, medium: str) -> bool:
 EXTRA_MUSEUMS = {
     "aic": {"name_kr": "시카고 미술관", "name_en": "Art Institute of Chicago", "city": "미국 시카고",
             "description": "쇠라의 〈그랑드 자트 섬의 일요일 오후〉, 호퍼의 〈밤을 지새우는 사람들〉을 소장한 미국 대표 미술관. 퍼블릭 도메인 작품을 IIIF 고해상도로 공개합니다."},
+    "nga": {"name_kr": "워싱턴 내셔널 갤러리", "name_en": "National Gallery of Art", "city": "미국 워싱턴 D.C.",
+            "description": "다빈치의 〈지네브라 데 벤치〉를 소장한, 미국을 대표하는 국립미술관. 오픈액세스 이미지 6만여 점을 CC0로 공개합니다."},
     "cma": {"name_kr": "클리블랜드 미술관", "name_en": "Cleveland Museum of Art", "city": "미국 클리블랜드",
             "description": "6만여 점의 소장품을 CC0로 전면 개방한 오픈액세스 선도 미술관. 유럽 회화부터 아시아 미술까지 폭넓은 컬렉션을 갖추고 있습니다."},
 }
@@ -445,8 +453,12 @@ def main():
         if not a.get("remote_image_url"):
             continue
         src = a.get("museum_id") or a["id"].split("_")[0]
+        prefix = a["id"].split("_")[0]   # 수집 출처 (met·aic·cma·nga·wd)
         en = strip_paren(a.get("artist_en") or a.get("artist") or "")
         ko = en2ko.get(en.lower(), "")
+        if a.get("artist") and re.search(r"[가-힣]", a.get("artist") or "") and not is_unknown(a["artist"]):
+            ko = ko or strip_paren(a["artist"])  # 위키데이터 한국어 작가 이름
+            remember_name(en, a["artist"])
         m = media_map.get(a["id"])
         img = aic_size(a["remote_image_url"], 843)
         thumb = aic_size(a.get("remote_thumb_url") or a["remote_image_url"], 400)
@@ -455,18 +467,28 @@ def main():
             thumb = public_url(f"att/v1/blobs/{m['thumb_sha256']}.webp")
         elif m and m.get("thumb_r2"):  # 미술관 CDN 기관: 원화는 미술관 주소, 목록 썸네일만 R2 (RULE #78-3)
             thumb = public_url(f"att/v1/blobs/{m['thumb_sha256']}.webp")
+        lic = (a.get("license") or "").lower()
+        # cc0 · pd(퍼블릭 도메인) · open(원화는 퍼블릭 도메인, 사진 파일이 CC BY/BY-SA — 출처 표시)
+        rights = "cc0" if "cc0" in lic else "pd" if ("public domain" in lic or src == "aic") else "open" if lic.startswith("cc by") else "cc0"
+        t_ko, t_en = clean(a.get("title") or a.get("title_en")), clean(a.get("title_en"))
+        genre = a.get("genre") or ""
         works[a["id"]] = {
-            "id": a["id"], "title": clean(a.get("title") or a.get("title_en")), "title_en": "",
+            "id": a["id"], "title": t_ko, "title_en": t_en if t_en and t_en != t_ko else "",
             "artist": ko or ("작가 미상" if is_unknown(en) else en), "artist_en": "" if is_unknown(en) else en,
             "year": a.get("year"), "medium": clean(a.get("medium")), "dims": clean(a.get("dimensions")),
-            "museum_id": src, "source": src, "rights": "pd" if src == "aic" else "cc0",  # AIC: Public Domain 이미지, Met·CMA: CC0
+            "museum_id": MUSEUM_ALIAS.get(src, src), "source": prefix, "rights": rights,  # AIC·위키미디어 공용: 퍼블릭 도메인, Met·CMA·NGA: CC0
+            "subj": list(dict.fromkeys((a.get("subjects") or []) + (a.get("subjects_ko") or []) + (a.get("genre_wd") or []))),
+            "genre": genre, "object_name": a.get("object_name") or "",
+            "origin": " ".join(filter(None, [a.get("culture"), a.get("style"), a.get("school"), a.get("origin")])),
+            "fame": a.get("fame") or (30 if a.get("highlight") else 0), "image_page": a.get("image_page") or "",
+            "license": a.get("license") if rights == "open" else "", "credit": a.get("credit") or "", "license_url": a.get("license_url") or "",
             "source_url": a.get("source_url") or "", "img": img, "thumb": thumb, "r2": bool(m and m.get("r2")),
             "w": (m or {}).get("w") or a.get("width"), "h": (m or {}).get("h") or a.get("height"),
             "desc": "", "desc_en": clean(a.get("description_en") or a.get("alt_text")),
             "fun_en": clean(a.get("fun_fact_en")),
             "tags": " ".join(filter(None, [a.get("department"), a.get("classification"), a.get("style"), a.get("culture")])),
             "korean": "korea" in (a.get("culture") or "").lower(),
-            "object": is_object(a.get("department"), a.get("classification"), a.get("medium")),
+            "object": genre in ("object", "sculpture") or (genre not in ("painting", "photo_art", "print") and is_object(a.get("department"), a.get("classification"), a.get("medium"))),
         }
 
     # ---------- 4) 작가 키, 연도, 주제, 스토리
@@ -546,6 +568,12 @@ def main():
 
     # ---------- 5) 미술관 facet (실제 소장 기록만)
     mus_meta = {m["id"]: m for m in museums_cat}
+    # 세계 미술관(config/open_museums.json): 이름·도시·소개·건물 사진
+    open_mus = {m["id"]: m for m in (cat_lib.load_json(ROOT / "config/open_museums.json", {}) or {}).get("museums", [])}
+    for mid, om in open_mus.items():
+        base = {"name_kr": om["name"], "name_en": om.get("name_en") or "", "city": om.get("city") or "",
+                "description": om.get("desc") or ""}
+        mus_meta[mid] = {**base, **{k: v for k, v in mus_meta.get(mid, {}).items() if v}} if mid in mus_meta else base
     by_museum = defaultdict(list)
     for w in playable:
         if w.get("museum_id"):
@@ -571,6 +599,11 @@ def main():
     # 미술관 카드·히어로는 '건물 사진'으로 (작품 사진이면 미술관 페이지인지 알기 어렵다)
     # 1순위 우리 서버(R2)에 만든 WebP, 2순위 위키미디어 표준 썸네일 (config/museums_visit.json 의 photo)
     visit_cfg = cat_lib.load_json(ROOT / "config/museums_visit.json", {}) or {}
+    for mid, om in open_mus.items():  # 방문 정보가 없는 새 미술관은 위키데이터 값(공식 사이트·건물 사진)으로
+        if mid not in visit_cfg:
+            visit_cfg[mid] = {k: v for k, v in {"name": om["name"], "name_en": om.get("name_en"), "city": om.get("city"),
+                                                 "url": om.get("url"), "qid": (om.get("qids") or [None])[-1] if mid == "louvre" else (om.get("qids") or [None])[0],
+                                                 "photo": om.get("photo")}.items() if v}
     mus_cache = cat_lib.load_json(ROOT / "data/enrich/avatar_cache.json", {}) or {}
     museum_photo_src = {}
     for m in museums:
@@ -673,8 +706,54 @@ def main():
     themes = photo_themes + themes
     everything = playable + photos
 
+    # ---------- 7-1b) 통합 갤러리: 장르 · 주제어(개념) · 새 테마 (명화·근현대·조각·작가 사진·공예·풍경/주제 사진을 함께)
+    vocab = unified.load_vocab()
+    matcher = unified.Matcher(vocab)
+    tcfg = unified.load_themes_cfg()
+    wd_origin = load("enrich/wd_origin.json", {}) or {}
+    for w in everything:
+        if w.get("kind") == "photo":
+            w["subj"] = [w.get("topic_q")] if w.get("topic_q") else []
+        else:
+            nat = " ".join(((profiles.get(w.get("artist_id") or "") or {}).get("facts") or {}).get("nationality") or [])
+            w["origin"] = " ".join(filter(None, [w.get("origin"), wd_origin.get(w["id"]), nat, "korean 한국" if w.get("korean") else "",
+                                                 "japanese" if "asian" in (w.get("themes") or []) and re.search(r"ukiyo|hokusai|hiroshige|japan", (w.get("tags") or "") + w.get("title_en", ""), re.I) else ""]))
+        w["genre_code"] = unified.genre_of(w)
+        w["kw"] = unified.tag_item(w, matcher)
+    theme_ids = {t["id"]: t for t in themes}
+    new_theme_counts = {}
+    for t in tcfg.get("themes", []):
+        members = unified.theme_members(t, everything)
+        if t["id"] in theme_ids:  # 예전 주제(예: 성탄)는 그룹·이름을 새 정의로 바꾸고 작품을 합친다
+            old_ids = {w["id"] for w in by_theme[t["id"]]}
+            members = by_theme[t["id"]] + [w for w in members if w["id"] not in old_ids]
+        if len(members) < 12:
+            new_theme_counts[t["id"]] = len(members)
+            continue
+        members = unified.interleave(sorted(members, key=unified.quality), key=lambda w: w.get("genre_code"))[:THEME_MAX]
+        by_theme[t["id"]] = members
+        meta = {"id": t["id"], "name": t["name"], "group": t["group"], "desc": t.get("desc", ""), "count": len(members), "mixed": 1}
+        if t["id"] in theme_ids:
+            theme_ids[t["id"]].update(meta)
+        else:
+            themes.append(meta)
+            theme_ids[t["id"]] = meta
+        new_theme_counts[t["id"]] = len(members)
+    # 테마 대표 이미지: 또렷한 큰 썸네일 + 주인공(얼굴) 초점 — '초상' 썸네일이 몸통만 보이던 문제
+    for t in themes:
+        items = by_theme.get(t["id"]) or []
+        pool = [w for w in items[:400] if not w.get("object") or t["group"] in ("genre", "daily")]
+        best = unified.pick_cover(pool or items[:400], focal, prefer_face=t["id"] in ("portrait",))
+        if best:
+            t["cover"], t["thumb"] = best["img"], unified.sharp_thumb(best)
+            t["cover_id"] = best["id"]
+            fp = focal.get(best["id"])
+            if fp and fp[6] != 0:
+                t["f"] = [round(x, 2) for x in fp[:6]] + [fp[6]]
+    print("통합 테마:", {k: v for k, v in new_theme_counts.items()})
+
     # ---------- 7-2) 미술관 방문 정보 · 작품 소장처 · 작가 페이지
-    visit = {k: v for k, v in (cat_lib.load_json(ROOT / "config/museums_visit.json", {}) or {}).items() if not k.startswith("_")}
+    visit = {k: v for k, v in visit_cfg.items() if not k.startswith("_")}
     dossiers = prof_lib.museum_dossiers(visit, museums)
     n_hold = Counter()
     emu = (cat_lib.load_json(ROOT / "data/enrich/emuseum.json", {}) or {}).get("matches") or {}
@@ -725,6 +804,8 @@ def main():
             e["u"] = 1  # 이용조건 확인 중 (화면에서 표시·기본 노출 순서 뒤로)
         if w.get("object"):
             e["o"] = 1  # 공예·유물 (액자 기본 재생에서 뒤로)
+        if w.get("genre_code") and w["genre_code"] != "painting":
+            e["g"] = w["genre_code"]  # 장르 (modern·print·sculpture·photo_art·object·photo·contemporary — 없으면 명화)
         fp = focal.get(w["id"])
         if fp and fp[6] != 0:
             e["f"] = [round(x, 2) for x in fp[:6]] + [fp[6]]  # 초점 [cx,cy,x0,y0,x1,y1,k] — 액자·썸네일이 주인공 중심으로 자른다
@@ -748,10 +829,32 @@ def main():
         write_list("museum", m["id"], sorted(by_museum[m["id"]], key=sort_key), m["name"], {"meta": m})
     for t in themes:
         items = by_theme[t["id"]]
-        items = sorted(items, key=sort_key) if t["group"] != "photo" else photo_order(items)
+        if not t.get("mixed"):
+            items = sorted(items, key=sort_key) if t["group"] != "photo" else photo_order(items)
         write_list("theme", t["id"], items, t["name"], {"meta": t})
     for a in artists:
         write_list("artist", a["id"], sorted(by_artist[a["id"]], key=lambda w: w.get("year_n") or 9999), a["name"], {"meta": a})
+
+    # 주제 목록 (검색어 → 개념 → 명화·사진·오브제 전부): lists/topic/<개념>.json — 화면 검색이 이 목록을 그대로 보여주고 액자로 재생한다
+    by_kw = defaultdict(list)
+    for w in everything:
+        for c in w.get("kw") or []:
+            by_kw[c].append(w)
+    topic_index = []
+    for c in vocab:
+        items = by_kw.get(c["id"]) or []
+        if not items:
+            continue
+        items = unified.interleave(sorted(items, key=unified.quality), key=lambda w: w.get("genre_code"))[:TOPIC_MAX]
+        best = unified.pick_cover(items[:200], focal)
+        gcount = Counter(w.get("genre_code") for w in by_kw[c["id"]])
+        meta = {"id": c["id"], "name": c["ko"][0], "ko": c["ko"], "en": c["en"], "count": len(by_kw[c["id"]]),
+                "genres": dict(gcount), "cover": best["img"], "thumb": unified.sharp_thumb(best)}
+        fp = focal.get(best["id"])
+        if fp and fp[6] != 0:
+            meta["f"] = [round(x, 2) for x in fp[:6]] + [fp[6]]
+        write_list("topic", c["id"], items, c["ko"][0], {"meta": meta})
+        topic_index.append({k: meta[k] for k in ("id", "name", "count", "genres", "thumb")})
 
     # 하이라이트: 한국어 해설/스토리가 있는 작품 위주 (홈 히어로 & 기본 액자 재생목록)
     # 순서: ① 이용조건이 확인된 작품(CC0·퍼블릭 도메인·큐레이션) 중 해설 있는 작품 → ② 확인된 회화 중 미술관 영문 해설·위키백과가
@@ -784,6 +887,8 @@ def main():
                {"meta": {"desc": "루브르·프라도·MoMA 등 여러 미술관의 대표작을 한곳에 모았습니다.", "museums": sorted(minor_ids)}})
     # 공예·유물: 액자 기본 재생에서 뺀 입체·유물·필사본 (미술관 컬렉션에서는 그대로 볼 수 있음)
     objects = sorted([w for w in playable if w.get("object")], key=sort_key)
+    # 대표 이미지: 고해상도·이용조건 확인·미술관 대표 소장품 (예전 AIC IIIF 썸네일은 화면에서 안 뜨던 경우가 있었다)
+    obj_cover = unified.pick_cover([w for w in objects if w.get("source") in ("met", "nga", "cma")][:300] or objects[:300], focal)
     write_list("special", "objects", objects, "공예·유물", {"meta": {"desc": "칼·유리·도자기·필사본 낱장처럼 액자보다 전시실이 어울리는 소장품"}})
 
     # 시대 묶음: 홈 '시대로 걷기' · 탐색 '시대' 탭 · 연대순 액자 (제작 연도가 확인된 회화만, 연도순)
@@ -855,16 +960,45 @@ def main():
 
     # 검색 인덱스 (v2): 예전 search.json(8.2MB)을 ① 명화 ② 사진 두 파일로 나누고, 반복되는 작가·미술관·썸네일 주소 앞부분은
     # 사전(번호)으로 바꿔 크기를 줄인다. 화면은 명화 인덱스부터 받아 바로 검색하고, 사진 인덱스는 필요할 때만 받는다.
-    write_search_index(OUT / "search", playable, "paintings")
-    write_search_index(OUT / "search", photos, "photos")
+    kw_index = {c["id"]: i for i, c in enumerate(vocab)}
+    # 조각(part): 한 파일 14,000행까지 (파일당 수 MB 이하 — 화면은 필요한 조각만 차례로 받는다).
+    # 'paintings'·'photos' 첫 조각 이름은 예전 화면 호환을 위해 그대로 둔다.
+    search_parts = []
 
+    def write_parts(name, items, per=14000):
+        items = sorted(items, key=unified.quality)
+        for n in range(0, max(1, len(items)), per):
+            part = name if n == 0 else f"{name}-{n // per + 1}"
+            write_search_index(OUT / "search", items[n:n + per], part, kw_index)
+            search_parts.append(part)
+    classic = [w for w in playable if not w.get("object") and w.get("genre_code") == "painting"]
+    modern = [w for w in playable if not w.get("object") and w.get("genre_code") != "painting"]
+    write_parts("paintings", classic)
+    write_parts("modern", modern)
+    write_parts("objects", [w for w in playable if w.get("object")])
+    write_parts("photos", photos)
+    dump(OUT / "search" / "vocab.json", {"v": 1, "parts": search_parts, "genres": unified.GENRES,
+                                         "concepts": [{"id": c["id"], "ko": c["ko"], "en": c["en"], "n": len(by_kw.get(c["id"]) or [])} for c in vocab]})
+    # 날씨·명절 달력: 홈·액자가 오늘 날씨(Open-Meteo, 키 불필요)·날짜에 맞는 테마를 고른다
+    today = now.date().isoformat()
+    periods = [x for x in (cat_lib.load_json(ROOT / "config/holidays.json", {}) or {}).get("periods", []) if x["to"] >= today][:40]
+    live_theme_ids = {t["id"] for t in themes}
+    dump(OUT / "calendar.json", {"weather": [x for x in unified.WEATHER if x["theme"] in live_theme_ids],
+                                 "holidays": [x for x in periods if x["theme"] in live_theme_ids],
+                                 "open_meteo": "https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current=weather_code,is_day",
+                                 "default_place": {"name": "서울", "lat": 37.5665, "lon": 126.978}})
+
+    groups = [dict(g) for g in tcfg.get("groups", [])]
     facets = {"museums": museums, "themes": themes,
+              "theme_groups": [g for g in groups if any(t.get("group") == g["id"] for t in themes)],
+              "genres": [{"id": g, "name": n, "count": sum(1 for w in everything if w.get("genre_code") == g)} for g, n in unified.GENRES.items()],
+              "topics": sorted(topic_index, key=lambda x: -x["count"]),
               "collections": [
                   {"id": "special:masterpieces", "name": "큐레이션 명작", "count": len(masterpieces),
                    "thumb": (masterpieces[0]["thumb"] if masterpieces else ""), "cover": (masterpieces[0]["img"] if masterpieces else ""),
                    "museums": sorted(minor_ids)},
                   {"id": "special:objects", "name": "공예·유물", "count": len(objects),
-                   "thumb": (objects[0]["thumb"] if objects else ""), "cover": (objects[0]["img"] if objects else "")},
+                   "thumb": unified.sharp_thumb(obj_cover) if obj_cover else "", "cover": (obj_cover["img"] if obj_cover else "")},
               ],
               "artists": [{k: a[k] for k in ("id", "name", "name_en", "count", "thumb", "avatar", "life")} for a in artists]}
     dump(OUT / "facets.json", facets)
@@ -882,6 +1016,9 @@ def main():
         "with_videos": sum(1 for w in playable if w.get("videos")),
         "images_on_r2": sum(1 for w in playable if w.get("r2")),
         "museums": len(museums), "artists": len(artists), "themes": len(themes),
+        "by_genre": dict(Counter(w.get("genre_code") for w in everything)),
+        "museums_50plus": sum(1 for m in museums if m["count"] >= 50),
+        "topics": len(topic_index),
         "by_source": dict(src_count),
         "by_rights": dict(Counter(w["rights"] for w in playable)),
         "highlights": len(highlights),
@@ -921,7 +1058,7 @@ def main():
     print("출처:", dict(src_count))
 
 
-def write_search_index(folder: Path, items: list[dict], name: str):
+def write_search_index(folder: Path, items: list[dict], name: str, kw_index: dict | None = None):
     """검색 인덱스 한 조각. rows: [id, 제목, 원제, 작가번호, 미술관번호, 썸네일 앞부분번호, 썸네일 나머지]
     썸네일 나머지에서 마지막 조각이 바로 앞 조각을 다시 담고 있으면 그 부분을 '*' 로 줄인다
     (위키미디어: …/File.jpg/500px-File.jpg → …/File.jpg/500px-*). 화면(core.js)이 같은 규칙으로 되돌린다."""
@@ -946,8 +1083,14 @@ def write_search_index(folder: Path, items: list[dict], name: str):
             rest = "/".join(segs)
         pi = prefixes.setdefault(pre, len(prefixes))
         title_en = w.get("title_en") or ""
-        rows.append([w["id"], w["title"] or "", title_en if title_en != w["title"] else "", ai, mi, pi, rest])
-    dump(folder / f"{name}.json", {"v": 2, "cols": ["id", "title", "title_en", "artist", "museum", "thumb_prefix", "thumb_rest"],
+        # v2 뒤에 붙인 열 (예전 화면은 앞 7열만 읽는다): 주제어 번호들, 장르, 큰 이미지(썸네일 주소와의 차이), 가로/세로 비, 연도
+        kw = " ".join(str(kw_index[c]) for c in (w.get("kw") or []) if kw_index and c in kw_index)
+        ratio = round(w["w"] / w["h"], 2) if w.get("w") and w.get("h") else ""
+        rows.append([w["id"], w["title"] or "", title_en if title_en != w["title"] else "", ai, mi, pi, rest,
+                     kw, unified.GENRE_CODE.get(w.get("genre_code") or "painting", 0), unified.diff_url(th, w.get("img") or ""), ratio,
+                     str(w.get("year") or "")[:12]])
+    dump(folder / f"{name}.json", {"v": 2, "cols": ["id", "title", "title_en", "artist", "museum", "thumb_prefix", "thumb_rest",
+                                                    "kw", "genre", "img_diff", "ratio", "year"],
                                    "artists": [list(k) for k in artists], "museums": list(museums), "prefixes": list(prefixes),
                                    "rows": rows})
 
@@ -1171,6 +1314,7 @@ def load_photos() -> list[dict]:
                 "img": wm_size(r["img"], 1920), "thumb": wm_size(r.get("thumb") or r["img"], 500), "w": r.get("w"), "h": r.get("h"),
                 "desc_en": clean(r.get("desc_en")), "themes": r.get("themes") or [], "tags": "", "korean": False,
                 "grade": grade, "orig_w": ow, "orig_h": oh, "q": photo_rank(grade, ow, oh),
+                "topics": r.get("topics") or [], "topic_q": r.get("topic_q") or "",
             })
     return out
 
@@ -1195,7 +1339,8 @@ def detail(w: dict, audio_map: dict) -> dict:
         return photo_detail(w)
     d = {k: w.get(k) for k in ("id", "title", "title_en", "artist", "artist_en", "artist_id", "year", "medium", "dims",
                                "museum_id", "museum_name", "source", "rights", "source_url", "img", "thumb", "themes",
-                               "palette", "video", "desc_en", "story_src", "videos", "holding", "find_links", "title_hanja")}
+                               "palette", "video", "desc_en", "story_src", "videos", "holding", "find_links", "title_hanja",
+                               "image_page", "genre_code", "license", "credit", "license_url")}
     d = {k: v for k, v in d.items() if v not in (None, "", [])}
     body, sources = [], []
     if w.get("story"):
