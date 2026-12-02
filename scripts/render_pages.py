@@ -6,13 +6,15 @@
 from __future__ import annotations
 
 import json
+import re
 from html import escape as h
 
-RIGHTS = {"cc0": "CC0 퍼블릭 도메인", "pd": "퍼블릭 도메인", "open": "공개 라이선스", "curated": "각 미술관 공개 이미지",
+RIGHTS = {"cc0": "CC0 퍼블릭 도메인", "pd": "퍼블릭 도메인", "open": "공개 라이선스", "kogl": "공공누리", "curated": "각 미술관 공개 이미지",
           "unverified": "외부 디지털 갤러리"}
 SOURCES = {"met": "메트로폴리탄 미술관 오픈액세스", "cma": "클리블랜드 미술관 오픈액세스", "aic": "시카고 미술관 오픈액세스",
            "eco": "ECO 디지털 갤러리", "curated": "렛츠아트 큐레이션",
-           "nga": "워싱턴 내셔널 갤러리 오픈데이터", "wd": "위키미디어 공용 · 위키데이터"}
+           "nga": "워싱턴 내셔널 갤러리 오픈데이터", "wd": "위키미디어 공용 · 위키데이터",
+           "si": "스미소니언 오픈액세스 (CC0)", "eu": "유로피아나", "emu": "e뮤지엄 (국립중앙박물관 운영)"}
 
 
 def visit_block(d: dict) -> str:
@@ -92,11 +94,15 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
         if d.get("license_url"):
             lic = f'<a href="{h(d["license_url"])}" target="_blank" rel="noopener">{lic}</a>'
         src = [f"사진: {h(artist)}", lic, h(d.get("source_label", ""))]
+        if d.get("credit_links"):  # Unsplash: Photo by <사진가> on <Unsplash> (둘 다 링크)
+            a1, a2 = d["credit_links"][0], d["credit_links"][-1]
+            src[0] = (f'Photo by <a href="{h(a1["u"])}" target="_blank" rel="noopener">{h(a1["t"])}</a> '
+                      f'on <a href="{h(a2["u"])}" target="_blank" rel="noopener">Unsplash</a>')
     else:
         src = [f"출처: {h(SOURCES.get(d.get('source', ''), d.get('source', '')))}", h(RIGHTS.get(d.get("rights", ""), d.get("rights", "")))]
-        if d.get("rights") == "open" and d.get("license"):
-            # CC BY/BY-SA 사진 파일: 라이선스·촬영자(제공처) 표시 의무
-            lic = h(d["license"])
+        if d.get("rights") in ("open", "kogl") and d.get("license"):
+            # CC BY/BY-SA 사진 파일·공공누리: 라이선스·제공처 표시 의무
+            lic = h(re.sub(r"^KOGL Type (\d)$", r"공공누리 제\1유형", d["license"]))
             if d.get("license_url"):
                 lic = f'<a href="{h(d["license_url"])}" target="_blank" rel="noopener">{lic}</a>'
             src[1] = f"이미지 {lic}" + (f" · {h(d['credit'])}" if d.get("credit") else "")
