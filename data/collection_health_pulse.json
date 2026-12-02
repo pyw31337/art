@@ -1,24 +1,24 @@
 {
   "version": "4.0.0",
-  "last_monitored_at": "2026-12-02T07:26:08+00:00",
+  "last_monitored_at": "2026-12-02T07:40:08+00:00",
   "collector_sources_attempted": 3,
   "collector_sources_succeeded": 3,
   "pipeline_health_score": 100.0,
   "last_run_new_works": 200,
-  "total_artworks_indexed": 46094,
+  "total_artworks_indexed": 54007,
   "by_source": {
     "eco": 7865,
     "curated": 34,
     "cma": 4182,
     "aic": 1728,
-    "met": 2575,
+    "met": 10488,
     "wd": 24288,
     "nga": 5422
   },
   "by_rights": {
     "unverified": 7865,
     "curated": 34,
-    "cc0": 12179,
+    "cc0": 20092,
     "pd": 25636,
     "open": 380
   }
