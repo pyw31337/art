@@ -960,8 +960,13 @@
   /** CC BY·BY-SA 이미지의 표시 의무(라이선스 + 저작자) → { text, url } · CC0/퍼블릭 도메인은 null */
   function ccCredit(d) {
     if (!d) return null;
-    const lic = String(d.license || (d.kind === "photo" ? d.rights : "") || "");
-    if (!/^CC BY/i.test(lic)) return null;
+    if (Array.isArray(d.credit_links) && d.credit_links.length) { // Unsplash: Photo by <사진가> on Unsplash
+      const a1 = d.credit_links[0];
+      return { text: `Photo by ${a1.t} on Unsplash`, url: "", lic: "", links: d.credit_links };
+    }
+    let lic = String(d.license || (d.kind === "photo" ? d.rights : "") || "");
+    lic = lic.replace(/^KOGL Type (\d)$/i, "공공누리 제$1유형");
+    if (!/^(CC BY|공공누리)/i.test(lic)) return null;
     let text = d.kind === "photo" && d.credit ? String(d.credit) : `이미지 ${lic}${d.credit ? " · " + d.credit : ""}`;
     if (!text.includes(lic)) text += " · " + lic;
     return { text, url: d.license_url || "", lic };

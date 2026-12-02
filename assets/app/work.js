@@ -63,7 +63,8 @@ function relayout() {
     const p = document.createElement("p");
     p.className = "w-cc";
     const txt = esc(cc.text);
-    p.innerHTML = cc.url ? txt.replace(esc(cc.lic), `<a href="${esc(cc.url)}" target="_blank" rel="noopener license">${esc(cc.lic)}</a>`) : txt;
+    if (cc.links) { const [a1, a2] = [cc.links[0], cc.links[cc.links.length - 1]]; p.innerHTML = `Photo by <a href="${esc(a1.u)}" target="_blank" rel="noopener">${esc(a1.t)}</a> on <a href="${esc(a2.u)}" target="_blank" rel="noopener">Unsplash</a>`; }
+    else p.innerHTML = cc.url && cc.lic ? txt.replace(esc(cc.lic), `<a href="${esc(cc.url)}" target="_blank" rel="noopener license">${esc(cc.lic)}</a>`) : txt;
     p.addEventListener("click", (e) => e.stopPropagation());
     st.appendChild(p); // 그림 칸 아래쪽에 겹쳐 (두 칸 높이는 그대로)
   })();
