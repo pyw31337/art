@@ -42,6 +42,7 @@
     store.set("lastList", ref);
     order = list.items.map((_, i) => i);
     if (S.shuffle) shuffle(order);
+    else if (S.docent && !startId) prioritizeDocent();
     pos = 0;
     if (startId) {
       const idx = list.items.findIndex((x) => x.i === startId);
@@ -62,6 +63,11 @@
       a.sort((x, y) => q(x) - q(y));
     }
     return a;
+  }
+  // 도슨트 모드: 한국어 해설이 있는 작품(s=1)을 앞으로 (순서는 그대로 유지한 채)
+  function prioritizeDocent() {
+    if (!list || !list.items.some((x) => x.s)) return;
+    order.sort((x, y) => (list.items[y].s ? 1 : 0) - (list.items[x].s ? 1 : 0));
   }
   const cur = () => list.items[order[pos]];
 
@@ -187,14 +193,33 @@
   }
 
   // ------------------------------------------------------------ 도슨트
+  // 이번 감상에서 이미 들려준 작가 소개 (같은 작가 작품이 이어지면 같은 문단을 반복하지 않는다)
+  const heardArtists = new Set();
+  /** 이 작품에서 실제로 읽을 문장. g: meta(기본 정보)·artist(작가 소개)·en(영문 원문) — 빌드가 붙인 묶음 표시 */
+  function docentLines(d) {
+    const all = (d && d.docent) || [];
+    if (!all.length) return { lines: [], audio: null };
+    // 제목·연도·소장처 3줄뿐인 작품은 도슨트를 건너뛰고 자막 없이 감상 (리포트: 템플릿 해설 3,209점)
+    if (all.every((l) => l.g === "meta")) return { lines: [], audio: null };
+    const key = d.artist_id || d.artist || "";
+    const hasArtist = all.some((l) => l.g === "artist");
+    if (hasArtist && key && heardArtists.has(key) && !d.audio) {
+      const rest = all.filter((l) => l.g !== "artist");
+      if (rest.every((l) => l.g === "meta")) return { lines: [], audio: null };
+      return { lines: rest, audio: null };
+    }
+    if (hasArtist && key) heardArtists.add(key);
+    return { lines: all, audio: d.audio || null };
+  }
   function startDocent() {
     syncDbar();
-    if (!detail || !detail.docent || !detail.docent.length) { schedule(S.interval * 1000); return; }
+    const { lines, audio } = docentLines(detail);
+    if (!lines.length) { schedule(S.interval * 1000); syncDbar(true); return; }
     clearTimeout(timer);
     docent.stop();
-    docent.load(detail.docent, detail.audio || null);
+    docent.load(lines, audio);
     dbar.refresh();
-    setTimeout(() => { if (S.docent && playing && detail) docent.play(detail.docent, detail.audio || null); }, 1200);
+    setTimeout(() => { if (S.docent && playing && detail) docent.play(lines, audio); }, 1200);
   }
   function onDocentLine(i, line) {
     const cap = $("#lCaption");
@@ -239,8 +264,8 @@
 
   // ------------------------------------------------------------ UI 상태 반영
   const MODES = { fit: ["fit", "전체보기"], cinematic: ["cinema", "시네마틱"], fill: ["expand", "꽉 채우기"] };
-  function syncDbar() {
-    const on = S.docent && detail && (detail.docent || []).length;
+  function syncDbar(skip) {
+    const on = !skip && S.docent && detail && (detail.docent || []).some((l) => l.g !== "meta");
     document.getElementById("frameDbar").hidden = !on;
     body.classList.toggle("docent-on", !!on);
   }
@@ -303,13 +328,23 @@
     currentWork = item;
     const d = detail || {};
     const sections = (d.body || []).map((b) => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join("");
+    // 작가 소개는 같은 작가 작품마다 같은 글 → 작품 해설과 구분해서 맨 아래에
+    const note = d.artist_note && d.artist_note.p
+      ? `<div class="artist-note"><h4>작가에 대하여 · ${esc(item.a)}</h4><p>${esc(d.artist_note.p)}</p><p class="faint small">같은 작가의 다른 작품에도 함께 나오는 작가 소개입니다.</p></div>` : "";
+    const script = (d.docent || []).filter((l) => l.g !== "meta" || (d.docent || []).some((x) => x.g !== "meta"));
+    const transcript = script.length && script.some((l) => l.g !== "meta")
+      ? `<details class="transcript"><summary>도슨트 대본 전체 보기</summary><ol>${script.map((l) => `<li${l.l === "en" ? ' lang="en"' : ""}>${esc(l.t)}</li>`).join("")}</ol></details>` : "";
+    const rightsNote = d.rights === "unverified" ? '<p class="rights-note small">ⓘ 이용조건을 확인하고 있는 외부 디지털 갤러리 자료입니다.</p>' : "";
     const meta = [d.year || item.y, d.medium, d.dims, d.museum_name].filter(Boolean).map(esc).join(" · ");
     $("#infoBody").innerHTML = `
       <h3>${esc(item.t)}</h3>
       ${d.title_en ? `<p class="faint">${esc(d.title_en)}</p>` : ""}
       <p class="muted" style="margin-top:6px">${esc(item.a)}</p>
       <p class="faint small" style="margin-top:6px">${meta}</p>
-      ${sections || (d.desc_en ? `<h4>MUSEUM NOTE</h4><p lang="en">${esc(d.desc_en)}</p>` : '<p class="faint" style="margin-top:20px">아직 한국어 해설이 없는 작품입니다.</p>')}
+      ${rightsNote}
+      ${sections || (d.desc_en ? `<h4>MUSEUM NOTE</h4><p lang="en">${esc(d.desc_en)}</p>` : '<p class="faint" style="margin-top:20px">아직 이 작품만의 해설이 없습니다.</p>')}
+      ${transcript}
+      ${note}
       <p style="margin-top:24px"><a class="btn btn-ghost btn-sm" href="${LA.workUrl(item.i, listRef)}">작품 상세 보기 ${icon("arrow")}</a></p>`;
   }
 
@@ -323,17 +358,22 @@
     const photoThemes = f.themes.filter((t) => t.group === "photo");
     const mine = P.playlists.map((pl) => card("my:" + pl.id, pl.name, `${pl.sources.length}개 테마`, "")).join("")
       + (P.favorites.length ? card("special:favorites", "즐겨찾기", `${P.favorites.length}점`, P.favorites[0].th) : "");
+    const colls = f.collections || [];
+    const mp = colls.find((c) => c.id === "special:masterpieces"), obj = colls.find((c) => c.id === "special:objects");
+    const majors = f.museums.filter((m) => !m.minor && m.count >= 50);
     $("#listBody").innerHTML = `
       <div class="pick-group"><h4>내 재생목록 <a href="settings.html" style="float:right;font-weight:600;color:var(--accent-hover)">만들기·편집 →</a></h4>
         ${mine ? `<div class="pick-grid">${mine}</div>` : `<p class="faint small">‘내 액자’에서 원하는 테마를 골라 나만의 재생목록을 만들 수 있어요.</p>`}</div>
-      ${photoThemes.length ? `<div class="pick-group"><h4>사진 갤러리</h4><div class="pick-grid">${photoThemes.map((t) => card("theme:" + t.id, t.name, LA.fmt(t.count) + "장", t.thumb)).join("")}</div></div>` : ""}
       <div class="pick-group"><h4>추천</h4><div class="pick-grid">
-        ${card("special:highlights", "오늘의 명작", "한국어 해설 중심", (hl.items[1] || {}).th)}
+        ${card("special:highlights", "오늘의 명작", "이용조건 확인 작품 우선", (hl.items[1] || {}).th)}
         ${card("special:mix", "전체 셔플", "무작위 800점", (mix.items[0] || {}).th)}
+        ${mp && mp.count ? card(mp.id, mp.name, LA.fmt(mp.count) + "점", mp.thumb) : ""}
       </div></div>
       <div class="pick-group"><h4>주제</h4><div class="pick-grid">${themes.map((t) => card("theme:" + t.id, t.name, LA.fmt(t.count) + "점", t.thumb)).join("")}</div></div>
-      <div class="pick-group"><h4>미술관</h4><div class="pick-grid">${f.museums.map((m) => card("museum:" + m.id, m.name, LA.fmt(m.count) + "점", m.thumb)).join("")}</div></div>
-      <div class="pick-group"><h4>작가</h4><div class="pick-grid">${f.artists.slice(0, 24).map((a) => card("artist:" + a.id, a.name, LA.fmt(a.count) + "점", a.thumb)).join("")}</div></div>`;
+      <div class="pick-group"><h4>미술관</h4><div class="pick-grid">${majors.map((m) => card("museum:" + m.id, m.name, LA.fmt(m.count) + "점", m.thumb)).join("")}</div></div>
+      <div class="pick-group"><h4>작가</h4><div class="pick-grid">${f.artists.slice(0, 24).map((a) => card("artist:" + a.id, a.name, LA.fmt(a.count) + "점", a.thumb)).join("")}</div></div>
+      ${photoThemes.length ? `<div class="pick-group"><h4>풍경 사진 액자</h4><div class="pick-grid">${photoThemes.map((t) => card("theme:" + t.id, t.name, LA.fmt(t.count) + "장", t.thumb)).join("")}</div></div>` : ""}
+      ${obj && obj.count ? `<div class="pick-group"><h4>기타 컬렉션</h4><div class="pick-grid">${card(obj.id, obj.name, LA.fmt(obj.count) + "점", obj.thumb)}</div></div>` : ""}`;
     $("#listBody").querySelectorAll(".pick").forEach((b) => b.addEventListener("click", async () => {
       closeSheets();
       await loadList(b.dataset.ref);

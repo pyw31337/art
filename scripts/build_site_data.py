@@ -146,6 +146,12 @@ def aic_size(url: str, width: int) -> str:
     return url
 
 
+def safe_link(url: str | None) -> str:
+    """https 이고 기본 포트인 주소만 '원문 보기'로 연결한다."""
+    url = (url or "").strip()
+    return url if re.match(r"^https://[^/:]+(/|$)", url) else ""
+
+
 def is_unknown(name: str) -> bool:
     return (name or "").strip().lower() in UNKNOWN
 
@@ -253,6 +259,48 @@ def classify(w: dict, extra_text: str) -> list[str]:
 
 # ------------------------------------------------------------------ 미술관
 MUSEUM_ALIAS = {"chicago": "aic", "artic": "aic", "cleveland": "cma"}
+
+# ------------------------------------------------------------------ 이용조건 단계 (기본 추천·셔플은 확인된 작품부터)
+# 0: 미술관이 CC0·퍼블릭 도메인으로 공개 (메트·클리블랜드·시카고)
+# 1: 렛츠아트 큐레이션 (R2 원본, 각 미술관 공개 이미지)
+# 2: 이용조건 확인 중 (ECO 디지털 갤러리) → 데이터는 그대로 두고, 기본 노출 순서만 뒤로 보낸다
+RIGHTS_TIER = {"cc0": 0, "pd": 0, "curated": 1}
+
+
+def rights_tier(w: dict) -> int:
+    return RIGHTS_TIER.get(w.get("rights") or "", 2)
+
+
+# 작품이 이보다 적은 소장처는 '미술관' 목록 맨 위에 따로 세우지 않고 '큐레이션 명작' 한 묶음으로 보여준다
+MINOR_MUSEUM_MAX = 49
+
+# ------------------------------------------------------------------ 액자 적합도: 공예·유물 분리
+# 액자 화면에는 회화·드로잉·판화가 어울린다. 검·유리병·필사본 낱장 같은 입체·유물은 '공예·유물' 컬렉션으로 따로 둔다.
+OBJECT_DEPTS = re.compile(r"medieval art|applied arts|greek and roman|arts of greece|textiles?|decorative art|arms and armor|"
+                          r"musical instruments|egyptian|ancient near eastern|costume|islamic art|arts of the americas|"
+                          r"african art|oceania|sculpture and decorative", re.I)
+OBJECT_CLASS = re.compile(r"furniture|musical instrument|vessel|ceramics?|glass|metalwork|arms|armor|textile|jewelry|coin|"
+                          r"sculpture|vase|manuscript", re.I)
+OBJECT_MEDIUM = re.compile(r"\b(glass|ceramic|porcelain|stoneware|earthenware|faience|terracotta|bronze|steel|iron|silver|gilt|"
+                           r"enamel|(?<!on )ivory(?! (?:wove|laid|paper|card))|jade|marble|alabaster|limestone|wool|linen|cotton|lacquer|parchment|vellum|bone|shell)\b", re.I)
+PAINT_DEPTS = re.compile(r"painting|prints|drawings|photograph|modern and contemporary", re.I)
+PAINT_MEDIUM = re.compile(r"\b(oil|tempera|watercolou?r|gouache|pastel|acrylic|fresco|canvas|panel|ink|chalk|graphite|"
+                          r"charcoal|crayon|woodblock|etching|lithograph|engraving|drawing)\b", re.I)
+
+
+def is_object(dept: str, cls: str, medium: str) -> bool:
+    """회화가 아닌 입체·유물로 보이는지 (부서·분류·재료 표기 기준 추정)."""
+    dept, cls, medium = dept or "", cls or "", medium or ""
+    if PAINT_DEPTS.search(dept) and not (OBJECT_CLASS.search(cls) and "paint" not in cls.lower()):
+        return False  # 회화·판화·드로잉 부서 (상아·에나멜에 그린 세밀 초상화도 회화)
+    painted = bool(PAINT_MEDIUM.search(medium)) or "paint" in cls.lower() or "drawing" in cls.lower() or "print" in cls.lower()
+    if re.search(r"parchment|vellum", medium, re.I):
+        return True  # 필사본 낱장은 그림이 있어도 액자 기본 재생에서는 뺀다
+    if OBJECT_CLASS.search(cls) and "paint" not in cls.lower():
+        return True
+    if OBJECT_DEPTS.search(dept) and not painted:
+        return True
+    return bool(OBJECT_MEDIUM.search(medium)) and not painted
 EXTRA_MUSEUMS = {
     "aic": {"name_kr": "시카고 미술관", "name_en": "Art Institute of Chicago", "city": "미국 시카고",
             "description": "쇠라의 〈그랑드 자트 섬의 일요일 오후〉, 호퍼의 〈밤을 지새우는 사람들〉을 소장한 미국 대표 미술관. 퍼블릭 도메인 작품을 IIIF 고해상도로 공개합니다."},
@@ -307,7 +355,8 @@ def main():
                 "artist_en": strip_paren(a.get("artist_name_en")), "year": a.get("year"),
                 "medium": clean(a.get("medium")), "dims": clean(a.get("dimensions")),
                 "museum_id": None, "source": "eco", "rights": "unverified",
-                "source_url": a.get("external_source") or "",
+                # ECO 원문 주소는 http + 8020 포트라 브라우저 보안 경고가 뜨고 끊기기 쉽다 → 링크하지 않고 공식 검색 링크로 안내
+                "source_url": safe_link(a.get("external_source")),
                 "img": a.get("image_url") or a.get("mobile_image_url"), "thumb": a.get("thumbnail_url") or a.get("image_url"),
                 "artist_story": clean(a.get("behind_story")), "artist_bio": desc if desc else hist,
                 "desc": "", "desc_en": "", "tags": " ".join(a.get("aesthetic_elements") or []),
@@ -381,6 +430,7 @@ def main():
             "fun_en": clean(a.get("fun_fact_en")),
             "tags": " ".join(filter(None, [a.get("department"), a.get("classification"), a.get("style"), a.get("culture")])),
             "korean": "korea" in (a.get("culture") or "").lower(),
+            "object": is_object(a.get("department"), a.get("classification"), a.get("medium")),
         }
 
     # ---------- 4) 작가 키, 연도, 주제, 스토리
@@ -392,6 +442,7 @@ def main():
         am = [t.lower() for t in v.get("artist_match", [])]
         spec_rx.append((tm, am, clean(v.get("behind_story")), clean(v.get("source"))))
 
+    story_uses: Counter = Counter()
     for w in works.values():
         w["year_n"] = year_num(w.get("year"))
         name_key = w["artist_en"] or w["artist"]
@@ -405,6 +456,7 @@ def main():
         for tm, am, story, src in spec_rx:
             if any(t in hay_t for t in tm) and any(x in hay_a for x in am):
                 w["story"], w["story_src"] = story, src
+                story_uses[story] += 1
                 break
         reg = docent_reg.get(w["id"])
         if reg:
@@ -451,6 +503,10 @@ def main():
             w["artist_wiki_en"] = wa["en"]
 
     playable = [w for w in works.values() if w.get("img")]
+    # 제목 키워드로 붙인 이야기가 여러 작품에 같이 붙으면 (예: 모네 '수련' 연작) '작품 이야기'가 아니라 '연작 이야기'로 표시
+    for w in works.values():
+        if w.get("story") and story_uses[w["story"]] > 1:
+            w["story_shared"] = True
 
     # ---------- 5) 미술관 facet (실제 소장 기록만)
     mus_meta = {m["id"]: m for m in museums_cat}
@@ -473,6 +529,9 @@ def main():
         for w in items:
             w["museum_name"] = label
     museums.sort(key=lambda m: -m["count"])
+    for m in museums:
+        if m["count"] <= MINOR_MUSEUM_MAX:
+            m["minor"] = 1  # 작품이 적은 소장처: 화면에서는 '큐레이션 명작' 묶음 안에서 보여준다
     # 미술관 카드·히어로는 '건물 사진'으로 (작품 사진이면 미술관 페이지인지 알기 어렵다)
     # 1순위 우리 서버(R2)에 만든 WebP, 2순위 위키미디어 표준 썸네일 (config/museums_visit.json 의 photo)
     visit_cfg = cat_lib.load_json(ROOT / "config/museums_visit.json", {}) or {}
@@ -547,6 +606,8 @@ def main():
     # ---------- 7) 주제 facet
     by_theme = defaultdict(list)
     for w in playable:
+        if w.get("object"):
+            continue  # 공예·유물은 주제 액자에서 빼고 '공예·유물' 컬렉션으로 (액자 적합도)
         for t in w["themes"]:
             by_theme[t].append(w)
     themes = []
@@ -624,6 +685,10 @@ def main():
             e["h"] = w["title_hanja"]  # 한자 원제 (e뮤지엄 소장처 매칭·검색용)
         if w.get("kind") == "photo":
             e["q"] = w["q"]  # 재생 순서 단계 (액자 셔플도 단계 안에서만 섞는다)
+        elif rights_tier(w) == 2:
+            e["u"] = 1  # 이용조건 확인 중 (화면에서 표시·기본 노출 순서 뒤로)
+        if w.get("object"):
+            e["o"] = 1  # 공예·유물 (액자 기본 재생에서 뒤로)
         return e
 
     def write_list(kind, lid, items, title, extra=None):
@@ -635,8 +700,9 @@ def main():
         dump(p / f"{lid}.json", data)
 
     def sort_key(w):
-        # 추천순: 작품 해설 > 한국어 제목 > 작가 이야기(한국어 도슨트 가능) > 연도
-        return (w.get("story") is None and w.get("review") is None, not w.get("desc"),
+        # 추천순: 회화 먼저(공예·유물은 뒤) > 이용조건 확인된 작품 > 작품 해설 > 한국어 제목 > 작가 이야기 > 연도
+        return (bool(w.get("object")), rights_tier(w) == 2,
+                w.get("story") is None and w.get("review") is None, not w.get("desc"),
                 not re.search(r"[가-힣]", w.get("title") or ""), not w.get("artist_story"), w.get("year_n") or 9999)
 
     for m in museums:
@@ -649,14 +715,37 @@ def main():
         write_list("artist", a["id"], sorted(by_artist[a["id"]], key=lambda w: w.get("year_n") or 9999), a["name"], {"meta": a})
 
     # 하이라이트: 한국어 해설/스토리가 있는 작품 위주 (홈 히어로 & 기본 액자 재생목록)
-    rich = [w for w in playable if w.get("story") or w.get("review") or (w["source"] == "curated" and w.get("desc")) or w.get("wiki_ko")]
-    rest = [w for w in playable if w not in rich and (w.get("desc") or w.get("artist_story"))]
+    # 순서: ① 이용조건이 확인된 작품(CC0·퍼블릭 도메인·큐레이션) 중 해설 있는 작품 → ② 확인된 회화 중 미술관 영문 해설·위키백과가
+    #       있는 작품으로 300점까지 채움 → ③ 이용조건 확인 중(ECO) 작품은 맨 뒤 (지우지 않고 순서만 뒤로, 목록에 u=1 표시)
+    paintings = [w for w in playable if not w.get("object")]
+    rich = [w for w in paintings if w.get("story") or w.get("review") or (w["source"] == "curated" and w.get("desc")) or w.get("wiki_ko")]
+    rich_ok = sorted([w for w in rich if rights_tier(w) < 2], key=lambda w: (rights_tier(w), w.get("story") is None and w.get("review") is None))
+    rich_ids = {w["id"] for w in rich}
+    fill = [w for w in paintings if rights_tier(w) == 0 and w["id"] not in rich_ids
+            and (w.get("wiki_en") or w.get("desc_en")) and re.search(r"[가-힣]", w.get("title") or "")]
+    seen_fill = {w["id"] for w in fill}
+    fill += [w for w in paintings if rights_tier(w) == 0 and w["id"] not in rich_ids and w["id"] not in seen_fill and (w.get("wiki_en") or w.get("desc_en"))]
+    fill = fill[: max(0, 300 - len(rich_ok))]
+    rnd.shuffle(fill)
+    rich_unv = [w for w in rich if rights_tier(w) == 2]
+    rest = [w for w in paintings if w["id"] not in rich_ids and rights_tier(w) == 2 and (w.get("desc") or w.get("artist_story"))]
     rnd.shuffle(rest)
-    highlights = rich + rest[: max(0, 120 - len(rich))]
+    highlights = rich_ok + fill + rich_unv + rest[: max(0, 120 - len(rich_ok) - len(fill) - len(rich_unv))]
     write_list("special", "highlights", highlights, "오늘의 명작")
-    mix = playable[:]
-    rnd.shuffle(mix)
-    write_list("special", "mix", mix[:800], "전체 셔플")
+    # 전체 셔플도 이용조건이 확인된 회화로 (모자라면 나머지로 채움)
+    mix_ok = [w for w in paintings if rights_tier(w) < 2]
+    rnd.shuffle(mix_ok)
+    mix_rest = [w for w in paintings if rights_tier(w) == 2]
+    rnd.shuffle(mix_rest)
+    write_list("special", "mix", (mix_ok + mix_rest)[:800], "전체 셔플")
+    # 큐레이션 명작: 작품이 적은 소장처(루브르·프라도·MoMA 등)와 렛츠아트 큐레이션을 한 묶음으로
+    minor_ids = {m["id"] for m in museums if m.get("minor")}
+    masterpieces = sorted([w for w in playable if w.get("museum_id") in minor_ids or w["source"] == "curated"], key=sort_key)
+    write_list("special", "masterpieces", masterpieces, "큐레이션 명작",
+               {"meta": {"desc": "루브르·프라도·MoMA 등 여러 미술관의 대표작을 한곳에 모았습니다.", "museums": sorted(minor_ids)}})
+    # 공예·유물: 액자 기본 재생에서 뺀 입체·유물·필사본 (미술관 컬렉션에서는 그대로 볼 수 있음)
+    objects = sorted([w for w in playable if w.get("object")], key=sort_key)
+    write_list("special", "objects", objects, "공예·유물", {"meta": {"desc": "칼·유리·도자기·필사본 낱장처럼 액자보다 전시실이 어울리는 소장품"}})
 
     # 작품 상세 샤드 + 도슨트 스크립트
     shards = defaultdict(dict)
@@ -683,6 +772,13 @@ def main():
     dump(OUT / "search.json", {"cols": ["id", "title", "title_en", "artist", "artist_en", "thumb", "museum"], "rows": search_rows})
 
     facets = {"museums": museums, "themes": themes,
+              "collections": [
+                  {"id": "special:masterpieces", "name": "큐레이션 명작", "count": len(masterpieces),
+                   "thumb": (masterpieces[0]["thumb"] if masterpieces else ""), "cover": (masterpieces[0]["img"] if masterpieces else ""),
+                   "museums": sorted(minor_ids)},
+                  {"id": "special:objects", "name": "공예·유물", "count": len(objects),
+                   "thumb": (objects[0]["thumb"] if objects else ""), "cover": (objects[0]["img"] if objects else "")},
+              ],
               "artists": [{k: a[k] for k in ("id", "name", "name_en", "count", "thumb", "avatar", "life")} for a in artists]}
     dump(OUT / "facets.json", facets)
 
@@ -701,6 +797,10 @@ def main():
         "museums": len(museums), "artists": len(artists), "themes": len(themes),
         "by_source": dict(src_count),
         "by_rights": dict(Counter(w["rights"] for w in playable)),
+        "highlights": len(highlights),
+        "highlights_unverified": sum(1 for w in highlights if rights_tier(w) == 2),
+        "objects": len(objects),
+        "major_museums": sum(1 for m in museums if not m.get("minor")),
         "palettes": sum(1 for w in playable if w.get("palette")),
         "excluded_unverified": exclude_unverified,
         "last_collect": last_run,
@@ -981,7 +1081,7 @@ def detail(w: dict, audio_map: dict) -> dict:
     d = {k: v for k, v in d.items() if v not in (None, "", [])}
     body, sources = [], []
     if w.get("story"):
-        body.append({"h": "작품 이야기", "p": w["story"]})
+        body.append({"h": "연작 이야기 (같은 제목의 여러 작품 공통)" if w.get("story_shared") else "작품 이야기", "p": w["story"]})
     if w.get("wiki_ko"):
         body.append({"h": "위키백과", "p": w["wiki_ko"]["extract"]})
         sources.append({"t": "위키백과 (CC BY-SA 4.0)", "u": w["wiki_ko"]["url"]})
@@ -993,13 +1093,15 @@ def detail(w: dict, audio_map: dict) -> dict:
         body.append({"h": "시대 배경", "p": w["history"]})
     if w.get("curator"):
         body.append({"h": "큐레이터 노트", "p": w["curator"]})
+    # 작가 소개 문단은 같은 작가의 모든 작품이 함께 쓰는 글이다 → 작품 해설(body)에 섞지 않고 'artist_note' 로 따로 둔다
+    # (화면에서는 '작가에 대하여'로 구분해 보여주고, 작품 설명·검색 요약으로 쓰지 않는다)
     if w.get("artist_story"):
-        body.append({"h": "작가 이야기", "p": w["artist_story"]})
+        d["artist_note"] = {"h": "작가 이야기", "p": w["artist_story"]}
     elif w.get("artist_wiki_ko"):
-        body.append({"h": "작가 이야기", "p": " ".join(sentences(w["artist_wiki_ko"]["extract"], 700))})
+        d["artist_note"] = {"h": "작가 이야기", "p": " ".join(sentences(w["artist_wiki_ko"]["extract"], 700))}
         sources.append({"t": "위키백과 · 작가 (CC BY-SA 4.0)", "u": w["artist_wiki_ko"]["url"]})
     elif w.get("artist_bio"):
-        body.append({"h": "작가 소개", "p": w["artist_bio"]})
+        d["artist_note"] = {"h": "작가 소개", "p": w["artist_bio"]}
     if w.get("wiki_en") and not w.get("wiki_ko"):
         d["wiki_en"] = " ".join(sentences(w["wiki_en"]["extract"], 900))
         sources.append({"t": "Wikipedia (CC BY-SA 4.0)", "u": w["wiki_en"]["url"]})
@@ -1015,6 +1117,8 @@ def detail(w: dict, audio_map: dict) -> dict:
         d["spoken"] = 1
     d["caption"] = caption(w)
     d["rich"] = 1 if (w.get("story") or w.get("review") or w.get("wiki_ko") or w.get("desc")) else 0
+    if w.get("object"):
+        d["object"] = 1
     lh = docent_lib.lines_hash(lines)
     for rec in audio_map.get(w["id"], []):
         if rec.get("lines_hash") == lh:
@@ -1046,21 +1150,31 @@ def docent_script(w: dict) -> list[dict]:
 
     구성: 작품 소개 → 제작 연도·재료 → 소장처 → 작품 이야기 → (부족하면) 위키백과 작품 설명 → 해설 →
           (그래도 짧으면) 작가 이야기 → (한국어 자료가 없으면) 미술관·위키백과 영문 해설(영어 음성)"""
+    # 각 문장에 묶음 표시 g 를 붙인다 (음성 MP3 매칭용 해시는 l·t 만 보므로 기존 음성은 그대로 유효)
+    #   meta: 제목·연도·소장처 같은 기본 정보 / artist: 작가 소개 (같은 작가 작품마다 반복) / en: 영문 원문
+    #   액자는 기본 정보뿐인 작품은 도슨트를 건너뛰고, 같은 작가 소개는 한 번만 읽는다.
     out = []
     title = w["title"]
     artist = w["artist"] if not is_unknown(w["artist"]) else ""
     has_ko_title = bool(re.search(r"[가-힣]", title or ""))
-    t = f"〈{title}〉" if has_ko_title else title
-    out.append({"l": "ko", "t": f"{artist}의 {t}입니다." if artist else f"{t}입니다."})
+    if has_ko_title:
+        t = f"〈{title}〉"
+        out.append({"l": "ko", "t": f"{artist}의 {t}입니다." if artist else f"{t}입니다.", "g": "meta"})
+    elif title and re.search(r"[A-Za-z]", title):
+        # 영문 제목을 한국어 음성이 읽으면 어색하다 → 제목은 영어 음성으로, 작가 소개는 한국어로 나눠 읽는다
+        out.append({"l": "en", "t": title.rstrip(".") + ".", "g": "meta"})
+        out.append({"l": "ko", "t": f"{artist}의 작품입니다." if artist else "작가 미상의 작품입니다.", "g": "meta"})
+    else:
+        out.append({"l": "ko", "t": f"{artist}의 {title}입니다." if artist else f"{title}입니다.", "g": "meta"})
     y = w.get("year")
     mk = medium_ko(w.get("medium") or "")
     yy = f"{y}년" if isinstance(y, int) or (isinstance(y, str) and re.fullmatch(r"\d{3,4}", y.strip())) else (f"{y}에" if y else "")
     if yy and mk:
-        out.append({"l": "ko", "t": f"{yy.rstrip('에')}, {mk}로 완성한 작품입니다." if yy.endswith("년") else f"{yy} {mk}로 완성한 작품입니다."})
+        out.append({"l": "ko", "t": f"{yy.rstrip('에')}, {mk}로 완성한 작품입니다." if yy.endswith("년") else f"{yy} {mk}로 완성한 작품입니다.", "g": "meta"})
     elif yy:
-        out.append({"l": "ko", "t": f"{yy.rstrip('에')}에 제작되었습니다." if yy.endswith("년") else f"{yy} 제작되었습니다."})
+        out.append({"l": "ko", "t": f"{yy.rstrip('에')}에 제작되었습니다." if yy.endswith("년") else f"{yy} 제작되었습니다.", "g": "meta"})
     if w.get("museum_name"):
-        out.append({"l": "ko", "t": f"현재 {w['museum_name']}에 소장되어 있습니다."})
+        out.append({"l": "ko", "t": f"현재 {w['museum_name']}에 소장되어 있습니다.", "g": "meta"})
 
     body: list[str] = []
     budget = 900
@@ -1089,15 +1203,15 @@ def docent_script(w: dict) -> list[dict]:
         artist_text = w.get("artist_story") or (w.get("artist_wiki_ko") or {}).get("extract") or w.get("artist_bio")
         a = [tts_clean(x) for x in sentences(artist_text or "", 420)]
         if a:
-            out.append({"l": "ko", "t": "작가 이야기를 조금 더 들려드릴게요." if not body else "이 작품을 그린 작가는 어떤 사람이었을까요."})
-            out += [{"l": "ko", "t": x} for x in a if len(x) > 3]
+            out.append({"l": "ko", "t": "작가 이야기를 조금 더 들려드릴게요." if not body else "이 작품을 그린 작가는 어떤 사람이었을까요.", "g": "artist"})
+            out += [{"l": "ko", "t": x, "g": "artist"} for x in a if len(x) > 3]
             ko_chars += sum(len(x) for x in a)
     if ko_chars < 120:
         en = w.get("desc_en") or (w.get("wiki_en") or {}).get("extract") or (w.get("artist_wiki_en") or {}).get("extract")
         en_s = [tts_clean(x) for x in sentences(en or "", 480)]
         if en_s:
-            out.append({"l": "ko", "t": "미술관과 백과사전의 영문 해설을 원문 그대로 들려드릴게요."})
-            out += [{"l": "en", "t": x} for x in en_s if len(x) > 3]
+            out.append({"l": "ko", "t": "미술관과 백과사전의 영문 해설을 원문 그대로 들려드릴게요.", "g": "en"})
+            out += [{"l": "en", "t": x, "g": "en"} for x in en_s if len(x) > 3]
     return out
 
 

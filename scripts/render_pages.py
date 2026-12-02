@@ -75,7 +75,16 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
     if d.get("palette"):
         body += '<h2>작품의 색</h2><div class="palette">' + "".join(f'<i style="background:{h(c)}" title="{h(c)}"></i>' for c in d["palette"]) + "</div>"
     if not body:
-        body = '<p class="faint">아직 해설이 준비되지 않은 작품입니다. 도슨트가 기본 정보를 읽어 드립니다.</p>'
+        body = '<p class="faint">아직 이 작품만의 해설이 준비되지 않았습니다.</p>'
+    note = d.get("artist_note")
+    if note and note.get("p"):
+        # 작가 소개는 같은 작가의 모든 작품이 함께 쓰는 글 → 작품 해설과 구분해서 보여준다
+        link = (f' <a href="../collection.html?type=artist&amp;id={h(d["artist_id"])}">작가의 다른 작품 보기 →</a>' if d.get("artist_id") else "")
+        body += (f'<aside class="artist-note" aria-label="작가에 대하여"><h2>작가에 대하여 · {h(artist)}</h2>'
+                 f'<p>{h(note["p"])}</p><p class="faint small">이 글은 작가 소개로, 같은 작가의 다른 작품에도 함께 나옵니다.{link}</p></aside>')
+    if d.get("rights") == "unverified":
+        body = ('<p class="rights-note">ⓘ 이 이미지는 이용조건을 확인하고 있는 외부 디지털 갤러리 자료입니다. '
+                '확인이 끝날 때까지 추천·기본 재생 목록에서는 뒤쪽에 둡니다.</p>') + body
     by = h(artist)
     if d.get("artist_id"):
         by = f'<a href="../collection.html?type=artist&amp;id={h(d["artist_id"])}">{h(artist)}</a>'
