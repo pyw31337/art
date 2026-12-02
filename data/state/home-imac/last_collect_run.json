@@ -1,24 +1,24 @@
 {
   "node": "home-imac",
-  "started_at": "2026-12-01T05:58:39+00:00",
+  "started_at": "2026-12-01T15:19:56+00:00",
   "sources": {
     "aic": {
-      "status": "success",
-      "new": 100,
-      "seconds": 16.1
+      "status": "failed",
+      "new": 0,
+      "error": "GET 실패: https://api.artic.edu/api/v1/artworks/search?limit=100&page=11&fields=id%2Ctitle%2Cartist_title%2Cartist_display%2Cdate_display%2Cmedium_display%2Cdimensions%2Cimage_id%2Cis_public_domain%2Cdepartment_title%2Cartwork_type_title%2Cclassification_title%2Cstyle_title%2Cplace_of_origin%2Cthumbna"
     },
     "cma": {
       "status": "success",
       "new": 100,
-      "seconds": 85.3
+      "seconds": 24.4
     },
     "met": {
       "status": "success",
-      "new": 37,
-      "seconds": 630.6
+      "new": 0,
+      "seconds": 311.6
     }
   },
-  "finished_at": "2026-12-01T06:10:51+00:00",
-  "total_new": 237,
-  "catalog_total": 7418
+  "finished_at": "2026-12-01T15:25:43+00:00",
+  "total_new": 100,
+  "catalog_total": 8235
 }
