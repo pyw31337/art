@@ -98,9 +98,11 @@ def r2_allowance(cfg: dict) -> tuple[int | None, str]:
     for node in catalog.all_nodes_on_disk():
         for name in ("media.jsonl", "audio.jsonl"):
             for rec in catalog.read_jsonl(catalog.node_dir(node) / name):
-                if not rec.get("r2") or (rec.get("at") or "") <= since:
+                if (rec.get("at") or "") <= since:
                     continue
-                for sk, bk in (("sha256", "bytes"), ("thumb_sha256", "thumb_bytes")):
+                keys = (("sha256", "bytes"), ("thumb_sha256", "thumb_bytes")) if rec.get("r2") else \
+                       (("thumb_sha256", "thumb_bytes"),) if rec.get("thumb_r2") else ()
+                for sk, bk in keys:
                     if rec.get(sk) and rec[sk] not in seen:
                         seen.add(rec[sk])
                         added += int(rec.get(bk) or 0)
@@ -180,6 +182,10 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
     print(f"[materialize] R2: {why}")
     max_up = int(cfg.get("max_uploads_per_run", 400))
     prefix = cfg.get("key_prefix", "att/v1/blobs/")
+    cdn_sources = set(cfg.get("cdn_sources") or [])  # 원화는 미술관 CDN 으로 보여주는 기관 (R2 에는 썸네일만)
+
+    def on_cdn(wid):
+        return (cat[wid].get("museum_id") or wid.split("_")[0]) in cdn_sources
 
     ledger = catalog.node_dir(node) / "media.jsonl"
     vault_ledger = vault.root / "ledger" / node / "media.jsonl"
@@ -222,6 +228,11 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
         # 곧 지울 기기: R2 에 못 올리면 이 기기 외장하드에만 남게 되므로 처리하지 않는다 (집 아이맥이 맡는다)
         print("[materialize] 임시 노드인데 R2 에 올릴 여유가 없어 건너뜁니다 → 이 몫은 집 아이맥이 나중에 처리")
         return stats
+    if ephemeral and cdn_sources:
+        queue = [wid for wid in queue if not on_cdn(wid)]  # CDN 기관 작품은 원화 보관을 위해 집 아이맥이 맡는다
+    if cdn_sources:
+        n_cdn = sum(1 for wid in queue[:limit] if on_cdn(wid))
+        print(f"[materialize] 미술관 CDN 기관({', '.join(sorted(cdn_sources))}) {n_cdn}점은 원화를 R2 에 올리지 않고 썸네일만 (원화는 외장하드)")
     batch = queue[:limit]
     with ThreadPoolExecutor(4) as ex:
         futures = {wid: ex.submit(prepare, wid) for wid in batch}
@@ -235,9 +246,19 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
             sha, tsha = media.sha256(disp), media.sha256(thumb)
             vault.write(sha, disp)
             vault.write(tsha, thumb, "thumbs")
-            uploaded, ops = False, 0
-            need = len(disp) + len(thumb)
-            if allowance is not None and allowance > need and stats["uploaded"] < max_up:
+            uploaded, thumb_up, ops = False, False, 0
+            cdn = on_cdn(wid)
+            need = len(thumb) if cdn else len(disp) + len(thumb)
+            if cdn and allowance is not None and allowance > need and stats["uploaded"] < max_up:
+                try:
+                    ops += int(r2.put(f"{prefix}{tsha}.webp", thumb, "image/webp"))
+                    thumb_up = True
+                    allowance -= need
+                    stats["uploaded"] += 1
+                    stats["thumb_only"] = stats.get("thumb_only", 0) + 1
+                except Exception as e:  # noqa: BLE001
+                    print(f"  ! R2 썸네일 업로드 실패 {wid}: {e}", file=sys.stderr)
+            elif not cdn and allowance is not None and allowance > need and stats["uploaded"] < max_up:
                 try:
                     ops += int(r2.put(f"{prefix}{sha}.webp", disp, "image/webp"))
                     ops += int(r2.put(f"{prefix}{tsha}.webp", thumb, "image/webp"))
@@ -247,12 +268,15 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
                 except Exception as e:  # noqa: BLE001
                     print(f"  ! R2 업로드 실패 {wid}: {e}", file=sys.stderr)
             if not uploaded:
-                stats["vault_only"] += 1
+                if not thumb_up:
+                    stats["vault_only"] += 1
                 if ephemeral:
-                    continue  # 기록하지 않음 → 집 아이맥이 다시 처리 (서버에 없는 데이터를 완료로 남기지 않는다)
+                    # 기록하지 않음 → 집 아이맥이 다시 처리 (서버에 없는 원화를 완료로 남기지 않는다.
+                    # CDN 기관 작품도 원화를 개인 외장하드 볼트에 남기도록 집 아이맥에 맡긴다)
+                    continue
             rows.append({"id": wid, "sha256": sha, "bytes": len(disp), "w": w, "h": h,
-                         "thumb_sha256": tsha, "thumb_bytes": len(thumb), "r2": uploaded, "uploads": ops,
-                         "node": node, "at": catalog.now_iso()})
+                         "thumb_sha256": tsha, "thumb_bytes": len(thumb), "r2": uploaded, "thumb_r2": thumb_up,
+                         "cdn": cdn, "uploads": ops, "node": node, "at": catalog.now_iso()})
             stats["processed"] += 1
             if len(rows) >= 20:
                 catalog.append_jsonl(ledger, rows)

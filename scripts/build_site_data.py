@@ -368,6 +368,8 @@ def main():
         if m and m.get("r2"):  # 노드가 R2 에 올린 RULE #74 WebP 가 있으면 그것을 쓴다 (더 크고 빠름)
             img = public_url(f"att/v1/blobs/{m['sha256']}.webp")
             thumb = public_url(f"att/v1/blobs/{m['thumb_sha256']}.webp")
+        elif m and m.get("thumb_r2"):  # 미술관 CDN 기관: 원화는 미술관 주소, 목록 썸네일만 R2 (RULE #78-3)
+            thumb = public_url(f"att/v1/blobs/{m['thumb_sha256']}.webp")
         works[a["id"]] = {
             "id": a["id"], "title": clean(a.get("title") or a.get("title_en")), "title_en": "",
             "artist": ko or ("작가 미상" if is_unknown(en) else en), "artist_en": "" if is_unknown(en) else en,

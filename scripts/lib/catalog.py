@@ -182,7 +182,8 @@ def load_media() -> dict[str, dict]:
         if not wid or not rec.get("sha256"):
             continue
         cur = out.get(wid)
-        if cur is None or (rec.get("r2") and not cur.get("r2")):
+        rank = lambda r: 2 if r.get("r2") else 1 if r.get("thumb_r2") else 0  # noqa: E731
+        if cur is None or rank(rec) > rank(cur):
             out[wid] = rec
     return out
 
@@ -195,9 +196,13 @@ def r2_bytes_by_ledgers() -> tuple[int, int]:
     month_ops = 0
     for node in all_nodes_on_disk():
         for rec in read_jsonl(node_dir(node) / "media.jsonl"):
-            if not rec.get("r2"):
+            if rec.get("r2"):
+                keys = (("sha256", "bytes"), ("thumb_sha256", "thumb_bytes"))
+            elif rec.get("thumb_r2"):
+                keys = (("thumb_sha256", "thumb_bytes"),)  # 미술관 CDN 기관: 썸네일만 R2
+            else:
                 continue
-            for sha_key, size_key in (("sha256", "bytes"), ("thumb_sha256", "thumb_bytes")):
+            for sha_key, size_key in keys:
                 sha = rec.get(sha_key)
                 if sha and sha not in seen:
                     seen.add(sha)

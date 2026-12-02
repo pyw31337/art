@@ -8,5 +8,11 @@
   "thumb_max_edge": 480,
   "thumb_quality": 80,
   "key_prefix": "att/v1/blobs/",
-  "audio_limit_bytes": 2500000000
+  "audio_limit_bytes": 2500000000,
+  "cdn_sources": [
+    "met",
+    "cma",
+    "aic"
+  ],
+  "_doc_cdn": "RULE #78-3: 공식 CDN 이 있는 대형 오픈액세스 기관(Met·CMA·AIC)은 원화를 R2 에 올리지 않는다. 원화는 외장하드 볼트에 보관하고, 사이트는 미술관 공식 이미지 주소를 쓴다. R2 에는 목록용 작은 썸네일(480px)만 올린다."
 }
