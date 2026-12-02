@@ -270,7 +270,7 @@ MUSEUM_ALIAS = {"chicago": "aic", "artic": "aic", "cleveland": "cma",
 # 0: 미술관이 CC0·퍼블릭 도메인으로 공개 (메트·클리블랜드·시카고)
 # 1: 렛츠아트 큐레이션 (R2 원본, 각 미술관 공개 이미지)
 # 2: 이용조건 확인 중 (ECO 디지털 갤러리) → 데이터는 그대로 두고, 기본 노출 순서만 뒤로 보낸다
-RIGHTS_TIER = {"cc0": 0, "pd": 0, "open": 0, "curated": 1}
+RIGHTS_TIER = {"cc0": 0, "pd": 0, "open": 0, "kogl": 0, "curated": 1}
 
 
 def rights_tier(w: dict) -> int:
@@ -476,7 +476,8 @@ def main():
             img, thumb = aic_commons[a["id"]]["im"], aic_commons[a["id"]]["th"]
         lic = (a.get("license") or "").lower()
         # cc0 · pd(퍼블릭 도메인) · open(원화는 퍼블릭 도메인, 사진 파일이 CC BY/BY-SA — 출처 표시)
-        rights = "cc0" if "cc0" in lic else "pd" if ("public domain" in lic or src == "aic") else "open" if lic.startswith("cc by") else "cc0"
+        rights = ("cc0" if "cc0" in lic else "pd" if ("public domain" in lic or src == "aic") else "open" if lic.startswith("cc by")
+                  else "kogl" if lic.startswith("kogl") else "cc0")  # kogl: 공공누리 (e뮤지엄) — 유형은 license
         t_ko, t_en = clean(a.get("title") or a.get("title_en")), clean(a.get("title_en"))
         genre = a.get("genre") or ""
         works[a["id"]] = {
@@ -488,13 +489,15 @@ def main():
             "genre": genre, "object_name": a.get("object_name") or "",
             "origin": " ".join(filter(None, [a.get("culture"), a.get("style"), a.get("school"), a.get("origin")])),
             "fame": a.get("fame") or (30 if a.get("highlight") else 0), "image_page": a.get("image_page") or "",
-            "license": a.get("license") if rights == "open" else "", "credit": a.get("credit") or "", "license_url": a.get("license_url") or "",
+            "license": a.get("license") if rights in ("open", "kogl") else "", "credit": a.get("credit") or "", "license_url": a.get("license_url") or "",
+            "no_crop": bool(a.get("no_crop")), "museum_label": a.get("museum") or "",
+            "title_hanja": a.get("title_cn") or "",
             "source_url": a.get("source_url") or "", "img": img, "thumb": thumb, "r2": bool(m and m.get("r2")),
             "w": (m or {}).get("w") or a.get("width"), "h": (m or {}).get("h") or a.get("height"),
             "desc": "", "desc_en": clean(a.get("description_en") or a.get("alt_text")),
             "fun_en": clean(a.get("fun_fact_en")),
             "tags": " ".join(filter(None, [a.get("department"), a.get("classification"), a.get("style"), a.get("culture")])),
-            "korean": "korea" in (a.get("culture") or "").lower(),
+            "korean": bool(a.get("korean")) or "korea" in (a.get("culture") or "").lower(),
             "object": genre in ("object", "sculpture") or (genre not in ("painting", "photo_art", "print") and is_object(a.get("department"), a.get("classification"), a.get("medium"))),
         }
 
@@ -581,6 +584,11 @@ def main():
         base = {"name_kr": om["name"], "name_en": om.get("name_en") or "", "city": om.get("city") or "",
                 "description": om.get("desc") or ""}
         mus_meta[mid] = {**base, **{k: v for k, v in mus_meta.get(mid, {}).items() if v}} if mid in mus_meta else base
+    # e뮤지엄 소장처 이름이 세계 미술관 목록에 있으면(예: 국립중앙박물관 → nmk) 같은 미술관으로 합친다
+    om_by_name = {strip_paren(om["name"]).split(" ", 1)[-1]: mid for mid, om in open_mus.items()}
+    for w in playable:
+        if w["id"].startswith("emu_") and om_by_name.get(w.get("museum_label")):
+            w["museum_id"] = om_by_name[w["museum_label"]]
     by_museum = defaultdict(list)
     for w in playable:
         if w.get("museum_id"):
@@ -812,6 +820,8 @@ def main():
             e["u"] = 1  # 이용조건 확인 중 (화면에서 표시·기본 노출 순서 뒤로)
         if w.get("object"):
             e["o"] = 1  # 공예·유물 (액자 기본 재생에서 뒤로)
+        if w.get("no_crop"):
+            e["nc"] = 1  # 자르기·확대·시네마틱 금지 — 전체 맞춤으로만 (공공누리 제3·4유형 변경금지)
         if w.get("genre_code") and w["genre_code"] != "painting":
             e["g"] = w["genre_code"]  # 장르 (modern·print·sculpture·photo_art·object·photo·contemporary — 없으면 명화)
         fp = focal.get(w["id"])
@@ -1304,6 +1314,7 @@ def load_photos() -> list[dict]:
     """노드들이 모은 풍경 사진 (data/catalog/<node>/photos.jsonl), 사진 ID 로 중복 제거."""
     seen, out = set(), []
     grades = cat_lib.load_json(ROOT / "data/media/photo_grades.json", {}) or {}
+    us_meta = cat_lib.load_json(ROOT / "data/enrich/unsplash_meta.json", {}) or {}  # Unsplash 사진가 프로필 링크 보강 (scripts/collect/unsplash_collector.py)
     for node in cat_lib.all_nodes_on_disk():
         for r in cat_lib.read_jsonl(cat_lib.node_dir(node) / "photos.jsonl"):
             if r["id"] in seen or not r.get("img"):
@@ -1312,6 +1323,9 @@ def load_photos() -> list[dict]:
             g = grades.get(r["id"]) or {}
             if g.get("g") == "gone":
                 continue  # 원본이 공용에서 지워진 사진
+            um = us_meta.get(r["id"]) or {}
+            if um.get("gone"):
+                continue  # Unsplash 에서 내려간 사진
             grade = r.get("grade") or g.get("g") or {"unsplash": "pro", "pexels": "pro", "nasa": "nasa"}.get(r.get("source"))
             ow, oh = r.get("orig_w") or g.get("ow"), r.get("orig_h") or g.get("oh")
             title = re.sub(r"^\d+[\s_-]+|\s*\((?:cropped|edited)\)", "", clean(r.get("title") or "")).strip() or "Untitled"
@@ -1325,15 +1339,24 @@ def load_photos() -> list[dict]:
                 "desc_en": clean(r.get("desc_en")), "themes": r.get("themes") or [], "tags": "", "korean": False,
                 "grade": grade, "orig_w": ow, "orig_h": oh, "q": photo_rank(grade, ow, oh),
                 "topics": r.get("topics") or [], "topic_q": r.get("topic_q") or "",
+                "creator_url": r.get("creator_url") or um.get("creator_url") or "",
+                "unsplash_url": r.get("unsplash_url") or ("https://unsplash.com/?utm_source=letsart&utm_medium=referral" if r.get("source") == "unsplash" else ""),
             })
     return out
 
 
 def photo_detail(w: dict) -> dict:
     credit = f"사진 {w['artist']} · {w['rights']} · {w['source_label']}"
-    d = {k: w.get(k) for k in ("id", "title", "artist", "img", "thumb", "themes", "source_url", "desc_en", "license_url", "source_label")}
+    d = {k: w.get(k) for k in ("id", "title", "artist", "img", "thumb", "themes", "source_url", "desc_en", "license_url", "source_label",
+                               "creator_url", "unsplash_url")}
     d = {k: v for k, v in d.items() if v not in (None, "", [])}
     d.update({"kind": "photo", "source": "photo", "rights": w["rights"], "medium": "사진", "caption": credit, "credit": credit})
+    if w.get("photo_source") == "unsplash":
+        # Unsplash 가이드라인: 'Photo by <사진가> on Unsplash' — 사진가 프로필·Unsplash 링크(utm) 함께
+        d["credit"] = d["caption"] = f"Photo by {w['artist']} on Unsplash"
+        d["credit_links"] = [{"t": w["artist"], "u": w.get("creator_url") or w.get("source_url") or ""},
+                             {"t": "Unsplash", "u": w.get("unsplash_url")}]
+        d["license"] = "Unsplash License"
     lines = [{"l": "ko", "t": f"지금 보시는 사진은 {w['title']}입니다." if re.search(r"[가-힣]", w["title"]) else "지금 보시는 풍경 사진입니다."},
              {"l": "ko", "t": f"{w['source_label']}에 공개된 {w['artist']}의 사진이에요."}]
     en = [tts_clean(x) for x in sentences(w.get("desc_en") or "", 320)]
@@ -1350,7 +1373,7 @@ def detail(w: dict, audio_map: dict) -> dict:
     d = {k: w.get(k) for k in ("id", "title", "title_en", "artist", "artist_en", "artist_id", "year", "medium", "dims",
                                "museum_id", "museum_name", "source", "rights", "source_url", "img", "thumb", "themes",
                                "palette", "video", "desc_en", "story_src", "videos", "holding", "find_links", "title_hanja",
-                               "image_page", "genre_code", "license", "credit", "license_url")}
+                               "image_page", "genre_code", "license", "credit", "license_url", "no_crop")}
     d = {k: v for k, v in d.items() if v not in (None, "", [])}
     body, sources = [], []
     if w.get("story"):

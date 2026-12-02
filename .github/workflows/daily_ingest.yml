@@ -34,7 +34,6 @@ env:
   R2_ACCESS_KEY: ${{ secrets.R2_ACCESS_KEY }}
   R2_SECRET_KEY: ${{ secrets.R2_SECRET_KEY }}
   YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-  PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
   UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
   NPS_API_KEY: ${{ secrets.NPS_API_KEY }}   # 선택 — 없으면 공용 DEMO_KEY 로 하루 1번
   DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}   # e뮤지엄 소장품 OPEN API (공공데이터포털)
@@ -59,11 +58,23 @@ jobs:
         timeout-minutes: 25
         run: python scripts/collect/open_access_collector.py --per-source "${{ github.event.inputs.per_source || '150' }}" --sources aic,cma,met,nga,wd
 
-      - name: Collect scenic photos (Wikimedia Commons / NASA / Pexels·Unsplash if keys)
+      - name: Collect scenic photos (Wikimedia Commons / NASA / NPS / topics)
         id: photos
         continue-on-error: true
         timeout-minutes: 15
-        run: python scripts/collect/photo_collector.py --per-theme 120 --per-topic 30
+        run: python scripts/collect/photo_collector.py --per-theme 120 --per-topic 30 --sources commons,commons_qi,nasa,nps,topics
+
+      - name: Unsplash photos (landscape + topic themes, download events; key in secrets)
+        id: unsplash
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/collect/unsplash_collector.py --max-calls 45
+
+      - name: Korean museum works (e-museum OPEN API, KOGL types; originals to R2)
+        id: emuseum_works
+        continue-on-error: true
+        timeout-minutes: 30
+        run: python scripts/collect/emuseum_collector.py --max-calls 700 --budget 400
 
       - name: Grade photos (Featured / Quality, original size)
         id: photo_grades
@@ -107,7 +118,7 @@ jobs:
         id: emuseum
         continue-on-error: true
         timeout-minutes: 10
-        run: python scripts/enrich/emuseum_holdings.py --max-calls 600
+        run: python scripts/enrich/emuseum_holdings.py --max-calls 200   # 하루 1,000회 중 소장품 수집(700)과 나눠 쓴다
 
       - name: Korean title dictionary (Wikidata, monthly refresh per artist)
         id: ko_titles

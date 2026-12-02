@@ -1,0 +1,72 @@
+name: Collect now (keyed sources)
+
+# 키가 GitHub 시크릿에만 있는 수집기(Unsplash · e뮤지엄)를 지금 바로 한 번 돌린다.
+#  task=probe     e뮤지엄 응답 구조 확인 (값 일부만 출력, 키·이미지 토큰은 가림) — 커밋 없음
+#  task=emuseum   e뮤지엄 소장품 수집 → 원장 커밋 (이미지는 원본 그대로 R2)
+#  task=unsplash  Unsplash 사진 수집·다운로드 알림 → 원장 커밋
+#  task=all       emuseum + unsplash
+# 원장이 main 에 푸시되면 rebuild_on_ledger 가 사이트 데이터를 다시 만든다.
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'probe | emuseum | unsplash | all'
+        default: 'all'
+      emuseum_calls:
+        description: 'e뮤지엄 최대 호출 수 (개발계정 하루 1,000회)'
+        default: '800'
+      unsplash_calls:
+        description: 'Unsplash 최대 호출 수 (데모 키 시간당 50회)'
+        default: '45'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-ingest
+  cancel-in-progress: false
+
+env:
+  LETSART_NODE: ci
+  R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+  R2_ACCESS_KEY: ${{ secrets.R2_ACCESS_KEY }}
+  R2_SECRET_KEY: ${{ secrets.R2_SECRET_KEY }}
+  UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+  DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet Pillow==11.0.0 boto3==1.35.99
+      - name: e뮤지엄 probe
+        if: inputs.task == 'probe'
+        run: python scripts/collect/emuseum_collector.py --probe
+      - name: e뮤지엄
+        if: inputs.task == 'emuseum' || inputs.task == 'all'
+        continue-on-error: true
+        timeout-minutes: 35
+        run: python scripts/collect/emuseum_collector.py --max-calls "${{ inputs.emuseum_calls }}" --budget 700
+      - name: Unsplash
+        if: inputs.task == 'unsplash' || inputs.task == 'all'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/collect/unsplash_collector.py --max-calls "${{ inputs.unsplash_calls }}"
+      - name: Commit and push
+        if: inputs.task != 'probe'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add data/catalog data/state data/enrich
+          if git diff --staged --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -q -m "chore(collect): 키 필요한 출처 수집 (${{ inputs.task }})"
+          for i in 1 2 3 4; do
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q && break
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
