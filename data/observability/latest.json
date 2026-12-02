@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261202T041839Z",
-  "observed_at": "2026-12-02T04:18:39.076076+00:00",
+  "run_id": "art-20261202T051218Z",
+  "observed_at": "2026-12-02T05:12:18.233975+00:00",
   "service_id": "art",
   "source": "met+cma+aic open access",
   "stages": {
@@ -29,7 +29,7 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-02T03:50:50+00:00"
+      "built_at": "2026-12-02T05:11:53+00:00"
     }
   },
   "counts": {
@@ -43,15 +43,18 @@
       "met": 2575
     },
     "images_on_r2": 0,
-    "with_voice_audio": 22,
+    "with_voice_audio": 21,
     "with_wikipedia": 694,
     "with_videos": 7508
   },
   "collector_node": "home-imac",
+  "note": "수집 실패: 시카고 응답 실패 · 정상: 클리블랜드 신규 100점, 메트로폴리탄 신규 0점 · 공개 작품 16,184점 · 사진 19,017장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
     "site": "https://pyw31337.github.io/art/",
-    "repo": "https://github.com/pyw31337/art"
+    "repo": "https://github.com/pyw31337/art",
+    "frame": "https://pyw31337.github.io/art/frame.html",
+    "stats_json": "https://pyw31337.github.io/art/data/v2/stats.json"
   }
 }
