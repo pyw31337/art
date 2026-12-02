@@ -48,6 +48,7 @@ def key_param(key: str) -> str:
 class Api:
     def __init__(self, key: str, max_calls: int):
         self.key, self.max_calls, self.calls = key, max_calls, 0
+        self.deadline: float | None = None   # 이 시각을 넘기면 남은 시간만큼만 기다린다 (단계 타임아웃에 잘리지 않게)
 
     def ok(self):
         return self.calls < self.max_calls
@@ -59,8 +60,11 @@ class Api:
         self.calls += 1
         last = None
         for i in range(3):
+            wait = 45
+            if self.deadline:
+                wait = max(12, min(45, self.deadline - time.time()))
             try:
-                with urllib.request.urlopen(req, timeout=60) as r:
+                with urllib.request.urlopen(req, timeout=wait) as r:
                     return r.read().decode("utf-8", "replace").strip()
             except Exception as e:  # noqa: BLE001
                 last = e
@@ -178,12 +182,19 @@ def main():
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--max-calls", type=int, default=800, help="이번 실행 최대 API 호출 (개발계정 하루 1,000회)")
     ap.add_argument("--budget", type=int, default=500, help="이번 실행 신규 작품 상한")
+    ap.add_argument("--max-seconds", type=int, default=600,
+                    help="이번 실행 시간 상한(초). 시간이 다 되면 지금까지 모은 작품·커서를 저장하고 정상 종료한다")
     a = ap.parse_args()
+    t0 = time.time()
+
+    def left() -> float:
+        return a.max_seconds - (time.time() - t0)
     key = os.environ.get("DATA_GO_KR_SERVICE_KEY", "").strip()
     if not key:
         print("[emuseum] DATA_GO_KR_SERVICE_KEY 가 없어 건너뜁니다.")
         return
     api = Api(key, a.max_calls)
+    api.deadline = t0 + a.max_seconds
     if a.probe:
         probe(api)
         return
@@ -206,7 +217,8 @@ def main():
     new_rows = []
     qi = int(state.get("qi", 0))
     tried = 0
-    while api.ok() and stat["new"] < a.budget and tried < len(QUERIES):
+    timeout_hit = False
+    while api.ok() and stat["new"] < a.budget and tried < len(QUERIES) and left() > 30:
         q = QUERIES[qi % len(QUERIES)]
         cur = state.setdefault("q", {}).setdefault(q, {"page": 1})
         if cur.get("done"):
@@ -220,7 +232,8 @@ def main():
             break
         stat["list"] += 1
         for f in rows:
-            if not api.ok() or stat["new"] >= a.budget:
+            if not api.ok() or stat["new"] >= a.budget or left() <= 20:
+                timeout_hit = left() <= 20
                 break
             wid = "emu_" + str(f.get("id") or "")
             if wid == "emu_" or wid in known:
@@ -301,6 +314,8 @@ def main():
     catalog.append_jsonl(ledger, new_rows)
     state["seen"] = sorted(k for k in known if k.startswith("emu_"))[-20000:]
     catalog.save_json(state_path, state)
+    if timeout_hit:
+        print(f"[emuseum] 시간 상한({a.max_seconds}초) 도달 — {stat['new']}점까지 저장하고 다음 회차로 이어갑니다")
     print(f"[emuseum] 호출 {api.calls}회 · 신규 {stat['new']}점 (공공누리 유형별 {kogl_n}) · 유형 미확인 {stat['no_kogl']} · 이미지 없음 {stat['no_img']} · 실패 {stat['fail']}")
 
 

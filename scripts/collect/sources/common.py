@@ -16,6 +16,10 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+class Blocked(RuntimeError):
+    """403 — 인증·허용 문제가 아니라 클라우드 IP 차단/봇 차단일 가능성이 큰 응답."""
+
+
 def get_json(url: str, headers: dict | None = None, retries: int = 4, timeout: int = 60, data: bytes | None = None):
     h = {"User-Agent": UA, "Accept": "application/json"}
     if headers:
@@ -30,11 +34,18 @@ def get_json(url: str, headers: dict | None = None, retries: int = 4, timeout: i
             last = e
             if e.code in (400, 404):
                 break
+            if e.code == 403:
+                # Met 처럼 GitHub 러너 IP 를 403 으로 막는 소스가 있다 → 짧게 여러 번 두드리지 않고 간격을 늘려 재시도
+                time.sleep(5 * (attempt + 1))
+                continue
             time.sleep((15 if e.code == 429 else 2) * (attempt + 1))
         except Exception as e:  # noqa: BLE001 - 네트워크 오류는 재시도
             last = e
             time.sleep(2 * (attempt + 1))
-    raise RuntimeError(f"GET 실패: {url[:120]} ({last})")
+    msg = f"GET 실패: {url[:120]} ({last})"
+    if isinstance(last, urllib.error.HTTPError) and last.code == 403:
+        raise Blocked(msg)
+    raise RuntimeError(msg)
 
 
 def sparql(query: str, timeout: int = 90) -> list[dict]:

@@ -342,10 +342,20 @@ def main() -> int:
             for r in new:
                 r["collected_by"] = node
             catalog.append_jsonl(works_path, new)  # 소스마다 즉시 기록 → 중간 장애에도 진척 보존
+            # 수집기가 남긴 요청 실패 수(met 등): 일부만 실패했으면 소스 전체를 failed 로 만들지 않는다
+            errors = int((cursor or {}).pop("errors", 0) or 0)
+            blocked = int((cursor or {}).pop("blocked", 0) or 0)
+            (cursor or {}).pop("attempts", None)
             state[src] = {**cursor, "updated_at": now_iso()}
             save(state_path, state, indent=2)
-            report["sources"][src] = {"status": "success", "new": len(new), "seconds": round(time.time() - t0, 1)}
-            print(f"[{node}/{src}] 신규 {len(new)}건 (커서 {cursor})")
+            res = {"status": "success", "new": len(new), "seconds": round(time.time() - t0, 1)}
+            if errors:
+                # 0건인데 전부 403 이면 그 소스는 이번 실행에서 사실상 막힌 것 → 'blocked'(경고, 하드 실패 아님)
+                res["status"] = "partial" if new else ("blocked" if blocked else "failed")
+                res["errors"] = errors
+                res["error"] = ("요청 실패 %d회" % errors) + (" (403 차단 %d회)" % blocked if blocked else "")
+            report["sources"][src] = res
+            print(f"[{node}/{src}] 신규 {len(new)}건 · {res['status']} (커서 {cursor})")
         except Exception as e:  # noqa: BLE001
             report["sources"][src] = {"status": "failed", "new": 0, "error": redact(str(e))[:300]}
             print(f"[{node}/{src}] 실패: {redact(str(e))}", file=sys.stderr)
@@ -355,7 +365,8 @@ def main() -> int:
     report["catalog_total"] = len(known)
     save(run_path, report, indent=2)
     print(f"총 신규 {report['total_new']}건, 카탈로그 {len(known)}건")
-    return 0 if any(s["status"] == "success" for s in report["sources"].values()) else 1
+    # 부분 성공·차단도 진척이 있으므로 단계 자체는 실패시키지 않는다 (하드 실패만 exit 1 → 보고는 report_health 가 맡는다)
+    return 0 if any(s["status"] in ("success", "partial", "blocked") for s in report["sources"].values()) else 1
 
 
 if __name__ == "__main__":

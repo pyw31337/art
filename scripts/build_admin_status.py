@@ -182,6 +182,7 @@ def main():
 
     # ---- 커버리지
     cov = {
+        "r2_images": {"n": stats.get("images_on_r2"), "of": works, "pct": pct(stats.get("images_on_r2"), works)},
         "docent_ko": {"n": stats.get("with_korean_docent"), "of": works, "pct": pct(stats.get("with_korean_docent"), works)},
         "voice": {"n": stats.get("with_voice_audio"), "of": works, "pct": pct(stats.get("with_voice_audio"), works)},
         "focal": {"n": len(focal), "of": total_items, "pct": pct(len(focal), total_items)},

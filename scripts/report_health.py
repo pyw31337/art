@@ -40,6 +40,29 @@ def api(method: str, path: str, body=None):
         return json.loads(r.read() or b"null")
 
 
+def run_job_steps() -> dict[str, str]:
+    """이번 실행(run)의 모든 job 단계 결과를 GitHub API 로 읽는다.
+
+    수집·보강·배포를 job 으로 나눠 돌리므로 마지막 job 만 봐서는 앞 job 의 실패를 놓친다.
+    (예전에는 continue-on-error 때문에 실패가 조용히 묻혔다)
+    """
+    run_id = os.environ.get("GITHUB_RUN_ID")
+    if not run_id or not os.environ.get("GITHUB_TOKEN"):
+        return {}
+    try:
+        d = api("GET", f"/actions/runs/{run_id}/jobs?per_page=100") or {}
+    except Exception as e:  # noqa: BLE001 - 조회 실패가 보고를 막지 않게
+        print(f"! 실행 단계 조회 실패: {e}")
+        return {}
+    out: dict[str, str] = {}
+    for job in d.get("jobs") or []:
+        for s in job.get("steps") or []:
+            c = s.get("conclusion")
+            if c and c not in ("success", "skipped"):
+                out[f"{job.get('name')} / {s.get('name')}"] = c
+    return out
+
+
 def main() -> int:
     stats = load("data/v2/stats.json")
     obs = load("data/observability/latest.json")
@@ -50,12 +73,15 @@ def main() -> int:
     except ValueError:
         steps = {}
     failed_steps = [k for k, v in steps.items() if (v or {}).get("outcome") == "failure"]
-    failed_sources = [k for k, v in sources.items() if (v or {}).get("status") != "success"]
+    failed_steps += [f"{k} ({v})" for k, v in run_job_steps().items()]
+    failed_sources = [k for k, v in sources.items() if (v or {}).get("status") not in ("success", "partial", "blocked")]
+    warn_sources = [k for k, v in sources.items() if (v or {}).get("status") in ("partial", "blocked")]
 
+    icon = {"success": "✅", "partial": "⚠️ 부분", "blocked": "⛔ 차단", "failed": "❌ 실패"}
     rows = ["| 출처 | 결과 | 신규 | 메모 |", "|---|---|---|---|"]
     for k, v in sorted(sources.items()):
         v = v or {}
-        rows.append(f"| {k} | {'✅' if v.get('status') == 'success' else '❌ ' + str(v.get('status'))} | {v.get('new', 0)} | {(v.get('error') or '')[:140].replace('|', '/')} |")
+        rows.append(f"| {k} | {icon.get(v.get('status'), '❌ ' + str(v.get('status')))} | {v.get('new', 0)} | {(v.get('error') or '')[:140].replace('|', '/')} |")
     md = [
         "## 렛츠아트 수집 점검",
         f"- 작품 {stats.get('works', '?')}점 · 사진 {stats.get('photos', '?')}장 · 마지막 수집 노드 `{lc.get('node', '?')}` · 신규 {lc.get('total_new', 0)}점",
@@ -65,6 +91,8 @@ def main() -> int:
     ]
     if failed_steps:
         md += ["", "### 실패한 단계 (continue-on-error 로 계속 진행됨)", *[f"- `{s}`" for s in failed_steps]]
+    if warn_sources:
+        md += ["", "### 부분 수집·차단 (다른 노드가 보완)", *[f"- `{s}` — {sources.get(s, {}).get('error') or ''}" for s in warn_sources]]
     text = "\n".join(md)
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -81,6 +109,10 @@ def main() -> int:
                 api("POST", f"/issues/{open_issues[0]['number']}/comments", {"body": body})
             elif os.environ.get("GITHUB_TOKEN"):
                 api("POST", "/issues", {"title": TITLE, "body": body, "labels": [LABEL]})
+        elif warn_sources and open_issues:
+            # 하드 실패는 아니지만 부분 수집·차단이 남아 있으면 이슈를 닫지 않고 이유만 남긴다
+            api("POST", f"/issues/{open_issues[0]['number']}/comments",
+                {"body": text + f"\n\n부분 수집·차단이 남아 있어 열어 둡니다. [실행 기록]({run_url})"})
         elif open_issues:
             n = open_issues[0]["number"]
             api("POST", f"/issues/{n}/comments", {"body": f"모든 출처·단계가 정상으로 돌아왔습니다. [실행 기록]({run_url})"})
@@ -89,9 +121,10 @@ def main() -> int:
         print(f"! 이슈 기록 실패: {e}")
 
     hook = os.environ.get("LETSART_ALERT_WEBHOOK")
-    if problem and hook:
+    if (problem or warn_sources) and hook:
         try:
-            msg = f"렛츠아트 수집 점검: 실패 출처 {failed_sources or '-'} · 실패 단계 {failed_steps or '-'}\n{run_url}"
+            msg = (f"렛츠아트 수집 점검: 실패 출처 {failed_sources or '-'} · 부분/차단 {warn_sources or '-'} · "
+                   f"실패 단계 {failed_steps or '-'}\n{run_url}")
             urllib.request.urlopen(urllib.request.Request(hook, data=json.dumps({"text": msg, "content": msg}).encode(),
                                                           headers={"Content-Type": "application/json"}), timeout=15)
         except Exception as e:

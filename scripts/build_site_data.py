@@ -40,6 +40,7 @@ import re
 import shutil
 import sys
 import unicodedata
+import urllib.parse
 import zlib
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -1070,6 +1071,16 @@ def main():
     dump(OUT / "facets.json", facets)
 
     src_count = Counter(w["source"] for w in playable)
+
+    # R2 전환율: 작품 레코드의 실제 이미지 주소(원화 img · 썸네일 thumb) 호스트로 센다.
+    # 예전에는 w["r2"] 플래그(노드가 원화를 올린 federated 작품만 참)만 봐서 큐레이션·위키데이터 작품이
+    # 이미 r2.dev 를 쓰고 있어도 0 으로 나왔다. 지금은 주소를 직접 본다.
+    r2_host = urllib.parse.urlsplit(public_url("")).netloc
+
+    def on_r2(u: str | None) -> bool:
+        host = urllib.parse.urlsplit(u or "").netloc
+        return bool(host) and (host == r2_host or host.endswith(".r2.dev"))
+
     stats = {
         "built_at": now.isoformat(timespec="seconds"),
         "works": len(playable),
@@ -1080,7 +1091,8 @@ def main():
         "with_wikipedia": sum(1 for w in playable if w.get("wiki_ko") or w.get("wiki_en")),
         "with_voice_audio": sum(1 for w in playable if details[w["id"]].get("audio")),
         "with_videos": sum(1 for w in playable if w.get("videos")),
-        "images_on_r2": sum(1 for w in playable if w.get("r2")),
+        "images_on_r2": sum(1 for w in playable if on_r2(w.get("img")) or on_r2(w.get("thumb"))),
+        "images_on_r2_original": sum(1 for w in playable if on_r2(w.get("img"))),  # 원화(img)까지 R2인 작품
         "museums": len(museums), "artists": len(artists), "themes": len(themes),
         "by_genre": dict(Counter(w.get("genre_code") for w in everything)),
         "museums_50plus": sum(1 for m in museums if m["count"] >= 50),

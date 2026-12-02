@@ -697,6 +697,12 @@
   function imgFail(el) {
     const fb = (el.dataset.fb || "").split("|").filter(Boolean);
     if (fb.length) { el.dataset.fb = fb.slice(1).join("|"); delete el.dataset.focused; el.src = fb[0]; return; }
+    // 스미스소니언(ids.si.edu)은 같은 주소로도 가끔 이미지 대신 차단 안내 페이지를 돌려준다.
+    // 크기(max)를 바꾼 주소는 다른 응답이라 한 번 더 시도해 본다 (R2 미러가 아직 없는 작품용).
+    if (!el.dataset.rx && /^https:\/\/ids\.si\.edu\//.test(el.src || "")) {
+      const alt = el.src.replace(/([?&]max=)\d+/, "$1=300");
+      if (alt !== el.src) { el.dataset.rx = "1"; delete el.dataset.focused; el.src = alt; return; }
+    }
     el.onerror = null;
     el.classList.add("img-miss");
     const box = el.parentElement;
