@@ -8,9 +8,25 @@
     "updated_at": "2026-12-01T09:47:51+00:00"
   },
   "met": {
-    "dept_idx": 1,
-    "offset": 900,
-    "updated_at": "2026-11-30T04:32:38+00:00"
+    "paintings": {
+      "done": true,
+      "offset": 10000,
+      "got": 3201
+    },
+    "highlights": {
+      "done": true,
+      "offset": 2079,
+      "got": 1325
+    },
+    "photos": {
+      "offset": 4700,
+      "got": 1582,
+      "done": true
+    },
+    "topics": {
+      "word": 0
+    },
+    "updated_at": "2026-12-02T07:33:48+00:00"
   },
   "wd": {
     "count": {
