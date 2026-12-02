@@ -70,8 +70,24 @@
       <a class="btn btn-ghost btn-sm" href="${LA.frameUrl({ list: ref, docent: true })}">${icon("headphones")}도슨트</a></div>`;
 
     if (tab === "museum") {
+      // 작품이 충분한 미술관만 카드로 세우고, 1~수십 점뿐인 소장처는 '큐레이션 명작' 한 묶음 + 소장처 목록으로
+      const isMinor = (m) => m.minor || m.count < 50;
+      const major = f.museums.filter((m) => !isMinor(m)), minor = f.museums.filter(isMinor);
+      const mp = (f.collections || []).find((c) => c.id === "special:masterpieces");
+      const mpCard = mp && mp.count ? `
+          <div class="card">
+            <a href="${LA.collectionUrl("special", "masterpieces")}">${img(mp.cover || mp.thumb, "", "media")}</a>
+            <div style="padding:16px 16px 0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+              <a href="${LA.collectionUrl("special", "masterpieces")}"><strong class="serif" style="font-size:20px">${esc(mp.name)}</strong><br><span class="muted" style="font-size:13px">여러 미술관의 대표작 · ${fmt(mp.count)}점</span></a>
+              <a class="icon-btn" style="background:var(--accent)" href="${LA.frameUrl({ list: mp.id })}" aria-label="${esc(mp.name)} 액자 재생">${icon("play")}</a>
+            </div>
+            <p class="desc">${minor.map((m) => esc(m.name)).slice(0, 6).join(" · ")} 등 소장 작품이 적은 미술관의 명작을 한곳에 모았습니다.</p>
+          </div>` : "";
+      const minorChips = minor.length ? `<section class="theme-group" style="margin-top:36px"><h3>소장처별로 보기</h3>
+          <p class="muted" style="margin:-6px 0 14px;font-size:14px">아직 작품 수가 적은 소장처입니다. 수집이 늘어나면 위 카드로 올라갑니다.</p>
+          <div class="chips">${minor.map((m) => `<a class="chip" href="${LA.collectionUrl("museum", m.id)}">${esc(m.name)} <small>${fmt(m.count)}</small></a>`).join("")}</div></section>` : "";
       view.innerHTML = `<div class="toolbar"><p class="muted">각 미술관이 오픈액세스로 공개했거나 소장이 확인된 작품만 모았습니다.</p></div>
-        <div class="museum-grid">${f.museums.map((m) => `
+        <div class="museum-grid">${major.map((m) => `
           <div class="card">
             <a href="${LA.collectionUrl("museum", m.id)}">${img(m.cover, "", "media")}</a>
             <div style="padding:16px 16px 0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
@@ -79,12 +95,13 @@
               <a class="icon-btn" style="background:var(--accent)" href="${LA.frameUrl({ list: "museum:" + m.id })}" aria-label="${esc(m.name)} 액자 재생">${icon("play")}</a>
             </div>
             <p class="desc">${esc(m.desc || "")}</p>
-          </div>`).join("")}</div>`;
+          </div>`).join("")}${mpCard}</div>${minorChips}`;
     }
 
     if (tab === "theme") {
-      const groups = [["photo", "사진 갤러리", "세계의 풍경·도시·밤하늘을 담은 고화질 사진. 명화 대신 액자에 걸어 보세요."],
-                      ["season", "계절"], ["mood", "분위기"], ["subject", "소재"], ["culture", "문화권"]];
+      // 명화 주제를 먼저, 풍경 사진은 별도 묶음으로 뒤에 (렛츠아트는 '명화 액자'가 중심)
+      const groups = [["season", "계절"], ["mood", "분위기"], ["subject", "소재"], ["culture", "문화권"],
+                      ["photo", "풍경 사진 액자", "명화와 별도로 모은 세계의 풍경·도시·밤하늘 고화질 사진입니다."]];
       view.innerHTML = `<div class="toolbar" style="margin-bottom:0"><p class="muted">마음에 드는 주제를 골라 바로 재생하거나, <a href="settings.html" style="border-bottom:1px solid var(--line-strong)">내 액자</a>에서 여러 주제를 묶어 나만의 재생목록을 만드세요.</p></div>` + groups.map(([g, label, sub]) => {
         const ts = f.themes.filter((t) => t.group === g);
         if (!ts.length) return "";
@@ -94,7 +111,13 @@
               <div class="label"><strong>${esc(t.name)}</strong><span>${esc(t.desc)} · ${fmt(t.count)}${t.group === "photo" ? "장" : "점"}</span></div></a>
             ${playBtns("theme:" + t.id)}
           </div>`).join("")}</div></section>`;
-      }).join("");
+      }).join("") + (() => {
+        const obj = (f.collections || []).find((c) => c.id === "special:objects");
+        if (!obj || !obj.count) return "";
+        return `<section class="theme-group"><h3>기타 컬렉션</h3><p class="muted" style="margin:-6px 0 14px;font-size:14px">칼·유리·도자기·필사본 낱장처럼 액자보다 전시실이 어울리는 소장품은 주제 액자에서 빼고 여기에 모았습니다.</p>
+          <div class="theme-grid"><div class="card-wrap"><a class="card" href="${LA.collectionUrl("special", "objects")}">${img(obj.thumb, "", "media")}<div class="scrim"></div>
+            <div class="label"><strong>${esc(obj.name)}</strong><span>${fmt(obj.count)}점</span></div></a></div></div></section>`;
+      })();
     }
 
     if (tab === "artist") {
@@ -109,13 +132,16 @@
         <div class="toolbar">
           <label class="field-search">${icon("search")}<span class="sr-only">작가 이름</span><input id="aq" type="search" placeholder="작가 이름 (한글/영문)"></label>
           <select class="sort" id="asort" aria-label="정렬"><option value="count">작품 많은 순</option><option value="name">이름순</option></select>
+          <label class="toggle" style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)"><input type="checkbox" id="afew"> 작품이 적은 작가도 보기</label>
         </div>
         <div class="initials" id="ini">${keys.map((k, i) => `<button data-k="${k}" aria-pressed="${i === 0}">${k}</button>`).join("")}</div>
         <div class="artist-grid" id="agrid"></div>`;
       let key = "전체";
       const draw = () => {
         const q = document.getElementById("aq").value.trim().toLowerCase();
-        let list = f.artists.filter((a) => (!q || (a.name + " " + a.name_en).toLowerCase().includes(q)) && (key === "전체" || initial(a.name) === key || initial(a.name_en) === key));
+        // 기본은 작품 10점 이상 작가만 (3점 이하 작가가 절반이라 '작가의 방'이 비어 보임). 이름을 검색하면 모두 찾음
+        const few = document.getElementById("afew").checked || !!q;
+        let list = f.artists.filter((a) => (few || a.count >= 10) && (!q || (a.name + " " + a.name_en).toLowerCase().includes(q)) && (key === "전체" || initial(a.name) === key || initial(a.name_en) === key));
         if (document.getElementById("asort").value === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "ko"));
         document.getElementById("agrid").innerHTML = list.length ? list.slice(0, 300).map((a) => `
           <a href="${LA.collectionUrl("artist", a.id)}"><div class="ph">${img(a.avatar || a.thumb, "")}</div>
@@ -124,6 +150,7 @@
       };
       document.getElementById("aq").addEventListener("input", draw);
       document.getElementById("asort").addEventListener("change", draw);
+      document.getElementById("afew").addEventListener("change", draw);
       document.getElementById("ini").addEventListener("click", (e) => {
         const b = e.target.closest("button"); if (!b) return;
         key = b.dataset.k;

@@ -163,3 +163,11 @@
     font-size: clamp(22px, 4vw, 36px);
   }
 }
+
+/* 해설 패널: 작가 소개(공통 글)·도슨트 대본·이용조건 안내 */
+.sheet-body .artist-note { margin-top: 28px; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+.sheet-body .artist-note h4 { margin-top: 0; }
+.sheet-body .transcript { margin-top: 24px; }
+.sheet-body .transcript summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--accent-hover); }
+.sheet-body .transcript ol { margin: 12px 0 0 18px; display: grid; gap: 8px; color: #ddd8cf; line-height: 1.7; }
+.sheet-body .rights-note { margin-top: 14px; padding: 8px 12px; border-radius: 10px; background: rgba(234,179,8,.08); border: 1px solid rgba(234,179,8,.28); color: #f3e3a6; }

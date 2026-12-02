@@ -152,6 +152,13 @@
       <div class="row cols-6 artists" id="artistRow"></div>
     </section>
 
+    <section class="section" id="photoSec" hidden>
+      <div class="section-head">
+        <div><h2>풍경 사진 액자</h2><p>명화와 별도로 모은 고화질 풍경 사진</p></div>
+        <a class="more" href="explore.html?tab=theme">전체 보기 →</a>
+      </div>
+      <div class="row" id="photoRow" style="grid-auto-columns:minmax(260px,1fr)"></div>
+    </section>
     <section class="section">
       <div class="section-head"><div><h2>이렇게 감상해요</h2></div></div>
       <div class="how">
@@ -244,7 +251,9 @@
     // 히어로: 접속할 때마다 다양한 명작을 랜덤하게 셔플하여 순환
     LA.list("special:highlights").then((hl) => {
       // 한국어 도슨트 해설이 있는 260여 점의 명작 원장 중 무작위 셔플
-      const eligible = hl.items.filter((x) => x.s);
+      // 이용조건이 확인된 작품을 먼저 (u=1 은 이용조건 확인 중인 외부 갤러리 자료), 모자라면 나머지로 채움
+      const okItems = hl.items.filter((x) => x.s && !x.u);
+      const eligible = okItems.length >= 12 ? okItems : okItems.concat(hl.items.filter((x) => x.s && x.u));
       let items = shuffle(eligible).slice(0, 12);
       const box = document.getElementById("heroSlides");
       let k = 0;
@@ -308,18 +317,36 @@
     }
 
     const f = await LA.facets();
-    const themes = [...f.themes].sort((a, b) => rank(a.id) - rank(b.id));
+    // 명화 주제와 풍경 사진은 따로 (홈은 명화 중심, 사진은 아래 별도 줄)
+    const themes = f.themes.filter((t) => t.group !== "photo").sort((a, b) => rank(a.id) - rank(b.id));
+    const photoThemes = f.themes.filter((t) => t.group === "photo");
+    const photoSec = document.getElementById("photoSec");
+    if (photoThemes.length && photoSec) {
+      photoSec.hidden = false;
+      document.getElementById("photoRow").innerHTML = photoThemes.map((t) => `
+      <a class="card landscape" href="${LA.frameUrl({ list: "theme:" + t.id })}" aria-label="${esc(t.name)} 사진 액자 재생">
+        ${img(t.thumb, "", "media")}<div class="scrim"></div>
+        <span class="play">${icon("play")}</span>
+        <div class="label"><strong>${esc(t.name)}</strong><span>${fmt(t.count)}장</span></div>
+      </a>`).join("");
+    }
     document.getElementById("themeRow").innerHTML = themes.map((t) => `
       <a class="card" href="${LA.frameUrl({ list: "theme:" + t.id })}" aria-label="${esc(t.name)} 액자 재생">
         ${img(t.thumb, "", "media")}<div class="scrim"></div>
         <span class="play">${icon("play")}</span>
         <div class="label"><strong>${esc(t.name)}</strong><span>${esc(t.desc)} · ${fmt(t.count)}${t.group === "photo" ? "장" : "점"}</span></div>
       </a>`).join("");
-    document.getElementById("museumRow").innerHTML = f.museums.filter((x) => x.count >= 3).map((x) => `
+    // 작품이 충분한 미술관만 따로 세우고, 소장 작품이 적은 곳은 '큐레이션 명작' 한 장으로 묶는다
+    const mp = (f.collections || []).find((c) => c.id === "special:masterpieces");
+    document.getElementById("museumRow").innerHTML = f.museums.filter((x) => !x.minor && x.count >= 50).map((x) => `
       <a class="card landscape museum-card" href="${LA.collectionUrl("museum", x.id)}">
         ${img(x.cover, "", "media")}<div class="scrim"></div>
         <div class="label"><strong>${esc(x.name)}</strong><span>${esc(x.city)}${x.city ? " · " : ""}${fmt(x.count)}점</span></div>
-      </a>`).join("");
+      </a>`).join("") + (mp && mp.count ? `
+      <a class="card landscape museum-card" href="${LA.collectionUrl("special", "masterpieces")}">
+        ${img(mp.cover || mp.thumb, "", "media")}<div class="scrim"></div>
+        <div class="label"><strong>${esc(mp.name)}</strong><span>루브르·프라도·MoMA 등 · ${fmt(mp.count)}점</span></div>
+      </a>` : "");
     document.getElementById("artistRow").innerHTML = f.artists.slice(0, 18).map((a) => `
       <a class="artist-card" href="${LA.collectionUrl("artist", a.id)}">
         <div class="ph">${img(a.avatar || a.thumb, "")}</div>

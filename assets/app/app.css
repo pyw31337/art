@@ -135,6 +135,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .work-tile .a { color: var(--muted); font-size: 13px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .badge { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.1); color: var(--muted); }
 .badge.docent { background: rgba(37, 99, 235, .2); color: #bcd0ff; }
+.badge.rights { background: rgba(234, 179, 8, .12); color: #e9d48a; }
 
 /* 칩 */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }

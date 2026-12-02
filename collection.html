@@ -702,6 +702,7 @@
           <p class="t">${esc(w.t)}</p>
           <p class="a">${esc(type === "artist" ? (w.y || "") + (w.m ? " · " + w.m : "") : w.a + (w.y ? ", " + w.y : ""))}</p>
           ${w.s ? '<span class="badge docent">한국어 해설</span>' : ""}
+          ${w.u ? '<span class="badge rights" title="이용조건을 확인하고 있는 외부 디지털 갤러리 자료">이용조건 확인 중</span>' : ""}
         </a>`).join(""));
       shown += chunk.length;
       more.hidden = shown >= items.length;
