@@ -162,9 +162,13 @@
 
     if (tab === "search") {
       view.innerHTML = `
-        <form class="toolbar" id="sf"><label class="field-search">${icon("search")}<span class="sr-only">검색어</span><input id="sq" name="q" type="search" placeholder="작품명, 작가, 미술관" value="${esc(qs("q") || "")}" autofocus></label></form>
-        <div id="sres"></div>`;
+        <form class="toolbar" id="sf"><label class="field-search">${icon("search")}<span class="sr-only">검색어</span><input id="sq" name="q" type="search" placeholder="작품명, 작가, 미술관" value="${esc(qs("q") || "")}" autofocus></label>
+          <label class="toggle" style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)"><input type="checkbox" id="sphoto"> 풍경 사진도 찾기</label></form>
+        <div id="sres" aria-live="polite"></div>`;
+      LA.warmSearch(); // 검색 탭에 들어오면 명화 인덱스를 미리 받아 둔다
+      let runId = 0;
       const run = async () => {
+        const my = ++runId;
         const q = document.getElementById("sq").value.trim();
         const u = new URL(location.href); u.searchParams.set("tab", "search"); q ? u.searchParams.set("q", q) : u.searchParams.delete("q"); history.replaceState(null, "", u);
         const out = document.getElementById("sres");
@@ -173,7 +177,8 @@
         const ql = q.toLowerCase();
         const artists = f.artists.filter((a) => (a.name + " " + a.name_en).toLowerCase().includes(ql)).slice(0, 12);
         const museums = f.museums.filter((m) => (m.name + " " + m.name_en).toLowerCase().includes(ql));
-        const works = await LA.search(q, 200);
+        const works = await LA.search(q, 200, { photos: document.getElementById("sphoto").checked });
+        if (my !== runId) return; // 더 최근 입력의 결과가 우선
         out.innerHTML =
           (museums.length ? `<p class="result-head">미술관</p><div class="chips">${museums.map((m) => `<a class="chip" href="${LA.collectionUrl("museum", m.id)}">${esc(m.name)} <small>${fmt(m.count)}</small></a>`).join("")}</div>` : "") +
           (artists.length ? `<p class="result-head">작가</p><div class="chips">${artists.map((a) => `<a class="chip" href="${LA.collectionUrl("artist", a.id)}">${esc(a.name)} <small>${fmt(a.count)}</small></a>`).join("")}</div>` : "") +
@@ -183,6 +188,7 @@
       let t = null;
       document.getElementById("sq").addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 250); });
       document.getElementById("sf").addEventListener("submit", (e) => { e.preventDefault(); run(); });
+      document.getElementById("sphoto").addEventListener("change", run);
       run();
     }
 

@@ -21,7 +21,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "enrich" / "palettes.json"
-CATALOG = ROOT / "data" / "v2" / "search.json"
 UA = "LetsArt-Palette/1.0"
 
 
@@ -52,10 +51,11 @@ def main() -> int:
         done = json.loads(OUT.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         done = {}
-    try:
-        rows = json.loads(CATALOG.read_text(encoding="utf-8"))["rows"]
-    except (OSError, json.JSONDecodeError, KeyError):
-        print("data/v2/search.json 이 없습니다. build_site_data.py 를 먼저 실행하세요.", file=sys.stderr)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from lib.search_index import load_rows  # 검색 인덱스(명화·사진) → 예전 search.json 과 같은 행
+    rows = load_rows(ROOT)
+    if not rows:
+        print("data/v2/search/ 검색 인덱스가 없습니다. build_site_data.py 를 먼저 실행하세요.", file=sys.stderr)
         return 1
 
     # rows: [id, title, title_en, artist, artist_en, thumb]

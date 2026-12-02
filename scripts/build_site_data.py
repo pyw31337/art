@@ -10,7 +10,8 @@
   data/v2/facets.json              미술관 / 주제 / 작가 목록과 실제 작품 수
   data/v2/lists/<type>/<id>.json   액자 재생목록 & 컬렉션 그리드용 경량 목록
   data/v2/works/<nnn>.json         작품 상세 + 도슨트 스크립트 (128개 샤드)
-  data/v2/search.json              검색 인덱스 (검색할 때만 지연 로딩)
+  data/v2/search/paintings.json    검색 인덱스 · 명화 (검색할 때만 지연 로딩, 작가·미술관·썸네일 주소는 사전으로 압축)
+  data/v2/search/photos.json       검색 인덱스 · 풍경 사진 (명화 결과가 모자랄 때만 로딩)
 
 원천:
   data/digital_gallery_master_db.json      ECO 디지털 갤러리 수집분 (이용조건 확인 필요 → rights=unverified)
@@ -768,8 +769,10 @@ def main():
     write_if_changed(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                      + "\n".join(f"<url><loc>{u}</loc></url>" for u in urls) + "\n</urlset>\n")
 
-    search_rows = [[w["id"], w["title"], w["title_en"], w["artist"], w["artist_en"], w["thumb"], w.get("museum_name") or ""] for w in everything]
-    dump(OUT / "search.json", {"cols": ["id", "title", "title_en", "artist", "artist_en", "thumb", "museum"], "rows": search_rows})
+    # 검색 인덱스 (v2): 예전 search.json(8.2MB)을 ① 명화 ② 사진 두 파일로 나누고, 반복되는 작가·미술관·썸네일 주소 앞부분은
+    # 사전(번호)으로 바꿔 크기를 줄인다. 화면은 명화 인덱스부터 받아 바로 검색하고, 사진 인덱스는 필요할 때만 받는다.
+    write_search_index(OUT / "search", playable, "paintings")
+    write_search_index(OUT / "search", photos, "photos")
 
     facets = {"museums": museums, "themes": themes,
               "collections": [
@@ -832,6 +835,37 @@ def main():
 
     print(f"작품 {stats['works']} · 미술관 {len(museums)} · 작가 {len(artists)} · 주제 {len(themes)} · 빌드 {h}")
     print("출처:", dict(src_count))
+
+
+def write_search_index(folder: Path, items: list[dict], name: str):
+    """검색 인덱스 한 조각. rows: [id, 제목, 원제, 작가번호, 미술관번호, 썸네일 앞부분번호, 썸네일 나머지]
+    썸네일 나머지에서 마지막 조각이 바로 앞 조각을 다시 담고 있으면 그 부분을 '*' 로 줄인다
+    (위키미디어: …/File.jpg/500px-File.jpg → …/File.jpg/500px-*). 화면(core.js)이 같은 규칙으로 되돌린다."""
+    def ancestors(u):
+        return [u[: i + 1] for i, ch in enumerate(u) if ch == "/" and i > 8]
+    anc_count = Counter(a for w in items for a in ancestors(w.get("thumb") or ""))
+    artists: dict[tuple, int] = {}
+    museums: dict[str, int] = {}
+    prefixes: dict[str, int] = {}
+    rows = []
+    for w in items:
+        ak = (w.get("artist") or "", w.get("artist_en") or "")
+        ai = artists.setdefault(ak, len(artists))
+        mi = museums.setdefault(w.get("museum_name") or "", len(museums))
+        th = w.get("thumb") or ""
+        anc = [a for a in ancestors(th) if anc_count[a] >= 20]
+        pre = anc[-1] if anc else th[: th.rfind("/") + 1]
+        rest = th[len(pre):]
+        segs = rest.split("/")
+        if len(segs) >= 2 and segs[-2] and segs[-2] in segs[-1] and "*" not in rest:
+            segs[-1] = segs[-1].replace(segs[-2], "*", 1)
+            rest = "/".join(segs)
+        pi = prefixes.setdefault(pre, len(prefixes))
+        title_en = w.get("title_en") or ""
+        rows.append([w["id"], w["title"] or "", title_en if title_en != w["title"] else "", ai, mi, pi, rest])
+    dump(folder / f"{name}.json", {"v": 2, "cols": ["id", "title", "title_en", "artist", "museum", "thumb_prefix", "thumb_rest"],
+                                   "artists": [list(k) for k in artists], "museums": list(museums), "prefixes": list(prefixes),
+                                   "rows": rows})
 
 
 def load_audio() -> dict[str, list[dict]]:
