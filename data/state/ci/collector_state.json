@@ -199,5 +199,41 @@
     },
     "rr": 18,
     "updated_at": "2026-12-02T08:13:30+00:00"
+  },
+  "si": {
+    "unit:SAAM": {
+      "start": 200
+    },
+    "unit:NPG": {
+      "start": 200
+    },
+    "unit:FSG": {
+      "start": 100,
+      "done": true
+    },
+    "unit:CHNDM": {
+      "start": 200
+    },
+    "unit:HMSG": {
+      "start": 200
+    },
+    "unit:NMAfA": {
+      "start": 200,
+      "done": true
+    },
+    "unit:NMAAHC": {
+      "start": 200
+    },
+    "unit:NMAH": {
+      "start": 200
+    },
+    "topic:umbrella": {
+      "start": 100
+    },
+    "topic:rain": {
+      "start": 100
+    },
+    "calls_last": 17,
+    "updated_at": "2026-12-02T08:15:26+00:00"
   }
 }
