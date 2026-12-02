@@ -36,7 +36,9 @@ env:
   YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
   UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
   NPS_API_KEY: ${{ secrets.NPS_API_KEY }}   # 선택 — 없으면 공용 DEMO_KEY 로 하루 1번
-  DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}   # e뮤지엄 소장품 OPEN API (공공데이터포털)
+  DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+  SMITHSONIAN_API_KEY: ${{ secrets.SMITHSONIAN_API_KEY }}   # 스미소니언 오픈액세스 (api.data.gov, 시간당 1,000회)
+  EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}       # 유로피아나 Search API v2   # e뮤지엄 소장품 OPEN API (공공데이터포털)
 
 jobs:
   ingest:
@@ -56,7 +58,7 @@ jobs:
         id: collect
         continue-on-error: true
         timeout-minutes: 25
-        run: python scripts/collect/open_access_collector.py --per-source "${{ github.event.inputs.per_source || '150' }}" --sources aic,cma,met,nga,wd
+        run: python scripts/collect/open_access_collector.py --per-source "${{ github.event.inputs.per_source || '150' }}" --sources aic,cma,met,nga,wd,si,eu
 
       - name: Collect scenic photos (Wikimedia Commons / NASA / NPS / topics)
         id: photos

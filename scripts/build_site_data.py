@@ -312,6 +312,18 @@ def is_object(dept: str, cls: str, medium: str) -> bool:
         return True
     return bool(OBJECT_MEDIUM.search(medium)) and not painted
 EXTRA_MUSEUMS = {
+    "europeana": {"name_kr": "유로피아나", "name_en": "Europeana", "city": "유럽 여러 기관",
+                  "description": "유럽 3,000여 문화기관의 디지털 소장품을 한곳에 모은 EU 문화유산 플랫폼. 퍼블릭 도메인·CC0·CC BY 처럼 자유롭게 쓸 수 있는 이미지만 모았습니다 (제공 기관은 작품마다 표시)."},
+    "si_saam": {"name_kr": "스미소니언 미국 미술관", "name_en": "Smithsonian American Art Museum", "city": "미국 워싱턴 D.C.",
+                "description": "미국 미술 300여 년을 아우르는 스미소니언의 미술관. 오픈액세스 CC0 이미지."},
+    "si_npg": {"name_kr": "스미소니언 국립 초상화 갤러리", "name_en": "National Portrait Gallery", "city": "미국 워싱턴 D.C.",
+               "description": "미국을 만든 사람들의 초상을 모은 국립 갤러리. 오픈액세스 CC0 이미지."},
+    "si_asian": {"name_kr": "스미소니언 국립 아시아 미술관", "name_en": "National Museum of Asian Art", "city": "미국 워싱턴 D.C.",
+                 "description": "프리어·새클러 갤러리 — 중국·일본·한국·이슬람 미술. 오픈액세스 CC0 이미지."},
+    "si_cooper": {"name_kr": "쿠퍼 휴잇 스미소니언 디자인 박물관", "name_en": "Cooper Hewitt", "city": "미국 뉴욕",
+                  "description": "미국 유일의 국립 디자인 박물관 — 오브제·포스터·벽지·드로잉. 오픈액세스 CC0 이미지."},
+    "si_hirshhorn": {"name_kr": "허시혼 미술관", "name_en": "Hirshhorn Museum and Sculpture Garden", "city": "미국 워싱턴 D.C.",
+                     "description": "스미소니언의 현대미술관과 조각 정원. 오픈액세스 CC0 이미지."},
     "aic": {"name_kr": "시카고 미술관", "name_en": "Art Institute of Chicago", "city": "미국 시카고",
             "description": "쇠라의 〈그랑드 자트 섬의 일요일 오후〉, 호퍼의 〈밤을 지새우는 사람들〉을 소장한 미국 대표 미술관. 퍼블릭 도메인 작품을 IIIF 고해상도로 공개합니다."},
     "nga": {"name_kr": "워싱턴 내셔널 갤러리", "name_en": "National Gallery of Art", "city": "미국 워싱턴 D.C.",
@@ -490,7 +502,7 @@ def main():
             "origin": " ".join(filter(None, [a.get("culture"), a.get("style"), a.get("school"), a.get("origin")])),
             "fame": a.get("fame") or (30 if a.get("highlight") else 0), "image_page": a.get("image_page") or "",
             "license": a.get("license") if rights in ("open", "kogl") else "", "credit": a.get("credit") or "", "license_url": a.get("license_url") or "",
-            "no_crop": bool(a.get("no_crop")), "museum_label": a.get("museum") or "",
+            "no_crop": bool(a.get("no_crop")), "museum_label": a.get("museum") or "", "topics_kw": a.get("topics_kw") or [],
             "title_hanja": a.get("title_cn") or "",
             "source_url": a.get("source_url") or "", "img": img, "thumb": thumb, "r2": bool(m and m.get("r2")),
             "w": (m or {}).get("w") or a.get("width"), "h": (m or {}).get("h") or a.get("height"),

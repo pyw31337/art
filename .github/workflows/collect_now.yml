@@ -4,13 +4,14 @@ name: Collect now (keyed sources)
 #  task=probe     e뮤지엄 응답 구조 확인 (값 일부만 출력, 키·이미지 토큰은 가림) — 커밋 없음
 #  task=emuseum   e뮤지엄 소장품 수집 → 원장 커밋 (이미지는 원본 그대로 R2)
 #  task=unsplash  Unsplash 사진 수집·다운로드 알림 → 원장 커밋
-#  task=all       emuseum + unsplash
+#  task=si / eu   스미소니언(CC0) / 유로피아나(열린 이용조건) 작품
+#  task=all       emuseum + unsplash + si + eu
 # 원장이 main 에 푸시되면 rebuild_on_ledger 가 사이트 데이터를 다시 만든다.
 on:
   workflow_dispatch:
     inputs:
       task:
-        description: 'probe | emuseum | unsplash | all'
+        description: 'probe | emuseum | unsplash | si | eu | all'
         default: 'all'
       emuseum_calls:
         description: 'e뮤지엄 최대 호출 수 (개발계정 하루 1,000회)'
@@ -33,6 +34,8 @@ env:
   R2_SECRET_KEY: ${{ secrets.R2_SECRET_KEY }}
   UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
   DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+  SMITHSONIAN_API_KEY: ${{ secrets.SMITHSONIAN_API_KEY }}   # 스미소니언 오픈액세스 (api.data.gov, 시간당 1,000회)
+  EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}       # 유로피아나 Search API v2
 
 jobs:
   collect:
@@ -57,6 +60,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: python scripts/collect/unsplash_collector.py --max-calls "${{ inputs.unsplash_calls }}"
+      - name: Smithsonian · Europeana
+        if: inputs.task == 'si' || inputs.task == 'eu' || inputs.task == 'all'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python scripts/collect/open_access_collector.py --sources "${{ inputs.task == 'all' && 'si,eu' || inputs.task }}" --per-source 1500
       - name: Commit and push
         if: inputs.task != 'probe'
         run: |
