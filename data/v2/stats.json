@@ -1,24 +1,24 @@
 {
-  "built_at": "2026-12-03T05:30:49+00:00",
+  "built_at": "2026-12-03T05:50:18+00:00",
   "works": 62205,
-  "photos": 29144,
+  "photos": 29254,
   "photos_by_source": {
-    "commons": 21907,
+    "commons": 22017,
     "nasa": 2315,
     "unsplash": 4606,
     "nps": 316
   },
   "photos_by_tier": {
-    "0": 8816,
+    "0": 8846,
     "1": 2537,
-    "2": 16827,
-    "3": 964
+    "2": 16902,
+    "3": 969
   },
   "with_korean_docent": 1789,
   "with_wikipedia": 1127,
-  "with_voice_audio": 30,
+  "with_voice_audio": 34,
   "with_videos": 14891,
-  "images_on_r2": 13663,
+  "images_on_r2": 14000,
   "images_on_r2_original": 10863,
   "museums": 167,
   "artists": 4426,
@@ -30,8 +30,8 @@
     "object": 6305,
     "sculpture": 1199,
     "photo_art": 3698,
-    "photo": 28700,
-    "contemporary": 444
+    "photo": 28780,
+    "contemporary": 474
   },
   "museums_50plus": 94,
   "topics": 119,
@@ -62,47 +62,29 @@
   "palettes": 7918,
   "excluded_unverified": false,
   "last_collect": {
-    "node": "ci",
-    "started_at": "2026-12-03T02:39:04+00:00",
+    "node": "home-imac",
+    "started_at": "2026-12-03T04:06:47+00:00",
     "sources": {
       "aic": {
         "status": "success",
         "new": 0,
-        "seconds": 11.2
+        "seconds": 2.6
       },
       "cma": {
         "status": "success",
         "new": 0,
-        "seconds": 148.1
-      },
-      "nga": {
-        "status": "success",
-        "new": 0,
-        "seconds": 0.0
-      },
-      "si": {
-        "status": "success",
-        "new": 150,
-        "seconds": 6.2
-      },
-      "eu": {
-        "status": "success",
-        "new": 150,
-        "seconds": 2.0
-      },
-      "wd": {
-        "status": "success",
-        "new": 150,
-        "seconds": 750.1
+        "seconds": 147.5
       },
       "met": {
-        "status": "skipped",
+        "status": "blocked",
         "new": 0,
-        "error": "시간 상한(--max-seconds) 도달"
+        "seconds": 324.0,
+        "errors": 1,
+        "error": "요청 실패 1회 (403 차단 1회)"
       }
     },
-    "finished_at": "2026-12-03T02:54:22+00:00",
-    "total_new": 450,
-    "catalog_total": 54189
+    "finished_at": "2026-12-03T04:14:41+00:00",
+    "total_new": 0,
+    "catalog_total": 54306
   }
 }
