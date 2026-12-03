@@ -1,12 +1,17 @@
 name: Daily Open Access Ingest
 
 # 매일 06:00 KST (노드 이름: ci)
-#  1) 오픈액세스 신규 작품 발견 → data/catalog/ci/works.jsonl
-#     (시카고·클리블랜드·메트[회화·대표 소장품·사진·주제어]·워싱턴 NGA·세계 미술관 80여 곳[위키데이터+위키미디어 공용])
-#  2) 풍경 사진(위키미디어 알찬 사진·NASA·키가 있으면 Pexels/Unsplash), 위키백과 해설 보강, 유튜브 해설 영상 수집
-#  3) 사이트 데이터·작품별 페이지 빌드 → 팔레트 추출
-#  4) (R2 Secrets 가 있으면) 신경망 음성 도슨트 생성·업로드
-#  5) 실측 기록 → 커밋
+#  ① collect  : 오픈액세스 신규 작품 발견·풍경 사진·e뮤지엄 소장품 수집
+#  ② enrich   : 위키백과 해설·작가 프로필·출처(원산지)·한국어 제목·AIC 공용 사본
+#  ③ publish  : 스미스소니언 이미지 R2 미러 → 초점·팔레트 → 사이트 빌드 → 음성 도슨트 → 배포·점검
+#
+# 왜 job 을 나누나 (2026-12-03)
+#  예전에는 23개 단계를 job 하나(timeout 60분)에 몰아 두어, e뮤지엄(최대 30분)+작가 보강에서 60분을 다 써
+#  14~23번 단계(한국어 제목·초점·팔레트·음성 도슨트…)가 매일 skip 됐다. 이제 단계를 세 job 으로 나누고
+#  각 job 을 45분 이내로 묶었다. 앞 job 이 실패해도 뒤 job 은 이어서 돈다(if: always()).
+#  job 사이는 main 브랜치 커밋으로 넘긴다 — ①·② 는 [skip ci] 로 커밋해 불필요한 재빌드를 만들지 않고,
+#  ③ 의 마지막 커밋이 사이트 빌드·배포를 맡는다.
+#
 # 이미지 원화 저장·업로드는 외장하드가 있는 맥(회사 맥미니/집 아이맥)의 노드 에이전트가 맡는다.
 on:
   schedule:
@@ -23,6 +28,7 @@ on:
 permissions:
   contents: write
   issues: write   # 수집 실패 시 점검 이슈를 열고, 정상화되면 닫는다
+  actions: read   # report_health 가 이번 실행의 job·단계 결과를 읽는다
 
 concurrency:
   group: daily-ingest
@@ -38,14 +44,168 @@ env:
   NPS_API_KEY: ${{ secrets.NPS_API_KEY }}   # 선택 — 없으면 공용 DEMO_KEY 로 하루 1번
   DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
   SMITHSONIAN_API_KEY: ${{ secrets.SMITHSONIAN_API_KEY }}   # 스미소니언 오픈액세스 (api.data.gov, 시간당 1,000회)
-  EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}       # 유로피아나 Search API v2   # e뮤지엄 소장품 OPEN API (공공데이터포털)
+  EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}       # 유로피아나 Search API v2
 
 jobs:
-  ingest:
+  # ─────────────────────────────────────────────────────────── ① 수집 (약 25분)
+  collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install --quiet Pillow==11.0.0 boto3==1.35.99 hanja==0.15.1
+
+      - name: Discover new open-access works
+        id: collect
+        # 소스 순서: 빠른 곳 → 느린 곳. met 은 GitHub 러너 IP 에서 403/지연이 잦아 맨 뒤에 둔다
+        # (그래도 나머지 소스와 보고서는 끝까지 남는다). 실행 전체 상한 12분.
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python -u scripts/collect/open_access_collector.py --per-source "${{ github.event.inputs.per_source || '150' }}" --sources aic,cma,nga,si,eu,wd,met --max-seconds 720
+
+      - name: Collect scenic photos (Wikimedia Commons / NASA / NPS / topics)
+        id: photos
+        continue-on-error: true
+        timeout-minutes: 7
+        run: python scripts/collect/photo_collector.py --per-theme 120 --per-topic 30 --sources commons,commons_qi,nasa,nps,topics
+
+      - name: Unsplash photos (landscape + topic themes, download events; key in secrets)
+        id: unsplash
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/collect/unsplash_collector.py --max-calls 45
+
+      - name: Korean museum works (e-museum OPEN API, KOGL types; originals to R2)
+        id: emuseum_works
+        # 자체 시간 상한을 둔다 — 30분을 다 쓰다 job 이 잘리면 커서가 저장되지 않는다.
+        # 회당 10분 안에서 25점마다 커서를 저장하고, 다음 날 같은 자리에서 이어간다.
+        continue-on-error: true
+        timeout-minutes: 11
+        run: python -u scripts/collect/emuseum_collector.py --max-calls 700 --budget 400 --max-seconds 540
+
+      - name: Grade photos (Featured / Quality, original size)
+        id: photo_grades
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/enrich/photo_grades.py --budget 2500
+
+      - name: Collect commentary videos (YouTube)
+        id: videos
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python scripts/media/collect_youtube.py
+
+      - name: Commit and push (collect)
+        if: always()
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "변경 없음"
+          else
+            # 다음 job 이 이 커밋 위에서 이어간다. [skip ci] — 중간 상태로 사이트를 다시 빌드·배포하지 않는다.
+            git commit -q -m "chore(ingest): collect — daily open-access update [skip ci]"
+            for i in 1 2 3 4; do
+              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q && break
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 5))
+            done
+          fi
+
+  # ─────────────────────────────────────────────────────────── ② 보강 (약 25분)
+  enrich:
+    needs: collect
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install --quiet Pillow==11.0.0 hanja==0.15.1
+
+      - name: Build site data (1st pass, so enrichers see every new work)
+        timeout-minutes: 2
+        run: python scripts/build_site_data.py
+
+      - name: Enrich with Wikidata / Wikipedia
+        id: wiki
+        continue-on-error: true
+        timeout-minutes: 7
+        run: python scripts/enrich/wiki_enrich.py --works 1500 --titled 400 --artists 200
+
+      - name: Artist profiles (Wikidata facts & portraits, Wikipedia life sections)
+        id: artists
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python scripts/enrich/artist_profiles.py --facts 900 --find 120 --wiki 450
+
+      - name: Origin of world-museum works (Wikidata, for culture themes)
+        id: wd_origin
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/enrich/wd_origin.py --budget 3000
+
+      - name: Commons copies of AIC images (AIC image server blocks browsers)
+        id: aic_commons
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/enrich/aic_commons.py
+
+      - name: Korean holdings (e-museum OPEN API)
+        id: emuseum
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python scripts/enrich/emuseum_holdings.py --max-calls 200   # 하루 1,000회 중 소장품 수집(700)과 나눠 쓴다
+
+      - name: Korean title dictionary (Wikidata, monthly refresh per artist)
+        id: ko_titles
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python scripts/enrich/ko_title_dict.py --artists 300
+
+      - name: Commit and push (enrich)
+        if: always()
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "변경 없음"
+          else
+            git commit -q -m "chore(ingest): enrich — daily open-access update [skip ci]"
+            for i in 1 2 3 4; do
+              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q && break
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 5))
+            done
+          fi
+
+  # ─────────────────────────────────────────────────────────── ③ 빌드·배포·음성 (약 30분)
+  publish:
+    needs: [collect, enrich]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
@@ -54,102 +214,42 @@ jobs:
       - name: Install dependencies
         run: pip install --quiet Pillow==11.0.0 boto3==1.35.99 edge-tts==7.0.2 hanja==0.15.1
 
-      - name: Discover new open-access works
-        id: collect
-        continue-on-error: true
-        timeout-minutes: 25
-        run: python scripts/collect/open_access_collector.py --per-source "${{ github.event.inputs.per_source || '150' }}" --sources aic,cma,met,nga,wd,si,eu
-
-      - name: Collect scenic photos (Wikimedia Commons / NASA / NPS / topics)
-        id: photos
-        continue-on-error: true
-        timeout-minutes: 15
-        run: python scripts/collect/photo_collector.py --per-theme 120 --per-topic 30 --sources commons,commons_qi,nasa,nps,topics
-
-      - name: Unsplash photos (landscape + topic themes, download events; key in secrets)
-        id: unsplash
+      - name: Mirror Smithsonian images to R2 (ids.si.edu sometimes answers with a bot-rejection page)
+        id: si_mirror
+        if: env.R2_ACCESS_KEY != ''
         continue-on-error: true
         timeout-minutes: 10
-        run: python scripts/collect/unsplash_collector.py --max-calls 45
-
-      - name: Korean museum works (e-museum OPEN API, KOGL types; originals to R2)
-        id: emuseum_works
-        continue-on-error: true
-        timeout-minutes: 30
-        run: python scripts/collect/emuseum_collector.py --max-calls 700 --budget 400
-
-      - name: Grade photos (Featured / Quality, original size)
-        id: photo_grades
-        continue-on-error: true
-        timeout-minutes: 10
-        run: python scripts/enrich/photo_grades.py --budget 2500
-
-      - name: Collect commentary videos (YouTube)
-        id: videos
-        continue-on-error: true
-        run: python scripts/media/collect_youtube.py
-
-      - name: Build site data (1st pass)
-        run: python scripts/build_site_data.py
-
-      - name: Enrich with Wikidata / Wikipedia
-        id: wiki
-        continue-on-error: true
-        timeout-minutes: 15
-        run: python scripts/enrich/wiki_enrich.py --works 1500 --titled 400 --artists 200
-
-      - name: Artist profiles (Wikidata facts & portraits, Wikipedia life sections)
-        id: artists
-        continue-on-error: true
-        timeout-minutes: 25
-        run: python scripts/enrich/artist_profiles.py --facts 900 --find 120 --wiki 450
-
-      - name: Origin of world-museum works (Wikidata, for culture themes)
-        id: wd_origin
-        continue-on-error: true
-        timeout-minutes: 8
-        run: python scripts/enrich/wd_origin.py --budget 3000
-
-      - name: Commons copies of AIC images (AIC image server blocks browsers)
-        id: aic_commons
-        continue-on-error: true
-        timeout-minutes: 6
-        run: python scripts/enrich/aic_commons.py
-
-      - name: Korean holdings (e-museum OPEN API)
-        id: emuseum
-        continue-on-error: true
-        timeout-minutes: 10
-        run: python scripts/enrich/emuseum_holdings.py --max-calls 200   # 하루 1,000회 중 소장품 수집(700)과 나눠 쓴다
-
-      - name: Korean title dictionary (Wikidata, monthly refresh per artist)
-        id: ko_titles
-        continue-on-error: true
-        timeout-minutes: 10
-        run: python scripts/enrich/ko_title_dict.py --artists 300
+        run: python scripts/enrich/mirror_si_images.py --budget 300 --max-seconds 540
 
       - name: Focal points — faces & salient subject per artwork (incremental)
         # 액자(시네마틱·꽉 채우기)·썸네일이 그림을 자를 때 얼굴·주인공이 잘리지 않도록 작품별 초점을 실측한다
+        id: focal
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 8
         run: |
           pip install --quiet opencv-python-headless==4.10.0.84 onnxruntime==1.20.1 numpy
-          python scripts/enrich/focal_points.py --budget 1500 --workers 4
+          python scripts/enrich/focal_points.py --budget 700 --workers 4   # 8분 안에 끝나는 양 (지난 실행: 500점/4.7분)
 
       - name: Extract real palettes (incremental)
         id: palettes
         continue-on-error: true
+        timeout-minutes: 2
         run: python scripts/enrich/extract_palettes.py --budget 400
+
+      - name: Build site data (2nd pass, with enrichment)
+        timeout-minutes: 2
+        run: python scripts/build_site_data.py
 
       - name: Cache artist thumbnails to R2 (240px WebP)
         id: avatars
         continue-on-error: true
-        timeout-minutes: 20
+        timeout-minutes: 7
         run: |
           python scripts/build_site_data.py >/dev/null
-          python scripts/media/cache_avatars.py --limit 1000
+          python scripts/media/cache_avatars.py --limit 600   # 7분 안에 끝나는 양 (1000은 단계 시간 초과)
 
-      - name: Build site data (2nd pass, with enrichment)
+      - name: Build site data (3rd pass, final)
+        timeout-minutes: 2
         run: python scripts/build_site_data.py
 
       - name: Check R2 connection & measure usage (needs R2 secrets)
@@ -157,7 +257,7 @@ jobs:
         # R2 키가 실제로 동작하는지 매일 확인하고, 무료 한도 계산용 실사용량을 기록한다 (목록 조회 1,000개당 1회)
         if: env.R2_ACCESS_KEY != ''
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 2
         run: python scripts/node/letsart_node.py measure-r2 --no-git
 
       - name: Generate neural voice docent (needs R2 secrets)
@@ -166,7 +266,7 @@ jobs:
         # 음성은 주로 집 아이맥(가정 회선, Chatterbox)이 만든다.
         if: env.R2_ACCESS_KEY != ''
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 7
         run: |
           # 음성 생성이 실패해도 마지막 재빌드는 꼭 돌린다 (작가 프로필 등 앞 단계 결과 반영)
           python scripts/enrich/generate_docent_audio.py --limit "${{ github.event.inputs.audio || '60' }}" || echo "! 음성 생성 실패 — 재빌드는 계속"
@@ -187,7 +287,8 @@ jobs:
         run: python scripts/update_readme_stats.py
 
       - name: Report pipeline health (job summary + issue)
-        # continue-on-error 로 묻히던 실패를 실행 요약과 GitHub 이슈(라벨 pipeline-health)로 남긴다
+        # continue-on-error 로 묻히던 실패를 실행 요약과 GitHub 이슈(라벨 pipeline-health)로 남긴다.
+        # 이 job 만이 아니라 이번 실행의 모든 job(collect·enrich) 단계 결과를 GitHub API 로 합쳐 본다.
         if: always()
         continue-on-error: true
         env:
@@ -196,7 +297,7 @@ jobs:
           LETSART_ALERT_WEBHOOK: ${{ secrets.LETSART_ALERT_WEBHOOK }}   # 선택 — Slack/Discord 웹훅 주소
         run: python scripts/report_health.py
 
-      - name: Commit and push
+      - name: Commit and push (publish)
         if: always()
         run: |
           git config --local user.email "action@github.com"

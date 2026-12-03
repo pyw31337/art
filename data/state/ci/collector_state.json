@@ -1,11 +1,11 @@
 {
   "aic": {
-    "page": 10,
-    "updated_at": "2026-11-30T02:32:49+00:00"
+    "after_id": 214269,
+    "updated_at": "2026-12-02T22:59:23+00:00"
   },
   "cma": {
-    "skip": 2991,
-    "updated_at": "2026-12-01T09:47:51+00:00"
+    "skip": 0,
+    "updated_at": "2026-12-02T22:59:25+00:00"
   },
   "met": {
     "paintings": {
@@ -24,31 +24,31 @@
       "done": true
     },
     "topics": {
-      "word": 0
+      "word": 21
     },
-    "updated_at": "2026-12-02T07:33:48+00:00"
+    "updated_at": "2026-12-02T23:02:58+00:00"
   },
   "wd": {
     "count": {
       "orangerie": 13,
       "marmottan": 65,
-      "orsay": 400,
-      "louvre": 400,
+      "orsay": 407,
+      "louvre": 425,
       "lyon": 209,
       "rouen": 99,
       "brera": 187,
       "petit_palais": 140,
-      "fabre": 400,
+      "fabre": 425,
       "borghese": 119,
       "accademia_venice": 335,
       "capodimonte": 192,
-      "mnac": 400,
-      "thyssen": 400,
-      "prado": 400,
+      "mnac": 405,
+      "thyssen": 425,
+      "prado": 425,
       "bilbao": 99,
-      "uffizi": 400,
-      "tate": 400,
-      "national_gallery": 400,
+      "uffizi": 419,
+      "tate": 401,
+      "national_gallery": 416,
       "british_museum": 93,
       "courtauld": 344,
       "wallace": 157,
@@ -58,25 +58,25 @@
       "vam": 123,
       "van_gogh": 321,
       "kroller": 201,
-      "rijksmuseum": 400,
-      "mauritshuis": 400,
+      "rijksmuseum": 402,
+      "mauritshuis": 425,
       "frans_hals": 293,
-      "ghent": 400,
-      "khm": 400,
+      "ghent": 425,
+      "khm": 420,
       "belvedere": 253,
       "lenbachhaus": 160,
-      "fine_arts_belgium": 400,
-      "bstgs": 400,
-      "gemaeldegalerie": 400,
-      "alte_nationalgalerie": 400,
+      "fine_arts_belgium": 423,
+      "bstgs": 425,
+      "gemaeldegalerie": 425,
+      "alte_nationalgalerie": 403,
       "staedel": 400,
-      "skd": 400,
+      "skd": 403,
       "kunsthalle_hamburg": 342,
       "kunstmuseum_basel": 332,
       "oslo": 400,
       "wallraf": 360,
       "glyptotek": 83,
-      "nationalmuseum_se": 400,
+      "nationalmuseum_se": 401,
       "hermitage": 400,
       "smk": 400,
       "russian_museum": 400,
@@ -112,7 +112,9 @@
       "famsf": 359,
       "npm_taipei": 300,
       "palace_museum": 46
-    }
+    },
+    "idx": 46,
+    "updated_at": "2026-12-02T23:01:04+00:00"
   },
   "nga": {
     "per_class": {
@@ -122,7 +124,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-09T06:04:45.504254+00:00",
-    "updated_at": "2026-12-02T06:04:45+00:00"
+    "updated_at": "2026-12-02T22:59:25+00:00"
   },
   "eu": {
     "what:painting": {
@@ -197,15 +199,43 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 18,
-    "updated_at": "2026-12-02T08:13:30+00:00"
+    "rr": 25,
+    "topic:seollal": {
+      "cursor": "*",
+      "done": true
+    },
+    "topic:chuseok": {
+      "cursor": "*",
+      "done": true
+    },
+    "topic:buddha": {
+      "cursor": "AoREQnuygL/GoQM2LzE2MjQvQk9UQU5ZWExYMjkzMjUxOQ==",
+      "done": false
+    },
+    "topic:halloween": {
+      "cursor": "AoREQn6f5faRkgM/DC8xMjM2L2l0ZW1fVzZGR0tGVDJGUkpQVlVLRllBQTJKUUcySEpSSkJIU1U=",
+      "done": false
+    },
+    "topic:easter": {
+      "cursor": "AoREQ3Cmy46MigMtLzYyOC9QYl83MTc3MQ==",
+      "done": false
+    },
+    "topic:valentine": {
+      "cursor": "AoREQXH3lJDulQM2LzEyOTIvQk9UQU5ZWFVYMTc2NzczMg==",
+      "done": false
+    },
+    "topic:wedding": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfZTgxMDMzMzJkN2I1NDBiY2E1MWIyNjA5MjhkZTA3M2Y=",
+      "done": false
+    },
+    "updated_at": "2026-12-02T22:59:33+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 200
+      "start": 400
     },
     "unit:NPG": {
-      "start": 200
+      "start": 400
     },
     "unit:FSG": {
       "start": 100,
@@ -233,7 +263,7 @@
     "topic:rain": {
       "start": 100
     },
-    "calls_last": 17,
-    "updated_at": "2026-12-02T08:15:26+00:00"
+    "calls_last": 2,
+    "updated_at": "2026-12-02T22:59:29+00:00"
   }
 }

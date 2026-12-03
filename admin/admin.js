@@ -105,7 +105,8 @@
       kpi("미술관·박물관", t.museums, "자동 수집 " + (t.major_museums || 0) + "곳 · 나머지는 수동 입력") + kpi("작가", t.artists, "테마 " + num(t.themes) + "개") + '</div></section>' +
       '<section class="sec"><div class="cols"><div class="card"><h2 class="serif" style="font-size:20px;font-weight:600;letter-spacing:-.04em;margin-bottom:22px">콘텐츠 커버리지</h2><div class="cov">' +
       cov("한국어 해설", c.docent_ko, "음성 도슨트·포커스 스크립트의 원천", c.docent_ko.pct < 20 ? "warn" : "") + cov("음성 녹음", c.voice, "", c.voice.pct < 5 ? "warn" : "") +
-      cov("작품별 초점(액자 줌인 중심)", c.focal, "", "") + cov("색 팔레트", c.palette, "무드·색 검색", "") + '</div></div>' +
+      cov("작품별 초점(액자 줌인 중심)", c.focal, "", "") + cov("색 팔레트", c.palette, "무드·색 검색", "") +
+      cov("이미지 R2 보관", c.r2_images || { n: 0, of: 0, pct: 0 }, "외부 CDN 대신 우리 서버", "") + '</div></div>' +
       '<div class="card"><h2 class="serif" style="font-size:20px;font-weight:600;letter-spacing:-.04em;margin-bottom:6px">이용조건 상태</h2><p style="font-size:14px;color:var(--mute);margin-bottom:20px">명화 ' + num(t.works) + '점 기준</p>' +
       '<div style="font-family:\'Noto Serif KR\',serif;font-size:44px;font-weight:600;letter-spacing:-.05em">' + pctTxt(r.verified_pct) + '</div><p style="font-size:14px;color:var(--ink2);margin:2px 0 16px">확인 완료 ' + num(r.verified) + '점</p><div class="bar">' + rbar + '</div><div class="legend">' + rleg + '</div></div></div></section>' +
       '<section class="sec"><h2>먼저 볼 항목</h2><div class="card" style="margin-top:14px">' + iss + '</div>' + (S.issues.length > 4 ? '<p style="margin-top:12px"><a class="link" href="#/quality">전체 ' + S.issues.length + '건 보기 →</a></p>' : "") + '</section>' +
@@ -170,7 +171,7 @@
     return head("데이터 품질", "점검 항목과 미술관별 현황", "실측값으로만 판단해요. 항목은 빌드마다 다시 계산돼요.") +
       '<div class="card">' + (S.issues.map(issueRow).join("") || '<p class="empty">점검 항목이 없어요.</p>') + '</div>' +
       '<section class="sec"><h2>콘텐츠 커버리지</h2><div class="card" style="margin-top:14px"><div class="cov">' +
-      cov("한국어 해설", c.docent_ko, "", c.docent_ko.pct < 20 ? "warn" : "") + cov("음성 녹음", c.voice, "", c.voice.pct < 5 ? "warn" : "") + cov("작품별 초점", c.focal, "얼굴·주인공") + cov("색 팔레트", c.palette) + cov("위키백과 연결", c.wikipedia) + cov("해설 영상", c.video) + cov("이용조건 확인", c.rights_verified, "", c.rights_verified.pct < 60 ? "warn" : "") + '</div></div></section>' +
+      cov("한국어 해설", c.docent_ko, "", c.docent_ko.pct < 20 ? "warn" : "") + cov("음성 녹음", c.voice, "", c.voice.pct < 5 ? "warn" : "") + cov("작품별 초점", c.focal, "얼굴·주인공") + cov("색 팔레트", c.palette) + cov("이미지 R2 보관", c.r2_images || { n: 0, of: 0, pct: 0 }, "외부 CDN 대신 우리 서버") + cov("위키백과 연결", c.wikipedia) + cov("해설 영상", c.video) + cov("이용조건 확인", c.rights_verified, "", c.rights_verified.pct < 60 ? "warn" : "") + '</div></div></section>' +
       '<section class="sec"><h2>미술관·박물관별 작품 수</h2><p class="sub">작품이 10점 미만이면 홈·검색에서 묶여 보여요.</p><div class="card flush scroll"><table class="tbl"><thead><tr><th>미술관</th><th>수집 방식</th><th class="num">작품</th><th>상태</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>';
   };
 

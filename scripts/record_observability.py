@@ -29,13 +29,14 @@ stats = load(ROOT / "data/v2/stats.json") or {}
 palettes = load(ROOT / "data/enrich/palettes.json") or {}
 now = datetime.now(timezone.utc)
 sources = run.get("sources") or {}
-failed = [k for k, v in sources.items() if v.get("status") != "success"]
+failed = [k for k, v in sources.items() if v.get("status") not in ("success", "partial", "blocked", "skipped")]
+partial = [k for k, v in sources.items() if v.get("status") in ("partial", "blocked", "skipped")]
 
 if not sources:
     collect_status = "not_started"
 elif len(failed) == len(sources):
     collect_status = "failed"
-elif failed:
+elif failed or partial:
     collect_status = "partial"
 else:
     collect_status = "success"
@@ -52,6 +53,8 @@ def _short(err: str) -> str:
 note_parts = []
 if failed:
     note_parts.append("수집 실패: " + ", ".join(f"{SRC_KO.get(k, k)} {_short(sources[k].get('error'))}" for k in failed))
+if partial:
+    note_parts.append("부분 수집: " + ", ".join(f"{SRC_KO.get(k, k)} 신규 {sources[k].get('new', 0)}점" for k in partial))
 ok_src = [k for k in sources if k not in failed]
 if ok_src:
     note_parts.append("정상: " + ", ".join(f"{SRC_KO.get(k, k)} 신규 {sources[k].get('new', 0)}점" for k in ok_src))
