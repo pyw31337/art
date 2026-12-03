@@ -109,18 +109,23 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
           # 다음 job 이 이 커밋 위에서 이어간다. [skip ci] — 중간 상태로 사이트를 다시 빌드·배포하지 않는다.
-          git add -A   # 빌드가 만든 w/·sitemap.xml 까지 — 남은 변경이 있으면 pull --rebase 가 거부한다
+          git add -A   # 빌드가 만든 w/·sitemap.xml 까지 — 남긴 변경이 있으면 pull·checkout 이 거부한다
           if git diff --staged --quiet; then
             echo "변경 없음"
             exit 0
           fi
           git commit -q -m "chore(ingest): collect — daily open-access update [skip ci]"
+          our=$(git rev-parse HEAD)
           pushed=0
-          for i in 1 2 3 4 5; do
-            if git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}"; then
-              if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then pushed=1; break; fi
-            else
-              git rebase --abort 2>/dev/null || true
+          for i in 1 2 3 4 5 6; do
+            # 다른 노드·워크플로가 계속 커밋한다 → 서버 최신으로 맞춘 뒤(reset --hard) 이번 커밋만 다시 얹는다.
+            if git fetch -q origin "${GITHUB_REF_NAME}"; then
+              git reset -q --hard "origin/${GITHUB_REF_NAME}"
+              if git cherry-pick -X theirs "$our" >/dev/null 2>&1 || { git add -A; git -c core.editor=true cherry-pick --continue >/dev/null 2>&1; }; then
+                if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then pushed=1; break; fi
+              else
+                git cherry-pick --abort 2>/dev/null || true
+              fi
             fi
             sleep $((i * 5))
           done
@@ -128,7 +133,6 @@ jobs:
             echo "::error::커밋을 ${GITHUB_REF_NAME} 에 올리지 못했습니다 (다른 노드·워크플로가 계속 커밋 중)"
             exit 1
           fi
-
 
   # ─────────────────────────────────────────────────────────── ② 보강 (약 25분)
   enrich:
@@ -193,19 +197,24 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
-          # 다음 job 이 이 커밋 위에서 이어간다. [skip ci] — 중간 상태로 사이트를 다시 빌드·배포하지 않는다.
-          git add -A   # 빌드가 만든 w/·sitemap.xml 까지 — 남은 변경이 있으면 pull --rebase 가 거부한다
+          # 다음 job(빌드·배포)이 이 커밋 위에서 이어간다. [skip ci]
+          git add -A   # 빌드가 만든 w/·sitemap.xml 까지 — 남긴 변경이 있으면 pull·checkout 이 거부한다
           if git diff --staged --quiet; then
             echo "변경 없음"
             exit 0
           fi
           git commit -q -m "chore(ingest): enrich — daily open-access update [skip ci]"
+          our=$(git rev-parse HEAD)
           pushed=0
-          for i in 1 2 3 4 5; do
-            if git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}"; then
-              if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then pushed=1; break; fi
-            else
-              git rebase --abort 2>/dev/null || true
+          for i in 1 2 3 4 5 6; do
+            # 다른 노드·워크플로가 계속 커밋한다 → 서버 최신으로 맞춘 뒤(reset --hard) 이번 커밋만 다시 얹는다.
+            if git fetch -q origin "${GITHUB_REF_NAME}"; then
+              git reset -q --hard "origin/${GITHUB_REF_NAME}"
+              if git cherry-pick -X theirs "$our" >/dev/null 2>&1 || { git add -A; git -c core.editor=true cherry-pick --continue >/dev/null 2>&1; }; then
+                if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then pushed=1; break; fi
+              else
+                git cherry-pick --abort 2>/dev/null || true
+              fi
             fi
             sleep $((i * 5))
           done
@@ -213,7 +222,6 @@ jobs:
             echo "::error::커밋을 ${GITHUB_REF_NAME} 에 올리지 못했습니다 (다른 노드·워크플로가 계속 커밋 중)"
             exit 1
           fi
-
 
   # ─────────────────────────────────────────────────────────── ③ 빌드·배포·음성 (약 30분)
   publish:
@@ -321,20 +329,24 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
-          # 푸시까지 확인한다 — pull 만 성공하고 push 가 밀리면 단계는 성공으로 보이지만 빌드 결과가 사라진다
-          # (2026-12-03 실행: 노드가 계속 커밋해 publish 결과가 main 에 올라가지 않았다).
-          git add -A   # 빌드가 만든 w/·sitemap.xml 까지 — 남은 변경이 있으면 pull --rebase 가 거부한다
+          # 푸시까지 확인한다 — push 가 밀리면 단계는 성공으로 보이지만 빌드 결과가 사라진다.
+          git add -A   # 빌드가 만든 w/·sitemap.xml 까지 — 남긴 변경이 있으면 pull·checkout 이 거부한다
           if git diff --staged --quiet; then
             echo "변경 없음"
             exit 0
           fi
           git commit -q -m "chore(ingest): daily open-access update"
+          our=$(git rev-parse HEAD)
           pushed=0
-          for i in 1 2 3 4 5; do
-            if git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}"; then
-              if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then pushed=1; break; fi
-            else
-              git rebase --abort 2>/dev/null || true
+          for i in 1 2 3 4 5 6; do
+            # 다른 노드·워크플로가 계속 커밋한다 → 서버 최신으로 맞춘 뒤(reset --hard) 이번 커밋만 다시 얹는다.
+            if git fetch -q origin "${GITHUB_REF_NAME}"; then
+              git reset -q --hard "origin/${GITHUB_REF_NAME}"
+              if git cherry-pick -X theirs "$our" >/dev/null 2>&1 || { git add -A; git -c core.editor=true cherry-pick --continue >/dev/null 2>&1; }; then
+                if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then pushed=1; break; fi
+              else
+                git cherry-pick --abort 2>/dev/null || true
+              fi
             fi
             sleep $((i * 5))
           done
