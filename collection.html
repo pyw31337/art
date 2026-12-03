@@ -218,7 +218,7 @@
                 return `<a href="glossary.html?term=${encodeURIComponent(term)}">${esc(term)}</a>`;
               }).join(", ");
             }
-            return `<div><dt>${esc(f.k)}</dt><dd>${v}${f.maps ? ` <a class="map" href="${esc(f.maps)}" target="_blank" rel="noopener">${icon("external")} 지도</a>` : ""}</dd></div>`;
+            return `<div><dt>${esc(f.k)}</dt><dd>${v}${f.maps ? ` <a class="map" href="${esc(f.maps)}" target="_blank" rel="noopener">지도 ↗</a>` : ""}</dd></div>`;
           }).join("")}</dl>`;
         }
 

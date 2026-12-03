@@ -7,13 +7,21 @@
 <link rel="stylesheet" href="assets/app/app.css">
 <link rel="stylesheet" href="assets/app/pages.css">
 <style>
-  .glossary { max-width: 720px; margin: 40px auto; padding: 0 20px; }
-  .glossary h1 { font-family: var(--font-serif); font-size: 32px; margin-bottom: 8px; }
-  .glossary .en { color: var(--mute); font-size: 15px; }
-  .glossary .period { font-size: 13px; color: var(--teal-d); font-weight: 600; margin: 12px 0; }
-  .glossary p { line-height: 1.7; margin: 16px 0; }
-  .glossary .works, .glossary .artists { margin-top: 20px; }
-  .glossary .works a, .glossary .artists a { color: var(--teal-d); }
+  .g-wrap { max-width: 820px; margin: 0 auto; padding: 48px 24px 80px; }
+  .g-back { display: inline-flex; align-items: center; gap: 6px; color: var(--mute); font-size: 14px; margin-bottom: 28px; }
+  .g-back:hover { color: var(--ink); }
+  .g-kind { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--teal-d); text-transform: uppercase; }
+  .g-wrap h1 { font-family: var(--font-serif); font-size: clamp(36px, 5vw, 52px); font-weight: 600; letter-spacing: -0.04em; margin: 8px 0 4px; }
+  .g-en { color: var(--mute); font-size: 16px; margin-bottom: 12px; }
+  .g-period { display: inline-flex; align-items: center; gap: 6px; background: var(--paper-2); color: var(--ink); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; margin: 16px 0 24px; }
+  .g-lead { font-size: 18px; line-height: 1.7; color: var(--ink); margin: 0 0 28px; }
+  .g-body { font-size: 16px; line-height: 1.75; color: var(--ink); }
+  .g-section { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .g-section h2 { font-family: var(--font-serif); font-size: 22px; font-weight: 600; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+  .g-section h2 .icon { width: 20px; height: 20px; color: var(--teal-d); }
+  .g-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .g-chip { display: inline-block; padding: 8px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--ink); }
+  .g-chip:hover { border-color: var(--teal-d); color: var(--teal-d); }
 </style>
 </head>
 <body>
@@ -25,19 +33,30 @@
   const data = await fetch("data/v2/glossary.json").then(r => r.json()).catch(() => ({}));
   const g = data[term] || {};
   const app = document.getElementById("app");
-  if (!g.summary) {
-    app.innerHTML = `<div class="glossary"><h1>용어를 찾을 수 없습니다</h1><p><a href="explore.html">탐색으로 돌아가기</a></p></div>`;
+  if (!g.summary && !g.desc) {
+    app.innerHTML = `<div class="g-wrap"><p class="g-back"><a href="javascript:history.back()">← 돌아가기</a></p><h1>용어를 찾을 수 없습니다</h1><p><a href="explore.html">탐색으로 돌아가기</a></p></div>`;
     return;
   }
+  const kind = g.type === "movement" ? "사조" : g.type === "genre" ? "장르" : "기법";
   app.innerHTML = `
-    <div class="glossary">
-      <p style="margin-bottom:20px"><a href="javascript:history.back()">← 돌아가기</a></p>
+    <div class="g-wrap">
+      <a class="g-back" href="javascript:history.back()">← 돌아가기</a>
+      <div class="g-kind">${kind}</div>
       <h1>${term}</h1>
-      <div class="en">${g.en || ""}</div>
-      <div class="period">${g.period || ""} · ${g.type === "movement" ? "사조" : g.type === "genre" ? "장르" : "기법"}</div>
-      <p>${g.desc || g.summary}</p>
-      ${g.works ? `<div class="works"><strong>대표 작품</strong><br>${g.works.map(w => `<a href="explore.html?q=${encodeURIComponent(w)}">${w}</a>`).join(" · ")}</div>` : ""}
-      ${g.artists ? `<div class="artists"><strong>대표 작가</strong><br>${g.artists.map(a => `<a href="explore.html?q=${encodeURIComponent(a)}">${a}</a>`).join(" · ")}</div>` : ""}
+      <div class="g-en">${g.en || ""}</div>
+      <div class="g-period">${icon("timeline")} ${g.period || "시기 미상"}</div>
+      <p class="g-lead">${g.summary || ""}</p>
+      <div class="g-body">${g.desc || ""}</div>
+      ${g.works && g.works.length ? `
+        <div class="g-section">
+          <h2>${icon("image")} 대표 작품</h2>
+          <div class="g-chips">${g.works.map(w => `<a class="g-chip" href="explore.html?q=${encodeURIComponent(w)}">${w}</a>`).join("")}</div>
+        </div>` : ""}
+      ${g.artists && g.artists.length ? `
+        <div class="g-section">
+          <h2>${icon("artist")} 대표 작가</h2>
+          <div class="g-chips">${g.artists.map(a => `<a class="g-chip" href="explore.html?q=${encodeURIComponent(a)}">${a}</a>`).join("")}</div>
+        </div>` : ""}
     </div>`;
 })();
 </script>
