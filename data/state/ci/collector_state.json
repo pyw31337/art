@@ -1,11 +1,11 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-03T01:18:57+00:00"
+    "updated_at": "2026-12-03T02:39:16+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-03T01:19:24+00:00"
+    "updated_at": "2026-12-03T02:41:44+00:00"
   },
   "met": {
     "paintings": {
@@ -32,21 +32,21 @@
     "count": {
       "orangerie": 13,
       "marmottan": 65,
-      "orsay": 407,
-      "louvre": 425,
+      "orsay": 409,
+      "louvre": 450,
       "lyon": 209,
       "rouen": 99,
-      "brera": 187,
+      "brera": 188,
       "petit_palais": 140,
-      "fabre": 425,
+      "fabre": 448,
       "borghese": 119,
       "accademia_venice": 335,
       "capodimonte": 192,
       "mnac": 405,
       "thyssen": 425,
-      "prado": 425,
+      "prado": 443,
       "bilbao": 99,
-      "uffizi": 419,
+      "uffizi": 420,
       "tate": 401,
       "national_gallery": 416,
       "british_museum": 93,
@@ -100,10 +100,10 @@
       "nelson_atkins": 127,
       "indianapolis": 425,
       "mia": 425,
-      "slam": 400,
-      "lacma": 400,
-      "mfah": 400,
-      "getty": 400,
+      "slam": 405,
+      "lacma": 425,
+      "mfah": 425,
+      "getty": 425,
       "tokyo_nm": 48,
       "art_gallery_nsw": 219,
       "nmwa_tokyo": 173,
@@ -113,8 +113,8 @@
       "npm_taipei": 300,
       "palace_museum": 46
     },
-    "idx": 69,
-    "updated_at": "2026-12-03T01:20:18+00:00"
+    "idx": 14,
+    "updated_at": "2026-12-03T02:54:22+00:00"
   },
   "nga": {
     "per_class": {
@@ -124,7 +124,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-09T06:04:45.504254+00:00",
-    "updated_at": "2026-12-03T01:19:24+00:00"
+    "updated_at": "2026-12-03T02:41:44+00:00"
   },
   "eu": {
     "what:painting": {
@@ -199,7 +199,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 29,
+    "rr": 31,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -244,14 +244,22 @@
       "cursor": "AoREQ3Pxwd34+gI/Vy8zNzYvcGhvdG9ncmFwaHlfUHJvdmlkZWRDSE9fUm95YWxfSW5zdGl0dXRlX2Zvcl9DdWx0dXJhbF9IZXJpdGFnZV9fS0lLX0lSUEFfX19CcnVzc2Vsc19fQmVsZ2l1bV9fS0lLX0lSUEFfbl9fMTEwNjM1MjM=",
       "done": false
     },
-    "updated_at": "2026-12-03T01:19:30+00:00"
+    "topic:tea": {
+      "cursor": "AoREQ3Pxwd34+gI/Vy8zNzYvcGhvdG9ncmFwaHlfUHJvdmlkZWRDSE9fUm95YWxfSW5zdGl0dXRlX2Zvcl9DdWx0dXJhbF9IZXJpdGFnZV9fS0lLX0lSUEFfX19CcnVzc2Vsc19fQmVsZ2l1bV9fS0lLX0lSUEFfbl9fMTEwNTU2MjI=",
+      "done": false
+    },
+    "topic:book": {
+      "cursor": "AoREQ3mrx8zdnQM/Ay8yMDQ4MjA4L2V1cm9wZWFuYV9mYXNoaW9uXzE0OTAwMDc=",
+      "done": false
+    },
+    "updated_at": "2026-12-03T02:41:52+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 600
+      "start": 700
     },
     "unit:NPG": {
-      "start": 600
+      "start": 700
     },
     "unit:FSG": {
       "start": 100,
@@ -280,6 +288,6 @@
       "start": 100
     },
     "calls_last": 2,
-    "updated_at": "2026-12-03T01:19:27+00:00"
+    "updated_at": "2026-12-03T02:41:50+00:00"
   }
 }
