@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261203T100306Z",
-  "observed_at": "2026-12-03T10:03:06.935039+00:00",
+  "run_id": "art-20261203T113331Z",
+  "observed_at": "2026-12-03T11:33:31.817880+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
@@ -21,21 +21,21 @@
     },
     "analyze": {
       "status": "success",
-      "ok": 7945,
+      "ok": 7953,
       "detail": "palette extraction (cumulative)"
     },
     "quality": {
       "status": "success",
-      "with_korean_docent": 1857
+      "with_korean_docent": 1868
     },
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-03T10:01:14+00:00"
+      "built_at": "2026-12-03T11:31:57+00:00"
     }
   },
   "counts": {
-    "records": 62733,
+    "records": 63183,
     "increment": 450,
     "by_source": {
       "eco": 7865,
@@ -43,34 +43,34 @@
       "cma": 4878,
       "aic": 2609,
       "met": 10488,
-      "wd": 25188,
+      "wd": 25338,
       "nga": 5422,
-      "eu": 2400,
-      "si": 2400,
+      "eu": 2550,
+      "si": 2550,
       "emu": 1449
     },
-    "images_on_r2": 14610,
+    "images_on_r2": 15403,
     "with_voice_audio": 36,
-    "with_wikipedia": 1127,
-    "with_videos": 14937,
+    "with_wikipedia": 1209,
+    "with_videos": 14974,
     "museums": 169,
     "museums_50plus": 95,
-    "photos": 30131,
+    "photos": 30843,
     "by_genre": {
-      "modern": 11561,
-      "print": 2884,
-      "painting": 36975,
+      "modern": 11615,
+      "print": 2944,
+      "painting": 37270,
       "object": 6383,
-      "sculpture": 1204,
-      "photo_art": 3726,
-      "photo": 29583,
-      "contemporary": 548
+      "sculpture": 1215,
+      "photo_art": 3756,
+      "photo": 30258,
+      "contemporary": 585
     },
     "themes": 76,
     "topics": 119
   },
   "collector_node": "ci",
-  "note": "부분 수집: 메트로폴리탄 신규 0점 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점, 워싱턴 내셔널 갤러리 신규 0점, si 신규 150점, eu 신규 150점, 메트로폴리탄 신규 0점, 세계 미술관(위키데이터) 신규 150점 · 공개 작품 62,733점 · 사진 30,131장",
+  "note": "부분 수집: 메트로폴리탄 신규 0점 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점, 워싱턴 내셔널 갤러리 신규 0점, si 신규 150점, eu 신규 150점, 메트로폴리탄 신규 0점, 세계 미술관(위키데이터) 신규 150점 · 공개 작품 63,183점 · 사진 30,843장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
