@@ -109,7 +109,7 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
           # 다음 job 이 이 커밋 위에서 이어간다. [skip ci] — 중간 상태로 사이트를 다시 빌드·배포하지 않는다.
-          git add data/
+          git add -A   # 빌드가 만든 w/·sitemap.xml 까지 — 남은 변경이 있으면 pull --rebase 가 거부한다
           if git diff --staged --quiet; then
             echo "변경 없음"
             exit 0
@@ -194,7 +194,7 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
           # 다음 job 이 이 커밋 위에서 이어간다. [skip ci] — 중간 상태로 사이트를 다시 빌드·배포하지 않는다.
-          git add data/
+          git add -A   # 빌드가 만든 w/·sitemap.xml 까지 — 남은 변경이 있으면 pull --rebase 가 거부한다
           if git diff --staged --quiet; then
             echo "변경 없음"
             exit 0
@@ -323,7 +323,7 @@ jobs:
           git config --local user.name "GitHub Action Bot"
           # 푸시까지 확인한다 — pull 만 성공하고 push 가 밀리면 단계는 성공으로 보이지만 빌드 결과가 사라진다
           # (2026-12-03 실행: 노드가 계속 커밋해 publish 결과가 main 에 올라가지 않았다).
-          git add data/ w/ sitemap.xml README.md
+          git add -A   # 빌드가 만든 w/·sitemap.xml 까지 — 남은 변경이 있으면 pull --rebase 가 거부한다
           if git diff --staged --quiet; then
             echo "변경 없음"
             exit 0
