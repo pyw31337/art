@@ -43,8 +43,23 @@ def block(s: dict) -> str:
     ]
     lc = s.get("last_collect") or {}
     if lc.get("sources"):
-        bad = [k for k, v in lc["sources"].items() if (v or {}).get("status") != "success"]
-        lines.append(f"- 마지막 수집: 신규 {n(lc.get('total_new', 0))}점" + (f" · 실패한 출처: {', '.join(bad)}" if bad else " · 모든 출처 정상"))
+        # 상태를 한 덩어리 '실패'로 보이지 않게 나눈다:
+        #   blocked = 그 서버가 이 러너 IP를 막은 것(다른 노드가 이어받음), partial = 일부만 실패, failed = 수집 자체 실패
+        groups = {"failed": [], "blocked": [], "partial": [], "skipped": []}
+        for k, v in lc["sources"].items():
+            st = (v or {}).get("status")
+            if st in groups:
+                groups[st].append(k)
+        note = ""
+        if groups["failed"]:
+            note += f" · 실패한 출처: {', '.join(groups['failed'])}"
+        if groups["blocked"]:
+            note += f" · 차단된 출처: {', '.join(groups['blocked'])}"
+        if groups["partial"]:
+            note += f" · 일부 실패: {', '.join(groups['partial'])}"
+        if groups["skipped"]:
+            note += f" · 건너뛴 출처: {', '.join(groups['skipped'])}"
+        lines.append(f"- 마지막 수집: 신규 {n(lc.get('total_new', 0))}점" + (note or " · 모든 출처 정상"))
     lines.append(END)
     return "\n".join(lines)
 
