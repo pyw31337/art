@@ -564,6 +564,11 @@ def main():
             w["video"] = {"title": reg.get("video_title"), "channel": reg.get("channel_name"), "url": reg.get("youtube_url")}
             w["review"] = clean(reg.get("review_summary"))
             w["takeaway"] = clean(reg.get("curator_takeaway"))
+            official = reg.get("official_catalog") or {}
+            official_url = urllib.parse.urlsplit(str(official.get("url") or ""))
+            if (not w.get("source_url") and official_url.scheme == "https"
+                    and official_url.hostname and not official_url.username and not official_url.password):
+                w["source_url"] = official_url.geturl()
         if w["id"] in palettes:
             w["palette"] = palettes[w["id"]]
         ww = wiki_works.get(w["id"]) or {}
