@@ -1,380 +1,482 @@
 {
- "_doc": "작품 한국어 제목 수동 사전: {작가ID: {미술관 원제(영어): [대표 한국어 제목, 별칭…]}}. 위키데이터 이름과 원제 표기가 달라 자동으로 못 맞춘 작품을 사람이 확인해 넣는다. 첫 번째 이름이 화면 제목이 되고, 나머지는 해설 영상 연결용 별칭. 작가ID 를 모르면 '*' (작가 무관, 아주 고유한 제목만).",
- "a-albrecht-durer": {
-  "The Four Horsemen of the Apocalypse, from The Apocalypse": [
-   "묵시록의 네 기사",
-   "묵시록의 4기사"
-  ]
- },
- "a-auguste-renoir": {
-  "Gabrielle et Jean": [
-   "가브리엘과 장"
-  ],
-  "Country Dance": [
-   "시골의 무도회"
-  ],
-  "Woman After Bath": [
-   "목욕 후의 여인"
-  ]
- },
- "a-camille-pissarro": {
-  "Le Boulevard de Montmartre, Matinée de Printemps": [
-   "몽마르트르 대로, 봄 아침"
-  ]
- },
- "a-claude-monet": {
-  "La Seine à Argenteuil": [
-   "아르장퇴유의 센강"
-  ],
-  "Le Bassin des Nymphéas": [
-   "수련 연못"
-  ],
-  "Le Père Paul": [
-   "폴 영감의 초상"
-  ],
-  "The Houses of Parliament (Effect of Fog)": [
-   "런던 국회의사당, 안개 효과",
-   "런던 국회의사당",
-   "국회의사당"
-  ],
-  "Waterloo Bridge": [
-   "워털루 다리"
-  ],
-  "Nympheas": [
-   "수련"
-  ],
-  "The Argenteuil Bridge": [
-   "아르장퇴유의 다리"
-  ],
-  "Impression, Sunrise": [
-   "인상, 해돋이"
-  ],
-  "Water Lilies": [
-   "수련"
-  ],
-  "The Water Lily Pond": [
-   "수련 연못"
-  ]
- },
- "a-diego-velazquez": {
-  "Portrait of Juan Pareja": [
-   "후안 데 파레하의 초상",
-   "후안 데 파레하"
-  ]
- },
- "a-edgar-degas": {
-  "The Millinery Shop": [
-   "모자 가게"
-  ],
-  "The Ballet Rehearsal": [
-   "발레 리허설"
-  ],
-  "After The Bath": [
-   "목욕 후"
-  ],
-  "Café-Concert": [
-   "카페 콩세르"
-  ]
- },
- "a-hilaire-germain-edgar-degas": {
-  "The Millinery Shop": [
-   "모자 가게"
-  ]
- },
- "a-edouard-manet": {
-  "A Game of Croquet": [
-   "크로케 경기"
-  ],
-  "Berthe Morisot": [
-   "베르트 모리조"
-  ],
-  "Portrait of Berthe Morisot with a Fan": [
-   "부채를 든 베르트 모리조"
-  ],
-  "Stéphane Mallarmé": [
-   "스테파 말라르메의 초상"
-  ],
-  "A Matador": [
-   "투우사"
-  ],
-  "At the Races": [
-   "경마장에서"
-  ],
-  "Woman Reading": [
-   "책 읽는 여인"
-  ]
- },
- "a-el-greco": {
-  "Saint Peter in Tears": [
-   "성 베드로의 눈물"
-  ],
-  "Saint Jerome": [
-   "성 히에로니무스",
-   "성 제롬"
-  ]
- },
- "a-frederic-bazille": {
-  "Portrait of Renoir": [
-   "르누아르의 초상"
-  ]
- },
- "a-gustave-courbet": {
-  "After the Hunt": [
-   "사냥 후"
-  ],
-  "Nude Woman with a Dog": [
-   "개와 함께 있는 누드 여인"
-  ]
- },
- "a-jan-van-eyck": {
-  "Portrait of Giovanni Arnolfini": [
-   "조반니 아르놀피니의 초상"
-  ]
- },
- "a-jean-auguste-dominique-ingres": {
-  "Jacques-Louis Leblanc": [
-   "자크 루이 르블랑"
-  ],
-  "Jacques-Louis Leblanc (1774–1846)": [
-   "자크 루이 르블랑"
-  ],
-  "Odalisque": [
-   "오달리스크"
-  ]
- },
- "a-jean-francois-millet": {
-  "Shepherdess and Her Flock": [
-   "양치기 소녀와 양 떼"
-  ]
- },
- "a-johannes-vermeer": {
-  "A Lady Writing": [
-   "편지를 쓰는 여인"
-  ],
-  "Woman Reading a Letter": [
-   "편지를 읽는 여인"
-  ]
- },
- "a-joseph-mallord-william-turner": {
-  "View of London from Greenwich": [
-   "그리니치에서 바라본 런던"
-  ]
- },
- "a-nicolas-poussin": {
-  "Le Massacre des Innocents": [
-   "영아 학살",
-   "헤롯왕에게 학살당하는 아기들"
-  ]
- },
- "a-paul-cezanne": {
-  "Chestnut Trees at Jas de Bouffan": [
-   "자 드 부팡의 밤나무"
-  ],
-  "Gustave Geffroy": [
-   "귀스타브 제프루아의 초상"
-  ],
-  "Louis Guillaume": [
-   "루이 기욤의 초상"
-  ],
-  "Man with Pipe": [
-   "파이프를 문 남자"
-  ],
-  "Portrait de Madame Cézanne": [
-   "세잔 부인의 초상"
-  ],
-  "The banks of the Marne": [
-   "마른강 기슬"
-  ],
-  "Still Life with Flowers and Fruit": [
-   "꽃과 과일이 있는 정물"
-  ]
- },
- "a-paul-gauguin": {
-  "D'ou venons-nous? Que sommes-nous? Où allons-nous?": [
-   "우리는 어디서 왔고, 우리는 무엇이며, 우리는 어디로 가는가"
-  ],
-  "Self-Portrait in a Hat": [
-   "모자를 쓴 자화상"
-  ],
-  "Woman with a Mango": [
-   "망고를 든 여인"
-  ],
-  "Two Women": [
-   "두 여인"
-  ],
-  "Tahitian Landscape": [
-   "타히티 풍경"
-  ],
-  "Woman at the Beach": [
-   "해변의 여인"
-  ],
-  "Te Atua (The Gods)": [
-   "테 아투아(신들)"
-  ],
-  "Landscape with a Horse": [
-   "말이 있는 풍경"
-  ]
- },
- "a-paul-signac": {
-  "Marseilles": [
-   "마르세유"
-  ]
- },
- "a-peter-paul-rubens": {
-  "Rubens, Helena Fourment (1614–1673), and Their Son Frans (1633–1678)": [
-   "루벤스와 헬레나 푸르망, 아들 프란스"
-  ],
-  "The Assumption of Mary": [
-   "성모 승천"
-  ],
-  "Susanna": [
-   "수산나"
-  ],
-  "Lion": [
-   "사자"
-  ]
- },
- "a-raffaello-sanzio": {
-  "Portrait of Young Woman with Unicorn (Lady with unicorn)": [
-   "유니콘을 든 젊은 여인"
-  ]
- },
- "a-rembrandt-harmenszoon-van-rijn": {
-  "Christ Crucified Between the Two Thieves": [
-   "세 개의 십자가",
-   "십자가에 못 박힌 예수와 두 명의 도적"
-  ]
- },
- "a-rogier-van-der-weyden": {
-  "Francesco d'Este (born ca. 1429, died after 1486)": [
-   "프란체스코 데스테의 초상"
-  ]
- },
- "a-sandro-botticelli": {
-  "The Virgin and Child (The Madonna of the Book)": [
-   "책의 성모",
-   "성모자"
-  ]
- },
- "a-vincent-van-gogh": {
-  "Bridge at Arles (Pont de Langlois)": [
-   "아를의 랑글루아 다리",
-   "랑글루아 다리"
-  ],
-  "The Langlois bridge": [
-   "랑글루아 다리",
-   "아를의 랑글루아 다리"
-  ],
-  "Daubigny's Garden": [
-   "도비니의 정원"
-  ],
-  "Eugène Boch": [
-   "외젠 보흐의 초상"
-  ],
-  "Evening (after Millet)": [
-   "저녁(밀레를 따라서)"
-  ],
-  "Falling Leaves (Les Alyscamps)": [
-   "알리스캉의 낙엽",
-   "떨어지는 가을 낙엽"
-  ],
-  "Head of a Skeleton with a Burning Cigarette": [
-   "담배 피는 해골",
-   "불붙은 담배를 문 해골"
-  ],
-  "In the Café: Agostina Segatori in Le Tambourin": [
-   "카페 탕부랭의 아고스티나 세가토리"
-  ],
-  "Interior of a restaurant": [
-   "식당 내부"
-  ],
-  "Les Vessenots in Auvers": [
-   "오베르의 베스노"
-  ],
-  "Peach Trees in Blossom": [
-   "꽃 피는 복숭아나무"
-  ],
-  "Orchard in Blossom (Plum Trees)": [
-   "꽃 피는 과수원(자두나무)"
-  ],
-  "The Flowering Orchard": [
-   "꽃 피는 과수원"
-  ],
-  "Portrait of Artist's Mother": [
-   "화가 어머니의 초상"
-  ],
-  "Portrait of Joseph Roulin": [
-   "조제프 룰랭의 초상"
-  ],
-  "Portrait of the Postman Joseph Roulin": [
-   "우체부 조제프 룰랭의 초상"
-  ],
-  "Self-Portrait in a Straw Hat": [
-   "밀짚모자를 쓴 자화상"
-  ],
-  "Self-Portrait with Straw Hat": [
-   "밀짚모자를 쓴 자화상"
-  ],
-  "Self-Portrait with a Straw Hat (obverse: The Potato Peeler)": [
-   "밀짚모자를 쓴 자화상"
-  ],
-  "Still Life with Potatoes": [
-   "감자가 있는 정물"
-  ],
-  "The Bedroom": [
-   "아를의 침실",
-   "아를의 방",
-   "고흐의 방"
-  ],
-  "The Old Tower": [
-   "뉴넌의 옟 교회 탑"
-  ],
-  "The old tower at Nuenen": [
-   "뉴넌의 옟 교회 탑"
-  ],
-  "The Road Menders": [
-   "도로 보수공들"
-  ],
-  "Vase of Roses": [
-   "장미가 담긴 꽃병"
-  ],
-  "Vase with Red and White Flowers": [
-   "붉은 꽃과 흰 꽃이 담긴 꽃병"
-  ],
-  "View of Paris": [
-   "파리 풍경"
-  ],
-  "Wheat Field Behind Saint-Paul Hospital with a Reaper": [
-   "수확하는 사람이 있는 밀밭"
-  ],
-  "Wheatfield with a Reaper": [
-   "수확하는 사람이 있는 밀밭"
-  ],
-  "Undergrowth": [
-   "덤불"
-  ],
-  "Autumn landscape": [
-   "가을 풍경"
-  ],
-  "Landscape at Saint-Rémy (Enclosed Field with Peasant)": [
-   "생레미의 풍경(농부가 있는 울타리 친 밀밭)"
-  ],
-  "The Starry Night": [
-   "별이 빛나는 밤",
-   "별이 빛나는 밤 (고흐)"
-  ],
-  "Sunflowers": [
-   "해바라기"
-  ]
- },
- "a-william-adolphe-bouguereau": {
-  "Rêverie": [
-   "몽상"
-  ]
- },
- "a-edvard-munch": {
-  "The Scream": [
-   "절규"
-  ]
- }
+  "_doc": "작품 한국어 제목 수동 사전: {작가ID: {미술관 원제(영어): [대표 한국어 제목, 별칭…]}}. 위키데이터 이름과 원제 표기가 달라 자동으로 못 맞춘 작품을 사람이 확인해 넣는다. 첫 번째 이름이 화면 제목이 되고, 나머지는 해설 영상 연결용 별칭. 작가ID 를 모르면 '*' (작가 무관, 아주 고유한 제목만).",
+  "a-albrecht-durer": {
+    "The Four Horsemen of the Apocalypse, from The Apocalypse": [
+      "묵시록의 네 기사",
+      "묵시록의 4기사"
+    ]
+  },
+  "a-auguste-renoir": {
+    "Gabrielle et Jean": [
+      "가브리엘과 장"
+    ],
+    "Country Dance": [
+      "시골의 무도회"
+    ],
+    "Woman After Bath": [
+      "목욕 후의 여인"
+    ]
+  },
+  "a-camille-pissarro": {
+    "Le Boulevard de Montmartre, Matinée de Printemps": [
+      "몽마르트르 대로, 봄 아침"
+    ]
+  },
+  "a-claude-monet": {
+    "La Seine à Argenteuil": [
+      "아르장퇴유의 센강"
+    ],
+    "Le Bassin des Nymphéas": [
+      "수련 연못"
+    ],
+    "Le Père Paul": [
+      "폴 영감의 초상"
+    ],
+    "The Houses of Parliament (Effect of Fog)": [
+      "런던 국회의사당, 안개 효과",
+      "런던 국회의사당",
+      "국회의사당"
+    ],
+    "Waterloo Bridge": [
+      "워털루 다리"
+    ],
+    "Nympheas": [
+      "수련"
+    ],
+    "The Argenteuil Bridge": [
+      "아르장퇴유의 다리"
+    ],
+    "Impression, Sunrise": [
+      "인상, 해돋이"
+    ],
+    "Water Lilies": [
+      "수련"
+    ],
+    "The Water Lily Pond": [
+      "수련 연못"
+    ],
+    "Rouen Cathedral": [
+      "루앙 대성당"
+    ],
+    "Woman with a Parasol": [
+      "양산을 든 여인"
+    ],
+    "Haystacks": [
+      "건초더미"
+    ]
+  },
+  "a-diego-velazquez": {
+    "Portrait of Juan Pareja": [
+      "후안 데 파레하의 초상",
+      "후안 데 파레하"
+    ]
+  },
+  "a-edgar-degas": {
+    "The Millinery Shop": [
+      "모자 가게"
+    ],
+    "The Ballet Rehearsal": [
+      "발레 리허설"
+    ],
+    "After The Bath": [
+      "목욕 후"
+    ],
+    "Café-Concert": [
+      "카페 콩세르"
+    ]
+  },
+  "a-hilaire-germain-edgar-degas": {
+    "The Millinery Shop": [
+      "모자 가게"
+    ]
+  },
+  "a-edouard-manet": {
+    "A Game of Croquet": [
+      "크로케 경기"
+    ],
+    "Berthe Morisot": [
+      "베르트 모리조"
+    ],
+    "Portrait of Berthe Morisot with a Fan": [
+      "부채를 든 베르트 모리조"
+    ],
+    "Stéphane Mallarmé": [
+      "스테파 말라르메의 초상"
+    ],
+    "A Matador": [
+      "투우사"
+    ],
+    "At the Races": [
+      "경마장에서"
+    ],
+    "Woman Reading": [
+      "책 읽는 여인"
+    ]
+  },
+  "a-el-greco": {
+    "Saint Peter in Tears": [
+      "성 베드로의 눈물"
+    ],
+    "Saint Jerome": [
+      "성 히에로니무스",
+      "성 제롬"
+    ]
+  },
+  "a-frederic-bazille": {
+    "Portrait of Renoir": [
+      "르누아르의 초상"
+    ]
+  },
+  "a-gustave-courbet": {
+    "After the Hunt": [
+      "사냥 후"
+    ],
+    "Nude Woman with a Dog": [
+      "개와 함께 있는 누드 여인"
+    ]
+  },
+  "a-jan-van-eyck": {
+    "Portrait of Giovanni Arnolfini": [
+      "조반니 아르놀피니의 초상"
+    ]
+  },
+  "a-jean-auguste-dominique-ingres": {
+    "Jacques-Louis Leblanc": [
+      "자크 루이 르블랑"
+    ],
+    "Jacques-Louis Leblanc (1774–1846)": [
+      "자크 루이 르블랑"
+    ],
+    "Odalisque": [
+      "오달리스크"
+    ]
+  },
+  "a-jean-francois-millet": {
+    "Shepherdess and Her Flock": [
+      "양치기 소녀와 양 떼"
+    ]
+  },
+  "a-johannes-vermeer": {
+    "A Lady Writing": [
+      "편지를 쓰는 여인"
+    ],
+    "Woman Reading a Letter": [
+      "편지를 읽는 여인"
+    ],
+    "Girl with a Pearl Earring": [
+      "진주 귀고리를 한 소녀"
+    ],
+    "The Milkmaid": [
+      "우유 따르는 여인"
+    ]
+  },
+  "a-joseph-mallord-william-turner": {
+    "View of London from Greenwich": [
+      "그리니치에서 바라본 런던"
+    ]
+  },
+  "a-nicolas-poussin": {
+    "Le Massacre des Innocents": [
+      "영아 학살",
+      "헤롯왕에게 학살당하는 아기들"
+    ]
+  },
+  "a-paul-cezanne": {
+    "Chestnut Trees at Jas de Bouffan": [
+      "자 드 부팡의 밤나무"
+    ],
+    "Gustave Geffroy": [
+      "귀스타브 제프루아의 초상"
+    ],
+    "Louis Guillaume": [
+      "루이 기욤의 초상"
+    ],
+    "Man with Pipe": [
+      "파이프를 문 남자"
+    ],
+    "Portrait de Madame Cézanne": [
+      "세잔 부인의 초상"
+    ],
+    "The banks of the Marne": [
+      "마른강 기슬"
+    ],
+    "Still Life with Flowers and Fruit": [
+      "꽃과 과일이 있는 정물"
+    ]
+  },
+  "a-paul-gauguin": {
+    "D'ou venons-nous? Que sommes-nous? Où allons-nous?": [
+      "우리는 어디서 왔고, 우리는 무엇이며, 우리는 어디로 가는가"
+    ],
+    "Self-Portrait in a Hat": [
+      "모자를 쓴 자화상"
+    ],
+    "Woman with a Mango": [
+      "망고를 든 여인"
+    ],
+    "Two Women": [
+      "두 여인"
+    ],
+    "Tahitian Landscape": [
+      "타히티 풍경"
+    ],
+    "Woman at the Beach": [
+      "해변의 여인"
+    ],
+    "Te Atua (The Gods)": [
+      "테 아투아(신들)"
+    ],
+    "Landscape with a Horse": [
+      "말이 있는 풍경"
+    ]
+  },
+  "a-paul-signac": {
+    "Marseilles": [
+      "마르세유"
+    ]
+  },
+  "a-peter-paul-rubens": {
+    "Rubens, Helena Fourment (1614–1673), and Their Son Frans (1633–1678)": [
+      "루벤스와 헬레나 푸르망, 아들 프란스"
+    ],
+    "The Assumption of Mary": [
+      "성모 승천"
+    ],
+    "Susanna": [
+      "수산나"
+    ],
+    "Lion": [
+      "사자"
+    ]
+  },
+  "a-raffaello-sanzio": {
+    "Portrait of Young Woman with Unicorn (Lady with unicorn)": [
+      "유니콘을 든 젊은 여인"
+    ]
+  },
+  "a-rembrandt-harmenszoon-van-rijn": {
+    "Christ Crucified Between the Two Thieves": [
+      "세 개의 십자가",
+      "십자가에 못 박힌 예수와 두 명의 도적"
+    ]
+  },
+  "a-rogier-van-der-weyden": {
+    "Francesco d'Este (born ca. 1429, died after 1486)": [
+      "프란체스코 데스테의 초상"
+    ]
+  },
+  "a-sandro-botticelli": {
+    "The Virgin and Child (The Madonna of the Book)": [
+      "책의 성모",
+      "성모자"
+    ]
+  },
+  "a-vincent-van-gogh": {
+    "Bridge at Arles (Pont de Langlois)": [
+      "아를의 랑글루아 다리",
+      "랑글루아 다리"
+    ],
+    "The Langlois bridge": [
+      "랑글루아 다리",
+      "아를의 랑글루아 다리"
+    ],
+    "Daubigny's Garden": [
+      "도비니의 정원"
+    ],
+    "Eugène Boch": [
+      "외젠 보흐의 초상"
+    ],
+    "Evening (after Millet)": [
+      "저녁(밀레를 따라서)"
+    ],
+    "Falling Leaves (Les Alyscamps)": [
+      "알리스캉의 낙엽",
+      "떨어지는 가을 낙엽"
+    ],
+    "Head of a Skeleton with a Burning Cigarette": [
+      "담배 피는 해골",
+      "불붙은 담배를 문 해골"
+    ],
+    "In the Café: Agostina Segatori in Le Tambourin": [
+      "카페 탕부랭의 아고스티나 세가토리"
+    ],
+    "Interior of a restaurant": [
+      "식당 내부"
+    ],
+    "Les Vessenots in Auvers": [
+      "오베르의 베스노"
+    ],
+    "Peach Trees in Blossom": [
+      "꽃 피는 복숭아나무"
+    ],
+    "Orchard in Blossom (Plum Trees)": [
+      "꽃 피는 과수원(자두나무)"
+    ],
+    "The Flowering Orchard": [
+      "꽃 피는 과수원"
+    ],
+    "Portrait of Artist's Mother": [
+      "화가 어머니의 초상"
+    ],
+    "Portrait of Joseph Roulin": [
+      "조제프 룰랭의 초상"
+    ],
+    "Portrait of the Postman Joseph Roulin": [
+      "우체부 조제프 룰랭의 초상"
+    ],
+    "Self-Portrait in a Straw Hat": [
+      "밀짚모자를 쓴 자화상"
+    ],
+    "Self-Portrait with Straw Hat": [
+      "밀짚모자를 쓴 자화상"
+    ],
+    "Self-Portrait with a Straw Hat (obverse: The Potato Peeler)": [
+      "밀짚모자를 쓴 자화상"
+    ],
+    "Still Life with Potatoes": [
+      "감자가 있는 정물"
+    ],
+    "The Bedroom": [
+      "아를의 침실",
+      "아를의 방",
+      "고흐의 방",
+      "침실"
+    ],
+    "The Old Tower": [
+      "뉴넌의 옟 교회 탑"
+    ],
+    "The old tower at Nuenen": [
+      "뉴넌의 옟 교회 탑"
+    ],
+    "The Road Menders": [
+      "도로 보수공들"
+    ],
+    "Vase of Roses": [
+      "장미가 담긴 꽃병"
+    ],
+    "Vase with Red and White Flowers": [
+      "붉은 꽃과 흰 꽃이 담긴 꽃병"
+    ],
+    "View of Paris": [
+      "파리 풍경"
+    ],
+    "Wheat Field Behind Saint-Paul Hospital with a Reaper": [
+      "수확하는 사람이 있는 밀밭"
+    ],
+    "Wheatfield with a Reaper": [
+      "수확하는 사람이 있는 밀밭"
+    ],
+    "Undergrowth": [
+      "덤불"
+    ],
+    "Autumn landscape": [
+      "가을 풍경"
+    ],
+    "Landscape at Saint-Rémy (Enclosed Field with Peasant)": [
+      "생레미의 풍경(농부가 있는 울타리 친 밀밭)"
+    ],
+    "The Starry Night": [
+      "별이 빛나는 밤",
+      "별이 빛나는 밤 (고흐)"
+    ],
+    "Sunflowers": [
+      "해바라기"
+    ],
+    "Irises": [
+      "아이리스"
+    ],
+    "Wheat Field with Cypresses": [
+      "사이프러스가 있는 밀밭"
+    ],
+    "Cafe Terrace at Night": [
+      "밤의 카페 테라스"
+    ],
+    "The Potato Eaters": [
+      "감자 먹는 사람들"
+    ],
+    "Almond Blossom": [
+      "아몬드 꽃"
+    ]
+  },
+  "a-william-adolphe-bouguereau": {
+    "Rêverie": [
+      "몽상"
+    ]
+  },
+  "a-edvard-munch": {
+    "The Scream": [
+      "절규"
+    ],
+    "The Dance of Life": [
+      "삶의 춤"
+    ]
+  },
+  "a-pablo-picasso": {
+    "Guernica": [
+      "게르니카"
+    ],
+    "Les Demoiselles d'Avignon": [
+      "아비뇽의 처녀들"
+    ],
+    "The Old Guitarist": [
+      "늙은 기타리스트"
+    ],
+    "Girl before a Mirror": [
+      "거울 앞의 소녀"
+    ]
+  },
+  "a-leonardo-da-vinci": {
+    "Mona Lisa": [
+      "모나리자"
+    ],
+    "The Last Supper": [
+      "최후의 만찬"
+    ],
+    "Vitruvian Man": [
+      "비트루비우스적 인간"
+    ]
+  },
+  "a-michelangelo": {
+    "David": [
+      "다비드"
+    ],
+    "The Creation of Adam": [
+      "아담의 창조"
+    ],
+    "Pieta": [
+      "피에타"
+    ]
+  },
+  "a-rembrandt": {
+    "The Night Watch": [
+      "야경"
+    ],
+    "Self-Portrait": [
+      "자화상"
+    ]
+  },
+  "a-gustav-klimt": {
+    "The Kiss": [
+      "키스"
+    ],
+    "Portrait of Adele Bloch-Bauer I": [
+      "아델레 블로흐-바우어의 초상"
+    ]
+  },
+  "a-salvador-dali": {
+    "The Persistence of Memory": [
+      "기억의 지속"
+    ],
+    "The Elephants": [
+      "코끼리"
+    ]
+  },
+  "a-frida-kahlo": {
+    "The Two Fridas": [
+      "두 명의 프리다"
+    ],
+    "Self-Portrait with Thorn Necklace and Hummingbird": [
+      "가시 목걸이와 벌새를 한 자화상"
+    ]
+  }
 }
