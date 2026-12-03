@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-03T02:33:12+00:00",
+ "generated_at": "2026-12-03T02:37:00+00:00",
  "build": {
-  "id": "91bb077d72d2",
-  "built_at": "2026-12-03T02:31:29+00:00",
+  "id": "8d2b58040341",
+  "built_at": "2026-12-03T02:35:06+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -17,8 +17,8 @@
  },
  "totals": {
   "works": 61638,
-  "photos": 28297,
-  "items": 89935,
+  "photos": 28389,
+  "items": 90027,
   "museums": 152,
   "major_museums": 93,
   "museums_50plus": 93,
@@ -29,8 +29,8 @@
    "object": 6188,
    "sculpture": 1194,
    "photo_art": 3675,
-   "photo": 27898,
-   "contemporary": 399
+   "photo": 27978,
+   "contemporary": 411
   },
   "topics": 119,
   "artists": 4400,
@@ -53,9 +53,9 @@
  },
  "coverage": {
   "r2_images": {
-   "n": 12666,
+   "n": 12766,
    "of": 61638,
-   "pct": 20.5
+   "pct": 20.7
   },
   "docent_ko": {
    "n": 1659,
@@ -68,12 +68,12 @@
    "pct": 0.0
   },
   "focal": {
-   "n": 38267,
-   "of": 89935,
-   "pct": 42.5
+   "n": 37801,
+   "of": 90027,
+   "pct": 42.0
   },
   "palette": {
-   "n": 7901,
+   "n": 7891,
    "of": 61638,
    "pct": 12.8
   },
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-03T01:18:57+00:00",
-    "cursor_age_hours": 1.2,
+    "cursor_age_hours": 1.3,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-03T01:19:24+00:00",
-    "cursor_age_hours": 1.2,
+    "cursor_age_hours": 1.3,
     "auto": true
    },
    {
@@ -210,7 +210,7 @@
      "topic:coffee": "cursor:AoREQ3Pxwd34+gI/Vy8zNzYvcGhvdG9ncmFwaHlfUHJvdmlkZWRDSE9fUm95YWxfSW5zdGl0dXRlX2Zvcl9DdWx0dXJhbF9IZXJpdGFnZV9fS0lLX"
     },
     "cursor_updated_at": "2026-12-03T01:19:30+00:00",
-    "cursor_age_hours": 1.2,
+    "cursor_age_hours": 1.3,
     "auto": true
    },
    {
@@ -244,7 +244,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-03T01:19:24+00:00",
-    "cursor_age_hours": 1.2,
+    "cursor_age_hours": 1.3,
     "auto": true
    },
    {
@@ -269,7 +269,7 @@
      "calls_last": 2
     },
     "cursor_updated_at": "2026-12-03T01:19:27+00:00",
-    "cursor_age_hours": 1.2,
+    "cursor_age_hours": 1.3,
     "auto": true
    },
    {
@@ -285,7 +285,7 @@
      "idx": 69
     },
     "cursor_updated_at": "2026-12-03T01:20:18+00:00",
-    "cursor_age_hours": 1.2,
+    "cursor_age_hours": 1.3,
     "auto": true
    }
   ],
@@ -306,7 +306,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-03T02:31:29+00:00"
+    "built_at": "2026-12-03T02:35:06+00:00"
    }
   },
   "nodes": [
@@ -323,17 +323,17 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-02T22:28:46+00:00",
-    "age_hours": 4.1,
-    "vault_free_gb": 400.9,
+    "finished_at": "2026-12-03T02:06:08+00:00",
+    "age_hours": 0.5,
+    "vault_free_gb": 400.8,
     "vault_total_gb": 536.7,
     "materialize": {
-     "processed": 298,
+     "processed": 297,
      "uploaded": 400,
      "vault_only": 0,
-     "failed": 2,
-     "thumb_only": 298,
-     "thumb_backfill": 102
+     "failed": 3,
+     "thumb_only": 297,
+     "thumb_backfill": 103
     },
     "voice_engine": "chatterbox"
    },
@@ -1604,7 +1604,7 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 51668,
+   "count": 52226,
    "action": null
   },
   {
@@ -1652,17 +1652,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1172049116,
+  "site_bytes": 1172341203,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 590387074,
-   "w": 457390008,
+   "data": 590377267,
+   "w": 457685231,
    "assets": 116990699,
-   "app": 7281335
+   "app": 7288006
   },
   "r2": {
-   "measured_at": "2026-12-03T02:30:36+00:00",
-   "age_hours": 0.0,
+   "measured_at": "2026-12-02T22:46:32+00:00",
+   "age_hours": 3.8,
    "bucket": "letsart-masterpieces",
    "objects": 24671,
    "bytes": 4266902021,
@@ -1720,8 +1720,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261203T023311Z",
-  "observability_observed_at": "2026-12-03T02:33:11.166529+00:00"
+  "observability_run_id": "art-20261203T023659Z",
+  "observability_observed_at": "2026-12-03T02:36:59.719784+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
