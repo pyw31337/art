@@ -340,8 +340,8 @@ def artist_page(a: dict, prof: dict, wiki_short: dict, works: list[dict], dossie
 
     bp = f.get("birthplace")
     dp = f.get("deathplace")
-    bp_url = maps_url(f.get("birth_coord"), bp)
-    dp_url = maps_url(f.get("death_coord"), dp)
+    bp_url = f.get("birth_maps") or maps_url(f.get("birth_coord"), bp)
+    dp_url = f.get("death_maps") or maps_url(f.get("death_coord"), dp)
 
     for k, v, url in (("생몰", lt, ""), ("출생지", bp, bp_url), ("사망지", dp, dp_url),
                       ("국적", ", ".join(f.get("nationality", [])[:2]), ""),
