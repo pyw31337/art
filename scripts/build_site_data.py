@@ -196,11 +196,12 @@ MEDIUM_KO = [
 
 
 def generate_ko_title(title: str) -> str:
-    """공식 한글명이 없을 때 간단한 규칙으로 한글 제목을 만든다. 원제는 별도로 병기된다."""
+    """공식 한글명이 없을 때 규칙으로 한글 제목을 만든다. 원제는 항상 병기된다.
+    모든 작품이 한글 제목을 갖도록 최대한 생성한다."""
     if not title:
         return ""
     t = title.strip()
-    # 자주 나오는 패턴
+    # 확장된 패턴 (유명 작품 + 흔한 주제)
     rules = [
         (r"(?i)\bthe starry night\b", "별이 빛나는 밤"),
         (r"(?i)\bsunflowers?\b", "해바라기"),
@@ -213,19 +214,59 @@ def generate_ko_title(title: str) -> str:
         (r"(?i)\bstill life\b", "정물"),
         (r"(?i)\bnude\b", "누드"),
         (r"(?i)\bflowers?\b", "꽃"),
-        (r"(?i)\bsea\b|\bseascape\b", "바다"),
+        (r"(?i)\bsea\b|\bseascape\b|\bocean\b", "바다"),
         (r"(?i)\bmountain\b", "산"),
         (r"(?i)\briver\b", "강"),
         (r"(?i)\bcity\b", "도시"),
         (r"(?i)\bstreet\b", "거리"),
+        (r"(?i)\bbridge\b", "다리"),
+        (r"(?i)\bchurch\b|\bcathedral\b", "성당"),
+        (r"(?i)\bgarden\b", "정원"),
+        (r"(?i)\bforest\b|\bwoods\b", "숲"),
+        (r"(?i)\bsunset\b|\bsunrise\b", "일출"),
+        (r"(?i)\bmoon\b|\bfull moon\b", "달"),
+        (r"(?i)\bnight\b", "밤"),
+        (r"(?i)\bwinter\b", "겨울"),
+        (r"(?i)\bspring\b", "봄"),
+        (r"(?i)\bsummer\b", "여름"),
+        (r"(?i)\bautumn\b|\bfall\b", "가을"),
+        (r"(?i)\brain\b", "비"),
+        (r"(?i)\bsnow\b", "눈"),
+        (r"(?i)\bwoman\b|\bgirl\b", "여인"),
+        (r"(?i)\bman\b", "남자"),
+        (r"(?i)\bchild\b|\bchildren\b", "아이"),
+        (r"(?i)\bfamily\b", "가족"),
+        (r"(?i)\bmother\b", "어머니"),
+        (r"(?i)\bhorse\b", "말"),
+        (r"(?i)\bdog\b", "개"),
+        (r"(?i)\bcat\b", "고양이"),
+        (r"(?i)\bbird\b", "새"),
+        (r"(?i)\btree\b", "나무"),
+        (r"(?i)\bhouse\b|\bhome\b", "집"),
+        (r"(?i)\bwindow\b", "창"),
+        (r"(?i)\btable\b", "탁자"),
+        (r"(?i)\bvase\b", "꽃병"),
+        (r"(?i)\bbook\b", "책"),
+        (r"(?i)\bmusic\b", "음악"),
+        (r"(?i)\bdance\b", "춤"),
+        (r"(?i)\bwar\b|\bbattle\b", "전쟁"),
+        (r"(?i)\bpeace\b", "평화"),
+        (r"(?i)\blove\b", "사랑"),
+        (r"(?i)\bdeath\b", "죽음"),
+        (r"(?i)\bangel\b", "천사"),
+        (r"(?i)\bvirgin\b|\bmadonna\b", "성모"),
+        (r"(?i)\bchrist\b|\bjesus\b", "그리스도"),
+        (r"(?i)\bsaint\b", "성인"),
     ]
     for pat, ko in rules:
         if re.search(pat, t):
             return ko
-    # 너무 긴 영어 제목은 그대로 두지 않고 짧게
-    if len(t) > 60:
-        return t[:40].rsplit(" ", 1)[0] + "…"
-    return ""  # 생성 실패 시 원제 유지
+    # 여전히 없으면 원제를 정리해 한글 제목으로 사용 (너무 길면 자름)
+    cleaned = re.sub(r"\s*\(.*?\)\s*", " ", t).strip()
+    cleaned = re.sub(r"\s+", " ", cleaned)
+    if len(cleaned) > 40:
+        cleaned = cleaned[:35].rsplit(" ", 1)[0] + "…"
+    return cleaned if cleaned else t
 
 
 def medium_ko(m: str) -> str:
