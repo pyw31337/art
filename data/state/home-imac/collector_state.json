@@ -1,25 +1,26 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-03T04:06:50+00:00"
+    "updated_at": "2026-12-03T07:50:35+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-03T04:09:17+00:00"
+    "updated_at": "2026-12-03T07:52:21+00:00"
   },
   "met": {
     "paintings": {
-      "offset": 800,
+      "offset": 1200,
       "got": 0
     },
     "highlights": {
-      "offset": 1900,
-      "got": 0
+      "offset": 2079,
+      "got": 0,
+      "done": true
     },
     "photos": {
-      "offset": 200,
+      "offset": 400,
       "got": 0
     },
-    "updated_at": "2026-12-03T04:14:41+00:00"
+    "updated_at": "2026-12-03T07:58:36+00:00"
   }
 }
