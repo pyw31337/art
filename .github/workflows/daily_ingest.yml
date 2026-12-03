@@ -170,13 +170,13 @@ jobs:
         id: wiki
         continue-on-error: true
         timeout-minutes: 5
-        run: python scripts/enrich/wiki_enrich.py --works 1200 --titled 300 --artists 150
+        run: python scripts/enrich/wiki_enrich.py --works 1500 --titled 400 --artists 200
 
       - name: Artist profiles (Wikidata facts & portraits, Wikipedia life sections)
         id: artists
         continue-on-error: true
-        timeout-minutes: 10
-        run: python scripts/enrich/artist_profiles.py --facts 600 --find 100 --wiki 300   # 10분 안에 끝나는 양
+        timeout-minutes: 12
+        run: python scripts/enrich/artist_profiles.py --facts 900 --find 120 --wiki 450   # 12분 상한 (9분+ 걸린 날도 있었다)
 
       - name: Origin of world-museum works (Wikidata, for culture themes)
         id: wd_origin
@@ -194,19 +194,19 @@ jobs:
         id: emuseum
         continue-on-error: true
         timeout-minutes: 4
-        run: python scripts/enrich/emuseum_holdings.py --max-calls 120   # 하루 1,000회 중 소장품 수집(700)과 나눠 쓰고, 5분 안에 끝나는 양
+        run: python scripts/enrich/emuseum_holdings.py --max-calls 150   # 하루 1,000회 중 소장품 수집(700)과 나눠 쓰고, 5분 안에 끝나는 양
 
       - name: Korean title dictionary (Wikidata, monthly refresh per artist)
         id: ko_titles
         continue-on-error: true
         timeout-minutes: 6
-        run: python scripts/enrich/ko_title_dict.py --artists 200 --refresh-days 30   # 달마다 한 바퀴 — 하루 200명이면 시간 안에 끝난다
+        run: python scripts/enrich/ko_title_dict.py --artists 500 --refresh-days 30   # 달마다 한 바퀴
 
       - name: Artist profiles with places (birth/death + coordinates)
         id: artist_profiles
         continue-on-error: true
         timeout-minutes: 8
-        run: python scripts/enrich/artist_profiles.py --facts 120 --refresh-days 60   # 좌표까지 받는 단계라 120명이 8분
+        run: python scripts/enrich/artist_profiles.py --facts 300 --refresh-days 60   # 좌표까지 받는 단계
 
       - name: Artist places — birth/death/burial/residence coordinates (Wikidata P19·P20·P119·P551·P625)
         continue-on-error: true
