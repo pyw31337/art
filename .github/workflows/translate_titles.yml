@@ -1,0 +1,53 @@
+name: 작품 제목 한국어 번역 (DeepL)
+
+# 공식·사전·규칙으로 못 채운 작품 제목을 DeepL API Free(월 50만 자)로 번역 → 재빌드.
+# 하루 40만 자까지(무료 한도 안에서 이어 받기). 키: GitHub Secrets DEEPL_API_KEY (없으면 GOOGLE_TRANSLATE_KEY)
+on:
+  schedule:
+    - cron: '30 19 * * *'   # 04:30 KST
+  workflow_dispatch:
+    inputs:
+      max_chars:
+        description: '이번 실행 번역 글자 수 상한'
+        default: '400000'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translate-titles
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 제목 번역
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+          GOOGLE_TRANSLATE_KEY: ${{ secrets.GOOGLE_TRANSLATE_KEY }}
+        run: python scripts/enrich/ko_title_mt.py --max-chars "${{ github.event.inputs.max_chars || '400000' }}"
+      - name: 재빌드
+        run: |
+          pip install --quiet hanja==0.15.1
+          python scripts/build_site_data.py
+          python scripts/record_observability.py
+          python scripts/build_admin_status.py
+      - name: 커밋
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add data/ w/ sitemap.xml
+          if ! git diff --staged --quiet; then
+            git commit -q -m "data(titles): 작품 제목 한국어 번역 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+            for i in 1 2 3 4; do
+              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q && break
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 5))
+            done
+          fi
