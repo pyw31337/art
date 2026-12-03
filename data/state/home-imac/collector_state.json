@@ -1,15 +1,15 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-03T18:13:31+00:00"
+    "updated_at": "2026-12-03T21:47:33+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-03T18:15:30+00:00"
+    "updated_at": "2026-12-03T21:48:36+00:00"
   },
   "met": {
     "paintings": {
-      "offset": 3400,
+      "offset": 4000,
       "got": 0
     },
     "highlights": {
@@ -21,6 +21,9 @@
       "offset": 600,
       "got": 0
     },
-    "updated_at": "2026-12-03T18:21:27+00:00"
+    "topics": {
+      "word": 1
+    },
+    "updated_at": "2026-12-03T21:49:33+00:00"
   }
 }
