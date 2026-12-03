@@ -176,8 +176,8 @@ jobs:
       - name: Korean title dictionary (Wikidata, monthly refresh per artist)
         id: ko_titles
         continue-on-error: true
-        timeout-minutes: 5
-        run: python scripts/enrich/ko_title_dict.py --artists 300
+        timeout-minutes: 15
+        run: python scripts/enrich/ko_title_dict.py --artists 500 --refresh-days 30
 
       - name: Commit and push (enrich)
         if: always()
