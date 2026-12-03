@@ -326,13 +326,37 @@ def artist_page(a: dict, prof: dict, wiki_short: dict, works: list[dict], dossie
               {"t": "유튜브 해설 찾기", "u": f"https://www.youtube.com/results?search_query={name_q}+%EC%9E%91%ED%92%88+%ED%95%B4%EC%84%A4"}]
     facts = []
     lt = life_text(f)
-    for k, v in (("생몰", lt), ("출생지", f.get("birthplace")), ("사망지", f.get("deathplace")), ("국적", ", ".join(f.get("nationality", [])[:2])),
-                 ("직업", ", ".join(f.get("occupations", [])[:4])), ("사조", ", ".join(f.get("movements", [])[:4])),
-                 ("장르", ", ".join(f.get("genres", [])[:4])), ("스승", ", ".join(f.get("teachers", [])[:4])),
-                 ("제자", ", ".join(f.get("students", [])[:5])), ("영향을 받은 인물", ", ".join(f.get("influenced_by", [])[:5])),
-                 ("대표작", ", ".join(f.get("notable_works", [])[:8]))):
+    def maps_url(coord, name):
+        if not coord:
+            return ""
+        # Wikidata Point is "Point(lon lat)"
+        import re
+        m = re.search(r"Point\(([-\d.]+) ([-\d.]+)\)", str(coord))
+        if m:
+            lon, lat = m.group(1), m.group(2)
+            q = urllib.parse.quote(name or f"{lat},{lon}")
+            return f"https://www.google.com/maps/search/?api=1&query={q}"
+        return ""
+
+    bp = f.get("birthplace")
+    dp = f.get("deathplace")
+    bp_url = maps_url(f.get("birth_coord"), bp)
+    dp_url = maps_url(f.get("death_coord"), dp)
+
+    for k, v, url in (("생몰", lt, ""), ("출생지", bp, bp_url), ("사망지", dp, dp_url),
+                      ("국적", ", ".join(f.get("nationality", [])[:2]), ""),
+                      ("직업", ", ".join(f.get("occupations", [])[:4]), ""),
+                      ("사조", ", ".join(f.get("movements", [])[:4]), ""),
+                      ("장르", ", ".join(f.get("genres", [])[:4]), ""),
+                      ("스승", ", ".join(f.get("teachers", [])[:4]), ""),
+                      ("제자", ", ".join(f.get("students", [])[:5]), ""),
+                      ("영향을 받은 인물", ", ".join(f.get("influenced_by", [])[:5]), ""),
+                      ("대표작", ", ".join(f.get("notable_works", [])[:8]), "")):
         if v:
-            facts.append({"k": k, "v": v})
+            item = {"k": k, "v": v}
+            if url:
+                item["maps"] = url
+            facts.append(item)
     src = []
     if secs or wiki_short:
         src.append("위키백과 (CC BY-SA 4.0)")
