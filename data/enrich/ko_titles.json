@@ -906,7 +906,348 @@
     "a-lorenzo-lotto": "Q310973",
     "a-lucas-cranach-the-younger": "Q170339",
     "a-stefan-lochner": "Q290812",
-    "a-john-la-farge": "Q3120087"
+    "a-john-la-farge": "Q3120087",
+    "a-charles-negre": "Q1065673",
+    "a-clarkson-frederick-stanfield": "Q1095862",
+    "a-alvise-vivarini": "Q1258585",
+    "a-charles-conder": "Q1284465",
+    "a-edward-greene-malbone": "Q1292928",
+    "a-eero-jarnefelt": "Q1390614",
+    "a-andre-derain": "Q156272",
+    "a-duccio-di-buoninsegna": "Q15792",
+    "a-david-charles-read": "Q17423642",
+    "a-andrea-del-verrocchio": "Q183458",
+    "a-dario-de-regoyos": "Q1837855",
+    "a-carl-larsson": "Q187310",
+    "a-arent-de-gelder": "Q19034",
+    "a-7e0910ade7": "Q197461",
+    "a-alfred-jacob-miller": "Q2090482",
+    "a-edward-burne-jones": "Q216406",
+    "a-9db72d0304": "Q2248916",
+    "a-cornelius-van-poelenburgh": "Q247183",
+    "a-anselm-feuerbach": "Q250194",
+    "a-bertalan-szekely": "Q251217",
+    "a-battistello-caracciolo": "Q2519261",
+    "a-edward-hicks": "Q2723190",
+    "a-adam-elsheimer": "Q310285",
+    "a-alexander-roslin": "Q315102",
+    "a-charles-robert-leslie": "Q325633",
+    "a-abraham-van-beijeren": "Q330848",
+    "a-christian-krohg": "Q334200",
+    "a-antoine-wiertz": "Q352978",
+    "a-carel-fabritius": "Q352954",
+    "a-adriaen-coorte": "Q367798",
+    "a-adriaen-isenbrandt": "Q367858",
+    "a-adriaen-van-de-venne": "Q367865",
+    "a-adriaen-van-der-werff": "Q368053",
+    "a-andrea-di-bartolo": "Q390098",
+    "a-cornelis-pietersz-bega": "Q421775",
+    "a-anne-louis-girodet": "Q433434",
+    "a-ary-scheffer": "Q436726",
+    "a-c9eba21894": "Q455133",
+    "a-ambrosius-benson": "Q459626",
+    "a-balthasar-van-der-ast": "Q472522",
+    "a-anna-claypoole-peale": "Q4766924",
+    "a-anson-dickinson": "Q4770718",
+    "a-andrea-vanni": "Q495226",
+    "a-alonso-sanchez-coello": "Q503386",
+    "a-alessandro-turchi": "Q507279",
+    "a-charles-cromwell-ingham": "Q5076001",
+    "a-charles-loring-elliott": "Q5080338",
+    "a-alexey-venetsianov": "Q515879",
+    "a-allaert-van-everdingen": "Q539036",
+    "a-carlo-maratta": "Q538998",
+    "a-constantin-hansen": "Q539474",
+    "a-antoine-vollon": "Q587078",
+    "a-alexandre-calame": "Q621994",
+    "a-cornelis-janssens-van-ceulen": "Q636113",
+    "a-antonio-fabres": "Q654125",
+    "a-a91e87a5a5": "Q686597",
+    "a-bartholomaeus-bruyn-the-elder": "Q698115",
+    "a-domenico-tintoretto": "Q706519",
+    "a-auguste-barthelemy-glaize": "Q719990",
+    "a-4e27fed7bd": "Q722787",
+    "a-bruno-liljefors": "Q730008",
+    "a-bonifazio-veronese": "Q744747",
+    "a-dirck-hals": "Q759486",
+    "a-augustin-theodule-ribot": "Q768127",
+    "a-bartolomeo-veneto": "Q809520",
+    "a-benvenuto-di-giovanni": "Q818396",
+    "a-charles-joseph-natoire": "Q860154",
+    "a-eglon-van-der-neer": "Q874770",
+    "a-david-klocker-ehrenstrahl": "Q902649",
+    "a-cornelis-norbertus-gijsbrechts": "Q955671",
+    "a-alexander-ivanov": "Q76829",
+    "a-8002df0b4f": "Q45006",
+    "a-cosimo-tura": "Q7129",
+    "a-ambrogio-lorenzetti": "Q211562",
+    "a-alessandro-allori": "Q333369",
+    "a-antonis-mor": "Q176694",
+    "a-dante-gabriel-rossetti": "Q186748",
+    "a-boris-kustodiev": "Q313275",
+    "a-albert-gleizes": "Q711903",
+    "a-cass-gilbert": "Q464603",
+    "a-gwen-john": "Q274339",
+    "a-ernest-lawson": "Q1185478",
+    "a-ester-helenius": "Q11858846",
+    "a-giorgio-vasari": "Q128027",
+    "a-giovanni-battista-salvi-da-sassoferrato": "Q1345289",
+    "a-henry-ossawa-tanner": "Q1374436",
+    "a-gari-melchers": "Q1387035",
+    "a-isidre-nonell": "Q1393742",
+    "a-fanny-churberg": "Q139836",
+    "a-ferdinand-von-wright": "Q1399223",
+    "a-francesco-de-mura": "Q1441279",
+    "a-frans-francken-the-younger": "Q1442507",
+    "a-giovanni-lanfranco": "Q1526199",
+    "a-frederic-leighton": "Q160252",
+    "a-hendrik-goltzius": "Q165367",
+    "a-henri-jean-guillaume-martin": "Q177978",
+    "a-henri-harpignies": "Q187496",
+    "a-henryk-siemiradzki": "Q192544",
+    "a-francois-fleury-richard": "Q2059364",
+    "a-fritz-von-uhde": "Q210201",
+    "a-heinrich-fuger": "Q213739",
+    "a-isaac-van-ostade": "Q217648",
+    "a-hendrik-gerritsz-pot": "Q2257386",
+    "a-george-morland": "Q2405427",
+    "a-gustave-van-de-woestijne": "Q2519247",
+    "a-george-washington-lambert": "Q2545507",
+    "a-hiram-powers": "Q2572996",
+    "a-halfdan-egedius": "Q2666703",
+    "a-gertrude-kasebier": "Q271918",
+    "a-george-hendrik-breitner": "Q289441",
+    "a-francois-alfred-delobbe": "Q3083260",
+    "a-gustav-wentzel": "Q3114975",
+    "a-federico-barocci": "Q316731",
+    "a-george-luks": "Q337733",
+    "a-francesco-albani": "Q358147",
+    "a-fyodor-rokotov": "Q372393",
+    "a-giovanni-segantini": "Q379300",
+    "a-giovanni-antonio-boltraffio": "Q442528",
+    "a-friedrich-von-amerling": "Q452397",
+    "a-francesco-del-cossa": "Q454892",
+    "a-ignacio-zuloaga": "Q460198",
+    "a-fitz-henry-lane": "Q462404",
+    "a-felix-ziem": "Q466224",
+    "a-esaias-van-de-velde": "Q467361",
+    "a-hans-holbein-the-elder": "Q49987",
+    "a-hans-makart": "Q511444",
+    "a-eliphalet-frazer-andrews": "Q5361285",
+    "a-frederick-carl-frieseke": "Q537002",
+    "a-franciabigio": "Q537712",
+    "a-henry-benbridge": "Q5718019",
+    "a-henry-wolf": "Q5730451",
+    "a-henri-le-sidaner": "Q577050",
+    "a-gyula-benczur": "Q632046",
+    "a-francis-cotes": "Q632772",
+    "a-hubert-von-herkomer": "Q644595",
+    "a-george-peter-alexander-healy": "Q64633",
+    "a-frank-duveneck": "Q660767",
+    "a-hans-gude": "Q701669",
+    "a-eugene-isabey": "Q714341",
+    "a-hans-heyerdahl": "Q718020",
+    "a-francois-andre-vincent": "Q718975",
+    "a-francois-lemoyne": "Q732468",
+    "a-emile-claus": "Q733002",
+    "a-eilif-peterssen": "Q739176",
+    "a-francesco-bacchiacca": "Q7770",
+    "a-giotto": "Q7814",
+    "a-godfried-schalcken": "Q874868",
+    "a-gyula-derkovits": "Q904179",
+    "a-francesco-zuccarelli": "Q919093",
+    "a-giovanni-cariani": "Q976391",
+    "a-isaac-israels": "Q979534",
+    "a-gustave-de-smet": "Q981212",
+    "a-gustave-le-gray": "Q982549",
+    "a-gherardo-starnina": "Q2254774",
+    "a-giulio-romano": "Q215305",
+    "a-gentile-da-fabriano": "Q312393",
+    "a-francois-gerard": "Q163543",
+    "a-hendrick-avercamp": "Q212593",
+    "a-george-frederic-watts": "Q183245",
+    "a-hugo-simberg": "Q263080",
+    "a-jacob-cornelisz-van-oostsanen": "Q1029143",
+    "a-julian-alden-weir": "Q1284220",
+    "a-jan-weenix": "Q1346044",
+    "a-leandro-bassano": "Q1349666",
+    "a-jan-victors": "Q1357477",
+    "a-katsukawa-shunsho": "Q1358636",
+    "a-marcus-gheeraerts-the-younger": "Q13583490",
+    "a-karl-friedrich-schinkel": "Q151759",
+    "a-john-wood-dodge": "Q16062203",
+    "a-john-vanderlyn": "Q1661665",
+    "a-johan-fredrik-eckersberg": "Q1691964",
+    "a-johann-friedrich-overbeck": "Q169311",
+    "a-john-atkinson-grimshaw": "Q1699185",
+    "a-john-neagle": "Q1701195",
+    "a-joseph-highmore": "Q1707243",
+    "a-j-ottis-adams": "Q1821781",
+    "a-jean-ranc": "Q184669",
+    "a-jacob-adriaensz-backer": "Q19032",
+    "a-jacques-de-l-ange": "Q19579179",
+    "a-master-of-frankfurt": "Q204874",
+    "a-john-opie": "Q2481088",
+    "a-jean-baptiste-perronneau": "Q2518370",
+    "a-joseph-anton-koch": "Q263569",
+    "a-john-george-brown": "Q2919973",
+    "a-liu-songnian": "Q3083484",
+    "a-jeremiah-theus": "Q3177291",
+    "a-masolino-da-panicale": "Q318117",
+    "a-joseph-badger": "Q3184555",
+    "a-kano-tsunenobu": "Q3192797",
+    "a-john-crome": "Q3503915",
+    "a-jean-louis-ernest-meissonier": "Q354786",
+    "a-kuzma-petrov-vodkin": "Q364226",
+    "a-jan-sanders-van-hemessen": "Q427870",
+    "a-jan-lievens": "Q430783",
+    "a-joachim-patinir": "Q442491",
+    "a-jean-raoux": "Q444636",
+    "a-jacek-malczewski": "Q448189",
+    "a-ludolf-bakhuizen": "Q468214",
+    "a-karl-bryullov": "Q4768",
+    "a-jan-van-huysum": "Q527869",
+    "a-jan-de-bray": "Q541789",
+    "a-joachim-wtewael": "Q541644",
+    "a-jacob-philipp-hackert": "Q560528",
+    "a-master-of-messkirch": "Q568760",
+    "a-jozsef-rippl-ronai": "Q569369",
+    "a-master-of-affligem": "Q576860",
+    "a-jan-mostaert": "Q577279",
+    "a-masaccio": "Q5811",
+    "a-john-wootton": "Q600088",
+    "a-kerr-eby": "Q6394320",
+    "a-lajos-deak-ebner": "Q6474382",
+    "a-jan-provoost": "Q672255",
+    "a-mary-vaux-walcott": "Q6780882",
+    "a-karoly-ferenczy": "Q701504",
+    "a-luis-egidio-melendez": "Q707478",
+    "a-karel-dujardin": "Q719666",
+    "a-jozsef-borsos": "Q743451",
+    "a-karl-friedrich-lessing": "Q821537",
+    "a-juan-carreno-de-miranda": "Q833224",
+    "a-karoly-brocky": "Q833138",
+    "a-jan-van-ravesteyn": "Q864059",
+    "a-laszlo-paal": "Q920009",
+    "a-marco-ricci": "Q930162",
+    "a-matthias-stom": "Q949627",
+    "a-master-of-the-legend-of-saint-lucy": "Q963476",
+    "a-johann-siegwald-dahl": "Q96398",
+    "a-magnus-enckell": "Q967073",
+    "a-jacob-maris": "Q978158",
+    "a-john-frederick-peto": "Q978526",
+    "a-martinus-rrbye": "Q979541",
+    "a-jan-both": "Q981631",
+    "a-lorenzo-costa": "Q357807",
+    "a-joaquin-sorolla": "Q351746",
+    "a-konrad-witz": "Q313183",
+    "a-lorenzo-di-credi": "Q8511",
+    "a-johan-jongkind": "Q704585",
+    "a-luis-de-morales": "Q703250",
+    "a-judith-leyster": "Q232423",
+    "a-william-henry-holmes": "Q1015233",
+    "a-ryuryukyo-shinsai": "Q11534045",
+    "a-wu-zhen": "Q12608075",
+    "a-qian-xuan": "Q12615185",
+    "a-tom-roberts": "Q1291901",
+    "a-willem-van-mieris": "Q1348950",
+    "a-ralph-albert-blakelock": "Q1353482",
+    "a-xia-gui": "Q1360244",
+    "a-stanislas-lepine": "Q1373489",
+    "a-thomas-dewing": "Q1378807",
+    "a-theodore-robinson": "Q1384543",
+    "a-yrjo-ollila": "Q14417101",
+    "a-umberto-boccioni": "Q152797",
+    "a-theo-van-doesburg": "Q160422",
+    "a-peter-lely": "Q161336",
+    "a-philipp-otto-runge": "Q166585",
+    "a-robert-salmon": "Q1722657",
+    "a-vilmos-aba-novak": "Q18165",
+    "a-willem-key": "Q1827660",
+    "a-paolo-uccello": "Q192488",
+    "a-philip-james-de-loutherbourg": "Q1970087",
+    "a-viktor-vasnetsov": "Q204138",
+    "a-william-holman-hunt": "Q211763",
+    "a-vincenzo-foppa": "Q222923",
+    "a-rachel-ruysch": "Q234385",
+    "a-paula-modersohn-becker": "Q234370",
+    "a-sofonisba-anguissola": "Q236038",
+    "a-william-stanley-haseltine": "Q2762575",
+    "a-pieter-de-molijn": "Q28771",
+    "a-nicolas-regnier": "Q2979648",
+    "a-rupert-bunny": "Q3056806",
+    "a-rosso-fiorentino": "Q312617",
+    "a-thomas-rowlandson": "Q318584",
+    "a-nicolai-abildgaard": "Q319854",
+    "a-paul-delaroche": "Q322582",
+    "a-pietro-da-cortona": "Q333323",
+    "a-roger-fenton": "Q345666",
+    "a-pieter-lastman": "Q352864",
+    "a-tsubaki-chinzan": "Q3541614",
+    "a-paulus-potter": "Q355406",
+    "a-xiang-shengmo": "Q3570960",
+    "a-wilhelm-marstrand": "Q358399",
+    "a-solon-h-borglum": "Q3591008",
+    "a-pierre-narcisse-guerin": "Q362704",
+    "a-orazio-gentileschi": "Q367360",
+    "a-werner-holmberg": "Q432296",
+    "a-pieter-coecke-van-aelst": "Q434006",
+    "a-william-sidney-mount": "Q45431",
+    "a-wilhelm-trubner": "Q461271",
+    "a-washington-allston": "Q468272",
+    "a-willem-van-aelst": "Q553273",
+    "a-piero-della-francesca": "Q5822",
+    "a-palma-il-giovane": "Q651795",
+    "a-pieter-codde": "Q655049",
+    "a-pascal-dagnan-bouveret": "Q663837",
+    "a-miner-kilbourne-kellogg": "Q6864228",
+    "a-wang-meng": "Q700903",
+    "a-max-slevogt": "Q703356",
+    "a-roger-de-la-fresnaye": "Q718882",
+    "a-ni-zan": "Q731030",
+    "a-pal-szinyei-merse": "Q742322",
+    "a-nardo-di-cione": "Q748491",
+    "a-sebastiano-conca": "Q774781",
+    "a-tilly-kettle": "Q7802903",
+    "a-william-russell-birch": "Q8017857",
+    "a-william-verstille": "Q8019715",
+    "a-severin-roesen": "Q88498",
+    "a-william-orpen": "Q922483",
+    "a-robert-wilhelm-ekman": "Q938282",
+    "a-thomas-moran": "Q983441",
+    "a-pieter-aertsen": "Q326548",
+    "a-mikhail-vrubel": "Q215100",
+    "a-vasily-perov": "Q315237",
+    "a-piero-del-pollaiuolo": "Q707046",
+    "a-wilhelm-leibl": "Q704661",
+    "a-santiago-rusinol-i-prats": "Q366930",
+    "a-5935ce3c86": "Q983949",
+    "a-alexander-gardner": "Q661176",
+    "a-alfred-capel-cure": "Q4722421",
+    "a-benjamin-trott": "Q20852879",
+    "a-daniel-huntington": "Q323987",
+    "a-david-lucas": "Q18508114",
+    "a-felix-bonfils": "Q2915801",
+    "a-felix-teynard": "Q3092614",
+    "a-francis-bedford": "Q3504712",
+    "a-helen-hyde": "Q3609561",
+    "a-henry-inman": "Q3132855",
+    "a-james-robertson": "Q1348650",
+    "a-james-ward": "Q1681281",
+    "a-john-ramage": "Q6254141",
+    "a-joos-de-momper-the-younger": "Q560548",
+    "a-kano-shoun": "Q17225707",
+    "a-lievin-de-winne": "Q713128",
+    "a-linnaeus-tripe": "Q6554574",
+    "a-moderno": "Q430155",
+    "a-nathaniel-rogers": "Q20823779",
+    "a-rafael-olin": "Q124454711",
+    "a-reed-brockway-bontecou": "Q43092973",
+    "a-ren-yi": "Q3028266",
+    "a-thomas-chambers": "Q18508680",
+    "a-william-p-chappel": "Q20822488",
+    "a-xugu": "Q3082969",
+    "a-yoshitsugu-haizan": "Q109887027"
   },
   "works": {
     "a-auguste-renoir": [
@@ -46618,7 +46959,3065 @@
       ]
     ],
     "a-erastus-salisbury-field": [],
-    "a-charles-marville": []
+    "a-charles-marville": [],
+    "a-c9eba21894": [],
+    "a-felix-teynard": [],
+    "a-james-robertson": [],
+    "a-moderno": [],
+    "a-5935ce3c86": [],
+    "a-linnaeus-tripe": [],
+    "a-alfred-capel-cure": [],
+    "a-alexander-gardner": [],
+    "a-xugu": [],
+    "a-mary-vaux-walcott": [],
+    "a-william-p-chappel": [],
+    "a-francis-bedford": [],
+    "a-cass-gilbert": [],
+    "a-miner-kilbourne-kellogg": [],
+    "a-dante-gabriel-rossetti": [
+      [
+        "A Sea-Spell",
+        [
+          "바다의 주문"
+        ],
+        {
+          "ko": "포그 미술관",
+          "en": "Fogg Museum",
+          "qid": "Q809600"
+        }
+      ],
+      [
+        "A Vision of Fiammetta",
+        [
+          "피암메타의 환영"
+        ],
+        {
+          "qid": "3120c7ca680249206f42f295af9cb97a"
+        }
+      ],
+      [
+        "Beata Beatrix",
+        [
+          "베아타 베아트릭스"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Belcolore",
+        [
+          "몬나 반나"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Bocca Baciata",
+        [
+          "보카 바치아타"
+        ],
+        {
+          "ko": "보스턴 미술관",
+          "en": "Museum of Fine Arts Boston",
+          "qid": "Q49133"
+        }
+      ],
+      [
+        "Body's Beauty",
+        [
+          "레이디 릴리트"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ],
+      [
+        "Dante's Dream",
+        [
+          "단테의 꿈",
+          "베아트리체의 죽음 당시의 단테의 꿈"
+        ],
+        {
+          "ko": "워커 미술관",
+          "en": "Walker Art Gallery",
+          "qid": "Q1536471"
+        }
+      ],
+      [
+        "Dante's Dream at the Time of the Death of Beatrice",
+        [
+          "단테의 꿈",
+          "베아트리체의 죽음 당시의 단테의 꿈"
+        ],
+        {
+          "ko": "워커 미술관",
+          "en": "Walker Art Gallery",
+          "qid": "Q1536471"
+        }
+      ],
+      [
+        "Dis Manibus",
+        [
+          "로마의 미망인"
+        ],
+        {
+          "ko": "폰세 미술관",
+          "en": "Museo de Arte de Ponce",
+          "qid": "Q3137182"
+        }
+      ],
+      [
+        "Dîs Manibus",
+        [
+          "로마의 미망인"
+        ],
+        {
+          "ko": "폰세 미술관",
+          "en": "Museo de Arte de Ponce",
+          "qid": "Q3137182"
+        }
+      ],
+      [
+        "Ecce Ancilla Domini",
+        [
+          "보라, 주님의 여종이로다"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Found",
+        [
+          "발견"
+        ],
+        {
+          "ko": "델라웨어 미술관",
+          "en": "Delaware Art Museum",
+          "qid": "Q1183941"
+        }
+      ],
+      [
+        "Joan of Arc Kissing the Sword of Deliverance",
+        [
+          "구원의 검에 입맞춤하는 잔 다르크"
+        ],
+        {
+          "ko": "스트라스부르 근현대미술관",
+          "en": "Strasbourg Museum of Modern and Contemporary Art",
+          "qid": "Q845468"
+        }
+      ],
+      [
+        "La Beata Donzella",
+        [
+          "축복받은 처녀"
+        ],
+        {
+          "ko": "하버드 미술관",
+          "en": "Harvard Art Museums",
+          "qid": "Q3783572"
+        }
+      ],
+      [
+        "La Ghirlandata",
+        [
+          "화관을 쓴 여인",
+          "라 기를란다타"
+        ],
+        {
+          "ko": "길드홀 미술관",
+          "en": "Guildhall Art Gallery",
+          "qid": "Q4968030"
+        }
+      ],
+      [
+        "La ghirlandata",
+        [
+          "화관을 쓴 여인",
+          "라 기를란다타"
+        ],
+        {
+          "ko": "길드홀 미술관",
+          "en": "Guildhall Art Gallery",
+          "qid": "Q4968030"
+        }
+      ],
+      [
+        "Lady Lilith",
+        [
+          "레이디 릴리트"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ],
+      [
+        "Lamp of Memory",
+        [
+          "므네모시네"
+        ],
+        {
+          "ko": "델라웨어 미술관",
+          "en": "Delaware Art Museum",
+          "qid": "Q1183941"
+        }
+      ],
+      [
+        "Ligeia Siren",
+        [
+          "리게이아 세이렌"
+        ],
+        {
+          "qid": "f6ebd458c7d123adbdbeaded3f349f2e"
+        }
+      ],
+      [
+        "Mnemosyne",
+        [
+          "므네모시네"
+        ],
+        {
+          "ko": "델라웨어 미술관",
+          "en": "Delaware Art Museum",
+          "qid": "Q1183941"
+        }
+      ],
+      [
+        "Monna Rosa",
+        [
+          "몬나 로사",
+          "장미 부인"
+        ],
+        {
+          "qid": "8a56b3d4462f84b752b35f3243b6a536"
+        }
+      ],
+      [
+        "Monna Vanna",
+        [
+          "몬나 반나"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Oxford Union murals",
+        [
+          "옥스퍼드 유니언 벽화"
+        ]
+      ],
+      [
+        "Paolo and Francesca da Rimini",
+        [
+          "파올로와 프란체스카 다 리미니"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Pia de' Tolomei",
+        [
+          "피아 데 톨로메이"
+        ],
+        {
+          "ko": "스펜서 미술관",
+          "en": "Spencer Museum of Art",
+          "qid": "Q1601838"
+        }
+      ],
+      [
+        "Pia de' Tolomei (Rossetti painting)",
+        [
+          "피아 데 톨로메이"
+        ],
+        {
+          "ko": "스펜서 미술관",
+          "en": "Spencer Museum of Art",
+          "qid": "Q1601838"
+        }
+      ],
+      [
+        "Proserpina",
+        [
+          "프로세르피나"
+        ],
+        {
+          "ko": "테이트 브리튼",
+          "en": "Tate Britain",
+          "qid": "Q195436"
+        }
+      ],
+      [
+        "Proserpine",
+        [
+          "프로세르피나"
+        ],
+        {
+          "ko": "테이트 브리튼",
+          "en": "Tate Britain",
+          "qid": "Q195436"
+        }
+      ],
+      [
+        "Ricordanza",
+        [
+          "므네모시네"
+        ],
+        {
+          "ko": "델라웨어 미술관",
+          "en": "Delaware Art Museum",
+          "qid": "Q1183941"
+        }
+      ],
+      [
+        "Roman Widow",
+        [
+          "로마의 미망인"
+        ],
+        {
+          "ko": "폰세 미술관",
+          "en": "Museo de Arte de Ponce",
+          "qid": "Q3137182"
+        }
+      ],
+      [
+        "The Beloved",
+        [
+          "사랑하는 자",
+          "사랑받는 이"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "The Blessed Damozel",
+        [
+          "축복받은 처녀"
+        ],
+        {
+          "ko": "하버드 미술관",
+          "en": "Harvard Art Museums",
+          "qid": "Q3783572"
+        }
+      ],
+      [
+        "The Day Dream",
+        [
+          "백일몽"
+        ],
+        {
+          "ko": "빅토리아 앨버트 박물관",
+          "en": "Victoria and Albert Museum",
+          "qid": "Q213322"
+        }
+      ],
+      [
+        "The Girlhood of Mary Virgin",
+        [
+          "성모 마리아의 소녀 시절",
+          "동정녀 마리아의 소녀 시절"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "The Loving Cup",
+        [
+          "사랑의 잔"
+        ],
+        {
+          "ko": "국립서양미술관",
+          "en": "National Museum of Western Art",
+          "qid": "Q1362629"
+        }
+      ],
+      [
+        "Venus Verticordia",
+        [
+          "베누스 베르티코르디아"
+        ],
+        {
+          "ko": "러셀 코츠 미술관",
+          "en": "Russell-Cotes Art Gallery & Museum",
+          "qid": "Q7381305"
+        }
+      ],
+      [
+        "Veronica Veronese",
+        [
+          "베로니카 베로네세"
+        ],
+        {
+          "ko": "델라웨어 미술관",
+          "en": "Delaware Art Museum",
+          "qid": "Q1183941"
+        }
+      ],
+      [
+        "Water Willow",
+        [
+          "수양버들"
+        ],
+        {
+          "ko": "델라웨어 미술관",
+          "en": "Delaware Art Museum",
+          "qid": "Q1183941"
+        }
+      ]
+    ],
+    "a-henry-inman": [],
+    "a-felix-bonfils": [],
+    "a-nathaniel-rogers": [],
+    "a-john-ramage": [],
+    "a-daniel-huntington": [],
+    "a-david-lucas": [],
+    "a-katsukawa-shunsho": [],
+    "a-charles-loring-elliott": [],
+    "a-kano-shoun": [],
+    "a-reed-brockway-bontecou": [],
+    "a-federico-barocci": [],
+    "a-rosso-fiorentino": [
+      [
+        "Angel Playing the Lute",
+        [
+          "류트를 연주하는 커룹"
+        ],
+        {
+          "ko": "우피치 미술관",
+          "en": "Uffizi Gallery",
+          "qid": "Q51252"
+        }
+      ],
+      [
+        "Assumption of the Virgin",
+        [
+          "성모 승천"
+        ],
+        {
+          "ko": "산티시마 안눈치아타 성당",
+          "en": "Santissima Annunziata",
+          "qid": "Q2287001"
+        }
+      ],
+      [
+        "Cherub Playing a Lute",
+        [
+          "류트를 연주하는 커룹"
+        ],
+        {
+          "ko": "우피치 미술관",
+          "en": "Uffizi Gallery",
+          "qid": "Q51252"
+        }
+      ]
+    ],
+    "a-giorgio-vasari": [],
+    "a-alessandro-allori": [],
+    "a-joos-de-momper-the-younger": [],
+    "a-adriaen-isenbrandt": [],
+    "a-santiago-rusinol-i-prats": [],
+    "a-cornelius-van-poelenburgh": [],
+    "a-hans-heyerdahl": [],
+    "a-anselm-feuerbach": [],
+    "a-gustav-wentzel": [],
+    "a-bruno-liljefors": [],
+    "a-edward-greene-malbone": [],
+    "a-gertrude-kasebier": [],
+    "a-benjamin-trott": [],
+    "a-rafael-olin": [],
+    "a-helen-hyde": [],
+    "a-jan-mostaert": [],
+    "a-william-sidney-mount": [],
+    "a-gyula-benczur": [
+      [
+        "Still life",
+        [
+          "정물화"
+        ],
+        {
+          "qid": "fc3be3c612be0b91c7fc7bf2c7b5ba5f"
+        }
+      ]
+    ],
+    "a-jan-van-ravesteyn": [],
+    "a-theodore-robinson": [],
+    "a-paul-delaroche": [
+      [
+        "Bonaparte Crossing the Alps",
+        [
+          "알프스를 넘는 보나파르트"
+        ],
+        {
+          "ko": "루브르 박물관 회화관",
+          "en": "Department of Paintings of the Louvre",
+          "qid": "Q3044768"
+        }
+      ],
+      [
+        "Napoleon Crossing the Alps",
+        [
+          "알프스를 넘는 보나파르트"
+        ],
+        {
+          "ko": "루브르 박물관 회화관",
+          "en": "Department of Paintings of the Louvre",
+          "qid": "Q3044768"
+        }
+      ]
+    ],
+    "a-tsubaki-chinzan": [],
+    "a-francois-gerard": [
+      [
+        "Cupid and Psyche",
+        [
+          "큐피드와 프시케"
+        ],
+        {
+          "ko": "루브르 박물관 회화관",
+          "en": "Department of Paintings of the Louvre",
+          "qid": "Q3044768"
+        }
+      ]
+    ],
+    "a-joaquin-sorolla": [
+      [
+        "And They Still Say Fish is Expensive!",
+        [
+          "그래도 그들은 생선이 비싸다고 말한다!"
+        ],
+        {
+          "ko": "프라도 미술관",
+          "en": "Museo del Prado",
+          "qid": "Q160112"
+        }
+      ],
+      [
+        "Autorretrato Joaquín Sorolla (1904)",
+        [
+          "자화상"
+        ],
+        {
+          "ko": "소로야 미술관",
+          "en": "Sorolla Museum",
+          "qid": "Q1592523"
+        }
+      ],
+      [
+        "Chicos en la playa",
+        [
+          "해변의 아이들"
+        ],
+        {
+          "ko": "프라도 미술관",
+          "en": "Museo del Prado",
+          "qid": "Q160112"
+        }
+      ],
+      [
+        "Clotilde García del Castillo",
+        [
+          "클로틸데 가르시아 델 카스티요의 초상"
+        ],
+        {
+          "ko": "소로야 미술관",
+          "en": "Sorolla Museum",
+          "qid": "Q1592523"
+        }
+      ],
+      [
+        "Clotilde in evening dress",
+        [
+          "이브닝 드레스를 입은 클로틸데"
+        ],
+        {
+          "ko": "소로야 미술관",
+          "en": "Sorolla Museum",
+          "qid": "Q1592523"
+        }
+      ],
+      [
+        "Clotilde seated on the Sofa",
+        [
+          "소파에 앉아 있는 클로틸데"
+        ],
+        {
+          "ko": "소로야 미술관",
+          "en": "Sorolla Museum",
+          "qid": "Q1592523"
+        }
+      ],
+      [
+        "Contadina de Asís",
+        [
+          "아시시의 농부 여인"
+        ],
+        {
+          "ko": "소로야 미술관",
+          "en": "Sorolla Museum",
+          "qid": "Q1592523"
+        }
+      ],
+      [
+        "Harbour",
+        [
+          "항구"
+        ],
+        {
+          "ko": "소로야 미술관",
+          "en": "Sorolla Museum",
+          "qid": "Q1592523"
+        }
+      ],
+      [
+        "Joaquín Sorolla García dressed in white",
+        [
+          "흰 옷을 입은 호아킨 소로야 가르시아"
+        ],
+        {
+          "ko": "소로야 미술관",
+          "en": "Sorolla Museum",
+          "qid": "Q1592523"
+        }
+      ],
+      [
+        "Kissing the Relic",
+        [
+          "성물에 대한 입맞춤"
+        ],
+        {
+          "ko": "빌바오 미술관",
+          "en": "Bilbao Fine Arts Museum",
+          "qid": "Q127064"
+        }
+      ],
+      [
+        "Maria at La Granja",
+        [
+          "그랑하의 마리아"
+        ],
+        {
+          "ko": "샌디에고 미술관",
+          "en": "San Diego Museum of Art",
+          "qid": "Q1368166"
+        }
+      ],
+      [
+        "Paseo a orillas del mar",
+        [
+          "해변 산책"
+        ],
+        {
+          "ko": "소로야 미술관",
+          "en": "Sorolla Museum",
+          "qid": "Q1592523"
+        }
+      ],
+      [
+        "Portrait of Benito Pérez Galdós",
+        [
+          "베니토 페레스 갈도스의 초상"
+        ],
+        {
+          "en": "Casa-Museo Pérez Galdós",
+          "qid": "Q17612354"
+        }
+      ],
+      [
+        "Portrait of Miss Mary Lillian Duke",
+        [
+          "메리 릴리언 듀크 양의 초상"
+        ],
+        {
+          "ko": "내셔 미술관",
+          "en": "Nasher Museum of Art",
+          "qid": "Q6966836"
+        }
+      ],
+      [
+        "Portrait of Miss Mary Lillian Duke (Mrs. Mary Duke Biddle, 1892-1960)",
+        [
+          "메리 릴리언 듀크 양의 초상"
+        ],
+        {
+          "ko": "내셔 미술관",
+          "en": "Nasher Museum of Art",
+          "qid": "Q6966836"
+        }
+      ],
+      [
+        "Sad Inheritance",
+        [
+          "슬픈 유산!"
+        ],
+        {
+          "qid": "a94c62b17108f95906af6187df95e9f0"
+        }
+      ],
+      [
+        "Sewing the Sail",
+        [
+          "돛을 꿰매며"
+        ],
+        {
+          "en": "Galleria Internazionale d'Arte Moderna",
+          "qid": "Q3940563"
+        }
+      ],
+      [
+        "Sewing the sail",
+        [
+          "돛을 꿰매며"
+        ],
+        {
+          "en": "Galleria Internazionale d'Arte Moderna",
+          "qid": "Q3940563"
+        }
+      ],
+      [
+        "Señora de Sorolla (Clotilde García del Castillo, 1865–1929) in Black",
+        [
+          "검은 옷을 입은 소로야 부인"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ],
+      [
+        "The Bath",
+        [
+          "물놀이, 하베아"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ],
+      [
+        "The Bath, Jávea",
+        [
+          "물놀이, 하베아"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ],
+      [
+        "The Forest. La Granja",
+        [
+          "라 그란하의 숲"
+        ],
+        {
+          "ko": "소로야 미술관",
+          "en": "Sorolla Museum",
+          "qid": "Q1592523"
+        }
+      ],
+      [
+        "The Return from Fishing",
+        [
+          "고기잡이의 귀환: 배를 끌어올리며"
+        ],
+        {
+          "ko": "오르세 미술관",
+          "en": "Musée d'Orsay",
+          "qid": "Q23402"
+        }
+      ],
+      [
+        "Trata de blancas",
+        [
+          "백색 인신매매"
+        ],
+        {
+          "ko": "소로야 미술관",
+          "en": "Sorolla Museum",
+          "qid": "Q1592523"
+        }
+      ],
+      [
+        "Triste herencia",
+        [
+          "슬픈 유산!"
+        ],
+        {
+          "qid": "a94c62b17108f95906af6187df95e9f0"
+        }
+      ],
+      [
+        "Vision of Spain (formerly, The Provinces of Spain): Gallery Views",
+        [
+          "스페인의 비전"
+        ],
+        {
+          "ko": "미국 히스패닉 협회",
+          "en": "Hispanic Society of America",
+          "qid": "Q2420849"
+        }
+      ],
+      [
+        "Visión de España",
+        [
+          "스페인의 비전"
+        ],
+        {
+          "ko": "미국 히스패닉 협회",
+          "en": "Hispanic Society of America",
+          "qid": "Q2420849"
+        }
+      ],
+      [
+        "Walk on the Beach",
+        [
+          "해변 산책"
+        ],
+        {
+          "ko": "소로야 미술관",
+          "en": "Sorolla Museum",
+          "qid": "Q1592523"
+        }
+      ],
+      [
+        "White slave trade",
+        [
+          "백색 인신매매"
+        ],
+        {
+          "ko": "소로야 미술관",
+          "en": "Sorolla Museum",
+          "qid": "Q1592523"
+        }
+      ]
+    ],
+    "a-judith-leyster": [],
+    "a-bonifazio-veronese": [],
+    "a-masaccio": [],
+    "a-boris-kustodiev": [
+      [
+        "Russian Venus",
+        [
+          "러시아의 비너스"
+        ],
+        {
+          "en": "Nizhny Novgorod State Art Museum",
+          "qid": "Q4318653"
+        }
+      ]
+    ],
+    "a-philip-james-de-loutherbourg": [],
+    "a-john-wootton": [],
+    "a-abraham-van-beijeren": [
+      [
+        "Still Life.",
+        [
+          "정물화"
+        ],
+        {
+          "ko": "안트베르펜 왕립미술관",
+          "en": "Royal Museum of Fine Arts Antwerp",
+          "qid": "Q1471477"
+        }
+      ],
+      [
+        "Still life",
+        [
+          "정물화"
+        ],
+        {
+          "ko": "암스테르담 국립미술관",
+          "en": "Rijksmuseum",
+          "qid": "Q190804"
+        }
+      ],
+      [
+        "Still-Life",
+        [
+          "정물화"
+        ],
+        {
+          "qid": "17de6b57765273c9c151d8d0c84e6c26"
+        }
+      ],
+      [
+        "Still-life",
+        [
+          "정물화"
+        ],
+        {
+          "qid": "527e67cf5d459a48b74083ed0a555109"
+        }
+      ],
+      [
+        "Stille life",
+        [
+          "정물화"
+        ],
+        {
+          "ko": "암스테르담 국립미술관",
+          "en": "Rijksmuseum",
+          "qid": "Q190804"
+        }
+      ]
+    ],
+    "a-emile-claus": [],
+    "a-lievin-de-winne": [],
+    "a-nicolai-abildgaard": [],
+    "a-karl-bryullov": [
+      [
+        "A Rider",
+        [
+          "말을 탄 여인"
+        ],
+        {
+          "ko": "트레티야코프 미술관",
+          "en": "Tretyakov Gallery",
+          "qid": "Q183334"
+        }
+      ],
+      [
+        "Giovannina and Amacilia Pacini, the Foster Children of Countess Yu. P. Samoilova",
+        [
+          "말을 탄 여인"
+        ],
+        {
+          "ko": "트레티야코프 미술관",
+          "en": "Tretyakov Gallery",
+          "qid": "Q183334"
+        }
+      ],
+      [
+        "Horsewoman",
+        [
+          "말을 탄 여인"
+        ],
+        {
+          "ko": "트레티야코프 미술관",
+          "en": "Tretyakov Gallery",
+          "qid": "Q183334"
+        }
+      ],
+      [
+        "The Last Day of Pompeii",
+        [
+          "폼페이 최후의 날"
+        ],
+        {
+          "ko": "러시아 미술관",
+          "en": "Russian Museum",
+          "qid": "Q211043"
+        }
+      ]
+    ],
+    "a-alexey-venetsianov": [],
+    "a-karoly-ferenczy": [],
+    "a-henry-ossawa-tanner": [],
+    "a-roger-fenton": [],
+    "a-john-wood-dodge": [],
+    "a-henry-wolf": [],
+    "a-frank-duveneck": [],
+    "a-peter-lely": [],
+    "a-john-george-brown": [],
+    "a-eugene-isabey": [],
+    "a-thomas-moran": [],
+    "a-ralph-albert-blakelock": [],
+    "a-jan-both": [],
+    "a-stanislas-lepine": [],
+    "a-yoshitsugu-haizan": [],
+    "a-pietro-da-cortona": [
+      [
+        "Allegory of Divine Providence and Barberini Power",
+        [
+          "신의 섭리와 바르베리니 가문의 권력에 대한 알레고리"
+        ]
+      ],
+      [
+        "Quattro Fontane",
+        [
+          "콰트로 폰타네 분수"
+        ]
+      ],
+      [
+        "Triumph of Divine Providence",
+        [
+          "신의 섭리와 바르베리니 가문의 권력에 대한 알레고리"
+        ]
+      ]
+    ],
+    "a-giovanni-battista-salvi-da-sassoferrato": [],
+    "a-felix-ziem": [],
+    "a-frans-francken-the-younger": [],
+    "a-theo-van-doesburg": [
+      [
+        "Still Life",
+        [
+          "정물화"
+        ],
+        {
+          "ko": "암스테르담 시립 미술관",
+          "en": "Stedelijk Museum Amsterdam",
+          "qid": "Q924335"
+        }
+      ],
+      [
+        "Still Life.",
+        [
+          "정물화"
+        ],
+        {
+          "ko": "중앙박물관",
+          "en": "Centraal Museum",
+          "qid": "Q260913"
+        }
+      ]
+    ],
+    "a-jacob-philipp-hackert": [],
+    "a-james-ward": [],
+    "a-isaac-van-ostade": [],
+    "a-jan-de-bray": [],
+    "a-antoine-wiertz": [],
+    "a-hans-gude": [],
+    "a-johan-fredrik-eckersberg": [],
+    "a-hugo-simberg": [
+      [
+        "Adam and Eve",
+        [
+          "아담과 하와"
+        ],
+        {
+          "ko": "핀란드 국립미술관",
+          "en": "Finnish National Gallery",
+          "qid": "Q2983474"
+        }
+      ],
+      [
+        "Haavoittunut enkeli",
+        [
+          "상처 입은 천사"
+        ],
+        {
+          "ko": "핀란드 국립미술관",
+          "en": "Finnish National Gallery",
+          "qid": "Q2983474"
+        }
+      ],
+      [
+        "The Wounded Angel",
+        [
+          "상처 입은 천사"
+        ],
+        {
+          "ko": "핀란드 국립미술관",
+          "en": "Finnish National Gallery",
+          "qid": "Q2983474"
+        }
+      ]
+    ],
+    "a-lajos-deak-ebner": [],
+    "a-thomas-chambers": [],
+    "a-ren-yi": [],
+    "a-solon-h-borglum": [],
+    "a-eliphalet-frazer-andrews": [],
+    "a-matthias-stom": [],
+    "a-julian-alden-weir": [
+      [
+        "Still Life",
+        [
+          "정물화"
+        ],
+        {
+          "ko": "인디애나폴리스 미술관",
+          "qid": "Q1117704"
+        }
+      ]
+    ],
+    "a-dirck-hals": [],
+    "a-fritz-von-uhde": [],
+    "a-andrea-di-bartolo": [
+      [
+        "The Last Supper",
+        [
+          "최후의 만찬"
+        ],
+        {
+          "en": "Pinacoteca Nazionale di Bologna",
+          "qid": "Q1103550"
+        }
+      ]
+    ],
+    "a-joachim-patinir": [
+      [
+        "The Penitence of Saint Jerome",
+        [
+          "성 제롬의 회개"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ]
+    ],
+    "a-godfried-schalcken": [],
+    "a-paulus-potter": [
+      [
+        "Cattle in a Meadow",
+        [
+          "목초지의 소"
+        ],
+        {
+          "ko": "마우리츠하위스 미술관",
+          "en": "Mauritshuis",
+          "qid": "Q221092"
+        }
+      ],
+      [
+        "Cows reflected in the water",
+        [
+          "물에 비친 소들"
+        ],
+        {
+          "ko": "마우리츠하위스 미술관",
+          "en": "Mauritshuis",
+          "qid": "Q221092"
+        }
+      ],
+      [
+        "The Bull",
+        [
+          "어린 황소"
+        ],
+        {
+          "ko": "마우리츠하위스 미술관",
+          "en": "Mauritshuis",
+          "qid": "Q221092"
+        }
+      ]
+    ],
+    "a-fitz-henry-lane": [],
+    "a-wilhelm-leibl": [],
+    "a-severin-roesen": [
+      [
+        "Still Life: Fruit",
+        [
+          "정물화"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ]
+    ],
+    "a-jean-louis-ernest-meissonier": [],
+    "a-hendrik-gerritsz-pot": [],
+    "a-edward-burne-jones": [
+      [
+        "Briar Rose",
+        [
+          "브라이어 로즈의 전설"
+        ]
+      ],
+      [
+        "Hope",
+        [
+          "희망"
+        ],
+        {
+          "ko": "보스턴 미술관",
+          "en": "Museum of Fine Arts Boston",
+          "qid": "Q49133"
+        }
+      ],
+      [
+        "King Cophetua and the Beggar Maid",
+        [
+          "코페투아 왕과 거지 소녀"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Love Among the Ruins",
+        [
+          "폐허 속의 사랑"
+        ]
+      ],
+      [
+        "Oxford Union murals",
+        [
+          "옥스퍼드 유니언 벽화"
+        ]
+      ],
+      [
+        "Pygmalion and the Image series",
+        [
+          "피그말리온과 형상"
+        ],
+        {
+          "ko": "버밍엄 미술관",
+          "en": "Birmingham Museum and Art Gallery",
+          "qid": "Q1799857"
+        }
+      ],
+      [
+        "Sleeping Beauty",
+        [
+          "브라이어 로즈의 전설"
+        ]
+      ],
+      [
+        "Star of Bethlehem",
+        [
+          "베들레헴의 별 (번존스)"
+        ],
+        {
+          "en": "Birmingham Museums Trust",
+          "qid": "Q4916759"
+        }
+      ],
+      [
+        "The Beguiling of Merlin",
+        [
+          "멀린의 유혹"
+        ],
+        {
+          "ko": "레이디 레버 미술관",
+          "en": "Lady Lever Art Gallery",
+          "qid": "Q1586957"
+        }
+      ],
+      [
+        "The Garden of Pan",
+        [
+          "판의 정원"
+        ],
+        {
+          "ko": "빅토리아 국립미술관",
+          "en": "National Gallery of Victoria",
+          "qid": "Q1464509"
+        }
+      ],
+      [
+        "The Golden Stairs",
+        [
+          "황금 계단"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "The Last Sleep of Arthur in Avalon",
+        [
+          "아발론에서 아서 왕의 마지막 잠"
+        ],
+        {
+          "ko": "폰세 미술관",
+          "en": "Museo de Arte de Ponce",
+          "qid": "Q3137182"
+        }
+      ],
+      [
+        "The Legend of Briar Rose",
+        [
+          "브라이어 로즈의 전설"
+        ]
+      ],
+      [
+        "The Love Song",
+        [
+          "사랑의 노래"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ],
+      [
+        "The Merciful Knight",
+        [
+          "자비로운 기사"
+        ],
+        {
+          "en": "Birmingham Museums Trust",
+          "qid": "Q4916759"
+        }
+      ],
+      [
+        "The Nativity",
+        [
+          "그리스도의 탄생"
+        ],
+        {
+          "ko": "카네기 미술관",
+          "en": "Carnegie Museum of Art",
+          "qid": "Q1043967"
+        }
+      ],
+      [
+        "The Sleep of King Arthur in Avalon",
+        [
+          "아발론에서 아서 왕의 마지막 잠"
+        ],
+        {
+          "ko": "폰세 미술관",
+          "en": "Museo de Arte de Ponce",
+          "qid": "Q3137182"
+        }
+      ],
+      [
+        "The Sleeping Beauty",
+        [
+          "잠자는 숲속의 미녀"
+        ],
+        {
+          "ko": "폰세 미술관",
+          "en": "Museo de Arte de Ponce",
+          "qid": "Q3137182"
+        }
+      ],
+      [
+        "The Wheel of Fortune",
+        [
+          "운명의 수레바퀴"
+        ],
+        {
+          "ko": "오르세 미술관",
+          "en": "Musée d'Orsay",
+          "qid": "Q23402"
+        }
+      ]
+    ],
+    "a-augustin-theodule-ribot": [],
+    "a-pieter-aertsen": [
+      [
+        "Christ with Mary and Martha",
+        [
+          "정물화"
+        ],
+        {
+          "ko": "빈 미술사 박물관",
+          "en": "Kunsthistorisches Museum",
+          "qid": "Q95569"
+        }
+      ],
+      [
+        "The Egg Dance",
+        [
+          "달걀춤"
+        ],
+        {
+          "ko": "암스테르담 국립미술관",
+          "en": "Rijksmuseum",
+          "qid": "Q190804"
+        }
+      ]
+    ],
+    "a-adam-elsheimer": [],
+    "a-antonis-mor": [],
+    "a-heinrich-fuger": [],
+    "a-konrad-witz": [],
+    "a-alexander-roslin": [],
+    "a-pal-szinyei-merse": [],
+    "a-tom-roberts": [],
+    "a-frederic-leighton": [
+      [
+        "A Syracusan Bride Leading Wild Beasts in Procession to the Altar of Diana",
+        [
+          "야생 동물들을 이끌고 다이아나 신전으로 행진하는 시라쿠사의 신부"
+        ]
+      ],
+      [
+        "Actaea, the Nymph of the Shore",
+        [
+          "해변의 님프 악타이아"
+        ],
+        {
+          "ko": "캐나다 국립미술관",
+          "en": "National Gallery of Canada",
+          "qid": "Q1068063"
+        }
+      ],
+      [
+        "Actæa, the Nymph of the Shore",
+        [
+          "해변의 님프 악타이아"
+        ],
+        {
+          "ko": "캐나다 국립미술관",
+          "en": "National Gallery of Canada",
+          "qid": "Q1068063"
+        }
+      ],
+      [
+        "An Athlete Wrestling with a Python",
+        [
+          "구렁이와 씨름하는 운동선수"
+        ],
+        {
+          "ko": "로마 국립근현대미술관",
+          "en": "Galleria Nazionale d'Arte Moderna e Contemporanea di Roma",
+          "qid": "Q1492387"
+        }
+      ],
+      [
+        "Captive Andromache",
+        [
+          "포로가 된 안드로마케"
+        ],
+        {
+          "ko": "맨체스터 미술관",
+          "en": "Manchester Art Gallery",
+          "qid": "Q2638817"
+        }
+      ],
+      [
+        "Cimabue's Celebrated Madonna",
+        [
+          "치마부에의 영광된 마돈나"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Cimabue's Celebrated Madonna is carried in Procession through the Streets of Florence",
+        [
+          "치마부에의 영광된 마돈나"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Cimabue's Madonna Carried in Procession",
+        [
+          "치마부에의 영광된 마돈나"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Crenaia, the Nymph of the Dargle",
+        [
+          "다글강의 님프 크레나이아"
+        ],
+        {
+          "en": "Pérez Simón Collection",
+          "qid": "Q66481459"
+        }
+      ],
+      [
+        "Cymon and Iphigenia",
+        [
+          "사이몬과 이피게니아"
+        ],
+        {
+          "ko": "뉴사우스웨일스 주 아트 갤러리",
+          "en": "Art Gallery of New South Wales",
+          "qid": "Q705551"
+        }
+      ],
+      [
+        "Daphnephoria",
+        [
+          "다프네포리아"
+        ],
+        {
+          "ko": "레이디 레버 미술관",
+          "en": "Lady Lever Art Gallery",
+          "qid": "Q1586957"
+        }
+      ],
+      [
+        "Flaming June",
+        [
+          "불타는 6월"
+        ],
+        {
+          "ko": "폰세 미술관",
+          "en": "Museo de Arte de Ponce",
+          "qid": "Q3137182"
+        }
+      ],
+      [
+        "Lachrymae",
+        [
+          "라크리마이",
+          "눈물"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ],
+      [
+        "Nausicaa",
+        [
+          "나우시카"
+        ],
+        {
+          "qid": "637e371086b637a099a50f0c459d1ebf"
+        }
+      ],
+      [
+        "Perseus and Andromeda",
+        [
+          "페르세우스와 안드로메다"
+        ],
+        {
+          "ko": "워커 미술관",
+          "en": "Walker Art Gallery",
+          "qid": "Q1536471"
+        }
+      ],
+      [
+        "Psamathe",
+        [
+          "프사마테"
+        ],
+        {
+          "ko": "레이디 레버 미술관",
+          "en": "Lady Lever Art Gallery",
+          "qid": "Q1586957"
+        }
+      ],
+      [
+        "The Bath of Psyche",
+        [
+          "프시케의 목욕"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "The Daphnephoria",
+        [
+          "다프네포리아"
+        ],
+        {
+          "ko": "레이디 레버 미술관",
+          "en": "Lady Lever Art Gallery",
+          "qid": "Q1586957"
+        }
+      ],
+      [
+        "The Fisherman and the Syren",
+        [
+          "어부와 사이렌"
+        ],
+        {
+          "ko": "브리스틀 박물관 미술관",
+          "en": "Bristol City Museum & Art Gallery",
+          "qid": "Q4968867"
+        }
+      ],
+      [
+        "The Mermaid",
+        [
+          "어부와 사이렌"
+        ],
+        {
+          "ko": "브리스틀 박물관 미술관",
+          "en": "Bristol City Museum & Art Gallery",
+          "qid": "Q4968867"
+        }
+      ],
+      [
+        "The Painter's Honeymoon",
+        [
+          "화가의 신혼 여행"
+        ],
+        {
+          "ko": "보스턴 미술관",
+          "en": "Museum of Fine Arts Boston",
+          "qid": "Q49133"
+        }
+      ],
+      [
+        "The Syracusan Bride leading Wild Animals in Procession to the Temple of Diana.",
+        [
+          "야생 동물들을 이끌고 다이아나 신전으로 행진하는 시라쿠사의 신부"
+        ]
+      ],
+      [
+        "The Villa Malta, Rome",
+        [
+          "로마의 빌라 몰타"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Winding the skein",
+        [
+          "실타래 감기"
+        ],
+        {
+          "ko": "뉴사우스웨일스 주 아트 갤러리",
+          "en": "Art Gallery of New South Wales",
+          "qid": "Q705551"
+        }
+      ]
+    ],
+    "a-martinus-rrbye": [],
+    "a-christian-krohg": [],
+    "a-rachel-ruysch": [
+      [
+        "Still Life",
+        [
+          "정물화"
+        ],
+        {
+          "ko": "국립 장식미술관",
+          "en": "National Museum of Decorative Arts",
+          "qid": "Q1136338"
+        }
+      ]
+    ],
+    "a-piero-del-pollaiuolo": [
+      [
+        "David Victorious",
+        [
+          "다윗과 골리앗의 머리"
+        ],
+        {
+          "ko": "베를린 국립회화관",
+          "en": "Gemäldegalerie Berlin",
+          "qid": "Q165631"
+        }
+      ]
+    ],
+    "a-john-frederick-peto": [],
+    "a-edward-hicks": [],
+    "a-ni-zan": [],
+    "a-jan-van-huysum": [],
+    "a-hans-holbein-the-elder": [],
+    "a-carlo-maratta": [],
+    "a-ludolf-bakhuizen": [],
+    "a-hendrick-avercamp": [],
+    "a-karl-friedrich-schinkel": [],
+    "a-halfdan-egedius": [],
+    "a-vasily-perov": [],
+    "a-eero-jarnefelt": [],
+    "a-vilmos-aba-novak": [
+      [
+        "Still Life",
+        [
+          "정물화"
+        ],
+        {
+          "qid": "e17651282fa560bf4e86a369236d9536"
+        }
+      ]
+    ],
+    "a-jozsef-rippl-ronai": [],
+    "a-7e0910ade7": [
+      [
+        "Autumn Colors on the Ch'iao and Hua Mountains",
+        [
+          "작화추색도"
+        ],
+        {
+          "ko": "국립고궁박물원",
+          "en": "National Palace Museum",
+          "qid": "Q540668"
+        }
+      ],
+      [
+        "Autumn Colors on the Ch'ueh and Hua Mountains",
+        [
+          "작화추색도"
+        ],
+        {
+          "ko": "국립고궁박물원",
+          "en": "National Palace Museum",
+          "qid": "Q540668"
+        }
+      ],
+      [
+        "Autumn colors on the Qiao and Hua mountains",
+        [
+          "작화추색도"
+        ],
+        {
+          "ko": "국립고궁박물원",
+          "en": "National Palace Museum",
+          "qid": "Q540668"
+        }
+      ],
+      [
+        "Horse Herding in Autumn Countryside",
+        [
+          "추교음마도"
+        ],
+        {
+          "ko": "고궁박물원",
+          "en": "The Palace Museum",
+          "qid": "Q2047427"
+        }
+      ]
+    ],
+    "a-benvenuto-di-giovanni": [],
+    "a-john-vanderlyn": [],
+    "a-hiram-powers": [
+      [
+        "Andrew Jackson",
+        [
+          "앤드류 잭슨"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ],
+      [
+        "Greek Slave",
+        [
+          "그리스인 노예",
+          "그리스 노예"
+        ]
+      ],
+      [
+        "The Greek Slave",
+        [
+          "그리스인 노예",
+          "그리스 노예"
+        ]
+      ]
+    ],
+    "a-george-morland": [],
+    "a-orazio-gentileschi": [],
+    "a-william-holman-hunt": [
+      [
+        "A Converted British Family",
+        [
+          "드루이드의 박해로부터 기독교 선교사를 보호하는 개종한 영국인 가족"
+        ],
+        {
+          "ko": "애슈몰린 박물관",
+          "en": "Ashmolean Museum",
+          "qid": "Q636400"
+        }
+      ],
+      [
+        "A Converted British Family Sheltering a Christian Missionary from the Persecution of the Druids",
+        [
+          "드루이드의 박해로부터 기독교 선교사를 보호하는 개종한 영국인 가족"
+        ],
+        {
+          "ko": "애슈몰린 박물관",
+          "en": "Ashmolean Museum",
+          "qid": "Q636400"
+        }
+      ],
+      [
+        "Claudio and Isabella",
+        [
+          "클라우디오와 이사벨라"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Isabella and the Pot of Basil",
+        [
+          "이사벨라와 바질 화분"
+        ],
+        {
+          "ko": "레잉 미술관",
+          "en": "Laing Art Gallery",
+          "qid": "Q1800739"
+        }
+      ],
+      [
+        "Little Nell and Her Grandfather",
+        [
+          "어린 넬과 그녀의 할아버지"
+        ],
+        {
+          "en": "Sheffield Galleries and Museums Trust",
+          "qid": "Q7492669"
+        }
+      ],
+      [
+        "London Bridge on the Night of the Marriage of the Prince and Princess of Wales",
+        [
+          "웨일스 공 결혼식 날 밤의 런던 브리지"
+        ],
+        {
+          "ko": "애슈몰린 박물관",
+          "en": "Ashmolean Museum",
+          "qid": "Q636400"
+        }
+      ],
+      [
+        "Our English Coasts",
+        [
+          "우리의 영국 해안"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Our English Coasts, 1852",
+        [
+          "우리의 영국 해안"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Rienzi",
+        [
+          "리엔치의 맹세",
+          "콜로나가와 오르시니가의 난투극에서 살해당한 남동생의 죽음에 대한 정의를 구하기로 맹세하는 리엔치"
+        ],
+        {
+          "qid": "0a187692818827317bd9e8d001595442"
+        }
+      ],
+      [
+        "Rienzi vowing to obtain justice for the death of his young brother, slain in a skirmish between the Colonna and the Orsini factions",
+        [
+          "리엔치의 맹세",
+          "콜로나가와 오르시니가의 난투극에서 살해당한 남동생의 죽음에 대한 정의를 구하기로 맹세하는 리엔치"
+        ],
+        {
+          "qid": "0a187692818827317bd9e8d001595442"
+        }
+      ],
+      [
+        "Strayed Sheep",
+        [
+          "우리의 영국 해안"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "The Awakening Conscience",
+        [
+          "깨어나는 양심"
+        ],
+        {
+          "ko": "테이트 브리튼",
+          "en": "Tate Britain",
+          "qid": "Q195436"
+        }
+      ],
+      [
+        "The Finding of the Saviour in the Temple",
+        [
+          "성전에서 발견된 구세주"
+        ],
+        {
+          "en": "Birmingham Museums Trust",
+          "qid": "Q4916759"
+        }
+      ],
+      [
+        "The Hireling Shepherd",
+        [
+          "고용된 목자"
+        ],
+        {
+          "ko": "맨체스터 미술관",
+          "en": "Manchester Art Gallery",
+          "qid": "Q2638817"
+        }
+      ],
+      [
+        "The Lady of Shalott",
+        [
+          "샬롯의 여인"
+        ],
+        {
+          "ko": "와즈워스 아테네움",
+          "en": "Wadsworth Atheneum Museum of Art",
+          "qid": "Q403080"
+        }
+      ],
+      [
+        "The Light of the World",
+        [
+          "세상의 빛"
+        ],
+        {
+          "en": "Keble College",
+          "qid": "Q1276338"
+        }
+      ],
+      [
+        "The Miracle of the Holy Fire",
+        [
+          "성스러운 불의 기적"
+        ],
+        {
+          "ko": "포그 미술관",
+          "en": "Fogg Museum",
+          "qid": "Q809600"
+        }
+      ],
+      [
+        "The Scapegoat",
+        [
+          "희생양",
+          "속죄양"
+        ],
+        {
+          "ko": "레이디 레버 미술관",
+          "en": "Lady Lever Art Gallery",
+          "qid": "Q1586957"
+        }
+      ],
+      [
+        "The Scapegoat (William Holman Hunt)",
+        [
+          "희생양",
+          "속죄양"
+        ],
+        {
+          "ko": "레이디 레버 미술관",
+          "en": "Lady Lever Art Gallery",
+          "qid": "Q1586957"
+        }
+      ],
+      [
+        "The Scapegoat William Holman Hunt",
+        [
+          "희생양",
+          "속죄양"
+        ],
+        {
+          "ko": "레이디 레버 미술관",
+          "en": "Lady Lever Art Gallery",
+          "qid": "Q1586957"
+        }
+      ],
+      [
+        "The Scapegoat by William Holman Hunt",
+        [
+          "희생양",
+          "속죄양"
+        ],
+        {
+          "ko": "레이디 레버 미술관",
+          "en": "Lady Lever Art Gallery",
+          "qid": "Q1586957"
+        }
+      ],
+      [
+        "The Shadow of Death",
+        [
+          "죽음의 그림자"
+        ],
+        {
+          "ko": "맨체스터 미술관",
+          "en": "Manchester Art Gallery",
+          "qid": "Q2638817"
+        }
+      ],
+      [
+        "Valentine Rescuing Sylvia from Proteus",
+        [
+          "프로테우스로부터 실비아를 구하는 발렌타인"
+        ],
+        {
+          "en": "Birmingham Museums Trust",
+          "qid": "Q4916759"
+        }
+      ]
+    ],
+    "a-constantin-hansen": [],
+    "a-vincenzo-foppa": [],
+    "a-gentile-da-fabriano": [],
+    "a-joseph-anton-koch": [],
+    "a-jacob-cornelisz-van-oostsanen": [],
+    "a-domenico-tintoretto": [],
+    "a-george-hendrik-breitner": [],
+    "a-gari-melchers": [],
+    "a-xia-gui": [],
+    "a-gustave-le-gray": [],
+    "a-piero-della-francesca": [
+      [
+        "Brera Madonna",
+        [
+          "브레라의 성모자상"
+        ],
+        {
+          "ko": "피나코테카 디 브레라",
+          "en": "Pinacoteca di Brera",
+          "qid": "Q150066"
+        }
+      ],
+      [
+        "Madonna and Child with Saints, Angels and Federico da Montefeltro",
+        [
+          "브레라의 성모자상"
+        ],
+        {
+          "ko": "피나코테카 디 브레라",
+          "en": "Pinacoteca di Brera",
+          "qid": "Q150066"
+        }
+      ],
+      [
+        "San Bernardino Altarpiece",
+        [
+          "브레라의 성모자상"
+        ],
+        {
+          "ko": "피나코테카 디 브레라",
+          "en": "Pinacoteca di Brera",
+          "qid": "Q150066"
+        }
+      ],
+      [
+        "The Madonna with Child, Angels, Saints and Federico da Montefeltro, Duke of Urbino",
+        [
+          "브레라의 성모자상"
+        ],
+        {
+          "ko": "피나코테카 디 브레라",
+          "en": "Pinacoteca di Brera",
+          "qid": "Q150066"
+        }
+      ]
+    ],
+    "a-francois-lemoyne": [],
+    "a-marco-ricci": [],
+    "a-umberto-boccioni": [
+      [
+        "Unique Forms in the Continuity of Space",
+        [
+          "공간에서의 독특한 형태의 연속성"
+        ],
+        {
+          "ko": "이스라엘 박물관",
+          "en": "Israel Museum",
+          "qid": "Q46815"
+        }
+      ],
+      [
+        "Unique Forms of Continuity in Space",
+        [
+          "공간에서 연속적인 고유 형태들"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ],
+      [
+        "Unique Forms of Continuity in Space",
+        [
+          "공간에서의 독특한 형태의 연속성"
+        ],
+        {
+          "ko": "이스라엘 박물관",
+          "en": "Israel Museum",
+          "qid": "Q46815"
+        }
+      ],
+      [
+        "Unique forms of continuity in space",
+        [
+          "공간에서의 독특한 형태의 연속성"
+        ],
+        {
+          "ko": "이스라엘 박물관",
+          "en": "Israel Museum",
+          "qid": "Q46815"
+        }
+      ]
+    ],
+    "a-willem-van-aelst": [],
+    "a-david-charles-read": [],
+    "a-david-klocker-ehrenstrahl": [],
+    "a-arent-de-gelder": [
+      [
+        "Portrait of a Young Woman",
+        [
+          "알 수 없는 여성의 초상화"
+        ],
+        {
+          "ko": "시카고 미술관",
+          "en": "Jacques Goudstikker collection",
+          "qid": "Q2284748"
+        }
+      ]
+    ],
+    "a-balthasar-van-der-ast": [],
+    "a-gustave-van-de-woestijne": [],
+    "a-philipp-otto-runge": [
+      [
+        "The Hülsenbeck Children",
+        [
+          "휠젠베크 가의 아이들"
+        ],
+        {
+          "ko": "함부르크 미술관",
+          "en": "Hamburger Kunsthalle",
+          "qid": "Q169542"
+        }
+      ],
+      [
+        "The Hülsenbeck children",
+        [
+          "휠젠베크 가의 아이들"
+        ],
+        {
+          "ko": "함부르크 미술관",
+          "en": "Hamburger Kunsthalle",
+          "qid": "Q169542"
+        }
+      ]
+    ],
+    "a-paula-modersohn-becker": [
+      [
+        "Self-portrait",
+        [
+          "자화상"
+        ],
+        {
+          "en": "Paula Modersohn-Becker Museum",
+          "qid": "Q318983"
+        }
+      ],
+      [
+        "Self-portrait",
+        [
+          "자화상"
+        ],
+        {
+          "en": "Paula Modersohn-Becker Museum",
+          "qid": "Q318983"
+        }
+      ]
+    ],
+    "a-johann-siegwald-dahl": [],
+    "a-viktor-vasnetsov": [],
+    "a-henryk-siemiradzki": [],
+    "a-fyodor-rokotov": [],
+    "a-fanny-churberg": [],
+    "a-jozsef-borsos": [
+      [
+        "Still life",
+        [
+          "정물화"
+        ]
+      ],
+      [
+        "Still-life",
+        [
+          "정물화"
+        ]
+      ]
+    ],
+    "a-laszlo-paal": [],
+    "a-karoly-brocky": [],
+    "a-george-washington-lambert": [],
+    "a-charles-negre": [],
+    "a-thomas-rowlandson": [],
+    "a-kerr-eby": [],
+    "a-antoine-vollon": [],
+    "a-ambrosius-benson": [
+      [
+        "Pietà",
+        [
+          "피에타"
+        ],
+        {
+          "ko": "프라도 미술관",
+          "en": "Museo del Prado",
+          "qid": "Q160112"
+        }
+      ],
+      [
+        "Pietà",
+        [
+          "피에타"
+        ],
+        {
+          "en": "York Art Gallery",
+          "qid": "Q8055361"
+        }
+      ]
+    ],
+    "a-willem-van-mieris": [],
+    "a-pieter-codde": [
+      [
+        "Magere Compagnie",
+        [
+          "마른 부대"
+        ],
+        {
+          "ko": "암스테르담 국립미술관",
+          "en": "Rijksmuseum",
+          "qid": "Q190804"
+        }
+      ],
+      [
+        "Militia Company of District XI under the Command of Captain Reynier Reael",
+        [
+          "마른 부대"
+        ],
+        {
+          "ko": "암스테르담 국립미술관",
+          "en": "Rijksmuseum",
+          "qid": "Q190804"
+        }
+      ],
+      [
+        "The Militia Company of Captain Reinier Reael known as the ‘Meagre Company’",
+        [
+          "마른 부대"
+        ],
+        {
+          "ko": "암스테르담 국립미술관",
+          "en": "Rijksmuseum",
+          "qid": "Q190804"
+        }
+      ],
+      [
+        "The company of Captain Reinier Reael and Lieutenant Cornelis Michielsz. Blaeuw",
+        [
+          "마른 부대"
+        ],
+        {
+          "ko": "암스테르담 국립미술관",
+          "en": "Rijksmuseum",
+          "qid": "Q190804"
+        }
+      ]
+    ],
+    "a-liu-songnian": [],
+    "a-wang-meng": [],
+    "a-jan-lievens": [],
+    "a-gherardo-starnina": [],
+    "a-frederick-carl-frieseke": [],
+    "a-esaias-van-de-velde": [],
+    "a-lorenzo-di-credi": [
+      [
+        "Annuciation of Da Vinci at Louvre",
+        [
+          "수태고지"
+        ],
+        {
+          "ko": "루브르 박물관 회화관",
+          "en": "Department of Paintings of the Louvre",
+          "qid": "Q3044768"
+        }
+      ],
+      [
+        "Annunciation",
+        [
+          "수태고지"
+        ],
+        {
+          "ko": "루브르 박물관 회화관",
+          "en": "Department of Paintings of the Louvre",
+          "qid": "Q3044768"
+        }
+      ],
+      [
+        "Annunciation of Da Vinci",
+        [
+          "수태고지"
+        ],
+        {
+          "ko": "루브르 박물관 회화관",
+          "en": "Department of Paintings of the Louvre",
+          "qid": "Q3044768"
+        }
+      ],
+      [
+        "Annunciation of Leonardo",
+        [
+          "수태고지"
+        ],
+        {
+          "ko": "루브르 박물관 회화관",
+          "en": "Department of Paintings of the Louvre",
+          "qid": "Q3044768"
+        }
+      ]
+    ],
+    "a-john-neagle": [],
+    "a-george-peter-alexander-healy": [],
+    "a-giotto": [
+      [
+        "Last Supper",
+        [
+          "최후의 만찬"
+        ],
+        {
+          "en": "Bavarian State Painting Collections",
+          "qid": "Q812285"
+        }
+      ],
+      [
+        "The Adoration of the Magi",
+        [
+          "예수 공현"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ],
+      [
+        "The Last Supper",
+        [
+          "최후의 만찬"
+        ],
+        {
+          "en": "Bavarian State Painting Collections",
+          "qid": "Q812285"
+        }
+      ]
+    ],
+    "a-lorenzo-costa": [],
+    "a-bartholomaeus-bruyn-the-elder": [],
+    "a-roger-de-la-fresnaye": [],
+    "a-sofonisba-anguissola": [],
+    "a-giovanni-antonio-boltraffio": [],
+    "a-a91e87a5a5": [],
+    "a-jean-raoux": [],
+    "a-robert-salmon": [],
+    "a-carel-fabritius": [
+      [
+        "Goldfinch",
+        [
+          "황금방울새"
+        ],
+        {
+          "ko": "마우리츠하위스 미술관",
+          "en": "Mauritshuis",
+          "qid": "Q221092"
+        }
+      ],
+      [
+        "The Goldfinch",
+        [
+          "황금방울새"
+        ],
+        {
+          "ko": "마우리츠하위스 미술관",
+          "en": "Mauritshuis",
+          "qid": "Q221092"
+        }
+      ]
+    ],
+    "a-hendrik-goltzius": [],
+    "a-allaert-van-everdingen": [],
+    "a-master-of-frankfurt": [],
+    "a-battistello-caracciolo": [],
+    "a-8002df0b4f": [],
+    "a-master-of-affligem": [],
+    "a-alexandre-calame": [],
+    "a-wilhelm-marstrand": [],
+    "a-mikhail-vrubel": [
+      [
+        "Demon Seated",
+        [
+          "앉아 있는 악마"
+        ],
+        {
+          "ko": "트레티야코프 미술관",
+          "en": "Tretyakov Gallery",
+          "qid": "Q183334"
+        }
+      ],
+      [
+        "Demon Sitting",
+        [
+          "앉아 있는 악마"
+        ],
+        {
+          "ko": "트레티야코프 미술관",
+          "en": "Tretyakov Gallery",
+          "qid": "Q183334"
+        }
+      ],
+      [
+        "The Demon Seated",
+        [
+          "앉아 있는 악마"
+        ],
+        {
+          "ko": "트레티야코프 미술관",
+          "en": "Tretyakov Gallery",
+          "qid": "Q183334"
+        }
+      ],
+      [
+        "The Swan Princess",
+        [
+          "백조 공주 (브루벨)"
+        ],
+        {
+          "ko": "트레티야코프 미술관",
+          "en": "Tretyakov Gallery",
+          "qid": "Q183334"
+        }
+      ]
+    ],
+    "a-kuzma-petrov-vodkin": [],
+    "a-magnus-enckell": [],
+    "a-jacek-malczewski": [],
+    "a-kano-tsunenobu": [],
+    "a-j-ottis-adams": [],
+    "a-jeremiah-theus": [],
+    "a-william-russell-birch": [],
+    "a-william-verstille": [],
+    "a-william-henry-holmes": [],
+    "a-george-luks": [],
+    "a-joseph-badger": [],
+    "a-jan-sanders-van-hemessen": [],
+    "a-jacob-maris": [],
+    "a-wilhelm-trubner": [],
+    "a-paolo-uccello": [],
+    "a-pierre-narcisse-guerin": [
+      [
+        "The Return of Marcus Sextus",
+        [
+          "마르쿠스 섹스투스의 귀환"
+        ],
+        {
+          "ko": "루브르 박물관 회화관",
+          "en": "Department of Paintings of the Louvre",
+          "qid": "Q3044768"
+        }
+      ]
+    ],
+    "a-jan-provoost": [],
+    "a-gwen-john": [],
+    "a-bartolomeo-veneto": [],
+    "a-hans-makart": [
+      [
+        "Still life",
+        [
+          "정물화"
+        ],
+        {
+          "en": "Art Museum Riga Bourse",
+          "qid": "Q1954623"
+        }
+      ]
+    ],
+    "a-william-stanley-haseltine": [],
+    "a-alonso-sanchez-coello": [],
+    "a-leandro-bassano": [
+      [
+        "The Last Supper",
+        [
+          "최후의 만찬"
+        ],
+        {
+          "en": "Santa Maria Formosa",
+          "qid": "Q1813687"
+        }
+      ]
+    ],
+    "a-henry-benbridge": [],
+    "a-john-opie": [],
+    "a-ary-scheffer": [],
+    "a-qian-xuan": [],
+    "a-pascal-dagnan-bouveret": [
+      [
+        "Last supper",
+        [
+          "최후의 만찬"
+        ],
+        {
+          "ko": "오르세 미술관",
+          "en": "Musée d'Orsay",
+          "qid": "Q23402"
+        }
+      ]
+    ],
+    "a-anne-louis-girodet": [],
+    "a-luis-egidio-melendez": [],
+    "a-nicolas-regnier": [],
+    "a-francesco-del-cossa": [],
+    "a-cornelis-pietersz-bega": [],
+    "a-4e27fed7bd": [],
+    "a-francesco-bacchiacca": [],
+    "a-giulio-romano": [
+      [
+        "Love Scene",
+        [
+          "연인들"
+        ],
+        {
+          "ko": "예르미타시 미술관",
+          "en": "Hermitage Museum",
+          "qid": "Q132783"
+        }
+      ]
+    ],
+    "a-masolino-da-panicale": [
+      [
+        "Temptation of Adam and Eve",
+        [
+          "아담과 하와"
+        ],
+        {
+          "ko": "산타 마리아 델 카르미네 성당",
+          "en": "Santa Maria del Carmine",
+          "qid": "Q1042634"
+        }
+      ]
+    ],
+    "a-isidre-nonell": [],
+    "a-nardo-di-cione": [],
+    "a-carl-larsson": [],
+    "a-adriaen-van-der-werff": [],
+    "a-clarkson-frederick-stanfield": [],
+    "a-hubert-von-herkomer": [],
+    "a-charles-conder": [],
+    "a-adriaen-van-de-venne": [],
+    "a-pieter-lastman": [],
+    "a-gustave-de-smet": [],
+    "a-cornelis-norbertus-gijsbrechts": [
+      [
+        "Still life with self-portrait",
+        [
+          "정물화"
+        ],
+        {
+          "ko": "프라하 국립미술관",
+          "en": "National Gallery Prague",
+          "qid": "Q1419555"
+        }
+      ]
+    ],
+    "a-friedrich-von-amerling": [],
+    "a-max-slevogt": [],
+    "a-willem-key": [
+      [
+        "Last Supper",
+        [
+          "최후의 만찬"
+        ],
+        {
+          "en": "Dordrechts Museum",
+          "qid": "Q2874177"
+        }
+      ],
+      [
+        "The last supper",
+        [
+          "최후의 만찬"
+        ],
+        {
+          "en": "Dordrechts Museum",
+          "qid": "Q2874177"
+        }
+      ]
+    ],
+    "a-karl-friedrich-lessing": [],
+    "a-eilif-peterssen": [],
+    "a-sebastiano-conca": [],
+    "a-alexander-ivanov": [
+      [
+        "Apparition of the Messiah",
+        [
+          "사람들 앞에 나타난 그리스도"
+        ],
+        {
+          "ko": "트레티야코프 미술관",
+          "en": "Tretyakov Gallery",
+          "qid": "Q183334"
+        }
+      ],
+      [
+        "Appearance of Christ Before the People",
+        [
+          "사람들 앞에 나타난 그리스도"
+        ],
+        {
+          "ko": "트레티야코프 미술관",
+          "en": "Tretyakov Gallery",
+          "qid": "Q183334"
+        }
+      ],
+      [
+        "The Apparition of the Messiah",
+        [
+          "사람들 앞에 나타난 그리스도"
+        ],
+        {
+          "ko": "트레티야코프 미술관",
+          "en": "Tretyakov Gallery",
+          "qid": "Q183334"
+        }
+      ],
+      [
+        "The Appearance of Christ Before the People",
+        [
+          "사람들 앞에 나타난 그리스도"
+        ],
+        {
+          "ko": "트레티야코프 미술관",
+          "en": "Tretyakov Gallery",
+          "qid": "Q183334"
+        }
+      ]
+    ],
+    "a-werner-holmberg": [],
+    "a-robert-wilhelm-ekman": [],
+    "a-yrjo-ollila": [],
+    "a-ferdinand-von-wright": [],
+    "a-ester-helenius": [],
+    "a-bertalan-szekely": [],
+    "a-gyula-derkovits": [],
+    "a-thomas-dewing": [],
+    "a-henri-harpignies": [],
+    "a-alfred-jacob-miller": [],
+    "a-ernest-lawson": [],
+    "a-rupert-bunny": [],
+    "a-9db72d0304": [],
+    "a-charles-cromwell-ingham": [],
+    "a-anson-dickinson": [],
+    "a-anna-claypoole-peale": [],
+    "a-ryuryukyo-shinsai": [],
+    "a-washington-allston": [],
+    "a-giovanni-segantini": [],
+    "a-andrea-del-verrocchio": [
+      [
+        "Baptism of Christ",
+        [
+          "그리스도의 세례"
+        ],
+        {
+          "ko": "우피치 미술관",
+          "en": "Uffizi Gallery",
+          "qid": "Q51252"
+        }
+      ],
+      [
+        "Loggia del Mercato Nuovo",
+        [
+          "로자 델 메르카토 누오보"
+        ]
+      ],
+      [
+        "The Baptism of Christ",
+        [
+          "그리스도의 세례"
+        ],
+        {
+          "ko": "우피치 미술관",
+          "en": "Uffizi Gallery",
+          "qid": "Q51252"
+        }
+      ]
+    ],
+    "a-jan-victors": [],
+    "a-george-frederic-watts": [
+      [
+        "A Sea Ghost",
+        [
+          "바다의 유령"
+        ],
+        {
+          "ko": "와츠 갤러리",
+          "en": "Watts Gallery",
+          "qid": "Q7975022"
+        }
+      ],
+      [
+        "After the Deluge",
+        [
+          "대홍수 이후"
+        ],
+        {
+          "ko": "와츠 갤러리",
+          "en": "Watts Gallery",
+          "qid": "Q7975022"
+        }
+      ],
+      [
+        "After the Deluge: the Forty-First Day",
+        [
+          "대홍수 이후"
+        ],
+        {
+          "ko": "와츠 갤러리",
+          "en": "Watts Gallery",
+          "qid": "Q7975022"
+        }
+      ],
+      [
+        "Found Drowned",
+        [
+          "익사체 발견"
+        ],
+        {
+          "ko": "와츠 갤러리",
+          "en": "Watts Gallery",
+          "qid": "Q7975022"
+        }
+      ],
+      [
+        "Hope",
+        [
+          "희망"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "Mammon",
+        [
+          "재물의 신 맘몬"
+        ],
+        {
+          "ko": "테이트",
+          "en": "Tate",
+          "qid": "Q430682"
+        }
+      ],
+      [
+        "Mary Augusta, Lady Holland (1812-89)",
+        [
+          "홀랜드 부인의 초상"
+        ],
+        {
+          "ko": "영국 왕실 컬렉션",
+          "en": "Royal Collection",
+          "qid": "Q1459037"
+        }
+      ],
+      [
+        "Orlando Pursuing the Fata Morgana",
+        [
+          "파타 모르가나를 쫓는 오를란도"
+        ],
+        {
+          "ko": "레스터 박물관 및 미술관",
+          "en": "Leicester Museum & Art Gallery",
+          "qid": "Q7012302"
+        }
+      ],
+      [
+        "The All-Pervading",
+        [
+          "무소부재한 영"
+        ],
+        {
+          "ko": "와츠 갤러리",
+          "en": "Watts Gallery",
+          "qid": "Q7975022"
+        }
+      ],
+      [
+        "The Forty-First Day",
+        [
+          "대홍수 이후"
+        ],
+        {
+          "ko": "와츠 갤러리",
+          "en": "Watts Gallery",
+          "qid": "Q7975022"
+        }
+      ],
+      [
+        "The Minotaur",
+        [
+          "미노타우로스 (와츠)"
+        ],
+        {
+          "ko": "내셔널 갤러리",
+          "en": "National Gallery",
+          "qid": "Q180788"
+        }
+      ],
+      [
+        "The Sun",
+        [
+          "대홍수 이후"
+        ],
+        {
+          "ko": "와츠 갤러리",
+          "en": "Watts Gallery",
+          "qid": "Q7975022"
+        }
+      ],
+      [
+        "The Wounded Heron",
+        [
+          "상처입은 왜가리"
+        ],
+        {
+          "ko": "와츠 갤러리",
+          "en": "Watts Gallery",
+          "qid": "Q7975022"
+        }
+      ]
+    ],
+    "a-jan-weenix": [],
+    "a-francis-cotes": [],
+    "a-joachim-wtewael": [],
+    "a-francesco-zuccarelli": [],
+    "a-jean-baptiste-perronneau": [],
+    "a-duccio-di-buoninsegna": [
+      [
+        "Madonna and Child",
+        [
+          "성모자상"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ],
+      [
+        "Stoclet Madonna",
+        [
+          "성모자상"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ],
+      [
+        "Stroganoff Madonna",
+        [
+          "성모자상"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ]
+    ],
+    "a-john-crome": [],
+    "a-charles-joseph-natoire": [],
+    "a-johann-friedrich-overbeck": [],
+    "a-eglon-van-der-neer": [],
+    "a-alessandro-turchi": [
+      [
+        "The Assumption of the Virgin",
+        [
+          "성모 승천"
+        ],
+        {
+          "ko": "프라도 미술관",
+          "en": "Museo del Prado",
+          "qid": "Q160112"
+        }
+      ]
+    ],
+    "a-luis-de-morales": [],
+    "a-marcus-gheeraerts-the-younger": [],
+    "a-franciabigio": [],
+    "a-ambrogio-lorenzetti": [],
+    "a-francesco-de-mura": [
+      [
+        "Allegory of Arts",
+        [
+          "예술의 우화"
+        ],
+        {
+          "ko": "루브르 박물관 회화관",
+          "en": "Department of Paintings of the Louvre",
+          "qid": "Q3044768"
+        }
+      ]
+    ],
+    "a-francesco-albani": [],
+    "a-charles-robert-leslie": [],
+    "a-adriaen-coorte": [],
+    "a-henri-jean-guillaume-martin": [],
+    "a-xiang-shengmo": [],
+    "a-henri-le-sidaner": [],
+    "a-pieter-de-molijn": [],
+    "a-wu-zhen": [],
+    "a-andre-derain": [
+      [
+        "The Palace of Westminster",
+        [
+          "웨스트민스터궁"
+        ],
+        {
+          "ko": "메트로폴리탄 미술관",
+          "en": "Metropolitan Museum of Art",
+          "qid": "Q160236"
+        }
+      ]
+    ],
+    "a-auguste-barthelemy-glaize": [],
+    "a-francois-andre-vincent": [
+      [
+        "Germanicus Calms Sedition in his Camp",
+        [
+          "자신의 진영에서 폭동을 진정시키는 게르마니쿠스"
+        ],
+        {
+          "ko": "파리 보자르",
+          "en": "Beaux-Arts de Paris",
+          "qid": "Q273593"
+        }
+      ]
+    ],
+    "a-francois-fleury-richard": [],
+    "a-albert-gleizes": [],
+    "a-giovanni-cariani": [
+      [
+        "Adoration of the Shepherds",
+        [
+          "목자들의 경배"
+        ],
+        {
+          "ko": "베를린 국립회화관",
+          "en": "Gemäldegalerie Berlin",
+          "qid": "Q165631"
+        }
+      ]
+    ],
+    "a-cosimo-tura": [],
+    "a-palma-il-giovane": [
+      [
+        "Portrait of Vincenzo Cappello",
+        [
+          "빈첸초 카펠로의 초상"
+        ],
+        {
+          "ko": "루브르 박물관 회화관",
+          "en": "Department of Paintings of the Louvre",
+          "qid": "Q3044768"
+        }
+      ]
+    ],
+    "a-francois-alfred-delobbe": [],
+    "a-jean-ranc": [],
+    "a-karel-dujardin": [],
+    "a-giovanni-lanfranco": [],
+    "a-alvise-vivarini": [],
+    "a-jacques-de-l-ange": [],
+    "a-andrea-vanni": [],
+    "a-dario-de-regoyos": [],
+    "a-antonio-fabres": [],
+    "a-ignacio-zuloaga": [],
+    "a-john-atkinson-grimshaw": [],
+    "a-master-of-the-legend-of-saint-lucy": [],
+    "a-johan-jongkind": [],
+    "a-juan-carreno-de-miranda": [
+      [
+        "Assumption of Mary",
+        [
+          "성모 승천"
+        ],
+        {
+          "ko": "포즈난 국립박물관",
+          "en": "National Museum in Poznań",
+          "qid": "Q194533"
+        }
+      ]
+    ],
+    "a-pieter-coecke-van-aelst": [
+      [
+        "Last Supper",
+        [
+          "최후의 만찬"
+        ],
+        {
+          "en": "Duke of Rutland collection",
+          "qid": "Q18588331"
+        }
+      ],
+      [
+        "Last Supper",
+        [
+          "최후의 만찬"
+        ],
+        {
+          "qid": "375b9ee5ea937668abcbed58cd0ae379"
+        }
+      ]
+    ],
+    "a-william-orpen": [],
+    "a-joseph-highmore": [],
+    "a-tilly-kettle": [],
+    "a-cornelis-janssens-van-ceulen": [],
+    "a-master-of-messkirch": [],
+    "a-jacob-adriaensz-backer": [],
+    "a-isaac-israels": []
   },
   "fetched": {
     "a-auguste-renoir": "2026-12-03",
@@ -47527,6 +50926,347 @@
     "a-john-trumbull": "2026-12-03",
     "a-sir-anthony-van-dyck": "2026-12-03",
     "a-erastus-salisbury-field": "2026-12-03",
-    "a-charles-marville": "2026-12-03"
+    "a-charles-marville": "2026-12-03",
+    "a-c9eba21894": "2026-12-03",
+    "a-felix-teynard": "2026-12-03",
+    "a-james-robertson": "2026-12-03",
+    "a-moderno": "2026-12-03",
+    "a-5935ce3c86": "2026-12-03",
+    "a-linnaeus-tripe": "2026-12-03",
+    "a-alfred-capel-cure": "2026-12-03",
+    "a-alexander-gardner": "2026-12-03",
+    "a-xugu": "2026-12-03",
+    "a-mary-vaux-walcott": "2026-12-03",
+    "a-william-p-chappel": "2026-12-03",
+    "a-francis-bedford": "2026-12-03",
+    "a-cass-gilbert": "2026-12-03",
+    "a-miner-kilbourne-kellogg": "2026-12-03",
+    "a-dante-gabriel-rossetti": "2026-12-03",
+    "a-henry-inman": "2026-12-03",
+    "a-felix-bonfils": "2026-12-03",
+    "a-nathaniel-rogers": "2026-12-03",
+    "a-john-ramage": "2026-12-03",
+    "a-daniel-huntington": "2026-12-03",
+    "a-david-lucas": "2026-12-03",
+    "a-katsukawa-shunsho": "2026-12-03",
+    "a-charles-loring-elliott": "2026-12-03",
+    "a-kano-shoun": "2026-12-03",
+    "a-reed-brockway-bontecou": "2026-12-03",
+    "a-federico-barocci": "2026-12-03",
+    "a-rosso-fiorentino": "2026-12-03",
+    "a-giorgio-vasari": "2026-12-03",
+    "a-alessandro-allori": "2026-12-03",
+    "a-joos-de-momper-the-younger": "2026-12-03",
+    "a-adriaen-isenbrandt": "2026-12-03",
+    "a-santiago-rusinol-i-prats": "2026-12-03",
+    "a-cornelius-van-poelenburgh": "2026-12-03",
+    "a-hans-heyerdahl": "2026-12-03",
+    "a-anselm-feuerbach": "2026-12-03",
+    "a-gustav-wentzel": "2026-12-03",
+    "a-bruno-liljefors": "2026-12-03",
+    "a-edward-greene-malbone": "2026-12-03",
+    "a-gertrude-kasebier": "2026-12-03",
+    "a-benjamin-trott": "2026-12-03",
+    "a-rafael-olin": "2026-12-03",
+    "a-helen-hyde": "2026-12-03",
+    "a-jan-mostaert": "2026-12-03",
+    "a-william-sidney-mount": "2026-12-03",
+    "a-gyula-benczur": "2026-12-03",
+    "a-jan-van-ravesteyn": "2026-12-03",
+    "a-theodore-robinson": "2026-12-03",
+    "a-paul-delaroche": "2026-12-03",
+    "a-tsubaki-chinzan": "2026-12-03",
+    "a-francois-gerard": "2026-12-03",
+    "a-joaquin-sorolla": "2026-12-03",
+    "a-judith-leyster": "2026-12-03",
+    "a-bonifazio-veronese": "2026-12-03",
+    "a-masaccio": "2026-12-03",
+    "a-boris-kustodiev": "2026-12-03",
+    "a-philip-james-de-loutherbourg": "2026-12-03",
+    "a-john-wootton": "2026-12-03",
+    "a-abraham-van-beijeren": "2026-12-03",
+    "a-emile-claus": "2026-12-03",
+    "a-lievin-de-winne": "2026-12-03",
+    "a-nicolai-abildgaard": "2026-12-03",
+    "a-karl-bryullov": "2026-12-03",
+    "a-alexey-venetsianov": "2026-12-03",
+    "a-karoly-ferenczy": "2026-12-03",
+    "a-henry-ossawa-tanner": "2026-12-03",
+    "a-roger-fenton": "2026-12-03",
+    "a-john-wood-dodge": "2026-12-03",
+    "a-henry-wolf": "2026-12-03",
+    "a-frank-duveneck": "2026-12-03",
+    "a-peter-lely": "2026-12-03",
+    "a-john-george-brown": "2026-12-03",
+    "a-eugene-isabey": "2026-12-03",
+    "a-thomas-moran": "2026-12-03",
+    "a-ralph-albert-blakelock": "2026-12-03",
+    "a-jan-both": "2026-12-03",
+    "a-stanislas-lepine": "2026-12-03",
+    "a-yoshitsugu-haizan": "2026-12-03",
+    "a-pietro-da-cortona": "2026-12-03",
+    "a-giovanni-battista-salvi-da-sassoferrato": "2026-12-03",
+    "a-felix-ziem": "2026-12-03",
+    "a-frans-francken-the-younger": "2026-12-03",
+    "a-theo-van-doesburg": "2026-12-03",
+    "a-jacob-philipp-hackert": "2026-12-03",
+    "a-james-ward": "2026-12-03",
+    "a-isaac-van-ostade": "2026-12-03",
+    "a-jan-de-bray": "2026-12-03",
+    "a-antoine-wiertz": "2026-12-03",
+    "a-hans-gude": "2026-12-03",
+    "a-johan-fredrik-eckersberg": "2026-12-03",
+    "a-hugo-simberg": "2026-12-03",
+    "a-lajos-deak-ebner": "2026-12-03",
+    "a-thomas-chambers": "2026-12-03",
+    "a-ren-yi": "2026-12-03",
+    "a-solon-h-borglum": "2026-12-03",
+    "a-eliphalet-frazer-andrews": "2026-12-03",
+    "a-matthias-stom": "2026-12-03",
+    "a-julian-alden-weir": "2026-12-03",
+    "a-dirck-hals": "2026-12-03",
+    "a-fritz-von-uhde": "2026-12-03",
+    "a-andrea-di-bartolo": "2026-12-03",
+    "a-joachim-patinir": "2026-12-03",
+    "a-godfried-schalcken": "2026-12-03",
+    "a-paulus-potter": "2026-12-03",
+    "a-fitz-henry-lane": "2026-12-03",
+    "a-wilhelm-leibl": "2026-12-03",
+    "a-severin-roesen": "2026-12-03",
+    "a-jean-louis-ernest-meissonier": "2026-12-03",
+    "a-hendrik-gerritsz-pot": "2026-12-03",
+    "a-edward-burne-jones": "2026-12-03",
+    "a-augustin-theodule-ribot": "2026-12-03",
+    "a-pieter-aertsen": "2026-12-03",
+    "a-adam-elsheimer": "2026-12-03",
+    "a-antonis-mor": "2026-12-03",
+    "a-heinrich-fuger": "2026-12-03",
+    "a-konrad-witz": "2026-12-03",
+    "a-alexander-roslin": "2026-12-03",
+    "a-pal-szinyei-merse": "2026-12-03",
+    "a-tom-roberts": "2026-12-03",
+    "a-frederic-leighton": "2026-12-03",
+    "a-martinus-rrbye": "2026-12-03",
+    "a-christian-krohg": "2026-12-03",
+    "a-rachel-ruysch": "2026-12-03",
+    "a-piero-del-pollaiuolo": "2026-12-03",
+    "a-john-frederick-peto": "2026-12-03",
+    "a-edward-hicks": "2026-12-03",
+    "a-ni-zan": "2026-12-03",
+    "a-jan-van-huysum": "2026-12-03",
+    "a-hans-holbein-the-elder": "2026-12-03",
+    "a-carlo-maratta": "2026-12-03",
+    "a-ludolf-bakhuizen": "2026-12-03",
+    "a-hendrick-avercamp": "2026-12-03",
+    "a-karl-friedrich-schinkel": "2026-12-03",
+    "a-halfdan-egedius": "2026-12-03",
+    "a-vasily-perov": "2026-12-03",
+    "a-eero-jarnefelt": "2026-12-03",
+    "a-vilmos-aba-novak": "2026-12-03",
+    "a-jozsef-rippl-ronai": "2026-12-03",
+    "a-7e0910ade7": "2026-12-03",
+    "a-benvenuto-di-giovanni": "2026-12-03",
+    "a-john-vanderlyn": "2026-12-03",
+    "a-hiram-powers": "2026-12-03",
+    "a-george-morland": "2026-12-03",
+    "a-orazio-gentileschi": "2026-12-03",
+    "a-william-holman-hunt": "2026-12-03",
+    "a-constantin-hansen": "2026-12-03",
+    "a-vincenzo-foppa": "2026-12-03",
+    "a-gentile-da-fabriano": "2026-12-03",
+    "a-joseph-anton-koch": "2026-12-03",
+    "a-jacob-cornelisz-van-oostsanen": "2026-12-03",
+    "a-domenico-tintoretto": "2026-12-03",
+    "a-george-hendrik-breitner": "2026-12-03",
+    "a-gari-melchers": "2026-12-03",
+    "a-xia-gui": "2026-12-03",
+    "a-gustave-le-gray": "2026-12-03",
+    "a-piero-della-francesca": "2026-12-03",
+    "a-francois-lemoyne": "2026-12-03",
+    "a-marco-ricci": "2026-12-03",
+    "a-umberto-boccioni": "2026-12-03",
+    "a-willem-van-aelst": "2026-12-03",
+    "a-david-charles-read": "2026-12-03",
+    "a-david-klocker-ehrenstrahl": "2026-12-03",
+    "a-arent-de-gelder": "2026-12-03",
+    "a-balthasar-van-der-ast": "2026-12-03",
+    "a-gustave-van-de-woestijne": "2026-12-03",
+    "a-philipp-otto-runge": "2026-12-03",
+    "a-paula-modersohn-becker": "2026-12-03",
+    "a-johann-siegwald-dahl": "2026-12-03",
+    "a-viktor-vasnetsov": "2026-12-03",
+    "a-henryk-siemiradzki": "2026-12-03",
+    "a-fyodor-rokotov": "2026-12-03",
+    "a-fanny-churberg": "2026-12-03",
+    "a-jozsef-borsos": "2026-12-03",
+    "a-laszlo-paal": "2026-12-03",
+    "a-karoly-brocky": "2026-12-03",
+    "a-george-washington-lambert": "2026-12-03",
+    "a-charles-negre": "2026-12-03",
+    "a-thomas-rowlandson": "2026-12-03",
+    "a-kerr-eby": "2026-12-03",
+    "a-antoine-vollon": "2026-12-03",
+    "a-ambrosius-benson": "2026-12-03",
+    "a-willem-van-mieris": "2026-12-03",
+    "a-pieter-codde": "2026-12-03",
+    "a-liu-songnian": "2026-12-03",
+    "a-wang-meng": "2026-12-03",
+    "a-jan-lievens": "2026-12-03",
+    "a-gherardo-starnina": "2026-12-03",
+    "a-frederick-carl-frieseke": "2026-12-03",
+    "a-esaias-van-de-velde": "2026-12-03",
+    "a-lorenzo-di-credi": "2026-12-03",
+    "a-john-neagle": "2026-12-03",
+    "a-george-peter-alexander-healy": "2026-12-03",
+    "a-giotto": "2026-12-03",
+    "a-lorenzo-costa": "2026-12-03",
+    "a-bartholomaeus-bruyn-the-elder": "2026-12-03",
+    "a-roger-de-la-fresnaye": "2026-12-03",
+    "a-sofonisba-anguissola": "2026-12-03",
+    "a-giovanni-antonio-boltraffio": "2026-12-03",
+    "a-a91e87a5a5": "2026-12-03",
+    "a-jean-raoux": "2026-12-03",
+    "a-robert-salmon": "2026-12-03",
+    "a-carel-fabritius": "2026-12-03",
+    "a-hendrik-goltzius": "2026-12-03",
+    "a-allaert-van-everdingen": "2026-12-03",
+    "a-master-of-frankfurt": "2026-12-03",
+    "a-battistello-caracciolo": "2026-12-03",
+    "a-8002df0b4f": "2026-12-03",
+    "a-master-of-affligem": "2026-12-03",
+    "a-alexandre-calame": "2026-12-03",
+    "a-wilhelm-marstrand": "2026-12-03",
+    "a-mikhail-vrubel": "2026-12-03",
+    "a-kuzma-petrov-vodkin": "2026-12-03",
+    "a-magnus-enckell": "2026-12-03",
+    "a-jacek-malczewski": "2026-12-03",
+    "a-kano-tsunenobu": "2026-12-03",
+    "a-j-ottis-adams": "2026-12-03",
+    "a-jeremiah-theus": "2026-12-03",
+    "a-william-russell-birch": "2026-12-03",
+    "a-william-verstille": "2026-12-03",
+    "a-william-henry-holmes": "2026-12-03",
+    "a-george-luks": "2026-12-03",
+    "a-joseph-badger": "2026-12-03",
+    "a-jan-sanders-van-hemessen": "2026-12-03",
+    "a-jacob-maris": "2026-12-03",
+    "a-wilhelm-trubner": "2026-12-03",
+    "a-paolo-uccello": "2026-12-03",
+    "a-pierre-narcisse-guerin": "2026-12-03",
+    "a-jan-provoost": "2026-12-03",
+    "a-gwen-john": "2026-12-03",
+    "a-bartolomeo-veneto": "2026-12-03",
+    "a-hans-makart": "2026-12-03",
+    "a-william-stanley-haseltine": "2026-12-03",
+    "a-alonso-sanchez-coello": "2026-12-03",
+    "a-leandro-bassano": "2026-12-03",
+    "a-henry-benbridge": "2026-12-03",
+    "a-john-opie": "2026-12-03",
+    "a-ary-scheffer": "2026-12-03",
+    "a-qian-xuan": "2026-12-03",
+    "a-pascal-dagnan-bouveret": "2026-12-03",
+    "a-anne-louis-girodet": "2026-12-03",
+    "a-luis-egidio-melendez": "2026-12-03",
+    "a-nicolas-regnier": "2026-12-03",
+    "a-francesco-del-cossa": "2026-12-03",
+    "a-cornelis-pietersz-bega": "2026-12-03",
+    "a-4e27fed7bd": "2026-12-03",
+    "a-francesco-bacchiacca": "2026-12-03",
+    "a-giulio-romano": "2026-12-03",
+    "a-masolino-da-panicale": "2026-12-03",
+    "a-isidre-nonell": "2026-12-03",
+    "a-nardo-di-cione": "2026-12-03",
+    "a-carl-larsson": "2026-12-03",
+    "a-adriaen-van-der-werff": "2026-12-03",
+    "a-clarkson-frederick-stanfield": "2026-12-03",
+    "a-hubert-von-herkomer": "2026-12-03",
+    "a-charles-conder": "2026-12-03",
+    "a-adriaen-van-de-venne": "2026-12-03",
+    "a-pieter-lastman": "2026-12-03",
+    "a-gustave-de-smet": "2026-12-03",
+    "a-cornelis-norbertus-gijsbrechts": "2026-12-03",
+    "a-friedrich-von-amerling": "2026-12-03",
+    "a-max-slevogt": "2026-12-03",
+    "a-willem-key": "2026-12-03",
+    "a-karl-friedrich-lessing": "2026-12-03",
+    "a-eilif-peterssen": "2026-12-03",
+    "a-sebastiano-conca": "2026-12-03",
+    "a-alexander-ivanov": "2026-12-03",
+    "a-werner-holmberg": "2026-12-03",
+    "a-robert-wilhelm-ekman": "2026-12-03",
+    "a-yrjo-ollila": "2026-12-03",
+    "a-ferdinand-von-wright": "2026-12-03",
+    "a-ester-helenius": "2026-12-03",
+    "a-bertalan-szekely": "2026-12-03",
+    "a-gyula-derkovits": "2026-12-03",
+    "a-thomas-dewing": "2026-12-03",
+    "a-henri-harpignies": "2026-12-03",
+    "a-alfred-jacob-miller": "2026-12-03",
+    "a-ernest-lawson": "2026-12-03",
+    "a-rupert-bunny": "2026-12-03",
+    "a-9db72d0304": "2026-12-03",
+    "a-charles-cromwell-ingham": "2026-12-03",
+    "a-anson-dickinson": "2026-12-03",
+    "a-anna-claypoole-peale": "2026-12-03",
+    "a-ryuryukyo-shinsai": "2026-12-03",
+    "a-washington-allston": "2026-12-03",
+    "a-giovanni-segantini": "2026-12-03",
+    "a-andrea-del-verrocchio": "2026-12-03",
+    "a-jan-victors": "2026-12-03",
+    "a-george-frederic-watts": "2026-12-03",
+    "a-jan-weenix": "2026-12-03",
+    "a-francis-cotes": "2026-12-03",
+    "a-joachim-wtewael": "2026-12-03",
+    "a-francesco-zuccarelli": "2026-12-03",
+    "a-jean-baptiste-perronneau": "2026-12-03",
+    "a-duccio-di-buoninsegna": "2026-12-03",
+    "a-john-crome": "2026-12-03",
+    "a-charles-joseph-natoire": "2026-12-03",
+    "a-johann-friedrich-overbeck": "2026-12-03",
+    "a-eglon-van-der-neer": "2026-12-03",
+    "a-alessandro-turchi": "2026-12-03",
+    "a-luis-de-morales": "2026-12-03",
+    "a-marcus-gheeraerts-the-younger": "2026-12-03",
+    "a-franciabigio": "2026-12-03",
+    "a-ambrogio-lorenzetti": "2026-12-03",
+    "a-francesco-de-mura": "2026-12-03",
+    "a-francesco-albani": "2026-12-03",
+    "a-charles-robert-leslie": "2026-12-03",
+    "a-adriaen-coorte": "2026-12-03",
+    "a-henri-jean-guillaume-martin": "2026-12-03",
+    "a-xiang-shengmo": "2026-12-03",
+    "a-henri-le-sidaner": "2026-12-03",
+    "a-pieter-de-molijn": "2026-12-03",
+    "a-wu-zhen": "2026-12-03",
+    "a-andre-derain": "2026-12-03",
+    "a-auguste-barthelemy-glaize": "2026-12-03",
+    "a-francois-andre-vincent": "2026-12-03",
+    "a-francois-fleury-richard": "2026-12-03",
+    "a-albert-gleizes": "2026-12-03",
+    "a-giovanni-cariani": "2026-12-03",
+    "a-cosimo-tura": "2026-12-03",
+    "a-palma-il-giovane": "2026-12-03",
+    "a-francois-alfred-delobbe": "2026-12-03",
+    "a-jean-ranc": "2026-12-03",
+    "a-karel-dujardin": "2026-12-03",
+    "a-giovanni-lanfranco": "2026-12-03",
+    "a-alvise-vivarini": "2026-12-03",
+    "a-jacques-de-l-ange": "2026-12-03",
+    "a-andrea-vanni": "2026-12-03",
+    "a-dario-de-regoyos": "2026-12-03",
+    "a-antonio-fabres": "2026-12-03",
+    "a-ignacio-zuloaga": "2026-12-03",
+    "a-john-atkinson-grimshaw": "2026-12-03",
+    "a-master-of-the-legend-of-saint-lucy": "2026-12-03",
+    "a-johan-jongkind": "2026-12-03",
+    "a-juan-carreno-de-miranda": "2026-12-03",
+    "a-pieter-coecke-van-aelst": "2026-12-03",
+    "a-william-orpen": "2026-12-03",
+    "a-joseph-highmore": "2026-12-03",
+    "a-tilly-kettle": "2026-12-03",
+    "a-cornelis-janssens-van-ceulen": "2026-12-03",
+    "a-master-of-messkirch": "2026-12-03",
+    "a-jacob-adriaensz-backer": "2026-12-03",
+    "a-isaac-israels": "2026-12-03"
   }
 }
