@@ -108,18 +108,27 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
+          # 다음 job 이 이 커밋 위에서 이어간다. [skip ci] — 중간 상태로 사이트를 다시 빌드·배포하지 않는다.
           git add data/
           if git diff --staged --quiet; then
             echo "변경 없음"
-          else
-            # 다음 job 이 이 커밋 위에서 이어간다. [skip ci] — 중간 상태로 사이트를 다시 빌드·배포하지 않는다.
-            git commit -q -m "chore(ingest): collect — daily open-access update [skip ci]"
-            for i in 1 2 3 4; do
-              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q && break
-              git rebase --abort 2>/dev/null || true
-              sleep $((i * 5))
-            done
+            exit 0
           fi
+          git commit -q -m "chore(ingest): collect — daily open-access update [skip ci]"
+          pushed=0
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}"; then
+              if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then pushed=1; break; fi
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i * 5))
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::커밋을 ${GITHUB_REF_NAME} 에 올리지 못했습니다 (다른 노드·워크플로가 계속 커밋 중)"
+            exit 1
+          fi
+
 
   # ─────────────────────────────────────────────────────────── ② 보강 (약 25분)
   enrich:
@@ -184,17 +193,27 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
+          # 다음 job 이 이 커밋 위에서 이어간다. [skip ci] — 중간 상태로 사이트를 다시 빌드·배포하지 않는다.
           git add data/
           if git diff --staged --quiet; then
             echo "변경 없음"
-          else
-            git commit -q -m "chore(ingest): enrich — daily open-access update [skip ci]"
-            for i in 1 2 3 4; do
-              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q && break
-              git rebase --abort 2>/dev/null || true
-              sleep $((i * 5))
-            done
+            exit 0
           fi
+          git commit -q -m "chore(ingest): enrich — daily open-access update [skip ci]"
+          pushed=0
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}"; then
+              if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then pushed=1; break; fi
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i * 5))
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::커밋을 ${GITHUB_REF_NAME} 에 올리지 못했습니다 (다른 노드·워크플로가 계속 커밋 중)"
+            exit 1
+          fi
+
 
   # ─────────────────────────────────────────────────────────── ③ 빌드·배포·음성 (약 30분)
   publish:
@@ -302,15 +321,25 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
+          # 푸시까지 확인한다 — pull 만 성공하고 push 가 밀리면 단계는 성공으로 보이지만 빌드 결과가 사라진다
+          # (2026-12-03 실행: 노드가 계속 커밋해 publish 결과가 main 에 올라가지 않았다).
           git add data/ w/ sitemap.xml README.md
           if git diff --staged --quiet; then
             echo "변경 없음"
-          else
-            git commit -q -m "chore(ingest): daily open-access update"
-            for i in 1 2 3 4; do
-              # 생성 파일(data/v2, 통계)은 같은 시각에 다른 실행이 먼저 커밋할 수 있다 → 이번 실행 결과로 덮어쓴다
-              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q && break
-              git rebase --abort 2>/dev/null || true
-              sleep $((i * 5))
-            done
+            exit 0
           fi
+          git commit -q -m "chore(ingest): daily open-access update"
+          pushed=0
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}"; then
+              if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then pushed=1; break; fi
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i * 5))
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::커밋을 ${GITHUB_REF_NAME} 에 올리지 못했습니다 (다른 노드·워크플로가 계속 커밋 중)"
+            exit 1
+          fi
+
