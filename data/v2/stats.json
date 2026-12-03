@@ -1,39 +1,39 @@
 {
-  "built_at": "2026-12-03T02:35:06+00:00",
-  "works": 61638,
-  "photos": 28389,
+  "built_at": "2026-12-03T03:06:23+00:00",
+  "works": 62205,
+  "photos": 29144,
   "photos_by_source": {
-    "commons": 21197,
-    "nasa": 2270,
+    "commons": 21907,
+    "nasa": 2315,
     "unsplash": 4606,
     "nps": 316
   },
   "photos_by_tier": {
-    "0": 8748,
-    "1": 2492,
-    "2": 16210,
-    "3": 939
+    "0": 8816,
+    "1": 2537,
+    "2": 16827,
+    "3": 964
   },
-  "with_korean_docent": 1659,
+  "with_korean_docent": 1693,
   "with_wikipedia": 1011,
   "with_voice_audio": 30,
-  "with_videos": 14842,
-  "images_on_r2": 12766,
-  "images_on_r2_original": 9966,
-  "museums": 152,
-  "artists": 4400,
+  "with_videos": 14891,
+  "images_on_r2": 13183,
+  "images_on_r2_original": 10383,
+  "museums": 167,
+  "artists": 4426,
   "themes": 76,
   "by_genre": {
-    "modern": 11423,
-    "print": 2751,
-    "painting": 36407,
-    "object": 6188,
-    "sculpture": 1194,
-    "photo_art": 3675,
-    "photo": 27978,
-    "contemporary": 411
+    "modern": 11484,
+    "print": 2827,
+    "painting": 36692,
+    "object": 6305,
+    "sculpture": 1199,
+    "photo_art": 3698,
+    "photo": 28700,
+    "contemporary": 444
   },
-  "museums_50plus": 93,
+  "museums_50plus": 94,
   "topics": 119,
   "by_source": {
     "eco": 7865,
@@ -41,39 +41,39 @@
     "cma": 4878,
     "aic": 2609,
     "met": 10488,
-    "wd": 24888,
+    "wd": 25038,
     "nga": 5422,
-    "eu": 2100,
-    "si": 2100,
-    "emu": 1254
+    "eu": 2250,
+    "si": 2250,
+    "emu": 1371
   },
   "by_rights": {
     "unverified": 7865,
     "curated": 34,
-    "cc0": 23436,
-    "pd": 27219,
-    "open": 1830,
-    "kogl": 1254
+    "cc0": 23587,
+    "pd": 27366,
+    "open": 1982,
+    "kogl": 1371
   },
   "highlights": 822,
   "highlights_unverified": 409,
-  "objects": 7382,
-  "major_museums": 93,
+  "objects": 7504,
+  "major_museums": 94,
   "palettes": 7901,
   "excluded_unverified": false,
   "last_collect": {
     "node": "ci",
-    "started_at": "2026-12-03T01:18:43+00:00",
+    "started_at": "2026-12-03T02:39:04+00:00",
     "sources": {
       "aic": {
         "status": "success",
         "new": 0,
-        "seconds": 13.8
+        "seconds": 11.2
       },
       "cma": {
         "status": "success",
         "new": 0,
-        "seconds": 27.2
+        "seconds": 148.1
       },
       "nga": {
         "status": "success",
@@ -83,28 +83,26 @@
       "si": {
         "status": "success",
         "new": 150,
-        "seconds": 3.1
+        "seconds": 6.2
       },
       "eu": {
         "status": "success",
         "new": 150,
-        "seconds": 2.7
+        "seconds": 2.0
       },
       "wd": {
         "status": "success",
         "new": 150,
-        "seconds": 48.4
+        "seconds": 750.1
       },
       "met": {
-        "status": "blocked",
+        "status": "skipped",
         "new": 0,
-        "seconds": 119.6,
-        "errors": 5,
-        "error": "요청 실패 5회 (403 차단 5회)"
+        "error": "시간 상한(--max-seconds) 도달"
       }
     },
-    "finished_at": "2026-12-03T01:22:18+00:00",
+    "finished_at": "2026-12-03T02:54:22+00:00",
     "total_new": 450,
-    "catalog_total": 53621
+    "catalog_total": 54189
   }
 }
