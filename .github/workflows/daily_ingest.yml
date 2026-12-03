@@ -185,6 +185,16 @@ jobs:
         timeout-minutes: 20
         run: python scripts/enrich/artist_profiles.py --facts 300 --refresh-days 60
 
+      - name: Artist places — birth/death/burial/residence coordinates (Wikidata P19·P20·P119·P551·P625)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python scripts/enrich/artist_places.py --max-age 60
+
+      - name: Glossary — movement/genre terms (Korean Wikipedia summary + Wikidata)
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python scripts/enrich/glossary_wiki.py
+
       - name: Commit and push (enrich)
         if: always()
         run: |

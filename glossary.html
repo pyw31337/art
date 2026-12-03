@@ -1,45 +1,155 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>용어 사전 · 렛츠아트</title>
-<link rel="stylesheet" href="assets/app/app.css">
-<link rel="stylesheet" href="assets/app/pages.css">
-<style>
-  .glossary { max-width: 720px; margin: 40px auto; padding: 0 20px; }
-  .glossary h1 { font-family: var(--font-serif); font-size: 32px; margin-bottom: 8px; }
-  .glossary .en { color: var(--mute); font-size: 15px; }
-  .glossary .period { font-size: 13px; color: var(--teal-d); font-weight: 600; margin: 12px 0; }
-  .glossary p { line-height: 1.7; margin: 16px 0; }
-  .glossary .works, .glossary .artists { margin-top: 20px; }
-  .glossary .works a, .glossary .artists a { color: var(--teal-d); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F2EC">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <title>미술 용어 사전 · 렛츠아트</title>
+  <link rel="stylesheet" href="assets/app/app.css">
+  <link rel="stylesheet" href="assets/app/pages.css">
+  <style>
+    /* 용어 사전 — 사조·장르·기법. 자료: data/v2/glossary.json (scripts/build_glossary.py) */
+    .g-hero { position: relative; overflow: hidden; background: #1b1d1f; color: #fff; min-height: clamp(320px, 34vw, 460px); display: flex; align-items: flex-end; }
+    .g-hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.62) saturate(1.05); }
+    .g-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,10,12,.78) 0%, rgba(8,10,12,.15) 70%), linear-gradient(90deg, rgba(8,10,12,.55), rgba(8,10,12,0) 70%); }
+    .g-hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 70px; padding-bottom: 44px; }
+    .g-crumb { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255,255,255,.75); }
+    .g-crumb:hover { color: #fff; }
+    .g-crumb .icon { width: 15px; height: 15px; }
+    .g-hero h1 { font-family: var(--font-serif); font-size: clamp(36px, 5vw, 64px); font-weight: 600; letter-spacing: -0.05em; line-height: 1.12; margin: 14px 0 6px; }
+    .g-hero .en { font-size: 16px; color: rgba(255,255,255,.75); letter-spacing: .01em; }
+    .g-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .g-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); font-size: 13px; font-weight: 600; }
+    .g-chip .icon { width: 15px; height: 15px; }
+    .g-lead { max-width: 64ch; margin-top: 18px; font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.92); }
+    .g-credit { position: absolute; z-index: 2; right: var(--gutter); bottom: 14px; font-size: 12px; color: rgba(255,255,255,.6); }
+    .g-sec { margin-top: 46px; }
+    .g-h { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: -0.04em; margin-bottom: 16px; }
+    .g-h .icon { width: 21px; height: 21px; color: var(--teal-d); flex: none; }
+    .g-h .n { font-family: var(--font-sans, inherit); font-size: 13px; font-weight: 700; color: var(--mute); margin-left: 2px; }
+    .g-body p { max-width: 70ch; font-size: 16px; line-height: 1.85; margin: 0 0 14px; }
+    .g-feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .g-feat { display: flex; gap: 10px; align-items: flex-start; padding: 16px; border-radius: 14px; background: var(--card, #fff); border: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
+    .g-feat .icon { width: 18px; height: 18px; color: var(--teal-d); flex: none; margin-top: 2px; }
+    .g-works { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .g-work { display: block; border-radius: 14px; overflow: hidden; background: var(--card, #fff); border: 1px solid var(--line); }
+    .g-work .ph { aspect-ratio: 4 / 3; background: #e9e5dd; overflow: hidden; }
+    .g-work .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .g-work:hover .ph img { transform: scale(1.04); }
+    .g-work .ph.none { display: grid; place-items: center; color: var(--mute); }
+    .g-work .ph.none .icon { width: 30px; height: 30px; opacity: .55; }
+    .g-work .tx { padding: 12px 14px 14px; }
+    .g-work .t { font-weight: 700; font-size: 15px; line-height: 1.4; }
+    .g-work .s { font-size: 13px; color: var(--mute); margin-top: 3px; }
+    .g-artists { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+    .g-artist { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 14px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--card, #fff); }
+    .g-artist img, .g-artist .av { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; background: #e9e5dd; display: grid; place-items: center; }
+    .g-artist .av .icon { width: 30px; height: 30px; color: var(--mute); }
+    .g-artist .nm { font-weight: 700; font-size: 14px; line-height: 1.35; }
+    .g-artist .lf { font-size: 12px; color: var(--mute); }
+    .g-names { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .g-name { font-size: 14px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
+    a.g-name:hover { border-color: var(--teal-d); color: var(--teal-d); }
+    .g-gallery { columns: 4 200px; column-gap: 12px; }
+    .g-gallery a { display: block; break-inside: avoid; margin-bottom: 12px; border-radius: 10px; overflow: hidden; position: relative; background: #e9e5dd; }
+    .g-gallery img { width: 100%; display: block; }
+    .g-gallery .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; font-size: 12px; color: #fff; background: linear-gradient(0deg, rgba(0,0,0,.65), transparent); opacity: 0; transition: opacity .2s; }
+    .g-gallery a:hover .cap { opacity: 1; }
+    .g-rel { display: flex; flex-wrap: wrap; gap: 10px; }
+    .g-rel a { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card, #fff); font-weight: 600; font-size: 14px; }
+    .g-rel a:hover { border-color: var(--teal-d); color: var(--teal-d); }
+    .g-rel .icon { width: 16px; height: 16px; color: var(--teal-d); }
+    .g-wiki { padding: 18px 20px; border-radius: 14px; background: var(--card, #fff); border: 1px solid var(--line); font-size: 15px; line-height: 1.75; max-width: 76ch; }
+    .g-wiki a { color: var(--teal-d); font-weight: 600; font-size: 13px; }
+    .g-src { margin: 40px 0 20px; font-size: 12px; color: var(--faint, #9a958c); }
+    /* 전체 목록 */
+    .g-index { margin-top: 30px; }
+    .g-search { display: flex; align-items: center; gap: 8px; max-width: 420px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card, #fff); }
+    .g-search input { border: 0; outline: 0; background: transparent; width: 100%; font-size: 15px; }
+    .g-search .icon { width: 18px; height: 18px; color: var(--mute); }
+    .g-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }
+    .g-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card, #fff); }
+    .g-item:hover { border-color: var(--teal-d); }
+    .g-item .icon { width: 18px; height: 18px; color: var(--teal-d); flex: none; }
+    .g-item .t { font-weight: 700; font-size: 15px; }
+    .g-item .e { font-size: 12px; color: var(--mute); }
+    .g-item .c { margin-left: auto; font-size: 12px; color: var(--mute); white-space: nowrap; }
+  </style>
 </head>
 <body>
-<div id="app"></div>
-<script src="assets/app/core.js"></script>
-<script>
-(async () => {
-  const term = new URLSearchParams(location.search).get("term") || "";
-  const data = await fetch("data/v2/glossary.json").then(r => r.json()).catch(() => ({}));
-  const g = data[term] || {};
-  const app = document.getElementById("app");
-  if (!g.summary) {
-    app.innerHTML = `<div class="glossary"><h1>용어를 찾을 수 없습니다</h1><p><a href="explore.html">탐색으로 돌아가기</a></p></div>`;
-    return;
-  }
-  app.innerHTML = `
-    <div class="glossary">
-      <p style="margin-bottom:20px"><a href="javascript:history.back()">← 돌아가기</a></p>
-      <h1>${term}</h1>
-      <div class="en">${g.en || ""}</div>
-      <div class="period">${g.period || ""} · ${g.type === "movement" ? "사조" : g.type === "genre" ? "장르" : "기법"}</div>
-      <p>${g.desc || g.summary}</p>
-      ${g.works ? `<div class="works"><strong>대표 작품</strong><br>${g.works.map(w => `<a href="explore.html?q=${encodeURIComponent(w)}">${w}</a>`).join(" · ")}</div>` : ""}
-      ${g.artists ? `<div class="artists"><strong>대표 작가</strong><br>${g.artists.map(a => `<a href="explore.html?q=${encodeURIComponent(a)}">${a}</a>`).join(" · ")}</div>` : ""}
-    </div>`;
-})();
-</script>
+  <section class="g-hero" id="hero"><div class="wrap" id="heroIn"><h1 class="skeleton" style="width:40%;height:1.2em;border-radius:8px"></h1></div></section>
+  <main class="wrap" id="main"></main>
+  <script src="assets/app/core.js"></script>
+  <script>
+  (async function () {
+    const { icon, esc, fmt, qs, workUrl, collectionUrl } = LA;
+    LA.header("artist");
+    const data = await fetch("data/v2/glossary.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({ terms: {}, aliases: {}, index: [] }));
+    const raw = (qs("term") || "").trim();
+    const term = data.aliases[raw] || raw;
+    const g = data.terms[term];
+    const TYPE_ICON = { movement: "palette", genre: "shapes", technique: "brush" };
+    const gUrl = (t) => `glossary.html?term=${encodeURIComponent(t)}`;
+    const hero = document.getElementById("hero"), heroIn = document.getElementById("heroIn"), main = document.getElementById("main");
+
+    // ── 전체 목록 (용어가 없거나 못 찾았을 때)
+    if (!g) {
+      document.title = "미술 용어 사전 · 렛츠아트";
+      heroIn.innerHTML = `<a class="g-crumb" href="explore.html">${icon("back")} 탐색</a><h1>미술 용어 사전</h1><p class="en">사조 · 장르 · 기법</p>
+        ${raw ? `<p class="g-lead">'${esc(raw)}' 항목은 아직 준비 중입니다. 아래 목록에서 비슷한 용어를 찾아 보세요.</p>` : `<p class="g-lead">작가 정보에 나오는 사조와 장르를 정리했습니다. 무엇인지, 언제 시작됐는지, 어떤 작품과 작가가 있는지 살펴보세요.</p>`}`;
+      const groups = [["movement", "사조"], ["genre", "장르"], ["technique", "기법"]];
+      const render = (q) => groups.map(([k, l]) => {
+        const xs = data.index.filter((x) => x.type === k && (!q || `${x.term} ${x.en || ""}`.toLowerCase().includes(q)));
+        return xs.length ? `<section class="g-sec"><h2 class="g-h">${icon(TYPE_ICON[k])}${l}<span class="n">${xs.length}</span></h2>
+          <div class="g-list">${xs.map((x) => `<a class="g-item" href="${gUrl(x.term)}">${icon(x.edited ? "book" : "globe")}<span><span class="t">${esc(x.term)}</span>${x.en ? `<br><span class="e">${esc(x.en)}</span>` : ""}</span>${x.artists ? `<span class="c">작가 ${fmt(x.artists)}</span>` : ""}</a>`).join("")}</div></section>` : "";
+      }).join("") || `<p class="g-src">찾는 용어가 없습니다.</p>`;
+      main.innerHTML = `<div class="g-index"><label class="g-search">${icon("search")}<input id="gq" type="search" placeholder="용어 찾기 (예: 인상주의, 풍경화)" value="${esc(raw)}"></label><div id="glist">${render(raw.toLowerCase())}</div></div>`;
+      document.getElementById("gq").addEventListener("input", (e) => { document.getElementById("glist").innerHTML = render(e.target.value.trim().toLowerCase()); });
+      LA.footer();
+      return;
+    }
+
+    // ── 용어 문서
+    document.title = `${term} · 미술 용어 사전 · 렛츠아트`;
+    const heroImg = (g.works.find((w) => w.work) || {}).work?.th || g.gallery[0]?.th || g.image;
+    if (heroImg) hero.insertAdjacentHTML("afterbegin", `<img class="bg" src="${esc(heroImg)}" alt="" referrerpolicy="no-referrer">`);
+    heroIn.innerHTML = `<a class="g-crumb" href="glossary.html">${icon("book")} 미술 용어 사전</a>
+      <h1>${esc(term)}</h1>${g.en ? `<p class="en">${esc(g.en)}</p>` : ""}
+      <div class="g-chips"><span class="g-chip">${icon(TYPE_ICON[g.type] || "info")}${esc(g.type_ko || "")}</span>
+        ${g.period ? `<span class="g-chip">${icon("calendar")}${esc(g.period)}</span>` : ""}
+        ${g.origin ? `<span class="g-chip">${icon("pin")}${esc(g.origin)}</span>` : ""}
+        ${g.artist_total ? `<span class="g-chip">${icon("users")}렛츠아트 작가 ${fmt(g.artist_total)}명</span>` : ""}</div>
+      ${g.summary ? `<p class="g-lead">${esc(g.summary)}</p>` : ""}`;
+    const sec = (ic, title, inner, n) => `<section class="g-sec"><h2 class="g-h">${icon(ic)}${esc(title)}${n ? `<span class="n">${fmt(n)}</span>` : ""}</h2>${inner}</section>`;
+    let html = "";
+    if (g.body.length) html += sec("scroll", "어떻게 생겨났나", `<div class="g-body">${g.body.map((p) => `<p>${esc(p)}</p>`).join("")}</div>`);
+    if (g.features.length) html += sec("sparkles", "알아보는 법 · 특징", `<div class="g-feats">${g.features.map((f) => `<div class="g-feat">${icon("eye")}<span>${esc(f)}</span></div>`).join("")}</div>`);
+    if (g.works.length) {
+      html += sec("star", "대표 작품", `<div class="g-works">${g.works.map((r) => {
+        const [title, rest] = r.label.split(" — ");
+        const inner = `<div class="ph ${r.work ? "" : "none"}">${r.work ? `<img src="${esc(r.work.th)}" alt="${esc(title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('none');this.remove()">` : icon("frame2")}</div>
+          <div class="tx"><div class="t">${esc(title)}</div><div class="s">${esc(rest || "")}</div></div>`;
+        return r.work ? `<a class="g-work" href="${esc(workUrl(r.work.i))}">${inner}</a>` : `<div class="g-work">${inner}</div>`;
+      }).join("")}</div>`, g.works.length);
+    }
+    if (g.artists.length || g.named_artists.length) {
+      const inCat = new Set(g.artists.map((a) => a.id));
+      const extra = g.named_artists.filter((a) => !a.id || !inCat.has(a.id));
+      html += sec("users", "대표 작가", `${g.artists.length ? `<div class="g-artists">${g.artists.map((a) => `<a class="g-artist" href="${esc(collectionUrl("artist", a.id))}">
+          ${a.avatar ? `<img src="${esc(a.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=av>${icon("artist").replace(/"/g, "&quot;")}</span>'">` : `<span class="av">${icon("artist")}</span>`}
+          <span class="nm">${esc(a.name)}</span><span class="lf">${esc(a.life || "")}${a.count ? ` · ${fmt(a.count)}점` : ""}</span></a>`).join("")}</div>` : ""}
+        ${extra.length ? `<div class="g-names">${extra.map((a) => `<span class="g-name">${esc(a.name)}</span>`).join("")}</div>` : ""}`, g.artist_total || g.artists.length);
+    }
+    if (g.gallery.length) html += sec("image", "렛츠아트에서 볼 수 있는 작품", `<div class="g-gallery">${g.gallery.map((w) => `<a href="${esc(workUrl(w.i))}"><img src="${esc(w.th)}" alt="${esc(w.t)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('a').remove()"><span class="cap">${esc(w.t)} · ${esc(w.a || "")}</span></a>`).join("")}</div>`, g.gallery.length);
+    if (g.wiki_summary) html += sec("globe", "위키백과 요약", `<div class="g-wiki">${esc(g.wiki_summary)}${g.wiki_url ? ` <a href="${esc(g.wiki_url)}" target="_blank" rel="noopener">위키백과에서 더 읽기 ↗</a>` : ""}</div>`);
+    if (g.related.length) html += sec("link", "함께 보면 좋은 용어", `<div class="g-rel">${g.related.map((r) => `<a href="${gUrl(r)}">${icon(TYPE_ICON[(data.terms[r] || {}).type] || "book")}${esc(r)}</a>`).join("")}</div>`);
+    if (g.aliases.length) html += `<p class="g-src" style="margin-top:28px">같은 뜻으로 쓰는 말: ${g.aliases.map(esc).join(", ")}</p>`;
+    html += `<p class="g-src">ⓘ ${esc(g.sources.join(" · "))}${g.wiki_url && !g.wiki_summary ? ` · <a href="${esc(g.wiki_url)}" target="_blank" rel="noopener">위키백과 ↗</a>` : ""}</p>`;
+    main.innerHTML = html;
+    LA.footer();
+  })();
+  </script>
 </body>
 </html>
