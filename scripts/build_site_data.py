@@ -199,6 +199,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import ko_title_rules as ko_rules  # noqa: E402
 _MT_PATH = Path(__file__).resolve().parents[1] / "data" / "enrich" / "ko_titles_mt.json"
 mt_titles = json.loads(_MT_PATH.read_text(encoding="utf-8")).get("titles", {}) if _MT_PATH.exists() else {}
+# 번역기가 제목을 따옴표로 감싼 경우('수확자들', 『주사위 놀이』) 벗긴다
+mt_titles = {k: re.sub(r"^[『「‘'\"“]+|[』」’'\"”]+$", "", v).strip() for k, v in mt_titles.items()}
 
 
 def generate_ko_title(title: str) -> str:  # (사용 안 함 — 한 단어로 줄이는 예전 규칙. ko_title_rules 로 교체 2026-12-03)

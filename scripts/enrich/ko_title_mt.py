@@ -6,7 +6,7 @@
   GOOGLE_TRANSLATE_KEY=... python3 scripts/enrich/ko_title_mt.py
 
 키가 없으면 아무것도 하지 않는다 (GitHub Secrets 에 DEEPL_API_KEY 또는 GOOGLE_TRANSLATE_KEY 를 넣으면 매일 이어서 번역).
-  DeepL API Free: 월 50만 자 무료 · Google Cloud Translation: 월 50만 자 무료 — 한 번에 --max-chars 까지만 (하루 한도 안에서 이어 받기, RULE #76)
+  DeepL API Free: 평생 100만 자 무료(한 번 쓰면 끝 — 2026-12 확인) · Google Cloud Translation: 월 50만 자 무료(매달) — 한 번에 --max-chars 까지만 (하루 한도 안에서 이어 받기, RULE #76)
 번역 결과는 화면에서 '번역 제목'으로 구분되도록 빌드가 title_ko_src='mt' 를 붙인다. 원제는 항상 함께 보인다.
 대상 순서: 유명 작가(작품 수 많은 작가)·해설 있는 작품부터. 인공위성 사진·직물 견본 같은 자료성 사진은 제외.
 """
@@ -82,7 +82,7 @@ def main():
         if batch:
             try:
                 for src, ko in zip(batch, fn(batch)):
-                    ko = ko.strip().strip('"「」')
+                    ko = re.sub(r"^[『「‘'\"“]+|[』」’'\"”]+$", "", ko.strip()).strip()
                     if re.search(r"[가-힣]", ko):
                         data["titles"][src] = ko
                         ok += 1
