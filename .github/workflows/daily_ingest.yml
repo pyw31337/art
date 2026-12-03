@@ -195,6 +195,14 @@ jobs:
         timeout-minutes: 20
         run: python scripts/enrich/glossary_wiki.py
 
+      - name: Korean titles — machine translation for the rest (only if DEEPL_API_KEY or GOOGLE_TRANSLATE_KEY is set)
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+          GOOGLE_TRANSLATE_KEY: ${{ secrets.GOOGLE_TRANSLATE_KEY }}
+        run: python scripts/enrich/ko_title_mt.py --max-chars 400000
+
       - name: Commit and push (enrich)
         if: always()
         run: |
