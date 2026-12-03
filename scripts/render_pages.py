@@ -146,6 +146,7 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
       <p class="kicker">{h(kicker)}</p>
       <h1>{h(title)}</h1>
       <p class="en">{h(d.get('title_en', ''))}</p>
+      {('<p class="faint ref" title="공식 한글명이 아닌 기계 번역입니다">참고 번역(기계 번역) · ' + h(d['title_ko_ref']) + '</p>') if d.get('title_ko_ref') else ''}
       <p class="by">{by}</p>
       <div class="w-actions" id="actions"></div>
       <section class="docent" id="docent" hidden aria-label="음성 도슨트"></section>

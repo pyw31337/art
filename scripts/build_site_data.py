@@ -684,11 +684,15 @@ def main():
             gen, how = ko_rules.ko_title(src_en), "rule"
             if not gen:
                 gen, how = mt_titles.get(src_en.strip()), "mt"
-            if gen:
+            if gen and how == "rule":
                 if not w.get("title_en"):
                     w["title_en"] = w["title"]
                 w["title"] = gen
                 w["title_ko_src"] = how
+            elif gen:
+                # 기계 번역은 제목 자리에 넣지 않는다 — 공식 한글명이 아니고 번역기마다 달라 혼란을 준다(2026-12-03 영우님).
+                # 원제를 제목으로 두고, 작품 페이지에 '참고 번역(기계 번역)'으로만 따로 보여 준다.
+                w["title_ko_ref"] = gen
         # 소장처 후보 (위키데이터 P195): 영어 원제 또는 한국어 제목으로
         w["_col"] = ko_cols.get((w.get("artist_id") or "", title_key(en_title))) or ko_cols.get((w.get("artist_id") or "", ko_key(w["title"])))
         wa = wiki_artists.get(w["artist_id"] or "") or {}
@@ -1535,7 +1539,7 @@ def detail(w: dict, audio_map: dict) -> dict:
     d = {k: w.get(k) for k in ("id", "title", "title_en", "artist", "artist_en", "artist_id", "year", "medium", "dims",
                                "museum_id", "museum_name", "source", "rights", "source_url", "img", "thumb", "themes",
                                "palette", "video", "desc_en", "story_src", "videos", "holding", "find_links", "title_hanja",
-                               "image_page", "genre_code", "license", "credit", "license_url", "no_crop")}
+                               "image_page", "genre_code", "license", "credit", "license_url", "no_crop", "title_ko_ref")}
     d = {k: v for k, v in d.items() if v not in (None, "", [])}
     body, sources = [], []
     if w.get("story"):

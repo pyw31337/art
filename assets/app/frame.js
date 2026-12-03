@@ -1160,7 +1160,7 @@
     const sections = (d.body || []).map((b) => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join("");
     const note = d.artist_note && d.artist_note.p ? `<div class="artist-note"><h4>작가에 대하여 · ${esc(item.a)}</h4><p>${esc(d.artist_note.p)}</p></div>` : "";
     const meta = [d.year || item.y, d.medium, d.dims, d.museum_name].filter(Boolean).map(esc).join(" · ");
-    $("#infoBody").innerHTML = `<h3>${esc(item.t)}</h3>${d.title_en ? `<p class="faint">${esc(d.title_en)}</p>` : ""}
+    $("#infoBody").innerHTML = `<h3>${esc(item.t)}</h3>${d.title_en ? `<p class="faint">${esc(d.title_en)}</p>` : ""}${d.title_ko_ref ? `<p class="faint" title="공식 한글명이 아닌 기계 번역입니다">참고 번역(기계 번역) · ${esc(d.title_ko_ref)}</p>` : ""}
       <p class="muted" style="margin-top:6px">${esc(item.a || "")}</p><p class="faint small" style="margin-top:6px">${meta}</p>
       ${sections || (d.desc_en ? `<h4>MUSEUM NOTE</h4><p lang="en">${esc(d.desc_en)}</p>` : '<p class="faint" style="margin-top:20px">아직 이 작품만의 해설이 없습니다.</p>')}
       ${note}<p style="margin-top:24px"><a class="btn btn-line btn-sm" href="${LA.workUrl(item.i, listRef)}">작품 상세 보기 ${icon("arrow")}</a></p>`;
