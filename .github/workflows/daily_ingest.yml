@@ -149,7 +149,7 @@ jobs:
         run: pip install --quiet Pillow==11.0.0 hanja==0.15.1
 
       - name: Build site data (1st pass, so enrichers see every new work)
-        timeout-minutes: 2
+        timeout-minutes: 3
         run: python scripts/build_site_data.py
 
       - name: Enrich with Wikidata / Wikipedia
@@ -237,7 +237,7 @@ jobs:
         id: si_mirror
         if: env.R2_ACCESS_KEY != ''
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 9
         run: python scripts/enrich/mirror_si_images.py --budget 300 --max-seconds 540
 
       - name: Focal points — faces & salient subject per artwork (incremental)
@@ -252,11 +252,11 @@ jobs:
       - name: Extract real palettes (incremental)
         id: palettes
         continue-on-error: true
-        timeout-minutes: 2
+        timeout-minutes: 3
         run: python scripts/enrich/extract_palettes.py --budget 400
 
       - name: Build site data (2nd pass, with enrichment)
-        timeout-minutes: 2
+        timeout-minutes: 4
         run: python scripts/build_site_data.py
 
       - name: Cache artist thumbnails to R2 (240px WebP)
@@ -268,7 +268,7 @@ jobs:
           python scripts/media/cache_avatars.py --limit 400   # 7분 안에 끝나는 양 (600은 단계 시간 초과)
 
       - name: Build site data (3rd pass, final)
-        timeout-minutes: 2
+        timeout-minutes: 4
         run: python scripts/build_site_data.py
 
       - name: Check R2 connection & measure usage (needs R2 secrets)
@@ -285,7 +285,7 @@ jobs:
         # 음성은 주로 집 아이맥(가정 회선, Chatterbox)이 만든다.
         if: env.R2_ACCESS_KEY != ''
         continue-on-error: true
-        timeout-minutes: 7
+        timeout-minutes: 6
         run: |
           # 음성 생성이 실패해도 마지막 재빌드는 꼭 돌린다 (작가 프로필 등 앞 단계 결과 반영)
           python scripts/enrich/generate_docent_audio.py --limit "${{ github.event.inputs.audio || '60' }}" || echo "! 음성 생성 실패 — 재빌드는 계속"
@@ -293,9 +293,7 @@ jobs:
 
       - name: Record observability
         if: always()
-        run: |
-          python scripts/audit_metadata_gaps.py || true
-          python scripts/record_observability.py
+        run: python scripts/record_observability.py
 
       - name: Build admin status (/admin · 렛츠허브 공용 JSON)
         if: always()
