@@ -1870,7 +1870,32 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-adam-manyoki": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q350369",
+    "facts": {
+      "birth": "1673",
+      "death": "1757-08-06",
+      "birthplace": "Szokolya",
+      "deathplace": "드레스덴",
+      "birth_coord": "Point(19.007911 47.867281)",
+      "death_coord": "Point(13.7381437 51.0493286)",
+      "nationality": [
+        "헝가리"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "화가",
+        "초상화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/M%C3%A1nyoki_%C3%81d%C3%A1m_selfportrait.jpg/1280px-M%C3%A1nyoki_%C3%81d%C3%A1m_selfportrait.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A1nyoki%20%C3%81d%C3%A1m%20selfportrait.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Ádám Mányoki",
+    "fetched": "2026-12-03"
   },
   "a-adam-pynacker": {
     "wiki_fetched": "2026-12-03"
@@ -3826,7 +3851,38 @@
     "fetched": "2026-12-03"
   },
   "a-alessandro-varotari": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q1727824",
+    "facts": {
+      "birth": "1588-04-04",
+      "death": "1649-07-20",
+      "birthplace": "파도바",
+      "deathplace": "베네치아",
+      "birth_coord": "Point(11.873333333 45.407777777)",
+      "death_coord": "Point(12.331944444 45.439722222)",
+      "nationality": [
+        "베네치아 공화국"
+      ],
+      "movements": [
+        "매너리즘"
+      ],
+      "genres": [
+        "신화화"
+      ],
+      "influenced_by": [
+        "티치아노",
+        "파올로 베로네세"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Francisco_Padovanino.png/1280px-Francisco_Padovanino.png",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Francisco%20Padovanino.png",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Padovanino",
+    "fetched": "2026-12-03"
   },
   "a-alexander-gardner": {
     "qid": "Q661176",
@@ -4988,10 +5044,75 @@
     "fetched": "2026-12-03"
   },
   "a-alphonse-de-neuville": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q1494309",
+    "facts": {
+      "birth": "1835-05-31",
+      "death": "1885-05-19",
+      "birthplace": "생토메르",
+      "deathplace": "rue Brémontier",
+      "birth_coord": "Point(2.260833333 50.748333333)",
+      "death_coord": "Point(2.30396 48.8847)",
+      "nationality": [
+        "프랑스"
+      ],
+      "movements": [
+        "아카데믹 미술"
+      ],
+      "genres": [
+        "역사화"
+      ],
+      "teachers": [
+        "프랑수아에두아르 피코"
+      ],
+      "occupations": [
+        "작가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Adolphe_de_Neuville_by_Ferdinand_Mulnier.png/1280px-Adolphe_de_Neuville_by_Ferdinand_Mulnier.png",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Adolphe%20de%20Neuville%20by%20Ferdinand%20Mulnier.png",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Alphonse_de_Neuville_signature.png/500px-Alphonse_de_Neuville_signature.png",
+    "ko_title": "알퐁스 드 뇌빌",
+    "en_title": "Alphonse de Neuville",
+    "fetched": "2026-12-03"
   },
   "a-alphonse-legros": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q957538",
+    "facts": {
+      "birth": "1837-05-08",
+      "death": "1911-12-08",
+      "birthplace": "디종",
+      "deathplace": "왓퍼드",
+      "birth_coord": "Point(5.041944444 47.323055555)",
+      "death_coord": "Point(-0.395833333 51.655277777)",
+      "nationality": [
+        "그레이트브리튼 아일랜드 연합왕국",
+        "프랑스"
+      ],
+      "movements": [
+        "사실주의"
+      ],
+      "genres": [
+        "나체 미술",
+        "초상"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "판화가",
+        "조각가",
+        "메달 제작자",
+        "제도사"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Legros_-_David_Wilkie_Wynfield.jpg/1280px-Legros_-_David_Wilkie_Wynfield.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Legros%20-%20David%20Wilkie%20Wynfield.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Alphonse Legros",
+    "fetched": "2026-12-03"
   },
   "a-alphonse-marie-adolphe-de-neuville": {
     "qid": "Q1494309",
@@ -5235,7 +5356,35 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-ambrosius-holbein": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q123732",
+    "facts": {
+      "birth": "1494",
+      "death": "1519",
+      "birthplace": "아우크스부르크",
+      "deathplace": "바젤",
+      "birth_coord": "Point(10.897777777 48.368888888)",
+      "death_coord": "Point(7.587777777 47.558055555)",
+      "nationality": [
+        "독일",
+        "스위스"
+      ],
+      "movements": [
+        "북방 르네상스"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "판화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Holbein_portrait.png/1280px-Holbein_portrait.png",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Holbein%20portrait.png",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Ambrosius Holbein",
+    "fetched": "2026-12-03"
   },
   "a-amedeo-clemente-modigliani": {
     "qid": "Q120993",
@@ -5543,7 +5692,30 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-andre-adolphe-eugene-disderi": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q515461",
+    "facts": {
+      "birth": "1819-03-28",
+      "death": "1889-10-04",
+      "birthplace": "파리",
+      "deathplace": "파리",
+      "birth_coord": "Point(2.352222222 48.856666666)",
+      "death_coord": "Point(2.352222222 48.856666666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "occupations": [
+        "배우",
+        "사진가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Andr%C3%A9_Adolphe-Eug%C3%A8ne_Disd%C3%A9ri.jpg/1280px-Andr%C3%A9_Adolphe-Eug%C3%A8ne_Disd%C3%A9ri.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Andr%C3%A9%20Adolphe-Eug%C3%A8ne%20Disd%C3%A9ri.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Disderi%2C_Adolphe_Eug%C3%A8ne_%281810-1890%29_-_Marchio_di_fabbrica.jpg/500px-Disderi%2C_Adolphe_Eug%C3%A8ne_%281810-1890%29_-_Marchio_di_fabbrica.jpg",
+    "ko_title": "",
+    "en_title": "André-Adolphe-Eugène Disdéri",
+    "fetched": "2026-12-03"
   },
   "a-andre-derain": {
     "wiki": {
@@ -5858,10 +6030,67 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-andrea-previtali": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q1097187",
+    "facts": {
+      "birth": "1475",
+      "death": "1528-11-17",
+      "birthplace": "Berbenno",
+      "deathplace": "베르가모",
+      "birth_coord": "Point(9.568333333 45.813611111)",
+      "death_coord": "Point(9.67 45.695)",
+      "genres": [
+        "초상"
+      ],
+      "teachers": [
+        "조반니 벨리니"
+      ],
+      "students": [
+        "팔마 베키오"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Andrea_Previtali_The_Annunciation_ca_1508.jpg/1280px-Andrea_Previtali_The_Annunciation_ca_1508.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Andrea%20Previtali%20The%20Annunciation%20ca%201508.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Andrea Previtali",
+    "fetched": "2026-12-03"
   },
   "a-andrea-solari": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q495110",
+    "facts": {
+      "birth": "1460",
+      "death": "1524",
+      "birthplace": "밀라노",
+      "deathplace": "밀라노",
+      "birth_coord": "Point(9.19 45.466944444)",
+      "death_coord": "Point(9.19 45.466944444)",
+      "nationality": [
+        "밀라노 공국",
+        "스위스"
+      ],
+      "movements": [
+        "르네상스"
+      ],
+      "teachers": [
+        "레오나르도 다 빈치"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "시각 예술가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Andrea Solari",
+    "fetched": "2026-12-03"
   },
   "a-andrea-solario": {
     "qid": "Q495110",
@@ -5970,7 +6199,45 @@
     "fetched": "2026-12-03"
   },
   "a-andreas-achenbach": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q76416",
+    "facts": {
+      "birth": "1815-09-29",
+      "death": "1910-04-01",
+      "birthplace": "카셀",
+      "deathplace": "뒤셀도르프",
+      "birth_coord": "Point(9.497916666 51.315777777)",
+      "death_coord": "Point(6.776666666 51.225555555)",
+      "nationality": [
+        "프로이센 왕국"
+      ],
+      "movements": [
+        "뒤셀도르프 화파",
+        "낭만주의"
+      ],
+      "genres": [
+        "풍경화"
+      ],
+      "students": [
+        "오스발트 아헨바흐",
+        "아팔리나리 하라우스키",
+        "알베르트 플람"
+      ],
+      "occupations": [
+        "삽화가",
+        "화가",
+        "예술가",
+        "수채화가",
+        "에칭화가",
+        "판화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Heinrich_von_Angeli_Professor_Andreas_Achenbach.jpg/1280px-Heinrich_von_Angeli_Professor_Andreas_Achenbach.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Heinrich%20von%20Angeli%20Professor%20Andreas%20Achenbach.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Andreas Achenbach",
+    "fetched": "2026-12-03"
   },
   "a-andrew-joseph-russell": {
     "qid": "Q4757433",
@@ -7426,7 +7693,39 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-antonio-del-pollaiuolo": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q318640",
+    "facts": {
+      "birth": "1431",
+      "death": "1498-02-13",
+      "birthplace": "피렌체",
+      "deathplace": "로마",
+      "birth_coord": "Point(11.254166666 43.771388888)",
+      "death_coord": "Point(12.482777777 41.893055555)",
+      "nationality": [
+        "피렌체 공화국"
+      ],
+      "teachers": [
+        "안드레아 델 카스타뇨"
+      ],
+      "notable_works": [
+        "카피톨리나 늑대상"
+      ],
+      "occupations": [
+        "금세공인",
+        "화가",
+        "조각사",
+        "건축가",
+        "메달 제작자",
+        "조각가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/072_le_vite%2C_antonio_pollaiuolo.jpg/1280px-072_le_vite%2C_antonio_pollaiuolo.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/072%20le%20vite%2C%20antonio%20pollaiuolo.jpg",
+    "sig": "",
+    "ko_title": "안토니오 델 폴라이우올로",
+    "en_title": "Antonio del Pollaiuolo",
+    "fetched": "2026-12-03"
   },
   "a-antonio-fabres": {
     "wiki": {
@@ -7470,7 +7769,29 @@
     "fetched": "2026-12-03"
   },
   "a-antonio-joli": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q2404265",
+    "facts": {
+      "birth": "1700-03-13",
+      "death": "1777-04-29",
+      "birthplace": "모데나",
+      "deathplace": "나폴리",
+      "birth_coord": "Point(10.92572 44.64582)",
+      "death_coord": "Point(14.248611111 40.835833333)",
+      "genres": [
+        "베두타",
+        "풍경화"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Carlos_III_leaving_the_Port_of_Naples%2C_as_seen_from_the_Sea.jpg/1280px-Carlos_III_leaving_the_Port_of_Naples%2C_as_seen_from_the_Sea.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Carlos%20III%20leaving%20the%20Port%20of%20Naples%2C%20as%20seen%20from%20the%20Sea.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Antonio Joli",
+    "fetched": "2026-12-03"
   },
   "a-antonio-maria-esquivel": {
     "wiki_fetched": "2026-12-03"
@@ -7595,7 +7916,33 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-archibald-robertson": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q17747277",
+    "facts": {
+      "birth": "1765-05-08",
+      "death": "1835-12-06",
+      "birthplace": "Monymusk",
+      "deathplace": "뉴욕",
+      "birth_coord": "Point(-2.52385 57.2269)",
+      "death_coord": "Point(-74.006111111 40.712777777)",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "화가",
+        "수채화가",
+        "에칭화가",
+        "판화가",
+        "그래픽 예술가",
+        "동판화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Archibald_Robertson_%281765_1835%29_ca_1790_1795.jpg/1280px-Archibald_Robertson_%281765_1835%29_ca_1790_1795.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Archibald%20Robertson%20%281765%201835%29%20ca%201790%201795.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Archibald Robertson (painter)",
+    "fetched": "2026-12-03"
   },
   "a-arent-de-gelder": {
     "wiki": {
@@ -7906,7 +8253,35 @@
     "fetched": "2026-12-03"
   },
   "a-arthur-b-davies": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q708502",
+    "facts": {
+      "birth": "1862-09-26",
+      "death": "1928-10-24",
+      "birthplace": "유티카",
+      "deathplace": "피렌체",
+      "birth_coord": "Point(-75.2325 43.100833333)",
+      "death_coord": "Point(11.254166666 43.771388888)",
+      "nationality": [
+        "미국"
+      ],
+      "movements": [
+        "애시캔 화파"
+      ],
+      "occupations": [
+        "화가",
+        "판화가",
+        "데생화가",
+        "석판화가",
+        "수채화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Arthur_B._Davies.jpg/1280px-Arthur_B._Davies.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Arthur%20B.%20Davies.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Signature_of_Arthur_Bowen_Davies.png/500px-Signature_of_Arthur_Bowen_Davies.png",
+    "ko_title": "",
+    "en_title": "Arthur Bowen Davies",
+    "fetched": "2026-12-03"
   },
   "a-arthur-bowen-davies": {
     "wiki_fetched": "2026-12-03"
@@ -7960,7 +8335,27 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-arthur-fitzwilliam-tait": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q8205641",
+    "facts": {
+      "birth": "1819-02-05",
+      "death": "1905-04-28",
+      "deathplace": "용커스",
+      "death_coord": "Point(-73.864444444 40.941388888)",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Arthur_Fitzwilliam_Tait_%282887432792%29.jpg/1280px-Arthur_Fitzwilliam_Tait_%282887432792%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Arthur%20Fitzwilliam%20Tait%20%282887432792%29.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Arthur Fitzwilliam Tait",
+    "fetched": "2026-12-03"
   },
   "a-arthur-streeton": {
     "wiki": {
@@ -8252,7 +8647,39 @@
     "miss": "2026-12-03"
   },
   "a-august-jerndorff": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q4820747",
+    "facts": {
+      "birth": "1846-01-25",
+      "death": "1906-07-28",
+      "birthplace": "올덴부르크",
+      "deathplace": "코펜하겐",
+      "birth_coord": "Point(8.213888888 53.143888888)",
+      "death_coord": "Point(12.568888888 55.676111111)",
+      "nationality": [
+        "덴마크 왕국"
+      ],
+      "movements": [
+        "사실주의"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "students": [
+        "한스 헤닝센"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/August_Jerndorff_%28Riise_pgoto%3D.jpg/1280px-August_Jerndorff_%28Riise_pgoto%3D.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/August%20Jerndorff%20%28Riise%20pgoto%3D.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "August Jerndorff",
+    "fetched": "2026-12-03"
   },
   "a-august-macke": {
     "wiki": {
@@ -8948,7 +9375,28 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-barent-fabritius": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q261496",
+    "facts": {
+      "birth": "1624-11-06",
+      "death": "1673-10-20",
+      "birthplace": "Middenbeemster",
+      "deathplace": "암스테르담",
+      "birth_coord": "Point(4.9197 52.5483)",
+      "death_coord": "Point(4.883333333 52.366666666)",
+      "nationality": [
+        "네덜란드 공화국"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Self-Portrait_Ago.15736.jpeg/1280px-Self-Portrait_Ago.15736.jpeg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Self-Portrait%20Ago.15736.jpeg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Barent Fabritius",
+    "fetched": "2026-12-03"
   },
   "a-baron-antoine-jean-gros": {
     "qid": "Q216999",
@@ -9649,7 +10097,25 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-battista-dossi": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q2706669",
+    "facts": {
+      "birth": "1490",
+      "death": "1548",
+      "birthplace": "산조반니델도소",
+      "deathplace": "페라라",
+      "birth_coord": "Point(11.083333333 44.966666666)",
+      "death_coord": "Point(11.6175 44.839166666)",
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "바티스타 도시",
+    "en_title": "Battista Dossi",
+    "fetched": "2026-12-03"
   },
   "a-battistello-caracciolo": {
     "wiki_fetched": "2026-12-03",
@@ -10457,7 +10923,36 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-bernat-martorell": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q705421",
+    "facts": {
+      "birth": "1390",
+      "death": "1452",
+      "birthplace": "Sant Celoni",
+      "deathplace": "바르셀로나",
+      "birth_coord": "Point(2.489678 41.689515)",
+      "death_coord": "Point(2.176944444 41.3825)",
+      "nationality": [
+        "아라곤 연합왕국"
+      ],
+      "movements": [
+        "국제 고딕"
+      ],
+      "genres": [
+        "종교 미술"
+      ],
+      "occupations": [
+        "삽화가",
+        "채식사",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Barcelona_Cathedral_Interior_-_Altarpiece_of_the_Transfiguration_by_Bernat_Martorell.jpg/1280px-Barcelona_Cathedral_Interior_-_Altarpiece_of_the_Transfiguration_by_Bernat_Martorell.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Barcelona%20Cathedral%20Interior%20-%20Altarpiece%20of%20the%20Transfiguration%20by%20Bernat%20Martorell.jpg",
+    "sig": "",
+    "ko_title": "베르나트 마르토렐",
+    "en_title": "Bernat Martorell",
+    "fetched": "2026-12-03"
   },
   "a-bernhard-keil": {
     "wiki_fetched": "2026-12-03"
@@ -13137,7 +13632,37 @@
     "fetched": "2026-12-03"
   },
   "a-charles-cottet": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q1574250",
+    "facts": {
+      "birth": "1863-07-12",
+      "death": "1925-09-20",
+      "birthplace": "르피앙블레",
+      "deathplace": "파리 14구",
+      "birth_coord": "Point(3.885 45.043333333)",
+      "death_coord": "Point(2.326888888 48.833022222)",
+      "nationality": [
+        "프랑스"
+      ],
+      "movements": [
+        "상징주의",
+        "후기인상주의"
+      ],
+      "students": [
+        "아메데 오장팡"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "그래픽 예술가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Menard_charles_cottet.jpg/1280px-Menard_charles_cottet.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Menard%20charles%20cottet.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Charles Cottet",
+    "fetched": "2026-12-03"
   },
   "a-charles-cromwell-ingham": {
     "wiki": {
@@ -13292,7 +13817,32 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-charles-fraser": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q5077811",
+    "facts": {
+      "birth": "1782-08-20",
+      "death": "1860-10-05",
+      "birthplace": "찰스턴",
+      "deathplace": "찰스턴",
+      "birth_coord": "Point(-79.931944444 32.783333333)",
+      "death_coord": "Point(-79.931944444 32.783333333)",
+      "nationality": [
+        "미국"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "작가",
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Charles Fraser (artist)",
+    "fetched": "2026-12-03"
   },
   "a-charles-jacque": {
     "qid": "Q125409",
@@ -13756,7 +14306,25 @@
     "miss": "2026-12-03"
   },
   "a-chen-chun": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q110165269",
+    "facts": {
+      "birth": "1942",
+      "birthplace": "캄보디아",
+      "birth_coord": "Point(105.0 12.5)",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "판화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-03"
   },
   "a-chen-hongshou": {
     "qid": "Q588110",
@@ -13918,8 +14486,7 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-chimu": {
-    "miss": "9999-12-31",
-    "wiki_fetched": "2026-12-03"
+    "miss": "9999-12-31"
   },
   "a-chinese-qing-dynasty": {
     "miss": "2026-12-03",
@@ -14087,7 +14654,30 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-christian-georg-schutz": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q1079809",
+    "facts": {
+      "birth": "1718-09-24",
+      "death": "1791-12-03",
+      "birthplace": "Flörsheim am Main",
+      "deathplace": "프랑크푸르트암마인",
+      "birth_coord": "Point(8.428055555 50.011666666)",
+      "death_coord": "Point(8.682222222 50.110555555)",
+      "nationality": [
+        "독일"
+      ],
+      "occupations": [
+        "조각사",
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Johann_Ulrich_Schnetzler_-_Bildnis_des_Malers_Christian_Georg_Sch%C3%BCtz_%28ca.1761%29.jpg/1280px-Johann_Ulrich_Schnetzler_-_Bildnis_des_Malers_Christian_Georg_Sch%C3%BCtz_%28ca.1761%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Johann%20Ulrich%20Schnetzler%20-%20Bildnis%20des%20Malers%20Christian%20Georg%20Sch%C3%BCtz%20%28ca.1761%29.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-03"
   },
   "a-christian-krohg": {
     "wiki": {
@@ -16548,7 +17138,8 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-deruta-16th-century": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "miss": "2026-12-03"
   },
   "a-devachandra": {
     "miss": "2026-12-01",
@@ -16834,7 +17425,37 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-domenico-beccafumi": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q455712",
+    "facts": {
+      "birth": "1484",
+      "death": "1551-05-28",
+      "birthplace": "카스텔누오보베라르덴가",
+      "deathplace": "시에나",
+      "birth_coord": "Point(11.504166666 43.347222222)",
+      "death_coord": "Point(11.331388888 43.318333333)",
+      "movements": [
+        "매너리즘",
+        "시에나 화파"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "조각사",
+        "화가",
+        "조각가",
+        "목판사",
+        "그래픽 예술가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Domenico_Beccafumi_064.jpg/1280px-Domenico_Beccafumi_064.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Domenico%20Beccafumi%20064.jpg",
+    "sig": "",
+    "ko_title": "도메니코 베카푸미",
+    "en_title": "Domenico Beccafumi",
+    "fetched": "2026-12-03"
   },
   "a-domenico-fetti": {
     "qid": "Q551695",
@@ -16989,7 +17610,37 @@
     "fetched": "2026-12-03"
   },
   "a-domenico-veneziano": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q368546",
+    "facts": {
+      "birth": "1410",
+      "death": "1461-05-24",
+      "birthplace": "베네치아",
+      "deathplace": "피렌체",
+      "birth_coord": "Point(12.331944444 45.439722222)",
+      "death_coord": "Point(11.254166666 43.771388888)",
+      "nationality": [
+        "베네치아 공화국"
+      ],
+      "teachers": [
+        "마사초",
+        "젠틸레 다 파브리아노",
+        "도나텔로",
+        "마솔리노"
+      ],
+      "students": [
+        "피에로 델라 프란체스카"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Domenico_Veneziano_-_The_Madonna_and_Child_with_Saints_-_WGA06428.jpg/1280px-Domenico_Veneziano_-_The_Madonna_and_Child_with_Saints_-_WGA06428.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Domenico%20Veneziano%20-%20The%20Madonna%20and%20Child%20with%20Saints%20-%20WGA06428.jpg",
+    "sig": "",
+    "ko_title": "도메니코 베네치아노",
+    "en_title": "Domenico Veneziano",
+    "fetched": "2026-12-03"
   },
   "a-domingo-ram": {
     "wiki_fetched": "2026-12-03",
@@ -17016,10 +17667,65 @@
     "fetched": "2026-12-03"
   },
   "a-donald-shaw-maclaughlan": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q29373888",
+    "facts": {
+      "birth": "1876-11-09",
+      "death": "1938",
+      "birthplace": "샬럿타운",
+      "deathplace": "마라케시",
+      "birth_coord": "Point(-63.126666666 46.235277777)",
+      "death_coord": "Point(-7.98108 31.62947)",
+      "nationality": [
+        "미국",
+        "캐나다"
+      ],
+      "occupations": [
+        "화가",
+        "예술가",
+        "판화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-03"
   },
   "a-donatello": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q37562",
+    "facts": {
+      "birth": "1386",
+      "death": "1466-12-22",
+      "birthplace": "피렌체",
+      "deathplace": "피렌체",
+      "birth_coord": "Point(11.254166666 43.771388888)",
+      "death_coord": "Point(11.254166666 43.771388888)",
+      "nationality": [
+        "피렌체 공화국"
+      ],
+      "movements": [
+        "초기 르네상스"
+      ],
+      "genres": [
+        "신화화",
+        "종교 미술",
+        "초상"
+      ],
+      "occupations": [
+        "화가",
+        "예술가",
+        "조각가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Uffizi_Donatello.jpg/1280px-Uffizi_Donatello.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Uffizi%20Donatello.jpg",
+    "sig": "",
+    "ko_title": "도나텔로",
+    "en_title": "Donatello",
+    "fetched": "2026-12-03"
   },
   "a-dong-qichang": {
     "qid": "Q537211",
@@ -18693,7 +19399,8 @@
     "fetched": "2026-12-03"
   },
   "a-eiraku-hozen": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "miss": "2026-12-03"
   },
   "a-el-greco": {
     "qid": "Q301",
@@ -19008,7 +19715,40 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-emanuel-leutze": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q452321",
+    "facts": {
+      "birth": "1816-05-24",
+      "death": "1868-07-18",
+      "birthplace": "슈베비슈그뮌트",
+      "deathplace": "워싱턴 D.C.",
+      "birth_coord": "Point(9.8 48.8)",
+      "death_coord": "Point(-77.036666666 38.895)",
+      "nationality": [
+        "뷔르템베르크 왕국",
+        "미국"
+      ],
+      "movements": [
+        "낭만주의"
+      ],
+      "genres": [
+        "역사화"
+      ],
+      "notable_works": [
+        "델라웨어강을 건너는 워싱턴"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "제도사"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Emanuel_Leutze-crop.jpg/1280px-Emanuel_Leutze-crop.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Emanuel%20Leutze-crop.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Leutze_autograph.png/500px-Leutze_autograph.png",
+    "ko_title": "에마누엘 로이체",
+    "en_title": "Emanuel Leutze",
+    "fetched": "2026-12-03"
   },
   "a-emil-carlsen": {
     "qid": "Q5371205",
@@ -19455,7 +20195,33 @@
     "fetched": "2026-12-03"
   },
   "a-ercole-de-roberti": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q379521",
+    "facts": {
+      "birth": "1450",
+      "death": "1496",
+      "birthplace": "페라라",
+      "deathplace": "페라라",
+      "birth_coord": "Point(11.6175 44.839166666)",
+      "death_coord": "Point(11.6175 44.839166666)",
+      "nationality": [
+        "이탈리아"
+      ],
+      "teachers": [
+        "프란체스코 델 코사"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "시각 예술가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Delle_vite_de%27_pi%C3%B9_eccellenti_pittori%2C_scultori%2C_et_architetti_%281648%29_%2814779874435%29.jpg/1280px-Delle_vite_de%27_pi%C3%B9_eccellenti_pittori%2C_scultori%2C_et_architetti_%281648%29_%2814779874435%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Delle%20vite%20de%27%20pi%C3%B9%20eccellenti%20pittori%2C%20scultori%2C%20et%20architetti%20%281648%29%20%2814779874435%29.jpg",
+    "sig": "",
+    "ko_title": "에르콜레 데 로베르티",
+    "en_title": "Ercole de' Roberti",
+    "fetched": "2026-12-03"
   },
   "a-erik-werenskiold": {
     "wiki_fetched": "2026-12-03"
@@ -20715,7 +21481,38 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-felix-de-vigne": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q2749909",
+    "facts": {
+      "birth": "1806-03-16",
+      "death": "1862-12-05",
+      "birthplace": "헨트",
+      "deathplace": "헨트",
+      "birth_coord": "Point(3.725277777 51.053611111)",
+      "death_coord": "Point(3.725277777 51.053611111)",
+      "nationality": [
+        "벨기에"
+      ],
+      "genres": [
+        "역사화"
+      ],
+      "students": [
+        "쥘 브르통"
+      ],
+      "occupations": [
+        "화가",
+        "미술사학자",
+        "고고학자",
+        "미술 평론가",
+        "판화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Felix_De_Vigne.jpg/1280px-Felix_De_Vigne.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Felix%20De%20Vigne.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Autographe_de_F%C3%A9lix_de_Vigne.png/500px-Autographe_de_F%C3%A9lix_de_Vigne.png",
+    "ko_title": "",
+    "en_title": "Félix De Vigne",
+    "fetched": "2026-12-03"
   },
   "a-felix-edouard-vallotton": {
     "qid": "Q123740",
@@ -21183,7 +21980,39 @@
     "fetched": "2026-12-03"
   },
   "a-fernand-khnopff": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q559559",
+    "facts": {
+      "birth": "1858-09-12",
+      "death": "1921-11-12",
+      "birthplace": "Grembergen",
+      "deathplace": "브뤼셀",
+      "birth_coord": "Point(4.1067 51.0536)",
+      "death_coord": "Point(4.351666666 50.846666666)",
+      "nationality": [
+        "벨기에"
+      ],
+      "movements": [
+        "상징주의"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "사진가",
+        "삽화가",
+        "화가",
+        "예술가",
+        "조각가",
+        "수채화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Fernand_Khnopff.jpg/1280px-Fernand_Khnopff.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Fernand%20Khnopff.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Fernand Khnopff",
+    "fetched": "2026-12-03"
   },
   "a-fernand-leger": {
     "qid": "Q157183",
@@ -21969,7 +22798,36 @@
     "fetched": "2026-12-03"
   },
   "a-francesco-di-giorgio": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q434425",
+    "facts": {
+      "birth": "1439-10-02",
+      "death": "1501-12-09",
+      "birthplace": "시에나",
+      "deathplace": "시에나",
+      "birth_coord": "Point(11.331388888 43.318333333)",
+      "death_coord": "Point(11.331388888 43.318333333)",
+      "nationality": [
+        "이탈리아"
+      ],
+      "movements": [
+        "시에나 화파"
+      ],
+      "occupations": [
+        "작가",
+        "건축가",
+        "화가",
+        "조각가",
+        "메달 제작자",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Ritratto_di_Francesco_di_Giorgio_Martini.jpg/1280px-Ritratto_di_Francesco_di_Giorgio_Martini.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Ritratto%20di%20Francesco%20di%20Giorgio%20Martini.jpg",
+    "sig": "",
+    "ko_title": "프란체스코 디 조르조 마르티니",
+    "en_title": "Francesco di Giorgio Martini",
+    "fetched": "2026-12-03"
   },
   "a-francesco-di-giorgio-martini": {
     "qid": "Q434425",
@@ -22227,7 +23085,28 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-francesco-maffei": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q3289164",
+    "facts": {
+      "birth": "1605",
+      "death": "1660-06-02",
+      "birthplace": "비첸차",
+      "deathplace": "파도바",
+      "birth_coord": "Point(11.55 45.55)",
+      "death_coord": "Point(11.873333333 45.407777777)",
+      "nationality": [
+        "베네치아 공화국"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Accademia_-_Francesco_Maffei_-_Mythological_Scene.jpg/1280px-Accademia_-_Francesco_Maffei_-_Mythological_Scene.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Accademia%20-%20Francesco%20Maffei%20-%20Mythological%20Scene.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Francesco Maffei",
+    "fetched": "2026-12-03"
   },
   "a-francesco-melzi": {
     "wiki_fetched": "2026-12-03"
@@ -22696,7 +23575,34 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-francis-wheatley": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q5482749",
+    "facts": {
+      "birth": "1747",
+      "death": "1801-06-28",
+      "birthplace": "런던",
+      "deathplace": "런던",
+      "birth_coord": "Point(-0.1275 51.507222222)",
+      "death_coord": "Point(-0.1275 51.507222222)",
+      "nationality": [
+        "영국"
+      ],
+      "genres": [
+        "풍경화",
+        "초상"
+      ],
+      "occupations": [
+        "화가",
+        "초상화가",
+        "풍경화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Francis_Wheatley.jpg/1280px-Francis_Wheatley.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Francis%20Wheatley.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Francis Wheatley (painter)",
+    "fetched": "2026-12-03"
   },
   "a-francis-william-edmonds": {
     "wiki": {
@@ -23914,7 +24820,34 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-frans-pietersz-de-grebber": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q3752070",
+    "facts": {
+      "birth": "1573",
+      "death": "1649-03-06",
+      "birthplace": "하를럼",
+      "deathplace": "하를럼",
+      "birth_coord": "Point(4.635555555 52.381388888)",
+      "death_coord": "Point(4.635555555 52.381388888)",
+      "nationality": [
+        "네덜란드 공화국"
+      ],
+      "students": [
+        "유디트 레이스터",
+        "피터르 산레담"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Frans_Pietersz_de_Grebber-_Cloveniers_schutterij_Haarlem_1619.jpg/1280px-Frans_Pietersz_de_Grebber-_Cloveniers_schutterij_Haarlem_1619.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Frans%20Pietersz%20de%20Grebber-%20Cloveniers%20schutterij%20Haarlem%201619.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Frans Pietersz de Grebber",
+    "fetched": "2026-12-03"
   },
   "a-frans-pourbus-the-elder": {
     "wiki_fetched": "2026-12-03"
@@ -25550,7 +26483,39 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-gentile-bellini": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q290407",
+    "facts": {
+      "birth": "1429",
+      "death": "1507-03-05",
+      "birthplace": "베네치아",
+      "deathplace": "베네치아",
+      "birth_coord": "Point(12.331944444 45.439722222)",
+      "death_coord": "Point(12.331944444 45.439722222)",
+      "nationality": [
+        "베네치아 공화국"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "teachers": [
+        "야코포 벨리니"
+      ],
+      "students": [
+        "티치아노"
+      ],
+      "occupations": [
+        "화가",
+        "조각가",
+        "메달 제작자"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Bellini_selfportrait.jpg/1280px-Bellini_selfportrait.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Bellini%20selfportrait.jpg",
+    "sig": "",
+    "ko_title": "젠틸레 벨리니",
+    "en_title": "Gentile Bellini",
+    "fetched": "2026-12-03"
   },
   "a-gentile-da-fabriano": {
     "wiki": {
@@ -25650,7 +26615,32 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-george-ault": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q2282231",
+    "facts": {
+      "birth": "1891-10-11",
+      "death": "1948-12-30",
+      "birthplace": "클리블랜드",
+      "deathplace": "우드스톡",
+      "birth_coord": "Point(-81.694722222 41.499166666)",
+      "death_coord": "Point(-74.1175 42.042778)",
+      "nationality": [
+        "미국"
+      ],
+      "movements": [
+        "정밀주의"
+      ],
+      "occupations": [
+        "데생화가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/The_Artist_at_Work._George_Copeland_Ault.jpg/1280px-The_Artist_at_Work._George_Copeland_Ault.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Artist%20at%20Work.%20George%20Copeland%20Ault.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "George Ault",
+    "fetched": "2026-12-03"
   },
   "a-george-bellows": {
     "qid": "Q167132",
@@ -25879,7 +26869,28 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-george-cochran-lambdin": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q5538011",
+    "facts": {
+      "birth": "1830-01-06",
+      "death": "1896-01-28",
+      "birthplace": "피츠버그",
+      "deathplace": "저먼타운",
+      "birth_coord": "Point(-80.0 40.441666666)",
+      "death_coord": "Point(-75.181944444 40.043611111)",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "George Cochran Lambdin",
+    "fetched": "2026-12-03"
   },
   "a-george-dawe": {
     "qid": "Q1507231",
@@ -27725,7 +28736,26 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-giampietrino": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q940454",
+    "facts": {
+      "birth": "1490",
+      "death": "1560",
+      "birthplace": "롬바르디아주",
+      "birth_coord": "Point(9.95 45.65)",
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Gian_Pietro_Rizzi_called_Giampietrino_-_The_Virgin_and_Child_Icosidodecahedron_-_Google_Art_Project.jpg/1280px-Gian_Pietro_Rizzi_called_Giampietrino_-_The_Virgin_and_Child_Icosidodecahedron_-_Google_Art_Project.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Gian%20Pietro%20Rizzi%20called%20Giampietrino%20-%20The%20Virgin%20and%20Child%20Icosidodecahedron%20-%20Google%20Art%20Project.jpg",
+    "sig": "",
+    "ko_title": "잠피에트리노",
+    "en_title": "Giampietrino",
+    "fetched": "2026-12-03"
   },
   "a-gianfrancesco-enzola": {
     "wiki_fetched": "2026-12-03",
@@ -28163,7 +29193,25 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-giovanni-baronzio": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q535607",
+    "facts": {
+      "birth": "1301",
+      "death": "1362",
+      "birthplace": "리미니",
+      "deathplace": "리미니",
+      "birth_coord": "Point(12.568333333 44.059444444)",
+      "death_coord": "Point(12.568333333 44.059444444)",
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Giovanni Baronzio",
+    "fetched": "2026-12-03"
   },
   "a-giovanni-battista-cima-da-conegliano": {
     "qid": "Q8453",
@@ -29044,7 +30092,29 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-girolamo-romanino": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q732766",
+    "facts": {
+      "birth": "1485",
+      "death": "1562",
+      "birthplace": "브레시아",
+      "deathplace": "브레시아",
+      "birth_coord": "Point(10.220280555 45.538888888)",
+      "death_coord": "Point(10.220280555 45.538888888)",
+      "movements": [
+        "르네상스"
+      ],
+      "occupations": [
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Lattanzio_Gambrara_Portrait_romanino_Budapest.jpg/1280px-Lattanzio_Gambrara_Portrait_romanino_Budapest.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Lattanzio%20Gambrara%20Portrait%20romanino%20Budapest.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Romanino",
+    "fetched": "2026-12-03"
   },
   "a-giuliano-bugiardini": {
     "wiki_fetched": "2026-12-03"
@@ -29391,7 +30461,45 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-giuseppe-cesari": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q933026",
+    "facts": {
+      "birth": "1568-02-24",
+      "death": "1640-07-03",
+      "birthplace": "아르피노",
+      "deathplace": "로마",
+      "birth_coord": "Point(13.61155 41.64705)",
+      "death_coord": "Point(12.482777777 41.893055555)",
+      "nationality": [
+        "나폴리 왕국",
+        "교황령"
+      ],
+      "movements": [
+        "매너리즘"
+      ],
+      "genres": [
+        "풍경화",
+        "종교화",
+        "신화화",
+        "역사화",
+        "풍속화",
+        "나체 미술",
+        "초상"
+      ],
+      "occupations": [
+        "건축가",
+        "예술가",
+        "화가",
+        "시각 예술가",
+        "제도사"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Giuseppe_Cesari_Self_portrait.jpg/1280px-Giuseppe_Cesari_Self_portrait.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Giuseppe%20Cesari%20Self%20portrait.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Giuseppe Cesari",
+    "fetched": "2026-12-03"
   },
   "a-giuseppe-de-nittis": {
     "wiki_fetched": "2026-12-03"
@@ -29853,7 +30961,26 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-guido-cagnacci": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q2449649",
+    "facts": {
+      "birth": "1601-01-19",
+      "death": "1663",
+      "birthplace": "산타르칸젤로디로마냐",
+      "deathplace": "빈",
+      "birth_coord": "Point(12.44657 44.06326)",
+      "death_coord": "Point(16.3725 48.208333333)",
+      "occupations": [
+        "화가",
+        "예술가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Guido Cagnacci",
+    "fetched": "2026-12-03"
   },
   "a-guido-reni": {
     "qid": "Q109061",
@@ -29945,7 +31072,28 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-gustaaf-vanaise": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q3121341",
+    "facts": {
+      "birth": "1854-10-24",
+      "death": "1902-07-20",
+      "birthplace": "헨트",
+      "deathplace": "생질",
+      "birth_coord": "Point(3.725277777 51.053611111)",
+      "death_coord": "Point(4.345555555 50.826666666)",
+      "nationality": [
+        "벨기에"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Gustave_Vanaise_-_Self-portrait.jpg/1280px-Gustave_Vanaise_-_Self-portrait.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustave%20Vanaise%20-%20Self-portrait.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Gustave Vanaise",
+    "fetched": "2026-12-03"
   },
   "a-gustav-klimt": {
     "qid": "Q34661",
@@ -30797,7 +31945,30 @@
     "fetched": "2026-12-03"
   },
   "a-hanabusa-itcho": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q3109209",
+    "facts": {
+      "birth": "1652",
+      "death": "1724-02-07",
+      "birthplace": "오사카시",
+      "birth_coord": "Point(135.502111111 34.69375)",
+      "nationality": [
+        "일본"
+      ],
+      "occupations": [
+        "시인",
+        "화가",
+        "다이코모치",
+        "시각 예술가",
+        "우키요에 화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/WUL-bunko30_e0327_%E8%8B%B1%E4%B8%80%E8%9D%B6%E8%82%96%E5%83%8F.pdf/1280px-WUL-bunko30_e0327_%E8%8B%B1%E4%B8%80%E8%9D%B6%E8%82%96%E5%83%8F.pdf.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/WUL-bunko30%20e0327%20%E8%8B%B1%E4%B8%80%E8%9D%B6%E8%82%96%E5%83%8F.pdf",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Hanabusa Itchō",
+    "fetched": "2026-12-03"
   },
   "a-hans-baldung": {
     "qid": "Q164696",
@@ -33209,7 +34380,25 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-henry-walton": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q16065912",
+    "facts": {
+      "birth": "1804",
+      "death": "1865",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "화가",
+        "석판화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Henry Walton (American painter)",
+    "fetched": "2026-12-03"
   },
   "a-henry-ward-ranger": {
     "qid": "Q5729856",
@@ -33269,7 +34458,30 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-henry-williams": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q20127277",
+    "facts": {
+      "birth": "1787",
+      "death": "1830-10-21",
+      "birthplace": "보스턴",
+      "deathplace": "보스턴",
+      "birth_coord": "Point(-71.057777777 42.360277777)",
+      "death_coord": "Point(-71.057777777 42.360277777)",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "화가",
+        "조각사",
+        "예술가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-03"
   },
   "a-henry-wolf": {
     "wiki": {
@@ -33615,7 +34827,45 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-hippolyte-flandrin": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q472235",
+    "facts": {
+      "birth": "1809-03-23",
+      "death": "1864-03-21",
+      "birthplace": "리옹",
+      "deathplace": "로마",
+      "birth_coord": "Point(4.835 45.7675)",
+      "death_coord": "Point(12.482777777 41.893055555)",
+      "nationality": [
+        "프랑스"
+      ],
+      "movements": [
+        "신고전주의"
+      ],
+      "genres": [
+        "역사화",
+        "초상"
+      ],
+      "teachers": [
+        "장오귀스트도미니크 앵그르",
+        "루이 에르상"
+      ],
+      "students": [
+        "외젠 알라르",
+        "에드가 드가",
+        "제임스 티소"
+      ],
+      "occupations": [
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Flandrin%2C_Hippolyte%2C_BNF_Gallica_Reutlinger.jpg/1280px-Flandrin%2C_Hippolyte%2C_BNF_Gallica_Reutlinger.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Flandrin%2C%20Hippolyte%2C%20BNF%20Gallica%20Reutlinger.jpg",
+    "sig": "",
+    "ko_title": "이폴리트 플랑드랭",
+    "en_title": "Hippolyte Flandrin",
+    "fetched": "2026-12-03"
   },
   "a-hiram-powers": {
     "wiki": {
@@ -34234,7 +35484,31 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-hugues-merle": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q5934744",
+    "facts": {
+      "birth": "1822-02-28",
+      "death": "1881-03-16",
+      "birthplace": "La Sône",
+      "deathplace": "파리",
+      "birth_coord": "Point(5.278055555 45.111388888)",
+      "death_coord": "Point(2.352222222 48.856666666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/P%C3%A8re-Lachaise_-_Division_72_-_Merle_01.jpg/1280px-P%C3%A8re-Lachaise_-_Division_72_-_Merle_01.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A8re-Lachaise%20-%20Division%2072%20-%20Merle%2001.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Hugues Merle",
+    "fetched": "2026-12-03"
   },
   "a-hunhar-ii": {
     "miss": "2026-12-01",
@@ -34360,7 +35634,29 @@
     "fetched": "2026-12-03"
   },
   "a-ike-no-taiga": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q2661041",
+    "facts": {
+      "birth": "1723-06-06",
+      "death": "1776-05-30",
+      "birthplace": "교토시",
+      "deathplace": "교토시",
+      "birth_coord": "Point(135.768111111 35.011611111)",
+      "death_coord": "Point(135.768111111 35.011611111)",
+      "nationality": [
+        "일본"
+      ],
+      "occupations": [
+        "화가",
+        "서예가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/A_portrait_of_Ike_Taiga_by_Fukuhara_Gogaku_%E6%B1%A0%E5%A4%A7%E9%9B%85%E5%83%8F_%E7%A6%8F%E5%8E%9F%E4%BA%94%E5%B2%B3.jpg/1280px-A_portrait_of_Ike_Taiga_by_Fukuhara_Gogaku_%E6%B1%A0%E5%A4%A7%E9%9B%85%E5%83%8F_%E7%A6%8F%E5%8E%9F%E4%BA%94%E5%B2%B3.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/A%20portrait%20of%20Ike%20Taiga%20by%20Fukuhara%20Gogaku%20%E6%B1%A0%E5%A4%A7%E9%9B%85%E5%83%8F%20%E7%A6%8F%E5%8E%9F%E4%BA%94%E5%B2%B3.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Ike no Taiga",
+    "fetched": "2026-12-03"
   },
   "a-ike-taiga": {
     "qid": "Q2661041",
@@ -34460,7 +35756,35 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-il-sodoma": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q8506",
+    "facts": {
+      "birth": "1477",
+      "death": "1549-02-24",
+      "birthplace": "베르첼리",
+      "deathplace": "시에나",
+      "birth_coord": "Point(8.42341 45.32615)",
+      "death_coord": "Point(11.331388888 43.318333333)",
+      "nationality": [
+        "이탈리아"
+      ],
+      "movements": [
+        "르네상스",
+        "시에나 화파"
+      ],
+      "genres": [
+        "풍경화"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Giovanni_Antonio_Bazzi_%E2%80%93_Il_Sodoma.jpg/1280px-Giovanni_Antonio_Bazzi_%E2%80%93_Il_Sodoma.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Giovanni%20Antonio%20Bazzi%20%E2%80%93%20Il%20Sodoma.jpg",
+    "sig": "",
+    "ko_title": "일 소도마",
+    "en_title": "Il Sodoma",
+    "fetched": "2026-12-03"
   },
   "a-ilta-lilja-klockars": {
     "wiki_fetched": "2026-12-03"
@@ -34880,7 +36204,33 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-ito-jakuchu": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q1240575",
+    "facts": {
+      "birth": "1716-03-01",
+      "death": "1800-10-27",
+      "birthplace": "니시키 시장",
+      "deathplace": "세키호지",
+      "birth_coord": "Point(135.76613889 35.00502778)",
+      "death_coord": "Point(135.775083333 34.964694444)",
+      "nationality": [
+        "일본"
+      ],
+      "teachers": [
+        "오오카 슌보쿠"
+      ],
+      "occupations": [
+        "화가",
+        "도매상",
+        "청과상"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Portrait_of_It%C5%8D_Jakuch%C5%AB_by_Kubota_Beisen.jpg/1280px-Portrait_of_It%C5%8D_Jakuch%C5%AB_by_Kubota_Beisen.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20It%C5%8D%20Jakuch%C5%AB%20by%20Kubota%20Beisen.jpg",
+    "sig": "",
+    "ko_title": "이토 자쿠추",
+    "en_title": "Itō Jakuchū",
+    "fetched": "2026-12-03"
   },
   "a-ivan-aivazovsky": {
     "qid": "Q181568",
@@ -36005,16 +37355,99 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-jacopo-bellini": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q313310",
+    "facts": {
+      "birth": "1400",
+      "death": "1470",
+      "birthplace": "베네치아",
+      "deathplace": "베네치아",
+      "birth_coord": "Point(12.331944444 45.439722222)",
+      "death_coord": "Point(12.331944444 45.439722222)",
+      "nationality": [
+        "베네치아 공화국"
+      ],
+      "movements": [
+        "르네상스"
+      ],
+      "teachers": [
+        "젠틸레 다 파브리아노"
+      ],
+      "students": [
+        "조반니 벨리니",
+        "젠틸레 벨리니"
+      ],
+      "occupations": [
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Accademia_-_Madonna_col_Bambino_benedicente_e_cherubin_-_Jacopo_Bellini.jpg/1280px-Accademia_-_Madonna_col_Bambino_benedicente_e_cherubin_-_Jacopo_Bellini.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Accademia%20-%20Madonna%20col%20Bambino%20benedicente%20e%20cherubin%20-%20Jacopo%20Bellini.jpg",
+    "sig": "",
+    "ko_title": "야코포 벨리니",
+    "en_title": "Jacopo Bellini",
+    "fetched": "2026-12-03"
   },
   "a-jacopo-da-empoli": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q2625832",
+    "facts": {
+      "birth": "1551-05-10",
+      "death": "1640-09-30",
+      "birthplace": "피렌체",
+      "deathplace": "피렌체",
+      "birth_coord": "Point(11.254166666 43.771388888)",
+      "death_coord": "Point(11.254166666 43.771388888)",
+      "nationality": [
+        "피렌체 공국",
+        "토스카나 대공국"
+      ],
+      "occupations": [
+        "화가",
+        "시각 예술가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Jacopo_da_Empoli_self_portrait%2C_Uffizi_%28cropped%29.jpg/1280px-Jacopo_da_Empoli_self_portrait%2C_Uffizi_%28cropped%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Jacopo%20da%20Empoli%20self%20portrait%2C%20Uffizi%20%28cropped%29.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Jacopo da Empoli",
+    "fetched": "2026-12-03"
   },
   "a-jacopo-da-sellaio": {
     "wiki_fetched": "2026-12-03"
   },
   "a-jacopo-de-barbari": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q927350",
+    "facts": {
+      "birth": "1460",
+      "death": "1516",
+      "birthplace": "베네치아",
+      "deathplace": "메헬렌",
+      "birth_coord": "Point(12.331944444 45.439722222)",
+      "death_coord": "Point(4.480277777 51.028055555)",
+      "nationality": [
+        "베네치아 공화국"
+      ],
+      "genres": [
+        "정물화"
+      ],
+      "occupations": [
+        "궁정 화가",
+        "화가",
+        "판화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/De%27_Barbari%2C_Jacopo_%28ca._1440_-_ca._1515%29%3B_schilder%2C_Beillet%2C_Felixarchief%2C_12_9100.jpg/1280px-De%27_Barbari%2C_Jacopo_%28ca._1440_-_ca._1515%29%3B_schilder%2C_Beillet%2C_Felixarchief%2C_12_9100.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/De%27%20Barbari%2C%20Jacopo%20%28ca.%201440%20-%20ca.%201515%29%3B%20schilder%2C%20Beillet%2C%20Felixarchief%2C%2012%209100.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Jacopo de' Barbari",
+    "fetched": "2026-12-03"
   },
   "a-jacopo-di-arcangelo": {
     "qid": "Q2525549",
@@ -36893,7 +38326,36 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-jan-asselijn": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q541976",
+    "facts": {
+      "birth": "1600",
+      "death": "1652-09-28",
+      "birthplace": "디에프",
+      "deathplace": "암스테르담",
+      "birth_coord": "Point(1.075 49.925)",
+      "death_coord": "Point(4.883333333 52.366666666)",
+      "nationality": [
+        "네덜란드 공화국"
+      ],
+      "movements": [
+        "바로크"
+      ],
+      "genres": [
+        "역사화",
+        "해양풍경화"
+      ],
+      "occupations": [
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/JanAsselyn.jpg/1280px-JanAsselyn.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/JanAsselyn.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Jan Asselijn",
+    "fetched": "2026-12-03"
   },
   "a-jan-baptist-weenix": {
     "wiki_fetched": "2026-12-03"
@@ -37222,7 +38684,36 @@
     "fetched": "2026-12-03"
   },
   "a-jan-frans-van-bloemen": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q568575",
+    "facts": {
+      "birth": "1662-05-12",
+      "death": "1749-06-13",
+      "birthplace": "안트베르펜",
+      "deathplace": "로마",
+      "birth_coord": "Point(4.399722222 51.221111111)",
+      "death_coord": "Point(12.482777777 41.893055555)",
+      "nationality": [
+        "합스부르크 네덜란드"
+      ],
+      "movements": [
+        "플랑드르 바로크 회화"
+      ],
+      "genres": [
+        "풍경화"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Portret_van_Jan_Frans_van_Bloemen%2C_RP-T-1966-51.jpg/1280px-Portret_van_Jan_Frans_van_Bloemen%2C_RP-T-1966-51.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Portret%20van%20Jan%20Frans%20van%20Bloemen%2C%20RP-T-1966-51.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Jan Frans van Bloemen",
+    "fetched": "2026-12-03"
   },
   "a-jan-fyt": {
     "qid": "Q624802",
@@ -37479,7 +38970,31 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-jan-matsys": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q431137",
+    "facts": {
+      "birth": "1509",
+      "death": "1575-10-18",
+      "birthplace": "안트베르펜",
+      "deathplace": "안트베르펜",
+      "birth_coord": "Point(4.399722222 51.221111111)",
+      "death_coord": "Point(4.399722222 51.221111111)",
+      "nationality": [
+        "합스부르크 네덜란드"
+      ],
+      "movements": [
+        "플랑드르파"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Joost_Massys_-_Clock_face_Louvain.jpg/1280px-Joost_Massys_-_Clock_face_Louvain.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Joost%20Massys%20-%20Clock%20face%20Louvain.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Jan Matsys",
+    "fetched": "2026-12-03"
   },
   "a-jan-miense-molenaer": {
     "wiki": {
@@ -37759,7 +39274,41 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-jan-toorop": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q369416",
+    "facts": {
+      "birth": "1858-12-20",
+      "death": "1928-03-03",
+      "birthplace": "Purworejo",
+      "deathplace": "헤이그",
+      "birth_coord": "Point(110.016666666 -7.716666666)",
+      "death_coord": "Point(4.31 52.08)",
+      "nationality": [
+        "네덜란드 왕국"
+      ],
+      "movements": [
+        "상징주의",
+        "표현주의",
+        "점묘법"
+      ],
+      "teachers": [
+        "아우휘스트 알레베"
+      ],
+      "occupations": [
+        "삽화가",
+        "조각사",
+        "화가",
+        "그래픽 예술가",
+        "벽화가",
+        "디자이너"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Fotoportret_van_Jan_Toorop.jpg/1280px-Fotoportret_van_Jan_Toorop.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Fotoportret%20van%20Jan%20Toorop.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Jan_Toorop_%281858-1928%29_signature%2C_1905.png/500px-Jan_Toorop_%281858-1928%29_signature%2C_1905.png",
+    "ko_title": "",
+    "en_title": "Jan Toorop",
+    "fetched": "2026-12-03"
   },
   "a-jan-van-bijlert": {
     "wiki_fetched": "2026-12-03"
@@ -38581,7 +40130,36 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-jean-antoine-houdon": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q318741",
+    "facts": {
+      "birth": "1741-03-20",
+      "death": "1828-07-15",
+      "birthplace": "베르사유",
+      "deathplace": "파리",
+      "birth_coord": "Point(2.135 48.805)",
+      "death_coord": "Point(2.352222222 48.856666666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "notable_works": [
+        "추위를 잘 타는 여인"
+      ],
+      "occupations": [
+        "메달 제작자",
+        "조각가",
+        "시각 예술가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Jean_antoine_houdon-rembrandt_peale.jpg/1280px-Jean_antoine_houdon-rembrandt_peale.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean%20antoine%20houdon-rembrandt%20peale.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Signature_de_Jean_Antoine_Houdon_1799.jpg/500px-Signature_de_Jean_Antoine_Houdon_1799.jpg",
+    "ko_title": "장앙투안 우동",
+    "en_title": "Jean-Antoine Houdon",
+    "fetched": "2026-12-03"
   },
   "a-jean-antoine-watteau": {
     "qid": "Q183221",
@@ -39142,7 +40720,32 @@
     "fetched": "2026-12-03"
   },
   "a-jean-baptiste-pillement": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q374713",
+    "facts": {
+      "birth": "1728-05-24",
+      "death": "1808-04-26",
+      "birthplace": "리옹",
+      "deathplace": "리옹",
+      "birth_coord": "Point(4.835 45.7675)",
+      "death_coord": "Point(4.835 45.7675)",
+      "nationality": [
+        "프랑스"
+      ],
+      "movements": [
+        "로코코"
+      ],
+      "occupations": [
+        "화가",
+        "에칭화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Jean-Baptiste Pillement",
+    "fetched": "2026-12-03"
   },
   "a-jean-baptiste-simeon-chardin": {
     "qid": "Q207447",
@@ -39338,7 +40941,32 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-jean-delvin": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q2499246",
+    "facts": {
+      "birth": "1853-06-09",
+      "death": "1922-04-11",
+      "birthplace": "헨트",
+      "deathplace": "헨트",
+      "birth_coord": "Point(3.725277777 51.053611111)",
+      "death_coord": "Point(3.725277777 51.053611111)",
+      "nationality": [
+        "벨기에"
+      ],
+      "genres": [
+        "해양풍경화"
+      ],
+      "occupations": [
+        "건축가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Self-Portrait-Delvin.jpg/1280px-Self-Portrait-Delvin.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Self-Portrait-Delvin.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Jean Delvin",
+    "fetched": "2026-12-03"
   },
   "a-jean-etienne-liotard": {
     "qid": "Q123757",
@@ -40324,7 +41952,35 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-jens-juel": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q581361",
+    "facts": {
+      "birth": "1745-05-12",
+      "death": "1802-12-27",
+      "birthplace": "Balslev Parish",
+      "deathplace": "코펜하겐",
+      "birth_coord": "Point(9.89569444 55.42511111)",
+      "death_coord": "Point(12.568888888 55.676111111)",
+      "nationality": [
+        "덴마크 왕국"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "students": [
+        "카스파 다비드 프리드리히"
+      ],
+      "occupations": [
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Jens_Juel_1.jpg/1280px-Jens_Juel_1.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Jens%20Juel%201.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Jens Juel (painter)",
+    "fetched": "2026-12-03"
   },
   "a-jeremiah-theus": {
     "wiki_fetched": "2026-12-03",
@@ -40827,7 +42483,32 @@
     "fetched": "2026-12-03"
   },
   "a-johan-grbitz": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q3434119",
+    "facts": {
+      "birth": "1782-09-08",
+      "death": "1853-07-03",
+      "birthplace": "베르겐",
+      "deathplace": "Christiania",
+      "birth_coord": "Point(5.323333333 60.3925)",
+      "nationality": [
+        "노르웨이"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "화가",
+        "데생화가",
+        "판화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Johan_G%C3%B8rbitz_selvportrett_OB.00586.jpg/1280px-Johan_G%C3%B8rbitz_selvportrett_OB.00586.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Johan%20G%C3%B8rbitz%20selvportrett%20OB.00586.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Johan Gørbitz",
+    "fetched": "2026-12-03"
   },
   "a-johan-jongkind": {
     "wiki": {
@@ -40893,7 +42574,38 @@
     "fetched": "2026-12-03"
   },
   "a-johan-lundbye": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q921230",
+    "facts": {
+      "birth": "1818-09-01",
+      "death": "1848-04-26",
+      "birthplace": "칼룬보르",
+      "deathplace": "Bedsted",
+      "birth_coord": "Point(11.085 55.681388888)",
+      "death_coord": "Point(9.1064 55.0611)",
+      "nationality": [
+        "덴마크 왕국"
+      ],
+      "movements": [
+        "사실주의"
+      ],
+      "genres": [
+        "풍경화"
+      ],
+      "teachers": [
+        "요한 루드비 룬"
+      ],
+      "occupations": [
+        "화가",
+        "그래픽 예술가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Lundbye%2C_J_Th_%28self-portrait_1841%2C_Glyptoteket%29.jpg/1280px-Lundbye%2C_J_Th_%28self-portrait_1841%2C_Glyptoteket%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Lundbye%2C%20J%20Th%20%28self-portrait%201841%2C%20Glyptoteket%29.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/J.Th._Lundbyes_monogram_fra_Br%C3%B8lende_k%C3%B8er_ved_et_st%C3%A6nge.jpg/500px-J.Th._Lundbyes_monogram_fra_Br%C3%B8lende_k%C3%B8er_ved_et_st%C3%A6nge.jpg",
+    "ko_title": "",
+    "en_title": "Johan Thomas Lundbye",
+    "fetched": "2026-12-03"
   },
   "a-johann-carl-loth": {
     "wiki_fetched": "2026-12-03"
@@ -40975,7 +42687,30 @@
     "fetched": "2026-12-03"
   },
   "a-johann-georg-pforr": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q1693923",
+    "facts": {
+      "birth": "1745-01-04",
+      "death": "1798-06-09",
+      "birthplace": "Ulfen",
+      "deathplace": "프랑크푸르트암마인",
+      "birth_coord": "Point(10.0167 51.0417)",
+      "death_coord": "Point(8.682222222 50.110555555)",
+      "nationality": [
+        "독일"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "동판화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-03"
   },
   "a-johann-georg-platzer": {
     "qid": "Q85265",
@@ -41027,7 +42762,29 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-johann-konig": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q439439",
+    "facts": {
+      "birth": "1586-10-21",
+      "death": "1642-03-04",
+      "birthplace": "뉘른베르크",
+      "deathplace": "뉘른베르크",
+      "birth_coord": "Point(11.0775 49.453888888)",
+      "death_coord": "Point(11.0775 49.453888888)",
+      "nationality": [
+        "독일"
+      ],
+      "occupations": [
+        "화가",
+        "예술가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Johann König (painter)",
+    "fetched": "2026-12-03"
   },
   "a-johann-liss": {
     "qid": "Q700279",
@@ -41116,7 +42873,36 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-johann-peter-krafft": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q324683",
+    "facts": {
+      "birth": "1780-09-15",
+      "death": "1856-10-28",
+      "birthplace": "하나우",
+      "deathplace": "빈",
+      "birth_coord": "Point(8.916944444 50.132777777)",
+      "death_coord": "Point(16.3725 48.208333333)",
+      "nationality": [
+        "오스트리아 제국",
+        "헤센카셀 방백국"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "teachers": [
+        "하인리히 퓌거"
+      ],
+      "occupations": [
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Johann_Peter_Krafft_Selbstbildnis_1799.jpg/1280px-Johann_Peter_Krafft_Selbstbildnis_1799.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Johann%20Peter%20Krafft%20Selbstbildnis%201799.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Johann Peter Krafft",
+    "fetched": "2026-12-03"
   },
   "a-johann-siegwald-dahl": {
     "wiki": {
@@ -41771,7 +43557,29 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-john-f-francis": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q6232278",
+    "facts": {
+      "birth": "1808-08-13",
+      "death": "1886-11-15",
+      "birthplace": "필라델피아",
+      "birth_coord": "Point(-75.163611111 39.952777777)",
+      "nationality": [
+        "미국"
+      ],
+      "genres": [
+        "정물화"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "John F. Francis",
+    "fetched": "2026-12-03"
   },
   "a-john-f-peto": {
     "wiki": {
@@ -43468,7 +45276,43 @@
     "fetched": "2026-12-03"
   },
   "a-joseph-aved": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q489437",
+    "facts": {
+      "birth": "1702-01-12",
+      "death": "1766-03-04",
+      "birthplace": "두에",
+      "deathplace": "파리",
+      "birth_coord": "Point(3.079166666 50.370833333)",
+      "death_coord": "Point(2.352222222 48.856666666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "movements": [
+        "로코코"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "students": [
+        "샤를앙드레 반 루",
+        "장바티스트시메옹 샤르댕",
+        "프랑수아 부셰"
+      ],
+      "occupations": [
+        "미술상",
+        "예술가",
+        "상인",
+        "화가",
+        "미술품 수집가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Aved_5.jpg/1280px-Aved_5.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Aved%205.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Jacques Aved",
+    "fetched": "2026-12-03"
   },
   "a-joseph-badger": {
     "wiki": {
@@ -45008,7 +46852,33 @@
     "fetched": "2026-12-03"
   },
   "a-julian-ashton": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q6306955",
+    "facts": {
+      "birth": "1851-01-27",
+      "death": "1942-04-27",
+      "birthplace": "애들스톤",
+      "deathplace": "Bondi",
+      "birth_coord": "Point(-0.4901 51.3695)",
+      "death_coord": "Point(151.2633333 -33.893055555)",
+      "nationality": [
+        "오스트레일리아"
+      ],
+      "movements": [
+        "하이델베르크 화파"
+      ],
+      "occupations": [
+        "작가",
+        "화가",
+        "에칭화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/George_Lambert_-_Julian_Ashton%2C_1928.jpg/1280px-George_Lambert_-_Julian_Ashton%2C_1928.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/George%20Lambert%20-%20Julian%20Ashton%2C%201928.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Julian Ashton",
+    "fetched": "2026-12-03"
   },
   "a-juran": {
     "wiki_fetched": "2026-12-03"
@@ -46736,7 +48606,8 @@
     "fetched": "2026-12-03"
   },
   "a-kvinnoarbetet-under-dagen-och-aret": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "miss": "2026-12-03"
   },
   "a-kyuseki-tomonobu": {
     "miss": "2026-12-01",
@@ -47855,7 +49726,27 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-lionel-bicknell-constable": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q20203586",
+    "facts": {
+      "birth": "1828-01-02",
+      "death": "1887-06-20",
+      "birthplace": "Hampton",
+      "deathplace": "런던",
+      "birth_coord": "Point(-0.3667 51.422)",
+      "death_coord": "Point(-0.1275 51.507222222)",
+      "occupations": [
+        "사진가",
+        "그래픽 예술가",
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Lionel Constable",
+    "fetched": "2026-12-03"
   },
   "a-lippo-memmi": {
     "qid": "Q504963",
@@ -48148,10 +50039,55 @@
     "fetched": "2026-12-03"
   },
   "a-lorenzo-veneziano": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q2656102",
+    "facts": {
+      "birth": "1336",
+      "death": "1390",
+      "birthplace": "베네치아",
+      "deathplace": "베네치아",
+      "birth_coord": "Point(12.331944444 45.439722222)",
+      "death_coord": "Point(12.331944444 45.439722222)",
+      "nationality": [
+        "베네치아 공화국"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Lorenzo Veneziano",
+    "fetched": "2026-12-03"
   },
   "a-louis-de-clercq": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q596961",
+    "facts": {
+      "birth": "1837-12-24",
+      "death": "1901-12-27",
+      "birthplace": "파리",
+      "deathplace": "우아니",
+      "birth_coord": "Point(2.352222222 48.856666666)",
+      "death_coord": "Point(2.993611111 50.469166666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "occupations": [
+        "정치인",
+        "사진가",
+        "미술품 수집가",
+        "제조사"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Louis_De_Clercq.tif/1280px-Louis_De_Clercq.tif.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Louis%20De%20Clercq.tif",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-03"
   },
   "a-louis-eilshemius-american-b-arlington-new-jersey-18641941": {
     "miss": "2026-12-03",
@@ -48161,7 +50097,42 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-louis-gallait": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q538173",
+    "facts": {
+      "birth": "1810-02-10",
+      "death": "1887-11-20",
+      "birthplace": "투르네",
+      "deathplace": "스하르베이크",
+      "birth_coord": "Point(3.388055555 50.605555555)",
+      "death_coord": "Point(4.373611111 50.8675)",
+      "nationality": [
+        "벨기에"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "teachers": [
+        "폴 들라로슈"
+      ],
+      "influenced_by": [
+        "페테르 파울 루벤스",
+        "바르톨로메 에스테반 무리요",
+        "주세페 데 리베라"
+      ],
+      "occupations": [
+        "화가",
+        "수채화가",
+        "판화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Louis_Gallait.jpg/1280px-Louis_Gallait.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Louis%20Gallait.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Louis Gallait",
+    "fetched": "2026-12-03"
   },
   "a-louis-gauffier": {
     "wiki_fetched": "2026-12-03"
@@ -48229,7 +50200,31 @@
     "fetched": "2026-12-03"
   },
   "a-louis-le-nain": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q736207",
+    "facts": {
+      "birth": "1593",
+      "death": "1648-05-23",
+      "birthplace": "랑",
+      "deathplace": "파리",
+      "birth_coord": "Point(3.620555555 49.564444444)",
+      "death_coord": "Point(2.352222222 48.856666666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Antoine_Le_Nain%2C_Portrait_pr%C3%A9sum%C3%A9_des_fr%C3%A8res_Le_Nain%2C_dit_L%E2%80%99Atelier%2C_XVIIe_si%C3%A8cle%2C_toile%2C_Grande-Bretagne%2C_collection_priv%C3%A9e.jpg/1280px-Antoine_Le_Nain%2C_Portrait_pr%C3%A9sum%C3%A9_des_fr%C3%A8res_Le_Nain%2C_dit_L%E2%80%99Atelier%2C_XVIIe_si%C3%A8cle%2C_toile%2C_Grande-Bretagne%2C_collection_priv%C3%A9e.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Antoine%20Le%20Nain%2C%20Portrait%20pr%C3%A9sum%C3%A9%20des%20fr%C3%A8res%20Le%20Nain%2C%20dit%20L%E2%80%99Atelier%2C%20XVIIe%20si%C3%A8cle%2C%20toile%2C%20Grande-Bretagne%2C%20collection%20priv%C3%A9e.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-03"
   },
   "a-louis-leopold-boilly": {
     "qid": "Q715909",
@@ -48282,7 +50277,35 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-louis-maurice-boutet-de-monvel": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q984242",
+    "facts": {
+      "birth": "1850-10-18",
+      "death": "1913-03-16",
+      "birthplace": "오를레앙",
+      "deathplace": "파리 7구",
+      "birth_coord": "Point(1.904166666 47.902222222)",
+      "death_coord": "Point(2.312777777 48.859166666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "genres": [
+        "풍속미술",
+        "종교 미술"
+      ],
+      "occupations": [
+        "삽화가",
+        "화가",
+        "아동 문학가",
+        "수채화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Louis-Maurice_Boutet_de_Monvel_-_photo_atelier_Nadar.jpg/1280px-Louis-Maurice_Boutet_de_Monvel_-_photo_atelier_Nadar.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Louis-Maurice%20Boutet%20de%20Monvel%20-%20photo%20atelier%20Nadar.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Louis-Maurice Boutet de Monvel",
+    "fetched": "2026-12-03"
   },
   "a-louis-remy-robert": {
     "wiki_fetched": "2026-12-03"
@@ -48782,10 +50805,73 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-ludwig-knaus": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q567361",
+    "facts": {
+      "birth": "1829-10-05",
+      "death": "1910-12-07",
+      "birthplace": "비스바덴",
+      "deathplace": "베를린",
+      "birth_coord": "Point(8.24 50.0825)",
+      "death_coord": "Point(13.383333333 52.516666666)",
+      "nationality": [
+        "프로이센 왕국"
+      ],
+      "genres": [
+        "역사화",
+        "풍속화"
+      ],
+      "teachers": [
+        "카를 페르디난트 존"
+      ],
+      "students": [
+        "미하일 문카시"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "에칭화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Die_Gartenlaube_%281869%29_b_181.jpg/1280px-Die_Gartenlaube_%281869%29_b_181.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Die%20Gartenlaube%20%281869%29%20b%20181.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Ludwig Knaus",
+    "fetched": "2026-12-03"
   },
   "a-ludwig-richter": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q551896",
+    "facts": {
+      "birth": "1803-09-28",
+      "death": "1884-06-19",
+      "birthplace": "Friedrichstadt",
+      "deathplace": "드레스덴",
+      "birth_coord": "Point(13.7143 51.0592)",
+      "death_coord": "Point(13.7381437 51.0493286)",
+      "nationality": [
+        "작센 왕국"
+      ],
+      "movements": [
+        "비더마이어"
+      ],
+      "occupations": [
+        "예술가",
+        "삽화가",
+        "화가",
+        "대학 교수",
+        "그래픽 예술가",
+        "에칭화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Wilhelm_von_K%C3%BCgelgen_-_Bildnis_Ludwig_Richter%2C_1836.jpg/1280px-Wilhelm_von_K%C3%BCgelgen_-_Bildnis_Ludwig_Richter%2C_1836.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Wilhelm%20von%20K%C3%BCgelgen%20-%20Bildnis%20Ludwig%20Richter%2C%201836.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Signatur_Ludwig_Richter.JPG/500px-Signatur_Ludwig_Richter.JPG",
+    "ko_title": "",
+    "en_title": "Ludwig Richter",
+    "fetched": "2026-12-03"
   },
   "a-luigi-pesce": {
     "wiki_fetched": "2026-12-03"
@@ -49276,13 +51362,78 @@
     "fetched": "2026-12-03"
   },
   "a-magnus-von-wright": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q692383",
+    "facts": {
+      "birth": "1805-06-13",
+      "death": "1868-07-05",
+      "birthplace": "쿠오피오",
+      "deathplace": "헬싱키",
+      "birth_coord": "Point(27.678333333 62.8925)",
+      "death_coord": "Point(24.9375 60.170833333)",
+      "nationality": [
+        "핀란드 대공국",
+        "스웨덴"
+      ],
+      "movements": [
+        "사실주의"
+      ],
+      "genres": [
+        "동물 미술",
+        "풍경화"
+      ],
+      "occupations": [
+        "작가",
+        "측량사",
+        "화가",
+        "조류학자",
+        "그래픽 예술가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Magnus_von_Wright_-_Portrait.jpg/1280px-Magnus_von_Wright_-_Portrait.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Magnus%20von%20Wright%20-%20Portrait.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Magnus von Wright",
+    "fetched": "2026-12-03"
   },
   "a-marcantonio-franceschini": {
     "wiki_fetched": "2026-12-03"
   },
   "a-marcello-bacciarelli": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q380717",
+    "facts": {
+      "birth": "1731-02-16",
+      "death": "1818-01-05",
+      "birthplace": "로마",
+      "deathplace": "바르샤바",
+      "birth_coord": "Point(12.482777777 41.893055555)",
+      "death_coord": "Point(21.011111111 52.23)",
+      "nationality": [
+        "폴란드-리투아니아",
+        "러시아 제국"
+      ],
+      "movements": [
+        "바로크",
+        "고전주의"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "동판화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Marceli_Bacciarelli%2C_Autoportret_w_br%C4%85zowym_fraku.jpg/1280px-Marceli_Bacciarelli%2C_Autoportret_w_br%C4%85zowym_fraku.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Marceli%20Bacciarelli%2C%20Autoportret%20w%20br%C4%85zowym%20fraku.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Album_p0037b_-_Marceli_Bacciarelli.jpg/500px-Album_p0037b_-_Marceli_Bacciarelli.jpg",
+    "ko_title": "마르첼로 바차렐리",
+    "en_title": "Marcello Bacciarelli",
+    "fetched": "2026-12-03"
   },
   "a-marcellus-coffermans": {
     "qid": "Q935830",
@@ -49595,7 +51746,29 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-marinus-van-reymerswaele": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q728273",
+    "facts": {
+      "birth": "1490",
+      "death": "1546",
+      "birthplace": "Reimerswaal",
+      "deathplace": "후스",
+      "birth_coord": "Point(4.1167 51.4333)",
+      "death_coord": "Point(3.883333333 51.5)",
+      "nationality": [
+        "합스부르크 네덜란드"
+      ],
+      "occupations": [
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Marinus van Reymerswaele",
+    "fetched": "2026-12-03"
   },
   "a-mariotto-di-nardo": {
     "wiki_fetched": "2026-12-03"
@@ -49809,7 +51982,30 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-martin-schongauer": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q155575",
+    "facts": {
+      "birth": "1440",
+      "death": "1491-02-11",
+      "birthplace": "콜마르",
+      "deathplace": "Breisach",
+      "birth_coord": "Point(7.355 48.081111111)",
+      "death_coord": "Point(7.58 48.028888888)",
+      "occupations": [
+        "조각사",
+        "예술가",
+        "화가",
+        "그래픽 예술가",
+        "데생화가",
+        "동판화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Hans_Burgkmair_d.%C3%84._-_Bildnis_Martin_Schongauer_%28Kopie%29.jpg/1280px-Hans_Burgkmair_d.%C3%84._-_Bildnis_Martin_Schongauer_%28Kopie%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Hans%20Burgkmair%20d.%C3%84.%20-%20Bildnis%20Martin%20Schongauer%20%28Kopie%29.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Martin Schongauer",
+    "fetched": "2026-12-03"
   },
   "a-martino-di-bartolommeo-di-biagio": {
     "qid": "Q1155177",
@@ -50458,7 +52654,25 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-master-of-the-dominican-effigies": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q1918357",
+    "facts": {
+      "birth": "1300",
+      "death": "1400",
+      "nationality": [
+        "이탈리아"
+      ],
+      "occupations": [
+        "채식사",
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-03"
   },
   "a-master-of-the-female-half-lengths": {
     "qid": "Q448285",
@@ -50650,8 +52864,7 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-master-of-the-schlagl-altarpiece": {
-    "miss": "9999-12-31",
-    "wiki_fetched": "2026-12-03"
+    "miss": "9999-12-31"
   },
   "a-master-of-the-virgo-inter-virgines": {
     "wiki_fetched": "2026-12-03"
@@ -50798,7 +53011,32 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-matthew-pratt": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q6791089",
+    "facts": {
+      "birth": "1734-09-23",
+      "death": "1805-01-09",
+      "birthplace": "필라델피아",
+      "deathplace": "필라델피아",
+      "birth_coord": "Point(-75.163611111 39.952777777)",
+      "death_coord": "Point(-75.163611111 39.952777777)",
+      "nationality": [
+        "미국"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "화가",
+        "예술가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Matthew_Pratt_-_Matthew_Pratt_Self-Portrait_-_NPG.69.35_-_National_Portrait_Gallery.jpg/1280px-Matthew_Pratt_-_Matthew_Pratt_Self-Portrait_-_NPG.69.35_-_National_Portrait_Gallery.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Matthew%20Pratt%20-%20Matthew%20Pratt%20Self-Portrait%20-%20NPG.69.35%20-%20National%20Portrait%20Gallery.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Matthew Pratt",
+    "fetched": "2026-12-03"
   },
   "a-matthias-grunewald": {
     "wiki_fetched": "2026-12-03"
@@ -51351,17 +53589,49 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-maximilien-luce": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q545293",
+    "facts": {
+      "birth": "1858-03-13",
+      "death": "1941-02-04",
+      "birthplace": "파리",
+      "deathplace": "파리",
+      "birth_coord": "Point(2.352222222 48.856666666)",
+      "death_coord": "Point(2.352222222 48.856666666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "movements": [
+        "점묘법"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "화가",
+        "판화가",
+        "데생화가",
+        "석판화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Maximilien_Luce_-_Autoportrait_-_Mus%C3%A9e_d%C3%A9partemental_Maurice_Denis.jpg/1280px-Maximilien_Luce_-_Autoportrait_-_Mus%C3%A9e_d%C3%A9partemental_Maurice_Denis.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Maximilien%20Luce%20-%20Autoportrait%20-%20Mus%C3%A9e%20d%C3%A9partemental%20Maurice%20Denis.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Lepassepresent-autographe-maximilien-luce.jpg/500px-Lepassepresent-autographe-maximilien-luce.jpg",
+    "ko_title": "막시밀리앵 뤼스",
+    "en_title": "Maximilien Luce",
+    "fetched": "2026-12-03"
   },
   "a-mcclees-vannerson": {
     "wiki_fetched": "2026-12-03",
     "miss": "2026-12-03"
   },
   "a-mckenney-and-hall-1836-1844": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "miss": "2026-12-03"
   },
   "a-meade-brothers-studio": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "miss": "2026-12-03"
   },
   "a-mei-qing": {
     "qid": "Q2029414",
@@ -51564,7 +53834,34 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-michael-sittow": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q372203",
+    "facts": {
+      "birth": "1459",
+      "death": "1525-12-21",
+      "birthplace": "탈린",
+      "deathplace": "탈린",
+      "birth_coord": "Point(24.745 59.437222222)",
+      "death_coord": "Point(24.745 59.437222222)",
+      "nationality": [
+        "에스토니아"
+      ],
+      "movements": [
+        "플랑드르파"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Michael Sittow",
+    "fetched": "2026-12-03"
   },
   "a-michelangelo-buonarroti": {
     "qid": "Q5592",
@@ -51855,7 +54152,41 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-mikhail-nesterov": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q318427",
+    "facts": {
+      "birth": "1862-05-31",
+      "death": "1942-10-18",
+      "birthplace": "우파",
+      "deathplace": "모스크바",
+      "birth_coord": "Point(55.9475 54.726111111)",
+      "death_coord": "Point(37.6175 55.750555555)",
+      "nationality": [
+        "러시아 제국",
+        "소련"
+      ],
+      "movements": [
+        "러시아 상징주의"
+      ],
+      "genres": [
+        "종교 미술",
+        "역사화",
+        "풍속화",
+        "풍경화",
+        "초상"
+      ],
+      "occupations": [
+        "화가",
+        "철학자",
+        "회고록 작가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Mikhail_Nesterov.jpg/1280px-Mikhail_Nesterov.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Mikhail%20Nesterov.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/%D0%9D%D0%B5%D1%81%D1%82%D0%B5%D1%80%D0%BE%D0%B2_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%B0%D0%B2%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84.JPG/500px-%D0%9D%D0%B5%D1%81%D1%82%D0%B5%D1%80%D0%BE%D0%B2_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%B0%D0%B2%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84.JPG",
+    "ko_title": "",
+    "en_title": "Mikhail Nesterov",
+    "fetched": "2026-12-03"
   },
   "a-mikhail-vrubel": {
     "wiki_fetched": "2026-12-03",
@@ -52101,7 +54432,21 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-monogrammist-is": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q16665106",
+    "facts": {
+      "birth": "1632",
+      "death": "1675",
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Meester_I.S.%2C_Jonge_geleerde_halfnaakt%2C_1638_%28cropped%29.jpg/1280px-Meester_I.S.%2C_Jonge_geleerde_halfnaakt%2C_1638_%28cropped%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Meester%20I.S.%2C%20Jonge%20geleerde%20halfnaakt%2C%201638%20%28cropped%29.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-03"
   },
   "a-moretto-da-brescia": {
     "qid": "Q954504",
@@ -52185,7 +54530,36 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-moritz-von-schwind": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q551901",
+    "facts": {
+      "birth": "1804-01-21",
+      "death": "1871-02-08",
+      "birthplace": "빈",
+      "deathplace": "Niederpöcking",
+      "birth_coord": "Point(16.3725 48.208333333)",
+      "death_coord": "Point(11.328333333 47.976944444)",
+      "nationality": [
+        "오스트리아 제국"
+      ],
+      "teachers": [
+        "요한 페터 크라프트"
+      ],
+      "occupations": [
+        "예술가",
+        "삽화가",
+        "화가",
+        "대학 교수",
+        "그래픽 예술가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Hanfstaengl%2C_Franz_-_Moritz_von_Schwind_%281804-1871%29_%28Zeno_Fotografie%29.jpg/1280px-Hanfstaengl%2C_Franz_-_Moritz_von_Schwind_%281804-1871%29_%28Zeno_Fotografie%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Hanfstaengl%2C%20Franz%20-%20Moritz%20von%20Schwind%20%281804-1871%29%20%28Zeno%20Fotografie%29.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Moritz von Schwind",
+    "fetched": "2026-12-03"
   },
   "a-morton-schamberg": {
     "wiki": {
@@ -52301,7 +54675,36 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-nadar": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q40116",
+    "facts": {
+      "birth": "1820-04-05",
+      "death": "1910-03-20",
+      "birthplace": "rue Saint-Honoré",
+      "deathplace": "avenue Franklin-D.-Roosevelt",
+      "birth_coord": "Point(2.332222222 48.864722222)",
+      "death_coord": "Point(2.31016 48.86805)",
+      "nationality": [
+        "프랑스"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "사진가",
+        "작가",
+        "벌루니스트",
+        "카투니스트",
+        "풍자화가",
+        "언론인"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Autoportrait_de_F%C3%A9lix_Nadar_-_edit.jpg/1280px-Autoportrait_de_F%C3%A9lix_Nadar_-_edit.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Autoportrait%20de%20F%C3%A9lix%20Nadar%20-%20edit.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/SigNadar.svg/500px-SigNadar.svg.png",
+    "ko_title": "나다르",
+    "en_title": "Nadar",
+    "fetched": "2026-12-03"
   },
   "a-nagasawa-rosetsu": {
     "qid": "Q1632536",
@@ -53417,7 +55820,8 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-north-italian-15th-century": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "miss": "2026-12-03"
   },
   "a-north-italian-16th-century": {
     "wiki_fetched": "2026-12-03",
@@ -53897,7 +56301,39 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-otto-mueller": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q317041",
+    "facts": {
+      "birth": "1874-10-16",
+      "death": "1930-09-24",
+      "birthplace": "루바프카",
+      "deathplace": "브로츠와프",
+      "birth_coord": "Point(16.001944444 50.703333333)",
+      "death_coord": "Point(17.0325 51.11)",
+      "nationality": [
+        "독일"
+      ],
+      "movements": [
+        "표현주의"
+      ],
+      "teachers": [
+        "프란츠 슈투크"
+      ],
+      "occupations": [
+        "교사",
+        "예술가",
+        "화가",
+        "삽화가",
+        "대학 교수",
+        "그래픽 예술가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Otto_Mueller_-_Self-Portrait.jpg/1280px-Otto_Mueller_-_Self-Portrait.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Otto%20Mueller%20-%20Self-Portrait.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Otto Mueller",
+    "fetched": "2026-12-03"
   },
   "a-otto-stark": {
     "wiki_fetched": "2026-12-03"
@@ -55087,10 +57523,86 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-peder-severin-kryer": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q365068",
+    "facts": {
+      "birth": "1851-07-23",
+      "death": "1909-11-21",
+      "birthplace": "Stavanger",
+      "deathplace": "스카겐",
+      "birth_coord": "Point(5.73332 58.97005)",
+      "death_coord": "Point(10.587777777 57.722222222)",
+      "nationality": [
+        "노르웨이",
+        "덴마크 왕국"
+      ],
+      "movements": [
+        "인상주의"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "teachers": [
+        "레옹 보나",
+        "빌헬름 마르스트란",
+        "프레데리크 페르디난드 헬스테드"
+      ],
+      "students": [
+        "아그네스 슬로트묄레르",
+        "하랄 슬로트묄레르",
+        "라우리츠 아네르센 링",
+        "빌헬름 하메르스회이",
+        "에마누엘 비겔란"
+      ],
+      "notable_works": [
+        "힙 힙 후레이!",
+        "스카겐 남쪽 해변의 여름 저녁",
+        "장미",
+        "히르슈프룽 가족 초상화",
+        "스카겐 해변의 하지 전야 모닥불",
+        "산업가들",
+        "스카겐의 여름 저녁. 해변의 화가 아내와 개"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "조각가",
+        "그래픽 예술가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/P_S_Kr%C3%B8yer_1897_-_Selvportr%C3%A6t.jpg/1280px-P_S_Kr%C3%B8yer_1897_-_Selvportr%C3%A6t.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/P%20S%20Kr%C3%B8yer%201897%20-%20Selvportr%C3%A6t.jpg",
+    "sig": "",
+    "ko_title": "페데르 세베린 크뢰위에르",
+    "en_title": "Peder Severin Krøyer",
+    "fetched": "2026-12-03"
   },
   "a-pedro-berruguete": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q561783",
+    "facts": {
+      "birth": "1450",
+      "death": "1504",
+      "birthplace": "Paredes de Nava",
+      "deathplace": "아빌라",
+      "birth_coord": "Point(-4.694444444 42.152777777)",
+      "death_coord": "Point(-4.696222222 40.654347222)",
+      "nationality": [
+        "스페인"
+      ],
+      "movements": [
+        "르네상스"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Berruguete-Pedro-selfportrait.jpg/1280px-Berruguete-Pedro-selfportrait.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Berruguete-Pedro-selfportrait.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Pedro Berruguete",
+    "fetched": "2026-12-03"
   },
   "a-pedro-orrente": {
     "wiki_fetched": "2026-12-03"
@@ -55849,7 +58361,37 @@
     "fetched": "2026-12-03"
   },
   "a-philipp-veit": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q548914",
+    "facts": {
+      "birth": "1793-02-13",
+      "death": "1877-12-18",
+      "birthplace": "베를린",
+      "deathplace": "마인츠",
+      "birth_coord": "Point(13.383333333 52.516666666)",
+      "death_coord": "Point(8.273611111 49.999444444)",
+      "nationality": [
+        "프로이센 왕국"
+      ],
+      "movements": [
+        "나자렛 화파"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "작가",
+        "화가",
+        "대학 교수",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Veitself.jpg/1280px-Veitself.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Veitself.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Philipp Veit",
+    "fetched": "2026-12-03"
   },
   "a-philippe-de-champaigne": {
     "qid": "Q314814",
@@ -56748,7 +59290,41 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-pierre-mignard-i": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q360010",
+    "facts": {
+      "birth": "1612-11-17",
+      "death": "1695-05-30",
+      "birthplace": "트루아",
+      "deathplace": "파리",
+      "birth_coord": "Point(4.078055555 48.298888888)",
+      "death_coord": "Point(2.352222222 48.856666666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "movements": [
+        "바로크 회화",
+        "고전주의"
+      ],
+      "genres": [
+        "종교 미술",
+        "역사화",
+        "초상"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "벽화가",
+        "디자이너",
+        "시각 예술가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Mignard-autoportrait.jpg/1280px-Mignard-autoportrait.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Mignard-autoportrait.jpg",
+    "sig": "",
+    "ko_title": "피에르 미냐르",
+    "en_title": "Pierre Mignard",
+    "fetched": "2026-12-03"
   },
   "a-pierre-narcisse-guerin": {
     "wiki": {
@@ -57413,7 +59989,40 @@
     "fetched": "2026-12-03"
   },
   "a-pieter-de-grebber": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q512817",
+    "facts": {
+      "birth": "1600",
+      "death": "1652",
+      "birthplace": "하를럼",
+      "deathplace": "하를럼",
+      "birth_coord": "Point(4.635555555 52.381388888)",
+      "death_coord": "Point(4.635555555 52.381388888)",
+      "nationality": [
+        "네덜란드 공화국"
+      ],
+      "movements": [
+        "바로크"
+      ],
+      "genres": [
+        "역사화"
+      ],
+      "teachers": [
+        "헨드리크 골치우스"
+      ],
+      "students": [
+        "니콜라스 베르험"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Pieter de Grebber",
+    "fetched": "2026-12-03"
   },
   "a-pieter-de-hooch": {
     "qid": "Q314889",
@@ -58021,7 +60630,44 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-pisanello": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q311082",
+    "facts": {
+      "birth": "1395",
+      "death": "1455",
+      "birthplace": "피사",
+      "deathplace": "로마",
+      "birth_coord": "Point(10.4 43.716666666)",
+      "death_coord": "Point(12.482777777 41.893055555)",
+      "nationality": [
+        "피사 공화국"
+      ],
+      "movements": [
+        "르네상스",
+        "베로나 학파"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "students": [
+        "타데오 크리벨리"
+      ],
+      "notable_works": [
+        "코덱스 발라르디"
+      ],
+      "occupations": [
+        "채식사",
+        "화가",
+        "메달 제작자",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Antonio_marescotti%2C_pisanello.JPG/1280px-Antonio_marescotti%2C_pisanello.JPG",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Antonio%20marescotti%2C%20pisanello.JPG",
+    "sig": "",
+    "ko_title": "피사넬로",
+    "en_title": "Pisanello",
+    "fetched": "2026-12-03"
   },
   "a-placido-costanzi": {
     "wiki_fetched": "2026-12-03"
@@ -59388,7 +62034,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-rembrandt-workshop": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "miss": "2026-12-03"
   },
   "a-ren-yi": {
     "wiki_fetched": "2026-12-03",
@@ -59629,7 +62276,38 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-ridolfo-del-ghirlandaio": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q64881",
+    "facts": {
+      "birth": "1483-02-04",
+      "death": "1561-01-06",
+      "birthplace": "피렌체",
+      "deathplace": "피렌체",
+      "birth_coord": "Point(11.254166666 43.771388888)",
+      "death_coord": "Point(11.254166666 43.771388888)",
+      "genres": [
+        "종교 미술",
+        "초상"
+      ],
+      "teachers": [
+        "프라 바르톨로메오",
+        "다비데 기를란다이오",
+        "도메니코 기를란다이오"
+      ],
+      "students": [
+        "페리노 델 바가"
+      ],
+      "occupations": [
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/145_le_vite%2C_ridolfo_del_ghirlandaio.jpg/1280px-145_le_vite%2C_ridolfo_del_ghirlandaio.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/145%20le%20vite%2C%20ridolfo%20del%20ghirlandaio.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Ridolfo Ghirlandaio",
+    "fetched": "2026-12-03"
   },
   "a-ridolfo-ghirlandaio": {
     "qid": "Q64881",
@@ -59870,7 +62548,31 @@
     "fetched": "2026-12-03"
   },
   "a-robert-feke": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q2157088",
+    "facts": {
+      "birth": "1705",
+      "death": "1750",
+      "birthplace": "오이스터 베이",
+      "deathplace": "버뮤다",
+      "birth_coord": "Point(-73.5028 40.7594)",
+      "death_coord": "Point(-64.74 32.32)",
+      "nationality": [
+        "미국"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Robert_Feke_self-portrait.jpg/1280px-Robert_Feke_self-portrait.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Robert%20Feke%20self-portrait.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Robert Feke",
+    "fetched": "2026-12-03"
   },
   "a-robert-field": {
     "wiki_fetched": "2026-12-03",
@@ -60148,7 +62850,38 @@
     "fetched": "2026-12-03"
   },
   "a-robert-seldon-duncanson": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q2699889",
+    "facts": {
+      "birth": "1821",
+      "death": "1872-12-21",
+      "birthplace": "Fayette",
+      "deathplace": "디트로이트",
+      "birth_coord": "Point(-76.866666666 42.85)",
+      "death_coord": "Point(-83.0475 42.331666666)",
+      "nationality": [
+        "미국"
+      ],
+      "movements": [
+        "허드슨 리버 화파"
+      ],
+      "genres": [
+        "정물화",
+        "풍경화",
+        "초상"
+      ],
+      "occupations": [
+        "사진가",
+        "화가",
+        "벽화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Robert_S._Duncanson_%281821-1872%29.jpg/1280px-Robert_S._Duncanson_%281821-1872%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Robert%20S.%20Duncanson%20%281821-1872%29.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Robert S. Duncanson",
+    "fetched": "2026-12-03"
   },
   "a-robert-wilhelm-ekman": {
     "wiki": {
@@ -60384,7 +63117,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-roman-15th-century-after-the-antique": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "miss": "2026-12-03"
   },
   "a-rosa-bonheur": {
     "qid": "Q241732",
@@ -60977,7 +63711,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-samuel-murray-american-b-philadelphia-pennsylvania-18691941": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "miss": "2026-12-03"
   },
   "a-samuel-scott": {
     "wiki_fetched": "2026-12-03",
@@ -63104,8 +65839,7 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-spanish-painter": {
-    "miss": "9999-12-31",
-    "wiki_fetched": "2026-12-03"
+    "miss": "9999-12-31"
   },
   "a-spencer-gore": {
     "wiki_fetched": "2026-12-03"
@@ -63836,7 +66570,33 @@
     "fetched": "2026-12-03"
   },
   "a-theodoor-rombouts": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q2303634",
+    "facts": {
+      "birth": "1597-07-02",
+      "death": "1637-09-14",
+      "birthplace": "안트베르펜",
+      "deathplace": "안트베르펜",
+      "birth_coord": "Point(4.399722222 51.221111111)",
+      "death_coord": "Point(4.399722222 51.221111111)",
+      "nationality": [
+        "합스부르크 네덜란드"
+      ],
+      "movements": [
+        "플랑드르 바로크 회화"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "디자이너"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Anthony_van_Dyck_-_Theodoor_Rombouts.JPG/1280px-Anthony_van_Dyck_-_Theodoor_Rombouts.JPG",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Anthony%20van%20Dyck%20-%20Theodoor%20Rombouts.JPG",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Theodoor Rombouts",
+    "fetched": "2026-12-03"
   },
   "a-theodor-philipsen": {
     "wiki_fetched": "2026-12-03"
@@ -65022,11 +67782,37 @@
     "fetched": "2026-12-03"
   },
   "a-thomas-stevens": {
-    "miss": "9999-12-31",
-    "wiki_fetched": "2026-12-03"
+    "miss": "9999-12-31"
   },
   "a-thomas-stothard": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q2427494",
+    "facts": {
+      "birth": "1755-08-17",
+      "death": "1834-04-27",
+      "birthplace": "런던",
+      "deathplace": "런던",
+      "birth_coord": "Point(-0.1275 51.507222222)",
+      "death_coord": "Point(-0.1275 51.507222222)",
+      "nationality": [
+        "그레이트브리튼 아일랜드 연합왕국",
+        "그레이트브리튼 왕국",
+        "영국"
+      ],
+      "occupations": [
+        "예술가",
+        "조각사",
+        "동판화가",
+        "화가",
+        "삽화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Wood%2C_John_-_Thomas_Stothard_-_Google_Art_Project.jpg/1280px-Wood%2C_John_-_Thomas_Stothard_-_Google_Art_Project.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Wood%2C%20John%20-%20Thomas%20Stothard%20-%20Google%20Art%20Project.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Thomas Stothard",
+    "fetched": "2026-12-03"
   },
   "a-thomas-sully": {
     "qid": "Q786545",
@@ -65093,7 +67879,33 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-thomas-waterman-wood": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q7794913",
+    "facts": {
+      "birth": "1823-11-12",
+      "death": "1903-04-14",
+      "birthplace": "몬트필리어",
+      "deathplace": "뉴욕",
+      "birth_coord": "Point(-72.5717415 44.2658586)",
+      "death_coord": "Point(-74.006111111 40.712777777)",
+      "nationality": [
+        "미국"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "조류학자"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Thomas_W._Wood_-_Self-portrait_%281895%29.jpg/1280px-Thomas_W._Wood_-_Self-portrait_%281895%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomas%20W.%20Wood%20-%20Self-portrait%20%281895%29.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Thomas Waterman Wood",
+    "fetched": "2026-12-03"
   },
   "a-thorald-lsse": {
     "wiki_fetched": "2026-12-03"
@@ -65139,7 +67951,8 @@
     "fetched": "2026-12-03"
   },
   "a-tiffany-co": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "miss": "2026-12-03"
   },
   "a-tilly-kettle": {
     "wiki": {
@@ -65542,7 +68355,32 @@
     "fetched": "2026-12-03"
   },
   "a-tosa-mitsuoki": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q3180225",
+    "facts": {
+      "birth": "1617-10-23",
+      "death": "1691-09-25",
+      "birthplace": "사카이시",
+      "deathplace": "교토시",
+      "birth_coord": "Point(135.483 34.573333333)",
+      "death_coord": "Point(135.768111111 35.011611111)",
+      "nationality": [
+        "일본"
+      ],
+      "genres": [
+        "구상 미술"
+      ],
+      "occupations": [
+        "화가",
+        "예술가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Tosa_Mitsuoki_01.jpg/1280px-Tosa_Mitsuoki_01.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Tosa%20Mitsuoki%2001.jpg",
+    "sig": "",
+    "ko_title": "도사 미쓰오키",
+    "en_title": "Tosa Mitsuoki",
+    "fetched": "2026-12-03"
   },
   "a-tosa-mitsuyoshi": {
     "qid": "Q3532590",
@@ -65658,7 +68496,39 @@
     "fetched": "2026-12-01"
   },
   "a-tyko-sallinen": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q947790",
+    "facts": {
+      "birth": "1879-03-14",
+      "death": "1955-09-18",
+      "birthplace": "누르메스",
+      "deathplace": "헬싱키",
+      "birth_coord": "Point(29.133333333 63.544444444)",
+      "death_coord": "Point(24.9375 60.170833333)",
+      "nationality": [
+        "핀란드 대공국",
+        "핀란드"
+      ],
+      "movements": [
+        "표현주의"
+      ],
+      "genres": [
+        "초상회화",
+        "야수파",
+        "풍속화",
+        "풍경화"
+      ],
+      "occupations": [
+        "사진가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Tyko-Sallinen.jpg/1280px-Tyko-Sallinen.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Tyko-Sallinen.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Tyko Sallinen",
+    "fetched": "2026-12-03"
   },
   "a-ugolino-da-siena": {
     "wiki_fetched": "2026-12-03"
@@ -65772,7 +68642,8 @@
     "fetched": "2026-12-03"
   },
   "a-underwood-underwood": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "miss": "2026-12-03"
   },
   "a-undetermined-artist": {
     "wiki_fetched": "2026-12-03"
@@ -66332,7 +69203,39 @@
     "fetched": "2026-12-03"
   },
   "a-vasily-surikov": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q110228",
+    "facts": {
+      "birth": "1848-01-24",
+      "death": "1916-03-19",
+      "birthplace": "크라스노야르스크",
+      "deathplace": "모스크바",
+      "birth_coord": "Point(92.871944444 56.008888888)",
+      "death_coord": "Point(37.6175 55.750555555)",
+      "nationality": [
+        "러시아 제국"
+      ],
+      "movements": [
+        "사실주의"
+      ],
+      "genres": [
+        "역사화",
+        "초상"
+      ],
+      "influenced_by": [
+        "일리야 레핀"
+      ],
+      "occupations": [
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Vasily_Surikov_1909_%28cropped%29.jpg/1280px-Vasily_Surikov_1909_%28cropped%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Vasily%20Surikov%201909%20%28cropped%29.jpg",
+    "sig": "",
+    "ko_title": "바실리 수리코프",
+    "en_title": "Vasily Surikov",
+    "fetched": "2026-12-03"
   },
   "a-vasily-vereshchagin": {
     "qid": "Q127017",
@@ -66462,7 +69365,35 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-viktor-madarasz": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q178279",
+    "facts": {
+      "birth": "1830-12-14",
+      "death": "1917-01-10",
+      "birthplace": "Štítnik",
+      "deathplace": "부다페스트",
+      "birth_coord": "Point(20.365 48.657777777)",
+      "death_coord": "Point(19.040833333 47.498333333)",
+      "nationality": [
+        "헝가리"
+      ],
+      "movements": [
+        "인상주의"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Madar%C3%A1sz_Viktor_%C3%B6narck%C3%A9p.jpg/1280px-Madar%C3%A1sz_Viktor_%C3%B6narck%C3%A9p.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Madar%C3%A1sz%20Viktor%20%C3%B6narck%C3%A9p.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Viktor Madarász",
+    "fetched": "2026-12-03"
   },
   "a-viktor-vasnetsov": {
     "wiki": {
@@ -68880,7 +71811,8 @@
     "fetched": "2026-12-03"
   },
   "a-william-hunt-diederich-american-b-hungary-18841953": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "miss": "2026-12-03"
   },
   "a-william-james-glackens": {
     "wiki_fetched": "2026-12-03"
@@ -69552,7 +72484,61 @@
     "fetched": "2026-12-03"
   },
   "a-william-turner": {
-    "wiki_fetched": "2026-12-03"
+    "wiki_fetched": "2026-12-03",
+    "qid": "Q159758",
+    "facts": {
+      "birth": "1775-04-23",
+      "death": "1851-12-19",
+      "birthplace": "Maiden Lane",
+      "deathplace": "Cheyne Walk",
+      "birth_coord": "Point(-0.1229 51.5107)",
+      "death_coord": "Point(-0.1727 51.4823)",
+      "nationality": [
+        "그레이트브리튼 아일랜드 연합왕국",
+        "그레이트브리튼 왕국"
+      ],
+      "movements": [
+        "낭만주의",
+        "잉글랜드 회화"
+      ],
+      "genres": [
+        "역사화",
+        "해양풍경화",
+        "풍경화"
+      ],
+      "teachers": [
+        "조슈아 레이놀즈"
+      ],
+      "influenced_by": [
+        "클로드 로랭"
+      ],
+      "notable_works": [
+        "눈보라: 항구 입구의 증기선",
+        "폴리페무스를 조롱하는 오디세우스",
+        "돌바단 성 (터너)",
+        "눈보라: 알프스를 넘는 한니발과 그의 군대",
+        "카르타고를 건설하는 디도",
+        "비, 증기, 그리고 속도 – 대서부 철도",
+        "바다의 어부들",
+        "전함 테메레르의 마지막 항해",
+        "노예선 (터너)",
+        "트라팔가르 해전"
+      ],
+      "occupations": [
+        "예술가",
+        "삽화가",
+        "화가",
+        "시각 예술가",
+        "제도사",
+        "판화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Joseph_Mallord_William_Turner_auto-retrato.jpg/1280px-Joseph_Mallord_William_Turner_auto-retrato.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Joseph%20Mallord%20William%20Turner%20auto-retrato.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/William_turner.svg/500px-William_turner.svg.png",
+    "ko_title": "J. M. W. 터너",
+    "en_title": "J. M. W. Turner",
+    "fetched": "2026-12-03"
   },
   "a-william-verstille": {
     "wiki_fetched": "2026-12-03",
