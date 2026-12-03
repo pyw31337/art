@@ -106,16 +106,27 @@ def clean_title(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
 
 
-def collect(cursor: dict, budget: int, known: set, per_museum: int | None = None, only: set | None = None, log=print) -> tuple[list, dict]:
+def collect(cursor: dict, budget: int, known: set, per_museum: int | None = None, only: set | None = None,
+            max_seconds: float | None = None, log=print) -> tuple[list, dict]:
+    """max_seconds 가 있으면 그 시간을 넘기지 않고, 지금까지 모은 작품과 커서(미술관별 누적)를 돌려준다.
+
+    미술관 하나가 끝날 때마다 count/idx 를 저장하므로, 잘려도 다음 실행이 같은 자리에서 이어간다.
+    """
+    import time as _t
+    deadline = (_t.time() + max_seconds) if max_seconds else None
     museums = [m for m in load_cfg() if not only or m["id"] in only]
     if not museums:
         return [], cursor
     start = int(cursor.get("idx", 0)) % len(museums)
     order = museums[start:] + museums[:start]
     out: list[dict] = []
-    last = start
+    # 시간·예산 때문에 첫 미술관에서 바로 멈춰도 다음 실행이 그 미술관부터 시작하게 (idx = last + 1)
+    last = (start - 1) % len(museums)
     for n, m in enumerate(order):
         if len(out) >= budget:
+            break
+        if deadline and _t.time() > deadline:
+            log(f"  [wd] 시간 배분 소진 — {m['id']} 부터 다음 실행에서 이어감")
             break
         last = (start + n) % len(museums)
         # 첫 대량 수집은 cap(기본 400점), 매일 증분은 max(기본 3,000점)까지 유명한 작품부터 조금씩 더 깊게
@@ -136,6 +147,8 @@ def collect(cursor: dict, budget: int, known: set, per_museum: int | None = None
         got = 0
         for i in range(0, len(todo), 120):
             if got >= room:
+                break
+            if deadline and _t.time() > deadline:
                 break
             chunk = todo[i:i + 120]
             try:

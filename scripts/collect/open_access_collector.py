@@ -261,14 +261,14 @@ def _clean(s):
     return re.sub(r"<[^>]+>", "", str(s)).strip() or None
 
 
-def collect_met_v2(cursor: dict, budget: int, known: set):
+def collect_met_v2(cursor: dict, budget: int, known: set, seconds: float | None = None):
     # 예전 커서({dept_idx, offset})는 버리고 단계별 커서로 (이미 받은 작품은 ID 로 걸러진다)
     if "dept_idx" in cursor:
         cursor = {}
     cursor.pop("updated_at", None)
-    # 이번 실행에 남은 시간만 met 에 준다 — 다른 소스(위키데이터·스미소니언·유로피아나)도 돌아야 한다
-    left = max(45.0, RUN_DEADLINE - time.time())
-    return met_src.collect(cursor, budget, known, workers=WORKERS, max_seconds=min(left, 300))
+    # 이번 실행에 배분된 시간만 met 에 준다 — 다른 소스(위키데이터·스미소니언·유로피아나)도 돌아야 한다
+    left = max(45.0, min(seconds if seconds else RUN_DEADLINE - time.time(), 300))
+    return met_src.collect(cursor, budget, known, workers=WORKERS, max_seconds=left)
 
 
 def collect_nga(cursor: dict, budget: int, known: set):
@@ -276,10 +276,12 @@ def collect_nga(cursor: dict, budget: int, known: set):
     return nga_src.collect(cursor, budget, known)
 
 
-def collect_wd(cursor: dict, budget: int, known: set):
+def collect_wd(cursor: dict, budget: int, known: set, seconds: float | None = None):
     cursor.pop("updated_at", None)
     # 하루 예산을 미술관 여러 곳에 고르게 (미술관당 최대 25점씩 돌아가며)
-    return wd_src.collect(cursor, budget, known, per_museum=25)
+    # 시간 배분도 지킨다 — 위키데이터가 느린 날 전체 상한을 다 먹고 뒤 소스가 통째로 건너뛰어지지 않게
+    limit = max(60.0, min(seconds, 300)) if seconds else None
+    return wd_src.collect(cursor, budget, known, per_museum=25, max_seconds=limit)
 
 
 def collect_si(cursor: dict, budget: int, known: set):
@@ -315,6 +317,15 @@ WORKERS = 4
 RUN_DEADLINE = float("inf")   # --max-seconds 로 정한 이번 실행 전체 시간 상한 (main 에서 설정)
 COLLECTORS = {"aic": collect_aic, "cma": collect_cma, "met": collect_met_v2, "nga": collect_nga, "wd": collect_wd,
               "si": collect_si, "eu": collect_eu}
+# 소스별 시간 배분을 받는 수집기 (느린 소스만) — 나머지는 소량이라 배분 없이도 금방 끝난다
+TIMED = {"met", "wd"}
+
+
+def run_source(src: str, cursor: dict, budget: int, known: set, seconds: float):
+    fn = COLLECTORS[src]
+    if src in TIMED:
+        return fn(cursor, budget, known, seconds=seconds)
+    return fn(cursor, budget, known)
 
 
 def main() -> int:
@@ -341,14 +352,19 @@ def main() -> int:
 
     if not args.sources:
         args.sources = "aic,cma,met,nga,wd,si,eu" if node == "ci" else "aic,cma,met"
-    for src in [s.strip() for s in args.sources.split(",") if s.strip()]:
+    todo = [s.strip() for s in args.sources.split(",") if s.strip()]
+    for idx, src in enumerate(todo):
         if time.time() > RUN_DEADLINE:
             report["sources"][src] = {"status": "skipped", "new": 0, "error": "시간 상한(--max-seconds) 도달"}
             print(f"[{node}/{src}] 시간 상한 도달 — 이번 실행에서는 건너뜁니다", file=sys.stderr)
             continue
+        # 남은 시간을 남은 소스에 똑같이 나눈다 — 한 소스(위키데이터 750초)가 상한을 다 먹어
+        # 뒤 소스(met)가 매일 '건너뜀'이 되던 문제를 막는다. 최소 60초는 보장.
+        left = RUN_DEADLINE - time.time()
+        share = max(60.0, left / max(1, len(todo) - idx))
         t0 = time.time()
         try:
-            new, cursor = COLLECTORS[src](state.get(src, {}), args.per_source, known)
+            new, cursor = run_source(src, state.get(src, {}), args.per_source, known, share)
             for r in new:
                 r["collected_by"] = node
             catalog.append_jsonl(works_path, new)  # 소스마다 즉시 기록 → 중간 장애에도 진척 보존
