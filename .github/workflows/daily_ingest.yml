@@ -65,11 +65,12 @@ jobs:
 
       - name: Discover new open-access works
         id: collect
-        # 소스 순서: 빠른 곳 → 느린 곳. met 은 GitHub 러너 IP 에서 403/지연이 잦아 맨 뒤에 둔다
-        # (그래도 나머지 소스와 보고서는 끝까지 남는다). 실행 전체 상한 12분.
+        # 소스 순서: 빠른 곳 → 느린 곳. 위키데이터(wd)가 가장 느려(750초) 맨 뒤에 둔다.
+        # 한 소스가 상한을 다 먹지 않도록 수집기가 남은 시간을 남은 소스에 나눠 준다(met·wd 는 배분 상한 안에서).
+        # 실행 전체 상한 12분.
         continue-on-error: true
         timeout-minutes: 15
-        run: python -u scripts/collect/open_access_collector.py --per-source "${{ github.event.inputs.per_source || '150' }}" --sources aic,cma,nga,si,eu,wd,met --max-seconds 720
+        run: python -u scripts/collect/open_access_collector.py --per-source "${{ github.event.inputs.per_source || '150' }}" --sources aic,cma,nga,si,eu,met,wd --max-seconds 720
 
       - name: Collect scenic photos (Wikimedia Commons / NASA / NPS / topics)
         id: photos
@@ -103,22 +104,42 @@ jobs:
         timeout-minutes: 2
         run: python scripts/media/collect_youtube.py
 
+      - name: Mirror Smithsonian images to R2 (part 1 — ids.si.edu often answers with a bot-rejection page)
+        id: si_mirror_collect
+        if: env.R2_ACCESS_KEY != ''
+        continue-on-error: true
+        timeout-minutes: 7
+        run: python scripts/enrich/mirror_si_images.py --budget 250 --max-seconds 360
+
       - name: Commit and push (collect)
         if: always()
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
-          git add data/
+          # 다음 job 이 이 커밋 위에서 이어간다. [skip ci] — 중간 상태로 사이트를 다시 빌드·배포하지 않는다.
+          git add -A   # 빌드가 남긴 w/·sitemap.xml 까지 — 남은 변경이 있으면 pull·checkout 이 거부한다
           if git diff --staged --quiet; then
             echo "변경 없음"
-          else
-            # 다음 job 이 이 커밋 위에서 이어간다. [skip ci] — 중간 상태로 사이트를 다시 빌드·배포하지 않는다.
-            git commit -q -m "chore(ingest): collect — daily open-access update [skip ci]"
-            for i in 1 2 3 4; do
-              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q && break
-              git rebase --abort 2>/dev/null || true
-              sleep $((i * 5))
-            done
+            exit 0
+          fi
+          git commit -q -m "chore(ingest): collect — daily open-access update [skip ci]"
+          our=$(git rev-parse HEAD)
+          pushed=0
+          for i in 1 2 3 4 5 6; do
+            # 다른 노드·워크플로가 계속 커밋한다 → 서버 최신으로 맞춘 뒤(reset --hard) 이번 커밋만 다시 얹는다
+            if git fetch -q origin "${GITHUB_REF_NAME}"; then
+              git reset -q --hard "origin/${GITHUB_REF_NAME}"
+              if git cherry-pick -X theirs "$our" >/dev/null 2>&1 || { git add -A; git -c core.editor=true cherry-pick --continue >/dev/null 2>&1; }; then
+                if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then pushed=1; break; fi
+              else
+                git cherry-pick --abort 2>/dev/null || true
+              fi
+            fi
+            sleep $((i * 5))
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::커밋을 ${GITHUB_REF_NAME} 에 올리지 못했습니다 (다른 노드·워크플로가 계속 커밋 중)"
+            exit 1
           fi
 
   # ─────────────────────────────────────────────────────────── ② 보강 (약 25분)
@@ -140,7 +161,7 @@ jobs:
         run: pip install --quiet Pillow==11.0.0 hanja==0.15.1
 
       - name: Build site data (1st pass, so enrichers see every new work)
-        timeout-minutes: 2
+        timeout-minutes: 3
         run: python scripts/build_site_data.py
 
       - name: Enrich with Wikidata / Wikipedia
@@ -171,7 +192,7 @@ jobs:
         id: emuseum
         continue-on-error: true
         timeout-minutes: 5
-        run: python scripts/enrich/emuseum_holdings.py --max-calls 200   # 하루 1,000회 중 소장품 수집(700)과 나눠 쓴다
+        run: python scripts/enrich/emuseum_holdings.py --max-calls 150   # 하루 1,000회 중 소장품 수집(700)과 나눠 쓰고, 5분 안에 끝나는 양
 
       - name: Korean title dictionary (Wikidata, monthly refresh per artist)
         id: ko_titles
@@ -201,16 +222,30 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
-          git add data/
+          # 다음 job(빌드·배포)이 이 커밋 위에서 이어간다. [skip ci]
+          git add -A   # 빌드가 남긴 w/·sitemap.xml 까지 — 남은 변경이 있으면 pull·checkout 이 거부한다
           if git diff --staged --quiet; then
             echo "변경 없음"
-          else
-            git commit -q -m "chore(ingest): enrich — daily open-access update [skip ci]"
-            for i in 1 2 3 4; do
-              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q && break
-              git rebase --abort 2>/dev/null || true
-              sleep $((i * 5))
-            done
+            exit 0
+          fi
+          git commit -q -m "chore(ingest): enrich — daily open-access update [skip ci]"
+          our=$(git rev-parse HEAD)
+          pushed=0
+          for i in 1 2 3 4 5 6; do
+            # 다른 노드·워크플로가 계속 커밋한다 → 서버 최신으로 맞춘 뒤(reset --hard) 이번 커밋만 다시 얹는다
+            if git fetch -q origin "${GITHUB_REF_NAME}"; then
+              git reset -q --hard "origin/${GITHUB_REF_NAME}"
+              if git cherry-pick -X theirs "$our" >/dev/null 2>&1 || { git add -A; git -c core.editor=true cherry-pick --continue >/dev/null 2>&1; }; then
+                if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then pushed=1; break; fi
+              else
+                git cherry-pick --abort 2>/dev/null || true
+              fi
+            fi
+            sleep $((i * 5))
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::커밋을 ${GITHUB_REF_NAME} 에 올리지 못했습니다 (다른 노드·워크플로가 계속 커밋 중)"
+            exit 1
           fi
 
   # ─────────────────────────────────────────────────────────── ③ 빌드·배포·음성 (약 30분)
@@ -231,7 +266,7 @@ jobs:
       - name: Install dependencies
         run: pip install --quiet Pillow==11.0.0 boto3==1.35.99 edge-tts==7.0.2 hanja==0.15.1
 
-      - name: Mirror Smithsonian images to R2 (ids.si.edu sometimes answers with a bot-rejection page)
+      - name: Mirror Smithsonian images to R2 (part 2 — ids.si.edu sometimes answers with a bot-rejection page)
         id: si_mirror
         if: env.R2_ACCESS_KEY != ''
         continue-on-error: true
@@ -250,11 +285,11 @@ jobs:
       - name: Extract real palettes (incremental)
         id: palettes
         continue-on-error: true
-        timeout-minutes: 2
+        timeout-minutes: 3
         run: python scripts/enrich/extract_palettes.py --budget 400
 
       - name: Build site data (2nd pass, with enrichment)
-        timeout-minutes: 2
+        timeout-minutes: 4
         run: python scripts/build_site_data.py
 
       - name: Cache artist thumbnails to R2 (240px WebP)
@@ -266,7 +301,7 @@ jobs:
           python scripts/media/cache_avatars.py --limit 400   # 7분 안에 끝나는 양 (600은 단계 시간 초과)
 
       - name: Build site data (3rd pass, final)
-        timeout-minutes: 2
+        timeout-minutes: 4
         run: python scripts/build_site_data.py
 
       - name: Check R2 connection & measure usage (needs R2 secrets)
@@ -319,15 +354,28 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
-          git add data/ w/ sitemap.xml README.md
+          # 푸시까지 확인한다 — push 가 밀리면 단계는 성공으로 보이지만 빌드 결과가 사라진다.
+          git add -A   # 빌드가 남긴 w/·sitemap.xml 까지 — 남은 변경이 있으면 pull·checkout 이 거부한다
           if git diff --staged --quiet; then
             echo "변경 없음"
-          else
-            git commit -q -m "chore(ingest): daily open-access update"
-            for i in 1 2 3 4; do
-              # 생성 파일(data/v2, 통계)은 같은 시각에 다른 실행이 먼저 커밋할 수 있다 → 이번 실행 결과로 덮어쓴다
-              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q && break
-              git rebase --abort 2>/dev/null || true
-              sleep $((i * 5))
-            done
+            exit 0
+          fi
+          git commit -q -m "chore(ingest): daily open-access update"
+          our=$(git rev-parse HEAD)
+          pushed=0
+          for i in 1 2 3 4 5 6; do
+            # 다른 노드·워크플로가 계속 커밋한다 → 서버 최신으로 맞춘 뒤(reset --hard) 이번 커밋만 다시 얹는다
+            if git fetch -q origin "${GITHUB_REF_NAME}"; then
+              git reset -q --hard "origin/${GITHUB_REF_NAME}"
+              if git cherry-pick -X theirs "$our" >/dev/null 2>&1 || { git add -A; git -c core.editor=true cherry-pick --continue >/dev/null 2>&1; }; then
+                if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then pushed=1; break; fi
+              else
+                git cherry-pick --abort 2>/dev/null || true
+              fi
+            fi
+            sleep $((i * 5))
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::커밋을 ${GITHUB_REF_NAME} 에 올리지 못했습니다 (다른 노드·워크플로가 계속 커밋 중)"
+            exit 1
           fi
