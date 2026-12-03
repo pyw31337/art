@@ -180,13 +180,13 @@ jobs:
         id: emuseum
         continue-on-error: true
         timeout-minutes: 5
-        run: python scripts/enrich/emuseum_holdings.py --max-calls 200   # 하루 1,000회 중 소장품 수집(700)과 나눠 쓴다
+        run: python scripts/enrich/emuseum_holdings.py --max-calls 150   # 하루 1,000회 중 소장품 수집(700)과 나눠 쓰고, 5분 안에 끝나는 양
 
       - name: Korean title dictionary (Wikidata, monthly refresh per artist)
         id: ko_titles
         continue-on-error: true
         timeout-minutes: 5
-        run: python scripts/enrich/ko_title_dict.py --artists 300
+        run: python scripts/enrich/ko_title_dict.py --artists 200   # 5분 안에 끝나는 양
 
       - name: Commit and push (enrich)
         if: always()
