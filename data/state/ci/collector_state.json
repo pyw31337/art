@@ -1,11 +1,11 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-03T10:07:50+00:00"
+    "updated_at": "2026-12-03T20:57:46+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-03T10:09:11+00:00"
+    "updated_at": "2026-12-03T20:59:11+00:00"
   },
   "met": {
     "paintings": {
@@ -24,9 +24,9 @@
       "done": true
     },
     "topics": {
-      "word": 140
+      "word": 173
     },
-    "updated_at": "2026-12-03T10:14:17+00:00"
+    "updated_at": "2026-12-03T21:04:21+00:00"
   },
   "wd": {
     "count": {
@@ -77,25 +77,25 @@
       "wallraf": 360,
       "glyptotek": 83,
       "nationalmuseum_se": 418,
-      "hermitage": 425,
+      "hermitage": 450,
       "smk": 406,
       "russian_museum": 404,
       "tretyakov": 401,
       "pushkin": 277,
-      "budapest": 419,
-      "fng": 421,
+      "budapest": 435,
+      "fng": 424,
       "hungarian_ng": 397,
       "warsaw": 401,
       "freer": 135,
-      "mfa_boston": 425,
-      "philadelphia": 425,
+      "mfa_boston": 450,
+      "philadelphia": 450,
       "moma": 188,
-      "saam": 423,
-      "ycba": 425,
+      "saam": 448,
+      "ycba": 450,
       "brooklyn": 273,
       "dia": 425,
       "clark": 425,
-      "walters": 425,
+      "walters": 431,
       "toledo": 188,
       "nelson_atkins": 127,
       "indianapolis": 425,
@@ -113,8 +113,8 @@
       "npm_taipei": 300,
       "palace_museum": 46
     },
-    "idx": 46,
-    "updated_at": "2026-12-03T10:15:54+00:00"
+    "idx": 65,
+    "updated_at": "2026-12-03T21:05:44+00:00"
   },
   "nga": {
     "per_class": {
@@ -124,7 +124,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-09T06:04:45.504254+00:00",
-    "updated_at": "2026-12-03T10:09:11+00:00"
+    "updated_at": "2026-12-03T20:59:11+00:00"
   },
   "eu": {
     "what:painting": {
@@ -199,7 +199,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 35,
+    "rr": 37,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -268,14 +268,22 @@
       "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfNWYxNWJlNGMxYzNjNDUyYzkwMWYyZjY3ZjkyY2MyOGI=",
       "done": false
     },
-    "updated_at": "2026-12-03T10:09:17+00:00"
+    "topic:tulip": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMzBlNWEyN2NlMzRkNGU4NTk4MDBmNzU2NjhiMjVlYjA=",
+      "done": false
+    },
+    "topic:sunflower": {
+      "cursor": "AoREQn+Cw5DulQM2LzEzMTAvQk9UQU5ZWExYMjMxNzIzMw==",
+      "done": false
+    },
+    "updated_at": "2026-12-03T20:59:17+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 900
+      "start": 1000
     },
     "unit:NPG": {
-      "start": 900
+      "start": 1000
     },
     "unit:FSG": {
       "start": 100,
@@ -304,6 +312,6 @@
       "start": 100
     },
     "calls_last": 2,
-    "updated_at": "2026-12-03T10:09:13+00:00"
+    "updated_at": "2026-12-03T20:59:13+00:00"
   }
 }
