@@ -1,1 +1,137 @@
-{"headline":"마원의 삶과 예술","summary":"마원(馬遠, 1160년~1225년)은 중국 남송(南宋)의 화가이다. 자(字)는 요부(遙父), 호는 흠산(欽山)이며, 하중(河中, 지금의 산시성 옌후구) 출신인데 전당(錢塘, 지금의 저장성 항저우)으로 이주해 살았다.\n가학(家學)은 하중의 불화사(弗畵師)에서 시작되었다고 하는데 5세(世) 7명의 화가를 배출시킨 일족 가운데서 가장 걸출하며 하규(夏珪)와 더불어 남송 원체화를 대표하는 화가이다. 광종(光宗) 영종조(寧宗朝)의 궁정 화가였다.\n그에 이르러 북송 산수화의 웅대한 경관은 소실되고, 주산(主山)은 비스듬히 잘리어, 화면의 한구석에 밀어 붙이고 잔산잉수(殘山剩水), 변각(邊角)의 경(景), 마일각(馬一角) 등으로 불리는 일편(一片)의 자연으로 변모되었다. 여백(余白)에 시정(詩情)과 의미가 담겨진 휘종의 지도이념이 쇠약해진 형식이라 할 수 있다.","summary_short":"마원은 중국 남송의 화가이다. 자는 요부, 호는 흠산이며, 하중 출신인데 전당으로 이주해 살았다.","facts":[{"k":"생몰","v":"1160 ~ 1225 (향년 65세)"},{"k":"출생지","v":"항저우시"},{"k":"국적","v":"송나라"},{"k":"직업","v":"예술가, 화가"},{"k":"장르","v":"풍경화"},{"k":"영향을 받은 인물","v":"이당"}],"timeline":[{"year":"1160","title":"출생 · 항저우시","desc":"","age":"0세"},{"year":"1225","title":"사망","desc":"","age":"65세"}],"chapters":[],"places":[{"id":"npm_taipei","name":"타이베이 국립고궁박물원","city":"대만 타이베이","count":5,"maps_url":"https://www.google.com/maps/search/?api=1&query=National%20Palace%20Museum"},{"id":"cma","name":"클리블랜드 미술관","city":"미국 오하이오주 클리블랜드","count":4,"maps_url":"https://www.google.com/maps/search/?api=1&query=Cleveland%20Museum%20of%20Art%2011150%20East%20Blvd%2C%20Cleveland%2C%20OH%2044106%2C%20USA"},{"id":"met","name":"메트로폴리탄 미술관","city":"미국 뉴욕","count":3,"maps_url":"https://www.google.com/maps/search/?api=1&query=The%20Metropolitan%20Museum%20of%20Art%201000%20Fifth%20Avenue%2C%20New%20York%2C%20NY%2010028%2C%20USA"},{"id":"palace_museum","name":"베이징 고궁박물원","city":"중국 베이징","count":2,"maps_url":"https://www.google.com/maps/search/?api=1&query=The%20Palace%20Museum"},{"id":"tokyo_nm","name":"도쿄 국립박물관","city":"일본 도쿄","count":1,"maps_url":"https://www.google.com/maps/search/?api=1&query=Tokyo%20National%20Museum"}],"archive_media":[{"url":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/e76a9f3eff88acdb81ee6841faf8c3a177baf05422b40efc66f4ea9770cadea1.webp","title":"Drinking in the Moonlight","desc":"late 1100s–early 1200s · 클리블랜드 미술관","href":"w/cma_160128.html"},{"url":"https://openaccess-cdn.clevelandart.org/1967.145/1967.145_web.jpg","title":"Bamboo and Ducks by a Rushing Stream","desc":"1127–1279 · 클리블랜드 미술관","href":"w/cma_143166.html"},{"url":"https://openaccess-cdn.clevelandart.org/1997.88/1997.88_web.jpg","title":"Watching the Deer by a Pine Shaded…","desc":"1127–1279 · 클리블랜드 미술관","href":"w/cma_160127.html"},{"url":"https://openaccess-cdn.clevelandart.org/1971.26/1971.26_web.jpg","title":"The Football Players","desc":"c. late 1100s–1st quarter 1200s · 클리블랜드 미술관","href":"w/cma_146067.html"}],"links":[{"t":"위키백과","u":"https://ko.wikipedia.org/wiki/%EB%A7%88%EC%9B%90_(%EB%82%A8%EC%86%A1)"},{"t":"위키데이터","u":"https://www.wikidata.org/wiki/Q433603"},{"t":"네이버 지식백과","u":"https://terms.naver.com/search.naver?query=%EB%A7%88%EC%9B%90"},{"t":"Google Arts & Culture","u":"https://artsandculture.google.com/search?q=Ma%20Yuan"},{"t":"유튜브 해설 찾기","u":"https://www.youtube.com/results?search_query=%EB%A7%88%EC%9B%90+%EC%9E%91%ED%92%88+%ED%95%B4%EC%84%A4"}],"lang":"ko","source":{"institution":"위키백과 (CC BY-SA 4.0) · 위키데이터 (CC0)","wiki_url":"https://ko.wikipedia.org/wiki/%EB%A7%88%EC%9B%90_(%EB%82%A8%EC%86%A1)"}}
+{
+  "headline": "마원의 삶과 예술",
+  "summary": "마원(馬遠, 1160년~1225년)은 중국 남송(南宋)의 화가이다. 자(字)는 요부(遙父), 호는 흠산(欽山)이며, 하중(河中, 지금의 산시성 옌후구) 출신인데 전당(錢塘, 지금의 저장성 항저우)으로 이주해 살았다.\n가학(家學)은 하중의 불화사(弗畵師)에서 시작되었다고 하는데 5세(世) 7명의 화가를 배출시킨 일족 가운데서 가장 걸출하며 하규(夏珪)와 더불어 남송 원체화를 대표하는 화가이다. 광종(光宗) 영종조(寧宗朝)의 궁정 화가였다.\n그에 이르러 북송 산수화의 웅대한 경관은 소실되고, 주산(主山)은 비스듬히 잘리어, 화면의 한구석에 밀어 붙이고 잔산잉수(殘山剩水), 변각(邊角)의 경(景), 마일각(馬一角) 등으로 불리는 일편(一片)의 자연으로 변모되었다. 여백(余白)에 시정(詩情)과 의미가 담겨진 휘종의 지도이념이 쇠약해진 형식이라 할 수 있다.",
+  "summary_short": "마원은 중국 남송의 화가이다. 자는 요부, 호는 흠산이며, 하중 출신인데 전당으로 이주해 살았다.",
+  "facts": [
+    {
+      "k": "생몰",
+      "v": "1160 ~ 1225 (향년 65세)"
+    },
+    {
+      "k": "출생지",
+      "v": "항저우시",
+      "maps": "https://www.google.com/maps/search/?api=1&query=%ED%95%AD%EC%A0%80%EC%9A%B0%EC%8B%9C"
+    },
+    {
+      "k": "국적",
+      "v": "송나라"
+    },
+    {
+      "k": "직업",
+      "v": "예술가, 화가"
+    },
+    {
+      "k": "장르",
+      "v": "풍경화"
+    },
+    {
+      "k": "영향을 받은 인물",
+      "v": "이당"
+    }
+  ],
+  "timeline": [
+    {
+      "year": "1160",
+      "title": "출생 · 항저우시",
+      "desc": "",
+      "age": "0세"
+    },
+    {
+      "year": "1225",
+      "title": "사망",
+      "desc": "",
+      "age": "65세"
+    }
+  ],
+  "chapters": [],
+  "places": [
+    {
+      "id": "npm_taipei",
+      "name": "타이베이 국립고궁박물원",
+      "city": "대만 타이베이",
+      "count": 5,
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=National%20Palace%20Museum"
+    },
+    {
+      "id": "cma",
+      "name": "클리블랜드 미술관",
+      "city": "미국 오하이오주 클리블랜드",
+      "count": 4,
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Cleveland%20Museum%20of%20Art%2011150%20East%20Blvd%2C%20Cleveland%2C%20OH%2044106%2C%20USA"
+    },
+    {
+      "id": "met",
+      "name": "메트로폴리탄 미술관",
+      "city": "미국 뉴욕",
+      "count": 3,
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Metropolitan%20Museum%20of%20Art%201000%20Fifth%20Avenue%2C%20New%20York%2C%20NY%2010028%2C%20USA"
+    },
+    {
+      "id": "palace_museum",
+      "name": "베이징 고궁박물원",
+      "city": "중국 베이징",
+      "count": 2,
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Palace%20Museum"
+    },
+    {
+      "id": "tokyo_nm",
+      "name": "도쿄 국립박물관",
+      "city": "일본 도쿄",
+      "count": 1,
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Tokyo%20National%20Museum"
+    }
+  ],
+  "archive_media": [
+    {
+      "url": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/e76a9f3eff88acdb81ee6841faf8c3a177baf05422b40efc66f4ea9770cadea1.webp",
+      "title": "Drinking in the Moonlight",
+      "desc": "late 1100s–early 1200s · 클리블랜드 미술관",
+      "href": "w/cma_160128.html"
+    },
+    {
+      "url": "https://openaccess-cdn.clevelandart.org/1967.145/1967.145_web.jpg",
+      "title": "Bamboo and Ducks by a Rushing Stream",
+      "desc": "1127–1279 · 클리블랜드 미술관",
+      "href": "w/cma_143166.html"
+    },
+    {
+      "url": "https://openaccess-cdn.clevelandart.org/1997.88/1997.88_web.jpg",
+      "title": "Watching the Deer by a Pine Shaded…",
+      "desc": "1127–1279 · 클리블랜드 미술관",
+      "href": "w/cma_160127.html"
+    },
+    {
+      "url": "https://openaccess-cdn.clevelandart.org/1971.26/1971.26_web.jpg",
+      "title": "The Football Players",
+      "desc": "c. late 1100s–1st quarter 1200s · 클리블랜드 미술관",
+      "href": "w/cma_146067.html"
+    }
+  ],
+  "links": [
+    {
+      "t": "위키백과",
+      "u": "https://ko.wikipedia.org/wiki/%EB%A7%88%EC%9B%90_(%EB%82%A8%EC%86%A1)"
+    },
+    {
+      "t": "위키데이터",
+      "u": "https://www.wikidata.org/wiki/Q433603"
+    },
+    {
+      "t": "네이버 지식백과",
+      "u": "https://terms.naver.com/search.naver?query=%EB%A7%88%EC%9B%90"
+    },
+    {
+      "t": "Google Arts & Culture",
+      "u": "https://artsandculture.google.com/search?q=Ma%20Yuan"
+    },
+    {
+      "t": "유튜브 해설 찾기",
+      "u": "https://www.youtube.com/results?search_query=%EB%A7%88%EC%9B%90+%EC%9E%91%ED%92%88+%ED%95%B4%EC%84%A4"
+    }
+  ],
+  "lang": "ko",
+  "source": {
+    "institution": "위키백과 (CC BY-SA 4.0) · 위키데이터 (CC0)",
+    "wiki_url": "https://ko.wikipedia.org/wiki/%EB%A7%88%EC%9B%90_(%EB%82%A8%EC%86%A1)"
+  }
+}

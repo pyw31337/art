@@ -1,1 +1,156 @@
-{"headline":"조지 롬니의 삶과 예술","summary":"조지 롬니(영어: George Romney, 1734년 12월 26일 ~ 1802년 11월 15일)는 잉글랜드의 화가이다.","summary_short":"조지 롬니는 잉글랜드의 화가이다.","facts":[{"k":"생몰","v":"1734 ~ 1802 (향년 68세)"},{"k":"출생지","v":"돌턴 타운 위드 뉴턴"},{"k":"사망지","v":"켄들"},{"k":"국적","v":"영국"},{"k":"직업","v":"예술가, 화가, 미술품 수집가, 초상화가"},{"k":"사조","v":"로코코"},{"k":"장르","v":"신화화, 역사화, 초상"}],"timeline":[{"year":"1734","title":"출생 · 돌턴 타운 위드 뉴턴","desc":"","age":"0세"},{"year":"1802","title":"사망 · 켄들","desc":"","age":"68세"}],"chapters":[],"places":[{"id":"philadelphia","name":"필라델피아 미술관","city":"미국 필라델피아","count":13,"maps_url":"https://www.google.com/maps/search/?api=1&query=Philadelphia%20Museum%20of%20Art"},{"id":"nga","name":"nga","city":"","count":8,"maps_url":""},{"id":"met","name":"메트로폴리탄 미술관","city":"미국 뉴욕","count":7,"maps_url":"https://www.google.com/maps/search/?api=1&query=The%20Metropolitan%20Museum%20of%20Art%201000%20Fifth%20Avenue%2C%20New%20York%2C%20NY%2010028%2C%20USA"},{"id":"mfa_boston","name":"보스턴 미술관","city":"미국 보스턴","count":5,"maps_url":"https://www.google.com/maps/search/?api=1&query=Museum%20of%20Fine%20Arts%20Boston"},{"id":"tate","name":"런던 테이트","city":"영국 런던","count":2,"maps_url":"https://www.google.com/maps/search/?api=1&query=Tate"},{"id":"courtauld","name":"런던 코톨드 갤러리","city":"영국 런던","count":2,"maps_url":"https://www.google.com/maps/search/?api=1&query=Courtauld%20Gallery"}],"archive_media":[{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/George_Romney_-_Portrait_de_l%27artiste.jpg/500px-George_Romney_-_Portrait_de_l%27artiste.jpg","title":"조지 롬니 초상","desc":"위키미디어 공용 (위키데이터 P18)"},{"url":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/93eeb9d639d8d4b41f7525e6bd6eb41eb1edf4bd38eb3e15eed99a274ee27c07.webp","title":"초상","desc":"메트로폴리탄 미술관 (The Met)","href":"w/met_437499.html"},{"url":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/2b46fbc4b9904caaba3c37754d6083962c5e0ef05eff462c36453e6846c76991.webp","title":"초상","desc":"1781 · 메트로폴리탄 미술관 (The Met)","href":"w/met_437498.html"},{"url":"https://images.metmuseum.org/CRDImages/ep/web-large/DP162144.jpg","title":"자화상","desc":"1795 · 메트로폴리탄 미술관 (The Met)","href":"w/met_437504.html"},{"url":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/89f7e86f286d383f834cdf6855d81a697b571b2ba49d361d5e3c105878f3b38a.webp","title":"Lady Elizabeth Stanley , Countess…","desc":"1776–78 · 메트로폴리탄 미술관 (The Met)","href":"w/met_437500.html"}],"links":[{"t":"위키백과","u":"https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%A7%80_%EB%A1%AC%EB%8B%88_(%ED%99%94%EA%B0%80)"},{"t":"위키데이터","u":"https://www.wikidata.org/wiki/Q371280"},{"t":"네이버 지식백과","u":"https://terms.naver.com/search.naver?query=%EC%A1%B0%EC%A7%80%20%EB%A1%AC%EB%8B%88"},{"t":"Google Arts & Culture","u":"https://artsandculture.google.com/search?q=George%20Romney"},{"t":"유튜브 해설 찾기","u":"https://www.youtube.com/results?search_query=%EC%A1%B0%EC%A7%80%20%EB%A1%AC%EB%8B%88+%EC%9E%91%ED%92%88+%ED%95%B4%EC%84%A4"}],"lang":"ko","source":{"institution":"위키백과 (CC BY-SA 4.0) · 위키데이터 (CC0)","wiki_url":"https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%A7%80_%EB%A1%AC%EB%8B%88_(%ED%99%94%EA%B0%80)"},"portrait":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/George_Romney_-_Portrait_de_l%27artiste.jpg/1280px-George_Romney_-_Portrait_de_l%27artiste.jpg","portrait_orig":"https://commons.wikimedia.org/wiki/Special:FilePath/George%20Romney%20-%20Portrait%20de%20l%27artiste.jpg"}
+{
+  "headline": "조지 롬니의 삶과 예술",
+  "summary": "조지 롬니(영어: George Romney, 1734년 12월 26일 ~ 1802년 11월 15일)는 잉글랜드의 화가이다.",
+  "summary_short": "조지 롬니는 잉글랜드의 화가이다.",
+  "facts": [
+    {
+      "k": "생몰",
+      "v": "1734 ~ 1802 (향년 68세)"
+    },
+    {
+      "k": "출생지",
+      "v": "돌턴 타운 위드 뉴턴",
+      "maps": "https://www.google.com/maps/search/?api=1&query=%EB%8F%8C%ED%84%B4%20%ED%83%80%EC%9A%B4%20%EC%9C%84%EB%93%9C%20%EB%89%B4%ED%84%B4"
+    },
+    {
+      "k": "사망지",
+      "v": "켄들",
+      "maps": "https://www.google.com/maps/search/?api=1&query=%EC%BC%84%EB%93%A4"
+    },
+    {
+      "k": "국적",
+      "v": "영국"
+    },
+    {
+      "k": "직업",
+      "v": "예술가, 화가, 미술품 수집가, 초상화가"
+    },
+    {
+      "k": "사조",
+      "v": "로코코"
+    },
+    {
+      "k": "장르",
+      "v": "신화화, 역사화, 초상"
+    }
+  ],
+  "timeline": [
+    {
+      "year": "1734",
+      "title": "출생 · 돌턴 타운 위드 뉴턴",
+      "desc": "",
+      "age": "0세"
+    },
+    {
+      "year": "1802",
+      "title": "사망 · 켄들",
+      "desc": "",
+      "age": "68세"
+    }
+  ],
+  "chapters": [],
+  "places": [
+    {
+      "id": "philadelphia",
+      "name": "필라델피아 미술관",
+      "city": "미국 필라델피아",
+      "count": 13,
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Philadelphia%20Museum%20of%20Art"
+    },
+    {
+      "id": "nga",
+      "name": "nga",
+      "city": "",
+      "count": 8,
+      "maps_url": ""
+    },
+    {
+      "id": "met",
+      "name": "메트로폴리탄 미술관",
+      "city": "미국 뉴욕",
+      "count": 7,
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Metropolitan%20Museum%20of%20Art%201000%20Fifth%20Avenue%2C%20New%20York%2C%20NY%2010028%2C%20USA"
+    },
+    {
+      "id": "mfa_boston",
+      "name": "보스턴 미술관",
+      "city": "미국 보스턴",
+      "count": 5,
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Museum%20of%20Fine%20Arts%20Boston"
+    },
+    {
+      "id": "tate",
+      "name": "런던 테이트",
+      "city": "영국 런던",
+      "count": 2,
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Tate"
+    },
+    {
+      "id": "courtauld",
+      "name": "런던 코톨드 갤러리",
+      "city": "영국 런던",
+      "count": 2,
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Courtauld%20Gallery"
+    }
+  ],
+  "archive_media": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/George_Romney_-_Portrait_de_l%27artiste.jpg/500px-George_Romney_-_Portrait_de_l%27artiste.jpg",
+      "title": "조지 롬니 초상",
+      "desc": "위키미디어 공용 (위키데이터 P18)"
+    },
+    {
+      "url": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/93eeb9d639d8d4b41f7525e6bd6eb41eb1edf4bd38eb3e15eed99a274ee27c07.webp",
+      "title": "초상",
+      "desc": "메트로폴리탄 미술관 (The Met)",
+      "href": "w/met_437499.html"
+    },
+    {
+      "url": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/2b46fbc4b9904caaba3c37754d6083962c5e0ef05eff462c36453e6846c76991.webp",
+      "title": "초상",
+      "desc": "1781 · 메트로폴리탄 미술관 (The Met)",
+      "href": "w/met_437498.html"
+    },
+    {
+      "url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP162144.jpg",
+      "title": "자화상",
+      "desc": "1795 · 메트로폴리탄 미술관 (The Met)",
+      "href": "w/met_437504.html"
+    },
+    {
+      "url": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/89f7e86f286d383f834cdf6855d81a697b571b2ba49d361d5e3c105878f3b38a.webp",
+      "title": "Lady Elizabeth Stanley , Countess…",
+      "desc": "1776–78 · 메트로폴리탄 미술관 (The Met)",
+      "href": "w/met_437500.html"
+    }
+  ],
+  "links": [
+    {
+      "t": "위키백과",
+      "u": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%A7%80_%EB%A1%AC%EB%8B%88_(%ED%99%94%EA%B0%80)"
+    },
+    {
+      "t": "위키데이터",
+      "u": "https://www.wikidata.org/wiki/Q371280"
+    },
+    {
+      "t": "네이버 지식백과",
+      "u": "https://terms.naver.com/search.naver?query=%EC%A1%B0%EC%A7%80%20%EB%A1%AC%EB%8B%88"
+    },
+    {
+      "t": "Google Arts & Culture",
+      "u": "https://artsandculture.google.com/search?q=George%20Romney"
+    },
+    {
+      "t": "유튜브 해설 찾기",
+      "u": "https://www.youtube.com/results?search_query=%EC%A1%B0%EC%A7%80%20%EB%A1%AC%EB%8B%88+%EC%9E%91%ED%92%88+%ED%95%B4%EC%84%A4"
+    }
+  ],
+  "lang": "ko",
+  "source": {
+    "institution": "위키백과 (CC BY-SA 4.0) · 위키데이터 (CC0)",
+    "wiki_url": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%A7%80_%EB%A1%AC%EB%8B%88_(%ED%99%94%EA%B0%80)"
+  },
+  "portrait": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/George_Romney_-_Portrait_de_l%27artiste.jpg/1280px-George_Romney_-_Portrait_de_l%27artiste.jpg",
+  "portrait_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/George%20Romney%20-%20Portrait%20de%20l%27artiste.jpg"
+}
