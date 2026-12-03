@@ -179,6 +179,12 @@ jobs:
         timeout-minutes: 15
         run: python scripts/enrich/ko_title_dict.py --artists 500 --refresh-days 30
 
+      - name: Artist profiles with places (birth/death + coordinates)
+        id: artist_profiles
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python scripts/enrich/artist_profiles.py --facts 300 --refresh-days 60
+
       - name: Commit and push (enrich)
         if: always()
         run: |
