@@ -1,1 +1,98 @@
-{"headline":"Chen Ruyan의 삶과 예술","summary":"","summary_short":"","facts":[{"k":"생몰","v":"1350 ~ 1371 (향년 21세)"},{"k":"출생지","v":"쑤저우시"},{"k":"국적","v":"명나라"},{"k":"직업","v":"화가"}],"timeline":[{"year":"1350","title":"출생 · 쑤저우시","desc":"","age":"0세"},{"year":"1371","title":"사망","desc":"","age":"21세"}],"chapters":[],"places":[{"id":"cma","name":"클리블랜드 미술관","city":"미국 오하이오주 클리블랜드","count":2,"maps_url":"https://www.google.com/maps/search/?api=1&query=Cleveland%20Museum%20of%20Art%2011150%20East%20Blvd%2C%20Cleveland%2C%20OH%2044106%2C%20USA"},{"id":"aic","name":"시카고 미술관","city":"미국 시카고","count":1,"maps_url":"https://www.google.com/maps/search/?api=1&query=Art%20Institute%20of%20Chicago%20111%20S%20Michigan%20Ave%2C%20Chicago%2C%20IL%2060603%2C%20USA"}],"archive_media":[{"url":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/384e7a20d78b0afa55d51798163255c85a03700d439c95116453729924062d21.webp","title":"Mountains of the Immortals","desc":"1300–1370 · 클리블랜드 미술관","href":"w/cma_160137.html"},{"url":"https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/5f11ca9f850e2fc6b5b251127361c8a1d6b92388f8c4bae927b9eefc787b0ce9.webp","title":"The Woodcutter of Luofu","desc":"1366 · 클리블랜드 미술관","href":"w/cma_140155.html"},{"url":"https://www.artic.edu/iiif/2/2fbf1cec-e2c4-9b1f-6949-088b00a07698/full/400,/0/default.jpg","title":"산","desc":"late Ming/early Qing dynasty, 17th century · 시카고 미술관","href":"w/aic_13447.html"}],"links":[{"t":"위키데이터","u":"https://www.wikidata.org/wiki/Q2962599"},{"t":"네이버 지식백과","u":"https://terms.naver.com/search.naver?query=Chen%20Ruyan"},{"t":"Google Arts & Culture","u":"https://artsandculture.google.com/search?q=Chen%20Ruyan"},{"t":"유튜브 해설 찾기","u":"https://www.youtube.com/results?search_query=Chen%20Ruyan+%EC%9E%91%ED%92%88+%ED%95%B4%EC%84%A4"}],"lang":"ko","source":{"institution":"위키데이터 (CC0)","wiki_url":""}}
+{
+  "headline": "Chen Ruyan의 삶과 예술",
+  "summary": "",
+  "summary_short": "",
+  "facts": [
+    {
+      "k": "생몰",
+      "v": "1350 ~ 1371 (향년 21세)"
+    },
+    {
+      "k": "출생지",
+      "v": "쑤저우시",
+      "maps": "https://www.google.com/maps/search/?api=1&query=%EC%91%A4%EC%A0%80%EC%9A%B0%EC%8B%9C"
+    },
+    {
+      "k": "국적",
+      "v": "명나라"
+    },
+    {
+      "k": "직업",
+      "v": "화가"
+    }
+  ],
+  "timeline": [
+    {
+      "year": "1350",
+      "title": "출생 · 쑤저우시",
+      "desc": "",
+      "age": "0세"
+    },
+    {
+      "year": "1371",
+      "title": "사망",
+      "desc": "",
+      "age": "21세"
+    }
+  ],
+  "chapters": [],
+  "places": [
+    {
+      "id": "cma",
+      "name": "클리블랜드 미술관",
+      "city": "미국 오하이오주 클리블랜드",
+      "count": 2,
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Cleveland%20Museum%20of%20Art%2011150%20East%20Blvd%2C%20Cleveland%2C%20OH%2044106%2C%20USA"
+    },
+    {
+      "id": "aic",
+      "name": "시카고 미술관",
+      "city": "미국 시카고",
+      "count": 1,
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Art%20Institute%20of%20Chicago%20111%20S%20Michigan%20Ave%2C%20Chicago%2C%20IL%2060603%2C%20USA"
+    }
+  ],
+  "archive_media": [
+    {
+      "url": "https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/att/v1/blobs/384e7a20d78b0afa55d51798163255c85a03700d439c95116453729924062d21.webp",
+      "title": "Mountains of the Immortals",
+      "desc": "1300–1370 · 클리블랜드 미술관",
+      "href": "w/cma_160137.html"
+    },
+    {
+      "url": "https://openaccess-cdn.clevelandart.org/1964.156/1964.156_web.jpg",
+      "title": "The Woodcutter of Luofu",
+      "desc": "1366 · 클리블랜드 미술관",
+      "href": "w/cma_140155.html"
+    },
+    {
+      "url": "https://www.artic.edu/iiif/2/2fbf1cec-e2c4-9b1f-6949-088b00a07698/full/400,/0/default.jpg",
+      "title": "산",
+      "desc": "late Ming/early Qing dynasty, 17th century · 시카고 미술관",
+      "href": "w/aic_13447.html"
+    }
+  ],
+  "links": [
+    {
+      "t": "위키데이터",
+      "u": "https://www.wikidata.org/wiki/Q2962599"
+    },
+    {
+      "t": "네이버 지식백과",
+      "u": "https://terms.naver.com/search.naver?query=Chen%20Ruyan"
+    },
+    {
+      "t": "Google Arts & Culture",
+      "u": "https://artsandculture.google.com/search?q=Chen%20Ruyan"
+    },
+    {
+      "t": "유튜브 해설 찾기",
+      "u": "https://www.youtube.com/results?search_query=Chen%20Ruyan+%EC%9E%91%ED%92%88+%ED%95%B4%EC%84%A4"
+    }
+  ],
+  "lang": "ko",
+  "source": {
+    "institution": "위키데이터 (CC0)",
+    "wiki_url": ""
+  }
+}

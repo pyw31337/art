@@ -210,7 +210,16 @@
 
         // 3-1. 한눈에 보는 기본 정보 (위키데이터)
         if (artistData.facts && artistData.facts.length) {
-          html += `<dl class="artist-facts">${artistData.facts.map((f) => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join("")}</dl>`;
+          html += `<dl class="artist-facts">${artistData.facts.map((f) => {
+            let v = esc(f.v);
+            if (f.k === "사조" || f.k === "장르") {
+              v = f.v.split(",").map(t => {
+                const term = t.trim();
+                return `<a href="glossary.html?term=${encodeURIComponent(term)}">${esc(term)}</a>`;
+              }).join(", ");
+            }
+            return `<div><dt>${esc(f.k)}</dt><dd>${v}${f.maps ? ` <a class="map" href="${esc(f.maps)}" target="_blank" rel="noopener">${icon("external")} 지도</a>` : ""}</dd></div>`;
+          }).join("")}</dl>`;
         }
 
         // 4. 생애 연표 타임라인 (Timeline UI)

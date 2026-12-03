@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>용어 사전 · 렛츠아트</title>
+<link rel="stylesheet" href="assets/app/app.css">
+<link rel="stylesheet" href="assets/app/pages.css">
+<style>
+  .glossary { max-width: 720px; margin: 40px auto; padding: 0 20px; }
+  .glossary h1 { font-family: var(--font-serif); font-size: 32px; margin-bottom: 8px; }
+  .glossary .en { color: var(--mute); font-size: 15px; }
+  .glossary .period { font-size: 13px; color: var(--teal-d); font-weight: 600; margin: 12px 0; }
+  .glossary p { line-height: 1.7; margin: 16px 0; }
+  .glossary .works, .glossary .artists { margin-top: 20px; }
+  .glossary .works a, .glossary .artists a { color: var(--teal-d); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="assets/app/core.js"></script>
+<script>
+(async () => {
+  const term = new URLSearchParams(location.search).get("term") || "";
+  const data = await fetch("data/v2/glossary.json").then(r => r.json()).catch(() => ({}));
+  const g = data[term] || {};
+  const app = document.getElementById("app");
+  if (!g.summary) {
+    app.innerHTML = `<div class="glossary"><h1>용어를 찾을 수 없습니다</h1><p><a href="explore.html">탐색으로 돌아가기</a></p></div>`;
+    return;
+  }
+  app.innerHTML = `
+    <div class="glossary">
+      <p style="margin-bottom:20px"><a href="javascript:history.back()">← 돌아가기</a></p>
+      <h1>${term}</h1>
+      <div class="en">${g.en || ""}</div>
+      <div class="period">${g.period || ""} · ${g.type === "movement" ? "사조" : g.type === "genre" ? "장르" : "기법"}</div>
+      <p>${g.desc || g.summary}</p>
+      ${g.works ? `<div class="works"><strong>대표 작품</strong><br>${g.works.map(w => `<a href="explore.html?q=${encodeURIComponent(w)}">${w}</a>`).join(" · ")}</div>` : ""}
+      ${g.artists ? `<div class="artists"><strong>대표 작가</strong><br>${g.artists.map(a => `<a href="explore.html?q=${encodeURIComponent(a)}">${a}</a>`).join(" · ")}</div>` : ""}
+    </div>`;
+})();
+</script>
+</body>
+</html>

@@ -90,7 +90,7 @@ def find_qids(people: list[tuple[str, str]]) -> dict[str, str]:
 
 
 # ------------------------------------------------------------------ 2) 위키데이터 사실
-FACTS_Q = """SELECT ?a ?birth ?death ?bpKo ?bpEn ?dpKo ?dpEn ?img ?sig ?koTitle ?enTitle
+FACTS_Q = """SELECT ?a ?birth ?death ?bpKo ?bpEn ?dpKo ?dpEn ?bpCoord ?dpCoord ?img ?sig ?koTitle ?enTitle
   (GROUP_CONCAT(DISTINCT ?natL; separator="|") AS ?nat) (GROUP_CONCAT(DISTINCT ?movL; separator="|") AS ?mov)
   (GROUP_CONCAT(DISTINCT ?genL; separator="|") AS ?gen) (GROUP_CONCAT(DISTINCT ?teaL; separator="|") AS ?tea)
   (GROUP_CONCAT(DISTINCT ?stuL; separator="|") AS ?stu) (GROUP_CONCAT(DISTINCT ?infL; separator="|") AS ?inf)
@@ -98,8 +98,8 @@ FACTS_Q = """SELECT ?a ?birth ?death ?bpKo ?bpEn ?dpKo ?dpEn ?img ?sig ?koTitle 
 WHERE {
   VALUES ?a { %s }
   OPTIONAL { ?a wdt:P569 ?birth } OPTIONAL { ?a wdt:P570 ?death }
-  OPTIONAL { ?a wdt:P19 ?bp . OPTIONAL { ?bp rdfs:label ?bpKo FILTER(LANG(?bpKo)="ko") } OPTIONAL { ?bp rdfs:label ?bpEn FILTER(LANG(?bpEn)="en") } }
-  OPTIONAL { ?a wdt:P20 ?dp . OPTIONAL { ?dp rdfs:label ?dpKo FILTER(LANG(?dpKo)="ko") } OPTIONAL { ?dp rdfs:label ?dpEn FILTER(LANG(?dpEn)="en") } }
+  OPTIONAL { ?a wdt:P19 ?bp . OPTIONAL { ?bp rdfs:label ?bpKo FILTER(LANG(?bpKo)="ko") } OPTIONAL { ?bp rdfs:label ?bpEn FILTER(LANG(?bpEn)="en") } OPTIONAL { ?bp wdt:P625 ?bpCoord } }
+  OPTIONAL { ?a wdt:P20 ?dp . OPTIONAL { ?dp rdfs:label ?dpKo FILTER(LANG(?dpKo)="ko") } OPTIONAL { ?dp rdfs:label ?dpEn FILTER(LANG(?dpEn)="en") } OPTIONAL { ?dp wdt:P625 ?dpCoord } }
   OPTIONAL { ?a wdt:P18 ?img } OPTIONAL { ?a wdt:P109 ?sig }
   OPTIONAL { ?ko schema:about ?a ; schema:isPartOf <https://ko.wikipedia.org/> ; schema:name ?koTitle }
   OPTIONAL { ?en schema:about ?a ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?enTitle }
@@ -111,7 +111,7 @@ WHERE {
   OPTIONAL { ?a wdt:P737 ?inf_ . ?inf_ rdfs:label ?infL FILTER(LANG(?infL) IN ("ko")) }
   OPTIONAL { ?a wdt:P800 ?not_ . ?not_ rdfs:label ?notL FILTER(LANG(?notL) IN ("ko")) }
   OPTIONAL { ?a wdt:P106 ?occ_ . ?occ_ rdfs:label ?occL FILTER(LANG(?occL) IN ("ko")) }
-} GROUP BY ?a ?birth ?death ?bpKo ?bpEn ?dpKo ?dpEn ?img ?sig ?koTitle ?enTitle"""
+} GROUP BY ?a ?birth ?death ?bpKo ?bpEn ?dpKo ?dpEn ?bpCoord ?dpCoord ?img ?sig ?koTitle ?enTitle"""
 
 
 def date_of(v: str) -> str:
@@ -149,6 +149,7 @@ def facts(qids: dict[str, str]) -> dict[str, dict]:
         q = val(b, "a").rsplit("/", 1)[-1]
         f = {"birth": date_of(val(b, "birth")), "death": date_of(val(b, "death")),
              "birthplace": val(b, "bpKo") or val(b, "bpEn"), "deathplace": val(b, "dpKo") or val(b, "dpEn"),
+             "birth_coord": val(b, "bpCoord"), "death_coord": val(b, "dpCoord"),
              "nationality": split(val(b, "nat")), "movements": split(val(b, "mov")), "genres": split(val(b, "gen")),
              "teachers": split(val(b, "tea")), "students": split(val(b, "stu")), "influenced_by": split(val(b, "inf")),
              "notable_works": split(val(b, "nots"))[:12], "occupations": split(val(b, "occ"))[:6]}

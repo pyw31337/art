@@ -1,79 +1,79 @@
 {
-  "built_at": "2026-12-03T03:55:40+00:00",
-  "works": 62205,
-  "photos": 29144,
+  "built_at": "2026-12-03T02:02:23+00:00",
+  "works": 60378,
+  "photos": 26816,
   "photos_by_source": {
-    "commons": 21907,
-    "nasa": 2315,
+    "commons": 19713,
+    "nasa": 2181,
     "unsplash": 4606,
     "nps": 316
   },
   "photos_by_tier": {
-    "0": 8816,
-    "1": 2537,
-    "2": 16827,
-    "3": 964
+    "0": 8589,
+    "1": 2403,
+    "2": 14949,
+    "3": 875
   },
-  "with_korean_docent": 1789,
-  "with_wikipedia": 1127,
+  "with_korean_docent": 1527,
+  "with_wikipedia": 1011,
   "with_voice_audio": 30,
-  "with_videos": 14890,
-  "images_on_r2": 13483,
-  "images_on_r2_original": 10683,
-  "museums": 167,
-  "artists": 4426,
+  "with_videos": 14752,
+  "images_on_r2": 11692,
+  "images_on_r2_original": 9292,
+  "museums": 134,
+  "artists": 4325,
   "themes": 76,
   "by_genre": {
-    "modern": 11484,
-    "print": 2827,
-    "painting": 36692,
-    "object": 6305,
-    "sculpture": 1199,
-    "photo_art": 3698,
-    "photo": 28700,
-    "contemporary": 444
+    "modern": 11161,
+    "print": 2628,
+    "painting": 35809,
+    "object": 5984,
+    "sculpture": 1174,
+    "photo_art": 3622,
+    "photo": 26490,
+    "contemporary": 326
   },
-  "museums_50plus": 94,
+  "museums_50plus": 92,
   "topics": 119,
   "by_source": {
     "eco": 7865,
     "curated": 34,
-    "cma": 4878,
-    "aic": 2609,
+    "cma": 4854,
+    "aic": 2478,
     "met": 10488,
-    "wd": 25038,
+    "wd": 24588,
     "nga": 5422,
-    "eu": 2250,
-    "si": 2250,
-    "emu": 1371
+    "eu": 1800,
+    "si": 1800,
+    "emu": 1049
   },
   "by_rights": {
     "unverified": 7865,
     "curated": 34,
-    "cc0": 23587,
-    "pd": 27366,
-    "open": 1982,
-    "kogl": 1371
+    "cc0": 23076,
+    "pd": 26861,
+    "open": 1493,
+    "kogl": 1049
   },
-  "highlights": 918,
+  "highlights": 821,
   "highlights_unverified": 409,
-  "objects": 7504,
-  "major_museums": 94,
-  "palettes": 7918,
+  "objects": 7158,
+  "major_museums": 92,
+  "palettes": 7761,
   "excluded_unverified": false,
   "last_collect": {
     "node": "ci",
-    "started_at": "2026-12-03T02:39:04+00:00",
+    "started_at": "2026-12-02T22:59:21+00:00",
     "sources": {
       "aic": {
         "status": "success",
-        "new": 0,
-        "seconds": 11.2
+        "new": 150,
+        "seconds": 2.7
       },
       "cma": {
         "status": "success",
-        "new": 0,
-        "seconds": 148.1
+        "new": 54,
+        "seconds": 1.8
       },
       "nga": {
         "status": "success",
@@ -83,26 +83,28 @@
       "si": {
         "status": "success",
         "new": 150,
-        "seconds": 6.2
+        "seconds": 3.8
       },
       "eu": {
         "status": "success",
         "new": 150,
-        "seconds": 2.0
+        "seconds": 4.3
       },
       "wd": {
         "status": "success",
         "new": 150,
-        "seconds": 750.1
+        "seconds": 90.8
       },
       "met": {
-        "status": "skipped",
+        "status": "blocked",
         "new": 0,
-        "error": "시간 상한(--max-seconds) 도달"
+        "seconds": 113.7,
+        "errors": 4,
+        "error": "요청 실패 4회 (403 차단 4회)"
       }
     },
-    "finished_at": "2026-12-03T02:54:22+00:00",
-    "total_new": 450,
-    "catalog_total": 54189
+    "finished_at": "2026-12-02T23:02:58+00:00",
+    "total_new": 654,
+    "catalog_total": 52379
   }
 }
