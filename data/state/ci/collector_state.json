@@ -1,11 +1,11 @@
 {
   "aic": {
-    "after_id": 214269,
-    "updated_at": "2026-12-02T22:59:23+00:00"
+    "after_id": 0,
+    "updated_at": "2026-12-03T00:21:52+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-02T22:59:25+00:00"
+    "updated_at": "2026-12-03T00:23:30+00:00"
   },
   "met": {
     "paintings": {
@@ -24,9 +24,9 @@
       "done": true
     },
     "topics": {
-      "word": 21
+      "word": 29
     },
-    "updated_at": "2026-12-02T23:02:58+00:00"
+    "updated_at": "2026-12-03T00:25:33+00:00"
   },
   "wd": {
     "count": {
@@ -77,20 +77,20 @@
       "wallraf": 360,
       "glyptotek": 83,
       "nationalmuseum_se": 401,
-      "hermitage": 400,
-      "smk": 400,
-      "russian_museum": 400,
-      "tretyakov": 400,
+      "hermitage": 425,
+      "smk": 406,
+      "russian_museum": 404,
+      "tretyakov": 401,
       "pushkin": 277,
-      "budapest": 400,
-      "fng": 400,
+      "budapest": 419,
+      "fng": 421,
       "hungarian_ng": 397,
-      "warsaw": 400,
+      "warsaw": 401,
       "freer": 135,
-      "mfa_boston": 400,
-      "philadelphia": 400,
+      "mfa_boston": 425,
+      "philadelphia": 425,
       "moma": 188,
-      "saam": 400,
+      "saam": 423,
       "ycba": 400,
       "brooklyn": 273,
       "dia": 400,
@@ -113,8 +113,8 @@
       "npm_taipei": 300,
       "palace_museum": 46
     },
-    "idx": 46,
-    "updated_at": "2026-12-02T23:01:04+00:00"
+    "idx": 59,
+    "updated_at": "2026-12-03T00:24:43+00:00"
   },
   "nga": {
     "per_class": {
@@ -124,7 +124,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-09T06:04:45.504254+00:00",
-    "updated_at": "2026-12-02T22:59:25+00:00"
+    "updated_at": "2026-12-03T00:23:30+00:00"
   },
   "eu": {
     "what:painting": {
@@ -199,7 +199,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 25,
+    "rr": 27,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -228,14 +228,22 @@
       "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfZTgxMDMzMzJkN2I1NDBiY2E1MWIyNjA5MjhkZTA3M2Y=",
       "done": false
     },
-    "updated_at": "2026-12-02T22:59:33+00:00"
+    "topic:festival": {
+      "cursor": "AoREQ32tzPnpnQM/Mi8xMzIyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnQXRoZW5zRmVzdGl2YWxfMDAwMTg1XzExNTI0NQ==",
+      "done": false
+    },
+    "topic:lantern": {
+      "cursor": "AoREQniz1rOSoAM2LzE1OTMvQk9UQU5ZWExYMjg3NzM5OQ==",
+      "done": false
+    },
+    "updated_at": "2026-12-03T00:23:35+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 400
+      "start": 500
     },
     "unit:NPG": {
-      "start": 400
+      "start": 500
     },
     "unit:FSG": {
       "start": 100,
@@ -264,6 +272,6 @@
       "start": 100
     },
     "calls_last": 2,
-    "updated_at": "2026-12-02T22:59:29+00:00"
+    "updated_at": "2026-12-03T00:23:33+00:00"
   }
 }
