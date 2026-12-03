@@ -195,7 +195,13 @@ MEDIUM_KO = [
 
 
 
-def generate_ko_title(title: str) -> str:
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+import ko_title_rules as ko_rules  # noqa: E402
+_MT_PATH = Path(__file__).resolve().parents[1] / "data" / "enrich" / "ko_titles_mt.json"
+mt_titles = json.loads(_MT_PATH.read_text(encoding="utf-8")).get("titles", {}) if _MT_PATH.exists() else {}
+
+
+def generate_ko_title(title: str) -> str:  # (사용 안 함 — 한 단어로 줄이는 예전 규칙. ko_title_rules 로 교체 2026-12-03)
     """공식 한글명이 없을 때 규칙으로 한글 제목을 만든다. 원제는 항상 병기된다.
     모든 작품이 한글 제목을 갖도록 최대한 생성한다."""
     if not title:
@@ -669,13 +675,18 @@ def main():
             if not w.get("title_en"):
                 w["title_en"] = w["title"]
             w["title"] = kor
-        # 빈 한글 제목 채우기: 공식·사전에 없으면 간단한 규칙으로 생성 (원제는 항상 병기)
+        # 빈 한글 제목 채우기 (원제는 title_en 으로 항상 병기): ① 정형 제목·단순 구조 규칙 — 확실할 때만 (scripts/lib/ko_title_rules.py)
+        # ② 번역 사전(data/enrich/ko_titles_mt.json — DeepL·Google 번역, title_ko_src='mt') — 둘 다 없으면 원제 그대로 (틀린 한국어보다 원제)
         if not re.search(r"[가-힣]", w.get("title") or ""):
-            gen = generate_ko_title(w.get("title_en") or w.get("title") or "")
+            src_en = w.get("title_en") or w.get("title") or ""
+            gen, how = ko_rules.ko_title(src_en), "rule"
+            if not gen:
+                gen, how = mt_titles.get(src_en.strip()), "mt"
             if gen:
                 if not w.get("title_en"):
                     w["title_en"] = w["title"]
                 w["title"] = gen
+                w["title_ko_src"] = how
         # 소장처 후보 (위키데이터 P195): 영어 원제 또는 한국어 제목으로
         w["_col"] = ko_cols.get((w.get("artist_id") or "", title_key(en_title))) or ko_cols.get((w.get("artist_id") or "", ko_key(w["title"])))
         wa = wiki_artists.get(w["artist_id"] or "") or {}
