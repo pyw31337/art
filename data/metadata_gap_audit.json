@@ -1,6 +1,6 @@
 {
   "schema": "letsart.metadata_gap_audit.v1",
-  "generated_at": "2026-12-03T09:38:00.985135+09:00",
+  "generated_at": "2026-12-03T09:59:24.224214+09:00",
   "source_run_id": "art-20261203T001014Z",
   "source_observed_at": "2026-12-03T00:10:14.463435+00:00",
   "totals": {
@@ -8,6 +8,7 @@
     "photos_linked": 26816,
     "images_on_r2": 11692,
     "r2_backup_ratio_pct": 43.6,
+    "remaining_photos_to_backfill": 15124,
     "korean_docent_count": 1527,
     "by_source": {
       "eco": 7865,
@@ -21,6 +22,16 @@
       "si": 1800,
       "emu": 1049
     }
+  },
+  "r2_free_tier_forecast": {
+    "bucket": "letsart-masterpieces",
+    "measured_used_gb": 3.653,
+    "free_tier_gb": 10.0,
+    "safe_cap_gb": 9.0,
+    "avg_kb_per_artwork": 305.1,
+    "projected_backfill_need_gb": 4.73,
+    "projected_total_gb_after_backfill": 8.38,
+    "within_free_tier_10gb": true
   },
   "artist_sample_audit": {
     "total_artist_files": 4325,

@@ -293,7 +293,9 @@ jobs:
 
       - name: Record observability
         if: always()
-        run: python scripts/record_observability.py
+        run: |
+          python scripts/audit_metadata_gaps.py || true
+          python scripts/record_observability.py
 
       - name: Build admin status (/admin · 렛츠허브 공용 JSON)
         if: always()

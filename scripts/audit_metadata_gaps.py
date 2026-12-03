@@ -41,6 +41,15 @@ def main():
     photos = int(counts.get("photos") or 0)
     ko_docents = int((obs.get("stages") or {}).get("quality", {}).get("with_korean_docent") or 0)
 
+    r2_state_path = DATA / "state" / "r2_usage.json"
+    r2_state = json.loads(r2_state_path.read_text(encoding="utf-8")) if r2_state_path.exists() else {}
+    used_bytes = int(r2_state.get("bytes") or 0)
+    used_gb = round(used_bytes / 1_000_000_000, 3) if used_bytes else None
+    remaining_photos = max(0, photos - r2_images)
+    avg_bytes_per_artwork = (used_bytes / r2_images) if (used_bytes and r2_images) else 312_000
+    projected_backfill_gb = round((remaining_photos * avg_bytes_per_artwork) / 1_000_000_000, 2)
+    projected_total_gb = round((used_gb or 0.0) + projected_backfill_gb, 2)
+
     audit = {
         "schema": "letsart.metadata_gap_audit.v1",
         "generated_at": datetime.now(KST).isoformat(),
@@ -51,8 +60,19 @@ def main():
             "photos_linked": photos,
             "images_on_r2": r2_images,
             "r2_backup_ratio_pct": round(r2_images / photos * 100, 1) if photos else 0.0,
+            "remaining_photos_to_backfill": remaining_photos,
             "korean_docent_count": ko_docents,
             "by_source": counts.get("by_source") or {},
+        },
+        "r2_free_tier_forecast": {
+            "bucket": r2_state.get("bucket") or "letsart-masterpieces",
+            "measured_used_gb": used_gb,
+            "free_tier_gb": 10.0,
+            "safe_cap_gb": 9.0,
+            "avg_kb_per_artwork": round(avg_bytes_per_artwork / 1024, 1),
+            "projected_backfill_need_gb": projected_backfill_gb,
+            "projected_total_gb_after_backfill": projected_total_gb,
+            "within_free_tier_10gb": projected_total_gb <= 10.0,
         },
         "artist_sample_audit": {
             "total_artist_files": len(v2_artists),
