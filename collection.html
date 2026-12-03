@@ -78,6 +78,12 @@
     .artist-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px 28px; margin-top: 28px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .artist-facts dt { font-size: 12px; font-weight: 700; color: var(--faint); letter-spacing: .02em; }
     .artist-facts dd { font-size: 15px; color: var(--ink); margin-top: 4px; }
+    .artist-facts dt { display: flex; align-items: center; gap: 5px; }
+    .artist-facts dt .icon { width: 14px; height: 14px; color: var(--teal-d); flex: none; }
+    .artist-facts .map { color: var(--teal-d); font-size: 13px; font-weight: 600; white-space: nowrap; margin-left: 4px; }
+    .artist-facts .term { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .artist-facts .term:hover { color: var(--teal-d); text-decoration-color: currentColor; }
+    .artist-facts .place { display: block; }
     .section-subhead { display: flex; align-items: center; gap: 10px; margin: 44px 0 18px; font-family: var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); }
     .section-subhead .icon { width: 20px; height: 20px; color: var(--teal-d); }
     .timeline-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 28px; }
@@ -210,15 +216,22 @@
 
         // 3-1. 한눈에 보는 기본 정보 (위키데이터)
         if (artistData.facts && artistData.facts.length) {
+          // 항목마다 Lucide 아이콘 · 장소는 좌표 지도/거리뷰(좁은 곳만) · 사조·장르는 용어 사전으로
+          const FICON = { "생몰": "hourglass", "출생지": "pin", "사망지": "pin", "묘소": "flower", "살았던 곳": "home", "국적": "flag", "직업": "briefcase",
+            "사조": "palette", "장르": "shapes", "스승": "cap", "제자": "users", "영향을 받은 인물": "sparkles", "대표작": "star" };
+          const geoLinks = (o) => (o.maps ? ` <a class="map" href="${esc(o.maps)}" target="_blank" rel="noopener" title="구글 지도에서 보기">지도 ↗</a>` : "")
+            + (o.street ? ` <a class="map" href="${esc(o.street)}" target="_blank" rel="noopener" title="구글 거리뷰로 현장 보기">거리뷰 ↗</a>` : "");
           html += `<dl class="artist-facts">${artistData.facts.map((f) => {
             let v = esc(f.v);
             if (f.k === "사조" || f.k === "장르") {
-              v = f.v.split(",").map(t => {
-                const term = t.trim();
-                return `<a href="glossary.html?term=${encodeURIComponent(term)}">${esc(term)}</a>`;
-              }).join(", ");
+              v = f.v.split(",").map((t) => t.trim()).filter(Boolean)
+                .map((term) => `<a class="term" href="glossary.html?term=${encodeURIComponent(term)}">${esc(term)}</a>`).join(", ");
+            } else if (f.items) {
+              v = f.items.map((it) => `<span class="place">${esc(it.v)}${geoLinks(it)}</span>`).join("");
+            } else {
+              v += geoLinks(f);
             }
-            return `<div><dt>${esc(f.k)}</dt><dd>${v}${f.maps ? ` <a class="map" href="${esc(f.maps)}" target="_blank" rel="noopener">${icon("external")} 지도</a>` : ""}</dd></div>`;
+            return `<div><dt>${icon(FICON[f.k] || "info")}${esc(f.k)}</dt><dd>${v}</dd></div>`;
           }).join("")}</dl>`;
         }
 
@@ -290,7 +303,7 @@
 
         // 7. 작품을 볼 수 있는 곳 (우리 카탈로그의 소장 미술관)
         if (artistData.places && artistData.places.length) {
-          html += `<div class="section-subhead">${icon("museum")} 작품을 볼 수 있는 곳</div>
+          html += `<div class="section-subhead">${icon("landmark")} 작품을 볼 수 있는 곳</div>
             <ul class="artist-places">${artistData.places.map((pl) => `<li><a href="collection.html?type=museum&id=${encodeURIComponent(pl.id)}">${esc(pl.name)}</a>
               <span>${esc(pl.city || "")} · ${fmt(pl.count)}점</span>${pl.maps_url ? ` <a class="map" href="${esc(pl.maps_url)}" target="_blank" rel="noopener">지도 ↗</a>` : ""}</li>`).join("")}</ul>`;
         }

@@ -1,0 +1,886 @@
+{
+ "가노파": {
+  "desc": "모모야마 시대부터 메이지 시대까지 유행한 일본 회화 유파",
+  "en": "Kanō school",
+  "end": "1868",
+  "qid": "Q252801",
+  "start": "1500",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%85%B8%ED%8C%8C"
+ },
+ "감자": {
+  "desc": "가지과의 다년생식물로, 세계에서 네 번째로 많이 생산되는 곡물",
+  "en": "potato",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/234%20Solanum%20tuberosum%20L.jpg",
+  "qid": "Q10998",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EA%B0%90%EC%9E%90"
+ },
+ "고딕 미술": {
+  "desc": "12세기부터 시작된 유럽 미술의 한 갈래",
+  "en": "Gothic art",
+  "end": "1530",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Reims%20Kathedrale.jpg",
+  "qid": "Q46825",
+  "start": "1140",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EB%94%95_%EB%AF%B8%EC%88%A0"
+ },
+ "고전주의": {
+  "en": "Classicism",
+  "end": "1725",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nicolas%20Poussin%20-%20L%27Inspiration%20du%20po%C3%A8te%20%281629%29.jpg",
+  "qid": "Q170292",
+  "start": "1660",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%A0%84%EC%A3%BC%EC%9D%98"
+ },
+ "공공미술": {
+  "desc": "대중들을 위한 미술",
+  "en": "public art",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eclosion%20d%27espace%20-%20Th.%20Bontridder.jpg",
+  "qid": "Q557141",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EA%B3%B5%EA%B3%B5%EB%AF%B8%EC%88%A0"
+ },
+ "구상 미술": {
+  "desc": "현존하는 소재를 묘사한 미술",
+  "en": "figurative art",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Giorgione%20-%20Sleeping%20Venus%20-%20Google%20Art%20Project%202.jpg",
+  "qid": "Q1622217",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EA%B5%AC%EC%83%81_%EB%AF%B8%EC%88%A0"
+ },
+ "국제 고딕": {
+  "en": "International Gothic",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bust%20of%20the%20Virgin.jpg",
+  "qid": "Q867769",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EC%A0%9C_%EA%B3%A0%EB%94%95"
+ },
+ "그래픽": {
+  "desc": "어떠한 표면에 보여 줄 시각 표현",
+  "en": "graphics",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal%20Carillon%20School%20Jef%20Denyn%20logo.png",
+  "qid": "Q1027879",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EA%B7%B8%EB%9E%98%ED%94%BD"
+ },
+ "기독교 미술": {
+  "desc": "기독교 주의를 나타낸 종교 예술",
+  "en": "Christian art",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mosaic%20from%20Daphni%20Monastery%20in%20Greece.jpg",
+  "qid": "Q645717",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EB%8F%85%EA%B5%90_%EB%AF%B8%EC%88%A0"
+ },
+ "나비파": {
+  "desc": "19세기 말 파리에서 활동한 예술가 집단",
+  "en": "Les Nabis",
+  "qid": "Q503708",
+  "start": "1888",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%82%98%EB%B9%84%ED%8C%8C"
+ },
+ "나체 미술": {
+  "desc": "나체를 주제로 한 미술",
+  "en": "nude",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Naked%20Maja%20-%20Francisco%20de%20Goya.png",
+  "qid": "Q40446",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%82%98%EC%B2%B4_%EB%AF%B8%EC%88%A0"
+ },
+ "낭만주의": {
+  "en": "Romanticism",
+  "end": "1900",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Caspar%20David%20Friedrich%20-%20Wanderer%20above%20the%20sea%20of%20fog.jpg",
+  "qid": "Q37068",
+  "start": "1800",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%82%AD%EB%A7%8C%EC%A3%BC%EC%9D%98"
+ },
+ "내셔널 로맨티시즘": {
+  "en": "romantic nationalism",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bridal%20Procession%20Hardangerfjord%20Oslo%2010%202018%203970.jpg",
+  "qid": "Q263985"
+ },
+ "네덜란드 및 플랑드르 르네상스 회화": {
+  "en": "Dutch and Flemish Renaissance painting",
+  "qid": "Q2632089",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%84%A4%EB%8D%9C%EB%9E%80%EB%93%9C_%EB%B0%8F_%ED%94%8C%EB%9E%91%EB%93%9C%EB%A5%B4_%EB%A5%B4%EB%84%A4%EC%83%81%EC%8A%A4_%ED%9A%8C%ED%99%94"
+ },
+ "네덜란드 황금기 회화": {
+  "en": "Dutch Golden Age painting",
+  "end": "1699",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Girl%20with%20a%20Pearl%20Earring.jpg",
+  "qid": "Q2352880",
+  "start": "1600"
+ },
+ "다다이즘": {
+  "desc": "20세기 초 유럽의 예술 사조",
+  "en": "Dada",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/DadaGroup-1921.png",
+  "qid": "Q6034",
+  "start": "1910",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%8B%A4%EB%8B%A4%EC%9D%B4%EC%A6%98"
+ },
+ "단체 초상": {
+  "en": "group portrait",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/La%20familia%20de%20Felipe%20V.jpg",
+  "qid": "Q1551015"
+ },
+ "더 스테일": {
+  "en": "De Stijl",
+  "end": "1932",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Stijl%20vol%2007%20nr%2079-84%20front%20cover.jpg",
+  "qid": "Q207445",
+  "start": "1917"
+ },
+ "덴마크 황금기": {
+  "desc": "19세기 전반의 덴마크 문화",
+  "en": "Danish Golden Age",
+  "end": "1850",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/C%20W%20Eckersberg%201841%20-%20Kvinde%20foran%20et%20spejl.jpg",
+  "qid": "Q934618",
+  "start": "1800",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%8D%B4%EB%A7%88%ED%81%AC_%ED%99%A9%EA%B8%88%EA%B8%B0"
+ },
+ "도시 경관": {
+  "en": "cityscape",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Dam%20in%20Amsterdam%2C%20by%20Gerrit%20Adriaensz%20Berckheyde.jpg",
+  "qid": "Q1935974",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%8F%84%EC%8B%9C_%EA%B2%BD%EA%B4%80"
+ },
+ "독일 낭만주의": {
+  "en": "German Romanticism",
+  "qid": "Q2477112",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%8F%85%EC%9D%BC_%EB%82%AD%EB%A7%8C%EC%A3%BC%EC%9D%98"
+ },
+ "독일 르네상스": {
+  "en": "German Renaissance",
+  "end": "1600",
+  "qid": "Q2455000",
+  "start": "1500",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%8F%85%EC%9D%BC_%EB%A5%B4%EB%84%A4%EC%83%81%EC%8A%A4"
+ },
+ "동물 미술": {
+  "desc": "동물을 주제로 삼은 미술 작품",
+  "en": "animal art",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Durer%20Young%20Hare.jpg",
+  "qid": "Q16875712"
+ },
+ "동성애적 사랑": {
+  "en": "homoeroticism",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/M.%20%26%20M.%201%20-%20Foto%20di%20Giovanni%20Dall%27Orto%20-%205%20Agosto%202011.jpg",
+  "qid": "Q2069508"
+ },
+ "라파엘 전파": {
+  "desc": "1848년에 형성된 영국의 문예 유파",
+  "en": "Pre-Raphaelite Brotherhood",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/John%20Everett%20Millais%20-%20Mariana%20-%20Google%20Art%20Project.jpg",
+  "qid": "Q184814",
+  "start": "1848",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%9D%BC%ED%8C%8C%EC%97%98_%EC%A0%84%ED%8C%8C"
+ },
+ "로코코": {
+  "en": "Rococo",
+  "end": "1780",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/JAMeissonnierTable.jpg",
+  "qid": "Q122960",
+  "start": "1730",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%A1%9C%EC%BD%94%EC%BD%94"
+ },
+ "루미니즘": {
+  "en": "Luminism",
+  "qid": "Q1159870",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%A3%A8%EB%AF%B8%EB%8B%88%EC%A6%98"
+ },
+ "르네상스": {
+  "desc": "14세기~16세기 유럽의 문예 부흥기",
+  "en": "Renaissance",
+  "end": "1650",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Da%20Vinci%20Vitruve%20Luc%20Viatour.jpg",
+  "qid": "Q4692",
+  "start": "1400",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%A5%B4%EB%84%A4%EC%83%81%EC%8A%A4"
+ },
+ "르네상스 회화": {
+  "desc": "르네상스기 유럽 회화",
+  "en": "Renaissance painting",
+  "qid": "Q15885248"
+ },
+ "린파": {
+  "desc": "일본의 회화 유파",
+  "en": "Rimpa school",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wind-God-Fujin-and-Thunder-God-Raijin-by-Tawaraya-Sotatsu.png",
+  "qid": "Q3179819",
+  "start": "1600",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%A6%B0%ED%8C%8C"
+ },
+ "마키아이올리": {
+  "desc": "이탈리아 토스카나주의 예술가 집단",
+  "en": "Macchiaioli",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gruppo%20di%20macchiaioili%20al%20caff%C3%A8%20michelangelo%2C%20primi%20del%20%27900.JPG",
+  "qid": "Q574985",
+  "start": "1850",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%A7%88%ED%82%A4%EC%95%84%EC%9D%B4%EC%98%AC%EB%A6%AC"
+ },
+ "매너리즘": {
+  "desc": "유럽과 식민지의 예술양식",
+  "en": "Mannerism",
+  "end": "1600",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parmigianino%20-%20Madonna%20and%20Child%20with%20Angels%2C%20known%20as%20the%20Madonna%20with%20the%20Long%20Neck.jpg",
+  "qid": "Q131808",
+  "start": "1520",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%A7%A4%EB%84%88%EB%A6%AC%EC%A6%98"
+ },
+ "명사가": {
+  "en": "Four Masters of the Ming Dynasty",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Four%20Masters%20of%20the%20Ming%20dynasty%20-%20%E6%98%8E%E5%9B%9B%E5%AE%B6%20-%20Ming%20Sijia.jpg",
+  "qid": "Q11087750",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%AA%85%EC%82%AC%EA%B0%80"
+ },
+ "모더니즘": {
+  "en": "modernism",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/HSnyers%20Louvrex%201933.jpg",
+  "qid": "Q878985",
+  "start": "1900",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%AA%A8%EB%8D%94%EB%8B%88%EC%A6%98"
+ },
+ "무굴 회화": {
+  "en": "Mughal painting",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Govardhan.%20Jahangir%20Visiting%20the%20Ascetic%20Jadrup.%20ca.%201616-20%2C%20Musee%20Guimet%2C%20Paris.jpg",
+  "qid": "Q1049336",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%AC%B4%EA%B5%B4_%ED%9A%8C%ED%99%94"
+ },
+ "미국 루미니즘": {
+  "en": "luminism",
+  "end": "1870",
+  "qid": "Q3272569",
+  "start": "1850",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%AF%B8%EA%B5%AD_%EB%A3%A8%EB%AF%B8%EB%8B%88%EC%A6%98"
+ },
+ "미국 사실주의": {
+  "en": "American realism",
+  "qid": "Q4745527",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%AF%B8%EA%B5%AD_%EC%82%AC%EC%8B%A4%EC%A3%BC%EC%9D%98"
+ },
+ "미국 인상주의": {
+  "en": "American Impressionism",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eleanor%20Holding%20a%20Shell.jpg",
+  "qid": "Q2477787",
+  "start": "1880",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%AF%B8%EA%B5%AD_%EC%9D%B8%EC%83%81%EC%A3%BC%EC%9D%98"
+ },
+ "미니어처 초상화": {
+  "desc": "매우 작은 초상화",
+  "en": "miniature",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean%20Fouquet%20-%20Self-portrait%20-%20WGA08041.jpg",
+  "qid": "Q282129",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%AF%B8%EB%8B%88%EC%96%B4%EC%B2%98_%EC%B4%88%EC%83%81%ED%99%94"
+ },
+ "미인화": {
+  "en": "bijin-ga",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Utamaro%20%281793%29%20Three%20Beauties%20of%20the%20Present%20Time%2C%20MFAB%2021.6382.jpg",
+  "qid": "Q284521",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%AF%B8%EC%9D%B8%ED%99%94"
+ },
+ "바니타스화": {
+  "en": "vanitas",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pieter%20Claesz%2C%20Still%20Life%20with%20a%20Skull%20and%20a%20Writing%20Quill.jpg",
+  "qid": "Q733095",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%B0%94%EB%8B%88%ED%83%80%EC%8A%A4%ED%99%94"
+ },
+ "바로크": {
+  "desc": "서양 예술사에서 시대를 구분하는 용어",
+  "en": "Baroque",
+  "end": "1750",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Church%20of%20Sant%27Ignazio%20di%20Loyola%20-%20interno.jpg",
+  "qid": "Q37853",
+  "start": "1590",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%B0%94%EB%A1%9C%ED%81%AC"
+ },
+ "바로크 회화": {
+  "en": "Baroque painting",
+  "end": "1800",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Calling%20of%20Saint%20Matthew-Caravaggo%20%281599-1600%29.jpg",
+  "qid": "Q808561",
+  "start": "1600",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%B0%94%EB%A1%9C%ED%81%AC_%ED%9A%8C%ED%99%94"
+ },
+ "바르비종 화파": {
+  "desc": "19세기 프랑스 미술사조",
+  "en": "Barbizon school",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%27French%20River%20Scene%27%2C%20oil%20on%20panel%20painting%20by%20Charles-Fran%C3%A7ois%20Daubigny.jpg",
+  "qid": "Q143357",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%B0%94%EB%A5%B4%EB%B9%84%EC%A2%85_%ED%99%94%ED%8C%8C"
+ },
+ "바우하우스": {
+  "desc": "폐교된 독일의 예술 전문학교",
+  "en": "Bauhaus",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dessau%20Bauhaus-Geb%C3%A4ude%20asv2024-06%20img1.jpg",
+  "qid": "Q124354",
+  "start": "1919",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%B0%94%EC%9A%B0%ED%95%98%EC%9A%B0%EC%8A%A4"
+ },
+ "반종교개혁": {
+  "en": "Counter-Reformation",
+  "end": "1648",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%28Venice%29%20Allegoria%20della%20battaglia%20di%20Lepanto%20-%20Gallerie%20Accademia.jpg",
+  "qid": "Q128168",
+  "start": "1545",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%B0%98%EC%A2%85%EA%B5%90%EA%B0%9C%ED%98%81"
+ },
+ "베네치아 화파": {
+  "desc": "르네상스 예술 유파중 하나",
+  "en": "Venetian school",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Veronese%20Allegory%20of%20Wisdom%20and%20Strength.jpg",
+  "qid": "Q610687",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%B2%A0%EB%84%A4%EC%B9%98%EC%95%84_%ED%99%94%ED%8C%8C"
+ },
+ "베두타": {
+  "desc": "도시 경관이나 기타 다른 풍경의 대규모 그림 또는 판화 장르",
+  "en": "Veduta",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ca%27%20Rezzonico%20-%20Canal%20Grande%20da%20Palazzo%20Balbi%20a%20Rialto%20C.1722%20-%20Canaletto.jpg",
+  "qid": "Q166030",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%B2%A0%EB%91%90%ED%83%80"
+ },
+ "베로나 학파": {
+  "en": "Veronese school",
+  "qid": "Q3578530"
+ },
+ "북방 르네상스": {
+  "desc": "알프스 이북 유럽 국가의 르네상스",
+  "en": "Northern Renaissance",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ghent%20Altarpiece%20Google%20Art%20Project.jpg",
+  "qid": "Q610877",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%B6%81%EB%B0%A9_%EB%A5%B4%EB%84%A4%EC%83%81%EC%8A%A4"
+ },
+ "분할주의": {
+  "desc": "신인상주의 화풍의 하나로 여러 색채를 개별적인 점이나 덩이로 찍어 발라 시각적으로 결합되어 보기에 만드는 기법",
+  "en": "divisionism",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Robert%20Delaunay%20L%27homme%20%C3%A0%20la%20tulipe%20%28Portrait%20de%20Jean%20Metzinger%29%201906.jpg",
+  "qid": "Q2487023",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EB%B6%84%ED%95%A0%EC%A3%BC%EC%9D%98"
+ },
+ "사실주의": {
+  "en": "realism",
+  "qid": "Q10857409",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%82%AC%EC%8B%A4%EC%A3%BC%EC%9D%98"
+ },
+ "상징주의": {
+  "en": "Symbolism",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/On%20the%20Edge%20of%20the%20Sea.jpg",
+  "qid": "Q164800",
+  "start": "1857",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%83%81%EC%A7%95%EC%A3%BC%EC%9D%98"
+ },
+ "서양화": {
+  "en": "Western painting",
+  "qid": "Q3756540",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%96%91%ED%99%94"
+ },
+ "선르네상스": {
+  "desc": "이탈리아 르네상스에 앞선 문화운동",
+  "en": "Proto-Renaissance",
+  "end": "1200",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sant%27Alessandro%2C%20Lucca.%20Mittellalterliche%20korinthisierende%20Kapitelle.jpg",
+  "qid": "Q979160",
+  "start": "1100"
+ },
+ "성애 미술": {
+  "desc": "시각 예술의 분야",
+  "en": "erotic art",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20red%20woman.jpg",
+  "qid": "Q1168168",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%84%B1%EC%95%A0_%EB%AF%B8%EC%88%A0"
+ },
+ "세밀화": {
+  "desc": "세밀한 묘법으로 제작된 소형의 그림",
+  "en": "manuscript illumination",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Angers%20Book%20of%20Hours%20%28folio%2013r%29.jpg",
+  "qid": "Q8362",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%84%B8%EB%B0%80%ED%99%94"
+ },
+ "소박파": {
+  "en": "naïve art",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Henri%20Rousseau%20-%20The%20Repast%20of%20the%20Lion.jpg",
+  "qid": "Q281108",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%86%8C%EB%B0%95%ED%8C%8C"
+ },
+ "스페인 르네상스": {
+  "en": "Spanish Renaissance",
+  "qid": "Q430167",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%8A%A4%ED%8E%98%EC%9D%B8_%EB%A5%B4%EB%84%A4%EC%83%81%EC%8A%A4"
+ },
+ "시에나 화파": {
+  "desc": "14세기 시에나에서 발전한 회화 양식",
+  "en": "Sienese school",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Galer%C3%ADa%20Uffizi%2C%20Florencia%2C%20Italia%2C%202022-09-18%2C%20DD%2026.jpg",
+  "qid": "Q1332178",
+  "start": "1300",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%8B%9C%EC%97%90%EB%82%98_%ED%99%94%ED%8C%8C"
+ },
+ "신고전주의": {
+  "en": "Neoclassicism",
+  "end": "1830",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Psyche%20revived%20by%20cupid%27s%20kiss%2C%20Paris%202%20October%202011%20002.jpg",
+  "qid": "Q14378",
+  "start": "1760",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EA%B3%A0%EC%A0%84%EC%A3%BC%EC%9D%98"
+ },
+ "신그리스 양식": {
+  "en": "Neo-Grec",
+  "qid": "Q16191884",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EA%B7%B8%EB%A6%AC%EC%8A%A4_%EC%96%91%EC%8B%9D"
+ },
+ "신인상주의": {
+  "en": "Neo-impressionism",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Georges%20Seurat%20031.jpg",
+  "qid": "Q150091",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%9D%B8%EC%83%81%EC%A3%BC%EC%9D%98"
+ },
+ "신즉물주의": {
+  "en": "New Objectivity",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Benzinestation%20nijmegen.jpg",
+  "qid": "Q160218",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%A6%89%EB%AC%BC%EC%A3%BC%EC%9D%98"
+ },
+ "신화화": {
+  "desc": "신화를 소재로 한 그림 (神話畫)",
+  "en": "mythological painting",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Andrea%20Schiavone%20-%20Apollo%20and%20Daphne.jpeg",
+  "qid": "Q3374376"
+ },
+ "아르 퐁피에": {
+  "desc": "아카데미즘 미술을 깔보는 용어",
+  "en": "L'art pompier",
+  "qid": "Q3268288",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%95%84%EB%A5%B4_%ED%90%81%ED%94%BC%EC%97%90"
+ },
+ "아르누보": {
+  "desc": "19세기 말에서 20세기 초에 성행한 유럽의 예술 사조",
+  "en": "Art Nouveau",
+  "end": "1910",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Alfons%20Mucha%20-%20Fruit2.jpg",
+  "qid": "Q34636",
+  "start": "1880",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%95%84%EB%A5%B4%EB%88%84%EB%B3%B4"
+ },
+ "아연화": {
+  "en": "Fête galante",
+  "qid": "Q1185399",
+  "start": "1717"
+ },
+ "아카데믹 미술": {
+  "en": "academic art",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Alexandre%20Cabanel%20-%20The%20Birth%20of%20Venus%20-%20Google%20Art%20Project%202.jpg",
+  "qid": "Q189458",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B9_%EB%AF%B8%EC%88%A0"
+ },
+ "애시캔 화파": {
+  "en": "Ashcan School",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/John%20French%20Sloan%20Studio.jpg",
+  "qid": "Q724976",
+  "start": "1910",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%95%A0%EC%8B%9C%EC%BA%94_%ED%99%94%ED%8C%8C"
+ },
+ "야수파": {
+  "desc": "모더니즘 초기 발생한 미술 사조",
+  "en": "Fauvism",
+  "qid": "Q166593",
+  "start": "1904",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%95%BC%EC%88%98%ED%8C%8C"
+ },
+ "여성주의 미술": {
+  "desc": "여성의 삶과 경험을 반영하는 예술",
+  "en": "feminist art",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Venus%20and%20you%2C%20180x160%20cm%2C%20oil%20on%20canvas%2C%202008%2C%20by%20Ora%20Ruven%20.%D7%95%D7%A0%D7%95%D7%A1%20%D7%95%D7%90%D7%AA%2C%20%D7%A9%D7%9E%D7%9F%20%D7%A2%D7%9C%20%D7%91%D7%93%2C%20%D7%9E%D7%90%D7%AA%20%D7%90%D7%95%D7%A8%D7%94%20%D7%A8%D7%90%D7%95%D7%91%D7%9F.jpg",
+  "qid": "Q1246516",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%97%AC%EC%84%B1%EC%A3%BC%EC%9D%98_%EB%AF%B8%EC%88%A0"
+ },
+ "역사화": {
+  "desc": "역사적인 사건을 대상으로 한 회화",
+  "en": "history painting",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jacques-Louis%20David%20-%20Oath%20of%20the%20Horatii%20-%20Google%20Art%20Project.jpg",
+  "qid": "Q742333",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%97%AD%EC%82%AC%ED%99%94"
+ },
+ "예술 작품": {
+  "desc": "예술적인 가치를 지니는 작품",
+  "en": "work of art",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Johan%20Zoffany%20-%20Tribuna%20of%20the%20Uffizi%20-%20Google%20Art%20Project.jpg",
+  "qid": "Q838948"
+ },
+ "오리엔탈리즘": {
+  "en": "Orientalism",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Femmes%20d%27Alger%20dans%20leur%20appartement%2C%20Eug%C3%A8ne%20Delacroix%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20INV%203824.jpg",
+  "qid": "Q42865",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EB%A6%AC%EC%97%94%ED%83%88%EB%A6%AC%EC%A6%98"
+ },
+ "오문화파": {
+  "en": "Wu School",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Shen%20Zhou%20-%20Chanting%20Poems%20in%20Leisure%20Among%20Pines%20-%20Walters%2035208A.jpg",
+  "qid": "Q558875",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EB%AC%B8%ED%99%94%ED%8C%8C"
+ },
+ "요정화": {
+  "en": "fairy painting",
+  "qid": "Q2405999",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%9A%94%EC%A0%95%ED%99%94"
+ },
+ "우산파": {
+  "en": "Yushan School",
+  "qid": "Q20020039"
+ },
+ "우키요에": {
+  "desc": "에도 시대에 인물, 풍속 등을 그린 일본식 목판화",
+  "en": "ukiyo-e",
+  "end": "1900",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Toshusai%20Sharaku-%20Otani%20Oniji%2C%201794.jpg",
+  "qid": "Q185905",
+  "start": "1700",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%9A%B0%ED%82%A4%EC%9A%94%EC%97%90"
+ },
+ "원시주의": {
+  "en": "primitivism",
+  "qid": "Q848365",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%9B%90%EC%8B%9C%EC%A3%BC%EC%9D%98"
+ },
+ "위트레흐트 카라바조주의": {
+  "en": "Utrecht Caravaggism",
+  "end": "1630",
+  "qid": "Q1628039",
+  "start": "1610",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%9C%84%ED%8A%B8%EB%A0%88%ED%9D%90%ED%8A%B8_%EC%B9%B4%EB%9D%BC%EB%B0%94%EC%A1%B0%EC%A3%BC%EC%9D%98"
+ },
+ "유겐트슈틸": {
+  "en": "Jugendstil",
+  "qid": "Q1294605",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EA%B2%90%ED%8A%B8%EC%8A%88%ED%8B%B8"
+ },
+ "유미주의": {
+  "en": "Aestheticism",
+  "qid": "Q256922",
+  "start": "1870",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EB%AF%B8%EC%A3%BC%EC%9D%98"
+ },
+ "이탈리아 르네상스": {
+  "en": "Italian Renaissance",
+  "end": "1700",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20de%20Dante.jpg",
+  "qid": "Q1404472",
+  "start": "1350",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%83%88%EB%A6%AC%EC%95%84_%EB%A5%B4%EB%84%A4%EC%83%81%EC%8A%A4"
+ },
+ "인물화": {
+  "desc": "회화 장르",
+  "en": "figure painting",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden%20Apple%20of%20Discord%20by%20Jacob%20Jordaens.jpg",
+  "qid": "Q5448026",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%9D%B8%EB%AC%BC%ED%99%94"
+ },
+ "인상주의": {
+  "desc": "19세기 서양 미술사조",
+  "en": "Impressionism",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pierre-Auguste%20Renoir%2C%20Le%20Moulin%20de%20la%20Galette.jpg",
+  "qid": "Q40415",
+  "start": "1860",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%83%81%EC%A3%BC%EC%9D%98"
+ },
+ "입체주의": {
+  "desc": "20세기 초에 프랑스에 일어난 서양미술 표현 양식",
+  "en": "cubism",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Juan%20Gris%20-%20Portrait%20of%20Pablo%20Picasso%20-%20Google%20Art%20Project.jpg",
+  "qid": "Q42934",
+  "start": "1907",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%9E%85%EC%B2%B4%EC%A3%BC%EC%9D%98"
+ },
+ "잉글랜드 회화": {
+  "desc": "잉글랜드 화가의 회화",
+  "en": "English painting",
+  "qid": "Q107424419"
+ },
+ "자연주의": {
+  "desc": "위키백과 동음이의어 문서",
+  "en": "naturalism",
+  "qid": "Q223978",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%9E%90%EC%97%B0%EC%A3%BC%EC%9D%98"
+ },
+ "자포니즘": {
+  "desc": "19세기 서유럽에서 일어난 일본 미술의 영향력을 지칭하는 용어",
+  "en": "Japonisme",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Miss%20Finney%20dancing.jpg",
+  "qid": "Q751880",
+  "start": "1858",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%9E%90%ED%8F%AC%EB%8B%88%EC%A6%98"
+ },
+ "자화상": {
+  "en": "self-portrait",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/D%C3%BCrer%20-%20Selbstbildnis%20im%20Pelzrock%20-%20Alte%20Pinakothek.jpg",
+  "qid": "Q192110",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%9E%90%ED%99%94%EC%83%81"
+ },
+ "전성기 르네상스": {
+  "desc": "16세기 초 이탈리아 도시국가에서 많은 수의 걸작들이 나온 시기",
+  "en": "High Renaissance",
+  "end": "1527",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/God2-Sistine%20Chapel.png",
+  "qid": "Q1474884",
+  "start": "1494",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%A0%84%EC%84%B1%EA%B8%B0_%EB%A5%B4%EB%84%A4%EC%83%81%EC%8A%A4"
+ },
+ "절파": {
+  "en": "Zhe school",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dai%20Jin-Looking%20Three%20Times%20at%20the%20Thatched%20Hut.jpg",
+  "qid": "Q1150941",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%A0%88%ED%8C%8C"
+ },
+ "점묘법": {
+  "en": "pointillism",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/La%20moisson%20%28The%20Harvest%29%20par%20Charles%20Angrand.jpg",
+  "qid": "Q200034",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%A0%90%EB%AC%98%EB%B2%95"
+ },
+ "정물화": {
+  "en": "still life",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kalf%2C%20Willem%20-%20Still%20Life%20with%20Ewer%2C%20Vessels%20and%20Pomegranate%20-%20Google%20Art%20Project.jpg",
+  "qid": "Q170571",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%AC%BC%ED%99%94"
+ },
+ "종교 미술": {
+  "en": "religious art",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sainte%20chapelle%20-%20Upper%20level.jpg",
+  "qid": "Q2864737"
+ },
+ "종교화": {
+  "en": "religious painting",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cristo%20abrazado%20a%20la%20cruz%20%28El%20Greco%2C%20Museo%20del%20Prado%29.jpg",
+  "qid": "Q2414609"
+ },
+ "종합주의": {
+  "en": "synthetism",
+  "qid": "Q847847",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%A2%85%ED%95%A9%EC%A3%BC%EC%9D%98"
+ },
+ "채식사": {
+  "en": "illuminator",
+  "qid": "Q998628"
+ },
+ "초기 르네상스": {
+  "en": "Early Renaissance",
+  "end": "1500",
+  "qid": "Q1472236",
+  "start": "1420"
+ },
+ "초상": {
+  "desc": "인물을 표현한 시각 예술 작품",
+  "en": "portrait",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dama%20z%20gronostajem.jpg",
+  "qid": "Q134307",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%B4%88%EC%83%81"
+ },
+ "초상회화": {
+  "desc": "회화의 한 장르",
+  "en": "portrait painting",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mona%20Lisa%2C%20by%20Leonardo%20da%20Vinci%2C%20from%20C2RMF%20retouched.jpg",
+  "qid": "Q1400853"
+ },
+ "초현실주의": {
+  "desc": "1920년대 초 프랑스를 중심으로 전 세계에 퍼진 문예·예술사조의 하나",
+  "en": "surrealism",
+  "end": "1980",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yvan%20Goll%2C%20Surr%C3%A9alisme%2C%20Manifeste%20du%20surr%C3%A9alisme%2C%20Volume%201%2C%20Number%201%2C%20October%201%2C%201924%2C%20cover%20by%20Robert%20Delaunay.jpg",
+  "qid": "Q39427",
+  "start": "1920",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%B4%88%ED%98%84%EC%8B%A4%EC%A3%BC%EC%9D%98"
+ },
+ "추상 (예술)": {
+  "en": "abstraction",
+  "qid": "Q162150",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%B6%94%EC%83%81_(%EC%98%88%EC%88%A0)"
+ },
+ "추상화": {
+  "desc": "위키미디어 동음이의어 문서",
+  "qid": "Q16220321",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%B6%94%EC%83%81%ED%99%94"
+ },
+ "춘화": {
+  "desc": "남녀 간의 성행위를 적나라하게 묘사한 풍속화",
+  "en": "Chunhwa",
+  "qid": "Q117210317",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%B6%98%ED%99%94"
+ },
+ "카라바조 화파": {
+  "desc": "16세기 바로크 화가 카라바조의 주제와 스타일을 따라한 화가들",
+  "en": "Caravaggisti",
+  "qid": "Q62506",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%B9%B4%EB%9D%BC%EB%B0%94%EC%A1%B0_%ED%99%94%ED%8C%8C"
+ },
+ "카프리치오": {
+  "en": "capriccio",
+  "qid": "Q876812",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%B9%B4%ED%94%84%EB%A6%AC%EC%B9%98%EC%98%A4"
+ },
+ "캐리커처": {
+  "desc": "사물의 특징을 과장해서 노출시켜 풍자적 의도에 따라서 신랄하게 그린 작품",
+  "en": "caricature",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaplin%20caricature.JPG",
+  "qid": "Q482919",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%BA%90%EB%A6%AC%EC%BB%A4%EC%B2%98"
+ },
+ "콰트로첸토": {
+  "desc": "이탈리아의 15세기 예술사 시기",
+  "en": "Quattrocento",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Donatello%20david%20plaster%20replica%20front%201000px%20wide.jpg",
+  "qid": "Q213523",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%EC%BD%B0%ED%8A%B8%EB%A1%9C%EC%B2%B8%ED%86%A0"
+ },
+ "클루아조니즘": {
+  "en": "cloisonnism",
+  "qid": "Q889525",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%81%B4%EB%A3%A8%EC%95%84%EC%A1%B0%EB%8B%88%EC%A6%98"
+ },
+ "테네브리즘": {
+  "desc": "빛의 대비를 사용하는 회화 기법",
+  "en": "tenebrism",
+  "qid": "Q1464842",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%85%8C%EB%84%A4%EB%B8%8C%EB%A6%AC%EC%A6%98"
+ },
+ "트로니": {
+  "en": "tronie",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Meisje%20met%20de%20parel.jpg",
+  "qid": "Q1433099",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%8A%B8%EB%A1%9C%EB%8B%88"
+ },
+ "트롱프뢰유": {
+  "desc": "미술 기법",
+  "en": "trompe-l'œil",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Escaping%20criticism-by%20pere%20borrel%20del%20caso.png",
+  "qid": "Q468930",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%8A%B8%EB%A1%B1%ED%94%84%EB%A2%B0%EC%9C%A0"
+ },
+ "트루바두르 양식": {
+  "en": "Troubadour style",
+  "qid": "Q3501307",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%8A%B8%EB%A3%A8%EB%B0%94%EB%91%90%EB%A5%B4_%EC%96%91%EC%8B%9D"
+ },
+ "페라라 화파": {
+  "desc": "코시모 투라 페라라 스타일을 따르던 화가 집단",
+  "en": "School of Ferrara",
+  "qid": "Q1407578",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%8E%98%EB%9D%BC%EB%9D%BC_%ED%99%94%ED%8C%8C"
+ },
+ "퐁타방 화파": {
+  "desc": "예술 운동",
+  "en": "Pont-Aven School",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20039.jpg",
+  "qid": "Q382056",
+  "start": "1850",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%90%81%ED%83%80%EB%B0%A9_%ED%99%94%ED%8C%8C"
+ },
+ "표현주의": {
+  "desc": "20세기 초에 일어난 미술의 한 양식",
+  "en": "Expressionism",
+  "qid": "Q80113",
+  "start": "1900",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%91%9C%ED%98%84%EC%A3%BC%EC%9D%98"
+ },
+ "풍경화": {
+  "desc": "풍경을 묘사한 그림",
+  "en": "landscape painting",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Salomon%20van%20Ruysdael%20-%20View%20of%20Egmond%20aan%20Zee%20-%20WGA20562.jpg",
+  "qid": "Q191163",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%92%8D%EA%B2%BD%ED%99%94"
+ },
+ "풍속미술": {
+  "desc": "일상생활을 묘사하는 미술 장르",
+  "en": "genre art",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A%20Man%20and%20His%20Dog%20%28Antonio%20Rotta%29.jpg",
+  "qid": "Q1047337"
+ },
+ "풍속화": {
+  "en": "genre painting",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Antonio%20Rotta%20-%20The%20Hopeless%20Case%20-%20Walters%2037182.jpg",
+  "qid": "Q214127",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%92%8D%EC%86%8D%ED%99%94"
+ },
+ "프랑스 르네상스": {
+  "en": "French Renaissance",
+  "end": "1700",
+  "qid": "Q2349908",
+  "start": "1500",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%94%84%EB%9E%91%EC%8A%A4_%EB%A5%B4%EB%84%A4%EC%83%81%EC%8A%A4"
+ },
+ "프레스코": {
+  "desc": "덜마른 회벽에 수성 물감을 사용하여 그리는 기법",
+  "en": "fresco painting",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fra%20Angelico%20-%20The%20Annunciation%20-%20WGA00555.jpg",
+  "qid": "Q134194",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%94%84%EB%A0%88%EC%8A%A4%EC%BD%94"
+ },
+ "플랑드르 바로크 회화": {
+  "en": "Flemish Baroque painting",
+  "end": "1700",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Peter%20Paul%20Rubens%20-%20The%20Descent%20from%20the%20Cross%20%28Antwerp%20Cathedral%29.%2C%20c.%201613.jpg",
+  "qid": "Q1994273",
+  "start": "1585",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%94%8C%EB%9E%91%EB%93%9C%EB%A5%B4_%EB%B0%94%EB%A1%9C%ED%81%AC_%ED%9A%8C%ED%99%94"
+ },
+ "플랑드르파": {
+  "en": "Early Netherlandish painting",
+  "end": "1560",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Van%20Eyck%20-%20Arnolfini%20Portrait.jpg",
+  "qid": "Q443153",
+  "start": "1420"
+ },
+ "피렌체 화파": {
+  "en": "Florentine School",
+  "qid": "Q3357314",
+  "start": "1300",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%94%BC%EB%A0%8C%EC%B2%B4_%ED%99%94%ED%8C%8C"
+ },
+ "하이쿠": {
+  "desc": "일본 정형시의 갈래",
+  "en": "haiku",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rakushisha%20-%20stone%20with%20haiku.jpg",
+  "qid": "Q37707",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%95%98%EC%9D%B4%EC%BF%A0"
+ },
+ "해양풍경화": {
+  "desc": "바다 풍경에서 영감을 받아 묘사한 예술 작품",
+  "en": "marine art",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Oorlogsschepen%20tijdens%20een%20storm%20Rijksmuseum%20SK-A-4856.jpeg",
+  "qid": "Q158607"
+ },
+ "허드슨 리버 화파": {
+  "desc": "미국의 예술 운동",
+  "en": "Hudson River school",
+  "qid": "Q943853",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%97%88%EB%93%9C%EC%8A%A8_%EB%A6%AC%EB%B2%84_%ED%99%94%ED%8C%8C"
+ },
+ "헤이그 화파": {
+  "desc": "예술 운동",
+  "en": "Hague School",
+  "qid": "Q1232633",
+  "start": "1860",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%97%A4%EC%9D%B4%EA%B7%B8_%ED%99%94%ED%8C%8C"
+ },
+ "현대 미술": {
+  "desc": "팝 아트와 개념 미술로 시작하는 현재 시간의 예술",
+  "en": "contemporary art",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Art%20%26%20Language%2C%20Untitled%20Painting%20%281965%29%2C%20Tate%20Modern%2C%20London%20-%2020130627.jpg",
+  "qid": "Q186030",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EB%AF%B8%EC%88%A0"
+ },
+ "화훼화": {
+  "desc": "회화 장르",
+  "en": "floral painting",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jan%20Bruegel%20%28I%29%20-%20Bouquet%20of%20Flowers%20in%20a%20Ceramic%20Vase.jpg",
+  "qid": "Q12303833"
+ },
+ "회화": {
+  "desc": "캔버스 등의 표면에 색을 이용하여 그리는 그림 방식",
+  "en": "painting",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Adriaen%20van%20Ostade%20006.jpg",
+  "qid": "Q11629",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%9A%8C%ED%99%94"
+ },
+ "후기인상주의": {
+  "desc": "프랑스 근대 미술 운동 (1886년~1905년)",
+  "en": "Post-impressionism",
+  "end": "1905",
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Henri%20Rousseau%20%28French%29%20-%20A%20Centennial%20of%20Independence%20-%20Google%20Art%20Project.jpg",
+  "qid": "Q166713",
+  "start": "1886",
+  "wiki_url": "https://ko.wikipedia.org/wiki/%ED%9B%84%EA%B8%B0%EC%9D%B8%EC%83%81%EC%A3%BC%EC%9D%98"
+ }
+}

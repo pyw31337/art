@@ -326,37 +326,39 @@ def artist_page(a: dict, prof: dict, wiki_short: dict, works: list[dict], dossie
               {"t": "유튜브 해설 찾기", "u": f"https://www.youtube.com/results?search_query={name_q}+%EC%9E%91%ED%92%88+%ED%95%B4%EC%84%A4"}]
     facts = []
     lt = life_text(f)
-    def maps_url(coord, name):
-        if not coord:
-            return ""
-        # Wikidata Point is "Point(lon lat)"
-        import re
-        m = re.search(r"Point\(([-\d.]+) ([-\d.]+)\)", str(coord))
-        if m:
-            lon, lat = m.group(1), m.group(2)
-            q = urllib.parse.quote(name or f"{lat},{lon}")
-            return f"https://www.google.com/maps/search/?api=1&query={q}"
-        return ""
+    places_ = (prof.get("_places") or {})
 
-    bp = f.get("birthplace")
-    dp = f.get("deathplace")
-    bp_url = f.get("birth_maps") or maps_url(f.get("birth_coord"), bp)
-    dp_url = f.get("death_maps") or maps_url(f.get("death_coord"), dp)
+    def geo(place: dict | None, name: str) -> dict:
+        """좌표가 있으면 정확한 지도·거리뷰(좁은 곳만), 없으면 이름 검색"""
+        if place and place.get("lat") is not None:
+            ll = f"{place['lat']},{place['lon']}"
+            g = {"maps": "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(ll), "coord": [place["lat"], place["lon"]]}
+            if not place.get("settlement"):
+                g["street"] = f"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint={ll}"
+            return g
+        return {"maps": maps_url(name)} if name else {}
 
-    for k, v, url in (("생몰", lt, ""), ("출생지", bp, bp_url), ("사망지", dp, dp_url),
-                      ("국적", ", ".join(f.get("nationality", [])[:2]), ""),
-                      ("직업", ", ".join(f.get("occupations", [])[:4]), ""),
-                      ("사조", ", ".join(f.get("movements", [])[:4]), ""),
-                      ("장르", ", ".join(f.get("genres", [])[:4]), ""),
-                      ("스승", ", ".join(f.get("teachers", [])[:4]), ""),
-                      ("제자", ", ".join(f.get("students", [])[:5]), ""),
-                      ("영향을 받은 인물", ", ".join(f.get("influenced_by", [])[:5]), ""),
-                      ("대표작", ", ".join(f.get("notable_works", [])[:8]), "")):
+    def pname(place: dict | None) -> str:
+        return (place or {}).get("ko") or (place or {}).get("en") or ""
+
+    bp = f.get("birthplace") or pname(places_.get("birth"))
+    dp = f.get("deathplace") or pname(places_.get("death"))
+    burial = pname(places_.get("burial"))
+    homes = [h for h in places_.get("residences", []) if pname(h)][:6]
+    for k, v, g in (("생몰", lt, {}), ("출생지", bp, geo(places_.get("birth"), bp)), ("사망지", dp, geo(places_.get("death"), dp)),
+                    ("묘소", burial, geo(places_.get("burial"), burial)),
+                    ("국적", ", ".join(f.get("nationality", [])[:2]), {}),
+                    ("직업", ", ".join(f.get("occupations", [])[:4]), {}),
+                    ("사조", ", ".join(f.get("movements", [])[:4]), {}),
+                    ("장르", ", ".join(f.get("genres", [])[:4]), {}),
+                    ("스승", ", ".join(f.get("teachers", [])[:4]), {}),
+                    ("제자", ", ".join(f.get("students", [])[:5]), {}),
+                    ("영향을 받은 인물", ", ".join(f.get("influenced_by", [])[:5]), {}),
+                    ("대표작", ", ".join(f.get("notable_works", [])[:8]), {})):
         if v:
-            item = {"k": k, "v": v}
-            if url:
-                item["maps"] = url
-            facts.append(item)
+            facts.append({"k": k, "v": v, **g})
+    if homes:  # 살았던 곳: 장소마다 지도·거리뷰
+        facts.append({"k": "살았던 곳", "v": ", ".join(pname(h) for h in homes), "items": [{"v": pname(h), **geo(h, pname(h))} for h in homes]})
     src = []
     if secs or wiki_short:
         src.append("위키백과 (CC BY-SA 4.0)")

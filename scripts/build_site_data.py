@@ -786,6 +786,10 @@ def main():
     artists.sort(key=lambda a: -a["count"])
     # 작가 프로필(위키데이터·위키백과) → 초상 우선 썸네일, 생몰 보정, 작가별 '삶과 예술' 페이지
     profiles = cat_lib.load_json(ROOT / "data/enrich/artist_profiles.json", {}) or {}
+    # 작가 장소 좌표 (scripts/enrich/artist_places.py) → 작가 페이지 지도·거리뷰
+    for aid_, pl_ in (cat_lib.load_json(ROOT / "data/enrich/artist_places.json", {}) or {}).items():
+        if aid_ in profiles:
+            profiles[aid_]["_places"] = pl_
     avatar_cache = cat_lib.load_json(ROOT / "data/enrich/avatar_cache.json", {}) or {}
     avatar_src = {}
     for a in artists:
@@ -1676,3 +1680,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent / "ui"))
     import postbuild  # noqa: E402
     postbuild.run(OUT)
+    # 미술 용어 사전 (사조·장르·기법 — 편집 원고 + 위키 보충 + 이 카탈로그의 작가·작품): scripts/build_glossary.py
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import build_glossary  # noqa: E402
+    build_glossary.main()
