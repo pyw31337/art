@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-04T00:44:04+00:00",
+ "generated_at": "2026-12-04T01:16:25+00:00",
  "build": {
-  "id": "47446e2e939b",
-  "built_at": "2026-12-04T00:42:52+00:00",
+  "id": "9520a58682a4",
+  "built_at": "2026-12-04T01:15:14+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -16,27 +16,27 @@
   "low": 2
  },
  "totals": {
-  "works": 63797,
+  "works": 63056,
   "photos": 32273,
-  "items": 96070,
-  "museums": 176,
-  "major_museums": 96,
-  "museums_50plus": 96,
+  "items": 95329,
+  "museums": 168,
+  "major_museums": 92,
+  "museums_50plus": 92,
   "by_genre": {
    "modern": 11647,
    "print": 3015,
    "painting": 37592,
-   "object": 6547,
+   "object": 5806,
    "sculpture": 1222,
    "photo_art": 3774,
    "photo": 31463,
    "contemporary": 810
   },
   "topics": 119,
-  "artists": 4495,
+  "artists": 4486,
   "themes": 76,
   "highlights": 943,
-  "objects": 7769
+  "objects": 7028
  },
  "rights": {
   "by_rights": {
@@ -45,52 +45,52 @@
    "cc0": 24124,
    "pd": 27731,
    "open": 2430,
-   "kogl": 1613
+   "kogl": 872
   },
   "verified": 51889,
   "unverified": 7865,
-  "verified_pct": 81.3
+  "verified_pct": 82.3
  },
  "coverage": {
   "r2_images": {
-   "n": 16983,
-   "of": 63797,
-   "pct": 26.6
+   "n": 16242,
+   "of": 63056,
+   "pct": 25.8
   },
   "docent_ko": {
-   "n": 2028,
-   "of": 63797,
-   "pct": 3.2
+   "n": 1357,
+   "of": 63056,
+   "pct": 2.2
   },
   "voice": {
    "n": 39,
-   "of": 63797,
+   "of": 63056,
    "pct": 0.1
   },
   "focal": {
    "n": 40009,
-   "of": 96070,
-   "pct": 41.6
+   "of": 95329,
+   "pct": 42.0
   },
   "palette": {
    "n": 8006,
-   "of": 63797,
-   "pct": 12.5
+   "of": 63056,
+   "pct": 12.7
   },
   "rights_verified": {
    "n": 51889,
-   "of": 63797,
-   "pct": 81.3
+   "of": 63056,
+   "pct": 82.3
   },
   "wikipedia": {
    "n": 1229,
-   "of": 63797,
+   "of": 63056,
    "pct": 1.9
   },
   "video": {
    "n": 14993,
-   "of": 63797,
-   "pct": 23.5
+   "of": 63056,
+   "pct": 23.8
   }
  },
  "collect": {
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-03T21:47:33+00:00",
-    "cursor_age_hours": 2.9,
+    "cursor_age_hours": 3.5,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-03T21:48:36+00:00",
-    "cursor_age_hours": 2.9,
+    "cursor_age_hours": 3.5,
     "auto": true
    },
    {
@@ -158,7 +158,7 @@
    },
    {
     "id": "emu",
-    "stored": 1613,
+    "stored": 872,
     "status": "unknown",
     "new": null,
     "seconds": null,
@@ -218,7 +218,7 @@
      "topic:sunflower": "cursor:AoREQn+Cw5DulQM2LzEzMTAvQk9UQU5ZWExYMjMxNzIzMw== done:False"
     },
     "cursor_updated_at": "2026-12-03T20:59:17+00:00",
-    "cursor_age_hours": 3.7,
+    "cursor_age_hours": 4.3,
     "auto": false
    },
    {
@@ -236,7 +236,7 @@
      "topics": "1곳 · 합계 1"
     },
     "cursor_updated_at": "2026-12-03T21:49:33+00:00",
-    "cursor_age_hours": 2.9,
+    "cursor_age_hours": 3.4,
     "auto": true
    },
    {
@@ -252,7 +252,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-03T20:59:11+00:00",
-    "cursor_age_hours": 3.7,
+    "cursor_age_hours": 4.3,
     "auto": false
    },
    {
@@ -277,7 +277,7 @@
      "calls_last": 2
     },
     "cursor_updated_at": "2026-12-03T20:59:13+00:00",
-    "cursor_age_hours": 3.7,
+    "cursor_age_hours": 4.3,
     "auto": false
    },
    {
@@ -293,7 +293,7 @@
      "idx": 65
     },
     "cursor_updated_at": "2026-12-03T21:05:44+00:00",
-    "cursor_age_hours": 3.6,
+    "cursor_age_hours": 4.2,
     "auto": false
    }
   ],
@@ -310,11 +310,11 @@
    },
    "quality": {
     "status": "success",
-    "with_korean_docent": 2028
+    "with_korean_docent": 1357
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-04T00:42:52+00:00"
+    "built_at": "2026-12-04T01:15:14+00:00"
    }
   },
   "nodes": [
@@ -332,7 +332,7 @@
      "standardize"
     ],
     "finished_at": "2026-12-03T23:04:47+00:00",
-    "age_hours": 1.7,
+    "age_hours": 2.2,
     "vault_free_gb": 398.1,
     "vault_total_gb": 536.7,
     "materialize": {
@@ -354,7 +354,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-03T04:14:26+00:00",
-    "age_hours": 20.5,
+    "age_hours": 21.0,
     "vault_free_gb": 4016.1,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -753,14 +753,6 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01003022001",
-   "name": "한밭교육박물관",
-   "city": "",
-   "count": 397,
-   "auto": false,
-   "building_photo": true
-  },
-  {
    "id": "hungarian_ng",
    "name": "부다페스트 헝가리 국립미술관",
    "city": "헝가리 부다페스트",
@@ -772,7 +764,7 @@
    "id": "nmk",
    "name": "국립중앙박물관 & 간송미술관",
    "city": "대한민국 서울 용산 (Seoul, Korea)",
-   "count": 388,
+   "count": 387,
    "auto": false,
    "building_photo": true
   },
@@ -1057,14 +1049,6 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01003027001",
-   "name": "제주교육박물관",
-   "city": "",
-   "count": 101,
-   "auto": false,
-   "building_photo": false
-  },
-  {
    "id": "rouen",
    "name": "루앙 미술관",
    "city": "프랑스 루앙",
@@ -1102,7 +1086,7 @@
    "city": "",
    "count": 84,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "glyptotek",
@@ -1113,26 +1097,10 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01003424002",
-   "name": "대구교육박물관",
-   "city": "",
-   "count": 68,
-   "auto": false,
-   "building_photo": false
-  },
-  {
    "id": "marmottan",
    "name": "파리 마르모탕 모네 미술관",
    "city": "프랑스 파리",
    "count": 65,
-   "auto": false,
-   "building_photo": true
-  },
-  {
-   "id": "emu_ps01002001001",
-   "name": "국립민속박물관",
-   "city": "",
-   "count": 56,
    "auto": false,
    "building_photo": true
   },
@@ -1143,14 +1111,6 @@
    "count": 48,
    "auto": false,
    "building_photo": true
-  },
-  {
-   "id": "emu_ps01003464001",
-   "name": "부천시립박물관",
-   "city": "",
-   "count": 48,
-   "auto": false,
-   "building_photo": false
   },
   {
    "id": "palace_museum",
@@ -1169,14 +1129,6 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01002025001",
-   "name": "대한민국역사박물관",
-   "city": "",
-   "count": 27,
-   "auto": false,
-   "building_photo": true
-  },
-  {
    "id": "emu_ps01002011022",
    "name": "국립고궁박물관",
    "city": "",
@@ -1185,20 +1137,20 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01003424003",
-   "name": "대구교육박물관",
-   "city": "",
-   "count": 19,
-   "auto": false,
-   "building_photo": false
-  },
-  {
    "id": "emu_ps01003144002",
    "name": "상주박물관",
    "city": "",
-   "count": 18,
+   "count": 17,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
+  },
+  {
+   "id": "emu_ps01002001001",
+   "name": "국립민속박물관",
+   "city": "",
+   "count": 16,
+   "auto": false,
+   "building_photo": true
   },
   {
    "id": "emu_ps01003005002",
@@ -1209,26 +1161,10 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01003144003",
-   "name": "상주박물관",
+   "id": "emu_ps01003022001",
+   "name": "한밭교육박물관",
    "city": "",
    "count": 16,
-   "auto": false,
-   "building_photo": false
-  },
-  {
-   "id": "emu_ps01003069001",
-   "name": "속초시립",
-   "city": "",
-   "count": 14,
-   "auto": false,
-   "building_photo": false
-  },
-  {
-   "id": "emu_ps01003087001",
-   "name": "울산박물관",
-   "city": "",
-   "count": 14,
    "auto": false,
    "building_photo": true
   },
@@ -1249,7 +1185,15 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01002025008",
+   "id": "emu_ps01003464001",
+   "name": "부천시립박물관",
+   "city": "",
+   "count": 13,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "emu_ps01002025001",
    "name": "대한민국역사박물관",
    "city": "",
    "count": 12,
@@ -1265,18 +1209,10 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01003430001",
-   "name": "송파책박물관",
+   "id": "emu_ps01003087001",
+   "name": "울산박물관",
    "city": "",
-   "count": 11,
-   "auto": false,
-   "building_photo": false
-  },
-  {
-   "id": "emu_ps01002034007",
-   "name": "국립한글박물관",
-   "city": "",
-   "count": 10,
+   "count": 12,
    "auto": false,
    "building_photo": true
   },
@@ -1305,14 +1241,6 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01003013001",
-   "name": "광주광역시시립민속박물관",
-   "city": "",
-   "count": 9,
-   "auto": false,
-   "building_photo": false
-  },
-  {
    "id": "emu_ps01003018001",
    "name": "청주고인쇄박물관",
    "city": "",
@@ -1321,24 +1249,16 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01003099001",
-   "name": "최용신기념관",
+   "id": "emu_ps01003144003",
+   "name": "상주박물관",
    "city": "",
    "count": 9,
    "auto": false,
    "building_photo": true
   },
   {
-   "id": "emu_ps01002001012",
-   "name": "국립민속박물관",
-   "city": "",
-   "count": 7,
-   "auto": false,
-   "building_photo": true
-  },
-  {
-   "id": "emu_ps01002034006",
-   "name": "국립한글박물관",
+   "id": "emu_ps01003430001",
+   "name": "송파책박물관",
    "city": "",
    "count": 7,
    "auto": false,
@@ -1361,14 +1281,6 @@
    "building_photo": false
   },
   {
-   "id": "emu_ps01003318001",
-   "name": "부산근현대역사관",
-   "city": "",
-   "count": 6,
-   "auto": false,
-   "building_photo": false
-  },
-  {
    "id": "emu_ps01002006002",
    "name": "국립수목원 산림박물관",
    "city": "",
@@ -1377,8 +1289,24 @@
    "building_photo": false
   },
   {
-   "id": "emu_ps01003022002",
-   "name": "한밭교육박물관",
+   "id": "emu_ps01003013001",
+   "name": "광주광역시시립민속박물관",
+   "city": "",
+   "count": 5,
+   "auto": false,
+   "building_photo": false
+  },
+  {
+   "id": "emu_ps01003318001",
+   "name": "부산근현대역사관",
+   "city": "",
+   "count": 5,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "emu_ps01002025008",
+   "name": "대한민국역사박물관",
    "city": "",
    "count": 4,
    "auto": false,
@@ -1393,16 +1321,16 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01003040001",
-   "name": "원주역사박물관",
+   "id": "emu_ps01003044002",
+   "name": "전주역사",
    "city": "",
    "count": 4,
    "auto": false,
-   "building_photo": true
+   "building_photo": false
   },
   {
-   "id": "emu_ps01003044002",
-   "name": "전주역사",
+   "id": "emu_ps01003069001",
+   "name": "속초시립",
    "city": "",
    "count": 4,
    "auto": false,
@@ -1449,30 +1377,6 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01002025003",
-   "name": "대한민국역사박물관",
-   "city": "",
-   "count": 3,
-   "auto": false,
-   "building_photo": true
-  },
-  {
-   "id": "emu_ps01002036001",
-   "name": "여성사전시관",
-   "city": "",
-   "count": 3,
-   "auto": false,
-   "building_photo": false
-  },
-  {
-   "id": "emu_ps01002046009",
-   "name": "국립6.25전쟁납북자기념관",
-   "city": "",
-   "count": 3,
-   "auto": false,
-   "building_photo": false
-  },
-  {
    "id": "emu_ps01003019001",
    "name": "안동시립민속박물관",
    "city": "",
@@ -1481,12 +1385,12 @@
    "building_photo": false
   },
   {
-   "id": "emu_ps01003044001",
-   "name": "전주역사",
+   "id": "emu_ps01003040001",
+   "name": "원주역사박물관",
    "city": "",
    "count": 3,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003098001",
@@ -1502,7 +1406,7 @@
    "city": "",
    "count": 3,
    "auto": false,
-   "building_photo": true
+   "building_photo": false
   },
   {
    "id": "louvre_paris",
@@ -1545,6 +1449,22 @@
    "building_photo": true
   },
   {
+   "id": "emu_ps01002025003",
+   "name": "대한민국역사박물관",
+   "city": "",
+   "count": 2,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "emu_ps01002034007",
+   "name": "국립한글박물관",
+   "city": "",
+   "count": 2,
+   "auto": false,
+   "building_photo": false
+  },
+  {
    "id": "emu_ps01003003001",
    "name": "밀양시립",
    "city": "",
@@ -1553,16 +1473,16 @@
    "building_photo": false
   },
   {
-   "id": "emu_ps01003288002",
-   "name": "한국만화박물관",
+   "id": "emu_ps01003022002",
+   "name": "한밭교육박물관",
    "city": "",
    "count": 2,
    "auto": false,
    "building_photo": true
   },
   {
-   "id": "emu_ps01003304001",
-   "name": "대구근대역사관",
+   "id": "emu_ps01003288002",
+   "name": "한국만화박물관",
    "city": "",
    "count": 2,
    "auto": false,
@@ -1633,12 +1553,20 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01002025004",
-   "name": "대한민국역사박물관",
+   "id": "emu_ps01002001012",
+   "name": "국립민속박물관",
    "city": "",
    "count": 1,
    "auto": false,
    "building_photo": true
+  },
+  {
+   "id": "emu_ps01002034006",
+   "name": "국립한글박물관",
+   "city": "",
+   "count": 1,
+   "auto": false,
+   "building_photo": false
   },
   {
    "id": "emu_ps01002035001",
@@ -1646,7 +1574,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002046002",
@@ -1662,7 +1590,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003034001",
@@ -1671,6 +1599,14 @@
    "count": 1,
    "auto": false,
    "building_photo": true
+  },
+  {
+   "id": "emu_ps01003044001",
+   "name": "전주역사",
+   "city": "",
+   "count": 1,
+   "auto": false,
+   "building_photo": false
   },
   {
    "id": "emu_ps01003090002",
@@ -1686,27 +1622,11 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
-  },
-  {
-   "id": "emu_ps01003139002",
-   "name": "은평역사한옥박물관",
-   "city": "",
-   "count": 1,
-   "auto": false,
    "building_photo": true
   },
   {
    "id": "emu_ps01003156127",
    "name": "충청남도역사문화연구원",
-   "city": "",
-   "count": 1,
-   "auto": false,
-   "building_photo": false
-  },
-  {
-   "id": "emu_ps01003256004",
-   "name": "강원특별자치도탄광문화촌",
    "city": "",
    "count": 1,
    "auto": false,
@@ -1719,6 +1639,14 @@
    "count": 1,
    "auto": false,
    "building_photo": false
+  },
+  {
+   "id": "emu_ps01003304001",
+   "name": "대구근대역사관",
+   "city": "",
+   "count": 1,
+   "auto": false,
+   "building_photo": true
   },
   {
    "id": "emu_ps01003305001",
@@ -1742,11 +1670,19 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003319112",
    "name": "수원시박물관",
+   "city": "",
+   "count": 1,
+   "auto": false,
+   "building_photo": false
+  },
+  {
+   "id": "emu_ps01003424002",
+   "name": "대구교육박물관",
    "city": "",
    "count": 1,
    "auto": false,
@@ -1766,7 +1702,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003453001",
@@ -1793,7 +1729,7 @@
    "severity": "high",
    "key": "rights-unverified",
    "title": "이용조건을 확인하지 못한 작품",
-   "detail": "작품의 12.3% — 공개·재사용 전에 출처 확인이 필요합니다.",
+   "detail": "작품의 12.5% — 공개·재사용 전에 출처 확인이 필요합니다.",
    "count": 7865,
    "action": null
   },
@@ -1802,22 +1738,22 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 56061,
+   "count": 55320,
    "action": null
   },
   {
    "severity": "medium",
    "key": "docent-gap",
    "title": "한국어 해설이 없는 작품",
-   "detail": "해설 보유율 3.2% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다.",
-   "count": 61769,
+   "detail": "해설 보유율 2.2% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다.",
+   "count": 61699,
    "action": null
   },
   {
    "severity": "medium",
    "key": "museum-thin",
    "title": "작품 10점 미만 미술관",
-   "detail": "국립고궁박물관, 광주광역시시립민속박물관, 청주고인쇄박물관, 최용신기념관, 국립민속박물관, 국립한글박물관 …",
+   "detail": "국립고궁박물관, 청주고인쇄박물관, 상주박물관, 송파책박물관, 인천시립박물관, 충청남도역사문화연구원 …",
    "count": 60,
    "action": {
     "label": "미술관 확대 계획",
@@ -1828,7 +1764,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1263MB",
+   "detail": "1256MB",
    "count": null,
    "action": null
   },
@@ -1836,8 +1772,8 @@
    "severity": "low",
    "key": "voice-gap",
    "title": "녹음된 음성 도슨트가 적음",
-   "detail": "39점 / 63797점",
-   "count": 63758,
+   "detail": "39점 / 63056점",
+   "count": 63017,
    "action": null
   },
   {
@@ -1850,17 +1786,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1262706635,
+  "site_bytes": 1255948470,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 643681474,
-   "w": 494238528,
+   "data": 640896580,
+   "w": 490332963,
    "assets": 117001970,
-   "app": 7784663
+   "app": 7716957
   },
   "r2": {
    "measured_at": "2026-12-03T22:17:07+00:00",
-   "age_hours": 2.4,
+   "age_hours": 3.0,
    "bucket": "letsart-masterpieces",
    "objects": 35134,
    "bytes": 5891951711,
@@ -1918,8 +1854,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261204T004403Z",
-  "observability_observed_at": "2026-12-04T00:44:03.422283+00:00"
+  "observability_run_id": "art-20261204T011625Z",
+  "observability_observed_at": "2026-12-04T01:16:25.260492+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
