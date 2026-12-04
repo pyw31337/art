@@ -565,6 +565,7 @@ def main():
     ap.add_argument("--limit", type=int, default=300, help="이번 실행에서 이미지 처리할 최대 작품 수")
     ap.add_argument("--audio", type=int, default=40, help="이번 실행에서 음성 도슨트를 만들 최대 작품 수 (0 이면 건너뜀)")
     ap.add_argument("--summarize", type=int, default=8, help="로컬 AI 로 프로필을 다듬을 작가 수 (0 이면 건너뜀)")
+    ap.add_argument("--translate-desc", type=int, default=40, help="미술관 영문 해설을 로컬 LLM 으로 한국어로 옮길 작품 수 (0 이면 건너뜀)")
     ap.add_argument("--naturalize", type=int, default=30, help="로컬 LLM 으로 구어체로 다듬을 작품 수 (0 이면 건너뜀)")
     ap.add_argument("--audio-minutes", type=float, default=60, help="음성 생성에 쓰는 최대 시간(분)")
     ap.add_argument("--standardize", type=int, default=1500, help="R2 원화를 외장하드에 백업 후 저용량 WebP(1920px/q70)로 재압축할 수 (0 이면 건너뜀)")
@@ -676,7 +677,7 @@ def run_steps(a, node, roles, ephemeral, vault, vault_path):
     st = {}
     started = catalog.now_iso()
     if a.only == "audio":
-        a.discover = a.photos = a.standardize = a.summarize = a.naturalize = 0
+        a.discover = a.photos = a.standardize = a.summarize = a.naturalize = a.translate_desc = 0
         a.limit = 0
     if a.discover > 0 and "discover" in roles:
         subprocess.run([sys.executable, str(ROOT / "scripts/collect/open_access_collector.py"),
@@ -693,6 +694,8 @@ def run_steps(a, node, roles, ephemeral, vault, vault_path):
     if a.summarize > 0 and "naturalize" in roles:
         # 작가 프로필의 짧은 요약·챕터 핵심·연표 제목을 로컬 AI 로 다듬는다 (원문은 그대로, 작가 shard 로 두 기기가 나눠서)
         subprocess.run([sys.executable, str(ROOT / "scripts/enrich/summarize_profiles.py"), "--node", node, "--artists", str(a.summarize)], check=False)
+    if a.translate_desc > 0 and "naturalize" in roles:  # 한국어 해설이 없는 작품의 영문 해설을 한국어로 (원문 해시로 검증·AI 번역 표기)
+        subprocess.run([sys.executable, str(ROOT / "scripts/enrich/translate_desc_en.py"), "--node", node, "--limit", str(a.translate_desc)], check=False)
     if a.naturalize > 0 and "naturalize" in roles:  # 음성 합성 전에 구어체로 다듬어 두면 이번 실행에서 바로 자연스러운 음성이 만들어진다
         subprocess.run([sys.executable, str(ROOT / "scripts/enrich/naturalize_docent.py"), "--node", node, "--limit", str(a.naturalize)], check=False)
     voice_job = (Path.home() / "Library/LaunchAgents/com.letsart.voice.plist").exists()
