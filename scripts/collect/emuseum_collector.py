@@ -126,6 +126,13 @@ def probe(api: Api):
             txt = ET.tostring(root, encoding="unicode")
             for m in re.finditer(r"공공누리|KOGL|kogl|copyright|license|저작", txt):
                 print("  rights hint:", mask(txt[max(0, m.start() - 120): m.start() + 120]))
+    # 용도/기능 분류 코드 체계 (PS09) — 목록 응답의 purposeCode 로 교과서류를 상세 조회 없이 걸러내기 위해
+    for pc in ("PS09", "PS09009", "PS09009003"):
+        try:
+            tot, rs, _ = api.rows("code", parentCode=pc, numOfRows=100, pageNo=1)
+            print(f"[probe] code {pc} total={tot}:", " | ".join(f"{r.get('code')}={r.get('nameKr') or r.get('name')}" for r in rs))
+        except Exception as e:  # noqa: BLE001
+            print(f"[probe] code {pc} 실패: {str(e)[:100]}")
     # 전수 수집 가능성: 키워드 없이·기관 코드로 목록을 받을 수 있는지, 한 번에 몇 건까지 받는지
     for label, params in (("키워드 없음", {}), ("museumCode=PS01003027001", {"museumCode": "PS01003027001"}),
                           ("pageSize 100", {"numOfRows": 100})):
