@@ -592,6 +592,8 @@ def main():
         # cc0 · pd(퍼블릭 도메인) · open(원화는 퍼블릭 도메인, 사진 파일이 CC BY/BY-SA — 출처 표시)
         rights = ("cc0" if "cc0" in lic else "pd" if ("public domain" in lic or src == "aic") else "open" if lic.startswith("cc by")
                   else "kogl" if lic.startswith("kogl") else "cc0")  # kogl: 공공누리 (e뮤지엄) — 유형은 license
+        if prefix == "emu" and re.search(r"교과용도서|학사자료|학습용교구|교수자료|교재|참고서|지도서", a.get("classification") or ""):
+            continue  # 교과서·교구·학사자료는 미술 작품이 아니다 (scripts/collect/emuseum_collector.py 도 같은 기준으로 새로 받지 않는다)
         t_ko, t_en = clean(a.get("title") or a.get("title_en")), clean(a.get("title_en"))
         genre = a.get("genre") or ""
         if prefix == "si":
@@ -772,8 +774,17 @@ def main():
     mus_cache = cat_lib.load_json(ROOT / "data/enrich/avatar_cache.json", {}) or {}
     museum_photo_src = {}
     auto_photo = cat_lib.load_json(ROOT / "data/enrich/museum_photos_auto.json", {}) or {}  # scripts/enrich/museum_photos_wiki.py (위키데이터·위키백과 대표 이미지)
+    tour_photo = cat_lib.load_json(ROOT / "data/enrich/museum_photos_tour.json", {}) or {}  # scripts/enrich/museum_photos_tourapi.py (한국관광공사 · 공공누리 제1유형)
     for m in museums:
-        photo = (visit_cfg.get(m["id"]) or {}).get("photo") or (auto_photo.get(re.sub(r"\s*\(.*?\)", "", m["name"]).strip()) or {}).get("photo")
+        mname_ = re.sub(r"\s*\(.*?\)", "", m["name"]).strip()
+        photo = (visit_cfg.get(m["id"]) or {}).get("photo") or (auto_photo.get(mname_) or {}).get("photo")
+        if not photo and (tour_photo.get(mname_) or {}).get("url"):  # 위키미디어 사진이 없는 곳 — 관광공사 사진(전체 주소)
+            url_ = tour_photo[mname_]["url"]
+            museum_photo_src[m["id"]] = url_
+            m["cover"] = m["thumb"] = url_
+            m["building_photo"] = 1
+            m["photo_credit"] = tour_photo[mname_].get("credit")
+            continue
         if not photo:
             continue
         src = prof_lib.commons_file_thumb(photo, 1920)

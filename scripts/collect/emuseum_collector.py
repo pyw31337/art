@@ -135,6 +135,28 @@ def probe(api: Api):
             print(f"[probe] {op} {params} 실패: {e}")
 
 
+def probe_new(key: str):
+    """2026-12 e뮤지엄 안내: 기존 '전국 박물관 유물정보' OpenAPI 는 신규 'e뮤지엄 박물관 소장품 정보'로 대체(기존 주소는 90일 유지 후 중단).
+    새 주소가 같은 키로 열리는지 확인한다 (키·토큰은 가린다)."""
+    for base in ("https://www.emuseum.go.kr/openapi", "http://www.emuseum.go.kr/openapi", "https://apis.data.go.kr/1371028/openapi"):
+        for op, q in (("relic/list", "name=%EC%82%B0%EC%88%98&numOfRows=2&pageNo=1"), ("code", "")):
+            url = f"{base}/{op}?serviceKey={key_param(key)}&{q}"
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
+                    body = r.read().decode("utf-8", "replace")
+                    print(f"[probe-new] {base}/{op} → HTTP {r.status} · {len(body)}자 · {mask(body[:300])}")
+            except Exception as e:  # noqa: BLE001
+                print(f"[probe-new] {base}/{op} → 실패 {type(e).__name__} {str(e)[:100]}")
+
+
+NOT_ART = re.compile(r"교과용도서|학사자료|학습용교구|교수자료|교재|참고서|지도서")
+
+
+def is_art_like(d: dict) -> bool:
+    """분류(purposeName3·4)가 교과서·학사자료·학습교구면 미술 작품이 아니다 (한밭·제주·대구 교육박물관의 산수(算數) 교과서 등 — 2026-12-04)"""
+    return not NOT_ART.search(" ".join(str(d.get(k) or "") for k in ("purposeName2", "purposeName3", "purposeName4")))
+
+
 def kogl_type(f: dict) -> int | None:
     """공공누리 유형: 응답 필드 glsv (1~4, 'OPEN-API 가이드' 명세). 없으면 다른 필드에서 문구로 찾는다."""
     g = str(f.get("glsv") or "").strip()
@@ -199,6 +221,7 @@ def main():
     api.deadline = t0 + a.max_seconds
     if a.probe:
         probe(api)
+        probe_new(key)
         return
     from lib.r2 import R2, public_url
     r2 = R2()
@@ -261,6 +284,9 @@ def main():
                     if v and not d.get(k):
                         d[k] = v
             known.add(wid)
+            if not is_art_like(d):  # 교과서·교구·학사자료는 미술 작품이 아니다 — 이미지도 올리지 않는다 (known 에 넣어 다시 조회하지 않음)
+                stat["not_art"] = stat.get("not_art", 0) + 1
+                continue
             kt = kogl_type(d)
             if not kt:
                 stat["no_kogl"] += 1
