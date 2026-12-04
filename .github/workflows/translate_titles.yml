@@ -3,8 +3,7 @@ name: 작품 제목 한국어 번역 (DeepL)
 # 공식·사전·규칙으로 못 채운 작품 제목을 DeepL API Free(월 50만 자)로 번역 → 재빌드.
 # 하루 40만 자까지(무료 한도 안에서 이어 받기). 키: GitHub Secrets DEEPL_API_KEY (없으면 GOOGLE_TRANSLATE_KEY)
 on:
-  schedule:
-    - cron: '30 19 * * *'   # 04:30 KST
+  # 2026-12-04 영우님 지시로 보류 — 기계 번역은 공식 한글 제목이 아니라서 자동 실행을 멈춤(기존 '참고 번역'은 유지). 필요하면 수동 실행만.
   workflow_dispatch:
     inputs:
       max_chars:

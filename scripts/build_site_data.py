@@ -462,6 +462,7 @@ def main():
     media_map = cat_lib.load_media()                     # 노드가 외장하드·R2 에 저장한 이미지
     wiki_works = load("enrich/wiki_works.json", {}) or {}
     ko_dict = load_ko_titles()
+    ko_manual_keys = {(a_, title_key(en_)) for a_, rows_ in (cat_lib.load_json(ROOT / "config/ko_titles_manual.json", {}) or {}).items() if not a_.startswith("_") for en_ in rows_}
     ko_cols = load_ko_cols()
     wiki_artists = load("enrich/wiki_artists.json", {}) or {}
     audio_map = load_audio()
@@ -632,6 +633,11 @@ def main():
         spec_rx.append((tm, am, clean(v.get("behind_story")), clean(v.get("source"))))
 
     story_uses: Counter = Counter()
+    ko_dup = Counter()  # 우리 카탈로그에 같은 (작가, 영어 제목) 작품이 둘 이상이면 자동 매칭으로는 어느 것인지 알 수 없다
+    for w_ in works.values():
+        en_ = w_.get("title_en") if re.search(r"[가-힣]", w_.get("title") or "") else w_.get("title")
+        if w_.get("artist_id") and en_:
+            ko_dup[(w_["artist_id"], title_key(en_))] += 1
     for w in works.values():
         w["year_n"] = year_num(w.get("year"))
         name_key = w["artist_en"] or w["artist"]
@@ -669,7 +675,9 @@ def main():
             w["title_en"], w["title"] = w["title"], ww["ko_label"]
         # 한국어 제목 사전 (위키데이터 작가별 작품 + 수동 사전): 영어 원제로 찾아 한국어 제목·별칭을 붙인다
         en_title = w.get("title_en") if re.search(r"[가-힣]", w["title"] or "") else w["title"]
-        kos = ko_dict.get((w.get("artist_id") or "", title_key(en_title))) or ko_dict.get(("*", title_key(en_title)))
+        ko_k = (w.get("artist_id") or "", title_key(en_title))
+        kos = None if (ko_dup.get(ko_k, 0) > 1 and ko_k not in ko_manual_keys) else ko_dict.get(ko_k)
+        kos = kos or ko_dict.get(("*", title_key(en_title)))
         if kos:
             if not re.search(r"[가-힣]", w["title"] or ""):
                 w["title_en"], w["title"] = w["title"], kos[0]
@@ -785,14 +793,16 @@ def main():
         if not photo and (user_photo.get(m["id"]) or {}).get("url"):
             url_ = user_photo[m["id"]]["url"]
             museum_photo_src[m["id"]] = url_
-            m["cover"] = m["thumb"] = url_
+            hit_ = mus_cache.get("museum:" + m["id"]) or {}
+            m["cover"], m["thumb"] = (hit_["url"], hit_.get("thumb") or hit_["url"]) if hit_.get("url") and hit_.get("src") == url_ else (url_, url_)  # 우리 서버(R2) 보관본이 있으면 그것을
             m["building_photo"] = 1
             m["photo_credit"] = user_photo[m["id"]].get("credit")
             continue
         if not photo and (tour_photo.get(mname_) or {}).get("url"):  # 위키미디어 사진이 없는 곳 — 관광공사 사진(전체 주소)
             url_ = tour_photo[mname_]["url"]
             museum_photo_src[m["id"]] = url_
-            m["cover"] = m["thumb"] = url_
+            hit_ = mus_cache.get("museum:" + m["id"]) or {}
+            m["cover"], m["thumb"] = (hit_["url"], hit_.get("thumb") or hit_["url"]) if hit_.get("url") and hit_.get("src") == url_ else (url_, url_)
             m["building_photo"] = 1
             m["photo_credit"] = tour_photo[mname_].get("credit")
             continue
@@ -1376,11 +1386,14 @@ def load_ko_cols() -> dict:
 def load_ko_titles() -> dict:
     """(작가ID, 정규화 영어 제목) → [한국어 제목, 별칭…]. 수동 사전이 위키데이터보다 앞선다. 작가ID '*' 는 작가 무관."""
     out: dict = {}
+    seen_ko: dict = defaultdict(set)  # (작가, 영어 제목) → 서로 다른 한국어 이름들 — 둘 이상이면 어느 작품인지 알 수 없어 붙이지 않는다
     auto = cat_lib.load_json(ROOT / "data/enrich/ko_titles.json", {}) or {}
     for aid, rows in (auto.get("works") or {}).items():
         for r in rows:
             en, kos = r[0], r[1]
             k = (aid, title_key(en))
+            if k[1]:
+                seen_ko[k].add(kos[0] if kos else "")
             if k[1] and k not in out:
                 out[k] = list(kos)
     # 위키데이터 전수(ko_titles_wd_all.py): 한국어 이름이 있는 모든 작품 — 창작자 QID 로 우리 작가와 잇는다
@@ -1392,8 +1405,15 @@ def load_ko_titles() -> dict:
         if en and ko and cr in q2a and re.search(r"[가-힣]", ko):
             for a_ in q2a[cr]:
                 k = (a_, title_key(en))
+                if k[1]:
+                    seen_ko[k].add(ko)
                 if k[1] and k not in out:
                     out[k] = [ko]
+    ambiguous = {k for k, v in seen_ko.items() if len(v) > 1}
+    for k in ambiguous:
+        out.pop(k, None)
+    if ambiguous:
+        print(f"[ko_titles] 같은 작가·같은 영어 제목에 한국어 이름이 여럿이라 붙이지 않은 것 {len(ambiguous)}건")
     manual = cat_lib.load_json(ROOT / "config/ko_titles_manual.json", {}) or {}
     for aid, rows in manual.items():
         if aid.startswith("_"):
