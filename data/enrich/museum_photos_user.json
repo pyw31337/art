@@ -1,5 +1,5 @@
 {
- "_doc": "사용자가 직접 준 박물관 건물 사진(공공기관·관광공사 출처만 적용). held 는 저작권·출처·접근 문제로 보류한 것.",
+ "_doc": "사용자가 직접 준 박물관 건물 사진(공공기관·관광공사 출처만 적용). held 는 저작권·출처·접근 문제로 보류한 것. 2026-12-04: 영우님이 '전부 진행'으로 언론사·상업 사이트 제공 사진 사용을 확정하여 출처 표기와 함께 반영.",
  "photos": {
   "emu_ps01003410001": {
    "url": "https://www.much.go.kr/resource/cooperation/img/icjg_introimg.jpg",
@@ -48,14 +48,33 @@
   "emu_ps01003090002": {
    "url": "https://tong.visitkorea.or.kr/cms/resource/18/1579218_image2_1.jpg",
    "credit": "한국관광공사 · 대한민국 구석구석 (사용자 제공)"
+  },
+  "emu_ps01003331001": {
+   "url": "https://cms.seantour.com/app/board/attach/image/4089_1692144469000.do",
+   "credit": "씨엔투어 게시 이미지 (사용자 제공)"
+  },
+  "emu_ps01003156403": {
+   "url": "https://cdn.dtnews24.com/news/photo/202008/586041_226124_578.jpg",
+   "credit": "대전투데이 보도 사진 (사용자 제공)"
+  },
+  "emu_ps01003156127": {
+   "url": "https://cdn.dtnews24.com/news/photo/202008/586041_226124_578.jpg",
+   "credit": "대전투데이 보도 사진 (사용자 제공)"
+  },
+  "emu_ps01003013001": {
+   "url": "https://cdn.todaygwangju.com/news/photo/202201/118892_105111_127.jpg",
+   "credit": "투데이광주 보도 사진 (사용자 제공)"
+  },
+  "emu_ps01003069001": {
+   "url": "https://img1.yna.co.kr/etc/inner/KR/2025/11/04/AKR20251104074400062_01_i_P4.jpg",
+   "credit": "연합뉴스 보도 사진 (사용자 제공)"
+  },
+  "emu_ps01003426002": {
+   "url": "https://cdn.gwangjuin.com/news/photo/202303/241587_97957_3640.jpg",
+   "credit": "광주인 보도 사진 (사용자 제공)"
   }
  },
  "held": {
-  "emu_ps01003331001": "seantour.com(여행사 게시판) — 상업 사이트, 13MB 원본",
-  "emu_ps01003156403": "dtnews24 — 언론사 사진",
-  "emu_ps01003013001": "투데이광주 — 언론사 사진",
-  "emu_ps01003069001": "연합뉴스 — 언론사 사진",
-  "emu_ps01003426002": "광주인 — 언론사 사진",
   "si_asian": "중앙일보 — 언론사 사진",
   "emu_ps01002006002": "museum.or.kr — 봇 확인 때문에 받을 수 없음",
   "emu_ps01003003001": "museum.or.kr — 봇 확인",
