@@ -35,6 +35,9 @@ def get(url: str, tries: int = 4):
     return None
 
 
+EN: dict[str, str] = {}
+
+
 def names() -> list[str]:
     f = json.loads((ROOT / "data" / "v2" / "facets.json").read_text(encoding="utf-8"))
     out = []
@@ -43,6 +46,8 @@ def names() -> list[str]:
             n = re.sub(r"\s*\(.*?\)", "", m["name"]).strip()
             if n and n not in out:
                 out.append(n)
+            if m.get("name_en"):
+                EN[n] = m["name_en"]
     return out
 
 
@@ -80,6 +85,33 @@ def main():
             if n and n not in data:
                 data[n] = {"photo": f.replace("_", " "), "src": "kowiki:" + p["title"]}
         time.sleep(2)
+    # 3) 영어 이름(카탈로그에 있는 곳)으로 위키데이터
+    en_todo = [(n, EN[n]) for n in todo if n not in data and EN.get(n)]
+    for n, en in en_todo:
+        q = f"""SELECT ?i ?img WHERE {{ ?i rdfs:label {json.dumps(en)}@en; wdt:P18 ?img }} LIMIT 3"""
+        r = get("https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": q, "format": "json"})) or {}
+        for b in (r.get("results") or {}).get("bindings", []):
+            f = urllib.parse.unquote(b["img"]["value"].rsplit("/", 1)[1])
+            if not BAD.search(f):
+                data[n] = {"photo": f, "src": "wikidata-en:" + b["i"]["value"].rsplit("/", 1)[1]}
+                break
+        time.sleep(1.5)
+    # 4) 위키미디어 공용 파일 검색 — 파일 이름에 박물관 이름이 그대로 들어간 사진만 (엉뚱한 사진 방지)
+    nk = lambda t: re.sub(r"[\s_·()\-.,]", "", t).lower()  # noqa: E731
+    for n in [x for x in todo if x not in data]:
+        if len(nk(n)) < 5:
+            continue
+        r = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "formatversion": "2", "list": "search",
+                                                                                      "srnamespace": "6", "srlimit": "15", "srsearch": f'intitle:"{n}"'}))
+        best = None
+        for h in (r or {}).get("query", {}).get("search", []):
+            t = h["title"].removeprefix("File:")
+            if nk(n) in nk(t) and re.search(r"(?i)\.jpe?g$", t) and not BAD.search(t) and not re.search(r"(?i)(전시|유물|내부|interior|exhibit|ceremony|행사)", t):
+                best = t
+                break
+        if best:
+            data[n] = {"photo": best, "src": "commons-search"}
+        time.sleep(1.5)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     left = [n for n in names() if n not in data]
     print(f"[museum_photos] 사진 {len(data)}곳 · 아직 없음 {len(left)}곳: {left[:30]}")
