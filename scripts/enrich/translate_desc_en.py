@@ -108,7 +108,7 @@ def main():
     node = catalog.current_node(a.node)
     provider = a.provider
     if provider == "auto":
-        provider = "apple" if nd.apple_available() else "ollama" if nd.ollama_available() else ""
+        provider = "ollama" if nd.ollama_available() else ""  # 애플 온디바이스 AI 는 오역이 잦아 번역에는 쓰지 않는다 (시험 결과)
     if not provider:
         print("[translate_desc] 쓸 수 있는 로컬 LLM 이 없습니다 — 건너뜁니다.")
         return
