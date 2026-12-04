@@ -1,0 +1,19 @@
+name: 위키데이터 속성 찾기 (일회성 조회)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 소장품 번호 속성 검색
+        run: |
+          for q in "National Museum of Korea" "MMCA" "National Museum of Modern and Contemporary Art" "inventory number Korea" "e뮤지엄" "국립중앙박물관" "국립현대미술관"; do
+            echo "=== $q"
+            curl -s -m 40 -G -A "LetsArt/1.0 (public data collector)" "https://www.wikidata.org/w/api.php" --data-urlencode "action=wbsearchentities" --data-urlencode "search=$q" --data-urlencode "type=property" --data-urlencode "language=en" --data-urlencode "limit=8" --data-urlencode "format=json" | python3 -c "import sys,json;[print(' ',x['id'],x.get('label'),'|',x.get('description','')[:90]) for x in json.load(sys.stdin).get('search',[])]"
+          done
