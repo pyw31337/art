@@ -74,6 +74,8 @@ def validate(en: str, ko_sents: list[str]) -> str | None:
     bad = [n for n in re.findall(r"\d{2,}", ko) if n not in src_nums]
     if bad:
         return f"원문에 없는 숫자 {bad[:3]}"
+    if re.search(r"[A-Za-z]{3,}", ko):
+        return "영어 단어가 번역되지 않고 남음"
     if any(len(t) > 180 for t in ko_sents):
         return "너무 긴 문장"
     return None
