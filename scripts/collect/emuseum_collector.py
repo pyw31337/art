@@ -215,6 +215,8 @@ def discover_museums(api: Api, known: set, state: dict) -> list[str]:
     """기관(소장처) 코드 목록 — 코드 API(PS01 아래)와 이미 받은 작품 ID 앞 13자리에서 모은다. 저장해 두고 이어 쓴다."""
     codes = set(state.get("museums") or [])
     codes |= {k[4:17] for k in known if k.startswith("emu_PS") and len(k) >= 17}
+    if len(state.get("museums") or []) >= 50 and not state.get("rediscover"):
+        return sorted(codes)  # 이미 찾아 둔 기관 코드는 다시 조회하지 않는다 (호출 절약)
     todo, seen = ["PS01"], set()
     while todo and api.ok() and len(seen) < 80:
         pc = todo.pop(0)
@@ -382,8 +384,8 @@ def main():
                 catalog.save_json(state_path, state)
         cur["page"] += 1
         cur["done"] = (cur["page"] - 1) * PAGE >= total
-        if cur["done"] or stat["new"] >= a.budget:
-            qi += 1
+        if sweep or cur["done"] or stat["new"] >= a.budget:
+            qi += 1  # 전수 순회는 페이지마다 다음 기관으로 넘어가 모든 기관이 고루 쌓이게 한다
         state["qs" if sweep else "qi"] = qi % len(targets)
     catalog.append_jsonl(ledger, new_rows)
     state["seen"] = sorted(k for k in known if k.startswith("emu_"))[-20000:]
