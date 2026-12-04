@@ -215,7 +215,7 @@ jobs:
 
       - name: Korean titles — all Wikidata artworks that have an official Korean name
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 35
         run: python scripts/enrich/ko_titles_wd_all.py
 
       - name: Glossary — movement/genre terms (Korean Wikipedia summary + Wikidata)
