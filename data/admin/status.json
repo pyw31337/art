@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-04T09:58:02+00:00",
+ "generated_at": "2026-12-04T10:01:38+00:00",
  "build": {
-  "id": "838d105c9feb",
-  "built_at": "2026-12-04T09:56:48+00:00",
+  "id": "5ad01ad39af7",
+  "built_at": "2026-12-04T10:00:09+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -35,7 +35,7 @@
   "topics": 119,
   "artists": 4525,
   "themes": 76,
-  "highlights": 1010,
+  "highlights": 943,
   "objects": 7682
  },
  "rights": {
@@ -53,14 +53,14 @@
  },
  "coverage": {
   "r2_images": {
-   "n": 17929,
+   "n": 17881,
    "of": 64336,
-   "pct": 27.9
+   "pct": 27.8
   },
   "docent_ko": {
-   "n": 1475,
+   "n": 1408,
    "of": 64336,
-   "pct": 2.3
+   "pct": 2.2
   },
   "voice": {
    "n": 44,
@@ -68,14 +68,14 @@
    "pct": 0.1
   },
   "focal": {
-   "n": 40398,
+   "n": 40009,
    "of": 97605,
-   "pct": 41.4
+   "pct": 41.0
   },
   "palette": {
-   "n": 8078,
+   "n": 8006,
    "of": 64336,
-   "pct": 12.6
+   "pct": 12.4
   },
   "rights_verified": {
    "n": 52236,
@@ -83,12 +83,12 @@
    "pct": 81.2
   },
   "wikipedia": {
-   "n": 1306,
+   "n": 1229,
    "of": 64336,
-   "pct": 2.0
+   "pct": 1.9
   },
   "video": {
-   "n": 15017,
+   "n": 15013,
    "of": 64336,
    "pct": 23.3
   }
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-04T08:19:52+00:00",
-    "cursor_age_hours": 1.6,
+    "cursor_age_hours": 1.7,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-04T08:20:15+00:00",
-    "cursor_age_hours": 1.6,
+    "cursor_age_hours": 1.7,
     "auto": true
    },
    {
@@ -222,7 +222,7 @@
      "topic:bread": "cursor:AoREQ3iPtJLJiQM/AS85NjYvZXVyb3BlYW5hX2Zhc2hpb25fNTAwMDYyMzM2 done:False"
     },
     "cursor_updated_at": "2026-12-04T08:20:24+00:00",
-    "cursor_age_hours": 1.6,
+    "cursor_age_hours": 1.7,
     "auto": true
    },
    {
@@ -240,7 +240,7 @@
      "topics": "1곳 · 합계 0"
     },
     "cursor_updated_at": "2026-12-04T08:25:29+00:00",
-    "cursor_age_hours": 1.5,
+    "cursor_age_hours": 1.6,
     "auto": true
    },
    {
@@ -256,7 +256,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-04T08:20:15+00:00",
-    "cursor_age_hours": 1.6,
+    "cursor_age_hours": 1.7,
     "auto": true
    },
    {
@@ -281,7 +281,7 @@
      "calls_last": 2
     },
     "cursor_updated_at": "2026-12-04T08:20:20+00:00",
-    "cursor_age_hours": 1.6,
+    "cursor_age_hours": 1.7,
     "auto": true
    },
    {
@@ -297,7 +297,7 @@
      "idx": 74
     },
     "cursor_updated_at": "2026-12-04T08:27:09+00:00",
-    "cursor_age_hours": 1.5,
+    "cursor_age_hours": 1.6,
     "auto": true
    }
   ],
@@ -314,11 +314,11 @@
    },
    "quality": {
     "status": "success",
-    "with_korean_docent": 1475
+    "with_korean_docent": 1408
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-04T09:56:48+00:00"
+    "built_at": "2026-12-04T10:00:09+00:00"
    }
   },
   "nodes": [
@@ -336,7 +336,7 @@
      "standardize"
     ],
     "finished_at": "2026-12-04T09:19:45+00:00",
-    "age_hours": 0.6,
+    "age_hours": 0.7,
     "vault_free_gb": 397.3,
     "vault_total_gb": 536.7,
     "materialize": {},
@@ -353,7 +353,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-03T04:14:26+00:00",
-    "age_hours": 29.7,
+    "age_hours": 29.8,
     "vault_free_gb": 4016.1,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -1737,15 +1737,15 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 57207,
+   "count": 57596,
    "action": null
   },
   {
    "severity": "medium",
    "key": "docent-gap",
    "title": "한국어 해설이 없는 작품",
-   "detail": "해설 보유율 2.3% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다.",
-   "count": 62861,
+   "detail": "해설 보유율 2.2% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다.",
+   "count": 62928,
    "action": null
   },
   {
@@ -1763,7 +1763,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1247MB",
+   "detail": "1245MB",
    "count": null,
    "action": null
   },
@@ -1785,17 +1785,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1246973449,
+  "site_bytes": 1244714926,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 620797210,
-   "w": 501269342,
+   "data": 618850013,
+   "w": 500958016,
    "assets": 117001970,
    "app": 7904927
   },
   "r2": {
-   "measured_at": "2026-12-04T09:55:53+00:00",
-   "age_hours": 0.0,
+   "measured_at": "2026-12-03T22:17:07+00:00",
+   "age_hours": 11.7,
    "bucket": "letsart-masterpieces",
    "objects": 40260,
    "bytes": 6639494986,
@@ -1853,8 +1853,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261204T095802Z",
-  "observability_observed_at": "2026-12-04T09:58:02.268084+00:00"
+  "observability_run_id": "art-20261204T100138Z",
+  "observability_observed_at": "2026-12-04T10:01:38.044886+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
