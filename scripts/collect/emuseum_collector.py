@@ -126,6 +126,16 @@ def probe(api: Api):
             txt = ET.tostring(root, encoding="unicode")
             for m in re.finditer(r"공공누리|KOGL|kogl|copyright|license|저작", txt):
                 print("  rights hint:", mask(txt[max(0, m.start() - 120): m.start() + 120]))
+    # 전수 수집 가능성: 키워드 없이·기관 코드로 목록을 받을 수 있는지, 한 번에 몇 건까지 받는지
+    for label, params in (("키워드 없음", {}), ("museumCode=PS01003027001", {"museumCode": "PS01003027001"}),
+                          ("pageSize 100", {"numOfRows": 100})):
+        try:
+            kw = {"numOfRows": 3, "pageNo": 1}
+            kw.update(params)
+            tot, rows, _ = api.rows("list", **kw)
+            print(f"[probe] list {label}: total={tot} rows={len(rows)}", [{k: mask(v) for k, v in rows[0].items() if k in ("id", "museumCode", "museumName2", "glsv")}] if rows else "")
+        except Exception as e:  # noqa: BLE001
+            print(f"[probe] list {label} 실패: {str(e)[:120]}")
     for op, params in (("code", {"parentCode": ""}), ("code", {})):
         try:
             tot, rows, _ = api.rows(op, numOfRows=30, **params)
