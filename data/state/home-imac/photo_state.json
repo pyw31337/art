@@ -150,7 +150,7 @@
   "commons_qi": {
     "p-mountains": {
       "mountain lake": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       },
       "alpine landscape": {
@@ -158,13 +158,13 @@
         "done": true
       },
       "mountain panorama": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       }
     },
     "p-sea": {
       "sea coast": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       },
       "beach sunset": {
@@ -182,27 +182,27 @@
         "done": true
       },
       "meadow landscape": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       },
       "autumn forest": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       }
     },
     "p-waterfall": {
       "waterfall": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       },
       "river canyon": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       }
     },
     "p-city": {
       "city skyline": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       },
       "old town square": {
@@ -210,13 +210,13 @@
         "done": true
       },
       "cathedral exterior": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       }
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       },
       "sunrise landscape": {
@@ -230,27 +230,27 @@
         "done": true
       },
       "milky way": {
-        "offset": 800,
-        "done": false
+        "offset": 0,
+        "done": true
       },
       "city at night": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       }
     },
     "p-winter": {
       "snow landscape": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       },
       "winter forest": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       }
     },
     "p-desert": {
       "sand dunes": {
-        "offset": 800,
+        "offset": 850,
         "done": false
       },
       "desert landscape": {
@@ -302,7 +302,7 @@
         "done": true
       },
       "earth from space": {
-        "page": 16,
+        "page": 17,
         "done": false
       },
       "star cluster": {
@@ -312,7 +312,7 @@
     }
   },
   "nps": {
-    "fetched": "2026-12-03",
+    "fetched": "2026-12-04",
     "left": 0,
     "seen": [
       "nps_0042923eb57c186c",
@@ -1212,6 +1212,7 @@
       "nps_5503995e56963ace",
       "nps_551b481797dba5a2",
       "nps_5546f81aceeb0378",
+      "nps_5599a9577e6317b7",
       "nps_55a4624bd2f626c4",
       "nps_55e3993e2d832d67",
       "nps_5610009eed27b988",
@@ -1287,6 +1288,7 @@
       "nps_5de6491c39a6a6d4",
       "nps_5dfda0abda99e430",
       "nps_5e03aadf325869bc",
+      "nps_5e16fb53791d4142",
       "nps_5e56394835bdc0a2",
       "nps_5e9c2f2efb6a28f5",
       "nps_5ea64369223a1342",
@@ -1648,6 +1650,7 @@
       "nps_80fdc7c86d8056d1",
       "nps_81162c9303935b8d",
       "nps_8133df3a00e0a6ab",
+      "nps_815514d688c280e7",
       "nps_816713cbdec80919",
       "nps_817c25944d344891",
       "nps_819b016f7d34627b",
@@ -1849,6 +1852,7 @@
       "nps_96617bcd68059186",
       "nps_9676b16bb81a7c2e",
       "nps_967a828367179c8e",
+      "nps_967d4baedd285d60",
       "nps_96802688d83d1426",
       "nps_96812c4d15043a21",
       "nps_96986a3d9e04d529",
@@ -2934,12 +2938,12 @@
     },
     "w-snow": {
       "featured:snowfall": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "quality:snowfall": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:snowy village": {
         "offset": 0,
@@ -3014,8 +3018,8 @@
         "done": true
       },
       "quality:blue sky summer": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:sunlight garden": {
         "offset": 0,
@@ -3230,8 +3234,8 @@
         "done": true
       },
       "quality:pumpkin": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:jack-o'-lantern": {
         "offset": 0,
@@ -3274,8 +3278,8 @@
         "done": true
       },
       "quality:still life object": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:ceramic vase": {
         "offset": 0,
@@ -3324,8 +3328,8 @@
         "done": true
       },
       "quality:food on table": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:wine glass table": {
         "offset": 0,
@@ -3338,19 +3342,19 @@
     },
     "d-window": {
       "featured:window light": {
-        "offset": 550,
-        "done": false
+        "offset": 0,
+        "done": true
       },
       "quality:window light": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:window view": {
         "offset": 0,
         "done": true
       },
       "quality:window view": {
-        "offset": 500,
+        "offset": 550,
         "done": false
       },
       "featured:windowsill plants": {
@@ -3372,12 +3376,12 @@
         "done": true
       },
       "featured:books library": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "quality:books library": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:reading book": {
         "offset": 0,
@@ -3444,7 +3448,7 @@
         "done": true
       },
       "quality:street life": {
-        "offset": 400,
+        "offset": 450,
         "done": false
       }
     },
@@ -3454,8 +3458,8 @@
         "done": true
       },
       "quality:city at night": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:night street lights": {
         "offset": 0,
@@ -3480,11 +3484,11 @@
         "done": true
       },
       "quality:spiral staircase": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:architecture detail": {
-        "offset": 500,
+        "offset": 550,
         "done": false
       },
       "quality:architecture detail": {
@@ -3540,8 +3544,8 @@
         "done": true
       },
       "quality:cat portrait": {
-        "offset": 550,
-        "done": false
+        "offset": 0,
+        "done": true
       },
       "featured:cat sleeping": {
         "offset": 0,
@@ -3568,8 +3572,8 @@
         "done": true
       },
       "quality:bicycle street": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:vintage train": {
         "offset": 0,
@@ -3608,12 +3612,12 @@
     },
     "m-warm": {
       "featured:fireplace": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "quality:fireplace": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:candlelight": {
         "offset": 0,
@@ -3672,15 +3676,15 @@
         "done": true
       },
       "quality:empty street": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:alone": {
         "offset": 0,
         "done": true
       },
       "quality:alone": {
-        "offset": 400,
+        "offset": 450,
         "done": false
       }
     },
@@ -3690,8 +3694,8 @@
         "done": true
       },
       "quality:festival": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:carnival": {
         "offset": 0,
@@ -3724,8 +3728,8 @@
         "done": true
       },
       "quality:aurora": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       }
     },
     "g-contemporary": {
@@ -3734,7 +3738,7 @@
         "done": true
       },
       "quality:installation art": {
-        "offset": 500,
+        "offset": 550,
         "done": false
       },
       "featured:contemporary art sculpture": {
