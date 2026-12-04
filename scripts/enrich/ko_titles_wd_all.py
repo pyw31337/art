@@ -40,6 +40,7 @@ def sparql(q: str):
 
 
 def main():
+    import re
     items: dict[str, list] = {}
     for tq, name in TYPES.items():
         got = 0
@@ -65,6 +66,32 @@ def main():
             if len(rows) < 2000 and off > 0:
                 break
         print(f"  {name}({tq}) 행 {got}")
+    # 한국어 라벨은 없지만 한국어 위키백과 문서가 있는 작품: 문서 제목을 공식 한글명으로 쓴다 (사람이 붙인 표제어)
+    for tq, name in TYPES.items():
+        got = 0
+        for off in range(0, 20000, 2000):
+            rows = sparql(f"""SELECT ?i ?ko ?en ?cr {' '.join('?' + v for v in IDS.values())} WHERE {{
+              {{ SELECT ?i ?ko WHERE {{ ?i wdt:P31/wdt:P279* wd:{tq}. ?a schema:about ?i; schema:isPartOf <https://ko.wikipedia.org/>; schema:name ?ko }} ORDER BY ?i LIMIT 2000 OFFSET {off} }}
+              OPTIONAL {{ ?i rdfs:label ?en FILTER(lang(?en)="en") }} OPTIONAL {{ ?i wdt:P170 ?cr }}
+              {' '.join(f'OPTIONAL {{ ?i wdt:{p} ?{v} }}' for p, v in IDS.items())} }}""")
+            if not rows:
+                break
+            for b in rows:
+                q = b["i"]["value"].rsplit("/", 1)[1]
+                if q in items:
+                    continue
+                ko_ = re.sub(r"\s*\(.*?\)\s*$", "", b["ko"]["value"])  # 문서 제목의 괄호 구분어 제거
+                e = items.setdefault(q, [q, ko_, b.get("en", {}).get("value", ""), "", {}])
+                if b.get("cr") and not e[3]:
+                    e[3] = b["cr"]["value"].rsplit("/", 1)[1]
+                for v in IDS.values():
+                    if b.get(v):
+                        e[4].setdefault(v, b[v]["value"])
+            got += len(rows)
+            time.sleep(2)
+            if len(rows) < 2000 and off > 0:
+                break
+        print(f"  [한국어 위키 문서] {name}({tq}) 행 {got}")
     # 이름이 QID 자체(Q123)이거나 영어 이름과 같은 항목은 한국어 이름이 아니다
     import re
     good = [v for v in items.values() if re.search(r"[가-힣]", v[1])]
