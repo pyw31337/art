@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-03T23:08:51+00:00",
+ "generated_at": "2026-12-04T00:39:33+00:00",
  "build": {
-  "id": "c6db51739500",
-  "built_at": "2026-12-03T23:06:30+00:00",
+  "id": "d560781fb57f",
+  "built_at": "2026-12-04T00:37:30+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -16,9 +16,9 @@
   "low": 2
  },
  "totals": {
-  "works": 63798,
+  "works": 63797,
   "photos": 32273,
-  "items": 96071,
+  "items": 96070,
   "museums": 176,
   "major_museums": 96,
   "museums_50plus": 96,
@@ -26,7 +26,7 @@
    "modern": 11647,
    "print": 3015,
    "painting": 37592,
-   "object": 6548,
+   "object": 6547,
    "sculpture": 1222,
    "photo_art": 3774,
    "photo": 31463,
@@ -36,7 +36,7 @@
   "artists": 4495,
   "themes": 76,
   "highlights": 943,
-  "objects": 7770
+  "objects": 7769
  },
  "rights": {
   "by_rights": {
@@ -45,7 +45,7 @@
    "cc0": 24124,
    "pd": 27731,
    "open": 2430,
-   "kogl": 1614
+   "kogl": 1613
   },
   "verified": 51889,
   "unverified": 7865,
@@ -53,43 +53,43 @@
  },
  "coverage": {
   "r2_images": {
-   "n": 16984,
-   "of": 63798,
+   "n": 16983,
+   "of": 63797,
    "pct": 26.6
   },
   "docent_ko": {
-   "n": 2029,
-   "of": 63798,
+   "n": 2028,
+   "of": 63797,
    "pct": 3.2
   },
   "voice": {
    "n": 39,
-   "of": 63798,
+   "of": 63797,
    "pct": 0.1
   },
   "focal": {
    "n": 40009,
-   "of": 96071,
+   "of": 96070,
    "pct": 41.6
   },
   "palette": {
    "n": 8006,
-   "of": 63798,
+   "of": 63797,
    "pct": 12.5
   },
   "rights_verified": {
    "n": 51889,
-   "of": 63798,
+   "of": 63797,
    "pct": 81.3
   },
   "wikipedia": {
    "n": 1229,
-   "of": 63798,
+   "of": 63797,
    "pct": 1.9
   },
   "video": {
-   "n": 15011,
-   "of": 63798,
+   "n": 14993,
+   "of": 63797,
    "pct": 23.5
   }
  },
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-03T21:47:33+00:00",
-    "cursor_age_hours": 1.4,
+    "cursor_age_hours": 2.9,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-03T21:48:36+00:00",
-    "cursor_age_hours": 1.3,
+    "cursor_age_hours": 2.8,
     "auto": true
    },
    {
@@ -158,7 +158,7 @@
    },
    {
     "id": "emu",
-    "stored": 1614,
+    "stored": 1613,
     "status": "unknown",
     "new": null,
     "seconds": null,
@@ -218,7 +218,7 @@
      "topic:sunflower": "cursor:AoREQn+Cw5DulQM2LzEzMTAvQk9UQU5ZWExYMjMxNzIzMw== done:False"
     },
     "cursor_updated_at": "2026-12-03T20:59:17+00:00",
-    "cursor_age_hours": 2.2,
+    "cursor_age_hours": 3.7,
     "auto": false
    },
    {
@@ -236,7 +236,7 @@
      "topics": "1곳 · 합계 1"
     },
     "cursor_updated_at": "2026-12-03T21:49:33+00:00",
-    "cursor_age_hours": 1.3,
+    "cursor_age_hours": 2.8,
     "auto": true
    },
    {
@@ -252,7 +252,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-03T20:59:11+00:00",
-    "cursor_age_hours": 2.2,
+    "cursor_age_hours": 3.7,
     "auto": false
    },
    {
@@ -277,7 +277,7 @@
      "calls_last": 2
     },
     "cursor_updated_at": "2026-12-03T20:59:13+00:00",
-    "cursor_age_hours": 2.2,
+    "cursor_age_hours": 3.7,
     "auto": false
    },
    {
@@ -293,7 +293,7 @@
      "idx": 65
     },
     "cursor_updated_at": "2026-12-03T21:05:44+00:00",
-    "cursor_age_hours": 2.1,
+    "cursor_age_hours": 3.6,
     "auto": false
    }
   ],
@@ -310,11 +310,11 @@
    },
    "quality": {
     "status": "success",
-    "with_korean_docent": 2029
+    "with_korean_docent": 2028
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-03T23:06:30+00:00"
+    "built_at": "2026-12-04T00:37:30+00:00"
    }
   },
   "nodes": [
@@ -332,7 +332,7 @@
      "standardize"
     ],
     "finished_at": "2026-12-03T23:04:47+00:00",
-    "age_hours": 0.1,
+    "age_hours": 1.6,
     "vault_free_gb": 398.1,
     "vault_total_gb": 536.7,
     "materialize": {
@@ -354,7 +354,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-03T04:14:26+00:00",
-    "age_hours": 18.9,
+    "age_hours": 20.4,
     "vault_free_gb": 4016.1,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -382,7 +382,7 @@
    "city": "미국 워싱턴 D.C.",
    "count": 5422,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "cma",
@@ -414,7 +414,7 @@
    "city": "미국 워싱턴 D.C.",
    "count": 1038,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "si_npg",
@@ -422,7 +422,7 @@
    "city": "미국 워싱턴 D.C.",
    "count": 612,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "gemaeldegalerie",
@@ -758,7 +758,7 @@
    "city": "",
    "count": 397,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "hungarian_ng",
@@ -886,7 +886,7 @@
    "city": "미국 뉴욕",
    "count": 245,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "belvedere",
@@ -934,7 +934,7 @@
    "city": "미국 워싱턴 D.C.",
    "count": 200,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "si_nmaahc",
@@ -942,7 +942,7 @@
    "city": "미국 워싱턴 D.C.",
    "count": 200,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "si_nmah",
@@ -950,7 +950,7 @@
    "city": "미국 워싱턴 D.C.",
    "count": 200,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "moma",
@@ -1054,7 +1054,7 @@
    "city": "미국 워싱턴 D.C.",
    "count": 113,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003027001",
@@ -1086,7 +1086,7 @@
    "city": "미국 워싱턴 D.C.",
    "count": 91,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003331001",
@@ -1132,9 +1132,9 @@
    "id": "emu_ps01002001001",
    "name": "국립민속박물관",
    "city": "",
-   "count": 57,
+   "count": 56,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "tokyo_nm",
@@ -1174,7 +1174,7 @@
    "city": "",
    "count": 27,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002011022",
@@ -1182,7 +1182,7 @@
    "city": "",
    "count": 25,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003424003",
@@ -1206,7 +1206,7 @@
    "city": "",
    "count": 16,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003144003",
@@ -1230,7 +1230,7 @@
    "city": "",
    "count": 14,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "orangerie",
@@ -1246,7 +1246,7 @@
    "city": "",
    "count": 13,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002025008",
@@ -1254,7 +1254,7 @@
    "city": "",
    "count": 12,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003012001",
@@ -1278,7 +1278,7 @@
    "city": "",
    "count": 10,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003005001",
@@ -1286,7 +1286,7 @@
    "city": "",
    "count": 10,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003410001",
@@ -1302,7 +1302,7 @@
    "city": "",
    "count": 9,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003013001",
@@ -1318,7 +1318,7 @@
    "city": "",
    "count": 9,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003099001",
@@ -1326,7 +1326,7 @@
    "city": "",
    "count": 9,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002001012",
@@ -1334,7 +1334,7 @@
    "city": "",
    "count": 7,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002034006",
@@ -1342,7 +1342,7 @@
    "city": "",
    "count": 7,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003001001",
@@ -1382,7 +1382,7 @@
    "city": "",
    "count": 4,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003025001",
@@ -1390,7 +1390,7 @@
    "city": "",
    "count": 4,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003040001",
@@ -1398,7 +1398,7 @@
    "city": "",
    "count": 4,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003044002",
@@ -1438,7 +1438,7 @@
    "city": "",
    "count": 3,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01001012001",
@@ -1446,7 +1446,7 @@
    "city": "",
    "count": 3,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002025003",
@@ -1454,7 +1454,7 @@
    "city": "",
    "count": 3,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002036001",
@@ -1494,7 +1494,7 @@
    "city": "",
    "count": 3,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003323303",
@@ -1502,7 +1502,7 @@
    "city": "",
    "count": 3,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "louvre_paris",
@@ -1518,7 +1518,7 @@
    "city": "",
    "count": 2,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01001003001",
@@ -1526,7 +1526,7 @@
    "city": "",
    "count": 2,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01001005005",
@@ -1534,7 +1534,7 @@
    "city": "",
    "count": 2,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01001008001",
@@ -1542,7 +1542,7 @@
    "city": "",
    "count": 2,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003003001",
@@ -1558,7 +1558,7 @@
    "city": "",
    "count": 2,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003304001",
@@ -1566,7 +1566,7 @@
    "city": "",
    "count": 2,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003327007",
@@ -1590,7 +1590,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01001004001",
@@ -1598,7 +1598,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01001005001",
@@ -1606,7 +1606,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01001012002",
@@ -1614,7 +1614,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01001013002",
@@ -1630,7 +1630,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002025004",
@@ -1638,7 +1638,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002035001",
@@ -1670,7 +1670,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003090002",
@@ -1694,7 +1694,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003156127",
@@ -1802,7 +1802,7 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 56062,
+   "count": 56061,
    "action": null
   },
   {
@@ -1828,7 +1828,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1266MB",
+   "detail": "1263MB",
    "count": null,
    "action": null
   },
@@ -1836,8 +1836,8 @@
    "severity": "low",
    "key": "voice-gap",
    "title": "녹음된 음성 도슨트가 적음",
-   "detail": "39점 / 63798점",
-   "count": 63759,
+   "detail": "39점 / 63797점",
+   "count": 63758,
    "action": null
   },
   {
@@ -1850,17 +1850,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1266401895,
+  "site_bytes": 1262704324,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 647424695,
-   "w": 494193267,
-   "assets": 117001990,
-   "app": 7781943
+   "data": 643679163,
+   "w": 494238528,
+   "assets": 117001970,
+   "app": 7784663
   },
   "r2": {
    "measured_at": "2026-12-03T22:17:07+00:00",
-   "age_hours": 0.9,
+   "age_hours": 2.4,
    "bucket": "letsart-masterpieces",
    "objects": 35134,
    "bytes": 5891951711,
@@ -1918,8 +1918,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261203T230849Z",
-  "observability_observed_at": "2026-12-03T23:08:49.995733+00:00"
+  "observability_run_id": "art-20261204T003932Z",
+  "observability_observed_at": "2026-12-04T00:39:32.175058+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
