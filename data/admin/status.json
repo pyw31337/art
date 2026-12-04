@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-04T10:01:38+00:00",
+ "generated_at": "2026-12-04T12:15:56+00:00",
  "build": {
-  "id": "5ad01ad39af7",
-  "built_at": "2026-12-04T10:00:09+00:00",
+  "id": "493b33a26bc8",
+  "built_at": "2026-12-04T12:13:49+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -16,102 +16,102 @@
   "low": 2
  },
  "totals": {
-  "works": 64336,
-  "photos": 33269,
-  "items": 97605,
+  "works": 64667,
+  "photos": 33604,
+  "items": 98271,
   "museums": 168,
   "major_museums": 92,
   "museums_50plus": 92,
   "by_genre": {
-   "modern": 11703,
-   "print": 3077,
-   "painting": 38073,
+   "modern": 11770,
+   "print": 3141,
+   "painting": 38234,
    "object": 6453,
-   "sculpture": 1229,
-   "photo_art": 3801,
-   "photo": 32331,
-   "contemporary": 938
+   "sculpture": 1237,
+   "photo_art": 3832,
+   "photo": 32611,
+   "contemporary": 993
   },
   "topics": 119,
-  "artists": 4525,
+  "artists": 4545,
   "themes": 76,
-  "highlights": 943,
-  "objects": 7682
+  "highlights": 1017,
+  "objects": 7690
  },
  "rights": {
   "by_rights": {
    "unverified": 7865,
    "curated": 34,
-   "cc0": 24301,
-   "pd": 27901,
-   "open": 2533,
+   "cc0": 24453,
+   "pd": 27935,
+   "open": 2678,
    "kogl": 1702
   },
-  "verified": 52236,
+  "verified": 52422,
   "unverified": 7865,
-  "verified_pct": 81.2
+  "verified_pct": 81.1
  },
  "coverage": {
   "r2_images": {
-   "n": 17881,
-   "of": 64336,
-   "pct": 27.8
+   "n": 18379,
+   "of": 64667,
+   "pct": 28.4
   },
   "docent_ko": {
-   "n": 1408,
-   "of": 64336,
-   "pct": 2.2
+   "n": 1482,
+   "of": 64667,
+   "pct": 2.3
   },
   "voice": {
-   "n": 44,
-   "of": 64336,
+   "n": 43,
+   "of": 64667,
    "pct": 0.1
   },
   "focal": {
-   "n": 40009,
-   "of": 97605,
-   "pct": 41.0
+   "n": 40785,
+   "of": 98271,
+   "pct": 41.5
   },
   "palette": {
-   "n": 8006,
-   "of": 64336,
-   "pct": 12.4
+   "n": 8091,
+   "of": 64667,
+   "pct": 12.5
   },
   "rights_verified": {
-   "n": 52236,
-   "of": 64336,
-   "pct": 81.2
+   "n": 52422,
+   "of": 64667,
+   "pct": 81.1
   },
   "wikipedia": {
-   "n": 1229,
-   "of": 64336,
-   "pct": 1.9
+   "n": 1313,
+   "of": 64667,
+   "pct": 2.0
   },
   "video": {
-   "n": 15013,
-   "of": 64336,
-   "pct": 23.3
+   "n": 15026,
+   "of": 64667,
+   "pct": 23.2
   }
  },
  "collect": {
-  "started_at": "2026-12-04T08:19:40+00:00",
-  "finished_at": "2026-12-04T08:27:09+00:00",
+  "started_at": "2026-12-04T10:36:33+00:00",
+  "finished_at": "2026-12-04T10:43:12+00:00",
   "node": "ci",
-  "total_new": 450,
-  "catalog_total": 56943,
+  "total_new": 331,
+  "catalog_total": 57510,
   "sources": [
    {
     "id": "aic",
     "stored": 2609,
     "status": "success",
     "new": 0,
-    "seconds": 11.8,
+    "seconds": 11.6,
     "error": null,
     "label": "시카고",
     "cursor": {
      "after_id": 0
     },
-    "cursor_updated_at": "2026-12-04T08:19:52+00:00",
+    "cursor_updated_at": "2026-12-04T10:36:45+00:00",
     "cursor_age_hours": 1.7,
     "auto": true
    },
@@ -120,14 +120,14 @@
     "stored": 4878,
     "status": "success",
     "new": 0,
-    "seconds": 23.2,
+    "seconds": 20.8,
     "error": null,
     "label": "클리블랜드",
     "cursor": {
      "skip": 0
     },
-    "cursor_updated_at": "2026-12-04T08:20:15+00:00",
-    "cursor_age_hours": 1.7,
+    "cursor_updated_at": "2026-12-04T10:37:05+00:00",
+    "cursor_age_hours": 1.6,
     "auto": true
    },
    {
@@ -171,10 +171,10 @@
    },
    {
     "id": "eu",
-    "stored": 2850,
+    "stored": 3000,
     "status": "success",
     "new": 150,
-    "seconds": 4.7,
+    "seconds": 2.7,
     "error": null,
     "label": "EU",
     "cursor": {
@@ -196,7 +196,7 @@
      "topic:night": "cursor:AoREQ3aHk+a0igM0LzIwNjM2MDQvREVOXzI4MF8wMDU= done:False",
      "topic:christmas": "cursor:AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV84YzA3NWFkYl85Zjk1XzRiYjJfYjU2Yl84ZmJlMjAyMmIyMTg= done:False",
      "topic:newyear": "cursor:AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg== done:False",
-     "rr": 41,
+     "rr": 43,
      "topic:seollal": "cursor:* done:True",
      "topic:chuseok": "cursor:* done:True",
      "topic:buddha": "cursor:AoREQnuygL/GoQM2LzE2MjQvQk9UQU5ZWExYMjkzMjUxOQ== done:False",
@@ -219,10 +219,12 @@
      "topic:lotus": "cursor:AoREQn/C96iWogM2LzE2NTIvQk9UQU5ZWExYMTkzOTI2NQ== done:False",
      "topic:cherry": "cursor:AoREBgAAAAB77dKfx9cCPw8vMjA0ODQyOS9pdGVtX09CRUtOVDdISVhTN0lDSU8zUFhLUldLU1hGM0RLN1pV done:False",
      "topic:fruit": "cursor:AoREQ3C6j7ylkAMxLzIwMjA5MDMvS01Tc3AyOTg= done:False",
-     "topic:bread": "cursor:AoREQ3iPtJLJiQM/AS85NjYvZXVyb3BlYW5hX2Zhc2hpb25fNTAwMDYyMzM2 done:False"
+     "topic:bread": "cursor:AoREQ3iPtJLJiQM/AS85NjYvZXVyb3BlYW5hX2Zhc2hpb25fNTAwMDYyMzM2 done:False",
+     "topic:wine": "cursor:AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV80ZWQ2NmM2Nl8zODI4XzQ2ZDZfOTdmYV8xMjljMjI5MGJkNjM= done:False",
+     "topic:table": "cursor:AoREQ3jr6LKHmQM/IC8xNDA2L011c2V1X1Byb3ZpZGVkQ0hPX211c2V1bV9kaWdpdGFsXzU3MTYzX190ZWNobmljYWxfbnVtYmVyXw== done:Fal"
     },
-    "cursor_updated_at": "2026-12-04T08:20:24+00:00",
-    "cursor_age_hours": 1.7,
+    "cursor_updated_at": "2026-12-04T10:37:13+00:00",
+    "cursor_age_hours": 1.6,
     "auto": true
    },
    {
@@ -230,16 +232,16 @@
     "stored": 10488,
     "status": "blocked",
     "new": 0,
-    "seconds": 305.0,
-    "error": "요청 실패 5회 (403 차단 5회)",
+    "seconds": 47.9,
+    "error": "요청 실패 3회 (403 차단 3회)",
     "label": "메트로폴리탄 (회화·대표 소장품·사진·주제어)",
     "cursor": {
-     "paintings": "3곳 · 합계 13,202",
-     "highlights": "3곳 · 합계 3,405",
-     "photos": "3곳 · 합계 6,283",
-     "topics": "1곳 · 합계 0"
+     "paintings": "2곳 · 합계 8,200",
+     "highlights": "3곳 · 합계 2,080",
+     "photos": "2곳 · 합계 1,300",
+     "topics": "1곳 · 합계 1"
     },
-    "cursor_updated_at": "2026-12-04T08:25:29+00:00",
+    "cursor_updated_at": "2026-12-04T10:38:54+00:00",
     "cursor_age_hours": 1.6,
     "auto": true
    },
@@ -255,21 +257,21 @@
      "per_class": "4곳 · 합계 5,422",
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
-    "cursor_updated_at": "2026-12-04T08:20:15+00:00",
-    "cursor_age_hours": 1.7,
+    "cursor_updated_at": "2026-12-04T10:37:05+00:00",
+    "cursor_age_hours": 1.6,
     "auto": true
    },
    {
     "id": "si",
-    "stored": 2850,
+    "stored": 3000,
     "status": "success",
     "new": 150,
     "seconds": 4.6,
     "error": null,
     "label": "SI",
     "cursor": {
-     "unit:SAAM": "1곳 · 합계 1,100",
-     "unit:NPG": "1곳 · 합계 1,100",
+     "unit:SAAM": "1곳 · 합계 1,200",
+     "unit:NPG": "1곳 · 합계 1,200",
      "unit:FSG": "2곳 · 합계 101",
      "unit:CHNDM": "1곳 · 합계 200",
      "unit:HMSG": "1곳 · 합계 200",
@@ -280,45 +282,45 @@
      "topic:rain": "1곳 · 합계 100",
      "calls_last": 2
     },
-    "cursor_updated_at": "2026-12-04T08:20:20+00:00",
-    "cursor_age_hours": 1.7,
+    "cursor_updated_at": "2026-12-04T10:37:10+00:00",
+    "cursor_age_hours": 1.6,
     "auto": true
    },
    {
     "id": "wd",
-    "stored": 25638,
+    "stored": 25669,
     "status": "success",
-    "new": 150,
-    "seconds": 99.6,
+    "new": 31,
+    "seconds": 310.9,
     "error": null,
     "label": "세계 미술관 80여 곳 (위키데이터·위키미디어 공용)",
     "cursor": {
-     "count": "82곳 · 합계 25,802",
-     "idx": 74
+     "count": "82곳 · 합계 25,833",
+     "idx": 9
     },
-    "cursor_updated_at": "2026-12-04T08:27:09+00:00",
-    "cursor_age_hours": 1.6,
+    "cursor_updated_at": "2026-12-04T10:43:12+00:00",
+    "cursor_age_hours": 1.5,
     "auto": true
    }
   ],
   "stages": {
    "collect": {
     "status": "partial",
-    "ok": 450,
+    "ok": 331,
     "failed_sources": []
    },
    "analyze": {
     "status": "success",
-    "ok": 8078,
+    "ok": 8091,
     "detail": "palette extraction (cumulative)"
    },
    "quality": {
     "status": "success",
-    "with_korean_docent": 1408
+    "with_korean_docent": 1482
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-04T10:00:09+00:00"
+    "built_at": "2026-12-04T12:13:49+00:00"
    }
   },
   "nodes": [
@@ -335,11 +337,16 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-04T09:19:45+00:00",
-    "age_hours": 0.7,
-    "vault_free_gb": 397.3,
+    "finished_at": "2026-12-04T11:09:24+00:00",
+    "age_hours": 1.1,
+    "vault_free_gb": 396.9,
     "vault_total_gb": 536.7,
-    "materialize": {},
+    "materialize": {
+     "processed": 300,
+     "uploaded": 300,
+     "vault_only": 0,
+     "failed": 0
+    },
     "voice_engine": "chatterbox"
    },
    {
@@ -353,7 +360,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-03T04:14:26+00:00",
-    "age_hours": 29.8,
+    "age_hours": 32.0,
     "vault_free_gb": 4016.1,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -395,7 +402,7 @@
    "id": "europeana",
    "name": "유로피아나",
    "city": "유럽 여러 기관",
-   "count": 2850,
+   "count": 3000,
    "auto": false,
    "building_photo": false
   },
@@ -408,6 +415,14 @@
    "building_photo": true
   },
   {
+   "id": "si_saam",
+   "name": "스미소니언 미국 미술관",
+   "city": "미국 워싱턴 D.C.",
+   "count": 1237,
+   "auto": false,
+   "building_photo": true
+  },
+  {
    "id": "nmk",
    "name": "국립중앙박물관 & 간송미술관",
    "city": "대한민국 서울 용산 (Seoul, Korea)",
@@ -416,18 +431,26 @@
    "building_photo": true
   },
   {
-   "id": "si_saam",
-   "name": "스미소니언 미국 미술관",
+   "id": "si_npg",
+   "name": "스미소니언 국립 초상화 갤러리",
    "city": "미국 워싱턴 D.C.",
-   "count": 1138,
+   "count": 713,
    "auto": false,
    "building_photo": true
   },
   {
-   "id": "si_npg",
-   "name": "스미소니언 국립 초상화 갤러리",
-   "city": "미국 워싱턴 D.C.",
-   "count": 662,
+   "id": "louvre",
+   "name": "파리 루브르 박물관",
+   "city": "프랑스 파리 (Paris, France)",
+   "count": 472,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "fabre",
+   "name": "몽펠리에 파브르 미술관",
+   "city": "프랑스 몽펠리에",
+   "count": 453,
    "auto": false,
    "building_photo": true
   },
@@ -520,26 +543,10 @@
    "building_photo": true
   },
   {
-   "id": "fabre",
-   "name": "몽펠리에 파브르 미술관",
-   "city": "프랑스 몽펠리에",
-   "count": 448,
-   "auto": false,
-   "building_photo": true
-  },
-  {
    "id": "saam",
    "name": "워싱턴 스미스소니언 미국미술관",
    "city": "미국 워싱턴 D.C.",
    "count": 448,
-   "auto": false,
-   "building_photo": true
-  },
-  {
-   "id": "louvre",
-   "name": "파리 루브르 박물관",
-   "city": "프랑스 파리 (Paris, France)",
-   "count": 447,
    "auto": false,
    "building_photo": true
   },
@@ -707,7 +714,7 @@
    "id": "orsay",
    "name": "파리 오르세 미술관",
    "city": "프랑스 파리 (Paris, France)",
-   "count": 409,
+   "count": 410,
    "auto": false,
    "building_photo": true
   },
@@ -1717,7 +1724,7 @@
    "severity": "high",
    "key": "source-met",
    "title": "MET 수집 실패",
-   "detail": "요청 실패 5회 (403 차단 5회)",
+   "detail": "요청 실패 3회 (403 차단 3회)",
    "count": null,
    "action": {
     "label": "수집 워크플로 보기",
@@ -1737,15 +1744,15 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 57596,
+   "count": 57486,
    "action": null
   },
   {
    "severity": "medium",
    "key": "docent-gap",
    "title": "한국어 해설이 없는 작품",
-   "detail": "해설 보유율 2.2% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다.",
-   "count": 62928,
+   "detail": "해설 보유율 2.3% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다.",
+   "count": 63185,
    "action": null
   },
   {
@@ -1763,7 +1770,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1245MB",
+   "detail": "1254MB",
    "count": null,
    "action": null
   },
@@ -1771,8 +1778,8 @@
    "severity": "low",
    "key": "voice-gap",
    "title": "녹음된 음성 도슨트가 적음",
-   "detail": "44점 / 64336점",
-   "count": 64292,
+   "detail": "43점 / 64667점",
+   "count": 64624,
    "action": null
   },
   {
@@ -1785,33 +1792,33 @@
   }
  ],
  "storage": {
-  "site_bytes": 1244714926,
+  "site_bytes": 1253970674,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 618850013,
-   "w": 500958016,
+   "data": 624650706,
+   "w": 504357571,
    "assets": 117001970,
-   "app": 7904927
+   "app": 7960427
   },
   "r2": {
-   "measured_at": "2026-12-03T22:17:07+00:00",
-   "age_hours": 11.7,
+   "measured_at": "2026-12-04T12:12:56+00:00",
+   "age_hours": 0.1,
    "bucket": "letsart-masterpieces",
-   "objects": 40260,
-   "bytes": 6639494986,
+   "objects": 41659,
+   "bytes": 6879527952,
    "limit_bytes": 9000000000,
-   "used_pct": 73.8,
+   "used_pct": 76.4,
    "audio_limit_bytes": 2500000000,
    "by_prefix": [
+    {
+     "name": "att/v1/blobs · .webp",
+     "objects": 21957,
+     "bytes": 2715847390
+    },
     {
      "name": "uhd · .webp",
      "objects": 7858,
      "bytes": 2523004972
-    },
-    {
-     "name": "att/v1/blobs · .webp",
-     "objects": 20560,
-     "bytes": 2477042534
     },
     {
      "name": "att/v1/blobs · .jpg",
@@ -1825,13 +1832,13 @@
     },
     {
      "name": "att/v1/blobs · .m4a",
-     "objects": 54,
-     "bytes": 33742858
+     "objects": 55,
+     "bytes": 34305400
     },
     {
      "name": "att/v1/blobs · .mp3",
-     "objects": 28,
-     "bytes": 16247553
+     "objects": 29,
+     "bytes": 16913121
     },
     {
      "name": "featured · .webp",
@@ -1853,8 +1860,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261204T100138Z",
-  "observability_observed_at": "2026-12-04T10:01:38.044886+00:00"
+  "observability_run_id": "art-20261204T121555Z",
+  "observability_observed_at": "2026-12-04T12:15:55.543982+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
