@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-04T02:52:06+00:00",
+ "generated_at": "2026-12-04T02:54:31+00:00",
  "build": {
-  "id": "fcab3ec0eed5",
-  "built_at": "2026-12-04T02:50:02+00:00",
+  "id": "d2d3d4e854ea",
+  "built_at": "2026-12-04T02:53:20+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-04T01:08:33+00:00",
-    "cursor_age_hours": 1.7,
+    "cursor_age_hours": 1.8,
     "auto": true
    },
    {
@@ -236,7 +236,7 @@
      "topics": "1곳 · 합계 1"
     },
     "cursor_updated_at": "2026-12-04T01:13:46+00:00",
-    "cursor_age_hours": 1.6,
+    "cursor_age_hours": 1.7,
     "auto": true
    },
    {
@@ -314,7 +314,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-04T02:50:02+00:00"
+    "built_at": "2026-12-04T02:53:20+00:00"
    }
   },
   "nodes": [
@@ -354,7 +354,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-03T04:14:26+00:00",
-    "age_hours": 22.6,
+    "age_hours": 22.7,
     "vault_free_gb": 4016.1,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -1502,7 +1502,7 @@
    "city": "미국 워싱턴 D.C.",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01001002008",
@@ -1582,7 +1582,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002066002",
@@ -1614,7 +1614,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003133004",
@@ -1786,10 +1786,10 @@
   }
  ],
  "storage": {
-  "site_bytes": 1259982890,
+  "site_bytes": 1259985077,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 642585844,
+   "data": 642588031,
    "w": 492638523,
    "assets": 117001970,
    "app": 7756553
@@ -1854,8 +1854,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261204T025205Z",
-  "observability_observed_at": "2026-12-04T02:52:05.082408+00:00"
+  "observability_run_id": "art-20261204T025431Z",
+  "observability_observed_at": "2026-12-04T02:54:31.106003+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
