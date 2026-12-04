@@ -25,6 +25,11 @@ jobs:
           python-version: '3.11'
       - name: 건물 사진 찾기
         run: python scripts/enrich/museum_photos_wiki.py
+      - name: 건물 사진 — 한국관광공사 TourAPI (공공누리 제1유형만 · DATA_GO_KR_SERVICE_KEY 에 '국문 관광정보 서비스' 활용신청 필요)
+        continue-on-error: true
+        env:
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+        run: python scripts/enrich/museum_photos_tourapi.py
       - name: 재빌드
         run: |
           pip install --quiet hanja==0.15.1
