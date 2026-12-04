@@ -565,7 +565,7 @@ def main():
     ap.add_argument("--limit", type=int, default=300, help="이번 실행에서 이미지 처리할 최대 작품 수")
     ap.add_argument("--audio", type=int, default=40, help="이번 실행에서 음성 도슨트를 만들 최대 작품 수 (0 이면 건너뜀)")
     ap.add_argument("--summarize", type=int, default=8, help="로컬 AI 로 프로필을 다듬을 작가 수 (0 이면 건너뜀)")
-    ap.add_argument("--translate-desc", type=int, default=40, help="미술관 영문 해설을 로컬 LLM 으로 한국어로 옮길 작품 수 (0 이면 건너뜀)")
+    ap.add_argument("--translate-desc", type=int, default=0, help="[기본 꺼짐: 애플 온디바이스 AI 번역은 매·독수리, 기모노 같은 오역이 있어 품질 검증 전까지 수동 실행만] 미술관 영문 해설을 로컬 LLM 으로 한국어로 옮길 작품 수 (0 이면 건너뜀)")
     ap.add_argument("--naturalize", type=int, default=30, help="로컬 LLM 으로 구어체로 다듬을 작품 수 (0 이면 건너뜀)")
     ap.add_argument("--audio-minutes", type=float, default=60, help="음성 생성에 쓰는 최대 시간(분)")
     ap.add_argument("--standardize", type=int, default=1500, help="R2 원화를 외장하드에 백업 후 저용량 WebP(1920px/q70)로 재압축할 수 (0 이면 건너뜀)")
