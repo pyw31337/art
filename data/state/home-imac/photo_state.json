@@ -150,21 +150,21 @@
   "commons_qi": {
     "p-mountains": {
       "mountain lake": {
-        "offset": 850,
-        "done": false
+        "offset": 0,
+        "done": true
       },
       "alpine landscape": {
         "offset": 0,
         "done": true
       },
       "mountain panorama": {
-        "offset": 850,
+        "offset": 900,
         "done": false
       }
     },
     "p-sea": {
       "sea coast": {
-        "offset": 850,
+        "offset": 900,
         "done": false
       },
       "beach sunset": {
@@ -182,27 +182,27 @@
         "done": true
       },
       "meadow landscape": {
-        "offset": 850,
+        "offset": 900,
         "done": false
       },
       "autumn forest": {
-        "offset": 850,
+        "offset": 900,
         "done": false
       }
     },
     "p-waterfall": {
       "waterfall": {
-        "offset": 850,
+        "offset": 900,
         "done": false
       },
       "river canyon": {
-        "offset": 850,
+        "offset": 900,
         "done": false
       }
     },
     "p-city": {
       "city skyline": {
-        "offset": 850,
+        "offset": 900,
         "done": false
       },
       "old town square": {
@@ -210,13 +210,13 @@
         "done": true
       },
       "cathedral exterior": {
-        "offset": 850,
+        "offset": 900,
         "done": false
       }
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 850,
+        "offset": 900,
         "done": false
       },
       "sunrise landscape": {
@@ -234,23 +234,23 @@
         "done": true
       },
       "city at night": {
-        "offset": 850,
+        "offset": 900,
         "done": false
       }
     },
     "p-winter": {
       "snow landscape": {
-        "offset": 850,
+        "offset": 900,
         "done": false
       },
       "winter forest": {
-        "offset": 850,
-        "done": false
+        "offset": 0,
+        "done": true
       }
     },
     "p-desert": {
       "sand dunes": {
-        "offset": 850,
+        "offset": 900,
         "done": false
       },
       "desert landscape": {
@@ -302,7 +302,7 @@
         "done": true
       },
       "earth from space": {
-        "page": 17,
+        "page": 18,
         "done": false
       },
       "star cluster": {
@@ -2966,7 +2966,7 @@
         "done": true
       },
       "quality:snowy street": {
-        "offset": 450,
+        "offset": 500,
         "done": false
       }
     },
@@ -3354,8 +3354,8 @@
         "done": true
       },
       "quality:window view": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:windowsill plants": {
         "offset": 0,
@@ -3448,7 +3448,7 @@
         "done": true
       },
       "quality:street life": {
-        "offset": 450,
+        "offset": 500,
         "done": false
       }
     },
@@ -3488,11 +3488,11 @@
         "done": true
       },
       "featured:architecture detail": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "quality:architecture detail": {
-        "offset": 450,
+        "offset": 500,
         "done": false
       },
       "featured:ornate door": {
@@ -3508,7 +3508,7 @@
         "done": true
       },
       "quality:cathedral interior": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       }
     },
@@ -3588,7 +3588,7 @@
         "done": true
       },
       "quality:sailboat": {
-        "offset": 450,
+        "offset": 500,
         "done": false
       }
     },
@@ -3684,7 +3684,7 @@
         "done": true
       },
       "quality:alone": {
-        "offset": 450,
+        "offset": 500,
         "done": false
       }
     },
@@ -3738,8 +3738,8 @@
         "done": true
       },
       "quality:installation art": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:contemporary art sculpture": {
         "offset": 0,
