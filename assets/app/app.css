@@ -314,7 +314,7 @@ input[type="range"] { accent-color: var(--teal-d); }
 
 /* ---------------------------------------------------------- 푸터 */
 .la-footer { margin-top: 110px; padding: 48px 0 64px; border-top: 1px solid var(--line); color: var(--mute); font-size: 13px; }
-.la-footer .ft { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+.la-footer .ft { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 32px; }
 .la-footer .logo { font-family: var(--font-serif); font-weight: 700; font-size: 20px; color: var(--ink); letter-spacing: -0.04em; }
 .la-footer .ft p { margin-top: 10px; line-height: 1.7; }
 .la-footer h5 { font-size: 13px; font-weight: 800; color: var(--ink); margin-bottom: 12px; }
