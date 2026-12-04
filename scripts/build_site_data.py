@@ -203,6 +203,9 @@ mt_titles = json.loads(_MT_PATH.read_text(encoding="utf-8")).get("titles", {}) i
 mt_titles = {k: re.sub(r"^[『「‘'\"“]+|[』」’'\"”]+$", "", v).strip() for k, v in mt_titles.items()}
 
 
+EMU_NOIMG = "590a15ac5efb6ff522dac2a29ea544bb49ac3f109ac2466a501178fe34cc6a7c"  # e뮤지엄 '이미지가 없습니다' 기본 그림 (R2 blob 해시)
+
+
 def generate_ko_title(title: str) -> str:  # (사용 안 함 — 한 단어로 줄이는 예전 규칙. ko_title_rules 로 교체 2026-12-03)
     """공식 한글명이 없을 때 규칙으로 한글 제목을 만든다. 원제는 항상 병기된다.
     모든 작품이 한글 제목을 갖도록 최대한 생성한다."""
@@ -707,6 +710,14 @@ def main():
         if wa.get("en"):
             w["artist_wiki_en"] = wa["en"]
 
+    # e뮤지엄이 사진 없는 소장품에 내려주는 기본 그림('이미지가 없습니다', 90×90 카메라)이 썸네일 칸에 저장된 작품을 바로잡는다:
+    # 원본 이미지가 따로 있으면 그것을 썸네일로(임시 — 노드가 작은 썸네일을 만들면 교체), 원본도 기본 그림이면 사진 없는 작품으로 뺀다.
+    for w in works.values():
+        if w.get("id", "").startswith("emu_") and EMU_NOIMG in (w.get("thumb") or ""):
+            if EMU_NOIMG in (w.get("img") or "") or not w.get("img"):
+                w["img"] = w["thumb"] = None
+            else:
+                w["thumb"] = w["img"]
     playable = [w for w in works.values() if w.get("img")]
     # 제목 키워드로 붙인 이야기가 여러 작품에 같이 붙으면 (예: 모네 '수련' 연작) '작품 이야기'가 아니라 '연작 이야기'로 표시
     for w in works.values():
@@ -760,8 +771,9 @@ def main():
                                                  "photo": om.get("photo")}.items() if v}
     mus_cache = cat_lib.load_json(ROOT / "data/enrich/avatar_cache.json", {}) or {}
     museum_photo_src = {}
+    auto_photo = cat_lib.load_json(ROOT / "data/enrich/museum_photos_auto.json", {}) or {}  # scripts/enrich/museum_photos_wiki.py (위키데이터·위키백과 대표 이미지)
     for m in museums:
-        photo = (visit_cfg.get(m["id"]) or {}).get("photo")
+        photo = (visit_cfg.get(m["id"]) or {}).get("photo") or (auto_photo.get(re.sub(r"\s*\(.*?\)", "", m["name"]).strip()) or {}).get("photo")
         if not photo:
             continue
         src = prof_lib.commons_file_thumb(photo, 1920)

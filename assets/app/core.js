@@ -812,9 +812,8 @@
         <div><div class="logo">렛츠아트</div><p>세계 미술관의 공개 소장품을 거실 액자로.<br>음성 도슨트와 포커스 스크립트로 한 점씩 깊게 봅니다.</p><p class="stats" id="ftStats"></p></div>
         <div><h5>둘러보기</h5><ul><li><a href="${BASE}explore.html?tab=museum">미술관</a></li><li><a href="${BASE}explore.html?tab=artist">작가</a></li><li><a href="${BASE}explore.html?tab=theme">테마</a></li><li><a href="${BASE}explore.html?tab=era">시대</a></li><li><a href="${BASE}explore.html?tab=docent">도슨트</a></li></ul></div>
         <div><h5>액자</h5><ul><li><a href="${frameUrl()}">액자모드 시작</a></li><li><a href="${BASE}settings.html">내 액자 · 음악</a></li><li><a href="${frameUrl({ list: "special:favorites" })}">즐겨찾기 재생</a></li></ul></div>
-        <div><h5>렛츠 패밀리</h5><ul><li><a href="${FAMILY.hub}" rel="noopener">렛츠허브 · 운영 관제</a></li><li><a href="${FAMILY.showcase}" rel="noopener">전체 서비스</a></li><li><a href="${FAMILY.people}" rel="noopener">렛츠피플 · 인물</a></li><li><a href="${BASE}admin/" data-admin-link>관리자</a></li></ul></div>
       </div>
-      <div class="legal"><span>이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.</span><span>© 렛츠아트 · Let's Art</span></div>
+      <div class="legal"><span>이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.</span><span><a href="${BASE}admin/" data-admin-link>관리자</a> · © 렛츠아트 · Let's Art</span></div>
     </div>`;
     document.body.appendChild(f);
     stats().then((st) => {

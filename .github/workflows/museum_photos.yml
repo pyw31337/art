@@ -1,0 +1,46 @@
+name: 미술관 건물 사진 찾기 (위키데이터·위키백과)
+
+# 건물 사진이 없는 미술관·박물관의 대표 이미지를 찾아 data/enrich/museum_photos_auto.json 에 저장 → 재빌드.
+# 위키미디어 요청 한도 때문에 GitHub 서버에서 돈다. 새 미술관이 생기면 주 1회 자동으로 이어서 찾는다.
+on:
+  schedule:
+    - cron: '15 20 * * 3'   # 목요일 05:15 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: museum-photos
+  cancel-in-progress: false
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 건물 사진 찾기
+        run: python scripts/enrich/museum_photos_wiki.py
+      - name: 재빌드
+        run: |
+          pip install --quiet hanja==0.15.1
+          python scripts/build_site_data.py
+          python scripts/record_observability.py
+          python scripts/build_admin_status.py
+      - name: 커밋
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add data/ w/ sitemap.xml
+          if ! git diff --staged --quiet; then
+            git commit -q -m "data(museums): 미술관 건물 사진 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+            for i in 1 2 3 4; do
+              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q && break
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 5))
+            done
+          fi

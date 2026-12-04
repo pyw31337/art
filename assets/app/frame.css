@@ -409,7 +409,7 @@ details.more[open] summary::before { content: "−"; }
 .sheet .toggle { color: rgba(243,241,236,.86); }
 .sheet .toggle input { background: rgba(255,255,255,.2); }
 .sheet .toggle input:checked { background: var(--teal); }
-.toast { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); z-index: 50; background: rgba(243,241,236,.95); color: #111; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; animation: fade 1.8s ease forwards; pointer-events: none; }
+.toast { position: absolute; left: 50%; top: 14%; bottom: auto; width: max-content; max-width: 86%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: translateX(-50%); z-index: 50; background: rgba(243,241,236,.95); color: #111; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; animation: fade 1.8s ease forwards; pointer-events: none; }
 @keyframes fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 .player :focus-visible { outline-color: var(--teal); }
 
