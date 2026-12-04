@@ -22,7 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "enrich" / "museum_photos_auto.json"
 UA = {"User-Agent": "LetsArt/1.0 (https://pyw31337.github.io/art/; public data collector)"}
-BAD = re.compile(r"(?i)(logo|symbol|flag|map|locator|seal|emblem|icon|\.svg$|\.tif|plan|diagram)")
+# 사람이 확인해 건물 사진이 아니라고 판단한 곳(작품 파일·전시 내부·다른 장소 사진) — 다시 찾지 않는다
+BLOCK = {"경기도박물관", "국립한글박물관", "수원광교박물관", "청주고인쇄박물관"}
+BAD = re.compile(r"(?i)(logo|symbol|flag|map|locator|seal|emblem|icon|\.svg$|\.tif|plan|diagram|exhibition|소장본|전시|interior)")
 
 
 def get(url: str, tries: int = 4):
@@ -53,7 +55,7 @@ def names() -> list[str]:
 
 def main():
     data = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    todo = [n for n in names() if n not in data]
+    todo = [n for n in names() if n not in data and n not in BLOCK]
     print(f"[museum_photos] 대상 {len(todo)}곳")
     for i in range(0, len(todo), 30):  # 1) 위키데이터
         vals = " ".join(json.dumps(n, ensure_ascii=False) + "@ko" for n in todo[i:i + 30])
