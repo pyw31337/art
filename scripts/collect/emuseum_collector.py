@@ -211,12 +211,39 @@ def museum_slug(code: str, name: str) -> str:
     return "emu_" + (re.sub(r"[^0-9A-Za-z]", "", code or "") or hashlib.sha1(name.encode()).hexdigest()[:8]).lower()
 
 
+def discover_museums(api: Api, known: set, state: dict) -> list[str]:
+    """기관(소장처) 코드 목록 — 코드 API(PS01 아래)와 이미 받은 작품 ID 앞 13자리에서 모은다. 저장해 두고 이어 쓴다."""
+    codes = set(state.get("museums") or [])
+    codes |= {k[4:17] for k in known if k.startswith("emu_PS") and len(k) >= 17}
+    todo, seen = ["PS01"], set()
+    while todo and api.ok() and len(seen) < 80:
+        pc = todo.pop(0)
+        if pc in seen:
+            continue
+        seen.add(pc)
+        try:
+            _, rs, _ = api.rows("code", parentCode=pc, numOfRows=100, pageNo=1)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! code {pc}: {str(e)[:80]}", file=sys.stderr)
+            continue
+        for r in rs:
+            c = r.get("code") or ""
+            if len(c) == 13 and c.startswith("PS01"):
+                codes.add(c)
+            elif c.startswith("PS01") and len(c) < 13:
+                todo.append(c)
+    state["museums"] = sorted(codes)
+    print(f"[emuseum] 기관 코드 {len(codes)}곳 (코드 API 조회 {len(seen)}회)")
+    return sorted(codes)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--node")
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--max-calls", type=int, default=800, help="이번 실행 최대 API 호출 (개발계정 하루 1,000회)")
     ap.add_argument("--budget", type=int, default=500, help="이번 실행 신규 작품 상한")
+    ap.add_argument("--keywords", action="store_true", help="기관 전수 대신 예전 키워드 검색 방식으로 수집")
     ap.add_argument("--max-seconds", type=int, default=600,
                     help="이번 실행 시간 상한(초). 시간이 다 되면 지금까지 모은 작품·커서를 저장하고 정상 종료한다")
     a = ap.parse_args()
@@ -251,18 +278,26 @@ def main():
     stat = {"list": 0, "detail": 0, "new": 0, "no_kogl": 0, "no_img": 0, "fail": 0}
     kogl_n: dict[int, int] = {}
     new_rows = []
-    qi = int(state.get("qi", 0))
+    sweep = not a.keywords
+    targets = discover_museums(api, known, state) if sweep else []
+    if sweep and not targets:
+        print("[emuseum] 기관 코드를 얻지 못해 키워드 방식으로 진행합니다")
+        sweep = False
+    if not sweep:
+        targets = QUERIES
+    PAGE = 100 if sweep else 50
+    qi = int(state.get("qs" if sweep else "qi", 0))
     tried = 0
     timeout_hit = False
-    while api.ok() and stat["new"] < a.budget and tried < len(QUERIES) and left() > 30:
-        q = QUERIES[qi % len(QUERIES)]
-        cur = state.setdefault("q", {}).setdefault(q, {"page": 1})
+    while api.ok() and stat["new"] < a.budget and tried < len(targets) and left() > 30:
+        q = targets[qi % len(targets)]
+        cur = state.setdefault("m" if sweep else "q", {}).setdefault(q, {"page": 1})
         if cur.get("done"):
             qi += 1
             tried += 1
             continue
         try:
-            total, rows, _ = api.rows("list", name=q, numOfRows=50, pageNo=cur["page"])
+            total, rows, _ = api.rows("list", numOfRows=PAGE, pageNo=cur["page"], **({"museumCode": q} if sweep else {"name": q}))
         except Exception as e:  # noqa: BLE001
             print(f"  ! list {q}: {e}", file=sys.stderr)
             break
@@ -346,10 +381,10 @@ def main():
                 state["seen"] = sorted(k for k in known if k.startswith("emu_"))[-20000:]
                 catalog.save_json(state_path, state)
         cur["page"] += 1
-        cur["done"] = (cur["page"] - 1) * 50 >= total
+        cur["done"] = (cur["page"] - 1) * PAGE >= total
         if cur["done"] or stat["new"] >= a.budget:
             qi += 1
-        state["qi"] = qi % len(QUERIES)
+        state["qs" if sweep else "qi"] = qi % len(targets)
     catalog.append_jsonl(ledger, new_rows)
     state["seen"] = sorted(k for k in known if k.startswith("emu_"))[-20000:]
     catalog.save_json(state_path, state)
