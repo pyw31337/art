@@ -50,7 +50,7 @@ jobs:
   # ─────────────────────────────────────────────────────────── ① 수집 (약 25분)
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -87,10 +87,10 @@ jobs:
       - name: Korean museum works (e-museum OPEN API, KOGL types; originals to R2)
         id: emuseum_works
         # 자체 시간 상한을 둔다 — 30분을 다 쓰다 job 이 잘리면 커서가 저장되지 않는다.
-        # 회당 10분 안에서 25점마다 커서를 저장하고, 다음 날 같은 자리에서 이어간다.
+        # 회당 19분 안에서 25점마다 커서를 저장하고, 다음 날 같은 자리에서 이어간다.
         continue-on-error: true
-        timeout-minutes: 11
-        run: python -u scripts/collect/emuseum_collector.py --max-calls 700 --budget 400 --max-seconds 540
+        timeout-minutes: 21
+        run: python -u scripts/collect/emuseum_collector.py --max-calls 950 --budget 900 --max-seconds 1140
 
       - name: Grade photos (Featured / Quality, original size)
         id: photo_grades
