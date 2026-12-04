@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-04T21:50:36+00:00",
+ "generated_at": "2026-12-04T22:03:30+00:00",
  "build": {
-  "id": "e6bcaba56b44",
-  "built_at": "2026-12-04T21:49:07+00:00",
+  "id": "10a5d2bcb8de",
+  "built_at": "2026-12-04T22:02:01+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -63,7 +63,7 @@
    "pct": 2.3
   },
   "voice": {
-   "n": 48,
+   "n": 49,
    "of": 64667,
    "pct": 0.1
   },
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-04T21:09:49+00:00",
-    "cursor_age_hours": 0.7,
+    "cursor_age_hours": 0.9,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-04T21:11:46+00:00",
-    "cursor_age_hours": 0.6,
+    "cursor_age_hours": 0.9,
     "auto": true
    },
    {
@@ -224,7 +224,7 @@
      "topic:table": "cursor:AoREQ3jr6LKHmQM/IC8xNDA2L011c2V1X1Byb3ZpZGVkQ0hPX211c2V1bV9kaWdpdGFsXzU3MTYzX190ZWNobmljYWxfbnVtYmVyXw== done:Fal"
     },
     "cursor_updated_at": "2026-12-04T10:37:13+00:00",
-    "cursor_age_hours": 11.2,
+    "cursor_age_hours": 11.4,
     "auto": false
    },
    {
@@ -242,7 +242,7 @@
      "topics": "1곳 · 합계 1"
     },
     "cursor_updated_at": "2026-12-04T21:17:10+00:00",
-    "cursor_age_hours": 0.6,
+    "cursor_age_hours": 0.8,
     "auto": true
    },
    {
@@ -258,7 +258,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-04T10:37:05+00:00",
-    "cursor_age_hours": 11.2,
+    "cursor_age_hours": 11.4,
     "auto": false
    },
    {
@@ -283,7 +283,7 @@
      "calls_last": 2
     },
     "cursor_updated_at": "2026-12-04T10:37:10+00:00",
-    "cursor_age_hours": 11.2,
+    "cursor_age_hours": 11.4,
     "auto": false
    },
    {
@@ -299,7 +299,7 @@
      "idx": 9
     },
     "cursor_updated_at": "2026-12-04T10:43:12+00:00",
-    "cursor_age_hours": 11.1,
+    "cursor_age_hours": 11.3,
     "auto": false
    }
   ],
@@ -320,7 +320,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-04T21:49:07+00:00"
+    "built_at": "2026-12-04T22:02:01+00:00"
    }
   },
   "nodes": [
@@ -337,16 +337,11 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-04T21:47:32+00:00",
+    "finished_at": "2026-12-04T22:00:14+00:00",
     "age_hours": 0.1,
     "vault_free_gb": 395.2,
     "vault_total_gb": 536.7,
-    "materialize": {
-     "processed": 297,
-     "uploaded": 297,
-     "vault_only": 0,
-     "failed": 3
-    },
+    "materialize": {},
     "voice_engine": "chatterbox"
    },
    {
@@ -360,7 +355,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-03T04:14:26+00:00",
-    "age_hours": 41.6,
+    "age_hours": 41.8,
     "vault_free_gb": 4016.1,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -1767,8 +1762,8 @@
    "severity": "low",
    "key": "voice-gap",
    "title": "녹음된 음성 도슨트가 적음",
-   "detail": "48점 / 64667점",
-   "count": 64619,
+   "detail": "49점 / 64667점",
+   "count": 64618,
    "action": null
   },
   {
@@ -1781,17 +1776,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1255470547,
+  "site_bytes": 1255471532,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 625413867,
+   "data": 625414852,
    "w": 505080250,
    "assets": 117001970,
    "app": 7974460
   },
   "r2": {
    "measured_at": "2026-12-04T12:12:56+00:00",
-   "age_hours": 9.6,
+   "age_hours": 9.8,
    "bucket": "letsart-masterpieces",
    "objects": 41659,
    "bytes": 6879527952,
@@ -1849,8 +1844,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261204T215035Z",
-  "observability_observed_at": "2026-12-04T21:50:35.374595+00:00"
+  "observability_run_id": "art-20261204T220329Z",
+  "observability_observed_at": "2026-12-04T22:03:29.671980+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
