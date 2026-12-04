@@ -144,7 +144,8 @@ def probe_new(key: str):
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
                     body = r.read().decode("utf-8", "replace")
-                    print(f"[probe-new] {base}/{op} → HTTP {r.status} · {len(body)}자 · {mask(body[:300])}")
+                    codes = re.findall(r"<(resultCode|resultMsg|totalCount)>([^<]*)<", body)
+                    print(f"[probe-new] {base}/{op} → HTTP {r.status} · {len(body)}자 · {codes}")
             except Exception as e:  # noqa: BLE001
                 print(f"[probe-new] {base}/{op} → 실패 {type(e).__name__} {str(e)[:100]}")
 

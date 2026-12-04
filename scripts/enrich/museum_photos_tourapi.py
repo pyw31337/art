@@ -61,6 +61,19 @@ def nk(t: str) -> str:
     return re.sub(r"[\s·()\-.,]", "", t or "")
 
 
+# e뮤지엄 기관 이름이 잘려 있는 곳(속초시립 → 속초시립박물관 …)은 검색할 이름 후보를 만든다 — 이름이 정확히 같은 항목만 받는다
+ALIAS = {"속초시립": ["속초시립박물관"], "전주역사": ["전주역사박물관"], "부평역사": ["부평역사박물관"], "밀양시립": ["밀양시립박물관"], "대한민국술테마": ["대한민국술테마박물관"],
+         "광주광역시시립민속박물관": ["광주광역시립민속박물관", "광주민속박물관"], "한국민화박물관": ["민화박물관", "한국민화박물관"], "인천시립박물관": ["인천광역시립박물관", "인천시립박물관"],
+         "충청남도역사문화연구원": ["충남역사박물관"], "수원시박물관": ["수원박물관"], "안동시립민속박물관": ["안동민속박물관"], "남양주역사박물관": ["남양주시립박물관"]}
+
+
+def variants(n: str) -> list[str]:
+    out = [n] + ALIAS.get(n, [])
+    if not re.search(r"(박물관|미술관|기념관|역사관|전시관|문화원)$", n):
+        out.append(n + "박물관")
+    return list(dict.fromkeys(out))
+
+
 def names() -> list[str]:
     f = json.loads((ROOT / "data" / "v2" / "facets.json").read_text(encoding="utf-8"))
     pa = json.loads((ROOT / "data" / "enrich" / "museum_photos_auto.json").read_text(encoding="utf-8")) if (ROOT / "data" / "enrich" / "museum_photos_auto.json").exists() else {}
@@ -77,22 +90,26 @@ def main():
         print("[tour] DATA_GO_KR_SERVICE_KEY 가 없어 건너뜁니다.")
         return
     data = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    todo = [n for n in names() if n not in data]
+    todo = [n for n in names() if n not in data or (data[n].get("none") and not data[n].get("reason"))]  # 못 찾은 곳은 이름 후보를 넓혀 다시
     print(f"[tour] 대상 {len(todo)}곳")
     base = op_s = None
     for n in todo[:80]:
         found = None
         for b, suf in ([(base, op_s)] if base else BASES):
-            d = call(b, f"searchKeyword{suf}", keyword=n, numOfRows=10, pageNo=1, contentTypeId=14)
-            if d is None:
-                continue
-            base, op_s = b, suf
-            for it in items(d):
-                t = it.get("title") or ""
-                if nk(n) == nk(t) or (len(nk(n)) >= 5 and (nk(n) in nk(t) or nk(t) in nk(n))):
-                    found = it
+            for kw in variants(n):
+                d = call(b, f"searchKeyword{suf}", keyword=kw, numOfRows=10, pageNo=1, contentTypeId=14)
+                if d is None:
                     break
-            break
+                base, op_s = b, suf
+                for it in items(d):
+                    t = it.get("title") or ""
+                    if nk(kw) == nk(t) or (len(nk(kw)) >= 5 and len(nk(t)) >= 5 and (nk(kw) in nk(t) or nk(t) in nk(kw))):
+                        found = it
+                        break
+                if found:
+                    break
+            if base:
+                break
         else:
             if not base:
                 print("[tour] 두 서비스 모두 응답 없음 — 키가 한국관광공사 국문 관광정보 서비스에 활용신청되어 있는지 확인해 주세요.")
