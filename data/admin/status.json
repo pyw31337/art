@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-04T02:54:31+00:00",
+ "generated_at": "2026-12-04T04:51:13+00:00",
  "build": {
-  "id": "d2d3d4e854ea",
-  "built_at": "2026-12-04T02:53:20+00:00",
+  "id": "fc8d3fb61cca",
+  "built_at": "2026-12-04T04:49:37+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-04T01:06:40+00:00",
-    "cursor_age_hours": 1.8,
+    "cursor_age_hours": 3.7,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-04T01:08:33+00:00",
-    "cursor_age_hours": 1.8,
+    "cursor_age_hours": 3.7,
     "auto": true
    },
    {
@@ -218,7 +218,7 @@
      "topic:sunflower": "cursor:AoREQn+Cw5DulQM2LzEzMTAvQk9UQU5ZWExYMjMxNzIzMw== done:False"
     },
     "cursor_updated_at": "2026-12-03T20:59:17+00:00",
-    "cursor_age_hours": 5.9,
+    "cursor_age_hours": 7.9,
     "auto": false
    },
    {
@@ -236,7 +236,7 @@
      "topics": "1곳 · 합계 1"
     },
     "cursor_updated_at": "2026-12-04T01:13:46+00:00",
-    "cursor_age_hours": 1.7,
+    "cursor_age_hours": 3.6,
     "auto": true
    },
    {
@@ -252,7 +252,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-03T20:59:11+00:00",
-    "cursor_age_hours": 5.9,
+    "cursor_age_hours": 7.9,
     "auto": false
    },
    {
@@ -277,7 +277,7 @@
      "calls_last": 2
     },
     "cursor_updated_at": "2026-12-03T20:59:13+00:00",
-    "cursor_age_hours": 5.9,
+    "cursor_age_hours": 7.9,
     "auto": false
    },
    {
@@ -293,7 +293,7 @@
      "idx": 65
     },
     "cursor_updated_at": "2026-12-03T21:05:44+00:00",
-    "cursor_age_hours": 5.8,
+    "cursor_age_hours": 7.8,
     "auto": false
    }
   ],
@@ -314,7 +314,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-04T02:53:20+00:00"
+    "built_at": "2026-12-04T04:49:37+00:00"
    }
   },
   "nodes": [
@@ -332,7 +332,7 @@
      "standardize"
     ],
     "finished_at": "2026-12-04T02:48:22+00:00",
-    "age_hours": 0.1,
+    "age_hours": 2.0,
     "vault_free_gb": 397.9,
     "vault_total_gb": 536.7,
     "materialize": {
@@ -354,7 +354,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-03T04:14:26+00:00",
-    "age_hours": 22.7,
+    "age_hours": 24.6,
     "vault_free_gb": 4016.1,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -1078,7 +1078,7 @@
    "city": "",
    "count": 84,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003464003",
@@ -1278,7 +1278,7 @@
    "city": "",
    "count": 6,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002006002",
@@ -1294,7 +1294,7 @@
    "city": "",
    "count": 5,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003318001",
@@ -1334,7 +1334,7 @@
    "city": "",
    "count": 4,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003212002",
@@ -1630,7 +1630,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003302001",
@@ -1694,7 +1694,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003447001",
@@ -1786,17 +1786,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1259985077,
+  "site_bytes": 1259985493,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 642588031,
+   "data": 642588447,
    "w": 492638523,
    "assets": 117001970,
    "app": 7756553
   },
   "r2": {
    "measured_at": "2026-12-03T22:17:07+00:00",
-   "age_hours": 4.6,
+   "age_hours": 6.6,
    "bucket": "letsart-masterpieces",
    "objects": 35134,
    "bytes": 5891951711,
@@ -1854,8 +1854,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261204T025431Z",
-  "observability_observed_at": "2026-12-04T02:54:31.106003+00:00"
+  "observability_run_id": "art-20261204T045112Z",
+  "observability_observed_at": "2026-12-04T04:51:12.512218+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
