@@ -48,6 +48,7 @@ def key_param(key: str) -> str:
 class Api:
     def __init__(self, key: str, max_calls: int):
         self.key, self.max_calls, self.calls = key, max_calls, 0
+        self._lock = __import__("threading").Lock()
         self.deadline: float | None = None   # 이 시각을 넘기면 남은 시간만큼만 기다린다 (단계 타임아웃에 잘리지 않게)
 
     def ok(self):
@@ -57,7 +58,8 @@ class Api:
         q = "&".join(f"{k}={urllib.parse.quote(str(v))}" for k, v in params.items())
         url = f"{BASE}/{op}?serviceKey={key_param(self.key)}&{q}"
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/xml"})
-        self.calls += 1
+        with self._lock:
+            self.calls += 1
         last = None
         for i in range(3):
             if self.deadline and time.time() > self.deadline:
@@ -311,10 +313,9 @@ def main():
             print(f"  ! list {q}: {e}", file=sys.stderr)
             break
         stat["list"] += 1
+        # 1) 목록 응답만으로 거를 수 있는 것은 상세 조회 없이 거른다 (공공누리 없음·이미지 없음·이미 받음·미술이 아닌 것으로 확인된 분류)
+        pending = []
         for f in rows:
-            if not api.ok() or stat["new"] >= a.budget or left() <= 20:
-                timeout_hit = left() <= 20
-                break
             wid = "emu_" + str(f.get("id") or "")
             if wid == "emu_" or wid in known:
                 continue
@@ -326,40 +327,41 @@ def main():
                 stat["no_img"] += 1
                 known.add(wid)
                 continue
+            cs = state.setdefault("code_stats", {}).get((f.get("purposeCode") or "")[:12])
+            if cs and cs[1] >= 6 and cs[0] == 0:  # 이 용도 분류는 지금까지 전부 미술이 아니었다 → 상세 조회 생략 (자동 학습)
+                stat["skip_code"] = stat.get("skip_code", 0) + 1
+                known.add(wid)
+                continue
+            pending.append((wid, f))
+        # 2) 상세 조회·이미지 받기·R2 올리기는 4개씩 동시에 (한 건씩 하면 600초에 135점뿐이었다)
+        def work(wid, f):
+            if not api.ok() or left() <= 20:
+                return "stop", None
             try:
                 _, det, _ = api.rows("detail", id=f["id"])
             except Exception as e:  # noqa: BLE001
-                stat["fail"] += 1
-                print(f"  ! detail {f['id']}: {e}", file=sys.stderr)
-                continue
-            stat["detail"] += 1
+                return "fail", f"detail {f['id']}: {e}"
             d = dict(f)
             for x in det:
                 for k, v in x.items():
                     if v and not d.get(k):
                         d[k] = v
-            known.add(wid)
-            if not is_art_like(d):  # 교과서·교구·학사자료는 미술 작품이 아니다 — 이미지도 올리지 않는다 (known 에 넣어 다시 조회하지 않음)
-                stat["not_art"] = stat.get("not_art", 0) + 1
-                continue
+            if not is_art_like(d):  # 교과서·교구·학사자료는 미술 작품이 아니다 — 이미지도 올리지 않는다
+                return "not_art", d
             kt = kogl_type(d)
             if not kt:
-                stat["no_kogl"] += 1
-                continue
+                return "no_kogl", d
             try:
                 big = fetch_bytes(d.get("imgUri") or d.get("imgThumUriL"))
                 th = fetch_bytes(d.get("imgThumUriL") or d.get("imgThumUriM") or d.get("imgUri"))
             except Exception as e:  # noqa: BLE001
-                stat["fail"] += 1
-                print(f"  ! image {f['id']}: {type(e).__name__}", file=sys.stderr)
-                continue
+                return "fail", f"image {f['id']}: {type(e).__name__}"
             if len(big) > 8_000_000:
                 big = th
             ct, ext = ctype(big)
             ct2, ext2 = ctype(th)
             if not ct or not ct2:
-                stat["no_img"] += 1
-                continue
+                return "no_img", d
             k1 = f"att/v1/blobs/{hashlib.sha256(big).hexdigest()}.{ext}"  # 원본 그대로 (변환·자르기 없음)
             k2 = f"att/v1/blobs/{hashlib.sha256(th).hexdigest()}.{ext2}"
             r2.put(k1, big, ct)
@@ -367,7 +369,7 @@ def main():
             w, h = img_size(big)
             mname = d.get("museumName2") or d.get("museumName1") or "e뮤지엄"
             title = d.get("nameKr") or d.get("name") or ""
-            new_rows.append({
+            return "new", {
                 "id": wid, "museum": mname, "museum_id": museum_slug(d.get("museumCode", ""), mname), "museum_en": "",
                 "source": "e뮤지엄 (국립중앙박물관 운영)", "title": title, "title_en": d.get("nameEn") or "", "title_cn": d.get("nameCn") or "",
                 "artist": re.sub(r"\s*\([^)]*\)\s*$", "", d.get("author") or "") or "작가 미상", "artist_en": "",
@@ -381,9 +383,41 @@ def main():
                 "no_crop": kt in (3, 4), "credit": f"{mname} · e뮤지엄", "korean": (d.get("nationalityName1") or "한국") == "한국",
                 "genre": "painting" if re.search(r"회화|서예|글씨|탁본", " ".join(str(d.get(k) or "") for k in ("purposeName2", "purposeName3", "purposeName4"))) else "object",
                 "source_url": f"https://www.emuseum.go.kr/detail?relicId={d.get('id')}", "harvested_at": catalog.now_iso(), "collected_by": node,
-            })
-            stat["new"] += 1
-            kogl_n[kt] = kogl_n.get(kt, 0) + 1
+            }, kt
+
+        from concurrent.futures import ThreadPoolExecutor
+        for i in range(0, len(pending), 16):
+            if not api.ok() or stat["new"] >= a.budget or left() <= 20:
+                timeout_hit = left() <= 20
+                break
+            chunk = pending[i:i + 16]
+            with ThreadPoolExecutor(4) as ex:
+                results = list(ex.map(lambda wf: work(*wf), chunk))
+            for (wid, f), res in zip(chunk, results):
+                kind = res[0]
+                if kind == "stop":
+                    continue
+                stat["detail"] += 1 if kind != "fail" else 0
+                if kind == "fail":
+                    stat["fail"] += 1
+                    print(f"  ! {res[1]}", file=sys.stderr)
+                    continue
+                known.add(wid)
+                cs = state.setdefault("code_stats", {}).setdefault((f.get("purposeCode") or "")[:12], [0, 0])
+                if kind == "not_art":
+                    stat["not_art"] = stat.get("not_art", 0) + 1
+                    cs[1] += 1
+                    continue
+                if kind == "no_kogl":
+                    stat["no_kogl"] += 1
+                elif kind == "no_img":
+                    stat["no_img"] += 1
+                elif kind == "new":
+                    row, kt = res[1], res[2]
+                    new_rows.append(row)
+                    stat["new"] += 1
+                    kogl_n[kt] = kogl_n.get(kt, 0) + 1
+                    cs[0] += 1
             if len(new_rows) >= 25:
                 catalog.append_jsonl(ledger, new_rows)
                 new_rows = []
@@ -399,7 +433,7 @@ def main():
     catalog.save_json(state_path, state)
     if timeout_hit:
         print(f"[emuseum] 시간 상한({a.max_seconds}초) 도달 — {stat['new']}점까지 저장하고 다음 회차로 이어갑니다")
-    print(f"[emuseum] 호출 {api.calls}회 · 신규 {stat['new']}점 (공공누리 유형별 {kogl_n}) · 유형 미확인 {stat['no_kogl']} · 이미지 없음 {stat['no_img']} · 실패 {stat['fail']}")
+    print(f"[emuseum] 호출 {api.calls}회 · 신규 {stat['new']}점 (공공누리 유형별 {kogl_n}) · 분류 학습으로 건너뜀 {stat.get('skip_code', 0)} · 교과서류 제외 {stat.get('not_art', 0)} · 유형 미확인 {stat['no_kogl']} · 이미지 없음 {stat['no_img']} · 실패 {stat['fail']}")
 
 
 if __name__ == "__main__":
