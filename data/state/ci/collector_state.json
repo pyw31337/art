@@ -1,11 +1,11 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-03T20:57:46+00:00"
+    "updated_at": "2026-12-04T08:19:52+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-03T20:59:11+00:00"
+    "updated_at": "2026-12-04T08:20:15+00:00"
   },
   "met": {
     "paintings": {
@@ -24,9 +24,9 @@
       "done": true
     },
     "topics": {
-      "word": 173
+      "word": 0
     },
-    "updated_at": "2026-12-03T21:04:21+00:00"
+    "updated_at": "2026-12-04T08:25:29+00:00"
   },
   "wd": {
     "count": {
@@ -93,17 +93,17 @@
       "saam": 448,
       "ycba": 450,
       "brooklyn": 273,
-      "dia": 425,
+      "dia": 450,
       "clark": 425,
       "walters": 431,
       "toledo": 188,
       "nelson_atkins": 127,
-      "indianapolis": 425,
-      "mia": 425,
-      "slam": 405,
-      "lacma": 425,
-      "mfah": 425,
-      "getty": 425,
+      "indianapolis": 450,
+      "mia": 450,
+      "slam": 406,
+      "lacma": 450,
+      "mfah": 450,
+      "getty": 449,
       "tokyo_nm": 48,
       "art_gallery_nsw": 219,
       "nmwa_tokyo": 173,
@@ -113,8 +113,8 @@
       "npm_taipei": 300,
       "palace_museum": 46
     },
-    "idx": 65,
-    "updated_at": "2026-12-03T21:05:44+00:00"
+    "idx": 74,
+    "updated_at": "2026-12-04T08:27:09+00:00"
   },
   "nga": {
     "per_class": {
@@ -124,7 +124,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-09T06:04:45.504254+00:00",
-    "updated_at": "2026-12-03T20:59:11+00:00"
+    "updated_at": "2026-12-04T08:20:15+00:00"
   },
   "eu": {
     "what:painting": {
@@ -199,7 +199,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 37,
+    "rr": 41,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -276,14 +276,30 @@
       "cursor": "AoREQn+Cw5DulQM2LzEzMTAvQk9UQU5ZWExYMjMxNzIzMw==",
       "done": false
     },
-    "updated_at": "2026-12-03T20:59:17+00:00"
+    "topic:lotus": {
+      "cursor": "AoREQn/C96iWogM2LzE2NTIvQk9UQU5ZWExYMTkzOTI2NQ==",
+      "done": false
+    },
+    "topic:cherry": {
+      "cursor": "AoREBgAAAAB77dKfx9cCPw8vMjA0ODQyOS9pdGVtX09CRUtOVDdISVhTN0lDSU8zUFhLUldLU1hGM0RLN1pV",
+      "done": false
+    },
+    "topic:fruit": {
+      "cursor": "AoREQ3C6j7ylkAMxLzIwMjA5MDMvS01Tc3AyOTg=",
+      "done": false
+    },
+    "topic:bread": {
+      "cursor": "AoREQ3iPtJLJiQM/AS85NjYvZXVyb3BlYW5hX2Zhc2hpb25fNTAwMDYyMzM2",
+      "done": false
+    },
+    "updated_at": "2026-12-04T08:20:24+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 1000
+      "start": 1100
     },
     "unit:NPG": {
-      "start": 1000
+      "start": 1100
     },
     "unit:FSG": {
       "start": 100,
@@ -312,6 +328,6 @@
       "start": 100
     },
     "calls_last": 2,
-    "updated_at": "2026-12-03T20:59:13+00:00"
+    "updated_at": "2026-12-04T08:20:20+00:00"
   }
 }
