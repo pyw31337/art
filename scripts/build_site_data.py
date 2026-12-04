@@ -775,10 +775,13 @@ def main():
     museum_photo_src = {}
     auto_photo = cat_lib.load_json(ROOT / "data/enrich/museum_photos_auto.json", {}) or {}  # scripts/enrich/museum_photos_wiki.py (위키데이터·위키백과 대표 이미지)
     tour_photo = cat_lib.load_json(ROOT / "data/enrich/museum_photos_tour.json", {}) or {}  # scripts/enrich/museum_photos_tourapi.py (한국관광공사 · 공공누리 제1유형)
+    commons_photo = cat_lib.load_json(ROOT / "data/enrich/museum_photos_commons.json", {}) or {}
     user_photo = (cat_lib.load_json(ROOT / "data/enrich/museum_photos_user.json", {}) or {}).get("photos", {})  # 사용자가 직접 준 건물 사진(공공기관·관광공사 출처)
     for m in museums:
         mname_ = re.sub(r"\s*\(.*?\)", "", m["name"]).strip()
         photo = (visit_cfg.get(m["id"]) or {}).get("photo") or (auto_photo.get(mname_) or {}).get("photo")
+        if not photo and not (user_photo.get(m["id"]) or {}).get("url") and (commons_photo.get(m["id"]) or {}).get("photo"):
+            photo = commons_photo[m["id"]]["photo"]  # 위키미디어 공용 검색(museum_photos_commons.py)
         if not photo and (user_photo.get(m["id"]) or {}).get("url"):
             url_ = user_photo[m["id"]]["url"]
             museum_photo_src[m["id"]] = url_

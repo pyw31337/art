@@ -30,6 +30,9 @@ jobs:
         env:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
         run: python scripts/enrich/museum_photos_tourapi.py
+      - name: 건물 사진 — 위키미디어 공용 검색 (자유 이용 허가 이미지만)
+        continue-on-error: true
+        run: python scripts/enrich/museum_photos_commons.py
       - name: 재빌드
         run: |
           pip install --quiet hanja==0.15.1
