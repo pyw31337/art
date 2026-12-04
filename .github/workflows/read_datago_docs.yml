@@ -14,7 +14,21 @@ jobs:
     steps:
       - name: 문서 읽기
         run: |
-          for id in 15104964 15105038 15121515 15104947 15078113; do
+          for u in "https://www.emuseum.go.kr/openApi" "https://www.emuseum.go.kr/guideUseList/openApiGuide" "https://emuseum.go.kr/openApi"; do
+            echo "=================== $u"
+            curl -s -m 60 -L -A "Mozilla/5.0" "$u" -o /tmp/em.html -w "HTTP %{http_code} %{size_download} %{url_effective}\n" || echo "실패"
+            python3 - <<'PY'
+          import re
+          s=open("/tmp/em.html",encoding="utf-8",errors="ignore").read()
+          t=re.sub(r"<script.*?</script>|<style.*?</style>","",s,flags=re.S)
+          txt=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",t))
+          for k in ("서비스 키","인증키","발급","활용신청","serviceKey","요청 주소","요청주소","base","OpenAPI","제공중단","relic"):
+              for m in list(re.finditer(k,txt))[:2]:
+                  print("  [%s]"%k, txt[max(0,m.start()-100):m.start()+260])
+          print("  링크:", sorted(set(re.findall(r'href="([^"]*(?:openApi|OPEN-API|guide|\.docx|\.pdf|\.hwp)[^"]*)"',s)))[:12])
+          PY
+          done
+          for id in 15104964 15105038; do
             echo "=================== $id"
             curl -s -m 60 -L -A "Mozilla/5.0" "https://www.data.go.kr/data/$id/openapi.do?format=md" -o /tmp/doc_$id.md -w "HTTP %{http_code} %{size_download}\n" || echo "실패"
             python3 - "$id" <<'PY'
