@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-04T12:19:13+00:00",
+ "generated_at": "2026-12-04T13:29:07+00:00",
  "build": {
-  "id": "76331a62ac96",
-  "built_at": "2026-12-04T12:17:53+00:00",
+  "id": "7ec52481fc7a",
+  "built_at": "2026-12-04T13:27:28+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -17,8 +17,8 @@
  },
  "totals": {
   "works": 64667,
-  "photos": 33604,
-  "items": 98271,
+  "photos": 33648,
+  "items": 98315,
   "museums": 168,
   "major_museums": 92,
   "museums_50plus": 92,
@@ -29,13 +29,13 @@
    "object": 6453,
    "sculpture": 1237,
    "photo_art": 3832,
-   "photo": 32611,
-   "contemporary": 993
+   "photo": 32633,
+   "contemporary": 1015
   },
   "topics": 119,
   "artists": 4545,
   "themes": 76,
-  "highlights": 1010,
+  "highlights": 1017,
   "objects": 7690
  },
  "rights": {
@@ -53,27 +53,27 @@
  },
  "coverage": {
   "r2_images": {
-   "n": 18379,
+   "n": 18479,
    "of": 64667,
-   "pct": 28.4
+   "pct": 28.6
   },
   "docent_ko": {
-   "n": 1475,
+   "n": 1482,
    "of": 64667,
    "pct": 2.3
   },
   "voice": {
-   "n": 43,
+   "n": 46,
    "of": 64667,
    "pct": 0.1
   },
   "focal": {
-   "n": 40398,
-   "of": 98271,
-   "pct": 41.1
+   "n": 40785,
+   "of": 98315,
+   "pct": 41.5
   },
   "palette": {
-   "n": 8078,
+   "n": 8091,
    "of": 64667,
    "pct": 12.5
   },
@@ -83,7 +83,7 @@
    "pct": 81.1
   },
   "wikipedia": {
-   "n": 1306,
+   "n": 1313,
    "of": 64667,
    "pct": 2.0
   },
@@ -94,10 +94,10 @@
   }
  },
  "collect": {
-  "started_at": "2026-12-04T10:36:33+00:00",
-  "finished_at": "2026-12-04T10:43:12+00:00",
-  "node": "ci",
-  "total_new": 331,
+  "started_at": "2026-12-04T13:09:51+00:00",
+  "finished_at": "2026-12-04T13:19:09+00:00",
+  "node": "home-imac",
+  "total_new": 0,
   "catalog_total": 57510,
   "sources": [
    {
@@ -105,14 +105,14 @@
     "stored": 2609,
     "status": "success",
     "new": 0,
-    "seconds": 11.6,
+    "seconds": 31.1,
     "error": null,
     "label": "시카고",
     "cursor": {
      "after_id": 0
     },
-    "cursor_updated_at": "2026-12-04T10:36:45+00:00",
-    "cursor_age_hours": 1.7,
+    "cursor_updated_at": "2026-12-04T13:10:22+00:00",
+    "cursor_age_hours": 0.3,
     "auto": true
    },
    {
@@ -120,14 +120,14 @@
     "stored": 4878,
     "status": "success",
     "new": 0,
-    "seconds": 20.8,
+    "seconds": 165.1,
     "error": null,
     "label": "클리블랜드",
     "cursor": {
      "skip": 0
     },
-    "cursor_updated_at": "2026-12-04T10:37:05+00:00",
-    "cursor_age_hours": 1.7,
+    "cursor_updated_at": "2026-12-04T13:13:07+00:00",
+    "cursor_age_hours": 0.3,
     "auto": true
    },
    {
@@ -172,9 +172,9 @@
    {
     "id": "eu",
     "stored": 3000,
-    "status": "success",
-    "new": 150,
-    "seconds": 2.7,
+    "status": "unknown",
+    "new": null,
+    "seconds": null,
     "error": null,
     "label": "EU",
     "cursor": {
@@ -224,33 +224,33 @@
      "topic:table": "cursor:AoREQ3jr6LKHmQM/IC8xNDA2L011c2V1X1Byb3ZpZGVkQ0hPX211c2V1bV9kaWdpdGFsXzU3MTYzX190ZWNobmljYWxfbnVtYmVyXw== done:Fal"
     },
     "cursor_updated_at": "2026-12-04T10:37:13+00:00",
-    "cursor_age_hours": 1.7,
-    "auto": true
+    "cursor_age_hours": 2.9,
+    "auto": false
    },
    {
     "id": "met",
     "stored": 10488,
     "status": "blocked",
     "new": 0,
-    "seconds": 47.9,
-    "error": "요청 실패 3회 (403 차단 3회)",
+    "seconds": 361.6,
+    "error": "요청 실패 1회 (403 차단 1회)",
     "label": "메트로폴리탄 (회화·대표 소장품·사진·주제어)",
     "cursor": {
-     "paintings": "2곳 · 합계 8,200",
+     "paintings": "2곳 · 합계 8,400",
      "highlights": "3곳 · 합계 2,080",
-     "photos": "2곳 · 합계 1,300",
+     "photos": "2곳 · 합계 1,600",
      "topics": "1곳 · 합계 1"
     },
-    "cursor_updated_at": "2026-12-04T10:38:54+00:00",
-    "cursor_age_hours": 1.7,
+    "cursor_updated_at": "2026-12-04T13:19:09+00:00",
+    "cursor_age_hours": 0.2,
     "auto": true
    },
    {
     "id": "nga",
     "stored": 5422,
-    "status": "success",
-    "new": 0,
-    "seconds": 0.0,
+    "status": "unknown",
+    "new": null,
+    "seconds": null,
     "error": null,
     "label": "워싱턴 내셔널 갤러리 (오픈데이터)",
     "cursor": {
@@ -258,15 +258,15 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-04T10:37:05+00:00",
-    "cursor_age_hours": 1.7,
-    "auto": true
+    "cursor_age_hours": 2.9,
+    "auto": false
    },
    {
     "id": "si",
     "stored": 3000,
-    "status": "success",
-    "new": 150,
-    "seconds": 4.6,
+    "status": "unknown",
+    "new": null,
+    "seconds": null,
     "error": null,
     "label": "SI",
     "cursor": {
@@ -283,15 +283,15 @@
      "calls_last": 2
     },
     "cursor_updated_at": "2026-12-04T10:37:10+00:00",
-    "cursor_age_hours": 1.7,
-    "auto": true
+    "cursor_age_hours": 2.9,
+    "auto": false
    },
    {
     "id": "wd",
     "stored": 25669,
-    "status": "success",
-    "new": 31,
-    "seconds": 310.9,
+    "status": "unknown",
+    "new": null,
+    "seconds": null,
     "error": null,
     "label": "세계 미술관 80여 곳 (위키데이터·위키미디어 공용)",
     "cursor": {
@@ -299,14 +299,14 @@
      "idx": 9
     },
     "cursor_updated_at": "2026-12-04T10:43:12+00:00",
-    "cursor_age_hours": 1.6,
-    "auto": true
+    "cursor_age_hours": 2.8,
+    "auto": false
    }
   ],
   "stages": {
    "collect": {
     "status": "partial",
-    "ok": 331,
+    "ok": 0,
     "failed_sources": []
    },
    "analyze": {
@@ -316,11 +316,11 @@
    },
    "quality": {
     "status": "success",
-    "with_korean_docent": 1475
+    "with_korean_docent": 1482
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-04T12:17:53+00:00"
+    "built_at": "2026-12-04T13:27:28+00:00"
    }
   },
   "nodes": [
@@ -337,16 +337,11 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-04T11:09:24+00:00",
-    "age_hours": 1.2,
-    "vault_free_gb": 396.9,
+    "finished_at": "2026-12-04T13:25:55+00:00",
+    "age_hours": 0.1,
+    "vault_free_gb": 396.7,
     "vault_total_gb": 536.7,
-    "materialize": {
-     "processed": 300,
-     "uploaded": 300,
-     "vault_only": 0,
-     "failed": 0
-    },
+    "materialize": {},
     "voice_engine": "chatterbox"
    },
    {
@@ -360,7 +355,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-03T04:14:26+00:00",
-    "age_hours": 32.1,
+    "age_hours": 33.2,
     "vault_free_gb": 4016.1,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -387,7 +382,7 @@
    "name": "워싱턴 내셔널 갤러리",
    "city": "미국 워싱턴 D.C.",
    "count": 5422,
-   "auto": true,
+   "auto": false,
    "building_photo": true
   },
   {
@@ -1724,7 +1719,7 @@
    "severity": "high",
    "key": "source-met",
    "title": "MET 수집 실패",
-   "detail": "요청 실패 3회 (403 차단 3회)",
+   "detail": "요청 실패 1회 (403 차단 1회)",
    "count": null,
    "action": {
     "label": "수집 워크플로 보기",
@@ -1744,7 +1739,7 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 57873,
+   "count": 57530,
    "action": null
   },
   {
@@ -1752,7 +1747,7 @@
    "key": "docent-gap",
    "title": "한국어 해설이 없는 작품",
    "detail": "해설 보유율 2.3% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다.",
-   "count": 63192,
+   "count": 63185,
    "action": null
   },
   {
@@ -1770,7 +1765,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1253MB",
+   "detail": "1254MB",
    "count": null,
    "action": null
   },
@@ -1778,8 +1773,8 @@
    "severity": "low",
    "key": "voice-gap",
    "title": "녹음된 음성 도슨트가 적음",
-   "detail": "43점 / 64667점",
-   "count": 64624,
+   "detail": "46점 / 64667점",
+   "count": 64621,
    "action": null
   },
   {
@@ -1792,17 +1787,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1252560187,
+  "site_bytes": 1254235512,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 623338082,
-   "w": 504259708,
+   "data": 624751590,
+   "w": 504518335,
    "assets": 117001970,
-   "app": 7960427
+   "app": 7963617
   },
   "r2": {
-   "measured_at": "2026-12-04T09:55:53+00:00",
-   "age_hours": 2.4,
+   "measured_at": "2026-12-04T12:12:56+00:00",
+   "age_hours": 1.3,
    "bucket": "letsart-masterpieces",
    "objects": 41659,
    "bytes": 6879527952,
@@ -1860,8 +1855,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261204T121912Z",
-  "observability_observed_at": "2026-12-04T12:19:12.569391+00:00"
+  "observability_run_id": "art-20261204T132906Z",
+  "observability_observed_at": "2026-12-04T13:29:06.332554+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",

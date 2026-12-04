@@ -1,9 +1,9 @@
 {
-  "built_at": "2026-12-04T12:17:53+00:00",
+  "built_at": "2026-12-04T13:27:28+00:00",
   "works": 64667,
-  "photos": 33604,
+  "photos": 33648,
   "photos_by_source": {
-    "commons": 26162,
+    "commons": 26206,
     "nasa": 2520,
     "unsplash": 4606,
     "nps": 316
@@ -11,15 +11,15 @@
   "photos_by_tier": {
     "0": 9203,
     "1": 2742,
-    "2": 20437,
-    "3": 1222
+    "2": 20479,
+    "3": 1224
   },
-  "with_korean_docent": 1475,
-  "with_wikipedia": 1306,
-  "with_voice_audio": 43,
+  "with_korean_docent": 1482,
+  "with_wikipedia": 1313,
+  "with_voice_audio": 46,
   "with_videos": 15026,
-  "images_on_r2": 18379,
-  "images_on_r2_original": 14435,
+  "images_on_r2": 18479,
+  "images_on_r2_original": 14535,
   "museums": 168,
   "artists": 4545,
   "themes": 76,
@@ -30,8 +30,8 @@
     "object": 6453,
     "sculpture": 1237,
     "photo_art": 3832,
-    "photo": 32611,
-    "contemporary": 993
+    "photo": 32633,
+    "contemporary": 1015
   },
   "museums_50plus": 92,
   "topics": 119,
@@ -62,49 +62,29 @@
   "palettes": 8091,
   "excluded_unverified": false,
   "last_collect": {
-    "node": "ci",
-    "started_at": "2026-12-04T10:36:33+00:00",
+    "node": "home-imac",
+    "started_at": "2026-12-04T13:09:51+00:00",
     "sources": {
       "aic": {
         "status": "success",
         "new": 0,
-        "seconds": 11.6
+        "seconds": 31.1
       },
       "cma": {
         "status": "success",
         "new": 0,
-        "seconds": 20.8
-      },
-      "nga": {
-        "status": "success",
-        "new": 0,
-        "seconds": 0.0
-      },
-      "si": {
-        "status": "success",
-        "new": 150,
-        "seconds": 4.6
-      },
-      "eu": {
-        "status": "success",
-        "new": 150,
-        "seconds": 2.7
+        "seconds": 165.1
       },
       "met": {
         "status": "blocked",
         "new": 0,
-        "seconds": 47.9,
-        "errors": 3,
-        "error": "요청 실패 3회 (403 차단 3회)"
-      },
-      "wd": {
-        "status": "success",
-        "new": 31,
-        "seconds": 310.9
+        "seconds": 361.6,
+        "errors": 1,
+        "error": "요청 실패 1회 (403 차단 1회)"
       }
     },
-    "finished_at": "2026-12-04T10:43:12+00:00",
-    "total_new": 331,
+    "finished_at": "2026-12-04T13:19:09+00:00",
+    "total_new": 0,
     "catalog_total": 57510
   }
 }
