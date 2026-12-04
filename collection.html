@@ -84,6 +84,13 @@
     .artist-facts .term { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
     .artist-facts .term:hover { color: var(--teal-d); text-decoration-color: currentColor; }
     .artist-facts .place { display: block; }
+    .artist-facts .term.ext::after { content: " ↗"; font-size: 11px; color: var(--mute); }
+    .artist-facts .wlinks { display: flex; flex-direction: column; gap: 6px; }
+    .artist-facts .wl { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+    .artist-facts .wl img { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; flex: none; background: #e9e5dd; }
+    .artist-facts .wl span { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .artist-facts .wl:hover span { color: var(--teal-d); text-decoration-color: currentColor; }
+    .artist-facts .wl.none span::after { content: " 검색"; font-size: 11px; color: var(--mute); }
     .section-subhead { display: flex; align-items: center; gap: 10px; margin: 44px 0 18px; font-family: var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); }
     .section-subhead .icon { width: 20px; height: 20px; color: var(--teal-d); }
     .timeline-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 28px; }
@@ -112,10 +119,16 @@
     .chapter-p { font-size: 15px; color: var(--ink-2); line-height: 1.85; margin-top: 10px; max-width: 72ch; white-space: pre-line; }
     .chapter-item:not([open]) .chapter-p { display: none; }
     .artist-places { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 28px; }
-    .artist-places li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .artist-places li > a:first-child { font-weight: 700; color: var(--ink); }
+    .artist-places li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; display: flex; align-items: center; gap: 12px; }
+    .artist-places .thumb { flex: none; width: 76px; height: 56px; border-radius: 10px; overflow: hidden; background: #e9e5dd; display: grid; place-items: center; color: var(--mute); }
+    .artist-places .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; grid-area: 1 / 1; }
+    .artist-places .thumb .icon { width: 24px; height: 24px; grid-area: 1 / 1; opacity: .5; }
+    .artist-places .thumb:has(img) .icon { display: none; }
+    .artist-places .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .artist-places .txt > a { font-weight: 700; color: var(--ink); }
+    .artist-places .txt > a:hover { color: var(--teal-d); }
     .artist-places span { color: var(--mute); font-size: 13px; }
-    .artist-places .map { margin-left: auto; color: var(--teal-d); font-size: 13px; font-weight: 600; }
+    .artist-places .map { margin-left: auto; color: var(--teal-d); font-size: 13px; font-weight: 600; white-space: nowrap; flex: none; }
     .artist-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .artist-links a { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink-2); }
     .artist-links a:hover { border-color: var(--ink-2); color: var(--ink); }
@@ -226,6 +239,16 @@
             if (f.k === "사조" || f.k === "장르") {
               v = f.v.split(",").map((t) => t.trim()).filter(Boolean)
                 .map((term) => `<a class="term" href="glossary.html?term=${encodeURIComponent(term)}">${esc(term)}</a>`).join(", ");
+            } else if (f.items && (f.k === "스승" || f.k === "제자")) {
+              // 우리 카탈로그 작가면 작가 페이지로, 아니면 위키백과 검색으로
+              v = f.items.map((it) => it.artist
+                ? `<a class="term" href="collection.html?type=artist&id=${encodeURIComponent(it.artist)}">${esc(it.v)}</a>`
+                : `<a class="term ext" href="${esc(it.wiki)}" target="_blank" rel="noopener" title="위키백과에서 찾기">${esc(it.v)}</a>`).join(", ");
+            } else if (f.items && f.k === "대표작") {
+              // 우리 카탈로그 작품이면 작품 페이지로(썸네일 함께), 없으면 작품 검색
+              v = `<span class="wlinks">${f.items.map((it) => it.work
+                ? `<a class="wl" href="${esc(LA.workUrl(it.work))}">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span>${esc(it.v)}</span></a>`
+                : `<a class="wl none" href="${esc(it.search)}" title="작품 검색"><span>${esc(it.v)}</span></a>`).join("")}</span>`;
             } else if (f.items) {
               v = f.items.map((it) => `<span class="place">${esc(it.v)}${geoLinks(it)}</span>`).join("");
             } else {
@@ -304,8 +327,10 @@
         // 7. 작품을 볼 수 있는 곳 (우리 카탈로그의 소장 미술관)
         if (artistData.places && artistData.places.length) {
           html += `<div class="section-subhead">${icon("landmark")} 작품을 볼 수 있는 곳</div>
-            <ul class="artist-places">${artistData.places.map((pl) => `<li><a href="collection.html?type=museum&id=${encodeURIComponent(pl.id)}">${esc(pl.name)}</a>
-              <span>${esc(pl.city || "")} · ${fmt(pl.count)}점</span>${pl.maps_url ? ` <a class="map" href="${esc(pl.maps_url)}" target="_blank" rel="noopener">지도 ↗</a>` : ""}</li>`).join("")}</ul>`;
+            <ul class="artist-places">${artistData.places.map((pl) => `<li>
+              <a class="thumb" href="collection.html?type=museum&id=${encodeURIComponent(pl.id)}" tabindex="-1" aria-hidden="true">${pl.thumb ? `<img src="${esc(pl.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('none');this.remove()">` : ""}${icon("landmark")}</a>
+              <div class="txt"><a href="collection.html?type=museum&id=${encodeURIComponent(pl.id)}">${esc(pl.name)}</a>
+              <span>${esc(pl.city || "")}${pl.city ? " · " : ""}${fmt(pl.count)}점</span></div>${pl.maps_url ? ` <a class="map" href="${esc(pl.maps_url)}" target="_blank" rel="noopener">지도 ↗</a>` : ""}</li>`).join("")}</ul>`;
         }
         // 8. 더 알아보기 (공식·공개 자료 딥링크)
         if (artistData.links && artistData.links.length) {

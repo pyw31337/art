@@ -96,6 +96,51 @@ def museum_dossiers(visit: dict, museums: list[dict]) -> dict:
     return out
 
 
+# 빌드가 채운다 (scripts/build_site_data.py): 미술관 건물 사진·이름, 작가 이름 → 작가 ID (스승·제자 연결)
+MUSEUM_THUMBS: dict = {}
+MUSEUM_NAMES: dict = {}
+ARTIST_NAMES: dict = {}
+
+
+def _nk(s: str) -> str:
+    return re.sub(r"[\s·,.()\[\]'\"《》〈〉「」\-]", "", s or "").lower()
+
+
+def link_people(names: list[str], self_id: str) -> list[dict]:
+    """스승·제자 이름 → 우리 카탈로그 작가 페이지, 없으면 한국어 위키백과 검색"""
+    out = []
+    for nm in names:
+        aid = ARTIST_NAMES.get(_nk(nm))
+        item = {"v": nm}
+        if aid and aid != self_id:
+            item["artist"] = aid
+        else:
+            item["wiki"] = "https://ko.wikipedia.org/wiki/Special:Search?search=" + urllib.parse.quote(nm)
+        out.append(item)
+    return out
+
+
+def link_works(titles: list[str], works: list[dict]) -> list[dict]:
+    """대표작 이름 → 이 작가의 우리 카탈로그 작품 (한국어 제목·원제와 맞춰 본다), 없으면 작품 검색"""
+    idx = []
+    for w in works:
+        for t in (w.get("title"), w.get("title_en")):
+            if t and len(_nk(t)) >= 2:
+                idx.append((_nk(t), w))
+    out = []
+    for t in titles:
+        k = _nk(t)
+        hit = next((w for kk, w in idx if kk == k), None) or next((w for kk, w in idx if len(k) >= 4 and (k in kk or (len(kk) >= 4 and kk in k))), None)
+        item = {"v": t}
+        if hit:
+            item["work"] = hit["id"]
+            item["thumb"] = hit.get("thumb")
+        else:
+            item["search"] = "explore.html?q=" + urllib.parse.quote(t)
+        out.append(item)
+    return out
+
+
 # e뮤지엄 소장 기관 → 방문 안내 (자주 나오는 곳만; 나머지는 지도 검색)
 KR_MUSEUMS = {
     "국립중앙박물관": ("서울특별시 용산구 서빙고로 137", "https://www.museum.go.kr"),
@@ -303,8 +348,8 @@ def artist_page(a: dict, prof: dict, wiki_short: dict, works: list[dict], dossie
                          "lead": lead(plain(s["t"]), 160, 2), "body": s["t"]})
     # 작품을 볼 수 있는 곳 (우리 카탈로그 기준)
     where = Counter(w.get("museum_id") for w in works if w.get("museum_id"))
-    places = [{"id": m, "name": dossiers.get(m, {}).get("name", m), "city": dossiers.get(m, {}).get("city", ""), "count": n,
-               "maps_url": dossiers.get(m, {}).get("maps_url", "")} for m, n in where.most_common(6)]
+    places = [{"id": m, "name": dossiers.get(m, {}).get("name") or MUSEUM_NAMES.get(m, m), "city": dossiers.get(m, {}).get("city", ""), "count": n,
+               "maps_url": dossiers.get(m, {}).get("maps_url", ""), "thumb": MUSEUM_THUMBS.get(m, "")} for m, n in where.most_common(6)]
     media = []
     if prof.get("p18"):
         media.append({"url": prof["p18"].replace("/1280px-", "/500px-"), "title": f"{a['name']} 초상", "desc": "위키미디어 공용 (위키데이터 P18)"})
@@ -357,6 +402,13 @@ def artist_page(a: dict, prof: dict, wiki_short: dict, works: list[dict], dossie
                     ("대표작", ", ".join(f.get("notable_works", [])[:8]), {})):
         if v:
             facts.append({"k": k, "v": v, **g})
+    for fk, key in (("스승", "teachers"), ("제자", "students")):  # 스승·제자·대표작은 이름만이 아니라 연결(작가 페이지·작품 페이지)로
+        for fact in facts:
+            if fact["k"] == fk and f.get(key):
+                fact["items"] = link_people(f[key][:5], a["id"])
+    for fact in facts:
+        if fact["k"] == "대표작" and f.get("notable_works"):
+            fact["items"] = link_works(f["notable_works"][:8], works)
     if homes:  # 살았던 곳: 장소마다 지도·거리뷰
         facts.append({"k": "살았던 곳", "v": ", ".join(pname(h) for h in homes), "items": [{"v": pname(h), **geo(h, pname(h))} for h in homes]})
     src = []
