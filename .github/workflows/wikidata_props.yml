@@ -11,9 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: 소장품 번호 속성 검색
+      - name: 소장품 번호 속성 검색 (SPARQL)
         run: |
-          for q in "National Museum of Korea" "MMCA" "National Museum of Modern and Contemporary Art" "inventory number Korea" "e뮤지엄" "국립중앙박물관" "국립현대미술관"; do
-            echo "=== $q"
-            curl -s -m 40 -G -A "LetsArt/1.0 (public data collector)" "https://www.wikidata.org/w/api.php" --data-urlencode "action=wbsearchentities" --data-urlencode "search=$q" --data-urlencode "type=property" --data-urlencode "language=en" --data-urlencode "limit=8" --data-urlencode "format=json" | python3 -c "import sys,json;[print(' ',x['id'],x.get('label'),'|',x.get('description','')[:90]) for x in json.load(sys.stdin).get('search',[])]"
-          done
+          cat > q.rq <<'Q'
+          SELECT ?p ?l ?d WHERE { ?p a wikibase:Property; wikibase:propertyType wikibase:ExternalId; rdfs:label ?l.
+            FILTER(lang(?l)="en" && (CONTAINS(LCASE(?l),"national museum of korea") || CONTAINS(LCASE(?l),"mmca") || CONTAINS(LCASE(?l),"modern and contemporary art") || CONTAINS(LCASE(?l),"emuseum") || CONTAINS(LCASE(?l),"korea") && CONTAINS(LCASE(?l),"museum")))
+            OPTIONAL { ?p schema:description ?d FILTER(lang(?d)="en") } } LIMIT 60
+          Q
+          curl -s -m 90 -A "LetsArt/1.0 (public data collector)" -H "Accept: application/sparql-results+json" --data-urlencode "query@q.rq" https://query.wikidata.org/sparql -o r.json -w "HTTP %{http_code} %{size_download}\n"
+          head -c 300 r.json; echo
+          python3 -c "import json;[print(b['p']['value'].rsplit('/',1)[1],'|',b['l']['value'],'|',b.get('d',{}).get('value','')[:80]) for b in json.load(open('r.json'))['results']['bindings']]"
