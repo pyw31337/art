@@ -158,13 +158,13 @@
         "done": true
       },
       "mountain panorama": {
-        "offset": 1050,
+        "offset": 1100,
         "done": false
       }
     },
     "p-sea": {
       "sea coast": {
-        "offset": 1050,
+        "offset": 1100,
         "done": false
       },
       "beach sunset": {
@@ -182,7 +182,7 @@
         "done": true
       },
       "meadow landscape": {
-        "offset": 1050,
+        "offset": 1100,
         "done": false
       },
       "autumn forest": {
@@ -192,17 +192,17 @@
     },
     "p-waterfall": {
       "waterfall": {
-        "offset": 1050,
+        "offset": 1100,
         "done": false
       },
       "river canyon": {
-        "offset": 1050,
-        "done": false
+        "offset": 0,
+        "done": true
       }
     },
     "p-city": {
       "city skyline": {
-        "offset": 1050,
+        "offset": 1100,
         "done": false
       },
       "old town square": {
@@ -210,13 +210,13 @@
         "done": true
       },
       "cathedral exterior": {
-        "offset": 1050,
+        "offset": 1100,
         "done": false
       }
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 1050,
+        "offset": 1100,
         "done": false
       },
       "sunrise landscape": {
@@ -234,7 +234,7 @@
         "done": true
       },
       "city at night": {
-        "offset": 1050,
+        "offset": 1100,
         "done": false
       }
     },
@@ -250,7 +250,7 @@
     },
     "p-desert": {
       "sand dunes": {
-        "offset": 1050,
+        "offset": 1100,
         "done": false
       },
       "desert landscape": {
@@ -302,7 +302,7 @@
         "done": true
       },
       "earth from space": {
-        "page": 21,
+        "page": 22,
         "done": false
       },
       "star cluster": {
@@ -3508,7 +3508,7 @@
         "done": true
       },
       "quality:cathedral interior": {
-        "offset": 500,
+        "offset": 550,
         "done": false
       }
     },
@@ -3754,23 +3754,23 @@
         "done": true
       },
       "quality:sculpture park": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:public art sculpture": {
         "offset": 0,
         "done": true
       },
       "quality:public art sculpture": {
-        "offset": 250,
+        "offset": 300,
         "done": false
       },
       "featured:art museum interior": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       },
       "quality:art museum interior": {
-        "offset": 100,
+        "offset": 150,
         "done": false
       }
     }
