@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-04T06:15:36+00:00",
+ "generated_at": "2026-12-04T07:23:45+00:00",
  "build": {
-  "id": "a69e6be98d25",
-  "built_at": "2026-12-04T06:14:10+00:00",
+  "id": "e16078dcf922",
+  "built_at": "2026-12-04T07:21:41+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-04T04:49:14+00:00",
-    "cursor_age_hours": 1.4,
+    "cursor_age_hours": 2.6,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-04T04:51:11+00:00",
-    "cursor_age_hours": 1.4,
+    "cursor_age_hours": 2.5,
     "auto": true
    },
    {
@@ -218,7 +218,7 @@
      "topic:sunflower": "cursor:AoREQn+Cw5DulQM2LzEzMTAvQk9UQU5ZWExYMjMxNzIzMw== done:False"
     },
     "cursor_updated_at": "2026-12-03T20:59:17+00:00",
-    "cursor_age_hours": 9.3,
+    "cursor_age_hours": 10.4,
     "auto": false
    },
    {
@@ -236,7 +236,7 @@
      "topics": "1곳 · 합계 1"
     },
     "cursor_updated_at": "2026-12-04T04:56:18+00:00",
-    "cursor_age_hours": 1.3,
+    "cursor_age_hours": 2.5,
     "auto": true
    },
    {
@@ -252,7 +252,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-03T20:59:11+00:00",
-    "cursor_age_hours": 9.3,
+    "cursor_age_hours": 10.4,
     "auto": false
    },
    {
@@ -277,7 +277,7 @@
      "calls_last": 2
     },
     "cursor_updated_at": "2026-12-03T20:59:13+00:00",
-    "cursor_age_hours": 9.3,
+    "cursor_age_hours": 10.4,
     "auto": false
    },
    {
@@ -293,7 +293,7 @@
      "idx": 65
     },
     "cursor_updated_at": "2026-12-03T21:05:44+00:00",
-    "cursor_age_hours": 9.2,
+    "cursor_age_hours": 10.3,
     "auto": false
    }
   ],
@@ -314,7 +314,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-04T06:14:10+00:00"
+    "built_at": "2026-12-04T07:21:41+00:00"
    }
   },
   "nodes": [
@@ -332,7 +332,7 @@
      "standardize"
     ],
     "finished_at": "2026-12-04T06:12:23+00:00",
-    "age_hours": 0.1,
+    "age_hours": 1.2,
     "vault_free_gb": 397.7,
     "vault_total_gb": 536.7,
     "materialize": {
@@ -354,7 +354,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-03T04:14:26+00:00",
-    "age_hours": 26.0,
+    "age_hours": 27.2,
     "vault_free_gb": 4016.1,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -1753,7 +1753,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1262MB",
+   "detail": "1263MB",
    "count": null,
    "action": null
   },
@@ -1775,17 +1775,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1262495693,
+  "site_bytes": 1262525021,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 643736021,
-   "w": 493977641,
+   "data": 643765570,
+   "w": 493977421,
    "assets": 117001970,
-   "app": 7780061
+   "app": 7780060
   },
   "r2": {
    "measured_at": "2026-12-03T22:17:07+00:00",
-   "age_hours": 8.0,
+   "age_hours": 9.1,
    "bucket": "letsart-masterpieces",
    "objects": 35134,
    "bytes": 5891951711,
@@ -1843,8 +1843,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261204T061536Z",
-  "observability_observed_at": "2026-12-04T06:15:36.163278+00:00"
+  "observability_run_id": "art-20261204T072344Z",
+  "observability_observed_at": "2026-12-04T07:23:44.842028+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
