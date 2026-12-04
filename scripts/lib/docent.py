@@ -20,6 +20,39 @@ ROOT = Path(__file__).resolve().parents[2]
 SPOKEN_DIR = ROOT / "data" / "enrich" / "spoken"
 
 
+# ------------------------------------------------------------------ 영문 해설 → 한국어 (AI 번역)
+DESC_KO_DIR = ROOT / "data" / "enrich" / "desc_ko_ai"
+EN_MAX = 1400
+
+
+def en_clip(text: str) -> str:
+    t = re.sub(r"\s+", " ", text or "").strip()
+    if len(t) <= EN_MAX:
+        return t
+    cut = t[:EN_MAX]
+    i = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
+    return cut[: i + 1] if i > 400 else cut
+
+
+def en_hash(text: str) -> str:
+    return hashlib.sha256(en_clip(text).encode()).hexdigest()[:16]
+
+
+def load_desc_ko_ai() -> dict[str, dict]:
+    """작품ID → {src_hash, text}. 노드별 파일을 합치고 같은 작품은 가장 최근 것."""
+    out: dict[str, dict] = {}
+    if DESC_KO_DIR.exists():
+        for f in sorted(DESC_KO_DIR.glob("*.jsonl")):
+            for line in f.read_text(encoding="utf-8").splitlines():
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if r.get("id") and r.get("text") and (r["id"] not in out or (r.get("at") or "") > (out[r["id"]].get("at") or "")):
+                    out[r["id"]] = r
+    return out
+
+
 def lines_hash(lines: list[dict]) -> str:
     return hashlib.sha256(json.dumps([[x.get("l"), x.get("t")] for x in lines], ensure_ascii=False).encode()).hexdigest()[:16]
 

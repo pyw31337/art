@@ -467,6 +467,7 @@ def main():
     wiki_artists = load("enrich/wiki_artists.json", {}) or {}
     audio_map = load_audio()
     SPOKEN.update(docent_lib.load_spoken())  # 로컬 LLM 이 다듬은 구어체 스크립트
+    DESC_KO_AI.update(docent_lib.load_desc_ko_ai())  # 미술관 영문 해설의 AI 한국어 번역
     videos = load("media/youtube_videos.json", {}) or {}
     manual_links = (load("media/manual_links.json", {}) or {}).get("links", [])
     museums_cat = (load("top_museums_master_catalog.json", {}) or {}).get("museums", [])
@@ -1691,6 +1692,9 @@ def caption(w):
     return ""
 
 
+DESC_KO_AI: dict[str, dict] = {}
+
+
 def docent_script(w: dict) -> list[dict]:
     """음성 도슨트 문장 목록 {l: 'ko'|'en', t: 문장}.
 
@@ -1748,6 +1752,14 @@ def docent_script(w: dict) -> list[dict]:
         out.append({"l": "ko", "t": textfix.fix_text(w["takeaway"]), "g": "take"})
 
     ko_chars = sum(len(x) for x in body)
+    # 한국어 해설이 없으면 미술관 영문 해설의 AI 번역을 쓴다 (원문 해시가 일치할 때만, 번역임을 밝힌다)
+    ai = DESC_KO_AI.get(w.get("id"))
+    if ko_chars < 120 and ai and w.get("desc_en") and ai.get("src_hash") == docent_lib.en_hash(w["desc_en"]):
+        ai_s = [tts_clean(x) for x in sentences(ai["text"], 700) if len(x) > 3]
+        if ai_s:
+            out.append({"l": "ko", "t": "미술관의 영문 해설을 한국어로 옮긴 내용입니다.", "g": "note"})
+            out += [{"l": "ko", "t": x, "g": "note"} for x in ai_s]
+            ko_chars += sum(len(x) for x in ai_s)
     if ko_chars < 250:
         artist_text = w.get("artist_story") or (w.get("artist_wiki_ko") or {}).get("extract") or w.get("artist_bio")
         a = [tts_clean(x) for x in sentences(artist_text or "", 420)]
