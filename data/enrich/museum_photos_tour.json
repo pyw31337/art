@@ -51,7 +51,9 @@
   "none": true
  },
  "남양주역사박물관": {
-  "none": true
+  "none": true,
+  "reason": "이용 조건이 제1유형인 사진 없음",
+  "title": "남양주시립박물관"
  },
  "대구교육박물관": {
   "none": true
@@ -60,7 +62,9 @@
   "none": true
  },
  "밀양시립": {
-  "none": true
+  "none": true,
+  "reason": "이용 조건이 제1유형인 사진 없음",
+  "title": "밀양시립박물관"
  },
  "부산근현대역사관": {
   "contentid": "2784363",
@@ -79,7 +83,9 @@
   "url": "https://tong.visitkorea.or.kr/cms/resource/82/4119582_image2_1.jpg"
  },
  "부평역사": {
-  "none": true
+  "none": true,
+  "reason": "이용 조건이 제1유형인 사진 없음",
+  "title": "부평역사박물관"
  },
  "상주박물관": {
   "contentid": "1181485",
@@ -95,7 +101,9 @@
   "title": "소수박물관"
  },
  "속초시립": {
-  "none": true
+  "none": true,
+  "reason": "이용 조건이 제1유형인 사진 없음",
+  "title": "속초시립박물관·속초실향민문화촌"
  },
  "송파책박물관": {
   "contentid": "2758152",
@@ -111,7 +119,12 @@
   "title": "수원광교박물관"
  },
  "수원시박물관": {
-  "none": true
+  "contentid": "638913",
+  "credit": "한국관광공사 · 대한민국 구석구석",
+  "license": "공공누리 제1유형(출처표시)",
+  "page": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid",
+  "title": "수원박물관",
+  "url": "https://tong.visitkorea.or.kr/cms/resource/77/4056577_image2_1.jpg"
  },
  "안동시립민속박물관": {
   "none": true
@@ -143,13 +156,23 @@
   "url": "https://tong.visitkorea.or.kr/cms/resource/87/3584787_image2_1.jpg"
  },
  "인천시립박물관": {
-  "none": true
+  "contentid": "129773",
+  "credit": "한국관광공사 · 대한민국 구석구석",
+  "license": "공공누리 제1유형(출처표시)",
+  "page": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid",
+  "title": "인천광역시립박물관",
+  "url": "https://tong.visitkorea.or.kr/cms/resource/98/4139498_image2_1.jpg"
  },
  "일제강점기 군산역사관": {
   "none": true
  },
  "전주역사": {
-  "none": true
+  "contentid": "130445",
+  "credit": "한국관광공사 · 대한민국 구석구석",
+  "license": "공공누리 제1유형(출처표시)",
+  "page": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid",
+  "title": "전주역사박물관",
+  "url": "https://tong.visitkorea.or.kr/cms/resource/12/3587812_image2_1.jpg"
  },
  "청주고인쇄박물관": {
   "contentid": "2804708",
@@ -163,6 +186,8 @@
   "none": true
  },
  "한국민화박물관": {
-  "none": true
+  "none": true,
+  "reason": "이용 조건이 제1유형인 사진 없음",
+  "title": "가회민화박물관"
  }
 }
