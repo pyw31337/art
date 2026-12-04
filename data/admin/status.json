@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-04T00:39:33+00:00",
+ "generated_at": "2026-12-04T00:44:04+00:00",
  "build": {
-  "id": "d560781fb57f",
-  "built_at": "2026-12-04T00:37:30+00:00",
+  "id": "47446e2e939b",
+  "built_at": "2026-12-04T00:42:52+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-03T21:48:36+00:00",
-    "cursor_age_hours": 2.8,
+    "cursor_age_hours": 2.9,
     "auto": true
    },
    {
@@ -236,7 +236,7 @@
      "topics": "1곳 · 합계 1"
     },
     "cursor_updated_at": "2026-12-03T21:49:33+00:00",
-    "cursor_age_hours": 2.8,
+    "cursor_age_hours": 2.9,
     "auto": true
    },
    {
@@ -314,7 +314,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-04T00:37:30+00:00"
+    "built_at": "2026-12-04T00:42:52+00:00"
    }
   },
   "nodes": [
@@ -332,7 +332,7 @@
      "standardize"
     ],
     "finished_at": "2026-12-03T23:04:47+00:00",
-    "age_hours": 1.6,
+    "age_hours": 1.7,
     "vault_free_gb": 398.1,
     "vault_total_gb": 536.7,
     "materialize": {
@@ -354,7 +354,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-03T04:14:26+00:00",
-    "age_hours": 20.4,
+    "age_hours": 20.5,
     "vault_free_gb": 4016.1,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -1262,7 +1262,7 @@
    "city": "",
    "count": 12,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003430001",
@@ -1622,7 +1622,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002001009",
@@ -1850,10 +1850,10 @@
   }
  ],
  "storage": {
-  "site_bytes": 1262704324,
+  "site_bytes": 1262706635,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 643679163,
+   "data": 643681474,
    "w": 494238528,
    "assets": 117001970,
    "app": 7784663
@@ -1918,8 +1918,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261204T003932Z",
-  "observability_observed_at": "2026-12-04T00:39:32.175058+00:00"
+  "observability_run_id": "art-20261204T004403Z",
+  "observability_observed_at": "2026-12-04T00:44:03.422283+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
