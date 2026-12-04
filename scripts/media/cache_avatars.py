@@ -17,6 +17,7 @@ import hashlib
 import io
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -47,6 +48,7 @@ def square_webp(raw: bytes) -> bytes:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=500)
+    ap.add_argument("--museums-only", action="store_true", help="작가 썸네일은 건너뛰고 미술관 건물 사진만 (아이맥에서 한 번에 모두 보관할 때)")
     a = ap.parse_args()
     r2 = R2()
     if not r2.available:
@@ -56,7 +58,7 @@ def main():
     cache = catalog.load_json(OUT, {}) or {}
     retry = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 7 * 86400))
     todo = [aid for aid, u in src.items() if u and "r2.dev" not in u and (cache.get(aid) or {}).get("src") != u
-            or ((cache.get(aid) or {}).get("fail", "9999") < retry)][: a.limit]
+            or ((cache.get(aid) or {}).get("fail", "9999") < retry)][: (0 if a.museums_only else a.limit)]
     ok = fail = 0
     for aid in todo:
         u = src[aid]
@@ -80,23 +82,34 @@ def main():
         key = "museum:" + mid
         if (cache.get(key) or {}).get("src") == u and cache[key].get("url"):
             continue
+        if (cache.get(key) or {}).get("src") == u and (cache[key].get("fail") or "0") >= retry and not a.museums_only:
+            continue  # 최근 7일 안에 실패한 것은 쉬었다가 (같은 실패를 매일 되풀이하지 않는다)
         try:
             req = urllib.request.Request(u, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                raw = r.read()
+            raw = None
+            for i in range(4):
+                try:
+                    with urllib.request.urlopen(req, timeout=60) as r:
+                        raw = r.read()
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code != 429 or i == 3:
+                        raise
+                    time.sleep(min(120, int(e.headers.get("Retry-After") or 30 * (i + 1))))
             from lib import media
             urls = {}
-            for name, edge, qv in (("url", 1600, 82), ("thumb", 640, 80)):
+            for name, edge, qv in (("url", 1920, 85), ("thumb", 640, 80)):
                 data, _, _ = media.to_webp(raw, edge, qv)
                 k = f"att/v1/blobs/{hashlib.sha256(data).hexdigest()}.webp"
                 r2.put(k, data, "image/webp")
                 urls[name] = public_url(k)
             cache[key] = {"src": u, **urls, "at": catalog.now_iso()[:10]}
             ok += 1
+            print(f"  ✓ {mid}")
         except Exception as e:  # noqa: BLE001
             cache[key] = {"src": u, "fail": catalog.now_iso()[:10], "error": str(e)[:120]}
             fail += 1
-        time.sleep(0.3)
+        time.sleep(1.5 if "wikimedia.org" in u else 0.3)
     catalog.save_json(OUT, dict(sorted(cache.items())))
     have = sum(1 for v in cache.values() if v.get("url"))
     print(f"[avatars] 이번 {len(todo)}명 · 성공 {ok} · 실패 {fail} · 서버 저장 누적 {have}명 / 대상 {len(src)}명")
