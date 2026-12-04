@@ -1,0 +1,30 @@
+name: 공공데이터포털 e뮤지엄 서비스 문서 읽기 (요청 주소·파라미터 확인용)
+
+# data.go.kr 공개 문서 페이지(키 없이 읽을 수 있는 설명 페이지)에서 요청 주소·파라미터·제공중단 안내를 로그로 남긴다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 문서 읽기
+        run: |
+          for id in 15104964 15105038 15121515 15104947 15078113; do
+            echo "=================== $id"
+            curl -s -m 60 -L -A "Mozilla/5.0" "https://www.data.go.kr/data/$id/openapi.do?format=md" -o /tmp/doc_$id.md -w "HTTP %{http_code} %{size_download}\n" || echo "실패"
+            python3 - "$id" <<'PY'
+          import re,sys
+          s=open(f"/tmp/doc_{sys.argv[1]}.md",encoding="utf-8",errors="ignore").read()
+          t=re.sub(r"<script.*?</script>|<style.*?</style>","",s,flags=re.S)
+          lines=[l.strip() for l in re.sub(r"<[^>]+>","\n",t).split("\n") if l.strip()]
+          print("제목:", next((l for l in lines if "_" in l and ("유물" in l or "소장" in l)), lines[0] if lines else ""))
+          for l in lines:
+              if re.search(r"https?://|요청주소|End ?Point|Endpoint|서비스 ?URL|제공중단|대체|1371|파라미터|numOfRows|museumCode|serviceKey|pageNo",l,re.I) and len(l)<400:
+                  print("  ", l[:300])
+          PY
+          done
