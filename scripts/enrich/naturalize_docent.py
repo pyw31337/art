@@ -169,7 +169,11 @@ def main():
         sys.exit("애플 도우미가 없습니다: swiftc -O -parse-as-library scripts/apple/docent_rewrite.swift -o ~/.letsart/bin/docent_rewrite")
 
     spoken = dl.load_spoken()
-    todo = [c for c in candidates(spoken) if catalog.owns(node, c[0])][: a.limit]  # 여러 노드 동시 운영: 내 몫만
+    fail_path = catalog.state_dir(node) / "naturalize_failed.json"
+    fails = catalog.load_json(fail_path, {}) or {}  # {작품: {"h": 원문 해시, "n": 실패 횟수}} — 같은 원문을 계속 되풀이해 시간을 쓰지 않는다
+    MAX_TRY = 2
+    todo = [c for c in candidates(spoken) if catalog.owns(node, c[0])
+            and not (fails.get(c[0], {}).get("h") == dl.lines_hash(c[1]) and fails[c[0]].get("n", 0) >= MAX_TRY)][: a.limit]  # 여러 노드 동시 운영: 내 몫만
     if not todo:
         print("[naturalize] 다듬을 작품이 없습니다")
         return
@@ -183,7 +187,11 @@ def main():
         why = dl.validate_spoken(lines, texts)
         if why:
             rejected += 1
-            print(f"  ✗ {wid}: {why}")
+            h = dl.lines_hash(lines)
+            f = fails.get(wid) if fails.get(wid, {}).get("h") == h else {"h": h, "n": 0}
+            f["n"] = f.get("n", 0) + 1
+            fails[wid] = f
+            print(f"  ✗ {wid}: {why} (실패 {f['n']}/{MAX_TRY})")
             continue
         en = [x for x in lines if x.get("l") == "en"]
         new_lines = [{"l": "ko", "t": t} for t in texts]
@@ -195,6 +203,7 @@ def main():
         ok += 1
     dl.SPOKEN_DIR.mkdir(parents=True, exist_ok=True)
     catalog.append_jsonl(dl.SPOKEN_DIR / f"{node}.jsonl", rows)
+    catalog.save_json(fail_path, fails)
     print(f"[naturalize] 채택 {ok} · 원문 유지(검증 실패) {rejected}")
 
 

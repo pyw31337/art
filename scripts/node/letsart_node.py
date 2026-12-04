@@ -35,6 +35,8 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -65,6 +67,18 @@ def git_pull():
 
 
 def git_push(node: str, message: str):
+    """같은 저장소를 쓰는 예약 실행(이미지·구어체 / 음성 전용)이 동시에 git 을 만지지 않게 잠금을 잡고 진행한다."""
+    import fcntl
+    lock = open(Path.home() / ".letsart" / "git.lock", "a")
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    try:
+        _git_push(node, message)
+    finally:
+        fcntl.flock(lock, fcntl.LOCK_UN)
+        lock.close()
+
+
+def _git_push(node: str, message: str):
     paths = [str(catalog.node_dir(node)), str(catalog.state_dir(node)), str(ROOT / "data/enrich/spoken" / f"{node}.jsonl"),
              str(ROOT / "data/enrich/profile_summaries" / f"{node}.jsonl")]  # 노드별 파일만 → 두 기기가 충돌하지 않음
     if USAGE.exists():
@@ -123,6 +137,23 @@ def r2_allowance(cfg: dict) -> tuple[int | None, str]:
 
 
 # ------------------------------------------------------------------ materialize
+_HOST_LOCK = __import__("threading").Lock()
+_HOST_LAST: dict[str, float] = {}
+_HOST_GAP = {"upload.wikimedia.org": 1.2}  # 위키미디어는 봇 요청 한도가 낮다(429) — 한 번에 하나씩, 1.2초 간격
+
+
+def _throttle(url: str):
+    host = urllib.parse.urlparse(url).netloc
+    gap = _HOST_GAP.get(host)
+    if not gap:
+        return
+    with _HOST_LOCK:
+        wait = _HOST_LAST.get(host, 0) + gap - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        _HOST_LAST[host] = time.time()
+
+
 def fetch(url: str) -> bytes:
     import re as _re
     # 시카고 미술관(AIC) IIIF 는 공개 이미지 폭이 843px 까지 — 예전 기록의 1686px 주소는 403 이 난다
@@ -137,8 +168,19 @@ def fetch(url: str) -> bytes:
     last = None
     for i in range(3):
         try:
+            _throttle(url)
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code == 429:  # 요청이 너무 많다 — 서버가 알려 준 시간(없으면 30초×횟수)만큼 쉰다
+                try:
+                    wait = min(120, int(e.headers.get("Retry-After") or 30 * (i + 1)))
+                except ValueError:
+                    wait = 30 * (i + 1)
+                time.sleep(wait)
+            else:
+                time.sleep(2 * (i + 1))
         except Exception as e:  # noqa: BLE001
             last = e
             time.sleep(2 * (i + 1))
@@ -172,6 +214,14 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
     cat = catalog.load_catalog()
     done = catalog.load_media()
     queue, n_own, n_steal = plan_queue(node, cat, done)
+    fail_path = catalog.state_dir(node) / "materialize_failed.json"
+    failed = catalog.load_json(fail_path, {}) or {}
+    cut = (datetime.now(timezone.utc) - timedelta(hours=6)).isoformat()
+    failed = {k: v for k, v in failed.items() if v > cut}  # 6시간 지난 실패 기록은 지운다
+    if failed:
+        before = len(queue)
+        queue = [w for w in queue if w not in failed]
+        print(f"[materialize] 최근 6시간 안에 실패한 {before - len(queue)}점은 이번에 건너뜁니다(같은 실패를 반복하지 않게)")
     print(f"[materialize] 대기 {len(queue)}점 (내 담당 {n_own}, 다른 노드 밀린 작업 {n_steal}) → 이번 실행 최대 {limit}점")
     if not vault:
         print("[materialize] 외장하드 볼트를 찾지 못해 건너뜁니다 (LETSART_VAULT_ROOT 또는 ~/.letsart_vault_path 확인)")
@@ -248,6 +298,7 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
                 _, disp, thumb, w, h = futures[wid].result()
             except Exception as e:  # noqa: BLE001
                 stats["failed"] += 1
+                failed[wid] = catalog.now_iso()
                 print(f"  ✗ {wid}: {e}", file=sys.stderr)
                 continue
             sha, tsha = media.sha256(disp), media.sha256(thumb)
@@ -292,6 +343,7 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
                 print(f"  … {stats['processed']}/{len(batch)} (R2 {stats['uploaded']})")
     catalog.append_jsonl(ledger, rows)
     catalog.append_jsonl(vault_ledger, rows)
+    catalog.save_json(fail_path, failed)
 
     # R2 여유가 없을 때 '외장하드에만' 기록된 미술관 CDN 기관 작품: 여유가 생기면 썸네일만 채워 올린다 (원화는 미술관 주소)
     if cdn_sources and not ephemeral and allowance is not None and allowance > 0:
@@ -519,6 +571,7 @@ def main():
     ap.add_argument("--photos", type=int, default=30, help="풍경 사진 테마·소스별 신규 수집 상한 (0 이면 건너뜀)")
     ap.add_argument("--no-upload", action="store_true", help="R2 업로드 없이 외장하드에만 저장")
     ap.add_argument("--no-git", action="store_true", help="git pull/push 생략")
+    ap.add_argument("--only", choices=["audio"], help="이 단계만 실행 (audio: 음성 도슨트만 — 이미지·구어체 단계에 시간을 빼앗기지 않고 따로 계속 돌린다)")
     a = ap.parse_args()
     node = catalog.current_node(a.node)
 
@@ -622,6 +675,9 @@ def drain_staging(vault_root: Path):
 def run_steps(a, node, roles, ephemeral, vault, vault_path):
     st = {}
     started = catalog.now_iso()
+    if a.only == "audio":
+        a.discover = a.photos = a.standardize = a.summarize = a.naturalize = 0
+        a.limit = 0
     if a.discover > 0 and "discover" in roles:
         subprocess.run([sys.executable, str(ROOT / "scripts/collect/open_access_collector.py"),
                         "--node", node, "--per-source", str(a.discover)], check=False)
@@ -632,14 +688,17 @@ def run_steps(a, node, roles, ephemeral, vault, vault_path):
         # 업로드 전에 먼저 줄여 두면 이번 실행에서 바로 새 작품을 올릴 여유가 생긴다
         from standardize_r2 import standardize  # scripts/node/standardize_r2.py
         standardize(node, vault, R2(), a.standardize)
-    if "materialize" in roles:
+    if "materialize" in roles and not a.only:
         st = materialize(node, vault, a.limit, not a.no_upload, ephemeral)
     if a.summarize > 0 and "naturalize" in roles:
         # 작가 프로필의 짧은 요약·챕터 핵심·연표 제목을 로컬 AI 로 다듬는다 (원문은 그대로, 작가 shard 로 두 기기가 나눠서)
         subprocess.run([sys.executable, str(ROOT / "scripts/enrich/summarize_profiles.py"), "--node", node, "--artists", str(a.summarize)], check=False)
     if a.naturalize > 0 and "naturalize" in roles:  # 음성 합성 전에 구어체로 다듬어 두면 이번 실행에서 바로 자연스러운 음성이 만들어진다
         subprocess.run([sys.executable, str(ROOT / "scripts/enrich/naturalize_docent.py"), "--node", node, "--limit", str(a.naturalize)], check=False)
-    if a.audio > 0 and "audio" in roles:
+    voice_job = (Path.home() / "Library/LaunchAgents/com.letsart.voice.plist").exists()
+    if voice_job and not a.only and a.audio > 0 and "audio" in roles:
+        print("[audio] 음성 전용 예약 작업(com.letsart.voice)이 따로 돌고 있어 이 실행에서는 건너뜁니다")
+    if a.audio > 0 and "audio" in roles and (a.only == "audio" or not voice_job):
         vcfg = catalog.load_json(catalog.CONFIG / "voice.json", {}) or {}
         provider = vcfg.get("node_provider") or vcfg.get("provider") or "edge"
         if provider == "chatterbox":
