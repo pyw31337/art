@@ -937,6 +937,14 @@ def main():
         else:
             w["find_links"] = prof_lib.search_links(w["title"], w.get("artist") or "")
     (OUT / "artists").mkdir(parents=True, exist_ok=True)
+    # 작가 페이지용 연결 사전: 미술관 건물 사진·이름, 작가 이름 → 작가 ID (스승·제자 연결)
+    prof_lib.MUSEUM_THUMBS = {m["id"]: m["thumb"] for m in museums if m.get("building_photo") and m.get("thumb")}
+    prof_lib.MUSEUM_NAMES = {m["id"]: m["name"] for m in museums}
+    prof_lib.ARTIST_NAMES = {}
+    for a_ in sorted(artists, key=lambda x: x.get("count", 0)):  # 작품 많은 작가가 같은 이름을 차지
+        for nm_ in (a_.get("name"), a_.get("name_en")):
+            if nm_:
+                prof_lib.ARTIST_NAMES[prof_lib._nk(nm_)] = a_["id"]
     ai_sum = prof_lib.load_ai_summaries(ROOT)  # 집 아이맥·회사 맥미니의 로컬 AI 가 다듬은 요약 (scripts/enrich/summarize_profiles.py)
     keep_pages = set()
     for a in artists:
@@ -1341,6 +1349,17 @@ def load_ko_titles() -> dict:
             k = (aid, title_key(en))
             if k[1] and k not in out:
                 out[k] = list(kos)
+    # 위키데이터 전수(ko_titles_wd_all.py): 한국어 이름이 있는 모든 작품 — 창작자 QID 로 우리 작가와 잇는다
+    wd_all = cat_lib.load_json(ROOT / "data/enrich/ko_titles_wd_all.json", {}) or {}
+    q2a: dict = {}
+    for a_, q_ in (auto.get("artist_qid") or {}).items():
+        q2a.setdefault(q_, []).append(a_)
+    for q, ko, en, cr, _ids in wd_all.get("items", []):
+        if en and ko and cr in q2a and re.search(r"[가-힣]", ko):
+            for a_ in q2a[cr]:
+                k = (a_, title_key(en))
+                if k[1] and k not in out:
+                    out[k] = [ko]
     manual = cat_lib.load_json(ROOT / "config/ko_titles_manual.json", {}) or {}
     for aid, rows in manual.items():
         if aid.startswith("_"):

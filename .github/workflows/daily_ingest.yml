@@ -213,6 +213,11 @@ jobs:
         timeout-minutes: 6
         run: python scripts/enrich/artist_places.py --max-age 60
 
+      - name: Korean titles — all Wikidata artworks that have an official Korean name
+        continue-on-error: true
+        timeout-minutes: 25
+        run: python scripts/enrich/ko_titles_wd_all.py
+
       - name: Glossary — movement/genre terms (Korean Wikipedia summary + Wikidata)
         continue-on-error: true
         timeout-minutes: 6
