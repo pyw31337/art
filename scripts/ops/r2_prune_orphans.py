@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "scripts/ops"))
 from lib import r2 as r2lib  # noqa: E402
-from r2_audit import referenced  # noqa: E402
+from r2_audit import referenced, is_ref_sha  # noqa: E402
 
 
 def main():
@@ -45,7 +45,7 @@ def main():
             kw["ContinuationToken"] = token
         resp = r.client.list_objects_v2(**kw)
         for o in resp.get("Contents", []):
-            if o["Key"] not in refs and o["LastModified"] < cutoff:
+            if o["Key"] not in refs and not is_ref_sha(o["Key"], refs) and o["LastModified"] < cutoff:
                 cand.append((o["Key"], o["Size"]))
         if not resp.get("IsTruncated"):
             break

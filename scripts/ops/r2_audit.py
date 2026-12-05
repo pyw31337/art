@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from lib import r2 as r2lib  # noqa: E402
 
+HEX_RE = re.compile(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])")  # 원장은 키가 아니라 sha256 해시만 적는다 (키 = att/v1/blobs/<해시>.<확장자>)
 KEY_RE = re.compile(r"(att/v1/blobs/[0-9a-f]{64}\.[a-z0-9]+|uhd/[A-Za-z0-9_./%-]+\.[a-z0-9]+|thumbnails/[A-Za-z0-9_./%-]+\.[a-z0-9]+|featured/[A-Za-z0-9_./%-]+\.[a-z0-9]+)")
 
 
@@ -41,7 +42,13 @@ def referenced() -> set[str]:
                 continue
             for m in KEY_RE.findall(txt):
                 refs.add(m)
+            for m in HEX_RE.findall(txt):
+                refs.add("sha:" + m)
     return refs
+
+
+def is_ref_sha(key: str, refs: set[str]) -> bool:
+    return key.startswith("att/v1/blobs/") and "sha:" + key.rsplit("/", 1)[-1].split(".")[0] in refs
 
 
 def main():
@@ -70,12 +77,12 @@ def main():
         kind = (k.split("/")[0] if not k.startswith("att/") else "att") + " ." + k.rsplit(".", 1)[-1]
         by_kind[kind][0] += 1
         by_kind[kind][1] += sz
-        if k not in refs:
+        if k not in refs and not is_ref_sha(k, refs):
             orphan[kind][0] += 1
             orphan[kind][1] += sz
             orphans.append((sz, k))
     tot = sum(s for _, s in objs)
-    jpg = sum(s for k, s in objs if k.endswith((".jpg", ".jpeg", ".png")) and k in refs)
+    jpg = sum(s for k, s in objs if k.endswith((".jpg", ".jpeg", ".png")))
     summary = {
         "objects": len(objs), "bytes": tot, "referenced_keys_found": len(refs),
         "by_kind": {k: {"objects": v[0], "bytes": v[1]} for k, v in sorted(by_kind.items(), key=lambda x: -x[1][1])},
