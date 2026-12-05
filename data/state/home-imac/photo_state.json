@@ -164,8 +164,8 @@
     },
     "p-sea": {
       "sea coast": {
-        "offset": 1550,
-        "done": false
+        "offset": 0,
+        "done": true
       },
       "beach sunset": {
         "offset": 0,
@@ -182,7 +182,7 @@
         "done": true
       },
       "meadow landscape": {
-        "offset": 1550,
+        "offset": 1600,
         "done": false
       },
       "autumn forest": {
@@ -192,7 +192,7 @@
     },
     "p-waterfall": {
       "waterfall": {
-        "offset": 1550,
+        "offset": 1600,
         "done": false
       },
       "river canyon": {
@@ -216,7 +216,7 @@
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 1550,
+        "offset": 1600,
         "done": false
       },
       "sunrise landscape": {
@@ -302,7 +302,7 @@
         "done": true
       },
       "earth from space": {
-        "page": 31,
+        "page": 32,
         "done": false
       },
       "star cluster": {
