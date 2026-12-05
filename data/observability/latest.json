@@ -1,17 +1,17 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261205T194957Z",
-  "observed_at": "2026-12-05T19:49:57.380127+00:00",
+  "run_id": "art-20261205T205735Z",
+  "observed_at": "2026-12-05T20:57:35.231475+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
     "collect": {
       "status": "success",
-      "ok": 132,
+      "ok": 120,
       "per_source": {
         "aic": 0,
         "cma": 0,
-        "met": 132
+        "met": 120
       },
       "failed_sources": []
     },
@@ -27,46 +27,46 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-05T19:47:45+00:00"
+      "built_at": "2026-12-05T20:55:22+00:00"
     }
   },
   "counts": {
-    "records": 71347,
-    "increment": 132,
+    "records": 71467,
+    "increment": 120,
     "by_source": {
       "eco": 7865,
       "curated": 34,
       "cma": 4878,
       "aic": 2609,
-      "met": 10699,
+      "met": 10819,
       "wd": 25819,
       "nga": 5422,
       "eu": 4650,
       "si": 4650,
       "emu": 4721
     },
-    "images_on_r2": 30787,
-    "with_voice_audio": 56,
+    "images_on_r2": 31084,
+    "with_voice_audio": 58,
     "with_wikipedia": 1323,
     "with_videos": 15033,
     "museums": 173,
     "museums_50plus": 122,
-    "photos": 34241,
+    "photos": 34356,
     "by_genre": {
       "modern": 12512,
       "print": 3698,
       "painting": 39698,
       "object": 9772,
       "sculpture": 1328,
-      "photo_art": 4339,
-      "photo": 32922,
+      "photo_art": 4459,
+      "photo": 33037,
       "contemporary": 1319
     },
     "themes": 76,
     "topics": 119
   },
   "collector_node": "home-imac",
-  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 132점 · 공개 작품 71,347점 · 사진 34,241장",
+  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 120점 · 공개 작품 71,467점 · 사진 34,356장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
