@@ -61,9 +61,33 @@ def git(*args, check=True) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(ROOT), *args], text=True, capture_output=True, check=check)
 
 
+def git_heal():
+    """정전·강제 종료·재부팅으로 git 이 중간 상태에 멈춰 있으면 풀어 준다 (그대로 두면 이후 모든 pull/push 가 실패한다)."""
+    for d in ("rebase-merge", "rebase-apply"):
+        if (ROOT / ".git" / d).exists():
+            git("rebase", "--abort", check=False)
+            print(f"[git] 중단된 rebase({d}) 를 되돌렸습니다")
+    lock = ROOT / ".git" / "index.lock"
+    if lock.exists() and time.time() - lock.stat().st_mtime > 600:  # 10분 넘은 잠금 = 죽은 프로세스의 흔적
+        lock.unlink(missing_ok=True)
+        print("[git] 오래된 index.lock 을 지웠습니다")
+
+
+def git_ahead() -> int:
+    """원격에 아직 올라가지 않은 로컬 커밋 수 (원장이 서버에 반영되지 않은 정도)."""
+    r = git("rev-list", "--count", "@{u}..HEAD", check=False)
+    try:
+        return int(r.stdout.strip())
+    except ValueError:
+        return 0
+
+
 def git_pull():
+    git_heal()
     r = git("pull", "--rebase", "--autostash", check=False)
     print("[git] pull:", (r.stdout or r.stderr).strip().splitlines()[-1:] or "ok")
+    if r.returncode != 0:
+        git_heal()  # 충돌로 멈췄다면 되돌려 다음 실행이 깨끗하게 시작하도록
 
 
 def git_push(node: str, message: str):
@@ -103,6 +127,10 @@ def _git_push(node: str, message: str):
 # ------------------------------------------------------------------ R2 예산
 def r2_allowance(cfg: dict) -> tuple[int | None, str]:
     """이번에 더 올려도 되는 바이트. None 이면 업로드 금지(사유 포함)."""
+    ahead = git_ahead()
+    if ahead >= 3:
+        # 원장이 서버에 반영되지 않는 기기가 R2 에만 계속 올리면 '주인 없는 파일'이 쌓이고 예산 계산도 어긋난다
+        return None, f"푸시되지 않은 커밋 {ahead}개 — git 이 막혀 있어 원장이 서버에 반영되지 않으므로 R2 업로드를 멈춥니다"
     usage = catalog.load_json(USAGE, None)
     if not usage:
         return None, "R2 사용량을 아직 측정하지 않았습니다 → letsart_node.py measure-r2 를 먼저 실행하세요"
