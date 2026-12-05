@@ -16,6 +16,12 @@ on:
       emuseum_calls:
         description: 'e뮤지엄 최대 호출 수 (개발계정 하루 1,000회)'
         default: '800'
+      emuseum_seconds:
+        description: 'e뮤지엄 시간 상한(초). 운영계정 한도 확인 시 1,000회를 넘기려면 1500 이상'
+        default: '600'
+      emuseum_budget:
+        description: 'e뮤지엄 신규 작품 상한'
+        default: '700'
       unsplash_calls:
         description: 'Unsplash 최대 호출 수 (데모 키 시간당 50회)'
         default: '45'
@@ -54,7 +60,7 @@ jobs:
         if: inputs.task == 'emuseum' || inputs.task == 'all'
         continue-on-error: true
         timeout-minutes: 35
-        run: python scripts/collect/emuseum_collector.py --max-calls "${{ inputs.emuseum_calls }}" --budget 700
+        run: python scripts/collect/emuseum_collector.py --max-calls "${{ inputs.emuseum_calls }}" --budget "${{ inputs.emuseum_budget }}" --max-seconds "${{ inputs.emuseum_seconds }}"
       - name: Unsplash
         if: inputs.task == 'unsplash' || inputs.task == 'all'
         continue-on-error: true
