@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261204T220329Z",
-  "observed_at": "2026-12-04T22:03:29.671980+00:00",
+  "run_id": "art-20261205T002833Z",
+  "observed_at": "2026-12-05T00:28:33.826739+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
@@ -27,7 +27,7 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-04T22:02:01+00:00"
+      "built_at": "2026-12-05T00:26:27+00:00"
     }
   },
   "counts": {
@@ -45,13 +45,13 @@
       "si": 3000,
       "emu": 1702
     },
-    "images_on_r2": 19557,
-    "with_voice_audio": 49,
+    "images_on_r2": 19851,
+    "with_voice_audio": 48,
     "with_wikipedia": 1313,
     "with_videos": 15026,
     "museums": 168,
     "museums_50plus": 92,
-    "photos": 33798,
+    "photos": 33841,
     "by_genre": {
       "modern": 11770,
       "print": 3141,
@@ -59,14 +59,14 @@
       "object": 6453,
       "sculpture": 1237,
       "photo_art": 3832,
-      "photo": 32668,
-      "contemporary": 1130
+      "photo": 32678,
+      "contemporary": 1163
     },
     "themes": 76,
     "topics": 119
   },
   "collector_node": "home-imac",
-  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 0점 · 공개 작품 64,667점 · 사진 33,798장",
+  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 0점 · 공개 작품 64,667점 · 사진 33,841장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
