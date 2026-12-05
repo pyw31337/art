@@ -3,9 +3,9 @@
   "host": "bag-yeong-uui-Macmini.local",
   "macos": "26.5.1",
   "python": "3.15.2",
-  "code": "3ffdd81223",
-  "started": "2026-12-05T02:28:34+00:00",
-  "finished": "2026-12-05T02:42:27+00:00",
+  "code": "20dba1cfad",
+  "started": "2026-12-05T04:43:26+00:00",
+  "finished": "2026-12-05T04:55:51+00:00",
   "roles": [
     "audio",
     "materialize",
@@ -14,17 +14,17 @@
   "ephemeral": true,
   "vault": "/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/art",
   "vault_disk": {
-    "free_gb": 4017.1,
+    "free_gb": 4018.8,
     "total_gb": 5000.6
   },
-  "local_free_gb": 103.0,
+  "local_free_gb": 102.5,
   "r2": true,
   "voice_engine": null,
   "local_ai": "apple",
   "materialize": {
-    "processed": 189,
-    "uploaded": 189,
+    "processed": 192,
+    "uploaded": 192,
     "vault_only": 0,
-    "failed": 111
+    "failed": 108
   }
 }
