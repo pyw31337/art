@@ -49,10 +49,11 @@ class Api:
     def __init__(self, key: str, max_calls: int):
         self.key, self.max_calls, self.calls = key, max_calls, 0
         self._lock = __import__("threading").Lock()
+        self.quota_hit = 0   # 연속 429(일일 호출 한도 초과) 횟수 — 일정 횟수를 넘기면 오늘은 접는다 (한도 초과 호출을 헛되이 쌓지 않는다)
         self.deadline: float | None = None   # 이 시각을 넘기면 남은 시간만큼만 기다린다 (단계 타임아웃에 잘리지 않게)
 
     def ok(self):
-        return self.calls < self.max_calls
+        return self.calls < self.max_calls and self.quota_hit < 6
 
     def raw(self, op: str, **params) -> str:
         q = "&".join(f"{k}={urllib.parse.quote(str(v))}" for k, v in params.items())
@@ -69,9 +70,13 @@ class Api:
                 wait = max(12, min(45, self.deadline - time.time()))
             try:
                 with urllib.request.urlopen(req, timeout=wait) as r:
+                    self.quota_hit = 0
                     return r.read().decode("utf-8", "replace").strip()
             except Exception as e:  # noqa: BLE001
                 last = e
+                if getattr(e, "code", None) == 429:
+                    self.quota_hit += 1
+                    break  # 한도 초과는 재시도해도 소용없다
                 time.sleep(3 * (i + 1))
         raise RuntimeError(f"{op} 요청 실패: {type(last).__name__} {str(last)[:80]}")
 
