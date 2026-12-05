@@ -199,7 +199,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 45,
+    "rr": 65,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -308,34 +308,114 @@
       "cursor": "AoREQ3bq7du/lQMsLzIwMjQ5MTkvYzEw",
       "done": false
     },
-    "updated_at": "2026-12-05T02:50:58+00:00"
+    "topic:chair": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfNDIxZGRlNTY1ZGUwNDU3MTliYWI2MmE1YTY5ZWFkYmI=",
+      "done": false
+    },
+    "topic:clock": {
+      "cursor": "AoREQ3jr6LKHmQM/IC8xNDA2L011c2V1X1Byb3ZpZGVkQ0hPX211c2V1bV9kaWdpdGFsXzI5ODY3X190ZWNobmljYWxfbnVtYmVyXw==",
+      "done": false
+    },
+    "topic:music": {
+      "cursor": "AoREQ3uBn5fioAM/LS8xMTAxL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fdGhlb2NoYXJha2lzXzAwMDE2M18xMDMxMjk=",
+      "done": false
+    },
+    "topic:dance": {
+      "cursor": "AoREQ32tzPnpnQM/Mi8xMzIyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnQXRoZW5zRmVzdGl2YWxfMDAwMTg1XzExNzQ1MQ==",
+      "done": false
+    },
+    "topic:cat": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMTNhNzU0ZGM3YzQyNGI5ODlhMTI4YmMzOGEwYjEwODk=",
+      "done": false
+    },
+    "topic:dog": {
+      "cursor": "AoREQ3Pekv69iAM/FS85NTEvQ3VsdHVyYWxpYV82YWJiNzRhZV9hYjlmXzQ0MTZfOTkzM185MzYwOWRjOGUzYmY=",
+      "done": false
+    },
+    "topic:horse": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMWQwMTA4YjRlZjVmNGExMzhkNWM5ZjAxZWU4OTMzNzY=",
+      "done": false
+    },
+    "topic:bird": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMmQyYmFjMmQ2NjNiNDYzMjhhMmI4ZDgxNjVkYjNkN2E=",
+      "done": false
+    },
+    "topic:owl": {
+      "cursor": "AoREQnzfnsy3hQM6Lzg3Mi9OSE1VS1haT09YMTk2NFg2MFgxNDQ=",
+      "done": false
+    },
+    "topic:fish": {
+      "cursor": "AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV8xZjNmZTdlNV9hMTVkXzRiMDFfOWQyNl84OTdmYzhiY2I1NGU=",
+      "done": false
+    },
+    "topic:butterfly": {
+      "cursor": "AoREQ3Pxwd34+gI/Vy8zNzYvcGhvdG9ncmFwaHlfUHJvdmlkZWRDSE9fUm95YWxfSW5zdGl0dXRlX2Zvcl9DdWx0dXJhbF9IZXJpdGFnZV9fS0lLX0lSUEFfX19CcnVzc2Vsc19fQmVsZ2l1bV9fS0lLX0lSUEFfbl9fMTEwNjEzMTA=",
+      "done": false
+    },
+    "topic:tiger": {
+      "cursor": "AoREQn3Dn5bxnQM3LzEzODkvQk9UQU5ZWExYWDAxMDI3MjE=",
+      "done": false
+    },
+    "topic:crane": {
+      "cursor": "AoREQn/C96iWogM2LzE2NTIvQk9UQU5ZWFVYMTMzNjk1Mw==",
+      "done": false
+    },
+    "topic:deer": {
+      "cursor": "AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV8zMmRjYjFlZl8wZDEwXzQ4YTlfYTQ5MV85ZTBmYTM1ZDA5YjE=",
+      "done": false
+    },
+    "topic:child": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMzA0ZTk2ODA0ZjcxNDNkNWE4MDc0NTcyMzlkNzg5NDU=",
+      "done": false
+    },
+    "topic:mother": {
+      "cursor": "AoREQ3C6j7ylkAMwLzIwMjA5MDMvS01TNDU1Mg==",
+      "done": false
+    },
+    "topic:woman": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMTNhNzU0ZGM3YzQyNGI5ODlhMTI4YmMzOGEwYjEwODk=",
+      "done": false
+    },
+    "topic:selfportrait": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfNjdlNzMzYzViYjQxNDg2MWE2NjM5YmI0OGQ0ZDk4NTg=",
+      "done": false
+    },
+    "topic:sea": {
+      "cursor": "AoREQ3+F+b/6nwM/KS8xNTkyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnUG9zdGFsXzAwMDIwNF83NDAwNg==",
+      "done": false
+    },
+    "topic:river": {
+      "cursor": "AoREQ3nJq7+jkQM5LzExOTAvSU5QX3Bvc3RjYXJkc18xMTkwNg==",
+      "done": false
+    },
+    "updated_at": "2026-12-05T09:01:51+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 1300
+      "start": 1500
     },
     "unit:NPG": {
-      "start": 1300
+      "start": 1500
     },
     "unit:FSG": {
       "start": 100,
       "done": true
     },
     "unit:CHNDM": {
-      "start": 200
+      "start": 400
     },
     "unit:HMSG": {
-      "start": 200
+      "start": 400
     },
     "unit:NMAfA": {
       "start": 200,
       "done": true
     },
     "unit:NMAAHC": {
-      "start": 200
+      "start": 400
     },
     "unit:NMAH": {
-      "start": 200
+      "start": 400
     },
     "topic:umbrella": {
       "start": 100
@@ -343,7 +423,13 @@
     "topic:rain": {
       "start": 100
     },
-    "calls_last": 2,
-    "updated_at": "2026-12-05T02:50:56+00:00"
+    "calls_last": 16,
+    "unit:NMAA": {
+      "start": 200
+    },
+    "topicu:umbrella": {
+      "start": 200
+    },
+    "updated_at": "2026-12-05T09:01:22+00:00"
   }
 }
