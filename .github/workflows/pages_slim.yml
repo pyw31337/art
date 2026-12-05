@@ -1,9 +1,16 @@
-# 사이트 실행에 필요한 파일만 골라 배포하는 슬림 배포 (수동 실행 전용)
-# 사용 전 저장소 Settings → Pages → Source 를 "GitHub Actions" 로 바꿔야 합니다 (영우님이 직접 설정).
-# 바꾸기 전에는 이 워크플로가 배포에 실패하므로 자동 실행(push)에는 연결하지 않았습니다.
+# 사이트 실행에 필요한 파일만 골라 배포하는 슬림 배포
+# Pages Source 가 "GitHub Actions" 로 바뀌었으므로(2026-12-05) 이 워크플로만이 사이트를 배포합니다.
+# 실행 시점: main 푸시 · 수집/빌드 워크플로 완료 직후(봇 커밋은 push 이벤트를 만들지 않으므로) · 3시간마다 · 수동
 # 수집 원장·보강 자료·스크립트·문서(약 230MB)는 사이트가 읽지 않으므로 배포본에서 뺍니다.
 name: Pages 슬림 배포
 on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Rebuild site after node upload", "Daily Open Access Ingest", "Collect now (keyed sources)", "미술관 건물 사진 찾기 (위키데이터·위키백과)"]
+    types: [completed]
+  schedule:
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,7 +18,7 @@ permissions:
   id-token: write
 concurrency:
   group: pages-slim
-  cancel-in-progress: true
+  cancel-in-progress: false  # 배포 중인 것은 끝까지 두고, 대기 중인 최신 하나만 이어서 실행
 jobs:
   deploy:
     runs-on: ubuntu-latest
