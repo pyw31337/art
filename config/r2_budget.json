@@ -1,6 +1,6 @@
 {
   "_doc": "Cloudflare R2 무료 티어(저장 10GB-월, Class A 100만/월, Class B 1,000만/월, 송신 무료) 안에서 쓰기 위한 상한. 실제 사용량은 'letsart_node.py measure-r2' 로 측정해 data/state/r2_usage.json 에 기록한다. 오디오(음성 도슨트)는 audio_limit_bytes 안에서 따로 관리한다 (이미지 + 오디오 합계가 storage_limit_bytes 를 넘지 않게).",
-  "storage_limit_bytes": 12000000000,
+  "storage_limit_bytes": 20000000000,
   "class_a_monthly_limit": 800000,
   "max_uploads_per_run": 400,
   "display_max_edge": 1920,
