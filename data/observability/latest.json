@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261205T080702Z",
-  "observed_at": "2026-12-05T08:07:02.910195+00:00",
+  "run_id": "art-20261205T104420Z",
+  "observed_at": "2026-12-05T10:44:20.292381+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
@@ -22,16 +22,16 @@
     },
     "quality": {
       "status": "success",
-      "with_korean_docent": 2199
+      "with_korean_docent": 2745
     },
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-05T08:05:23+00:00"
+      "built_at": "2026-12-05T10:42:52+00:00"
     }
   },
   "counts": {
-    "records": 66099,
+    "records": 69698,
     "increment": 0,
     "by_source": {
       "eco": 7865,
@@ -41,32 +41,32 @@
       "met": 10488,
       "wd": 25819,
       "nga": 5422,
-      "eu": 3150,
-      "si": 3150,
-      "emu": 2684
+      "eu": 4650,
+      "si": 4650,
+      "emu": 3283
     },
-    "images_on_r2": 21874,
-    "with_voice_audio": 49,
+    "images_on_r2": 22773,
+    "with_voice_audio": 52,
     "with_wikipedia": 1323,
-    "with_videos": 15030,
+    "with_videos": 15031,
     "museums": 168,
-    "museums_50plus": 100,
-    "photos": 34145,
+    "museums_50plus": 107,
+    "photos": 34166,
     "by_genre": {
-      "modern": 11850,
-      "print": 3208,
-      "painting": 38511,
-      "object": 7432,
-      "sculpture": 1242,
-      "photo_art": 3856,
-      "photo": 32884,
-      "contemporary": 1261
+      "modern": 12512,
+      "print": 3698,
+      "painting": 39675,
+      "object": 8357,
+      "sculpture": 1328,
+      "photo_art": 4128,
+      "photo": 32887,
+      "contemporary": 1279
     },
     "themes": 76,
     "topics": 119
   },
   "collector_node": "home-imac",
-  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 0점 · 공개 작품 66,099점 · 사진 34,145장",
+  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 0점 · 공개 작품 69,698점 · 사진 34,166장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
