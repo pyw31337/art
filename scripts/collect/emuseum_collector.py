@@ -391,7 +391,7 @@ def main():
                 timeout_hit = left() <= 20
                 break
             chunk = pending[i:i + 16]
-            with ThreadPoolExecutor(4) as ex:
+            with ThreadPoolExecutor(int(os.environ.get('EMUSEUM_THREADS', '4'))) as ex:
                 results = list(ex.map(lambda wf: work(*wf), chunk))
             for (wid, f), res in zip(chunk, results):
                 kind = res[0]
