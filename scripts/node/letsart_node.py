@@ -80,7 +80,8 @@ def git_push(node: str, message: str):
 
 def _git_push(node: str, message: str):
     paths = [str(catalog.node_dir(node)), str(catalog.state_dir(node)), str(ROOT / "data/enrich/spoken" / f"{node}.jsonl"),
-             str(ROOT / "data/enrich/profile_summaries" / f"{node}.jsonl")]  # 노드별 파일만 → 두 기기가 충돌하지 않음
+             str(ROOT / "data/enrich/profile_summaries" / f"{node}.jsonl"),
+             str(ROOT / "data/enrich/desc_ko_ai" / f"{node}.jsonl")]  # 영문 해설 AI 번역(이 파일이 빠지면 빌드에 반영되지 않는다)  # 노드별 파일만 → 두 기기가 충돌하지 않음
     if USAGE.exists():
         paths.append(str(USAGE))
     git("add", "--", *[p for p in paths if Path(p).exists()], check=False)
