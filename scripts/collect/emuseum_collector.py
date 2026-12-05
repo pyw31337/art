@@ -212,6 +212,35 @@ def ctype(data: bytes) -> tuple[str, str]:
     return "", ""
 
 
+def to_webp(data: bytes, edge: int, quality: int) -> bytes | None:
+    """RULE #74: EXIF 방향 반영 → 긴 변 edge 이하 → WebP. 실패하면 None (원본을 그대로 쓴다)."""
+    try:
+        from PIL import Image, ImageOps
+        import io
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
+        im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+        im.thumbnail((edge, edge))
+        buf = io.BytesIO()
+        im.save(buf, "WEBP", quality=quality, method=4)
+        out = buf.getvalue()
+        return out if 0 < len(out) < len(data) * 1.2 else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+ADDED_BYTES = 0   # 이번 실행에서 R2 에 올린 바이트 (측정값에 더해 상한을 지킨다)
+
+
+def r2_room() -> int:
+    """R2 상한(config/r2_budget.json storage_limit_bytes)까지 남은 바이트. 측정값이 없으면 넉넉하다고 본다."""
+    try:
+        used = json.loads((ROOT / "data/state/r2_usage.json").read_text(encoding="utf-8"))["bytes"]
+        limit = json.loads((ROOT / "config/r2_budget.json").read_text(encoding="utf-8"))["storage_limit_bytes"]
+        return int(limit - used - ADDED_BYTES)
+    except Exception:  # noqa: BLE001
+        return 10**12
+
+
 def img_size(data: bytes) -> tuple[int, int]:
     try:
         from PIL import Image
@@ -367,10 +396,18 @@ def main():
             ct2, ext2 = ctype(th)
             if not ct or not ct2:
                 return "no_img", d
+            if kt in (1, 2):  # 변경이 허용되는 유형(출처표시·비영리)만 RULE #74 WebP 로 줄인다. 3·4(변경금지)는 원본 그대로
+                wb, wt = to_webp(big, 2400, 85), to_webp(th, 640, 80)
+                if wb:
+                    big, ct, ext = wb, "image/webp", "webp"
+                if wt:
+                    th, ct2, ext2 = wt, "image/webp", "webp"
             k1 = f"att/v1/blobs/{hashlib.sha256(big).hexdigest()}.{ext}"  # 원본 그대로 (변환·자르기 없음)
             k2 = f"att/v1/blobs/{hashlib.sha256(th).hexdigest()}.{ext2}"
+            global ADDED_BYTES
             r2.put(k1, big, ct)
             r2.put(k2, th, ct2)
+            ADDED_BYTES += len(big) + len(th)
             w, h = img_size(big)
             mname = d.get("museumName2") or d.get("museumName1") or "e뮤지엄"
             title = d.get("nameKr") or d.get("name") or ""
@@ -392,6 +429,9 @@ def main():
 
         from concurrent.futures import ThreadPoolExecutor
         for i in range(0, len(pending), 16):
+            if r2_room() < 120_000_000:
+                print("[emuseum] R2 저장 상한에 가까워 이번 수집을 접습니다 (config/r2_budget.json storage_limit_bytes)")
+                break
             if not api.ok() or stat["new"] >= a.budget or left() <= 20:
                 timeout_hit = left() <= 20
                 break
