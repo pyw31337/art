@@ -1,25 +1,25 @@
 {
-  "built_at": "2026-12-05T15:26:23+00:00",
-  "works": 71136,
-  "photos": 34187,
+  "built_at": "2026-12-05T15:56:28+00:00",
+  "works": 71215,
+  "photos": 34208,
   "photos_by_source": {
-    "commons": 26701,
+    "commons": 26722,
     "nasa": 2564,
     "unsplash": 4606,
     "nps": 316
   },
   "photos_by_tier": {
-    "0": 9219,
+    "0": 9220,
     "1": 2786,
-    "2": 20932,
+    "2": 20952,
     "3": 1250
   },
   "with_korean_docent": 3849,
   "with_wikipedia": 1323,
-  "with_voice_audio": 54,
+  "with_voice_audio": 55,
   "with_videos": 15033,
-  "images_on_r2": 29594,
-  "images_on_r2_original": 25650,
+  "images_on_r2": 29888,
+  "images_on_r2_original": 25944,
   "museums": 173,
   "artists": 4776,
   "themes": 76,
@@ -29,9 +29,9 @@
     "painting": 39698,
     "object": 9772,
     "sculpture": 1328,
-    "photo_art": 4128,
-    "photo": 32888,
-    "contemporary": 1299
+    "photo_art": 4207,
+    "photo": 32889,
+    "contemporary": 1319
   },
   "museums_50plus": 122,
   "topics": 119,
@@ -40,7 +40,7 @@
     "curated": 34,
     "cma": 4878,
     "aic": 2609,
-    "met": 10488,
+    "met": 10567,
     "wd": 25819,
     "nga": 5422,
     "eu": 4650,
@@ -50,7 +50,7 @@
   "by_rights": {
     "unverified": 7865,
     "curated": 34,
-    "cc0": 26346,
+    "cc0": 26425,
     "pd": 28229,
     "open": 3941,
     "kogl": 4721
@@ -63,26 +63,28 @@
   "excluded_unverified": false,
   "last_collect": {
     "node": "home-imac",
-    "started_at": "2026-12-05T12:41:40+00:00",
+    "started_at": "2026-12-05T15:18:10+00:00",
     "sources": {
       "aic": {
         "status": "success",
         "new": 0,
-        "seconds": 28.5
+        "seconds": 29.7
       },
       "cma": {
         "status": "success",
         "new": 0,
-        "seconds": 126.7
+        "seconds": 132.7
       },
       "met": {
-        "status": "success",
-        "new": 0,
-        "seconds": 318.9
+        "status": "partial",
+        "new": 79,
+        "seconds": 303.1,
+        "errors": 1,
+        "error": "요청 실패 1회 (403 차단 1회)"
       }
     },
-    "finished_at": "2026-12-05T12:49:34+00:00",
-    "total_new": 0,
-    "catalog_total": 63979
+    "finished_at": "2026-12-05T15:25:55+00:00",
+    "total_new": 79,
+    "catalog_total": 64058
   }
 }
