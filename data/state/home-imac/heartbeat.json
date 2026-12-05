@@ -3,9 +3,9 @@
   "host": "bag-yeong-uui-iMac.local",
   "macos": "27.2.1",
   "python": "3.11.1",
-  "code": "1dc2a5e596",
-  "started": "2026-12-05T04:28:10+00:00",
-  "finished": "2026-12-05T06:30:23+00:00",
+  "code": "45593e7c41",
+  "started": "2026-12-05T07:30:15+00:00",
+  "finished": "2026-12-05T08:03:57+00:00",
   "roles": [
     "audio",
     "discover",
@@ -17,12 +17,17 @@
   "ephemeral": false,
   "vault": "/Volumes/LETS-Developer/LETS_DATA_VAULT/services/art",
   "vault_disk": {
-    "free_gb": 394.3,
+    "free_gb": 393.9,
     "total_gb": 536.7
   },
-  "local_free_gb": 232.4,
+  "local_free_gb": 247.0,
   "r2": true,
   "voice_engine": "chatterbox",
   "local_ai": "apple",
-  "materialize": {}
+  "materialize": {
+    "processed": 294,
+    "uploaded": 294,
+    "vault_only": 0,
+    "failed": 6
+  }
 }

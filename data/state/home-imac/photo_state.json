@@ -164,7 +164,7 @@
     },
     "p-sea": {
       "sea coast": {
-        "offset": 1350,
+        "offset": 1400,
         "done": false
       },
       "beach sunset": {
@@ -182,7 +182,7 @@
         "done": true
       },
       "meadow landscape": {
-        "offset": 1350,
+        "offset": 1400,
         "done": false
       },
       "autumn forest": {
@@ -192,7 +192,7 @@
     },
     "p-waterfall": {
       "waterfall": {
-        "offset": 1350,
+        "offset": 1400,
         "done": false
       },
       "river canyon": {
@@ -202,7 +202,7 @@
     },
     "p-city": {
       "city skyline": {
-        "offset": 1350,
+        "offset": 1400,
         "done": false
       },
       "old town square": {
@@ -216,7 +216,7 @@
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 1350,
+        "offset": 1400,
         "done": false
       },
       "sunrise landscape": {
@@ -250,7 +250,7 @@
     },
     "p-desert": {
       "sand dunes": {
-        "offset": 1350,
+        "offset": 1400,
         "done": false
       },
       "desert landscape": {
@@ -302,7 +302,7 @@
         "done": true
       },
       "earth from space": {
-        "page": 27,
+        "page": 28,
         "done": false
       },
       "star cluster": {
@@ -3768,15 +3768,15 @@
         "done": true
       },
       "quality:public art sculpture": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:art museum interior": {
-        "offset": 400,
+        "offset": 450,
         "done": false
       },
       "quality:art museum interior": {
-        "offset": 400,
+        "offset": 450,
         "done": false
       }
     }
