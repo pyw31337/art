@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-05T00:28:34+00:00",
+ "generated_at": "2026-12-05T02:30:28+00:00",
  "build": {
-  "id": "e27c1ffb49fa",
-  "built_at": "2026-12-05T00:26:27+00:00",
+  "id": "55cba70c918b",
+  "built_at": "2026-12-05T02:29:11+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -16,27 +16,27 @@
   "low": 2
  },
  "totals": {
-  "works": 64667,
+  "works": 65649,
   "photos": 33841,
-  "items": 98508,
+  "items": 99490,
   "museums": 168,
-  "major_museums": 92,
-  "museums_50plus": 92,
+  "major_museums": 100,
+  "museums_50plus": 100,
   "by_genre": {
    "modern": 11770,
    "print": 3141,
-   "painting": 38234,
-   "object": 6453,
+   "painting": 38237,
+   "object": 7432,
    "sculpture": 1237,
    "photo_art": 3832,
    "photo": 32678,
    "contemporary": 1163
   },
   "topics": 119,
-  "artists": 4545,
+  "artists": 4548,
   "themes": 76,
   "highlights": 1017,
-  "objects": 7690
+  "objects": 8669
  },
  "rights": {
   "by_rights": {
@@ -45,52 +45,52 @@
    "cc0": 24453,
    "pd": 27935,
    "open": 2678,
-   "kogl": 1702
+   "kogl": 2684
   },
   "verified": 52422,
   "unverified": 7865,
-  "verified_pct": 81.1
+  "verified_pct": 79.9
  },
  "coverage": {
   "r2_images": {
-   "n": 19851,
-   "of": 64667,
-   "pct": 30.7
+   "n": 20833,
+   "of": 65649,
+   "pct": 31.7
   },
   "docent_ko": {
-   "n": 1482,
-   "of": 64667,
-   "pct": 2.3
+   "n": 2189,
+   "of": 65649,
+   "pct": 3.3
   },
   "voice": {
-   "n": 48,
-   "of": 64667,
+   "n": 50,
+   "of": 65649,
    "pct": 0.1
   },
   "focal": {
    "n": 40785,
-   "of": 98508,
-   "pct": 41.4
+   "of": 99490,
+   "pct": 41.0
   },
   "palette": {
    "n": 8091,
-   "of": 64667,
-   "pct": 12.5
+   "of": 65649,
+   "pct": 12.3
   },
   "rights_verified": {
    "n": 52422,
-   "of": 64667,
-   "pct": 81.1
+   "of": 65649,
+   "pct": 79.9
   },
   "wikipedia": {
    "n": 1313,
-   "of": 64667,
+   "of": 65649,
    "pct": 2.0
   },
   "video": {
-   "n": 15026,
-   "of": 64667,
-   "pct": 23.2
+   "n": 15028,
+   "of": 65649,
+   "pct": 22.9
   }
  },
  "collect": {
@@ -111,8 +111,8 @@
     "cursor": {
      "after_id": 0
     },
-    "cursor_updated_at": "2026-12-04T23:48:12+00:00",
-    "cursor_age_hours": 0.7,
+    "cursor_updated_at": "2026-12-05T02:25:48+00:00",
+    "cursor_age_hours": 0.1,
     "auto": true
    },
    {
@@ -126,8 +126,8 @@
     "cursor": {
      "skip": 0
     },
-    "cursor_updated_at": "2026-12-04T23:50:11+00:00",
-    "cursor_age_hours": 0.6,
+    "cursor_updated_at": "2026-12-05T02:27:38+00:00",
+    "cursor_age_hours": 0.0,
     "auto": true
    },
    {
@@ -158,7 +158,7 @@
    },
    {
     "id": "emu",
-    "stored": 1702,
+    "stored": 2684,
     "status": "unknown",
     "new": null,
     "seconds": null,
@@ -224,7 +224,7 @@
      "topic:table": "cursor:AoREQ3jr6LKHmQM/IC8xNDA2L011c2V1X1Byb3ZpZGVkQ0hPX211c2V1bV9kaWdpdGFsXzU3MTYzX190ZWNobmljYWxfbnVtYmVyXw== done:Fal"
     },
     "cursor_updated_at": "2026-12-04T10:37:13+00:00",
-    "cursor_age_hours": 13.9,
+    "cursor_age_hours": 15.9,
     "auto": false
    },
    {
@@ -242,7 +242,7 @@
      "topics": "1곳 · 합계 1"
     },
     "cursor_updated_at": "2026-12-04T23:55:18+00:00",
-    "cursor_age_hours": 0.6,
+    "cursor_age_hours": 2.6,
     "auto": true
    },
    {
@@ -258,7 +258,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-04T10:37:05+00:00",
-    "cursor_age_hours": 13.9,
+    "cursor_age_hours": 15.9,
     "auto": false
    },
    {
@@ -283,7 +283,7 @@
      "calls_last": 2
     },
     "cursor_updated_at": "2026-12-04T10:37:10+00:00",
-    "cursor_age_hours": 13.9,
+    "cursor_age_hours": 15.9,
     "auto": false
    },
    {
@@ -299,7 +299,7 @@
      "idx": 9
     },
     "cursor_updated_at": "2026-12-04T10:43:12+00:00",
-    "cursor_age_hours": 13.8,
+    "cursor_age_hours": 15.8,
     "auto": false
    }
   ],
@@ -316,11 +316,11 @@
    },
    "quality": {
     "status": "success",
-    "with_korean_docent": 1482
+    "with_korean_docent": 2189
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-05T00:26:27+00:00"
+    "built_at": "2026-12-05T02:29:11+00:00"
    }
   },
   "nodes": [
@@ -337,16 +337,11 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-05T00:25:03+00:00",
-    "age_hours": 0.1,
+    "finished_at": "2026-12-05T02:27:51+00:00",
+    "age_hours": 0.0,
     "vault_free_gb": 395.1,
     "vault_total_gb": 536.7,
-    "materialize": {
-     "processed": 294,
-     "uploaded": 294,
-     "vault_only": 0,
-     "failed": 6
-    },
+    "materialize": {},
     "voice_engine": "chatterbox"
    },
    {
@@ -360,7 +355,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-03T04:14:26+00:00",
-    "age_hours": 44.2,
+    "age_hours": 46.3,
     "vault_free_gb": 4016.1,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -415,18 +410,18 @@
    "building_photo": true
   },
   {
-   "id": "si_saam",
-   "name": "스미소니언 미국 미술관",
-   "city": "미국 워싱턴 D.C.",
-   "count": 1237,
+   "id": "nmk",
+   "name": "국립중앙박물관 & 간송미술관",
+   "city": "대한민국 서울 용산 (Seoul, Korea)",
+   "count": 1417,
    "auto": false,
    "building_photo": true
   },
   {
-   "id": "nmk",
-   "name": "국립중앙박물관 & 간송미술관",
-   "city": "대한민국 서울 용산 (Seoul, Korea)",
-   "count": 1217,
+   "id": "si_saam",
+   "name": "스미소니언 미국 미술관",
+   "city": "미국 워싱턴 D.C.",
+   "count": 1237,
    "auto": false,
    "building_photo": true
   },
@@ -1055,6 +1050,46 @@
    "building_photo": true
   },
   {
+   "id": "emu_ps01001002002",
+   "name": "국립경주박물관",
+   "city": "",
+   "count": 102,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "emu_ps01001003001",
+   "name": "국립부여박물관",
+   "city": "",
+   "count": 102,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "emu_ps01001005005",
+   "name": "국립광주박물관",
+   "city": "",
+   "count": 102,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "emu_ps01001002008",
+   "name": "국립경주박물관",
+   "city": "",
+   "count": 101,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "emu_ps01001005001",
+   "name": "국립광주박물관",
+   "city": "",
+   "count": 101,
+   "auto": false,
+   "building_photo": true
+  },
+  {
    "id": "rouen",
    "name": "루앙 미술관",
    "city": "프랑스 루앙",
@@ -1067,6 +1102,22 @@
    "name": "빌바오 미술관",
    "city": "스페인 빌바오",
    "count": 99,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "emu_ps01001008001",
+   "name": "국립전주박물관",
+   "city": "",
+   "count": 97,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "emu_ps01001004001",
+   "name": "국립공주박물관",
+   "city": "",
+   "count": 93,
    "auto": false,
    "building_photo": true
   },
@@ -1099,6 +1150,14 @@
    "name": "코펜하겐 글립토테크",
    "city": "덴마크 코펜하겐",
    "count": 83,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "emu_ps01001008002",
+   "name": "국립전주박물관",
+   "city": "",
+   "count": 78,
    "auto": false,
    "building_photo": true
   },
@@ -1139,6 +1198,14 @@
    "name": "국립고궁박물관",
    "city": "",
    "count": 25,
+   "auto": false,
+   "building_photo": true
+  },
+  {
+   "id": "emu_ps01001012001",
+   "name": "국립춘천박물관",
+   "city": "",
+   "count": 23,
    "auto": false,
    "building_photo": true
   },
@@ -1367,22 +1434,6 @@
    "building_photo": true
   },
   {
-   "id": "emu_ps01001008002",
-   "name": "국립전주박물관",
-   "city": "",
-   "count": 3,
-   "auto": false,
-   "building_photo": true
-  },
-  {
-   "id": "emu_ps01001012001",
-   "name": "국립춘천박물관",
-   "city": "",
-   "count": 3,
-   "auto": false,
-   "building_photo": true
-  },
-  {
    "id": "emu_ps01003019001",
    "name": "안동시립민속박물관",
    "city": "",
@@ -1417,38 +1468,6 @@
   {
    "id": "louvre_paris",
    "name": "파리 로댕 미술관",
-   "city": "",
-   "count": 2,
-   "auto": false,
-   "building_photo": true
-  },
-  {
-   "id": "emu_ps01001002002",
-   "name": "국립경주박물관",
-   "city": "",
-   "count": 2,
-   "auto": false,
-   "building_photo": true
-  },
-  {
-   "id": "emu_ps01001003001",
-   "name": "국립부여박물관",
-   "city": "",
-   "count": 2,
-   "auto": false,
-   "building_photo": true
-  },
-  {
-   "id": "emu_ps01001005005",
-   "name": "국립광주박물관",
-   "city": "",
-   "count": 2,
-   "auto": false,
-   "building_photo": true
-  },
-  {
-   "id": "emu_ps01001008001",
-   "name": "국립전주박물관",
    "city": "",
    "count": 2,
    "auto": false,
@@ -1506,30 +1525,6 @@
    "id": "si_asian",
    "name": "스미소니언 국립 아시아 미술관",
    "city": "미국 워싱턴 D.C.",
-   "count": 1,
-   "auto": false,
-   "building_photo": true
-  },
-  {
-   "id": "emu_ps01001002008",
-   "name": "국립경주박물관",
-   "city": "",
-   "count": 1,
-   "auto": false,
-   "building_photo": true
-  },
-  {
-   "id": "emu_ps01001004001",
-   "name": "국립공주박물관",
-   "city": "",
-   "count": 1,
-   "auto": false,
-   "building_photo": true
-  },
-  {
-   "id": "emu_ps01001005001",
-   "name": "국립광주박물관",
-   "city": "",
    "count": 1,
    "auto": false,
    "building_photo": true
@@ -1724,7 +1719,7 @@
    "severity": "high",
    "key": "rights-unverified",
    "title": "이용조건을 확인하지 못한 작품",
-   "detail": "작품의 12.2% — 공개·재사용 전에 출처 확인이 필요합니다.",
+   "detail": "작품의 12.0% — 공개·재사용 전에 출처 확인이 필요합니다.",
    "count": 7865,
    "action": null
   },
@@ -1733,15 +1728,15 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 57723,
+   "count": 58705,
    "action": null
   },
   {
    "severity": "medium",
    "key": "docent-gap",
    "title": "한국어 해설이 없는 작품",
-   "detail": "해설 보유율 2.3% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다.",
-   "count": 63185,
+   "detail": "해설 보유율 3.3% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다.",
+   "count": 63460,
    "action": null
   },
   {
@@ -1749,7 +1744,7 @@
    "key": "museum-thin",
    "title": "작품 10점 미만 미술관",
    "detail": "국립고궁박물관, 청주고인쇄박물관, 상주박물관, 송파책박물관, 인천시립박물관, 충청남도역사문화연구원 …",
-   "count": 60,
+   "count": 51,
    "action": {
     "label": "미술관 확대 계획",
     "url": "https://github.com/pyw31337/art/blob/main/docs/COLLECTION_OPERATIONS.md"
@@ -1759,7 +1754,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1256MB",
+   "detail": "1266MB",
    "count": null,
    "action": null
   },
@@ -1767,8 +1762,8 @@
    "severity": "low",
    "key": "voice-gap",
    "title": "녹음된 음성 도슨트가 적음",
-   "detail": "48점 / 64667점",
-   "count": 64619,
+   "detail": "50점 / 65649점",
+   "count": 65599,
    "action": null
   },
   {
@@ -1781,17 +1776,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1255892165,
+  "site_bytes": 1265941626,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 625659631,
-   "w": 505253006,
+   "data": 630424473,
+   "w": 510449925,
    "assets": 117001970,
-   "app": 7977558
+   "app": 8065258
   },
   "r2": {
    "measured_at": "2026-12-04T12:12:56+00:00",
-   "age_hours": 12.3,
+   "age_hours": 14.3,
    "bucket": "letsart-masterpieces",
    "objects": 41659,
    "bytes": 6879527952,
@@ -1849,8 +1844,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261205T002833Z",
-  "observability_observed_at": "2026-12-05T00:28:33.826739+00:00"
+  "observability_run_id": "art-20261205T023027Z",
+  "observability_observed_at": "2026-12-05T02:30:27.660169+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
