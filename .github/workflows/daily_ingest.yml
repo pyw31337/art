@@ -6,9 +6,9 @@ name: Daily Open Access Ingest
 #  ③ publish  : 스미스소니언 이미지 R2 미러 → 초점·팔레트 → 사이트 빌드 → 음성 도슨트 → 배포·점검
 #
 # 왜 job 을 나누나 (2026-12-03)
-#  예전에는 23개 단계를 job 하나(timeout 60분)에 몰아 두어, e뮤지엄(최대 30분)+작가 보강에서 60분을 다 써
+#  예전에는 23개 단계를 job 하나(timeout 60분)에 몰아 두어, e뮤지엄+작가 보강에 시간을 다 써
 #  14~23번 단계(한국어 제목·초점·팔레트·음성 도슨트…)가 매일 skip 됐다. 이제 단계를 세 job 으로 나누고
-#  각 job 을 45분 이내로 묶었다. 앞 job 이 실패해도 뒤 job 은 이어서 돈다(if: always()).
+#  단계별 timeout 합보다 job 상한을 넉넉히 두었다. 앞 job 이 실패해도 뒤 job 은 이어서 돈다(if: always()).
 #  job 사이는 main 브랜치 커밋으로 넘긴다 — ①·② 는 [skip ci] 로 커밋해 불필요한 재빌드를 만들지 않고,
 #  ③ 의 마지막 커밋이 사이트 빌드·배포를 맡는다.
 #
@@ -143,13 +143,12 @@ jobs:
           fi
 
   # ─────────────────────────────────────────────────────────── ② 보강 (약 40분)
-  #  단계 시간 상한의 합이 60분을 넘지 않게 맞춰 두어, 어떤 단계가 오래 걸려도 job 이 잘려
-  #  마지막 '커밋' 단계가 사라지는 일이 없게 한다 (2026-12-03: 단계 10개 · 상한 합 52분).
+  #  단계별 timeout 상한 합은 89분이다. 설치·checkout·커밋 시간을 포함해도 마지막 단계가 잘리지 않도록 여유를 둔다.
   enrich:
     needs: collect
     if: always() && !cancelled()
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 105
     steps:
       - uses: actions/checkout@v4
         with:
