@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-06T15:47:03+00:00",
+ "generated_at": "2026-12-06T16:33:49+00:00",
  "build": {
-  "id": "fcec4642a3fc",
-  "built_at": "2026-12-06T15:45:32+00:00",
+  "id": "f0ec47c1faa7",
+  "built_at": "2026-12-06T16:32:19+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -63,7 +63,7 @@
    "pct": 6.7
   },
   "voice": {
-   "n": 44,
+   "n": 45,
    "of": 65693,
    "pct": 0.1
   },
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-06T14:58:08+00:00",
-    "cursor_age_hours": 0.8,
+    "cursor_age_hours": 1.6,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-06T15:01:56+00:00",
-    "cursor_age_hours": 0.8,
+    "cursor_age_hours": 1.5,
     "auto": true
    },
    {
@@ -236,7 +236,7 @@
      "topic:forest": "cursor:AoREQ3jr6LKHmQM/IC8xNDA2L011c2V1X1Byb3ZpZGVkQ0hPX211c2V1bV9kaWdpdGFsXzU2MDYyX190ZWNobmljYWxfbnVtYmVyXw== done:Fal"
     },
     "cursor_updated_at": "2026-12-06T02:12:19+00:00",
-    "cursor_age_hours": 13.6,
+    "cursor_age_hours": 14.4,
     "auto": false
    },
    {
@@ -254,7 +254,7 @@
      "topics": "1곳 · 합계 60"
     },
     "cursor_updated_at": "2026-12-06T15:07:04+00:00",
-    "cursor_age_hours": 0.7,
+    "cursor_age_hours": 1.4,
     "auto": true
    },
    {
@@ -270,7 +270,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-06T02:12:10+00:00",
-    "cursor_age_hours": 13.6,
+    "cursor_age_hours": 14.4,
     "auto": false
    },
    {
@@ -297,7 +297,7 @@
      "topicu:umbrella": "1곳 · 합계 200"
     },
     "cursor_updated_at": "2026-12-06T02:12:15+00:00",
-    "cursor_age_hours": 13.6,
+    "cursor_age_hours": 14.4,
     "auto": false
    },
    {
@@ -313,7 +313,7 @@
      "idx": 63
     },
     "cursor_updated_at": "2026-12-06T02:21:21+00:00",
-    "cursor_age_hours": 13.4,
+    "cursor_age_hours": 14.2,
     "auto": false
    }
   ],
@@ -334,7 +334,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-06T15:45:32+00:00"
+    "built_at": "2026-12-06T16:32:19+00:00"
    }
   },
   "nodes": [
@@ -351,16 +351,11 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-06T15:43:52+00:00",
+    "finished_at": "2026-12-06T16:30:45+00:00",
     "age_hours": 0.1,
-    "vault_free_gb": 377.5,
+    "vault_free_gb": 377.4,
     "vault_total_gb": 536.7,
-    "materialize": {
-     "processed": 294,
-     "uploaded": 294,
-     "vault_only": 0,
-     "failed": 6
-    },
+    "materialize": {},
     "voice_engine": "chatterbox"
    },
    {
@@ -374,7 +369,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-06T15:25:03+00:00",
-    "age_hours": 0.4,
+    "age_hours": 1.1,
     "vault_free_gb": 4011.5,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -1845,8 +1840,8 @@
    "severity": "low",
    "key": "voice-gap",
    "title": "녹음된 음성 도슨트가 적음",
-   "detail": "44점 / 65693점",
-   "count": 65649,
+   "detail": "45점 / 65693점",
+   "count": 65648,
    "action": null
   },
   {
@@ -1859,17 +1854,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1270405665,
+  "site_bytes": 1270407435,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 638404093,
+   "data": 638405863,
    "w": 506704057,
    "assets": 117001970,
    "app": 8295545
   },
   "r2": {
    "measured_at": "2026-12-06T04:31:57+00:00",
-   "age_hours": 11.3,
+   "age_hours": 12.0,
    "bucket": "letsart-masterpieces",
    "objects": 69044,
    "bytes": 11174424565,
@@ -1927,8 +1922,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261206T154702Z",
-  "observability_observed_at": "2026-12-06T15:47:02.177418+00:00"
+  "observability_run_id": "art-20261206T163348Z",
+  "observability_observed_at": "2026-12-06T16:33:48.580381+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
