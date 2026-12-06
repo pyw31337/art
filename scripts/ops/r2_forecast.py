@@ -85,7 +85,7 @@ def main():
         print("증가 기록이 없어 예측할 수 없습니다.")
         return
     left = max(0, limit - now)
-    print(f"내부 한도(9GB)까지 : {left / 1e9:.2f} GB → 약 {left / per_day:.0f}일 ({(datetime.now(timezone.utc) + timedelta(days=left / per_day)).strftime('%Y-%m-%d')})")
+    print(f"내부 한도({limit / 1e9:.0f}GB)까지 : {left / 1e9:.2f} GB → 약 {left / per_day:.0f}일 ({(datetime.now(timezone.utc) + timedelta(days=left / per_day)).strftime('%Y-%m-%d')})")
     print()
     print(f"{'한도':>8} {'소진 예상일':>12} {'남은 일수':>9} {'한도 도달 시 월 요금':>20}")
     for gb in (10, 15, 20, 30, 50, 100):
