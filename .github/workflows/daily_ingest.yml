@@ -284,10 +284,10 @@ jobs:
         # 액자(시네마틱·꽉 채우기)·썸네일이 그림을 자를 때 얼굴·주인공이 잘리지 않도록 작품별 초점을 실측한다
         id: focal
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 12
         run: |
           pip install --quiet opencv-python-headless==4.10.0.84 onnxruntime==1.20.1 numpy
-          python scripts/enrich/focal_points.py --budget 400 --workers 4   # 8분(설치 포함) 안에 끝나는 양 (500은 8분을 넘겼다)
+          python scripts/enrich/focal_points.py --budget 800 --workers 4   # 직전 실측 400건/156초; 장시간 실행도 100건 단위로 체크포인트 저장
 
       - name: Extract real palettes (incremental)
         id: palettes

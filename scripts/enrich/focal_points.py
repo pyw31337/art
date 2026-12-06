@@ -251,6 +251,14 @@ def clamp01(v):
 RAW = ROOT / "data" / "enrich" / "focal_raw.jsonl"  # (선택) 원시 검출값 — 판정 규칙을 바꿀 때 다시 받지 않고 재계산
 
 
+def save_json_atomic(path: Path, value: dict) -> None:
+    """중단 시 기존 원장이나 부분 기록을 훼손하지 않고 교체한다."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(value, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def analyze(data: bytes, hint: bool = False, use_person: bool = True):
     import cv2
     import numpy as np
@@ -411,15 +419,14 @@ def main() -> int:
                 else:
                     fails[wid] = fails.get(wid, 0) + 1
                     stat["fail"] += 1
-            if n % 500 == 0:
+            if n % 100 == 0:
                 print(f"  {n:,}/{len(todo):,} {stat} {time.time() - t0:.0f}s", flush=True)
-                OUT.write_text(json.dumps(done, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
+                save_json_atomic(OUT, done)
 
     if rawf:
         rawf.close()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(done, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
-    FAIL.write_text(json.dumps(fails, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
+    save_json_atomic(OUT, done)
+    save_json_atomic(FAIL, fails)
     print(f"초점 분석: 얼굴 {stat['face']} · 머리 추정 {stat['head']} · 돌출 {stat['sal']} · 중앙 {stat['center']} · 실패 {stat['fail']} · 누적 {len(done):,} ({time.time() - t0:.0f}s)")
     return 0
 
