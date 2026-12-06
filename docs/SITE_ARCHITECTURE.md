@@ -99,7 +99,7 @@ scripts/record_observability.py            실측값 기록 → data/observabili
 | `curated` | 렛츠아트 큐레이션 명작 (R2 보관) | 큐레이션 |
 | `unverified` | ECO 디지털 갤러리 수집분 7,865점 | 이용조건 확인 중 |
 
-`LETSART_EXCLUDE_UNVERIFIED=1 python3 scripts/build_site_data.py` 로 빌드하면 이용조건이 확인되지 않은 작품을 사이트에서 뺀다.
+`scripts/build_site_data.py` 는 이용조건 미확인 작품을 기본적으로 공개 산출물에서 제외한다. 원본 수집 데이터는 보존하며, 권리 검토를 마친 뒤에만 검토용 빌드에서 `LETSART_INCLUDE_UNVERIFIED=1` 로 임시 포함할 수 있다. 관리자 상태에는 제외된 건수가 계속 표시된다.
 
 ### 미술관 분류
 작가 이름으로 작품을 미술관에 끼워 넣던 기존 매핑(예: 고흐의 모든 작품이 MoMA·메트·오르세·내셔널갤러리에 동시에 소속)은 실제 소장처가 아니므로 폐기했다. 미술관 컬렉션은 **미술관이 직접 공개한 작품**과 **소장처가 확인된 큐레이션 작품**으로만 구성한다.

@@ -28,7 +28,7 @@
   data/enrich/focal_manual.json            초점 수동 보정 (실측보다 우선)
 
 환경변수:
-  LETSART_EXCLUDE_UNVERIFIED=1   이용조건 미확인 원천(ECO)을 사이트에서 제외
+  LETSART_INCLUDE_UNVERIFIED=1   이용조건 미확인 원천(ECO)을 공개 카탈로그에 임시 포함
 """
 from __future__ import annotations
 
@@ -452,7 +452,9 @@ JOSEON_PAINTERS = ("김홍도", "정선", "신윤복", "강세황", "김득신",
 
 def main():
     now = datetime.now(timezone.utc)
-    exclude_unverified = os.environ.get("LETSART_EXCLUDE_UNVERIFIED") == "1"
+    # Fail closed: 작품 이용조건이 검증되지 않은 ECO 자료는 공개 산출물에서 기본 제외한다.
+    # 원본 수집 데이터는 유지하며, 명시적인 1회 검토 작업에서만 INCLUDE_UNVERIFIED=1로 포함한다.
+    exclude_unverified = os.environ.get("LETSART_INCLUDE_UNVERIFIED") != "1"
 
     dg = load("digital_gallery_master_db.json", {}) or {}
     paint = load("art_paintings_master_db.json", {}) or {}

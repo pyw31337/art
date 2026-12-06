@@ -97,6 +97,7 @@ def brief(v):
 
 def main():
     stats = load(DATA / "v2/stats.json", {})
+    eco_source = load(DATA / "digital_gallery_master_db.json", {}) or {}
     facets = load(DATA / "v2/facets.json", {})
     obs = load(DATA / "observability/latest.json", {})
     focal = load(DATA / "enrich/focal.json", {}) or {}
@@ -209,9 +210,18 @@ def main():
     for r in src_rows:
         if r["auto"] and r["status"] == "success" and (r["cursor_age_hours"] or 0) > 72:
             add("medium", f"cursor-{r['id']}", f"{r['id'].upper()} 수집 커서가 3일 넘게 멈춤", f"마지막 갱신 {r['cursor_updated_at']}", None)
-    unver = rights.get("unverified") or 0
+    unverified_in_catalog = rights.get("unverified") or 0
+    unverified_source = len(eco_source.get("artworks") or [])
+    unverified_excluded = max(0, unverified_source - unverified_in_catalog)
+    unver = max(unverified_in_catalog, unverified_source)
     if unver:
-        add("high", "rights-unverified", "이용조건을 확인하지 못한 작품", f"작품의 {pct(unver, works)}% — 공개·재사용 전에 출처 확인이 필요합니다.", unver)
+        excluded = os.environ.get("LETSART_INCLUDE_UNVERIFIED") != "1"
+        severity = "medium" if excluded and unverified_excluded else "high"
+        detail = (f"{unverified_excluded:,}점은 권리 확인 전까지 공개 카탈로그에서 제외 중입니다. "
+                  f"원본 기록을 보존하고 출처·이용조건을 확인해야 합니다.")
+        if not excluded:
+            detail = f"작품의 {pct(unver, works)}% — 이용조건 확인 전 공개·재사용을 중단해야 합니다."
+        add(severity, "rights-unverified", "이용조건을 확인하지 못한 작품", detail, unver)
     if cov["focal"]["pct"] is not None and cov["focal"]["pct"] < 99:
         add("medium", "focal-missing", "작품별 초점(얼굴·주인공)이 비어 있는 이미지", "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.", total_items - len(focal))
     if cov["docent_ko"]["pct"] is not None and cov["docent_ko"]["pct"] < 20:
@@ -257,7 +267,8 @@ def main():
         "totals": {"works": works, "photos": photos, "items": total_items, "museums": stats.get("museums"), "major_museums": stats.get("major_museums"),
                    "museums_50plus": stats.get("museums_50plus"), "by_genre": stats.get("by_genre"), "topics": stats.get("topics"),
                    "artists": stats.get("artists"), "themes": stats.get("themes"), "highlights": stats.get("highlights"), "objects": stats.get("objects")},
-        "rights": {"by_rights": rights, "verified": verified, "unverified": unver, "verified_pct": cov["rights_verified"]["pct"]},
+        "rights": {"by_rights": rights, "verified": verified, "unverified": unver,
+                   "excluded_from_public": unverified_excluded, "verified_pct": cov["rights_verified"]["pct"]},
         "coverage": cov,
         "collect": {"started_at": lc.get("started_at"), "finished_at": lc.get("finished_at"), "node": lc.get("node"), "total_new": lc.get("total_new"),
                     "catalog_total": lc.get("catalog_total"), "sources": src_rows, "stages": stages, "nodes": nodes},
