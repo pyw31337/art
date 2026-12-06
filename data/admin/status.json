@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-06T00:10:56+00:00",
+ "generated_at": "2026-12-06T02:07:22+00:00",
  "build": {
-  "id": "c377566fd8a5",
-  "built_at": "2026-12-06T00:09:22+00:00",
+  "id": "ec046ba60a54",
+  "built_at": "2026-12-06T02:05:32+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -16,9 +16,9 @@
   "low": 2
  },
  "totals": {
-  "works": 71553,
-  "photos": 34454,
-  "items": 106007,
+  "works": 71646,
+  "photos": 34565,
+  "items": 106211,
   "museums": 173,
   "major_museums": 122,
   "museums_50plus": 122,
@@ -28,12 +28,12 @@
    "painting": 39698,
    "object": 9772,
    "sculpture": 1328,
-   "photo_art": 4545,
-   "photo": 33135,
+   "photo_art": 4638,
+   "photo": 33246,
    "contemporary": 1319
   },
   "topics": 119,
-  "artists": 4789,
+  "artists": 4790,
   "themes": 76,
   "highlights": 1027,
   "objects": 11100
@@ -42,77 +42,77 @@
   "by_rights": {
    "unverified": 7865,
    "curated": 34,
-   "cc0": 26763,
+   "cc0": 26856,
    "pd": 28229,
    "open": 3941,
    "kogl": 4721
   },
-  "verified": 55026,
+  "verified": 55119,
   "unverified": 7865,
   "verified_pct": 76.9
  },
  "coverage": {
   "r2_images": {
-   "n": 31977,
-   "of": 71553,
-   "pct": 44.7
+   "n": 32277,
+   "of": 71646,
+   "pct": 45.1
   },
   "docent_ko": {
    "n": 3849,
-   "of": 71553,
+   "of": 71646,
    "pct": 5.4
   },
   "voice": {
-   "n": 58,
-   "of": 71553,
+   "n": 61,
+   "of": 71646,
    "pct": 0.1
   },
   "focal": {
    "n": 41185,
-   "of": 106007,
-   "pct": 38.9
+   "of": 106211,
+   "pct": 38.8
   },
   "palette": {
    "n": 8188,
-   "of": 71553,
+   "of": 71646,
    "pct": 11.4
   },
   "rights_verified": {
-   "n": 55026,
-   "of": 71553,
+   "n": 55119,
+   "of": 71646,
    "pct": 76.9
   },
   "wikipedia": {
    "n": 1323,
-   "of": 71553,
+   "of": 71646,
    "pct": 1.8
   },
   "video": {
    "n": 15033,
-   "of": 71553,
+   "of": 71646,
    "pct": 21.0
   }
  },
  "collect": {
-  "started_at": "2026-12-05T22:54:03+00:00",
-  "finished_at": "2026-12-05T23:01:53+00:00",
+  "started_at": "2026-12-06T01:29:15+00:00",
+  "finished_at": "2026-12-06T01:36:56+00:00",
   "node": "home-imac",
-  "total_new": 86,
-  "catalog_total": 64396,
+  "total_new": 93,
+  "catalog_total": 64489,
   "sources": [
    {
     "id": "aic",
     "stored": 2609,
     "status": "success",
     "new": 0,
-    "seconds": 32.3,
+    "seconds": 31.9,
     "error": null,
     "label": "시카고",
     "cursor": {
      "after_id": 0
     },
-    "cursor_updated_at": "2026-12-05T22:54:35+00:00",
-    "cursor_age_hours": 1.3,
+    "cursor_updated_at": "2026-12-06T01:29:47+00:00",
+    "cursor_age_hours": 0.6,
     "auto": true
    },
    {
@@ -120,14 +120,14 @@
     "stored": 4878,
     "status": "success",
     "new": 0,
-    "seconds": 135.7,
+    "seconds": 128.3,
     "error": null,
     "label": "클리블랜드",
     "cursor": {
      "skip": 0
     },
-    "cursor_updated_at": "2026-12-05T22:56:51+00:00",
-    "cursor_age_hours": 1.2,
+    "cursor_updated_at": "2026-12-06T01:31:55+00:00",
+    "cursor_age_hours": 0.6,
     "auto": true
    },
    {
@@ -246,25 +246,25 @@
      "topic:river": "cursor:AoREQ3nJq7+jkQM5LzExOTAvSU5QX3Bvc3RjYXJkc18xMTkwNg== done:False"
     },
     "cursor_updated_at": "2026-12-05T09:01:51+00:00",
-    "cursor_age_hours": 15.2,
+    "cursor_age_hours": 17.1,
     "auto": false
    },
    {
     "id": "met",
-    "stored": 10905,
+    "stored": 10998,
     "status": "success",
-    "new": 86,
-    "seconds": 302.6,
+    "new": 93,
+    "seconds": 301.2,
     "error": null,
     "label": "메트로폴리탄 (회화·대표 소장품·사진·주제어)",
     "cursor": {
      "paintings": "3곳 · 합계 10,001",
      "highlights": "3곳 · 합계 2,080",
-     "photos": "2곳 · 합계 6,017",
+     "photos": "2곳 · 합계 6,510",
      "topics": "1곳 · 합계 47"
     },
-    "cursor_updated_at": "2026-12-05T23:01:53+00:00",
-    "cursor_age_hours": 1.2,
+    "cursor_updated_at": "2026-12-06T01:36:56+00:00",
+    "cursor_age_hours": 0.5,
     "auto": true
    },
    {
@@ -280,7 +280,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-05T02:50:53+00:00",
-    "cursor_age_hours": 21.3,
+    "cursor_age_hours": 23.3,
     "auto": false
    },
    {
@@ -307,7 +307,7 @@
      "topicu:umbrella": "1곳 · 합계 200"
     },
     "cursor_updated_at": "2026-12-05T09:01:22+00:00",
-    "cursor_age_hours": 15.2,
+    "cursor_age_hours": 17.1,
     "auto": false
    },
    {
@@ -323,14 +323,14 @@
      "idx": 29
     },
     "cursor_updated_at": "2026-12-05T02:59:32+00:00",
-    "cursor_age_hours": 21.2,
+    "cursor_age_hours": 23.1,
     "auto": false
    }
   ],
   "stages": {
    "collect": {
     "status": "success",
-    "ok": 86,
+    "ok": 93,
     "failed_sources": []
    },
    "analyze": {
@@ -344,7 +344,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-06T00:09:22+00:00"
+    "built_at": "2026-12-06T02:05:32+00:00"
    }
   },
   "nodes": [
@@ -361,11 +361,16 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-05T23:42:02+00:00",
-    "age_hours": 0.5,
-    "vault_free_gb": 387.1,
+    "finished_at": "2026-12-06T02:04:00+00:00",
+    "age_hours": 0.1,
+    "vault_free_gb": 386.2,
     "vault_total_gb": 536.7,
-    "materialize": {},
+    "materialize": {
+     "processed": 300,
+     "uploaded": 300,
+     "vault_only": 0,
+     "failed": 0
+    },
     "voice_engine": "chatterbox"
    },
    {
@@ -379,7 +384,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-06T00:07:56+00:00",
-    "age_hours": 0.1,
+    "age_hours": 2.0,
     "vault_free_gb": 4011.5,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -397,7 +402,7 @@
    "id": "met",
    "name": "메트로폴리탄 미술관 (The Met)",
    "city": "미국 뉴욕 (New York, USA)",
-   "count": 10906,
+   "count": 10999,
    "auto": true,
    "building_photo": true
   },
@@ -1792,7 +1797,7 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 64822,
+   "count": 65026,
    "action": null
   },
   {
@@ -1800,7 +1805,7 @@
    "key": "docent-gap",
    "title": "한국어 해설이 없는 작품",
    "detail": "해설 보유율 5.4% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다.",
-   "count": 67704,
+   "count": 67797,
    "action": null
   },
   {
@@ -1818,7 +1823,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1329MB",
+   "detail": "1331MB",
    "count": null,
    "action": null
   },
@@ -1826,8 +1831,8 @@
    "severity": "low",
    "key": "voice-gap",
    "title": "녹음된 음성 도슨트가 적음",
-   "detail": "58점 / 71553점",
-   "count": 71495,
+   "detail": "61점 / 71646점",
+   "count": 71585,
    "action": null
   },
   {
@@ -1840,17 +1845,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1329051027,
+  "site_bytes": 1330753090,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 661616939,
-   "w": 541779758,
+   "data": 662422185,
+   "w": 542661643,
    "assets": 117001970,
-   "app": 8652360
+   "app": 8667292
   },
   "r2": {
    "measured_at": "2026-12-05T04:00:30+00:00",
-   "age_hours": 20.2,
+   "age_hours": 22.1,
    "bucket": "letsart-masterpieces",
    "objects": 49616,
    "bytes": 8175311352,
@@ -1908,8 +1913,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261206T001055Z",
-  "observability_observed_at": "2026-12-06T00:10:55.986147+00:00"
+  "observability_run_id": "art-20261206T020721Z",
+  "observability_observed_at": "2026-12-06T02:07:21.565159+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
