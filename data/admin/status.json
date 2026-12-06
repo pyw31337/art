@@ -2,30 +2,30 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-06T10:17:04+00:00",
+ "generated_at": "2026-12-06T11:07:05+00:00",
  "build": {
-  "id": "038119650661",
-  "built_at": "2026-12-06T10:15:06+00:00",
+  "id": "babd30dede32",
+  "built_at": "2026-12-06T11:05:07+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
  "overall": {
   "level": "attention",
-  "high": 2,
-  "medium": 4,
+  "high": 1,
+  "medium": 5,
   "low": 2
  },
  "totals": {
-  "works": 73558,
+  "works": 65693,
   "photos": 34952,
-  "items": 108510,
+  "items": 100645,
   "museums": 176,
   "major_museums": 136,
   "museums_50plus": 136,
   "by_genre": {
-   "modern": 12578,
-   "print": 3773,
-   "painting": 39983,
+   "modern": 9408,
+   "painting": 36080,
+   "print": 2981,
    "object": 11180,
    "sculpture": 1335,
    "photo_art": 4709,
@@ -33,14 +33,13 @@
    "contemporary": 1319
   },
   "topics": 119,
-  "artists": 4839,
+  "artists": 4688,
   "themes": 76,
-  "highlights": 1035,
+  "highlights": 626,
   "objects": 12515
  },
  "rights": {
   "by_rights": {
-   "unverified": 7865,
    "curated": 34,
    "cc0": 27068,
    "pd": 28377,
@@ -49,48 +48,49 @@
   },
   "verified": 55479,
   "unverified": 7865,
-  "verified_pct": 75.4
+  "excluded_from_public": 7865,
+  "verified_pct": 84.5
  },
  "coverage": {
   "r2_images": {
-   "n": 36181,
-   "of": 73558,
-   "pct": 49.2
+   "n": 28623,
+   "of": 65693,
+   "pct": 43.6
   },
   "docent_ko": {
-   "n": 4833,
-   "of": 73558,
-   "pct": 6.6
+   "n": 4424,
+   "of": 65693,
+   "pct": 6.7
   },
   "voice": {
-   "n": 60,
-   "of": 73558,
+   "n": 41,
+   "of": 65693,
    "pct": 0.1
   },
   "focal": {
    "n": 41585,
-   "of": 108510,
-   "pct": 38.3
+   "of": 100645,
+   "pct": 41.3
   },
   "palette": {
-   "n": 8471,
-   "of": 73558,
-   "pct": 11.5
+   "n": 839,
+   "of": 65693,
+   "pct": 1.3
   },
   "rights_verified": {
    "n": 55479,
-   "of": 73558,
-   "pct": 75.4
+   "of": 65693,
+   "pct": 84.5
   },
   "wikipedia": {
-   "n": 1332,
-   "of": 73558,
-   "pct": 1.8
+   "n": 946,
+   "of": 65693,
+   "pct": 1.4
   },
   "video": {
-   "n": 14869,
-   "of": 73558,
-   "pct": 20.2
+   "n": 9101,
+   "of": 65693,
+   "pct": 13.9
   }
  },
  "collect": {
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-06T09:31:10+00:00",
-    "cursor_age_hours": 0.8,
+    "cursor_age_hours": 1.6,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-06T09:33:04+00:00",
-    "cursor_age_hours": 0.7,
+    "cursor_age_hours": 1.6,
     "auto": true
    },
    {
@@ -138,19 +138,6 @@
     "seconds": null,
     "error": null,
     "label": "렛츠아트 큐레이션",
-    "cursor": null,
-    "cursor_updated_at": null,
-    "cursor_age_hours": null,
-    "auto": false
-   },
-   {
-    "id": "eco",
-    "stored": 7865,
-    "status": "manual",
-    "new": null,
-    "seconds": null,
-    "error": null,
-    "label": "ECO 디지털 갤러리",
     "cursor": null,
     "cursor_updated_at": null,
     "cursor_age_hours": null,
@@ -249,7 +236,7 @@
      "topic:forest": "cursor:AoREQ3jr6LKHmQM/IC8xNDA2L011c2V1X1Byb3ZpZGVkQ0hPX211c2V1bV9kaWdpdGFsXzU2MDYyX190ZWNobmljYWxfbnVtYmVyXw== done:Fal"
     },
     "cursor_updated_at": "2026-12-06T02:12:19+00:00",
-    "cursor_age_hours": 8.1,
+    "cursor_age_hours": 8.9,
     "auto": false
    },
    {
@@ -267,7 +254,7 @@
      "topics": "1곳 · 합계 60"
     },
     "cursor_updated_at": "2026-12-06T09:38:09+00:00",
-    "cursor_age_hours": 0.6,
+    "cursor_age_hours": 1.5,
     "auto": true
    },
    {
@@ -283,7 +270,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-06T02:12:10+00:00",
-    "cursor_age_hours": 8.1,
+    "cursor_age_hours": 8.9,
     "auto": false
    },
    {
@@ -310,7 +297,7 @@
      "topicu:umbrella": "1곳 · 합계 200"
     },
     "cursor_updated_at": "2026-12-06T02:12:15+00:00",
-    "cursor_age_hours": 8.1,
+    "cursor_age_hours": 8.9,
     "auto": false
    },
    {
@@ -326,7 +313,7 @@
      "idx": 63
     },
     "cursor_updated_at": "2026-12-06T02:21:21+00:00",
-    "cursor_age_hours": 7.9,
+    "cursor_age_hours": 8.8,
     "auto": false
    }
   ],
@@ -343,11 +330,11 @@
    },
    "quality": {
     "status": "success",
-    "with_korean_docent": 4833
+    "with_korean_docent": 4424
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-06T10:15:06+00:00"
+    "built_at": "2026-12-06T11:05:07+00:00"
    }
   },
   "nodes": [
@@ -365,7 +352,7 @@
      "standardize"
     ],
     "finished_at": "2026-12-06T10:13:39+00:00",
-    "age_hours": 0.1,
+    "age_hours": 0.9,
     "vault_free_gb": 379.3,
     "vault_total_gb": 536.7,
     "materialize": {
@@ -386,9 +373,9 @@
      "materialize",
      "naturalize"
     ],
-    "finished_at": "2026-12-06T08:51:07+00:00",
-    "age_hours": 1.4,
-    "vault_free_gb": 4012.3,
+    "finished_at": "2026-12-06T11:03:41+00:00",
+    "age_hours": 0.1,
+    "vault_free_gb": 4007.7,
     "vault_total_gb": 5000.6,
     "materialize": {
      "processed": 300,
@@ -1823,10 +1810,10 @@
    }
   },
   {
-   "severity": "high",
+   "severity": "medium",
    "key": "rights-unverified",
    "title": "이용조건을 확인하지 못한 작품",
-   "detail": "작품의 10.7% — 공개·재사용 전에 출처 확인이 필요합니다.",
+   "detail": "7,865점은 권리 확인 전까지 공개 카탈로그에서 제외 중입니다. 원본 기록을 보존하고 출처·이용조건을 확인해야 합니다.",
    "count": 7865,
    "action": null
   },
@@ -1835,15 +1822,15 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 66925,
+   "count": 59060,
    "action": null
   },
   {
    "severity": "medium",
    "key": "docent-gap",
    "title": "한국어 해설이 없는 작품",
-   "detail": "해설 보유율 6.6% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다.",
-   "count": 68725,
+   "detail": "해설 보유율 6.7% — 음성 도슨트·포커스 스크립트는 해설이 있어야 동작합니다.",
+   "count": 61269,
    "action": null
   },
   {
@@ -1861,7 +1848,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1354MB",
+   "detail": "1269MB",
    "count": null,
    "action": null
   },
@@ -1869,8 +1856,8 @@
    "severity": "low",
    "key": "voice-gap",
    "title": "녹음된 음성 도슨트가 적음",
-   "detail": "60점 / 73558점",
-   "count": 73498,
+   "detail": "41점 / 65693점",
+   "count": 65652,
    "action": null
   },
   {
@@ -1883,17 +1870,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1354493454,
+  "site_bytes": 1268745831,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 674512454,
-   "w": 554110566,
+   "data": 637526183,
+   "w": 505937582,
    "assets": 117001970,
-   "app": 8868464
+   "app": 8280096
   },
   "r2": {
    "measured_at": "2026-12-06T04:31:57+00:00",
-   "age_hours": 5.8,
+   "age_hours": 6.6,
    "bucket": "letsart-masterpieces",
    "objects": 69044,
    "bytes": 11174424565,
@@ -1951,8 +1938,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261206T101703Z",
-  "observability_observed_at": "2026-12-06T10:17:03.431098+00:00"
+  "observability_run_id": "art-20261206T110703Z",
+  "observability_observed_at": "2026-12-06T11:07:03.891414+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
