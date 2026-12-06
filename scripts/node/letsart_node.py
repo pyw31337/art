@@ -480,6 +480,18 @@ def write_heartbeat(node: str, roles: set, ephemeral: bool, vault_path, st: dict
            "vault": str(vault_path) if vault_path else None, "vault_disk": disk,
            "local_free_gb": round(local.free / 1e9, 1), "r2": bool(r2.available), "voice_engine": voice, "local_ai": local_ai(),
            "materialize": st}
+    try:  # 허브(렛츠허브) 관제용: R2 여유·푸시 지연·누적 건수 (비밀값 없음)
+        cfg = budget_cfg()
+        room, why = r2_allowance(cfg)
+        usage = catalog.load_json(USAGE, {}) or {}
+        ledger_n = lambda name: sum(1 for _ in catalog.read_jsonl(catalog.node_dir(node) / name))  # noqa: E731
+        desc_n = sum(1 for _ in catalog.read_jsonl(ROOT / "data/enrich/desc_ko_ai" / f"{node}.jsonl"))
+        rec["ops"] = {"r2_limit_bytes": int(cfg.get("storage_limit_bytes") or 0),
+                      "r2_measured_bytes": int(usage.get("bytes") or 0), "r2_measured_at": usage.get("measured_at"),
+                      "r2_room_bytes": room, "r2_note": why[:160], "git_ahead": git_ahead(),
+                      "ledger": {"media": ledger_n("media.jsonl"), "audio": ledger_n("audio.jsonl"), "desc_ko_ai": desc_n}}
+    except Exception as e:  # noqa: BLE001  (관제 정보 때문에 실행이 실패하면 안 된다)
+        rec["ops"] = {"error": str(e)[:120]}
     catalog.save_json(catalog.state_dir(node) / "heartbeat.json", rec)
 
 
