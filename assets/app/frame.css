@@ -239,6 +239,11 @@ details.more[open] summary::before { content: "−"; }
 .lt-m { color: var(--mute); font-size: max(13px, calc(17px * var(--u))); }
 .lt-d { color: rgba(243,241,236,.82); line-height: 1.6; font-size: max(13px, calc(17px * var(--u))); margin-top: calc(16px * var(--u)); max-width: calc(520px * var(--u)); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .lt-d:empty { display: none; }
+.lt-d.open { display: block; -webkit-line-clamp: unset; max-height: 38vh; overflow-y: auto; scrollbar-width: thin; }
+.lt-more { align-self: flex-start; margin-top: calc(8px * var(--u)); padding: 4px 0; background: none; border: 0; color: var(--accent, #7fd6c8); font: inherit; font-size: max(12px, calc(15px * var(--u))); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.lt-more[hidden] { display: none; }
+.lt-more:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.script-open .lt-more, .caption-quiet .lt-more { display: none; }
 .right { min-width: 0; }
 .subs { margin-bottom: calc(30px * var(--u)); min-height: calc(120px * var(--u)); }
 .no-script .subs, .no-script .doc-only, .no-script .pbar .labels, .no-script .pbar .track { display: none; }

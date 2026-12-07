@@ -11,7 +11,7 @@
 
   // ============================================================ 설정값
   const DEFAULTS = { mode: "fit", dur: "docent", interval: 180, lower: "auto", docent: true, voice: "voice", rate: 1, order: "shuffle", orderBase: "list", docFirst: true,
-    clock: false, caption: "classic", mat: "off", bigText: false, night: false, autostart: false, orient: "", auto: true, flip: 0, rotate: 90, musicSrc: "pick" };
+    clock: false, caption: "classic", mat: "off", bigText: false, night: false, autostart: false, descOpen: false, orient: "", auto: true, flip: 0, rotate: 90, musicSrc: "pick" };
   const saved = store.get("frame", {});
   if (!(saved.v >= 3)) { // 예전 설정(v2) 옮기기
     if (saved.shuffle) saved.order = "shuffle";
@@ -705,6 +705,21 @@
   slides.forEach((el) => el.querySelector(".art").addEventListener("load", () => setTimeout(() => layoutMat(el), 650)));
 
   // ============================================================ 로어서드 · 다음 작품
+  // 작품 설명: 접힘(말줄임) ↔ 펼침 토글. 한 번 펼치면 다음 작품에서도 펼친 채로 (설정에 저장)
+  let lowerCap = "";
+  function paintDesc() {
+    const el = $("#lDesc"), btn = $("#lMore"), open = !!S.descOpen;
+    el.textContent = !open && lowerCap.length > 160 ? lowerCap.slice(0, 158) + "…" : lowerCap;
+    el.classList.toggle("open", open);
+    btn.hidden = true;
+    requestAnimationFrame(() => { // 접힌 상태에서 잘렸거나(말줄임), 이미 펼쳐져 있으면 버튼을 보인다
+      const cut = lowerCap.length > 160 || el.scrollHeight > el.clientHeight + 1;
+      btn.hidden = !lowerCap || !(cut || open);
+      btn.textContent = open ? "접기" : "더 보기";
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  }
+  $("#lMore").addEventListener("click", () => { S.descOpen = !S.descOpen; save(); paintDesc(); });
   function renderLower(item, d) {
     const say = `작품: ${item.t}${item.a ? ", " + item.a : ""}`;
     if ($("#srLive").textContent !== say) $("#srLive").textContent = say;
@@ -717,7 +732,7 @@
     const meta = [item.a, (d && d.year) || item.y, d && d.medium && String(d.medium).replace(/\s*\(.*\)$/, ""), d && d.dims, museum].filter(Boolean).map(String);
     $("#lMeta").textContent = [...new Set(meta)].join(" · ");
     const cap = d ? d.caption || (d.body && d.body[0] && String(d.body[0].p).split(/\n/)[0]) || "" : "";
-    $("#lDesc").textContent = cap.length > 160 ? cap.slice(0, 158) + "…" : cap;
+    lowerCap = cap; paintDesc();
     { const cc = LA.ccCredit(d); $("#credit").textContent = cc ? cc.text : d && d.kind === "photo" ? d.credit || "" : ""; }
     syncFav();
     showLower(true);
