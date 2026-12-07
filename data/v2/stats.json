@@ -1,25 +1,25 @@
 {
-  "built_at": "2026-12-07T17:42:59+00:00",
+  "built_at": "2026-12-07T19:06:50+00:00",
   "works": 66143,
-  "photos": 36057,
+  "photos": 36106,
   "photos_by_source": {
-    "commons": 28036,
-    "nasa": 3099,
+    "commons": 28055,
+    "nasa": 3129,
     "unsplash": 4606,
     "nps": 316
   },
   "photos_by_tier": {
     "0": 9220,
-    "1": 3321,
-    "2": 22184,
+    "1": 3351,
+    "2": 22203,
     "3": 1332
   },
   "with_korean_docent": 4426,
   "with_wikipedia": 948,
-  "with_voice_audio": 59,
+  "with_voice_audio": 57,
   "with_videos": 9267,
-  "images_on_r2": 36536,
-  "images_on_r2_original": 32592,
+  "images_on_r2": 36836,
+  "images_on_r2_original": 32892,
   "museums": 176,
   "artists": 4721,
   "themes": 76,
@@ -30,7 +30,7 @@
     "object": 11180,
     "sculpture": 1345,
     "photo_art": 4736,
-    "photo": 34738,
+    "photo": 34787,
     "contemporary": 1319
   },
   "museums_50plus": 136,
@@ -61,27 +61,25 @@
   "excluded_unverified": true,
   "last_collect": {
     "node": "home-imac",
-    "started_at": "2026-12-07T15:36:51+00:00",
+    "started_at": "2026-12-07T18:23:35+00:00",
     "sources": {
       "aic": {
         "status": "success",
         "new": 0,
-        "seconds": 30.4
+        "seconds": 28.7
       },
       "cma": {
-        "status": "failed",
+        "status": "success",
         "new": 0,
-        "error": "GET 실패: https://openaccess-api.clevelandart.org/api/artworks/?skip=500&limit=100&type=Painting&cc0=1&has_image=1 (The read operation timed out)"
+        "seconds": 427.8
       },
       "met": {
-        "status": "blocked",
+        "status": "success",
         "new": 0,
-        "seconds": 311.3,
-        "errors": 2,
-        "error": "요청 실패 2회 (403 차단 2회)"
+        "seconds": 5.3
       }
     },
-    "finished_at": "2026-12-07T15:46:31+00:00",
+    "finished_at": "2026-12-07T18:31:17+00:00",
     "total_new": 0,
     "catalog_total": 66851
   }
