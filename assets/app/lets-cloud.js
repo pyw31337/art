@@ -108,12 +108,11 @@
   }
 
   /** 새 기기에서 서버 목록을 처음 받아 왔을 때: 화면을 한 번 다시 그린다 */
+  let reloaded = false;   // 이 문서에서는 한 번만 (다시 받을 것이 없으면 다음 문서에서는 일어나지 않는다)
   function reloadOnce() {
-    try {
-      if (sessionStorage.getItem('lets.cloud.reloaded') === '1') return;
-      sessionStorage.setItem('lets.cloud.reloaded', '1');
-      location.reload();
-    } catch (e) { /* 무시 */ }
+    if (reloaded) return;
+    reloaded = true;
+    try { location.reload(); } catch (e) { /* 무시 */ }
   }
 
   async function syncAll(opts) {
