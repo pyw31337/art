@@ -19,7 +19,7 @@
 (function (global) {
   "use strict";
   const KEY = "la2:fx";
-  const MODES = [["mix", "섞어서"], ["particles", "입자"], ["ripple", "물결"], ["lens", "렌즈"], ["smudge", "번짐"], ["mosaic", "모자이크"], ["glitch", "글리치"], ["light", "손전등"]];
+  const MODES = [["mix", "믹스"], ["particles", "입자"], ["ripple", "물결"], ["lens", "렌즈"], ["smudge", "번짐"], ["mosaic", "모자이크"], ["glitch", "글리치"], ["light", "손전등"]];
   const NAMES = {}; MODES.forEach(([k, n]) => (NAMES[k] = n));
   const EFFECTS = MODES.map((m) => m[0]).filter((k) => k !== "mix");
   const SKIP = "a,button,input,select,textarea,label,summary,[role=slider],[data-nofx],.drawer,.sheet,.fx-ctl";
@@ -38,6 +38,8 @@
   const emit = () => { subs.forEach((f) => { try { f(prefs); } catch (e) { /* 구독자 오류가 다른 구독자를 막지 않게 */ } }); syncUI(); };
   function setEnabled(v) { prefs.on = !!v; persist(); emit(); }
   function setMode(m) { if (NAMES[m]) { prefs.mode = m; persist(); emit(); } }
+  /** 효과 고르기 막대용: '없음'은 끄기, 나머지는 켜면서 그 종류로 */
+  function pick(m) { if (m === "off") { setEnabled(false); return; } if (NAMES[m]) { prefs.mode = m; prefs.on = true; persist(); emit(); } }
 
   // ------------------------------------------------------------ 스타일 (이 파일만 넣어도 동작하게)
   const css = document.createElement("style");
@@ -55,6 +57,12 @@
 .fx-ctl select{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:12.5px;padding:4px 24px 4px 10px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 13px) 55%,calc(100% - 9px) 55%;background-size:4px 4px;background-repeat:no-repeat}
 .fx-ctl select option{color:#111}
 .fx-ctl[data-off] select{display:none}
+.fxbar{position:absolute;z-index:7;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(12,14,16,.82);box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}
+.fxbar[hidden]{display:none}.fxbar::-webkit-scrollbar{display:none}
+.fxbar button{flex:none;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.78);font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.fxbar button:hover{background:rgba(255,255,255,.12);color:#fff}
+.fxbar button[aria-pressed=true]{background:#fff;color:#111}
+.fxbar button:focus-visible{outline:2px solid var(--teal,#7fc1be);outline-offset:1px}
 .fx-drag,.fx-drag *{-webkit-user-select:none;user-select:none}
 .fx-tag{position:absolute;z-index:6;left:50%;top:18%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(10,12,14,.7);color:#fff;font-size:14px;font-weight:700;letter-spacing:-.01em;pointer-events:none;opacity:0;transition:opacity .35s}
 .fx-tag.on{opacity:1}
@@ -197,7 +205,7 @@
       if (this.q.length) this.flush();
       const ctx = this.ctx, k = this.k, f = FX[this.cur];
       ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, this.W, this.H);
-      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "low"; ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "medium"; ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
       if (f.step) f.step(this, dt, now);
       f.draw(this, ctx, dt, now);
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
@@ -241,7 +249,7 @@
   // 입자: 그림이 조각조각 흩어지고, 누르고 있으면 빨려 들고, 놓으면 폭발, 곧 제자리로 돌아온다
   FX.particles = {
     init(e) {
-      const b = e.box, c = clamp(Math.round(Math.sqrt(b.w * b.h / 3300) * LV[e.lvl].q), 12, 34), cols = Math.ceil(b.w / c), rows = Math.ceil(b.h / c), n = cols * rows;
+      const b = e.box, c = clamp(Math.round(Math.sqrt(b.w * b.h / 7500) * LV[e.lvl].q), 9, 22), cols = Math.ceil(b.w / c), rows = Math.ceil(b.h / c), n = cols * rows;
       Object.assign(e.S, { c, cols, rows, n, ox: new Float32Array(n), oy: new Float32Array(n), vx: new Float32Array(n), vy: new Float32Array(n), rot: new Float32Array(n), rv: new Float32Array(n), act: new Int32Array(n), na: 0 });
     },
     down() {}, move() {},
@@ -272,12 +280,13 @@
     draw(e, ctx) {
       const S = e.S, b = e.box, c = S.c, k = e.k, na = S.na; if (!na) return;
       // 빠져나간 자리: 어두운 빈칸 (한 번의 path 채우기)
-      ctx.fillStyle = "rgba(9,10,13,.78)"; ctx.beginPath();
-      for (let n = 0; n < na; n++) { const t = S.act[n]; ctx.rect(b.x + (t % S.cols) * c - 0.3, b.y + ((t / S.cols) | 0) * c - 0.3, c + 0.6, c + 0.6); }
+      // 네모 대신 둥글고 옅게 — 각진 구멍이 아니라 그림이 살짝 비워진 듯 부드럽게 보이도록
+      ctx.fillStyle = "rgba(9,10,13,.46)"; ctx.beginPath();
+      for (let n = 0; n < na; n++) { const t = S.act[n], gx = b.x + ((t % S.cols) + 0.5) * c, gy = b.y + (((t / S.cols) | 0) + 0.5) * c; ctx.moveTo(gx + c * 0.72, gy); ctx.arc(gx, gy, c * 0.72, 0, 6.2832); }
       ctx.fill();
       for (let n = 0; n < na; n++) {
         const t = S.act[n], i = t % S.cols, j = (t / S.cols) | 0, ox = S.ox[t], oy = S.oy[t], r = S.rot[t];
-        const m = Math.abs(ox) + Math.abs(oy), sz = c * (1 - 0.4 * Math.min(1, m / 110)), px = b.x + (i + 0.5) * c + ox, py = b.y + (j + 0.5) * c + oy;
+        const m = Math.abs(ox) + Math.abs(oy), sz = c * (1 - 0.5 * Math.min(1, m / 110)), px = b.x + (i + 0.5) * c + ox, py = b.y + (j + 0.5) * c + oy;
         ctx.globalAlpha = 1 - 0.25 * Math.min(1, m / 300);
         const sx = i * c * e.kx, sy = j * c * e.ky, sw = c * e.kx, sh = c * e.ky;
         if (r > 0.05 || r < -0.05) { const cs = Math.cos(r) * k, sn = Math.sin(r) * k; ctx.setTransform(cs, sn, -sn, cs, k * px, k * py); ctx.drawImage(e.img, sx, sy, sw, sh, -sz / 2, -sz / 2, sz, sz); ctx.setTransform(k, 0, 0, k, 0, 0); }
@@ -306,7 +315,7 @@
     up() {},
     step(e, dt) { const S = e.S; S.rings.forEach((r) => (r.age += dt)); S.rings = S.rings.filter((r) => r.age < 2.8); },
     draw(e, ctx) {
-      const S = e.S, b = e.box, c = Math.round(10 * LV[e.lvl].q), cols = Math.ceil(b.w / c), rows = Math.ceil(b.h / c), band = 62;
+      const S = e.S, b = e.box, c = Math.round(6 * LV[e.lvl].q), cols = Math.ceil(b.w / c), rows = Math.ceil(b.h / c), band = 62;
       if (!S.dx || S.dx.length !== cols * rows) { S.dx = new Float32Array(cols * rows); S.dy = new Float32Array(cols * rows); S.on = new Uint8Array(cols * rows); }
       else { S.dx.fill(0); S.dy.fill(0); S.on.fill(0); }
       const dx = S.dx, dy = S.dy, on = S.on;
@@ -349,7 +358,7 @@
     },
     draw(e, ctx) {
       const S = e.S, b = e.box, L = S.L; if (!L) return;
-      const R = (118 + 70 * S.pulse + 22 * S.breath) * (0.55 + 0.45 * L), c = 6 * LV[e.lvl].q;
+      const R = (118 + 70 * S.pulse + 22 * S.breath) * (0.55 + 0.45 * L), c = 4 * LV[e.lvl].q;
       const x0 = Math.max(b.x, S.sx - R), x1 = Math.min(b.x + b.w, S.sx + R), y0 = Math.max(b.y, S.sy - R), y1 = Math.min(b.y + b.h, S.sy + R);
       const i0 = Math.floor((x0 - b.x) / c), i1 = Math.ceil((x1 - b.x) / c), j0 = Math.floor((y0 - b.y) / c), j1 = Math.ceil((y1 - b.y) / c), R2 = R * R;
       for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) {
@@ -371,7 +380,7 @@
   // 번짐: 손가락으로 마른 물감을 끌듯 그림이 밀리고, 천천히 다시 굳어 제자리로 돌아온다
   FX.smudge = {
     init(e) {
-      const b = e.box, c = clamp(Math.round(Math.sqrt(b.w * b.h / 6500) * LV[e.lvl].q), 10, 22), cols = Math.ceil(b.w / c), rows = Math.ceil(b.h / c);
+      const b = e.box, c = clamp(Math.round(Math.sqrt(b.w * b.h / 15000) * LV[e.lvl].q), 7, 14), cols = Math.ceil(b.w / c), rows = Math.ceil(b.h / c);
       Object.assign(e.S, { c, cols, rows, dx: new Float32Array(cols * rows), dy: new Float32Array(cols * rows), live: 0 });
     },
     down() {}, up() {},
@@ -425,15 +434,15 @@
     draw(e, ctx) {
       const S = e.S, b = e.box; if (!S.R) return;
       const Rfull = (150 + 130 * S.pulse) * S.R, g = S.tmp.getContext("2d");
-      [[Rfull, 11], [Rfull * 0.58, 26]].forEach(([R, blk]) => {
+      [[Rfull, 6], [Rfull * 0.58, 14]].forEach(([R, blk]) => {
         const x0 = Math.max(b.x, S.sx - R), y0 = Math.max(b.y, S.sy - R), x1 = Math.min(b.x + b.w, S.sx + R), y1 = Math.min(b.y + b.h, S.sy + R);
         if (x1 <= x0 || y1 <= y0) return;
-        // 블록 격자에 맞춰 영역을 잡고, 작게 줄였다가 보간 없이 키운다 → 굵은 픽셀
+        // 블록 격자에 맞춰 영역을 잡고, 작게 줄였다가 부드럽게 보간하며 키운다 → 거친 네모 대신 부드러운 모자이크
         const gx0 = Math.floor(x0 / blk) * blk, gy0 = Math.floor(y0 / blk) * blk, gw = Math.ceil((x1 - gx0) / blk) * blk, gh = Math.ceil((y1 - gy0) / blk) * blk;
         const tw = Math.min(96, Math.max(1, gw / blk)), th = Math.min(96, Math.max(1, gh / blk));
         g.clearRect(0, 0, 96, 96); g.imageSmoothingQuality = "low";
         g.drawImage(e.img, (gx0 - b.x) * e.kx, (gy0 - b.y) * e.ky, gw * e.kx, gh * e.ky, 0, 0, tw, th);
-        ctx.save(); ctx.beginPath(); ctx.arc(S.sx, S.sy, R, 0, 6.2832); ctx.clip(); ctx.imageSmoothingEnabled = false;
+        ctx.save(); ctx.beginPath(); ctx.arc(S.sx, S.sy, R, 0, 6.2832); ctx.clip(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "medium";
         ctx.drawImage(S.tmp, 0, 0, tw, th, gx0, gy0, tw * blk, th * blk); ctx.restore();
       });
       ctx.lineWidth = 1.3; ctx.strokeStyle = `rgba(255,255,255,${0.5 * S.R})`; ctx.beginPath(); ctx.arc(S.sx, S.sy, Rfull, 0, 6.2832); ctx.stroke();
@@ -544,7 +553,7 @@
   function syncUI() {
     document.querySelectorAll("[data-fx-toggle]").forEach((i) => { i.checked = prefs.on; });
     document.querySelectorAll("[data-fx-chip]").forEach((b) => b.setAttribute("aria-pressed", String(prefs.on)));
-    document.querySelectorAll("[data-fx-mode]").forEach((g) => g.querySelectorAll("[data-v]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === prefs.mode))));
+    document.querySelectorAll("[data-fx-mode]").forEach((g) => g.querySelectorAll("[data-v]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === (prefs.on ? prefs.mode : "off")))));
     document.querySelectorAll("select[data-fx-select]").forEach((s) => { s.value = prefs.mode; });
     document.querySelectorAll(".fx-ctl").forEach((c) => (prefs.on ? c.removeAttribute("data-off") : c.setAttribute("data-off", "")));
   }
@@ -554,8 +563,8 @@
     else if (t.matches && t.matches("select[data-fx-select]")) setMode(t.value);
   });
   document.addEventListener("click", (e) => {
-    const m = e.target.closest && e.target.closest("[data-fx-mode] [data-v]"); if (m) { setMode(m.dataset.v); return; }
-    const c = e.target.closest && e.target.closest("[data-fx-chip]"); if (c) setEnabled(!prefs.on);
+    const m = e.target.closest && e.target.closest("[data-fx-mode] [data-v]"); if (m) { pick(m.dataset.v); return; }
+    const c = e.target.closest && e.target.closest("[data-fx-chip]"); if (c && !c.hasAttribute("data-fx-bar")) setEnabled(!prefs.on);
   });
 
   /** 히어로 모서리에 붙는 작은 조절 막대 (스위치 + 종류) */
@@ -574,8 +583,8 @@
   }
   /** 액자 설정 패널에 넣는 줄 */
   function settingsHTML() {
-    return `<div class="f"><span>터치 효과 (마우스·터치에 작품이 반응해요)</span><label class="toggle"><input type="checkbox" data-fx-toggle> 켜기</label><div class="ptabs sm" data-fx-mode role="group" aria-label="효과 종류">${MODES.map(([k, n]) => `<button type="button" data-v="${k}">${n}</button>`).join("")}</div><small>‘섞어서’는 만질 때마다 입자·물결·렌즈 같은 효과가 번갈아 나와요. 끄면 작품이 그대로 보여요.</small></div>`;
+    return `<div class="f"><span>터치 효과 (마우스·터치에 작품이 반응해요)</span><label class="toggle"><input type="checkbox" data-fx-toggle> 켜기</label><div class="ptabs sm" data-fx-mode role="group" aria-label="효과 종류">${[["off", "없음"]].concat(MODES).map(([k, n]) => `<button type="button" data-v="${k}">${n}</button>`).join("")}</div><small>‘섞어서’는 만질 때마다 입자·물결·렌즈 같은 효과가 번갈아 나와요. 끄면 작품이 그대로 보여요.</small></div>`;
   }
 
-  global.LAFX = { attach, mountControl, settingsHTML, setEnabled, setMode, enabled: () => prefs.on, mode: () => prefs.mode, modes: MODES, syncUI, toggle: () => setEnabled(!prefs.on) };
+  global.LAFX = { attach, mountControl, settingsHTML, setEnabled, setMode, enabled: () => prefs.on, mode: () => prefs.mode, modes: [["off", "없음"]].concat(MODES), pick, syncUI, toggle: () => setEnabled(!prefs.on) };
 })(window);

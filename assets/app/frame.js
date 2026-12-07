@@ -384,7 +384,7 @@
     <div class="f"><span>매트 (그림 둘레 여백) · 작품 전체에서</span>${segH("mat", [["off", "없음"], ["auto", "작품 색에 맞춤"], ["ivory", "아이보리"], ["white", "화이트"], ["charcoal", "차콜"]])}</div>
     <div class="f tg">${togH("bigText", "TV 큰 글씨")}${togH("clock", "시계 표시")}${togH("night", "밤에는 자동으로 어둡게 (22시~7시)")}${togH("autostart", "다음부터 설정 없이 바로 재생")}</div>
     <div class="f"><span>오프라인 저장</span><button class="btn btn-line btn-sm" type="button" data-offline>지금 재생목록을 이 기기에 저장 (최대 ${LA.OFFLINE_MAX}점)</button><small data-offline-note>인터넷이 끊기거나 미술관 서버가 멈춰도 저장한 작품은 계속 보여줘요.</small></div>
-    ${inPlayer ? `<p class="keys">리모컨·키보드: ← → 문장 이동(도슨트 중) · ↑ ↓ 작품 넘기기 · Space 재생/정지 · R 문장 반복 · A 구간 반복 · D 도슨트 · S 스크립트 · M 보기 방식 · O 방향 · V 상하 뒤집기 · I 해설 · F 전체화면</p>` : ""}
+    ${inPlayer ? `<p class="keys">리모컨·키보드: ← → 문장 이동(도슨트 중) · ↑ ↓ 작품 넘기기 · Space 재생/정지 · R 문장 반복 · A 구간 반복 · D 도슨트 · S 스크립트 · M 보기 방식 · O 방향 · V 상하 뒤집기 · E 효과 · L 재생목록 · I 해설 · F 전체화면</p>` : ""}
   </div>`;
   document.querySelectorAll("[data-settings]").forEach((el) => { el.innerHTML = settingsHTML(!!el.closest("#player")); });
   document.addEventListener("click", (e) => {
@@ -875,7 +875,11 @@
     $("#btnScript").setAttribute("aria-pressed", String(scriptOn));
     if (scriptOn) { const li = $("#scriptBody li.cur"); if (li) li.scrollIntoView({ block: "center" }); }
     setTimeout(() => { layoutSlide(slides[slot], currentWork); layoutMat(slides[slot]); renderBar(); }, 50);
+    setTimeout(relayoutStage, 460); // 무대 폭이 줄었다 늘어나는 전환(.35초)이 끝난 뒤 한 번 더
   }
+  // 무대 크기가 바뀌면(포커스 스크립트 열고 닫기 등) 그림 배치를 새 크기로 다시 맞춘다 — 전환 도중의 어중간한 크기에 머물지 않게
+  function relayoutStage() { if (!currentWork) return; layoutSlide(slides[slot], currentWork); layoutMat(slides[slot]); renderBar(); }
+  if (window.ResizeObserver) { let rq = 0; new ResizeObserver(() => { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; relayoutStage(); }); }).observe($("#stage")); }
   $("#btnScript").addEventListener("click", () => toggleScript());
   document.querySelector("[data-close-script]").addEventListener("click", () => toggleScript(false));
 
@@ -1186,6 +1190,7 @@
   function openSheet(id) {
     if (!document.querySelector(".sheet:not([hidden])")) sheetOpener = document.activeElement;
     document.querySelectorAll(".sheet").forEach((s) => (s.hidden = s.id !== id));
+    $("#btnPlaylist").setAttribute("aria-pressed", String(id === "listPanel"));
     wake();
     const sh = document.getElementById(id);
     requestAnimationFrame(() => { const f = focusables(sh); (f[1] || f[0] || sh).focus(); });
@@ -1193,6 +1198,7 @@
   function closeSheets() {
     const wasOpen = !!document.querySelector(".sheet:not([hidden])");
     document.querySelectorAll(".sheet").forEach((s) => (s.hidden = true));
+    $("#btnPlaylist").setAttribute("aria-pressed", "false");
     if (wasOpen && sheetOpener && document.contains(sheetOpener)) { try { sheetOpener.focus(); } catch (e) { /* 무시 */ } }
     sheetOpener = null;
   }
@@ -1242,7 +1248,8 @@
   $("#plHere").addEventListener("click", () => { $("#plBody").scrollTop = Math.max(0, (pos - 3) * PL_ROW); plRender(true); });
   $("#plShuffle").addEventListener("click", () => { setShuffle(S.order !== "shuffle"); openPlaylistRefresh(); });
   function openPlaylistRefresh() { const ORD = { list: "추천순", shuffle: "셔플", chrono: "연대순", artist: "작가별" }; $("#plSub").textContent = `${listTitle()} · ${fmt(order.length)}점 · ${ORD[S.order] || ""}`; $("#plBody").scrollTop = Math.max(0, (pos - 3) * PL_ROW); plRender(true); }
-  $("#btnPlaylist").addEventListener("click", openPlaylist);
+  const togglePlaylist = () => { if (!$("#listPanel").hidden) closeSheets(); else openPlaylist(); };
+  $("#btnPlaylist").addEventListener("click", togglePlaylist);
   $("#btnShuffle").addEventListener("click", () => setShuffle(S.order !== "shuffle"));
   function renderInfo() {
     const item = cur(), d = detail || {};
@@ -1296,16 +1303,29 @@
     else if (k === "o" || k === "O") { S.auto = false; S.orient = S.orient === "portrait" ? "landscape" : "portrait"; applySettings(); layout(); resv(); }
     else if (k === "v" || k === "V") { S.flip = S.flip ? 0 : 1; applySettings(); layout(); resv(); toast(S.flip ? "화면을 180° 뒤집었어요" : "뒤집기를 껐어요"); }
     else if (k === "i" || k === "I") { renderInfo(); openSheet("infoPanel"); }
-    else if (k === "l" || k === "L") openPlaylist();
+    else if (k === "l" || k === "L") togglePlaylist();
     else if (k === "z" || k === "Z") setShuffle(S.order !== "shuffle");
     else if (k === "f" || k === "F") toggleFs();
-    else if ((k === "e" || k === "E") && window.LAFX) { LAFX.toggle(); toast(LAFX.enabled() ? "터치 효과 켬" : "터치 효과 끔"); }
-    else if (k === "Escape") { if (document.querySelector(".sheet:not([hidden])")) closeSheets(); else if (scriptOn) toggleScript(false); else if (loopIdx) clearLoop(); else exitPlayer(); }
+    else if ((k === "e" || k === "E") && window.LAFX) toggleFxBar();
+    else if (k === "Escape") { if (!$("#fxBar").hidden) toggleFxBar(false); else if (document.querySelector(".sheet:not([hidden])")) closeSheets(); else if (scriptOn) toggleScript(false); else if (loopIdx) clearLoop(); else exitPlayer(); }
     else return;
     e.preventDefault();
   });
   // 터치 효과: 지금 걸린 그림을 마우스·터치로 건드리면 입자·물결·렌즈 등으로 반응 (기본 켬 · 설정/상단 '효과' 칩/E 키로 끔)
   if (window.LAFX) { LAFX.attach(R, { getImg: () => document.querySelector(".slide.on .art"), alive: (img) => !!img.closest(".slide.on") }); LAFX.syncUI(); }
+  // 효과 고르기 막대: 상단 '효과' 칩을 누르면 하단에 없음·믹스·입자… 목록이 열리고, 다시 누르면 닫힌다
+  function toggleFxBar(on) {
+    const bar = $("#fxBar"); if (!window.LAFX) return;
+    const open = on == null ? bar.hidden : on;
+    bar.hidden = !open;
+    $("#btnFx").setAttribute("aria-pressed", String(open));
+    if (open) { wake(); LAFX.syncUI(); }
+  }
+  if (window.LAFX) {
+    $("#fxBar").innerHTML = LAFX.modes.map(([k, n]) => `<button type="button" data-v="${k}" aria-pressed="false">${n}</button>`).join("");
+    $("#btnFx").addEventListener("click", () => toggleFxBar());
+    LAFX.syncUI();
+  } else $("#btnFx").hidden = true;
   let sw = null;
   $("#stage").addEventListener("pointerdown", (e) => { sw = { x: e.clientX, y: e.clientY, t: performance.now() }; });
   $("#stage").addEventListener("pointerup", (e) => {
