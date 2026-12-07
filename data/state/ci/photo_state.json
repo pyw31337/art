@@ -168,7 +168,7 @@
         "done": true
       },
       "earth from space": {
-        "page": 33,
+        "page": 34,
         "done": false
       },
       "star cluster": {
@@ -194,7 +194,7 @@
     },
     "p-sea": {
       "sea coast": {
-        "offset": 1650,
+        "offset": 1700,
         "done": false
       },
       "beach sunset": {
@@ -212,7 +212,7 @@
         "done": true
       },
       "meadow landscape": {
-        "offset": 1650,
+        "offset": 1700,
         "done": false
       },
       "autumn forest": {
@@ -222,7 +222,7 @@
     },
     "p-waterfall": {
       "waterfall": {
-        "offset": 1650,
+        "offset": 1700,
         "done": false
       },
       "river canyon": {
@@ -246,7 +246,7 @@
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 1600,
+        "offset": 1650,
         "done": false
       },
       "sunrise landscape": {
@@ -330,7 +330,7 @@
     }
   },
   "nps": {
-    "fetched": "2026-12-06",
+    "fetched": "2026-12-07",
     "left": 0,
     "seen": [
       "nps_0042923eb57c186c",
@@ -1356,6 +1356,7 @@
       "nps_5624d9ffca1ea2e9",
       "nps_563c5c79b642cba5",
       "nps_56434f96e9aac6d1",
+      "nps_56625ae33ccf041c",
       "nps_567c325dbdf9d4f4",
       "nps_567c9723fe865234",
       "nps_56865ee27cbd5f72",
@@ -3306,7 +3307,7 @@
         "done": true
       },
       "quality:snowy street": {
-        "offset": 350,
+        "offset": 400,
         "done": false
       }
     },
@@ -3766,8 +3767,8 @@
         "done": true
       },
       "quality:window view": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:windowsill plants": {
         "offset": 0,
@@ -3860,8 +3861,8 @@
         "done": true
       },
       "quality:street life": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       }
     },
     "d-nightcity": {
@@ -3904,7 +3905,7 @@
         "done": true
       },
       "quality:architecture detail": {
-        "offset": 250,
+        "offset": 300,
         "done": false
       },
       "featured:ornate door": {
@@ -3920,7 +3921,7 @@
         "done": true
       },
       "quality:cathedral interior": {
-        "offset": 250,
+        "offset": 300,
         "done": false
       }
     },
@@ -4000,8 +4001,8 @@
         "done": true
       },
       "quality:sailboat": {
-        "offset": 500,
-        "done": false
+        "offset": 0,
+        "done": true
       }
     },
     "m-quiet": {
@@ -4166,23 +4167,23 @@
         "done": true
       },
       "quality:sculpture park": {
-        "offset": 300,
+        "offset": 350,
         "done": false
       },
       "featured:public art sculpture": {
-        "offset": 250,
+        "offset": 300,
         "done": false
       },
       "quality:public art sculpture": {
-        "offset": 250,
+        "offset": 300,
         "done": false
       },
       "featured:art museum interior": {
-        "offset": 250,
+        "offset": 300,
         "done": false
       },
       "quality:art museum interior": {
-        "offset": 200,
+        "offset": 250,
         "done": false
       }
     },
@@ -4252,7 +4253,7 @@
         "done": true
       },
       "quality:alone": {
-        "offset": 500,
+        "offset": 550,
         "done": false
       }
     },
