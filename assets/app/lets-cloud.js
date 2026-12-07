@@ -15,6 +15,13 @@
 
   let syncing = false;
   let timer = null;
+  // 이 기기에 아직 아무 개인 데이터가 없이 시작했는가 (새 기기) — 서버에서 처음 받아 오면 화면을 새로 그린다
+  const START_EMPTY = (function () {
+    try {
+      const p = LA.prefs.get();
+      return (p.playlists || []).length + (p.favorites || []).length === 0;
+    } catch (e) { return false; }
+  })();
 
   /* ---------------------------------------------------------------- 좋아요 */
   const rawToggleFav = LA.prefs.toggleFav.bind(LA.prefs);
@@ -127,7 +134,7 @@
       const after = (LA.prefs.get().playlists || []).length + (LA.prefs.get().favorites || []).length;
       added = after - before;
     } finally { syncing = false; }
-    if (added > 0 && !(opts && opts.noReload)) reloadOnce();
+    if (added > 0 && START_EMPTY) reloadOnce();
   }
 
   function schedule() {
