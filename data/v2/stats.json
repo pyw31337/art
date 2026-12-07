@@ -1,25 +1,25 @@
 {
-  "built_at": "2026-12-07T04:40:44+00:00",
+  "built_at": "2026-12-07T05:22:32+00:00",
   "works": 66143,
-  "photos": 35613,
+  "photos": 35719,
   "photos_by_source": {
-    "commons": 27742,
-    "nasa": 2949,
+    "commons": 27818,
+    "nasa": 2979,
     "unsplash": 4606,
     "nps": 316
   },
   "photos_by_tier": {
     "0": 9220,
-    "1": 3171,
-    "2": 21917,
-    "3": 1305
+    "1": 3201,
+    "2": 21986,
+    "3": 1312
   },
   "with_korean_docent": 4426,
   "with_wikipedia": 948,
-  "with_voice_audio": 50,
+  "with_voice_audio": 53,
   "with_videos": 9267,
-  "images_on_r2": 33260,
-  "images_on_r2_original": 29316,
+  "images_on_r2": 33557,
+  "images_on_r2_original": 29613,
   "museums": 176,
   "artists": 4721,
   "themes": 76,
@@ -30,7 +30,7 @@
     "object": 11180,
     "sculpture": 1345,
     "photo_art": 4736,
-    "photo": 34294,
+    "photo": 34400,
     "contemporary": 1319
   },
   "museums_50plus": 136,
@@ -60,49 +60,27 @@
   "palettes": 1173,
   "excluded_unverified": true,
   "last_collect": {
-    "node": "ci",
-    "started_at": "2026-12-07T02:22:11+00:00",
+    "node": "home-imac",
+    "started_at": "2026-12-07T04:38:57+00:00",
     "sources": {
       "aic": {
         "status": "success",
         "new": 0,
-        "seconds": 14.1
+        "seconds": 28.6
       },
       "cma": {
         "status": "success",
         "new": 0,
-        "seconds": 25.7
-      },
-      "nga": {
-        "status": "success",
-        "new": 0,
-        "seconds": 0.0
-      },
-      "si": {
-        "status": "success",
-        "new": 150,
-        "seconds": 3.4
-      },
-      "eu": {
-        "status": "success",
-        "new": 150,
-        "seconds": 3.0
+        "seconds": 183.6
       },
       "met": {
-        "status": "blocked",
-        "new": 0,
-        "seconds": 116.3,
-        "errors": 4,
-        "error": "요청 실패 4회 (403 차단 4회)"
-      },
-      "wd": {
         "status": "success",
-        "new": 150,
-        "seconds": 35.1
+        "new": 0,
+        "seconds": 380.7
       }
     },
-    "finished_at": "2026-12-07T02:25:28+00:00",
-    "total_new": 450,
+    "finished_at": "2026-12-07T04:48:50+00:00",
+    "total_new": 0,
     "catalog_total": 66851
   }
 }
