@@ -1,0 +1,61 @@
+/* 렛츠뮤직·렛츠아트 전용 — 통합 SDK(lets-auth.css) 위에 얹는 화면별 규칙
+   공통 .lauth-* 모양은 https://pyw31337.github.io/lets/sdk/lets-auth.css 가 담당한다. */
+
+/* ---------- 하단 미니 플레이어 좋아요 ---------- */
+.mp-re { display: flex; align-items: center; flex: none; }
+.mp-re .lauth-re-b { width: 30px; height: 30px; }
+.mp-re .lauth-re-b .lauth-i { width: 15px; height: 15px; }
+@media (max-width: 720px) { .mp-re { display: none; } }
+.lauth-re.big .lauth-re-b { width: 42px; height: 42px; border-color: var(--rule-2, #D3CEC3); }
+.lauth-re.big .lauth-re-b .lauth-i { width: 20px; height: 20px; }
+
+/* ---------- 내 플레이리스트 ---------- */
+.mypl-sec { margin: 6px 0 clamp(28px, 3.4vw, 46px); padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.mpl-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.mpl-head h2 { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 26px); font-weight: 400; margin: 0; }
+.mpl-n { font-size: 12px; color: var(--accent); vertical-align: middle; margin-left: 4px; }
+.mpl-b1, .mpl-b2 { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+.mpl-b1 { background: var(--ink); color: var(--paper-3); }
+.mpl-b2 { border: 1px solid var(--rule-2); color: var(--ink-2); }
+.mpl-b2:hover { border-color: var(--ink); color: var(--ink); }
+.mpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.mpl-card { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 15px 12px; cursor: pointer; background: var(--paper-3); transition: border-color .16s, transform .16s; }
+.mpl-card:hover { border-color: var(--rule-2); transform: translateY(-1px); }
+.mpl-cname { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mpl-cmeta { font-size: 11.5px; color: var(--muted); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mpl-cact { display: flex; gap: 4px; margin-top: 10px; }
+.mpl-mini { height: 26px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--rule-2); font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.mpl-mini:hover { color: var(--ink); border-color: var(--ink); }
+.mpl-mini.danger { color: #9A4B2E; border-color: rgba(154, 75, 46, .3); }
+.mpl-mut { font-size: 12.5px; color: var(--faint); line-height: 1.6; }
+.mpl-guest { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 4px 0 2px; }
+.mpl-guest p { margin: 0; font-size: 13px; color: var(--muted); max-width: 60ch; }
+.mpl-inline { margin: 4px 0 14px; }
+.mpl-inline form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.mpl-inline .lauth-in { max-width: 300px; height: 38px; }
+.mpl-detail:not(:empty) { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 14px; }
+.mpl-dhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.mpl-dhead b { font-size: 15px; }
+.mpl-dhead span { font-size: 11.5px; color: var(--muted); }
+.mpl-row { display: grid; grid-template-columns: 26px 40px minmax(0, 1fr) auto auto; align-items: center; gap: 11px; padding: 7px 0; border-top: 1px solid var(--rule); }
+.mpl-row .n { font-size: 10.5px; color: var(--faint); }
+.mpl-row .th { width: 40px; height: 40px; border-radius: 3px; overflow: hidden; }
+.mpl-row .meta { min-width: 0; display: flex; flex-direction: column; }
+.mpl-row .meta a { font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mpl-row .meta a:hover { color: var(--accent); }
+.mpl-row .meta span { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mpl-prow { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 11px 2px; border-bottom: 1px solid var(--rule); font-size: 13.5px; font-weight: 600; }
+.mpl-prow:hover { color: var(--accent); }
+.mpl-newform { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.mpl-newform .lauth-in { flex: 1; min-width: 160px; }
+@media (max-width: 560px) {
+  .mpl-row { grid-template-columns: 20px 36px minmax(0, 1fr) auto; }
+  .mpl-row .th { width: 36px; height: 36px; }
+  .mpl-row [data-rm] { grid-column: 3 / -1; justify-self: end; }
+}
+
+@media (max-width: 720px) {
+  .lauth-btn.is-user .lauth-bn { display: none; }
+  .lauth-btn.is-user { padding: 0 4px; }
+}
+.lauth-modal.on ~ .lauth-toast, html.lauth-lock .lauth-toast { bottom: min(62vh, 520px); }
