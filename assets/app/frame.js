@@ -10,26 +10,29 @@
   document.querySelectorAll("button, a, label").forEach((el) => { if (el.innerHTML.includes("__")) el.innerHTML = el.innerHTML.replace(/__([a-z]+)__/g, (_, n) => icon(n)); });
 
   // ============================================================ 설정값
-  const DEFAULTS = { mode: "fit", dur: "docent", interval: 180, lower: "auto", docent: true, voice: "voice", rate: 1, order: "list", docFirst: true,
+  const DEFAULTS = { mode: "fit", dur: "docent", interval: 180, lower: "auto", docent: true, voice: "voice", rate: 1, order: "shuffle", orderBase: "list", docFirst: true,
     clock: false, caption: "classic", mat: "off", bigText: false, night: false, autostart: false, orient: "", rotate: 90, musicSrc: "pick" };
   const saved = store.get("frame", {});
-  if (saved.v !== 3) { // 예전 설정(v2) 옮기기
+  if (!(saved.v >= 3)) { // 예전 설정(v2) 옮기기
     if (saved.shuffle) saved.order = "shuffle";
     if (saved.interval && !saved.dur) saved.dur = saved.docent ? "docent" : saved.interval;
     if (saved.mode === "fill") saved.mode = "cinematic";
   }
+  // v4: 재생 순서의 기본이 '셔플'로 바뀜 — 예전에 기본값(추천순)으로 저장돼 있던 사람도 셔플로 (직접 고른 연대순·작가별은 그대로)
+  if (!(saved.v >= 4) && (!saved.order || saved.order === "list")) saved.order = "shuffle";
   const S = Object.assign({}, DEFAULTS, saved);
   if (qs("mode")) S.mode = qs("mode") === "fill" ? "fill" : qs("mode") === "cinematic" ? "cinematic" : "fit";
   if (qs("docent") === "1") { S.docent = true; if (S.voice === "off") S.voice = "voice"; }
   if (qs("interval")) S.dur = Number(qs("interval")) || S.dur;
   if (qs("shuffle") === "1") S.order = "shuffle";
+  else if (qs("shuffle") === "0" && S.order === "shuffle") S.order = S.orderBase && S.orderBase !== "shuffle" ? S.orderBase : "list";
   if (qs("orient")) S.orient = qs("orient") === "portrait" ? "portrait" : "landscape";
   if (!S.orient) S.orient = innerHeight > innerWidth ? "portrait" : "landscape";
   const GO = qs("go") === "1" || qs("autostart") === "1", START = qs("start");
   const recMusic = qs("music"); // 무드가 고른 곡 (첫 곡으로)
   if (recMusic && recMusic !== "off") S.musicSrc = "pick";
   if (recMusic === "off") S.musicSrc = "off";
-  const save = () => store.set("frame", Object.assign({}, S, { v: 3 }));
+  const save = () => store.set("frame", Object.assign({}, S, { v: 4 }));
 
   let listRef = qs("list") || store.get("lastList", "special:highlights");
   let list = null, order = [], pos = 0, playing = false, slot = 0, currentWork = null, detail = null, showToken = 0;
@@ -74,6 +77,19 @@
     return list;
   }
   const cur = () => list.items[order[pos]];
+  /** 재생 순서를 다시 짠다 — 지금 걸린 작품은 그대로 두고 그 뒤 순서만 바뀐다 */
+  function reorder() {
+    if (!list) return;
+    buildOrder(cur() && cur().i);
+    if (started) { renderNext(); preloadAround(); if (!$("#listPanel").hidden) plRender(true); }
+  }
+  /** 셔플 켬/끔. 끄면 마지막으로 고른 순서(기본 추천순)로 돌아간다 */
+  function setShuffle(on) {
+    if (on) S.order = "shuffle";
+    else if (S.order === "shuffle") S.order = S.orderBase && S.orderBase !== "shuffle" ? S.orderBase : "list";
+    reorder();
+    if (started) { applySettings(); toast(on ? "셔플 켬 · 순서를 새로 섞었어요" : "셔플 끔 · " + ({ list: "추천순", chrono: "연대순", artist: "작가별" }[S.order] || "추천순") + "으로 재생해요"); }
+  }
   const listTitle = () => (list && (list.title || (list.meta && list.meta.name))) || "재생목록";
 
   // ============================================================ 1) 설정 화면
@@ -270,7 +286,7 @@
   async function syncSetup() {
     if (!list) return;
     const n = list.count || list.items.length;
-    const ORD = { list: "추천순", shuffle: "랜덤", chrono: "연대순", artist: "작가별" };
+    const ORD = { list: "추천순", shuffle: "셔플", chrono: "연대순", artist: "작가별" };
     $("#selList").textContent = `${listTitle()} · ${fmt(n)}점`;
     $("#sumList").textContent = `${listTitle()} · ${fmt(n)}점 · ${ORD[S.order] || ""}`;
     const tracks = await musicTracks();
@@ -288,6 +304,7 @@
     setPressed("#optRotate", S.rotate); setPressed("#optOrder", S.order); setPressed("#musicSrc", S.musicSrc);
     setPressed("#optDur", S.dur); setPressed("#optVoice", S.docent ? S.voice : "off");
     $("#optDocFirst").checked = !!S.docFirst;
+    $("#optShuffle").checked = S.order === "shuffle";
     document.querySelectorAll("#orientCards .ocard").forEach((b) => b.setAttribute("aria-checked", b.dataset.v === S.orient));
     document.querySelectorAll("#modeCards .ocard").forEach((b) => b.setAttribute("aria-checked", b.dataset.v === (S.mode === "fill" ? "cinematic" : S.mode)));
     const m = LA.prefs.get().music, vol = Math.round((m.volume == null ? 0.35 : m.volume) * 100);
@@ -310,7 +327,8 @@
     save();
   }
   function bindSeg(sel, fn) { $(sel).addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { fn(b.dataset.v); syncSetup(); } }); }
-  bindSeg("#optOrder", (v) => { S.order = v; if (list) buildOrder(cur() && cur().i); });
+  bindSeg("#optOrder", (v) => { S.order = v; if (v !== "shuffle") S.orderBase = v; if (list) buildOrder(cur() && cur().i); });
+  $("#optShuffle").addEventListener("change", (e) => { setShuffle(e.target.checked); syncSetup(); });
   bindSeg("#musicSrc", (v) => { S.musicSrc = v; renderTracks(); });
   bindSeg("#optRotate", (v) => { S.rotate = Number(v); });
   bindSeg("#optDur", (v) => { S.dur = v === "docent" ? "docent" : Number(v); });
@@ -350,6 +368,7 @@
     ${inPlayer ? `<div class="f"><span>보기 방식</span>${segH("mode", [["fit", "작품 전체"], ["cinematic", "시네마틱 줌인"], ["fill", "꽉 채우기"]])}</div>
     <div class="f"><span>화면 방향</span>${segH("orient", [["landscape", "가로"], ["portrait", "세로 피봇"]])}</div>
     <div class="f"><span>화면 회전 (화면 방향과 기기 방향이 다를 때)</span>${segH("rotate", [["90", "시계 방향 90°"], ["-90", "반시계 방향 90°"], ["0", "돌리지 않음"]])}</div>
+    <div class="f"><span>재생 순서</span>${segH("order", [["shuffle", "셔플"], ["list", "추천순"], ["chrono", "연대순"], ["artist", "작가별"]])}<small>셔플을 끄면 고른 순서대로 재생해요.</small></div>
     <div class="f"><span>작품당 시간</span>${segH("dur", [["docent", "도슨트 끝날 때까지"], ["30", "30초"], ["60", "1분"], ["180", "3분"], ["300", "5분"], ["600", "10분"], ["1800", "30분"], ["3600", "1시간"]])}<small>도슨트가 없는 작품은 3분 뒤에 넘어가요.</small></div>
     <div class="f"><span>음성 도슨트</span>${segH("voice", [["voice", "음성 + 자막"], ["text", "자막만"]])}<small id="voiceNote"></small></div>
     <div class="f"><span>도슨트 속도</span>${segH("rate", [["0.8", "0.8×"], ["0.9", "0.9×"], ["1", "1.0×"], ["1.1", "1.1×"], ["1.2", "1.2×"]])}</div>` : ""}
@@ -370,6 +389,7 @@
       else if (k === "rotate") S.rotate = Number(v);
       else if (k === "dur") S.dur = v === "docent" ? "docent" : Number(v);
       else if (k === "voice") { S.voice = v; docent.textOnly = v === "text"; if (started && S.docent) startDocent(); }
+      else if (k === "order") { S.order = v; if (v !== "shuffle") S.orderBase = v; reorder(); }
       else S[k] = v;
       applySettings();
       if (k === "mode" && currentWork) { setKenBurns(slides[slot], currentWork); setMatColor(slides[slot], detail && detail.palette); }
@@ -510,6 +530,7 @@
     workT0 = performance.now();
     schedule(intervalMs()); // 해설이 있으면 prepareDocent 가 다시 정한다
     renderNext();
+    if (!$("#listPanel").hidden) plRender(true);
     LA.work(item.i).then((d) => {
       if (token !== showToken) return;
       detail = d; renderLower(item, d); setMatColor(el, d && d.palette);
@@ -1087,7 +1108,9 @@
     $("#btnDocent").setAttribute("aria-pressed", String(!!S.docent));
     $("#clock").hidden = !S.clock;
     docent.rate = S.rate;
-    ["mode", "orient", "rotate", "dur", "rate", "lower", "caption", "mat"].forEach((k) => setPressedAll(k, S[k]));
+    ["mode", "orient", "rotate", "dur", "rate", "lower", "caption", "mat", "order"].forEach((k) => setPressedAll(k, S[k]));
+    $("#btnShuffle").setAttribute("aria-pressed", String(S.order === "shuffle"));
+    $("#plShuffle").setAttribute("aria-pressed", String(S.order === "shuffle"));
     setPressedAll("voice", S.voice);
     $("#segMode [data-v='cinematic']").setAttribute("aria-pressed", String(S.mode !== "fit"));
     document.querySelectorAll("[data-settings] input[data-key]").forEach((i) => (i.checked = !!S[i.dataset.key]));
@@ -1156,6 +1179,45 @@
     else if (!sh.contains(document.activeElement)) { e.preventDefault(); f[0].focus(); }
   });
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeSheets));
+  // ---------- 재생목록: 지금 순서대로 모든 작품을 보고, 눌러서 바로 그 작품으로
+  const PL_ROW = 72;
+  let plKey = "";
+  function plRender(force) {
+    const body = $("#plBody"), box = $("#plIn"), n = order.length;
+    box.style.height = n * PL_ROW + "px";
+    const a = Math.max(0, Math.floor(body.scrollTop / PL_ROW) - 5), b = Math.min(n, Math.ceil((body.scrollTop + (body.clientHeight || 640)) / PL_ROW) + 5);
+    const key = `${a}-${b}-${pos}-${order.length}-${order[0]}`;
+    if (!force && key === plKey) return;
+    plKey = key;
+    let h = "";
+    for (let i = a; i < b; i++) {
+      const it = list.items[order[i]]; if (!it) continue;
+      const now = i === pos;
+      h += `<button type="button" class="pl-row${now ? " cur" : ""}" style="top:${i * PL_ROW}px" data-i="${i}"${now ? ' aria-current="true"' : ""}>
+        <span class="n">${i + 1}</span><span class="th">${LA.img(it.th || it.im, "", "", "", { w: 92, h: 56, f: it.f, fb: it.fb })}</span>
+        <span class="tx"><b>${esc(it.t)}</b><small>${esc([it.a, it.y].filter(Boolean).join(" · "))}</small></span>${it.s ? '<span class="dc">도슨트</span>' : ""}${now ? '<span class="now">재생 중</span>' : ""}</button>`;
+    }
+    box.innerHTML = h;
+  }
+  function openPlaylist() {
+    if (!list) return;
+    const ORD = { list: "추천순", shuffle: "셔플", chrono: "연대순", artist: "작가별" };
+    $("#plSub").textContent = `${listTitle()} · ${fmt(order.length)}점 · ${ORD[S.order] || ""}${S.docFirst && S.docent && list.items.some((x) => x.s) ? " · 도슨트 있는 작품 먼저" : ""}`;
+    openSheet("listPanel");
+    plKey = ""; $("#plBody").scrollTop = Math.max(0, (pos - 3) * PL_ROW); plRender(true);
+  }
+  let plRaf = 0;
+  $("#plBody").addEventListener("scroll", () => { if (!plRaf) plRaf = requestAnimationFrame(() => { plRaf = 0; plRender(); }); }, { passive: true });
+  $("#plBody").addEventListener("click", (e) => {
+    const r = e.target.closest(".pl-row"); if (!r) return;
+    const i = Number(r.dataset.i); closeSheets();
+    if (i !== pos) show(i - pos);
+  });
+  $("#plHere").addEventListener("click", () => { $("#plBody").scrollTop = Math.max(0, (pos - 3) * PL_ROW); plRender(true); });
+  $("#plShuffle").addEventListener("click", () => { setShuffle(S.order !== "shuffle"); openPlaylistRefresh(); });
+  function openPlaylistRefresh() { const ORD = { list: "추천순", shuffle: "셔플", chrono: "연대순", artist: "작가별" }; $("#plSub").textContent = `${listTitle()} · ${fmt(order.length)}점 · ${ORD[S.order] || ""}`; $("#plBody").scrollTop = Math.max(0, (pos - 3) * PL_ROW); plRender(true); }
+  $("#btnPlaylist").addEventListener("click", openPlaylist);
+  $("#btnShuffle").addEventListener("click", () => setShuffle(S.order !== "shuffle"));
   function renderInfo() {
     const item = cur(), d = detail || {};
     const sections = (d.body || []).map((b) => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join("");
@@ -1207,6 +1269,8 @@
     else if (k === "m" || k === "M") cycleMode();
     else if (k === "o" || k === "O") { S.orient = S.orient === "portrait" ? "landscape" : "portrait"; applySettings(); layout(); resv(); }
     else if (k === "i" || k === "I") { renderInfo(); openSheet("infoPanel"); }
+    else if (k === "l" || k === "L") openPlaylist();
+    else if (k === "z" || k === "Z") setShuffle(S.order !== "shuffle");
     else if (k === "f" || k === "F") toggleFs();
     else if ((k === "e" || k === "E") && window.LAFX) { LAFX.toggle(); toast(LAFX.enabled() ? "터치 효과 켬" : "터치 효과 끔"); }
     else if (k === "Escape") { if (document.querySelector(".sheet:not([hidden])")) closeSheets(); else if (scriptOn) toggleScript(false); else if (loopIdx) clearLoop(); else exitPlayer(); }
@@ -1214,7 +1278,7 @@
     e.preventDefault();
   });
   // 터치 효과: 지금 걸린 그림을 마우스·터치로 건드리면 입자·물결·렌즈 등으로 반응 (기본 켬 · 설정/상단 '효과' 칩/E 키로 끔)
-  if (window.LAFX) { LAFX.attach(R, { getImg: () => document.querySelector(".slide.on .art") }); LAFX.syncUI(); }
+  if (window.LAFX) { LAFX.attach(R, { getImg: () => document.querySelector(".slide.on .art"), alive: (img) => !!img.closest(".slide.on") }); LAFX.syncUI(); }
   let sw = null;
   $("#stage").addEventListener("pointerdown", (e) => { sw = { x: e.clientX, y: e.clientY, t: performance.now() }; });
   $("#stage").addEventListener("pointerup", (e) => {
