@@ -192,8 +192,8 @@
     },
     "p-waterfall": {
       "waterfall": {
-        "offset": 2400,
-        "done": false
+        "offset": 0,
+        "done": true
       },
       "river canyon": {
         "offset": 0,
@@ -216,7 +216,7 @@
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 2400,
+        "offset": 2450,
         "done": false
       },
       "sunrise landscape": {
@@ -302,7 +302,7 @@
         "done": true
       },
       "earth from space": {
-        "page": 48,
+        "page": 49,
         "done": false
       },
       "star cluster": {
