@@ -454,3 +454,10 @@ details.more[open] summary::before { content: "−"; }
 .pl-row .tx small { font-size: 12px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pl-row .dc, .pl-row .now { flex: none; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--faint); color: var(--mute); }
 .pl-row .now { background: var(--teal); border-color: var(--teal); color: #0d1111; }
+
+/* 효과 고르기: '효과' 칩 바로 아래에 펼쳐지는 목록 */
+.fxwrap { position: relative; display: inline-flex; flex: none; }
+.fxwrap > .fxbar { position: absolute; left: 50%; top: calc(100% + 10px); bottom: auto; transform: translateX(-50%); flex-direction: column; align-items: stretch; gap: 2px; padding: 6px; border-radius: calc(18px * var(--u)); min-width: calc(150px * var(--u)); max-width: none; overflow: visible; z-index: 8; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.fxwrap > .fxbar[hidden] { display: none; }
+.fxwrap > .fxbar::before { content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+.fxwrap > .fxbar button { text-align: left; padding: 9px 16px; border-radius: 12px; font-size: max(13px, calc(15px * var(--u))); position: relative; }
