@@ -76,10 +76,10 @@
     const out = [];
     const mv = movementOf(it[10]);
     if (mv) out.push("mv:" + mv);
-    out.push("er:" + it[6]);
-    if (it[7] < MEDIA_OTHER) out.push("md:" + it[7]);
-    if (it[5] < 9) out.push("ge:" + it[5]);
-    if (it[8] < 8) out.push("to:" + it[8]);
+    if (it[6] != null && it[6] < (T.eras || []).length - 1) out.push("er:" + it[6]);   // 연대 미상은 세지 않는다
+    if (it[7] != null && it[7] < MEDIA_OTHER) out.push("md:" + it[7]);
+    if (it[5] != null && it[5] < 9) out.push("ge:" + it[5]);
+    if (it[8] != null && it[8] < 8) out.push("to:" + it[8]);                             // 색감 미상은 세지 않는다
     (it[9] || []).forEach((k) => out.push("th:" + k));
     if (it[2]) out.push("ar:" + it[2]);
     return out;
@@ -110,24 +110,15 @@
     try {
       const w = await L.work(id);
       if (w) {
-        f = {
-          id: w.id,
-          title: w.title || "",
-          artist: w.artist || "",
-          year: w.year || "",
-          thumb: w.thumb || w.img || "",
-          genre: genreIndex(w.genre_code),
-          era: eraIndex(w.year),
-          media: mediaIndex(w.medium),
-          tone: 8,
-          themes: (w.themes || []).reduce((acc, tid) => {
-            const k = (T.theme_ids || []).indexOf(tid);
-            if (k >= 0 && acc.length < 6) acc.push(k);
-            return acc;
-          }, []),
-          artistId: w.artist_id || "",
-          museum: w.museum_name || "",
-        };
+        const th = (w.themes || []).reduce((acc, tid) => {
+          const k = (T.theme_ids || []).indexOf(tid);
+          if (k >= 0 && acc.length < 6) acc.push(k);
+          return acc;
+        }, []);
+        // 후보 항목과 같은 배열 모양: [id, 제목, 작가, 연도, 썸네일, 장르, 시대, 매체, 색감, 주제, 작가ID, 미술관]
+        f = [w.id, w.title || "", w.artist || "", w.year || "", w.thumb || w.img || "",
+          genreIndex(w.genre_code), eraIndex(w.year), mediaIndex(w.medium), 8, th,
+          w.artist_id || "", w.museum_name || ""];
       }
     } catch (e) { /* 없으면 좋아요 기록의 제목만 남는다 */ }
     extra.set(id, f);
@@ -333,14 +324,13 @@
         <div class="tsent">
           <p class="tey">내 취향</p>
           <h2>${sentence ? esc(sentence) : "취향을 모으는 중"}</h2>
-          <p class="tsub">좋아요 <b>${fmt(nLike)}</b>점${taste.views.length ? ` · 최근 본 <b>${fmt(taste.views.length)}</b>점` : ""}
-          ${taste.dislikes.length ? ` · 별로 <b>${fmt(taste.dislikes.length)}</b>점` : ""}의 공통점에서 뽑았습니다.</p>
+          <p class="tsub">좋아요 <b>${fmt(nLike)}</b>점${taste.views.length ? ` · 최근 본 <b>${fmt(taste.views.length)}</b>점` : ""}${taste.dislikes.length ? ` · 별로 <b>${fmt(taste.dislikes.length)}</b>점` : ""}의 공통점에서 뽑았습니다.</p>
         </div>
         ${themes.length ? `<div class="tcloud">${themes.map((x) => `<span class="tkw" style="font-size:${(13 + Math.min(10, x.w * 26)).toFixed(0)}px;opacity:${(0.64 + Math.min(0.36, x.w * 2.4)).toFixed(2)}">${esc(x.label)}</span>`).join("")}</div>` : ""}
         ${small ? `<p class="thint">좋아요 <b>${3 - nLike}점</b>만 더 누르면 취향 지도가 더 또렷해집니다.</p>` : ""}
       </section>
       <div class="tgrid2">
-        <section class="tcol"><h3>사조</h3>${bars(group("mv", 6)) || `<p class="tmut">좋아요가 쌓이면 나타납니다</p>`}</section>
+        <section class="tcol"><h3>사조</h3>${bars(group("mv", 6)) || `<p class="tmut">사조를 아는 작가의 작품에서 나타납니다</p>`}</section>
         <section class="tcol"><h3>시대</h3>${bars(group("er", 5)) || `<p class="tmut">—</p>`}</section>
         <section class="tcol"><h3>매체</h3>${bars(group("md", 6)) || `<p class="tmut">—</p>`}</section>
         <section class="tcol"><h3>주제</h3>${bars(group("th", 8)) || `<p class="tmut">—</p>`}</section>
