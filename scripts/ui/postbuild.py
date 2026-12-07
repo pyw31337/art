@@ -348,6 +348,12 @@ def run(out: Path | str = ROOT / "data" / "v2", log=print):
     derive_themes(out, facets, log)
     choose_thumbs(out, facets, log)
     _dump(out / "facets.json", facets)
+    # 취향 분석·맞춤 추천의 후보 색인 (taste.html) — 좋아요한 작품과 견줄 대표작
+    try:
+        import taste_pool
+        taste_pool.build(out, ROOT, log)
+    except Exception as e:  # 색인이 없어도 사이트는 그대로 뜬다
+        log(f"taste: 건너뜀 ({e})")
 
 
 if __name__ == "__main__":

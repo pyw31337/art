@@ -473,12 +473,20 @@
       if (reset) { grid.innerHTML = ""; shown = 0; }
       const chunk = items.slice(shown, shown + PAGE);
       grid.insertAdjacentHTML("beforeend", chunk.map((w) => `
-        <a class="work-tile" href="${LA.workUrl(w.i, ref)}">
-          <div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"', { w: 260, fb: [w.im] })}</div>
-          <p class="t">${esc(w.t)}</p>
-          <p class="a">${esc(type === "artist" ? (w.y || "") + (w.m ? " · " + w.m : "") : w.a + (w.y ? ", " + w.y : ""))}</p>
-          ${w.s ? '<span class="badge docent">한국어 해설</span>' : ""}
-        </a>`).join(""));
+        <div class="work-cell">
+          <a class="work-tile" href="${LA.workUrl(w.i, ref)}">
+            <div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"', { w: 260, fb: [w.im] })}</div>
+            <p class="t">${esc(w.t)}</p>
+            <p class="a">${esc(type === "artist" ? (w.y || "") + (w.m ? " · " + w.m : "") : w.a + (w.y ? ", " + w.y : ""))}</p>
+            ${w.s ? '<span class="badge docent">한국어 해설</span>' : ""}
+          </a>
+          <button type="button" class="la-like" data-lets-like="${esc(w.i)}" data-lets-title="${esc(w.t)}"
+            data-lets-url="${esc(LA.workUrl(w.i, ref))}" data-lets-image="${esc(w.th || w.im || "")}"
+            aria-pressed="false" aria-label="${esc(w.t)} 좋아요" title="좋아요">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9.2C1.7 7.5 4 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.8 1.3-1.7 2.8-2.8 4.8-2.8 3.2 0 5.5 3 4.2 6.3C19 15.6 12 20 12 20z"/></svg>
+          </button>
+        </div>`).join(""));
+      if (window.LetsAuth) window.LetsAuth.repaint(grid);
       shown += chunk.length;
       more.hidden = shown >= items.length;
       more.textContent = `더 보기 (${fmt(items.length - shown)}점 남음)`;

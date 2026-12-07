@@ -787,9 +787,10 @@
     ["theme", "테마", "explore.html?tab=theme"],
     ["era", "시대", "explore.html?tab=era"],
     ["docent", "도슨트", "explore.html?tab=docent"],
+    ["taste", "내 취향", "taste.html"],
     ["mypage", "마이페이지", "#"],
   ];
-  const TABBAR = [["home", "홈", "index.html", "home"], ["explore", "탐색", "explore.html?tab=museum", "search"], ["frame", "액자", null, null], ["mood", "무드", "index.html#moods", "music"], ["settings", "내 액자", "settings.html", "heart"]];
+  const TABBAR = [["home", "홈", "index.html", "home"], ["explore", "탐색", "explore.html?tab=museum", "search"], ["frame", "액자", null, null], ["taste", "취향", "taste.html", "heart"], ["mood", "무드", "index.html#moods", "music"], ["settings", "내 액자", "settings.html", "settings"]];
   function header(active, opts = {}) {
     const h = document.createElement("header");
     h.className = "la-header" + (opts.overlay ? " is-overlay" : "");
@@ -812,7 +813,7 @@
     const tb = document.createElement("nav");
     tb.className = "la-tabbar";
     tb.setAttribute("aria-label", "하단 메뉴");
-    const tabActive = active === "home" || active === "settings" ? active : active ? "explore" : "";
+    const tabActive = active === "home" || active === "settings" || active === "taste" ? active : active ? "explore" : "";
     tb.innerHTML = TABBAR.map(([k, label, href, ic]) => k === "frame"
       ? `<a class="frame-tab" href="${frameUrl({ list: opts.list })}" aria-label="액자모드 시작"><i class="fr"><i class="tri"></i></i><span>액자</span></a>`
       : `<a href="${BASE}${href}" ${k === tabActive ? 'aria-current="page"' : ""}>${icon(ic)}<span>${label}</span></a>`).join("");
@@ -834,7 +835,7 @@
     f.innerHTML = `<div class="wrap">
       <div class="ft">
         <div><div class="logo">렛츠아트</div><p>세계 미술관의 공개 소장품을 거실 액자로.<br>음성 도슨트와 포커스 스크립트로 한 점씩 깊게 봅니다.</p><p class="stats" id="ftStats"></p></div>
-        <div><h5>둘러보기</h5><ul><li><a href="${BASE}explore.html?tab=museum">미술관</a></li><li><a href="${BASE}explore.html?tab=artist">작가</a></li><li><a href="${BASE}explore.html?tab=theme">테마</a></li><li><a href="${BASE}explore.html?tab=era">시대</a></li><li><a href="${BASE}explore.html?tab=docent">도슨트</a></li></ul></div>
+        <div><h5>둘러보기</h5><ul><li><a href="${BASE}explore.html?tab=museum">미술관</a></li><li><a href="${BASE}explore.html?tab=artist">작가</a></li><li><a href="${BASE}explore.html?tab=theme">테마</a></li><li><a href="${BASE}explore.html?tab=era">시대</a></li><li><a href="${BASE}explore.html?tab=docent">도슨트</a></li><li><a href="${BASE}taste.html">내 취향</a></li></ul></div>
         <div><h5>액자</h5><ul><li><a href="${frameUrl()}">액자모드 시작</a></li><li><a href="${BASE}settings.html">내 액자 · 음악</a></li><li><a href="${frameUrl({ list: "special:favorites" })}">즐겨찾기 재생</a></li></ul></div>
       </div>
       <div class="legal"><span>이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.</span><span><a href="${BASE}admin/" data-admin-link>관리자</a> · © 렛츠아트 · Let's Art</span></div>

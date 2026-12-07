@@ -118,6 +118,29 @@ function relayout() {
     <a class="btn btn-primary" href="${LA.frameUrl({ list: listRef, start: d.id })}">${icon("frame")}액자로 보기</a>
     <button class="btn btn-ghost" id="playDocent">${icon("headphones")}도슨트 듣기</button>
     <button class="btn btn-ghost fav-btn" id="favBtn" aria-pressed="false">${icon("heart")}<span>즐겨찾기</span></button>`;
+  // 좋아요 (♥) — 렛츠 계정에 저장되고, 내 취향(taste.html)의 재료가 된다
+  (function addLike() {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "la-like";
+    b.setAttribute("data-lets-like", d.id);
+    b.setAttribute("data-lets-title", d.title || "");
+    b.setAttribute("data-lets-url", location.href.split("?")[0]);
+    b.setAttribute("data-lets-image", d.img || d.thumb || "");
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", (d.title || "이 작품") + " 좋아요");
+    b.title = "좋아요 — 누르면 내 취향 분석에 반영됩니다";
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9.2C1.7 7.5 4 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.8 1.3-1.7 2.8-2.8 4.8-2.8 3.2 0 5.5 3 4.2 6.3C19 15.6 12 20 12 20z"/></svg>';
+    $("actions").appendChild(b);
+    if (window.LetsAuth) window.LetsAuth.repaint(b);
+    else {
+      let n = 0;
+      const t = setInterval(() => {
+        if (window.LetsAuth) { window.LetsAuth.repaint(b); clearInterval(t); }
+        else if (++n > 40) clearInterval(t);
+      }, 120);
+    }
+  })();
   const favEntry = { i: d.id, t: d.title, a: d.artist, y: d.year || "", th: d.thumb, im: d.img, m: d.museum_name || "" };
   const syncFav = () => { const on = LA.prefs.isFav(d.id); $("favBtn").setAttribute("aria-pressed", String(on)); $("favBtn").querySelector("span").textContent = on ? "즐겨찾기 됨" : "즐겨찾기"; };
   $("favBtn").addEventListener("click", () => { LA.prefs.toggleFav(favEntry); syncFav(); });
