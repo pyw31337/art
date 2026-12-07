@@ -1,36 +1,36 @@
 {
-  "built_at": "2026-12-07T01:32:15+00:00",
-  "works": 65693,
-  "photos": 35466,
+  "built_at": "2026-12-07T02:36:36+00:00",
+  "works": 66143,
+  "photos": 35526,
   "photos_by_source": {
-    "commons": 27636,
-    "nasa": 2908,
+    "commons": 27685,
+    "nasa": 2919,
     "unsplash": 4606,
     "nps": 316
   },
   "photos_by_tier": {
     "0": 9220,
-    "1": 3130,
-    "2": 21822,
-    "3": 1294
+    "1": 3141,
+    "2": 21865,
+    "3": 1300
   },
   "with_korean_docent": 4424,
   "with_wikipedia": 946,
   "with_voice_audio": 52,
-  "with_videos": 9101,
-  "images_on_r2": 31897,
-  "images_on_r2_original": 27953,
+  "with_videos": 9267,
+  "images_on_r2": 32421,
+  "images_on_r2_original": 28477,
   "museums": 176,
-  "artists": 4688,
+  "artists": 4721,
   "themes": 76,
   "by_genre": {
-    "modern": 9408,
-    "painting": 36080,
-    "print": 2981,
+    "modern": 9507,
+    "painting": 36334,
+    "print": 3041,
     "object": 11180,
-    "sculpture": 1335,
-    "photo_art": 4709,
-    "photo": 34147,
+    "sculpture": 1345,
+    "photo_art": 4736,
+    "photo": 34207,
     "contemporary": 1319
   },
   "museums_50plus": 136,
@@ -40,47 +40,69 @@
     "cma": 4878,
     "aic": 2609,
     "met": 11048,
-    "wd": 25969,
+    "wd": 26119,
     "nga": 5422,
-    "eu": 4800,
-    "si": 4800,
+    "eu": 4950,
+    "si": 4950,
     "emu": 6133
   },
   "by_rights": {
     "curated": 34,
-    "cc0": 27068,
-    "pd": 28377,
-    "open": 4081,
+    "cc0": 27218,
+    "pd": 28538,
+    "open": 4220,
     "kogl": 6133
   },
   "highlights": 626,
   "highlights_unverified": 0,
-  "objects": 12515,
+  "objects": 12525,
   "major_museums": 136,
   "palettes": 839,
   "excluded_unverified": true,
   "last_collect": {
-    "node": "home-imac",
-    "started_at": "2026-12-06T23:12:38+00:00",
+    "node": "ci",
+    "started_at": "2026-12-07T02:22:11+00:00",
     "sources": {
       "aic": {
         "status": "success",
         "new": 0,
-        "seconds": 29.4
+        "seconds": 14.1
       },
       "cma": {
         "status": "success",
         "new": 0,
-        "seconds": 107.2
+        "seconds": 25.7
       },
-      "met": {
+      "nga": {
         "status": "success",
         "new": 0,
-        "seconds": 301.7
+        "seconds": 0.0
+      },
+      "si": {
+        "status": "success",
+        "new": 150,
+        "seconds": 3.4
+      },
+      "eu": {
+        "status": "success",
+        "new": 150,
+        "seconds": 3.0
+      },
+      "met": {
+        "status": "blocked",
+        "new": 0,
+        "seconds": 116.3,
+        "errors": 4,
+        "error": "요청 실패 4회 (403 차단 4회)"
+      },
+      "wd": {
+        "status": "success",
+        "new": 150,
+        "seconds": 35.1
       }
     },
-    "finished_at": "2026-12-06T23:19:57+00:00",
-    "total_new": 0,
-    "catalog_total": 66401
+    "finished_at": "2026-12-07T02:25:28+00:00",
+    "total_new": 450,
+    "catalog_total": 66851
   }
 }
