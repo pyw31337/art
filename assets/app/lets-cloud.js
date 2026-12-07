@@ -107,14 +107,28 @@
     if (changed) setMap(m);
   }
 
-  async function syncAll() {
+  /** 새 기기에서 서버 목록을 처음 받아 왔을 때: 화면을 한 번 다시 그린다 */
+  function reloadOnce() {
+    try {
+      if (sessionStorage.getItem('lets.cloud.reloaded') === '1') return;
+      sessionStorage.setItem('lets.cloud.reloaded', '1');
+      location.reload();
+    } catch (e) { /* 무시 */ }
+  }
+
+  async function syncAll(opts) {
     if (!A.token || syncing) return;
     syncing = true;
+    let added = 0;
     try {
+      const before = (LA.prefs.get().playlists || []).length + (LA.prefs.get().favorites || []).length;
       await pullPlaylists();
       await pushPlaylists();
       await pullFavorites();
+      const after = (LA.prefs.get().playlists || []).length + (LA.prefs.get().favorites || []).length;
+      added = after - before;
     } finally { syncing = false; }
+    if (added > 0 && !(opts && opts.noReload)) reloadOnce();
   }
 
   function schedule() {
@@ -124,7 +138,7 @@
   }
 
   window.addEventListener('la:prefs', schedule);
-  A.on('auth', (u) => { if (u) setTimeout(syncAll, 400); });
+  A.on('auth', (u) => { if (u) setTimeout(() => syncAll({ noReload: true }), 400); });
   document.addEventListener('DOMContentLoaded', () => { if (A.token) setTimeout(syncAll, 800); });
   setTimeout(() => { if (A.token) syncAll(); }, 1500);
 
