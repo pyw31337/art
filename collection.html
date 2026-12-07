@@ -158,6 +158,7 @@
     <div class="more-wrap"><button class="btn btn-ghost" id="more" hidden>더 보기</button></div>
   </main>
   <script src="assets/app/core.js"></script>
+  <script src="assets/app/fx.js"></script>
   <script>
   (async function () {
     const { icon, esc, img, fmt, qs } = LA;
@@ -428,6 +429,11 @@
       const coverItem = data.items.find((x) => x.im === cover || x.th === cover);
       if (cover) hero.insertAdjacentHTML("afterbegin", img(cover, "", "bgimg", LA.fattr(coverItem) + ' loading="eager" fetchpriority="high" onload="LA.focus(this)"'));
       if (type === "artist" && data.items[0]) hero.insertAdjacentHTML("beforeend", `<a class="hero-credit" href="${LA.workUrl(data.items[0].i, ref)}">대표작 · ${esc(data.items[0].t)}</a>`);
+    }
+    // 터치 효과: 히어로 그림을 마우스·터치로 건드리면 입자·물결·렌즈 등으로 반응 (기본 켬 · 오른쪽 위 스위치로 끔)
+    if (window.LAFX) {
+      LAFX.mountControl(hero);
+      LAFX.attach(hero, { getImg: () => hero.querySelector(".portrait") || hero.querySelector(".bgimg:not(.img-miss)") });
     }
     document.getElementById("actions").innerHTML = `
       <a class="btn btn-primary btn-lg" href="${LA.frameUrl({ list: ref })}">${icon("play")}액자로 재생</a>

@@ -183,7 +183,7 @@ details.more[open] summary::before { content: "−"; }
 .idle .rotor { cursor: none; }
 
 /* 무대 */
-.stage { position: absolute; inset: 0; transition: right .35s ease; }
+.stage { position: absolute; inset: 0; transition: right .35s ease; touch-action: none; }
 .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
 .slide.on { opacity: 1; }
 .slide .bg { position: absolute; inset: -120px; background-size: cover; background-position: center; filter: blur(110px) saturate(1.25); opacity: .5; }

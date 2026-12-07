@@ -353,6 +353,7 @@
     <div class="f"><span>작품당 시간</span>${segH("dur", [["docent", "도슨트 끝날 때까지"], ["30", "30초"], ["60", "1분"], ["180", "3분"], ["300", "5분"], ["600", "10분"], ["1800", "30분"], ["3600", "1시간"]])}<small>도슨트가 없는 작품은 3분 뒤에 넘어가요.</small></div>
     <div class="f"><span>음성 도슨트</span>${segH("voice", [["voice", "음성 + 자막"], ["text", "자막만"]])}<small id="voiceNote"></small></div>
     <div class="f"><span>도슨트 속도</span>${segH("rate", [["0.8", "0.8×"], ["0.9", "0.9×"], ["1", "1.0×"], ["1.1", "1.1×"], ["1.2", "1.2×"]])}</div>` : ""}
+    ${window.LAFX ? LAFX.settingsHTML() : ""}
     <div class="f"><span>작품 정보 (로어서드)</span>${segH("lower", [["auto", "처음 12초"], ["always", "항상"], ["off", "숨김"]])}</div>
     <div class="f"><span>작품 정보 모양</span>${segH("caption", [["classic", "크게"], ["quiet", "조용한 캡션"]])}</div>
     <div class="f"><span>매트 (그림 둘레 여백) · 작품 전체에서</span>${segH("mat", [["off", "없음"], ["auto", "작품 색에 맞춤"], ["ivory", "아이보리"], ["white", "화이트"], ["charcoal", "차콜"]])}</div>
@@ -1207,10 +1208,13 @@
     else if (k === "o" || k === "O") { S.orient = S.orient === "portrait" ? "landscape" : "portrait"; applySettings(); layout(); resv(); }
     else if (k === "i" || k === "I") { renderInfo(); openSheet("infoPanel"); }
     else if (k === "f" || k === "F") toggleFs();
+    else if ((k === "e" || k === "E") && window.LAFX) { LAFX.toggle(); toast(LAFX.enabled() ? "터치 효과 켬" : "터치 효과 끔"); }
     else if (k === "Escape") { if (document.querySelector(".sheet:not([hidden])")) closeSheets(); else if (scriptOn) toggleScript(false); else if (loopIdx) clearLoop(); else exitPlayer(); }
     else return;
     e.preventDefault();
   });
+  // 터치 효과: 지금 걸린 그림을 마우스·터치로 건드리면 입자·물결·렌즈 등으로 반응 (기본 켬 · 설정/상단 '효과' 칩/E 키로 끔)
+  if (window.LAFX) { LAFX.attach(R, { getImg: () => document.querySelector(".slide.on .art") }); LAFX.syncUI(); }
   let sw = null;
   $("#stage").addEventListener("pointerdown", (e) => { sw = { x: e.clientX, y: e.clientY, t: performance.now() }; });
   $("#stage").addEventListener("pointerup", (e) => {
