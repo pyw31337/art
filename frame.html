@@ -65,6 +65,10 @@
             <button type="button" class="ocard" data-v="landscape" role="radio"><span class="dev l"><img alt="" id="devL"></span><span><b>가로 · 16:9</b><small>거실 TV, 모니터. 하단에 작품 정보와 자막.</small></span></button>
             <button type="button" class="ocard" data-v="portrait" role="radio"><span class="dev p"><img alt="" id="devP"></span><span><b>세로 · 9:16 피봇</b><small>세로로 세운 TV, 태블릿. 초상화가 화면을 꽉 채워요.</small></span></button>
           </div>
+          <label class="toggle"><input type="checkbox" id="optAuto"> 기기 방향 자동 감지 (모니터를 돌려 세우면 알아서 따라가요)</label>
+          <div class="rot" id="flipRow"><span>세로로 세웠는데 위아래가 거꾸로라면?</span>
+            <div class="ptabs sm" id="optFlip" role="group" aria-label="상하 뒤집기"><button type="button" data-v="0">정상</button><button type="button" data-v="1">180° 뒤집기</button></div>
+          </div>
           <div class="rot" id="rotRow" hidden>
             <span id="rotNote">지금 화면은 가로예요. 화면을 돌려 세웠다면 회전 방향을 골라 주세요.</span>
             <div class="ptabs sm" id="optRotate" role="group" aria-label="화면 회전"><button type="button" data-v="90">시계 방향 90°</button><button type="button" data-v="-90">반시계 방향 90°</button><button type="button" data-v="0">돌리지 않음</button></div>

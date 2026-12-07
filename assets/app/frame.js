@@ -11,7 +11,7 @@
 
   // ============================================================ 설정값
   const DEFAULTS = { mode: "fit", dur: "docent", interval: 180, lower: "auto", docent: true, voice: "voice", rate: 1, order: "shuffle", orderBase: "list", docFirst: true,
-    clock: false, caption: "classic", mat: "off", bigText: false, night: false, autostart: false, orient: "", rotate: 90, musicSrc: "pick" };
+    clock: false, caption: "classic", mat: "off", bigText: false, night: false, autostart: false, orient: "", auto: true, flip: 0, rotate: 90, musicSrc: "pick" };
   const saved = store.get("frame", {});
   if (!(saved.v >= 3)) { // 예전 설정(v2) 옮기기
     if (saved.shuffle) saved.order = "shuffle";
@@ -26,13 +26,16 @@
   if (qs("interval")) S.dur = Number(qs("interval")) || S.dur;
   if (qs("shuffle") === "1") S.order = "shuffle";
   else if (qs("shuffle") === "0" && S.order === "shuffle") S.order = S.orderBase && S.orderBase !== "shuffle" ? S.orderBase : "list";
-  if (qs("orient")) S.orient = qs("orient") === "portrait" ? "portrait" : "landscape";
+  // v5: 화면 방향 '자동 감지'(기기·모니터 피봇을 따라감) · 180° 뒤집기. 예전에 직접 골라 둔 방향(화면과 다른 방향 + 회전)은 그대로 둔다
+  if (!(saved.v >= 5)) S.auto = !saved.orient || (saved.orient === "portrait") === (innerHeight > innerWidth);
+  if (qs("orient")) { S.orient = qs("orient") === "portrait" ? "portrait" : "landscape"; S.auto = false; }
+  if (qs("flip")) S.flip = qs("flip") === "1" ? 1 : 0;
   if (!S.orient) S.orient = innerHeight > innerWidth ? "portrait" : "landscape";
   const GO = qs("go") === "1" || qs("autostart") === "1", START = qs("start");
   const recMusic = qs("music"); // 무드가 고른 곡 (첫 곡으로)
   if (recMusic && recMusic !== "off") S.musicSrc = "pick";
   if (recMusic === "off") S.musicSrc = "off";
-  const save = () => store.set("frame", Object.assign({}, S, { v: 4 }));
+  const save = () => store.set("frame", Object.assign({}, S, { v: 5 }));
 
   let listRef = qs("list") || store.get("lastList", "special:highlights");
   let list = null, order = [], pos = 0, playing = false, slot = 0, currentWork = null, detail = null, showToken = 0;
@@ -303,7 +306,7 @@
     $("#rotNote").textContent = vpPortrait() ? "지금 화면은 세로예요. 화면을 가로로 눕혔다면 회전 방향을 골라 주세요." : "지금 화면은 가로예요. 화면을 세로로 세웠다면 회전 방향을 골라 주세요.";
     setPressed("#optRotate", S.rotate); setPressed("#optOrder", S.order); setPressed("#musicSrc", S.musicSrc);
     setPressed("#optDur", S.dur); setPressed("#optVoice", S.docent ? S.voice : "off");
-    $("#optDocFirst").checked = !!S.docFirst;
+    $("#optDocFirst").checked = !!S.docFirst; $("#optAuto").checked = !!S.auto; setPressed("#optFlip", S.flip ? 1 : 0);
     $("#optShuffle").checked = S.order === "shuffle";
     document.querySelectorAll("#orientCards .ocard").forEach((b) => b.setAttribute("aria-checked", b.dataset.v === S.orient));
     document.querySelectorAll("#modeCards .ocard").forEach((b) => b.setAttribute("aria-checked", b.dataset.v === (S.mode === "fill" ? "cinematic" : S.mode)));
@@ -333,7 +336,9 @@
   bindSeg("#optRotate", (v) => { S.rotate = Number(v); });
   bindSeg("#optDur", (v) => { S.dur = v === "docent" ? "docent" : Number(v); });
   bindSeg("#optVoice", (v) => { if (v === "off") S.docent = false; else { S.docent = true; S.voice = v; docent.textOnly = v === "text"; } applySettings(); });
-  bindSeg("#orientCards", (v) => { S.orient = v; });
+  bindSeg("#orientCards", (v) => { S.orient = v; S.auto = false; });
+  bindSeg("#optFlip", (v) => { S.flip = Number(v); });
+  $("#optAuto").addEventListener("change", (e) => { S.auto = e.target.checked; if (S.auto) S.orient = vpPortrait() ? "portrait" : "landscape"; syncSetup(); });
   bindSeg("#modeCards", (v) => { S.mode = v; applySettings(); });
   $("#optDocFirst").addEventListener("change", (e) => { S.docFirst = e.target.checked; if (list) buildOrder(); syncSetup(); });
   $("#srcTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; srcTab = b.dataset.t; srcAll = false; renderTabs(); renderSrc(); });
@@ -366,7 +371,8 @@
   const togH = (key, label) => `<label class="toggle"><input type="checkbox" data-key="${key}"> ${label}</label>`;
   const settingsHTML = (inPlayer) => `<div class="sx">
     ${inPlayer ? `<div class="f"><span>보기 방식</span>${segH("mode", [["fit", "작품 전체"], ["cinematic", "시네마틱 줌인"], ["fill", "꽉 채우기"]])}</div>
-    <div class="f"><span>화면 방향</span>${segH("orient", [["landscape", "가로"], ["portrait", "세로 피봇"]])}</div>
+    <div class="f"><span>화면 방향</span>${segH("orient", [["auto", "자동 감지"], ["landscape", "가로"], ["portrait", "세로 피봇"]])}<small>자동 감지는 모니터·기기를 돌려 세우면 알아서 따라가요.</small></div>
+    <div class="f"><span>상하 뒤집기</span>${segH("flip", [["0", "정상"], ["1", "180° 뒤집기"]])}<small>세로로 세웠는데 위아래가 거꾸로일 때 눌러 주세요. 가로에서도 쓸 수 있어요.</small></div>
     <div class="f"><span>화면 회전 (화면 방향과 기기 방향이 다를 때)</span>${segH("rotate", [["90", "시계 방향 90°"], ["-90", "반시계 방향 90°"], ["0", "돌리지 않음"]])}</div>
     <div class="f"><span>재생 순서</span>${segH("order", [["shuffle", "셔플"], ["list", "추천순"], ["chrono", "연대순"], ["artist", "작가별"]])}<small>셔플을 끄면 고른 순서대로 재생해요.</small></div>
     <div class="f"><span>작품당 시간</span>${segH("dur", [["docent", "도슨트 끝날 때까지"], ["30", "30초"], ["60", "1분"], ["180", "3분"], ["300", "5분"], ["600", "10분"], ["1800", "30분"], ["3600", "1시간"]])}<small>도슨트가 없는 작품은 3분 뒤에 넘어가요.</small></div>
@@ -378,7 +384,7 @@
     <div class="f"><span>매트 (그림 둘레 여백) · 작품 전체에서</span>${segH("mat", [["off", "없음"], ["auto", "작품 색에 맞춤"], ["ivory", "아이보리"], ["white", "화이트"], ["charcoal", "차콜"]])}</div>
     <div class="f tg">${togH("bigText", "TV 큰 글씨")}${togH("clock", "시계 표시")}${togH("night", "밤에는 자동으로 어둡게 (22시~7시)")}${togH("autostart", "다음부터 설정 없이 바로 재생")}</div>
     <div class="f"><span>오프라인 저장</span><button class="btn btn-line btn-sm" type="button" data-offline>지금 재생목록을 이 기기에 저장 (최대 ${LA.OFFLINE_MAX}점)</button><small data-offline-note>인터넷이 끊기거나 미술관 서버가 멈춰도 저장한 작품은 계속 보여줘요.</small></div>
-    ${inPlayer ? `<p class="keys">리모컨·키보드: ← → 문장 이동(도슨트 중) · ↑ ↓ 작품 넘기기 · Space 재생/정지 · R 문장 반복 · A 구간 반복 · D 도슨트 · S 스크립트 · M 보기 방식 · O 방향 · I 해설 · F 전체화면</p>` : ""}
+    ${inPlayer ? `<p class="keys">리모컨·키보드: ← → 문장 이동(도슨트 중) · ↑ ↓ 작품 넘기기 · Space 재생/정지 · R 문장 반복 · A 구간 반복 · D 도슨트 · S 스크립트 · M 보기 방식 · O 방향 · V 상하 뒤집기 · I 해설 · F 전체화면</p>` : ""}
   </div>`;
   document.querySelectorAll("[data-settings]").forEach((el) => { el.innerHTML = settingsHTML(!!el.closest("#player")); });
   document.addEventListener("click", (e) => {
@@ -387,6 +393,8 @@
       const k = b.parentElement.dataset.key, v = b.dataset.v;
       if (k === "rate") { S.rate = Number(v); docent.rate = S.rate; }
       else if (k === "rotate") S.rotate = Number(v);
+      else if (k === "flip") S.flip = Number(v);
+      else if (k === "orient") { if (v === "auto") S.auto = true; else { S.auto = false; S.orient = v; } }
       else if (k === "dur") S.dur = v === "docent" ? "docent" : Number(v);
       else if (k === "voice") { S.voice = v; docent.textOnly = v === "text"; if (started && S.docent) startDocent(); }
       else if (k === "order") { S.order = v; if (v !== "shuffle") S.orderBase = v; reorder(); }
@@ -394,7 +402,7 @@
       applySettings();
       if (k === "mode" && currentWork) { setKenBurns(slides[slot], currentWork); setMatColor(slides[slot], detail && detail.palette); }
       if (k === "mat") setMatColor(slides[slot], detail && detail.palette);
-      if (k === "orient" || k === "rotate") { layout(); resv(); }
+      if (k === "orient" || k === "rotate" || k === "flip") { layout(); resv(); }
       if (k === "lower") showLower(true);
       if (k === "dur" && started && !docentActive()) schedule(intervalMs());
       if (!started) syncSetup();
@@ -427,18 +435,20 @@
   }
   function layout() {
     const vw = innerWidth, vh = innerHeight, vp = vh > vw;
-    const want = S.orient === "portrait", need = want !== vp;
-    R.classList.remove("r90", "r-90", "pillar", "wide");
-    let W = vw, H = vh;
-    if (need && S.rotate) { R.classList.add(S.rotate > 0 ? "r90" : "r-90"); W = vh; H = vw; }
+    if (S.auto) S.orient = vp ? "portrait" : "landscape"; // 모니터를 돌려 세우면 브라우저가 알려 주는 대로 따라간다
+    const flip = !!Number(S.flip), want = S.orient === "portrait", need = want !== vp;
+    R.classList.remove("r90", "r-90", "pillar", "wide", "flip");
+    let W = vw, H = vh, turned = false;
+    if (need && S.rotate) { R.classList.add((S.rotate > 0) !== flip ? "r90" : "r-90"); W = vh; H = vw; turned = true; } // 90° 회전 + 뒤집기 = 반대쪽 90°
     else if (need && want) { R.classList.add("pillar"); W = Math.round((vh * 9) / 16); }
     else if (need) { R.classList.add("wide"); H = Math.round((vw * 9) / 16); }
+    if (flip && !turned) R.classList.add("flip");
     const portrait = H > W;
     const u = Math.max(0.42, Math.min(1.6, portrait ? Math.min(W / 1080, H / 1920) : Math.min(W / 1920, H / 1080)));
     P.style.setProperty("--u", u.toFixed(3));
     P.classList.toggle("portrait", portrait);
     P.classList.toggle("narrow", W < 760);
-    setPressedAll("orient", S.orient);
+    setPressedAll("orient", S.auto ? "auto" : S.orient); setPressedAll("flip", S.flip ? 1 : 0);
     if (currentWork) { layoutSlide(slides[slot], currentWork); setTimeout(() => slides.forEach(layoutMat), 650); $("#lKick").textContent = portrait ? `${listTitle()} · ${pos + 1} / ${fmt(order.length)}` : "지금 걸린 작품"; }
     requestAnimationFrame(renderBar);
   }
@@ -957,6 +967,7 @@
     const r = track.getBoundingClientRect();
     if (R.classList.contains("r90")) return ((e.clientY - r.top) / r.height) * track.offsetWidth;
     if (R.classList.contains("r-90")) return ((r.bottom - e.clientY) / r.height) * track.offsetWidth;
+    if (R.classList.contains("flip")) return r.right - e.clientX;
     return e.clientX - r.left;
   }
   const lineAtMs = (ms) => { const m = tl.marks; let i = 0; while (i + 1 < m.length && m[i + 1] <= ms) i++; return i; };
@@ -1108,7 +1119,7 @@
     $("#btnDocent").setAttribute("aria-pressed", String(!!S.docent));
     $("#clock").hidden = !S.clock;
     docent.rate = S.rate;
-    ["mode", "orient", "rotate", "dur", "rate", "lower", "caption", "mat", "order"].forEach((k) => setPressedAll(k, S[k]));
+    ["mode", "flip", "rotate", "dur", "rate", "lower", "caption", "mat", "order"].forEach((k) => setPressedAll(k, S[k]));
     $("#btnShuffle").setAttribute("aria-pressed", String(S.order === "shuffle"));
     $("#plShuffle").setAttribute("aria-pressed", String(S.order === "shuffle"));
     setPressedAll("voice", S.voice);
@@ -1251,7 +1262,7 @@
   }
   $("#btnDocent").addEventListener("click", toggleDocent);
   $("#segMode").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; S.mode = b.dataset.v; applySettings(); if (currentWork) { setKenBurns(slides[slot], currentWork); setMatColor(slides[slot], detail && detail.palette); } });
-  $("#segOrient").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; S.orient = b.dataset.v; applySettings(); layout(); resv(); });
+  $("#segOrient").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; S.auto = false; S.orient = b.dataset.v; applySettings(); layout(); resv(); });
   function cycleMode() { const M = ["fit", "cinematic", "fill"]; S.mode = M[(M.indexOf(S.mode) + 1) % M.length]; applySettings(); if (currentWork) setKenBurns(slides[slot], currentWork); setMatColor(slides[slot], detail && detail.palette); toast(MODE_NAME[S.mode]); }
   document.addEventListener("keydown", (e) => {
     if (!started || e.target.closest("input, textarea, select")) return;
@@ -1267,7 +1278,8 @@
     else if (k === "d" || k === "D") toggleDocent();
     else if (k === "s" || k === "S") toggleScript();
     else if (k === "m" || k === "M") cycleMode();
-    else if (k === "o" || k === "O") { S.orient = S.orient === "portrait" ? "landscape" : "portrait"; applySettings(); layout(); resv(); }
+    else if (k === "o" || k === "O") { S.auto = false; S.orient = S.orient === "portrait" ? "landscape" : "portrait"; applySettings(); layout(); resv(); }
+    else if (k === "v" || k === "V") { S.flip = S.flip ? 0 : 1; applySettings(); layout(); resv(); toast(S.flip ? "화면을 180° 뒤집었어요" : "뒤집기를 껐어요"); }
     else if (k === "i" || k === "I") { renderInfo(); openSheet("infoPanel"); }
     else if (k === "l" || k === "L") openPlaylist();
     else if (k === "z" || k === "Z") setShuffle(S.order !== "shuffle");
@@ -1286,6 +1298,7 @@
     let dx = e.clientX - sw.x, dy = e.clientY - sw.y;
     if (R.classList.contains("r90")) [dx, dy] = [dy, -dx];
     else if (R.classList.contains("r-90")) [dx, dy] = [-dy, dx];
+    else if (R.classList.contains("flip")) [dx, dy] = [-dx, -dy];
     const fast = performance.now() - sw.t < 700;
     sw = null;
     if (fast && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) (dx < 0 ? nextWork : prevWork)();
