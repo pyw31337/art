@@ -787,7 +787,7 @@
     ["theme", "테마", "explore.html?tab=theme"],
     ["era", "시대", "explore.html?tab=era"],
     ["docent", "도슨트", "explore.html?tab=docent"],
-    ["settings", "내 액자", "settings.html"],
+    ["mypage", "마이페이지", "#"],
   ];
   const TABBAR = [["home", "홈", "index.html", "home"], ["explore", "탐색", "explore.html?tab=museum", "search"], ["frame", "액자", null, null], ["mood", "무드", "index.html#moods", "music"], ["settings", "내 액자", "settings.html", "heart"]];
   function header(active, opts = {}) {
@@ -795,7 +795,7 @@
     h.className = "la-header" + (opts.overlay ? " is-overlay" : "");
     h.innerHTML = `
       <a class="la-logo" href="${BASE}index.html" aria-label="렛츠아트 홈">렛츠아트</a>
-      <nav class="la-nav" aria-label="주요 메뉴">${NAV.map(([k, label, href]) => `<a href="${BASE}${href}" ${k === active ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
+      <nav class="la-nav" aria-label="주요 메뉴">${NAV.map(([k, label, href]) => `<a href="${href.startsWith("#") ? "#" : BASE + href}" ${href.startsWith("#") ? 'data-lauth="panel" title="내 활동·알림·설정"' : (k === active ? 'aria-current="page"' : "")}>${label}</a>`).join("")}</nav>
       <div class="spacer"></div>
       <form class="la-search" role="search" action="${BASE}explore.html">
         <input type="hidden" name="tab" value="search">
