@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-07T16:26:45+00:00",
+ "generated_at": "2026-12-07T17:34:46+00:00",
  "build": {
-  "id": "b60bd307a0bb",
-  "built_at": "2026-12-07T16:24:44+00:00",
+  "id": "cd84f126830a",
+  "built_at": "2026-12-07T17:32:48+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -63,7 +63,7 @@
    "pct": 6.7
   },
   "voice": {
-   "n": 56,
+   "n": 59,
    "of": 66143,
    "pct": 0.1
   },
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-07T15:37:22+00:00",
-    "cursor_age_hours": 0.8,
+    "cursor_age_hours": 2.0,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-07T12:52:01+00:00",
-    "cursor_age_hours": 3.6,
+    "cursor_age_hours": 4.7,
     "auto": true
    },
    {
@@ -238,7 +238,7 @@
      "topic:field": "cursor:AoREQ3eqm+zgjQM/Li8xMjMvaHR0cHNfX193d3dfc2VhcmNoY3VsdHVyZV9ncl9hZ2dyZWdhdG9yX2VkbV9tZWR1c2FfMDAwMTE0XzNfMjg3NG1hb"
     },
     "cursor_updated_at": "2026-12-07T02:22:57+00:00",
-    "cursor_age_hours": 14.1,
+    "cursor_age_hours": 15.2,
     "auto": false
    },
    {
@@ -256,7 +256,7 @@
      "topics": "1곳 · 합계 230"
     },
     "cursor_updated_at": "2026-12-07T15:46:31+00:00",
-    "cursor_age_hours": 0.7,
+    "cursor_age_hours": 1.8,
     "auto": true
    },
    {
@@ -272,7 +272,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-07T02:22:51+00:00",
-    "cursor_age_hours": 14.1,
+    "cursor_age_hours": 15.2,
     "auto": false
    },
    {
@@ -299,7 +299,7 @@
      "topicu:umbrella": "1곳 · 합계 200"
     },
     "cursor_updated_at": "2026-12-07T02:22:54+00:00",
-    "cursor_age_hours": 14.1,
+    "cursor_age_hours": 15.2,
     "auto": false
    },
    {
@@ -315,7 +315,7 @@
      "idx": 72
     },
     "cursor_updated_at": "2026-12-07T02:25:28+00:00",
-    "cursor_age_hours": 14.0,
+    "cursor_age_hours": 15.2,
     "auto": false
    }
   ],
@@ -338,7 +338,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-07T16:24:44+00:00"
+    "built_at": "2026-12-07T17:32:48+00:00"
    }
   },
   "nodes": [
@@ -355,16 +355,11 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-07T16:23:05+00:00",
+    "finished_at": "2026-12-07T17:31:12+00:00",
     "age_hours": 0.1,
     "vault_free_gb": 370.9,
     "vault_total_gb": 536.7,
-    "materialize": {
-     "processed": 294,
-     "uploaded": 294,
-     "vault_only": 0,
-     "failed": 6
-    },
+    "materialize": {},
     "voice_engine": "chatterbox"
    },
    {
@@ -378,7 +373,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-07T15:33:29+00:00",
-    "age_hours": 0.9,
+    "age_hours": 2.0,
     "vault_free_gb": 4005.5,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -1871,8 +1866,8 @@
    "severity": "low",
    "key": "voice-gap",
    "title": "녹음된 음성 도슨트가 적음",
-   "detail": "56점 / 66143점",
-   "count": 66087,
+   "detail": "59점 / 66143점",
+   "count": 66084,
    "action": null
   },
   {
@@ -1885,17 +1880,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1283869774,
+  "site_bytes": 1283873449,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 645265927,
+   "data": 645269577,
    "w": 511921437,
    "assets": 117738955,
-   "app": 8943455
+   "app": 8943480
   },
   "r2": {
    "measured_at": "2026-12-07T04:12:37+00:00",
-   "age_hours": 12.2,
+   "age_hours": 13.4,
    "bucket": "letsart-masterpieces",
    "objects": 80907,
    "bytes": 12822029075,
@@ -1953,8 +1948,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261207T162643Z",
-  "observability_observed_at": "2026-12-07T16:26:43.531814+00:00"
+  "observability_run_id": "art-20261207T173445Z",
+  "observability_observed_at": "2026-12-07T17:34:45.063533+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
