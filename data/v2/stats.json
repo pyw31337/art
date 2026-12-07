@@ -1,25 +1,25 @@
 {
-  "built_at": "2026-12-07T22:03:34+00:00",
+  "built_at": "2026-12-07T23:05:33+00:00",
   "works": 66143,
-  "photos": 36144,
+  "photos": 36186,
   "photos_by_source": {
-    "commons": 28063,
-    "nasa": 3159,
+    "commons": 28075,
+    "nasa": 3189,
     "unsplash": 4606,
     "nps": 316
   },
   "photos_by_tier": {
     "0": 9220,
-    "1": 3381,
-    "2": 22211,
+    "1": 3411,
+    "2": 22223,
     "3": 1332
   },
   "with_korean_docent": 4426,
   "with_wikipedia": 948,
-  "with_voice_audio": 58,
+  "with_voice_audio": 60,
   "with_videos": 9267,
-  "images_on_r2": 37732,
-  "images_on_r2_original": 33788,
+  "images_on_r2": 38026,
+  "images_on_r2_original": 34082,
   "museums": 176,
   "artists": 4721,
   "themes": 76,
@@ -30,7 +30,7 @@
     "object": 11180,
     "sculpture": 1345,
     "photo_art": 4736,
-    "photo": 34825,
+    "photo": 34867,
     "contemporary": 1319
   },
   "museums_50plus": 136,
@@ -57,31 +57,29 @@
   "highlights_unverified": 0,
   "objects": 12525,
   "major_museums": 136,
-  "palettes": 1173,
+  "palettes": 418,
   "excluded_unverified": true,
   "last_collect": {
     "node": "home-imac",
-    "started_at": "2026-12-07T21:05:55+00:00",
+    "started_at": "2026-12-07T22:18:11+00:00",
     "sources": {
       "aic": {
         "status": "success",
         "new": 0,
-        "seconds": 30.0
+        "seconds": 31.9
       },
       "cma": {
         "status": "success",
         "new": 0,
-        "seconds": 127.3
+        "seconds": 117.0
       },
       "met": {
-        "status": "blocked",
+        "status": "success",
         "new": 0,
-        "seconds": 301.4,
-        "errors": 2,
-        "error": "요청 실패 2회 (403 차단 2회)"
+        "seconds": 304.5
       }
     },
-    "finished_at": "2026-12-07T21:13:33+00:00",
+    "finished_at": "2026-12-07T22:25:44+00:00",
     "total_new": 0,
     "catalog_total": 66851
   }
