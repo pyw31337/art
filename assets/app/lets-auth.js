@@ -172,14 +172,16 @@
     await api('/auth/me', { method: 'DELETE', body: { password } });
     clearSession();
   };
+  let settingsSeq = 0;
   A.setSettings = async function (patch) {
     applySettings(patch);                        // 화면에 즉시
     if (!A.token) return A.settings;
+    const mine = ++settingsSeq;                  // 연달아 바꿔도 늦게 온 응답이 최신 값을 덮지 않게
     try {
-      const j = await api('/me/settings', { method: 'PUT', body: Object.assign({
+      const j = await api('/me/settings', { method: 'PUT', body: {
         theme: A.settings.theme, font_scale: A.settings.font_scale,
-      }, patch) });
-      if (j.settings) applySettings(j.settings);
+      } });
+      if (mine === settingsSeq && j.settings) applySettings(j.settings);
     } catch (e) { console.warn('설정 저장 실패', e); }
     return A.settings;
   };
