@@ -37,9 +37,10 @@
           <div class="src" id="srcGrid" role="listbox" aria-label="재생목록"></div>
           <button type="button" class="src-more" id="srcMore" hidden>더 보기</button>
           <div class="opts">
+            <label class="toggle"><input type="checkbox" id="optShuffle"> 셔플 (순서를 섞어서 재생)</label>
             <label class="toggle"><input type="checkbox" id="optDocFirst"> 도슨트 있는 작품 먼저</label>
             <div class="ptabs sm" id="optOrder" role="group" aria-label="순서">
-              <button type="button" data-v="list">추천순</button><button type="button" data-v="shuffle">랜덤</button><button type="button" data-v="chrono">연대순</button><button type="button" data-v="artist">작가별</button>
+              <button type="button" data-v="list">추천순</button><button type="button" data-v="shuffle">셔플</button><button type="button" data-v="chrono">연대순</button><button type="button" data-v="artist">작가별</button>
             </div>
           </div>
         </section>
@@ -116,6 +117,8 @@
         <div class="ml"></div>
         <div class="dseg" id="segMode" role="group" aria-label="보기 방식"><button type="button" data-v="fit">작품 전체</button><button type="button" data-v="cinematic">시네마틱</button></div>
         <div class="dseg" id="segOrient" role="group" aria-label="화면 방향"><button type="button" data-v="landscape">가로</button><button type="button" data-v="portrait">세로</button></div>
+        <button type="button" class="dchip ic" id="btnPlaylist" aria-label="재생목록 보기" title="재생목록 (L)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+        <button type="button" class="dchip ic" id="btnShuffle" aria-pressed="true" aria-label="셔플 켜기·끄기" title="셔플 (Z)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button>
         <button type="button" class="dchip" id="btnMusic" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="musicName">음악 꺼짐</span><span class="dim" id="musicDuck"></span></button>
         <button type="button" class="dchip" id="btnFx" data-fx-chip aria-pressed="true" title="터치 효과 켜기·끄기 (E)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><span>효과</span></button>
         <button type="button" class="dchip" id="btnScript" aria-pressed="false" aria-controls="script">포커스 스크립트</button>
@@ -171,6 +174,12 @@
       <aside class="drawer" id="script" hidden aria-labelledby="scriptH">
         <div class="dr-h"><div><h3>FOCUS SCRIPT</h3><h2 id="scriptH">포커스 스크립트</h2><p class="ds">문장을 누르면 그 부분부터 · 챕터의 ⟲ 로 구간 반복</p></div><button type="button" class="dchip ic" data-close-script aria-label="스크립트 닫기">__close__</button></div>
         <div class="dr-body" id="scriptBody"></div>
+      </aside>
+      <!-- 재생목록 패널 (지금 순서대로) -->
+      <aside id="listPanel" class="sheet sheet-list" hidden role="dialog" aria-modal="true" aria-labelledby="listPanelTitle">
+        <div class="sheet-head"><strong id="listPanelTitle">재생목록</strong><span class="pl-tools"><button type="button" class="dchip" id="plShuffle" aria-pressed="true">셔플</button><button type="button" class="dchip" id="plHere">지금 작품으로</button></span><button type="button" class="dchip ic" data-close aria-label="닫기">__close__</button></div>
+        <p class="pl-sub" id="plSub"></p>
+        <div class="pl-body" id="plBody"><div class="pl-in" id="plIn"></div></div>
       </aside>
       <!-- 해설 패널 -->
       <aside id="infoPanel" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="infoPanelTitle">
