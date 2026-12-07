@@ -180,6 +180,9 @@ details.more[open] summary::before { content: "−"; }
 .rotor { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; transform-origin: 0 0; }
 .rotor.r90 { width: 100vh; height: 100vw; transform: translateX(100vw) rotate(90deg); }
 .rotor.r-90 { width: 100vh; height: 100vw; transform: translateY(100vh) rotate(-90deg); }
+.rotor.flip { transform-origin: 50% 50%; transform: rotate(180deg); }
+.rotor.flip.pillar { transform: translateX(-50%) rotate(180deg); }
+.rotor.flip.wide { transform: translateY(-50%) rotate(180deg); }
 .idle .rotor { cursor: none; }
 
 /* 무대 */
