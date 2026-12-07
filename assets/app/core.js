@@ -7,6 +7,27 @@
     return s ? s.replace(/assets\/app\/core\.js.*$/, "") : "./";
   })();
 
+  // ------------------------------------------------------------ 렛츠 통합 로그인
+  //  작품 상세 페이지까지 같은 SDK를 쓰도록 core.js 가 직접 붙인다.
+  (function mountLets() {
+    if (window.LetsAuth || document.querySelector('script[data-lets-auth]')) return;
+    if (!document.querySelector('link[data-lets-auth]')) {
+      const l = document.createElement("link");
+      l.rel = "stylesheet"; l.href = BASE + "assets/app/lets-auth.css"; l.setAttribute("data-lets-auth", "");
+      document.head.appendChild(l);
+    }
+    const s = document.createElement("script");
+    s.src = BASE + "assets/app/lets-auth.js"; s.setAttribute("data-lets-auth", ""); s.defer = true;
+    s.onload = function () {
+      ["lets-cloud.js", "lets-account-panel.js"].forEach(function (f) {
+        const c = document.createElement("script");
+        c.src = BASE + "assets/app/" + f; c.defer = true;
+        document.head.appendChild(c);
+      });
+    };
+    document.head.appendChild(s);
+  })();
+
   // ------------------------------------------------------------ 아이콘
   const P = {
     play: '<path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/>',
@@ -795,6 +816,8 @@
       ? `<a class="frame-tab" href="${frameUrl({ list: opts.list })}" aria-label="액자모드 시작"><i class="fr"><i class="tri"></i></i><span>액자</span></a>`
       : `<a href="${BASE}${href}" ${k === tabActive ? 'aria-current="page"' : ""}>${icon(ic)}<span>${label}</span></a>`).join("");
     document.body.appendChild(tb);
+    // 계정 버튼은 통합 로그인 SDK 가 머리말에 붙인다 (머리말이 새로 그려질 때마다 다시)
+    if (window.LetsAuth) setTimeout(() => window.LetsAuth.mount(h), 0);
     return h;
   }
 
