@@ -1,11 +1,11 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-07T04:39:25+00:00"
+    "updated_at": "2026-12-07T07:25:19+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-07T04:42:29+00:00"
+    "updated_at": "2026-12-07T07:27:21+00:00"
   },
   "met": {
     "paintings": {
@@ -19,12 +19,13 @@
       "done": true
     },
     "photos": {
-      "offset": 9900,
-      "got": 560
+      "offset": 10000,
+      "got": 560,
+      "done": true
     },
     "topics": {
-      "word": 71
+      "word": 106
     },
-    "updated_at": "2026-12-07T04:48:50+00:00"
+    "updated_at": "2026-12-07T07:32:29+00:00"
   }
 }
