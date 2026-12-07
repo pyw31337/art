@@ -124,7 +124,10 @@
         <button type="button" class="dchip ic" id="btnPlaylist" aria-label="재생목록 보기" title="재생목록 (L)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
         <button type="button" class="dchip ic" id="btnShuffle" aria-pressed="true" aria-label="셔플 켜기·끄기" title="셔플 (Z)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button>
         <button type="button" class="dchip" id="btnMusic" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="musicName">음악 꺼짐</span><span class="dim" id="musicDuck"></span></button>
-        <button type="button" class="dchip" id="btnFx" data-fx-bar aria-pressed="false" aria-controls="fxBar" title="터치 효과 고르기 (E)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><span>효과</span></button>
+        <span class="fxwrap">
+          <button type="button" class="dchip" id="btnFx" data-fx-bar aria-pressed="false" aria-controls="fxBar" title="터치 효과 고르기 (E)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><span>효과</span></button>
+          <div class="fxbar" id="fxBar" data-fx-mode role="group" aria-label="터치 효과 고르기" hidden></div>
+        </span>
         <button type="button" class="dchip" id="btnScript" aria-pressed="false" aria-controls="script">포커스 스크립트</button>
         <button type="button" class="dchip ic" id="btnSettings" aria-label="액자 설정">__settings__</button>
         <button type="button" class="dchip ic" id="btnFs" aria-label="전체화면">__expand__</button>
@@ -132,7 +135,6 @@
       </div>
 
       <!-- 아래: 로어서드 + 자막 + 재생바 + 컨트롤 -->
-      <div class="fxbar chrome-part" id="fxBar" data-fx-mode role="group" aria-label="터치 효과 고르기" hidden></div>
       <div class="fbottom" id="fbottom">
         <section class="lower" id="lower" aria-label="지금 걸린 작품">
           <div class="lt-k" id="lKick">지금 걸린 작품</div>
