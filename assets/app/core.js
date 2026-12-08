@@ -780,14 +780,14 @@
 
   // ------------------------------------------------------------ 레이아웃
   // 메뉴: 홈 · 미술관 · 작가 · 테마 · 시대 · 도슨트 · 내 액자 (모바일은 하단 탭바 5칸 + 가운데 액자 버튼)
+  /* 홈은 상단 로고(렛츠아트)가 맡는다 — LDS v4 머리말 규칙. 메뉴는 2~4자 명사. */
   const NAV = [
-    ["home", "홈", "index.html"],
     ["museum", "미술관", "explore.html?tab=museum"],
     ["artist", "작가", "explore.html?tab=artist"],
     ["theme", "테마", "explore.html?tab=theme"],
     ["era", "시대", "explore.html?tab=era"],
     ["docent", "도슨트", "explore.html?tab=docent"],
-    ["taste", "내 취향", "taste.html"],
+    ["taste", "취향", "taste.html"],
     ["mypage", "마이페이지", "#"],
   ];
   const TABBAR = [["home", "홈", "index.html", "home"], ["explore", "탐색", "explore.html?tab=museum", "search"], ["frame", "액자", null, null], ["mood", "무드", "index.html#moods", "music"], ["settings", "내 액자", "settings.html", "heart"]];
