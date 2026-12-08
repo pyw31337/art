@@ -554,6 +554,38 @@ def main():
             "korean": a.get("category") == "asian_art" and ("한국" in (a.get("location") or a.get("museum") or "")),
         }
 
+    # ---------- 2-2) 조각 명작 (렛츠아트가 고른 목록 · 위키미디어 공용의 자유 이용 사진)
+    #  미술관 API 에 없는 대표 조각(베일을 쓴 그리스도, 베르니니, 카노바, 로댕 …)을 한국어 해설과 함께 넣는다.
+    #  사진 주소·라이선스는 scripts/enrich/commons_sculptures.py 가 공용 API 로 확인해 적어 둔 값을 그대로 쓴다.
+    sculpt_db = load("curated_sculptures.json", {}) or {}
+    sculpt_works: list[dict] = []
+    for a in sculpt_db.get("sculptures", []):
+        if not a.get("img") or not a.get("id"):
+            continue
+        wid = a["id"]
+        rights = a.get("rights") or "open"
+        title_ko, title_en = clean(a.get("title_kr")), clean(a.get("title_en"))
+        artist_ko, artist_en = strip_paren(a.get("artist_name_kr")), strip_paren(a.get("artist_name_en"))
+        remember_name(artist_en, artist_ko)
+        w_ = {
+            "id": wid, "title": title_ko or title_en, "title_en": title_en if title_en != (title_ko or title_en) else "",
+            "artist": artist_ko or artist_en or "작가 미상", "artist_en": artist_en,
+            "year": a.get("year"), "medium": clean(a.get("medium")), "dims": clean(a.get("dimensions")),
+            "museum_id": a.get("museum_key") or None, "museum_label": clean(a.get("museum")),
+            "source": "wd", "rights": rights,
+            "source_url": a.get("source_url") or a.get("image_page") or "",
+            "img": a.get("img"), "thumb": a.get("thumb"), "w": a.get("w"), "h": a.get("h"),
+            "desc": clean(a.get("description")), "desc_en": "", "curator": real_note(a.get("curator_notes")),
+            "tags": " ".join(a.get("aesthetic_elements") or []), "genre": "sculpture",
+            "fame": a.get("fame") or 60, "object": True,  # 조각은 회화 목록(오늘의 명작·셔플)에 섞지 않는다
+            "image_page": a.get("image_page") or "",
+            "license": a.get("license") if rights in ("open", "kogl") else "",
+            "credit": a.get("credit") or "", "license_url": a.get("license_url") or "",
+            "korean": "대한민국" in (a.get("location") or ""), "subj": [], "origin": "",
+        }
+        works[wid] = w_
+        sculpt_works.append(w_)
+
     # 잘못 올라간 대표 이미지 교정 (config/image_fixes.json) — 예전 이미지로 잰 초점은 버린다
     try:
         image_fixes = json.loads((ROOT / "config" / "image_fixes.json").read_text(encoding="utf-8"))
@@ -933,7 +965,8 @@ def main():
     for t in tcfg.get("themes", []):
         members = unified.theme_members(t, everything)
         # 큐레이션: pin_ids(맨 앞에 둘 작품) · cover_ids(대표 이미지 후보, 앞에서부터) — config/themes.json
-        pins = [ev_by_id[i] for i in (t.get("cover_ids") or []) + (t.get("pin_ids") or []) if i in ev_by_id]
+        # 목록 맨 앞 순서는 pin_ids, 대표 이미지만 cover_ids — 둘을 따로 둔 테마도 있다 (예: 조각)
+        pins = [ev_by_id[i] for i in (list(t.get("pin_ids") or []) + list(t.get("cover_ids") or [])) if i in ev_by_id]
         if pins:
             pin_set = {w["id"] for w in pins}
             members = list({w["id"]: w for w in pins}.values()) + [w for w in members if w["id"] not in pin_set]
@@ -1104,6 +1137,11 @@ def main():
     rnd.shuffle(rest)
     highlights = rich_ok + fill + rich_unv + rest[: max(0, 120 - len(rich_ok) - len(fill) - len(rich_unv))]
     write_list("special", "highlights", highlights, "오늘의 명작")
+    # 조각 명작 — 손으로 고른 대표 조각만 모은 목록 (홈 '조각 액자'·액자 재생목록이 그대로 쓴다)
+    if sculpt_works:
+        write_list("special", "sculpture", sculpt_works, "조각 명작",
+                   {"meta": {"desc": "베일을 쓴 그리스도부터 로댕까지, 세계의 대표 조각",
+                             "cover_id": sculpt_works[0]["id"], "thumb_id": sculpt_works[0]["id"]}})
     # 전체 셔플도 이용조건이 확인된 회화로 (모자라면 나머지로 채움)
     mix_ok = [w for w in paintings if rights_tier(w) < 2]
     rnd.shuffle(mix_ok)
@@ -1180,9 +1218,16 @@ def main():
     # 작품별 정적 상세 페이지 + 사이트맵
     import render_pages  # scripts/render_pages.py
     theme_names = {t["id"]: t["name"] for t in themes}
-    for w in everything:
-        write_if_changed(PAGES / f"{w['id']}.html", render_pages.work_page(details[w["id"]], theme_names, SITE))
-    remove_stale(PAGES, "*.html")
+    # LETSART_PAGES=new → 아직 없는 작품 페이지만 새로 쓴다 (전체 3만여 장을 다시 쓰지 않는다).
+    pages_mode = os.environ.get("LETSART_PAGES", "all")
+    for w in (everything if pages_mode != "none" else []):
+        page = PAGES / f"{w['id']}.html"
+        if pages_mode == "new" and page.exists():
+            WRITTEN.add(page.resolve())
+            continue
+        write_if_changed(page, render_pages.work_page(details[w["id"]], theme_names, SITE))
+    if pages_mode == "all":
+        remove_stale(PAGES, "*.html")
     urls = [SITE, SITE + "explore.html"] + [f"{SITE}w/{w['id']}.html" for w in everything]
     urls += [f"{SITE}collection.html?type={k}&amp;id={i}" for k, coll in (("museum", museums), ("theme", themes), ("artist", artists), ("era", era_index)) for i in [c["id"] for c in coll]]
     write_if_changed(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -1224,6 +1269,8 @@ def main():
               "genres": [{"id": g, "name": n, "count": sum(1 for w in everything if w.get("genre_code") == g)} for g, n in unified.GENRES.items()],
               "topics": sorted(topic_index, key=lambda x: -x["count"]),
               "collections": [
+                  {"id": "special:sculpture", "name": "조각 명작", "count": len(sculpt_works),
+                   "thumb": unified.sharp_thumb(sculpt_works[0]) if sculpt_works else "", "cover": (sculpt_works[0]["img"] if sculpt_works else "")},
                   {"id": "special:masterpieces", "name": "큐레이션 명작", "count": len(masterpieces),
                    "thumb": (masterpieces[0]["thumb"] if masterpieces else ""), "cover": (masterpieces[0]["img"] if masterpieces else ""),
                    "museums": sorted(minor_ids)},
@@ -1554,6 +1601,8 @@ def wm_size(url: str, width: int) -> str:
 
 def load_photos() -> list[dict]:
     """노드들이 모은 풍경 사진 (data/catalog/<node>/photos.jsonl), 사진 ID 로 중복 제거."""
+    if os.environ.get("LETSART_NO_PHOTOS") == "1":  # 작품 데이터만 빠르게 확인할 때 (사진 갤러리는 빼고 빌드)
+        return []
     seen, out = set(), []
     grades = cat_lib.load_json(ROOT / "data/media/photo_grades.json", {}) or {}
     us_meta = cat_lib.load_json(ROOT / "data/enrich/unsplash_meta.json", {}) or {}  # Unsplash 사진가 프로필 링크 보강 (scripts/collect/unsplash_collector.py)
@@ -1722,7 +1771,11 @@ def docent_script(w: dict) -> list[dict]:
     mk = medium_ko(w.get("medium") or "")
     yy = f"{y}년" if isinstance(y, int) or (isinstance(y, str) and re.fullmatch(r"\d{3,4}", y.strip())) else (f"{y}에" if y else "")
     if yy and mk:
-        out.append({"l": "ko", "t": f"{yy.rstrip('에')}, {mk}로 완성한 작품입니다." if yy.endswith("년") else f"{yy} {mk}로 완성한 작품입니다.", "g": "meta"})
+        # 조사 '로/으로': 받침이 없거나 ㄹ 받침이면 '로', 그 밖의 받침이면 '으로' (대리석으로 · 청동으로 · 도자기로)
+        _last = next((c for c in reversed(mk) if re.match(r"[가-힣]", c)), "")
+        _jong = (ord(_last) - 0xAC00) % 28 if _last else 0
+        ro = "로" if _jong in (0, 8) else "으로"
+        out.append({"l": "ko", "t": f"{yy.rstrip('에')}, {mk}{ro} 완성한 작품입니다." if yy.endswith("년") else f"{yy} {mk}{ro} 완성한 작품입니다.", "g": "meta"})
     elif yy:
         out.append({"l": "ko", "t": f"{yy.rstrip('에')}에 제작되었습니다." if yy.endswith("년") else f"{yy} 제작되었습니다.", "g": "meta"})
     if w.get("museum_name"):

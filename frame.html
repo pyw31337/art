@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko" data-lets-app="art">
 <head>
-<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso3"></script>
+<script>window.LETS_SEARCH={more:'explore.html?tab=search&q={q}'};</script>
+<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=search2"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F5F2EC">
@@ -140,6 +141,7 @@
       <!-- 위: 브랜드 · 재생목록 · 보기 방식 · 방향 · 음악 · 포커스 스크립트 · 닫기 -->
       <div class="ftop chrome-part" id="ftop">
         <div class="brand">렛츠아트<button type="button" id="btnList" class="lname" aria-label="재생목록 바꾸기"></button></div>
+        <button type="button" class="dchip" id="btnSculpture" aria-pressed="false" title="조각 작품만 모아서 액자로 보기">조각만</button>
         <div class="ml"></div>
         <div class="dseg" id="segMode" role="group" aria-label="보기 방식"><button type="button" data-v="fit">작품 전체</button><button type="button" data-v="cinematic">시네마틱</button></div>
         <div class="dseg" id="segOrient" role="group" aria-label="화면 방향"><button type="button" data-v="landscape">가로</button><button type="button" data-v="portrait">세로</button></div>

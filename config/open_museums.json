@@ -1236,6 +1236,222 @@
    "enwiki": "National Museum of Korea",
    "cap": 400,
    "desc": "국립중앙박물관은 대한민국 서울특별시 용산구 서빙고로 137번지에 위치한 국립박물관이다. 1909년 대한제국 시절 개관한 창경궁의 제실박물관을 모태로 하고 있으며, 일제강점기 조선총독부 박물관 시절을 거쳐 1945년 8·15 광복 직후 설립된 '국립박물관'이 조선총독부 박물관의 소장품을 인수하는 형식으로 역사를 이어나갔다."
+  },
+  {
+   "id": "vatican",
+   "name": "바티칸 미술관",
+   "name_en": "Vatican Museums",
+   "city": "바티칸",
+   "url": "https://www.museivaticani.va/",
+   "cap": 400,
+   "desc": "교황의 컬렉션을 바탕으로 16세기부터 모인 세계 최대 규모의 미술관. 라오콘 군상과 벨베데레의 아폴론, 미켈란젤로의 피에타가 있는 성 베드로 대성당과 이어집니다."
+  },
+  {
+   "id": "sansevero",
+   "name": "나폴리 산세베로 예배당",
+   "name_en": "Cappella Sansevero",
+   "city": "이탈리아 나폴리",
+   "url": "https://www.museosansevero.it/",
+   "cap": 400,
+   "desc": "18세기 나폴리의 연금술사 라이몬도 디 상그로 왕자가 꾸민 가족 예배당. 베일을 쓴 그리스도와 수줍음, 기만에서 벗어남 등 대리석 베일 조각으로 유명합니다."
+  },
+  {
+   "id": "accademia",
+   "name": "피렌체 아카데미아 미술관",
+   "name_en": "Galleria dell'Accademia",
+   "city": "이탈리아 피렌체",
+   "url": "https://www.galleriaaccademiafirenze.it/",
+   "cap": 400,
+   "desc": "미켈란젤로의 다비드가 전용 돔 아래 서 있는 미술관. 미완성 노예상과 피렌체 회화 컬렉션을 함께 볼 수 있습니다."
+  },
+  {
+   "id": "bargello",
+   "name": "피렌체 바르젤로 국립미술관",
+   "name_en": "Bargello",
+   "city": "이탈리아 피렌체",
+   "url": "https://www.bargellomusei.beniculturali.it/",
+   "cap": 400,
+   "desc": "13세기 경찰서 건물을 미술관으로 바꾼 곳. 도나텔로의 다비드와 성 게오르기우스, 잠볼로냐의 메르쿠리우스 등 르네상스 조각이 모여 있습니다."
+  },
+  {
+   "id": "loggia",
+   "name": "피렌체 로자 데이 란치",
+   "name_en": "Loggia dei Lanzi",
+   "city": "이탈리아 피렌체",
+   "url": "https://it.wikipedia.org/wiki/Loggia_dei_Lanzi",
+   "cap": 400,
+   "desc": "시뇨리아 광장 한쪽에 열린 야외 조각 갤러리. 첼리니의 페르세우스와 잠볼로냐의 사비니 여인들의 납치가 사방에서 보입니다."
+  },
+  {
+   "id": "venice_colleoni",
+   "name": "베네치아 콜레오니 광장",
+   "name_en": "Campo Santi Giovanni e Paolo",
+   "city": "이탈리아 베네치아",
+   "url": "https://en.wikipedia.org/wiki/Equestrian_statue_of_Bartolomeo_Colleoni",
+   "cap": 400,
+   "desc": "베로키오의 콜레오니 기마상이 서 있는 베네치아의 광장. 르네상스 기마상의 걸작을 거리에서 바로 만날 수 있습니다."
+  },
+  {
+   "id": "san_pietro_vincoli",
+   "name": "로마 산 피에트로 인 빈콜리 성당",
+   "name_en": "San Pietro in Vincoli",
+   "city": "이탈리아 로마",
+   "url": "https://en.wikipedia.org/wiki/San_Pietro_in_Vincoli",
+   "cap": 400,
+   "desc": "사슬 성당으로 불리는 로마의 성당. 미켈란젤로의 모세가 교황 율리우스 2세 무덤의 중심에 서 있습니다."
+  },
+  {
+   "id": "santa_maria_vittoria",
+   "name": "로마 산타 마리아 델라 비토리아 성당",
+   "name_en": "Santa Maria della Vittoria",
+   "city": "이탈리아 로마",
+   "url": "https://en.wikipedia.org/wiki/Santa_Maria_della_Vittoria,_Rome",
+   "cap": 400,
+   "desc": "베르니니의 성녀 테레사의 법열이 코르나로 예배당에 설치된 바로크 성당. 조각과 건축, 빛을 한 무대에 엮은 연출을 볼 수 있습니다."
+  },
+  {
+   "id": "rodin",
+   "name": "파리 로댕 미술관",
+   "name_en": "Musée Rodin",
+   "city": "프랑스 파리",
+   "url": "https://www.musee-rodin.fr/",
+   "cap": 400,
+   "desc": "로댕이 말년에 살던 비롱 저택과 장미 정원. 생각하는 사람, 키스, 지옥의 문이 정원과 전시실에 함께 있습니다."
+  },
+  {
+   "id": "calais",
+   "name": "칼레 시청 앞",
+   "name_en": "Place de l'Hôtel de Ville, Calais",
+   "city": "프랑스 칼레",
+   "url": "https://en.wikipedia.org/wiki/The_Burghers_of_Calais",
+   "cap": 400,
+   "desc": "로댕의 칼레의 시민이 시청 앞 광장에 서 있는 도시. 백년전쟁 때 목숨을 건 여섯 시민을 기리는 군상입니다."
+  },
+  {
+   "id": "olympia",
+   "name": "올림피아 고고학 박물관",
+   "name_en": "Archaeological Museum of Olympia",
+   "city": "그리스 올림피아",
+   "url": "https://www.culture.gov.gr/",
+   "cap": 400,
+   "desc": "고대 올림픽이 열린 제우스 신전 터 옆의 박물관. 프락시텔레스의 헤르메스와 아기 디오니소스가 대표작입니다."
+  },
+  {
+   "id": "neues_museum",
+   "name": "베를린 신박물관",
+   "name_en": "Neues Museum",
+   "city": "독일 베를린",
+   "url": "https://www.smb.museum/museen-einrichtungen/neues-museum/",
+   "cap": 400,
+   "desc": "베를린 박물관섬의 신박물관. 고대 이집트 컬렉션의 네페르티티 흉상이 이곳의 얼굴입니다."
+  },
+  {
+   "id": "mann",
+   "name": "나폴리 국립고고학박물관",
+   "name_en": "Museo Archeologico Nazionale di Napoli",
+   "city": "이탈리아 나폴리",
+   "url": "https://mann-napoli.it/",
+   "cap": 400,
+   "desc": "폼페이와 헤르쿨라네움에서 나온 고대 로마 유물의 보고. 파르네세의 헤라클레스와 파르네세 소장 조각이 한자리에 있습니다."
+  },
+  {
+   "id": "capitoline",
+   "name": "로마 카피톨리니 미술관",
+   "name_en": "Capitoline Museums",
+   "city": "이탈리아 로마",
+   "url": "https://www.museicapitolini.org/",
+   "cap": 400,
+   "desc": "카피톨리노 언덕의 시립 미술관. 죽어가는 갈리아인과 카피톨리노의 늑대가 있는 세계에서 가장 오래된 공공 미술관입니다."
+  },
+  {
+   "id": "glyptothek",
+   "name": "뮌헨 글립토테크",
+   "name_en": "Glyptothek",
+   "city": "독일 뮌헨",
+   "url": "https://www.antike-am-koenigsplatz.mwn.de/",
+   "cap": 400,
+   "desc": "바이에른 왕이 세운 그리스·로마 조각 전문 미술관. 원반 던지는 사람의 로마 사본이 대표작입니다."
+  },
+  {
+   "id": "reggio_calabria",
+   "name": "레조 칼라브리아 국립박물관",
+   "name_en": "Museo Nazionale della Magna Grecia",
+   "city": "이탈리아 레조 칼라브리아",
+   "url": "https://www.museonazionaleromano.beniculturali.it/",
+   "cap": 400,
+   "desc": "리아체 청동상을 보관한 남부 이탈리아의 국립박물관. 1972년 바다에서 건져 올린 두 전사상이 전용 전시실에 있습니다."
+  },
+  {
+   "id": "xian",
+   "name": "시안 병마용 박물관",
+   "name_en": "Terracotta Army Museum",
+   "city": "중국 시안",
+   "url": "https://www.bmy.com.cn/",
+   "cap": 400,
+   "desc": "진시황릉을 지키는 병마용이 발굴 현장 그대로 보존된 박물관. 8천여 점의 흙 인형이 갱도에 늘어서 있습니다."
+  },
+  {
+   "id": "delhi",
+   "name": "뉴델리 국립박물관",
+   "name_en": "National Museum, New Delhi",
+   "city": "인도 뉴델리",
+   "url": "https://nationalmuseumindia.gov.in/",
+   "cap": 400,
+   "desc": "인더스 문명부터 무굴 제국까지 인도 미술 5천 년을 담은 국립박물관. 모헨조다로의 춤추는 소녀가 대표작입니다."
+  },
+  {
+   "id": "liberty_island",
+   "name": "뉴욕 리버티섬",
+   "name_en": "Liberty Island",
+   "city": "미국 뉴욕",
+   "url": "https://www.nps.gov/stli/",
+   "cap": 400,
+   "desc": "자유의 여신상이 서 있는 뉴욕 항의 섬. 프랑스가 미국 독립 100년을 기념해 보낸 상입니다."
+  },
+  {
+   "id": "rio",
+   "name": "리우데자네이루 코르코바두산",
+   "name_en": "Corcovado",
+   "city": "브라질 리우데자네이루",
+   "url": "https://cristoredentoroficial.com.br/",
+   "cap": 400,
+   "desc": "구세주 그리스도상이 도시를 내려다보는 산. 톱니바퀴 열차와 계단으로 정상에 오를 수 있습니다."
+  },
+  {
+   "id": "chatsworth",
+   "name": "영국 채츠워스 하우스",
+   "name_en": "Chatsworth House",
+   "city": "영국 더비셔",
+   "url": "https://www.chatsworth.org/",
+   "cap": 400,
+   "desc": "데번셔 공작의 저택과 정원. 라파엘레 몬티의 베일을 쓴 베스탈이 응접실에 서 있습니다."
+  },
+  {
+   "id": "padua",
+   "name": "파도바 산토 안토니오 대성당 앞",
+   "name_en": "Piazza del Santo, Padua",
+   "city": "이탈리아 파도바",
+   "url": "https://en.wikipedia.org/wiki/Equestrian_Statue_of_Gattamelata",
+   "cap": 400,
+   "desc": "도나텔로의 가타멜라타 기마상이 서 있는 광장. 고대 이후 처음 만들어진 실물 크기 청동 기마상입니다."
+  },
+  {
+   "id": "targu_jiu",
+   "name": "루마니아 타르구 지우",
+   "name_en": "Târgu Jiu",
+   "city": "루마니아 타르구 지우",
+   "url": "https://en.wikipedia.org/wiki/T%C3%A2rgu_Jiu",
+   "cap": 400,
+   "desc": "브랑쿠시가 전몰자를 위해 무한의 기둥과 침묵의 탁자, 키스의 문을 세운 도시. 세 작품이 공원과 강변을 따라 이어집니다."
+  },
+  {
+   "id": "seokguram",
+   "name": "경주 석굴암",
+   "name_en": "Seokguram Grotto",
+   "city": "대한민국 경주",
+   "url": "https://www.heritage.go.kr/",
+   "cap": 400,
+   "desc": "토함산 중턱의 인공 석굴 사원. 본존불이 동해를 바라보고 감실의 보살·제자가 둘러싼 통일신라 불교 조각의 정점입니다."
   }
  ]
 }
