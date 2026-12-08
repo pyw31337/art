@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-08T01:49:34+00:00",
+ "generated_at": "2026-12-08T02:21:11+00:00",
  "build": {
-  "id": "776f282b57ed",
-  "built_at": "2026-12-08T01:47:18+00:00",
+  "id": "405f6f533b52",
+  "built_at": "2026-12-08T02:19:08+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -53,9 +53,9 @@
  },
  "coverage": {
   "r2_images": {
-   "n": 39164,
+   "n": 39464,
    "of": 66143,
-   "pct": 59.2
+   "pct": 59.7
   },
   "docent_ko": {
    "n": 4426,
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-08T01:22:36+00:00",
-    "cursor_age_hours": 0.4,
+    "cursor_age_hours": 1.0,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-08T01:24:22+00:00",
-    "cursor_age_hours": 0.4,
+    "cursor_age_hours": 0.9,
     "auto": true
    },
    {
@@ -238,7 +238,7 @@
      "topic:field": "cursor:AoREQ3eqm+zgjQM/Li8xMjMvaHR0cHNfX193d3dfc2VhcmNoY3VsdHVyZV9ncl9hZ2dyZWdhdG9yX2VkbV9tZWR1c2FfMDAwMTE0XzNfMjg3NG1hb"
     },
     "cursor_updated_at": "2026-12-07T02:22:57+00:00",
-    "cursor_age_hours": 23.4,
+    "cursor_age_hours": 24.0,
     "auto": false
    },
    {
@@ -256,7 +256,7 @@
      "topics": "1곳 · 합계 224"
     },
     "cursor_updated_at": "2026-12-08T01:29:42+00:00",
-    "cursor_age_hours": 0.3,
+    "cursor_age_hours": 0.9,
     "auto": true
    },
    {
@@ -272,7 +272,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-07T02:22:51+00:00",
-    "cursor_age_hours": 23.4,
+    "cursor_age_hours": 24.0,
     "auto": false
    },
    {
@@ -299,7 +299,7 @@
      "topicu:umbrella": "1곳 · 합계 200"
     },
     "cursor_updated_at": "2026-12-07T02:22:54+00:00",
-    "cursor_age_hours": 23.4,
+    "cursor_age_hours": 24.0,
     "auto": false
    },
    {
@@ -315,7 +315,7 @@
      "idx": 72
     },
     "cursor_updated_at": "2026-12-07T02:25:28+00:00",
-    "cursor_age_hours": 23.4,
+    "cursor_age_hours": 23.9,
     "auto": false
    }
   ],
@@ -336,7 +336,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-08T01:47:18+00:00"
+    "built_at": "2026-12-08T02:19:08+00:00"
    }
   },
   "nodes": [
@@ -354,7 +354,7 @@
      "standardize"
     ],
     "finished_at": "2026-12-08T01:45:53+00:00",
-    "age_hours": 0.1,
+    "age_hours": 0.6,
     "vault_free_gb": 367.5,
     "vault_total_gb": 536.7,
     "materialize": {
@@ -375,15 +375,15 @@
      "materialize",
      "naturalize"
     ],
-    "finished_at": "2026-12-08T00:07:56+00:00",
-    "age_hours": 1.7,
-    "vault_free_gb": 4005.4,
+    "finished_at": "2026-12-08T02:17:35+00:00",
+    "age_hours": 0.1,
+    "vault_free_gb": 3997.4,
     "vault_total_gb": 5000.6,
     "materialize": {
-     "processed": 298,
-     "uploaded": 298,
+     "processed": 300,
+     "uploaded": 300,
      "vault_only": 0,
-     "failed": 2
+     "failed": 0
     },
     "voice_engine": null
    }
@@ -1850,7 +1850,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1287MB",
+   "detail": "1288MB",
    "count": null,
    "action": null
   },
@@ -1872,17 +1872,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1287294051,
+  "site_bytes": 1287650678,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 647852884,
-   "w": 512582399,
+   "data": 648157311,
+   "w": 512634599,
    "assets": 117839011,
    "app": 9019757
   },
   "r2": {
    "measured_at": "2026-12-07T04:12:37+00:00",
-   "age_hours": 21.6,
+   "age_hours": 22.1,
    "bucket": "letsart-masterpieces",
    "objects": 80907,
    "bytes": 12822029075,
@@ -1940,8 +1940,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261208T014932Z",
-  "observability_observed_at": "2026-12-08T01:49:32.284372+00:00"
+  "observability_run_id": "art-20261208T022109Z",
+  "observability_observed_at": "2026-12-08T02:21:09.817871+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
