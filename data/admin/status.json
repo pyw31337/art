@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-08T09:32:15+00:00",
+ "generated_at": "2026-12-08T09:36:07+00:00",
  "build": {
-  "id": "2da96c1f1d5e",
-  "built_at": "2026-12-08T09:30:36+00:00",
+  "id": "9d8fdca49d98",
+  "built_at": "2026-12-08T09:34:02+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -53,9 +53,9 @@
  },
  "coverage": {
   "r2_images": {
-   "n": 43172,
+   "n": 42929,
    "of": 67936,
-   "pct": 63.5
+   "pct": 63.2
   },
   "docent_ko": {
    "n": 5765,
@@ -68,14 +68,14 @@
    "pct": 0.1
   },
   "focal": {
-   "n": 43185,
+   "n": 42385,
    "of": 104486,
-   "pct": 41.3
+   "pct": 40.6
   },
   "palette": {
-   "n": 813,
+   "n": 418,
    "of": 67936,
-   "pct": 1.2
+   "pct": 0.6
   },
   "rights_verified": {
    "n": 56039,
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-08T07:23:45+00:00",
-    "cursor_age_hours": 2.1,
+    "cursor_age_hours": 2.2,
     "auto": true
    },
    {
@@ -318,7 +318,7 @@
      "idx": 72
     },
     "cursor_updated_at": "2026-12-07T02:25:28+00:00",
-    "cursor_age_hours": 31.1,
+    "cursor_age_hours": 31.2,
     "auto": false
    }
   ],
@@ -339,7 +339,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-08T09:30:36+00:00"
+    "built_at": "2026-12-08T09:34:02+00:00"
    }
   },
   "nodes": [
@@ -2038,7 +2038,7 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 61301,
+   "count": 62101,
    "action": null
   },
   {
@@ -2064,7 +2064,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1314MB",
+   "detail": "1312MB",
    "count": null,
    "action": null
   },
@@ -2086,17 +2086,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1314230664,
+  "site_bytes": 1311652067,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 661665655,
-   "w": 523506815,
+   "data": 659285157,
+   "w": 523308716,
    "assets": 117837256,
    "app": 11220938
   },
   "r2": {
-   "measured_at": "2026-12-08T09:29:41+00:00",
-   "age_hours": 0.0,
+   "measured_at": "2026-12-07T04:12:37+00:00",
+   "age_hours": 29.4,
    "bucket": "letsart-masterpieces",
    "objects": 101121,
    "bytes": 15826638360,
@@ -2154,8 +2154,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261208T093214Z",
-  "observability_observed_at": "2026-12-08T09:32:14.161318+00:00"
+  "observability_run_id": "art-20261208T093606Z",
+  "observability_observed_at": "2026-12-08T09:36:06.300951+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
