@@ -418,3 +418,6 @@ img.img-miss { opacity: 0 !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* 다크 모드 — 사진 위 안내 알약(작품을 만지거나 눌러 보세요) */
+html[data-theme="dark"] .fx-hint { background: color-mix(in srgb, var(--lds-surface-1, #fff) 92%, transparent); color: var(--ink); }

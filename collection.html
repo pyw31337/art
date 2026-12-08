@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko" data-lets-app="art">
 <head>
-<script>window.LETS_SEARCH={hide:'.la-search, .m-search',more:'explore.html?tab=search&q={q}'};</script>
-<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=search2"></script>
+<script>window.LETS_SEARCH={more:'explore.html?tab=search&q={q}'};</script>
+<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=dark1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F5F2EC">
@@ -26,8 +26,8 @@
     .c-hero .hero-credit { position: absolute; z-index: 2; right: var(--gutter); bottom: 16px; font-size: 12px; color: rgba(255,255,255,.62); }
     .c-hero .hero-credit:hover { color: #fff; }
     .c-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-    .c-actions .btn-primary { background: #fff; color: var(--ink); }
-    .c-actions .btn-primary:hover { background: #F1EEE8; }
+    .c-actions .btn-primary { background: color-mix(in srgb, var(--lds-surface-1, #fff) 96%, transparent); color: var(--ink); }
+    .c-actions .btn-primary:hover { background: var(--bg-2, #F1EEE8); }
     .c-actions .btn-ghost { border-color: rgba(255,255,255,.55); color: #fff; }
     .c-actions .btn-ghost:hover { background: rgba(255,255,255,.12); border-color: #fff; }
     @media (max-width: 820px) {
@@ -78,19 +78,6 @@
     .artist-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px 28px; margin-top: 28px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .artist-facts dt { font-size: 12px; font-weight: 700; color: var(--faint); letter-spacing: .02em; }
     .artist-facts dd { font-size: 15px; color: var(--ink); margin-top: 4px; }
-    .artist-facts dt { display: flex; align-items: center; gap: 5px; }
-    .artist-facts dt .icon { width: 14px; height: 14px; color: var(--teal-d); flex: none; }
-    .artist-facts .map { color: var(--teal-d); font-size: 13px; font-weight: 600; white-space: nowrap; margin-left: 4px; }
-    .artist-facts .term { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-    .artist-facts .term:hover { color: var(--teal-d); text-decoration-color: currentColor; }
-    .artist-facts .place { display: block; }
-    .artist-facts .term.ext::after { content: " ↗"; font-size: 11px; color: var(--mute); }
-    .artist-facts .wlinks { display: flex; flex-direction: column; gap: 6px; }
-    .artist-facts .wl { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
-    .artist-facts .wl img { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; flex: none; background: #e9e5dd; }
-    .artist-facts .wl span { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-    .artist-facts .wl:hover span { color: var(--teal-d); text-decoration-color: currentColor; }
-    .artist-facts .wl.none span::after { content: " 검색"; font-size: 11px; color: var(--mute); }
     .section-subhead { display: flex; align-items: center; gap: 10px; margin: 44px 0 18px; font-family: var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); }
     .section-subhead .icon { width: 20px; height: 20px; color: var(--teal-d); }
     .timeline-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 28px; }
@@ -119,16 +106,10 @@
     .chapter-p { font-size: 15px; color: var(--ink-2); line-height: 1.85; margin-top: 10px; max-width: 72ch; white-space: pre-line; }
     .chapter-item:not([open]) .chapter-p { display: none; }
     .artist-places { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 28px; }
-    .artist-places li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; display: flex; align-items: center; gap: 12px; }
-    .artist-places .thumb { flex: none; width: 76px; height: 56px; border-radius: 10px; overflow: hidden; background: #e9e5dd; display: grid; place-items: center; color: var(--mute); }
-    .artist-places .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; grid-area: 1 / 1; }
-    .artist-places .thumb .icon { width: 24px; height: 24px; grid-area: 1 / 1; opacity: .5; }
-    .artist-places .thumb:has(img) .icon { display: none; }
-    .artist-places .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .artist-places .txt > a { font-weight: 700; color: var(--ink); }
-    .artist-places .txt > a:hover { color: var(--teal-d); }
+    .artist-places li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .artist-places li > a:first-child { font-weight: 700; color: var(--ink); }
     .artist-places span { color: var(--mute); font-size: 13px; }
-    .artist-places .map { margin-left: auto; color: var(--teal-d); font-size: 13px; font-weight: 600; white-space: nowrap; flex: none; }
+    .artist-places .map { margin-left: auto; color: var(--teal-d); font-size: 13px; font-weight: 600; }
     .artist-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .artist-links a { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink-2); }
     .artist-links a:hover { border-color: var(--ink-2); color: var(--ink); }
@@ -182,7 +163,6 @@
     <div class="more-wrap"><button class="btn btn-ghost" id="more" hidden>더 보기</button></div>
   </main>
   <script src="assets/app/core.js"></script>
-  <script src="assets/app/fx.js"></script>
   <script>
   (async function () {
     const { icon, esc, img, fmt, qs } = LA;
@@ -254,33 +234,7 @@
 
         // 3-1. 한눈에 보는 기본 정보 (위키데이터)
         if (artistData.facts && artistData.facts.length) {
-          // 항목마다 Lucide 아이콘 · 장소는 좌표 지도/거리뷰(좁은 곳만) · 사조·장르는 용어 사전으로
-          const FICON = { "생몰": "hourglass", "출생지": "pin", "사망지": "pin", "묘소": "flower", "살았던 곳": "home", "국적": "flag", "직업": "briefcase",
-            "사조": "palette", "장르": "shapes", "스승": "cap", "제자": "users", "영향을 받은 인물": "sparkles", "대표작": "star" };
-          const geoLinks = (o) => (o.maps ? ` <a class="map" href="${esc(o.maps)}" target="_blank" rel="noopener" title="구글 지도에서 보기">지도 ↗</a>` : "")
-            + (o.street ? ` <a class="map" href="${esc(o.street)}" target="_blank" rel="noopener" title="구글 거리뷰로 현장 보기">거리뷰 ↗</a>` : "");
-          html += `<dl class="artist-facts">${artistData.facts.map((f) => {
-            let v = esc(f.v);
-            if (f.k === "사조" || f.k === "장르") {
-              v = f.v.split(",").map((t) => t.trim()).filter(Boolean)
-                .map((term) => `<a class="term" href="glossary.html?term=${encodeURIComponent(term)}">${esc(term)}</a>`).join(", ");
-            } else if (f.items && (f.k === "스승" || f.k === "제자")) {
-              // 우리 카탈로그 작가면 작가 페이지로, 아니면 위키백과 검색으로
-              v = f.items.map((it) => it.artist
-                ? `<a class="term" href="collection.html?type=artist&id=${encodeURIComponent(it.artist)}">${esc(it.v)}</a>`
-                : `<a class="term ext" href="${esc(it.wiki)}" target="_blank" rel="noopener" title="위키백과에서 찾기">${esc(it.v)}</a>`).join(", ");
-            } else if (f.items && f.k === "대표작") {
-              // 우리 카탈로그 작품이면 작품 페이지로(썸네일 함께), 없으면 작품 검색
-              v = `<span class="wlinks">${f.items.map((it) => it.work
-                ? `<a class="wl" href="${esc(LA.workUrl(it.work))}">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span>${esc(it.v)}</span></a>`
-                : `<a class="wl none" href="${esc(it.search)}" title="작품 검색"><span>${esc(it.v)}</span></a>`).join("")}</span>`;
-            } else if (f.items) {
-              v = f.items.map((it) => `<span class="place">${esc(it.v)}${geoLinks(it)}</span>`).join("");
-            } else {
-              v += geoLinks(f);
-            }
-            return `<div><dt>${icon(FICON[f.k] || "info")}${esc(f.k)}</dt><dd>${v}</dd></div>`;
-          }).join("")}</dl>`;
+          html += `<dl class="artist-facts">${artistData.facts.map((f) => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join("")}</dl>`;
         }
 
         // 4. 생애 연표 타임라인 (Timeline UI)
@@ -351,11 +305,9 @@
 
         // 7. 작품을 볼 수 있는 곳 (우리 카탈로그의 소장 미술관)
         if (artistData.places && artistData.places.length) {
-          html += `<div class="section-subhead">${icon("landmark")} 작품을 볼 수 있는 곳</div>
-            <ul class="artist-places">${artistData.places.map((pl) => `<li>
-              <a class="thumb" href="collection.html?type=museum&id=${encodeURIComponent(pl.id)}" tabindex="-1" aria-hidden="true">${pl.thumb ? `<img src="${esc(pl.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('none');this.remove()">` : ""}${icon("landmark")}</a>
-              <div class="txt"><a href="collection.html?type=museum&id=${encodeURIComponent(pl.id)}">${esc(pl.name)}</a>
-              <span>${esc(pl.city || "")}${pl.city ? " · " : ""}${fmt(pl.count)}점</span></div>${pl.maps_url ? ` <a class="map" href="${esc(pl.maps_url)}" target="_blank" rel="noopener">지도 ↗</a>` : ""}</li>`).join("")}</ul>`;
+          html += `<div class="section-subhead">${icon("museum")} 작품을 볼 수 있는 곳</div>
+            <ul class="artist-places">${artistData.places.map((pl) => `<li><a href="collection.html?type=museum&id=${encodeURIComponent(pl.id)}">${esc(pl.name)}</a>
+              <span>${esc(pl.city || "")} · ${fmt(pl.count)}점</span>${pl.maps_url ? ` <a class="map" href="${esc(pl.maps_url)}" target="_blank" rel="noopener">지도 ↗</a>` : ""}</li>`).join("")}</ul>`;
         }
         // 8. 더 알아보기 (공식·공개 자료 딥링크)
         if (artistData.links && artistData.links.length) {
@@ -454,11 +406,6 @@
       if (cover) hero.insertAdjacentHTML("afterbegin", img(cover, "", "bgimg", LA.fattr(coverItem) + ' loading="eager" fetchpriority="high" onload="LA.focus(this)"'));
       if (type === "artist" && data.items[0]) hero.insertAdjacentHTML("beforeend", `<a class="hero-credit" href="${LA.workUrl(data.items[0].i, ref)}">대표작 · ${esc(data.items[0].t)}</a>`);
     }
-    // 터치 효과: 히어로 그림을 마우스·터치로 건드리면 입자·물결·렌즈 등으로 반응 (기본 켬 · 오른쪽 위 스위치로 끔)
-    if (window.LAFX) {
-      LAFX.mountControl(hero);
-      LAFX.attach(hero, { getImg: () => hero.querySelector(".portrait") || hero.querySelector(".bgimg:not(.img-miss)") });
-    }
     document.getElementById("actions").innerHTML = `
       <a class="btn btn-primary btn-lg" href="${LA.frameUrl({ list: ref })}">${icon("play")}액자로 재생</a>
       <a class="btn btn-ghost btn-lg" href="${LA.frameUrl({ list: ref, docent: true })}">${icon("headphones")}도슨트와 함께</a>`;
@@ -474,20 +421,12 @@
       if (reset) { grid.innerHTML = ""; shown = 0; }
       const chunk = items.slice(shown, shown + PAGE);
       grid.insertAdjacentHTML("beforeend", chunk.map((w) => `
-        <div class="work-cell">
-          <a class="work-tile" href="${LA.workUrl(w.i, ref)}">
-            <div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"', { w: 260, fb: [w.im] })}</div>
-            <p class="t">${esc(w.t)}</p>
-            <p class="a">${esc(type === "artist" ? (w.y || "") + (w.m ? " · " + w.m : "") : w.a + (w.y ? ", " + w.y : ""))}</p>
-            ${w.s ? '<span class="badge docent">한국어 해설</span>' : ""}
-          </a>
-          <button type="button" class="la-like" data-lets-like="${esc(w.i)}" data-lets-title="${esc(w.t)}"
-            data-lets-url="${esc(LA.workUrl(w.i, ref))}" data-lets-image="${esc(w.th || w.im || "")}"
-            aria-pressed="false" aria-label="${esc(w.t)} 좋아요" title="좋아요">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9.2C1.7 7.5 4 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.8 1.3-1.7 2.8-2.8 4.8-2.8 3.2 0 5.5 3 4.2 6.3C19 15.6 12 20 12 20z"/></svg>
-          </button>
-        </div>`).join(""));
-      if (window.LetsAuth) window.LetsAuth.repaint(grid);
+        <a class="work-tile" href="${LA.workUrl(w.i, ref)}">
+          <div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"', { w: 260, fb: [w.im] })}</div>
+          <p class="t">${esc(w.t)}</p>
+          <p class="a">${esc(type === "artist" ? (w.y || "") + (w.m ? " · " + w.m : "") : w.a + (w.y ? ", " + w.y : ""))}</p>
+          ${w.s ? '<span class="badge docent">한국어 해설</span>' : ""}
+        </a>`).join(""));
       shown += chunk.length;
       more.hidden = shown >= items.length;
       more.textContent = `더 보기 (${fmt(items.length - shown)}점 남음)`;
