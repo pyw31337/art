@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261208T043001Z",
-  "observed_at": "2026-12-08T04:30:01.968312+00:00",
+  "run_id": "art-20261208T043438Z",
+  "observed_at": "2026-12-08T04:34:38.216363+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
@@ -22,41 +22,41 @@
     },
     "quality": {
       "status": "success",
-      "with_korean_docent": 4426
+      "with_korean_docent": 4476
     },
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-08T04:27:46+00:00"
+      "built_at": "2026-12-08T04:32:23+00:00"
     }
   },
   "counts": {
-    "records": 66143,
+    "records": 66193,
     "increment": 0,
     "by_source": {
-      "curated": 34,
+      "curated": 33,
+      "wd": 26170,
       "cma": 4878,
       "aic": 2609,
       "met": 11048,
-      "wd": 26119,
       "nga": 5422,
       "eu": 4950,
       "si": 4950,
       "emu": 6133
     },
-    "images_on_r2": 40060,
-    "with_voice_audio": 62,
+    "images_on_r2": 40059,
+    "with_voice_audio": 61,
     "with_wikipedia": 948,
-    "with_videos": 9267,
-    "museums": 176,
+    "with_videos": 9288,
+    "museums": 200,
     "museums_50plus": 136,
     "photos": 36380,
     "by_genre": {
       "modern": 9507,
-      "painting": 36334,
+      "painting": 36333,
+      "sculpture": 1396,
       "print": 3041,
       "object": 11180,
-      "sculpture": 1345,
       "photo_art": 4736,
       "photo": 35061,
       "contemporary": 1319
@@ -65,7 +65,7 @@
     "topics": 119
   },
   "collector_node": "home-imac",
-  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 0점 · 공개 작품 66,143점 · 사진 36,380장",
+  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 0점 · 공개 작품 66,193점 · 사진 36,380장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
