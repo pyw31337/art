@@ -466,7 +466,7 @@
     const pick = items.slice(0, OFFLINE_MAX);
     const [type, id] = String(ref).split(":");
     const data = [`${BASE}data/v2/facets.json?v=${m.build}`];
-    if (type !== "my" && !(type === "special" && id === "favorites")) data.push(`${BASE}data/v2/lists/${type}/${id}.json?v=${m.build}`);
+    if (id && type !== "my" && !(type === "special" && id === "favorites")) data.push(`${BASE}data/v2/lists/${type}/${id}.json?v=${m.build}`);
     const urls = [...data, ...(await workDataUrls(pick.map((x) => x.i))), ...pick.map((x) => x.im).filter(Boolean)];
     const key = ref + ":" + Date.now();
     return new Promise((resolve) => {
