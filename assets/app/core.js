@@ -787,8 +787,6 @@
     ["theme", "테마", "explore.html?tab=theme"],
     ["era", "시대", "explore.html?tab=era"],
     ["docent", "도슨트", "explore.html?tab=docent"],
-    ["taste", "취향", "taste.html"],
-    ["mypage", "마이페이지", "#"],
   ];
   const TABBAR = [["home", "홈", "index.html", "home"], ["explore", "탐색", "explore.html?tab=museum", "search"], ["frame", "액자", null, null], ["mood", "무드", "index.html#moods", "music"], ["settings", "내 액자", "settings.html", "heart"]];
   function header(active, opts = {}) {
