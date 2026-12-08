@@ -87,6 +87,14 @@
         <div class="themes" id="themeGrid"></div>
       </section>
 
+      <!-- 조각: 대리석·청동 명작만 모아 액자로 (theme:g-sculpture) -->
+      <section class="sec" id="sculpture" aria-labelledby="scH">
+        <div class="sh"><div><div class="ey">Sculpture</div><h2 id="scH">조각</h2><p>베일을 쓴 그리스도부터 로댕까지 — 조각 작품만 모아 액자에</p></div>
+          <div class="r"><a class="more-link" href="collection.html?type=theme&amp;id=g-sculpture">조각 테마 둘러보기 →</a></div></div>
+        <div class="moods" id="scGrid"></div>
+        <div class="sc-cta"><a class="btn btn-primary btn-lg" href="frame.html?list=theme%3Ag-sculpture&amp;go=1"><i class="tri"></i>조각만 액자로 보기</a><span id="scNote"></span></div>
+      </section>
+
       <section class="sec" id="eras" aria-labelledby="eraH" hidden>
         <div class="sh"><div><div class="ey">Era</div><h2 id="eraH">시대로 걷기</h2><p>동양과 서양을 한 줄의 시간 위에</p></div><div class="r"><a class="more-link" href="explore.html?tab=era">시대 모두 보기 →</a></div></div>
         <div class="eras" id="eraRow"></div>
@@ -402,6 +410,23 @@
           <div class="gh">${esc(LA.THEME_GROUPS[G.g])}<span>${ts.length}개</span></div>
           <ul>${rest.map((t) => `<li><a href="${fu({ list: "theme:" + t.id })}">${esc(t.name)}<span>${fmt(t.count)}</span></a></li>`).join("")}</ul></div>`;
       }).join("");
+
+      // ---------- 조각 (테마: g-sculpture · 손으로 고른 조각 명작 special:sculpture)
+      const scGrid = document.getElementById("scGrid");
+      if (scGrid) {
+        Promise.all([LA.list("special:sculpture").catch(() => null), LA.list("theme:g-sculpture").catch(() => null)]).then(([SC, TH]) => {
+          const picks = ((SC && SC.items) || []).slice(0, 4);
+          if (!picks.length) { document.getElementById("sculpture").hidden = true; return; }
+          scGrid.innerHTML = picks.map((w) => {
+            const meta = [w.m, w.y].filter(Boolean).map(esc).join(" · ");
+            return `<a class="mood" href="${fu({ list: "theme:g-sculpture", start: w.i })}" aria-label="${esc(w.t)} 조각 액자로 보기">
+            ${img(w.th || w.im, "", "", "", { w: 420, fb: [w.im] })}
+            <div class="t"><div class="tm">${meta}</div><h3>${esc(w.t)}</h3><div class="mu2">${esc(w.a || "")}</div></div></a>`;
+          }).join("");
+          const th = (TH && TH.count) || 0;
+          document.getElementById("scNote").textContent = th ? `조각 테마 전체 ${fmt(th)}점` : "";
+        }).catch(() => { document.getElementById("sculpture").hidden = true; });
+      }
 
       // ---------- 시대
       const eras = ERAS && ERAS.eras;

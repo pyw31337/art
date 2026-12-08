@@ -461,3 +461,6 @@ details.more[open] summary::before { content: "−"; }
 .fxwrap > .fxbar[hidden] { display: none; }
 .fxwrap > .fxbar::before { content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
 .fxwrap > .fxbar button { text-align: left; padding: 9px 16px; border-radius: 12px; font-size: max(13px, calc(15px * var(--u))); position: relative; }
+
+/* 좁은 화면(휴대폰)에서는 상단이 넘치지 않게 '조각만'은 숨긴다 — 설정 화면의 조각 테마 카드로 들어간다 */
+.narrow #btnSculpture { display: none; }

@@ -37,7 +37,9 @@
   if (recMusic === "off") S.musicSrc = "off";
   const save = () => store.set("frame", Object.assign({}, S, { v: 5 }));
 
-  let listRef = qs("list") || store.get("lastList", "special:highlights");
+  // 조각만 보기: ?genre=sculpture 또는 화면의 '조각만' 버튼 → 조각 테마(theme:g-sculpture) 재생목록
+  const SCULPT_REF = "theme:g-sculpture";
+  let listRef = qs("list") || (qs("genre") === "sculpture" ? SCULPT_REF : store.get("lastList", "special:highlights"));
   let list = null, order = [], pos = 0, playing = false, slot = 0, currentWork = null, detail = null, showToken = 0;
   let timer = null, progT0 = 0, progDur = 0, workT0 = 0, lowerTimer = null, started = false;
   let lines = [], chapters = [], tl = null, scriptOn = false, sentenceLoop = false, abState = 0, abA = null;
@@ -108,7 +110,8 @@
     const pf = LA.prefs.get();
     if (tab === "theme") {
       const season = LA.seasonNow();
-      return [...F.themes].sort((a, b) => (b.id === season) - (a.id === season) || (a.group === "photo") - (b.group === "photo") || b.count - a.count)
+      return [...F.themes].sort((a, b) => (b.id === season) - (a.id === season) || (b.id === "g-sculpture") - (a.id === "g-sculpture")
+        || (a.group === "photo") - (b.group === "photo") || b.count - a.count)
         .map((t) => ({ ref: "theme:" + t.id, name: t.name + (t.group === "photo" ? " · 사진" : ""), c: fmt(t.count) + (t.group === "photo" ? "장" : "점"), th: t.thumb || t.cover, f: t.f, fb: [t.cover] }));
     }
     if (tab === "museum") return F.museums.map((m) => ({ ref: "museum:" + m.id, name: m.name.replace(/\s*\(.*\)$/, ""), c: fmt(m.count) + "점", th: m.thumb || m.cover, f: m.f, fb: [m.cover] }));
@@ -198,7 +201,7 @@
     if (mood) { pickedMood = mood; S.musicSrc = "pick"; }
     document.querySelectorAll("#srcGrid .sc").forEach((b) => b.setAttribute("aria-selected", b.dataset.ref === ref));
     $("#goStart").disabled = false;
-    renderTracks(); syncSetup();
+    renderTracks(); syncSetup(); syncSculptureBtn();
   }
 
   // ---------- 음악
@@ -720,7 +723,16 @@
     });
   }
   $("#lMore").addEventListener("click", () => { S.descOpen = !S.descOpen; save(); paintDesc(); });
+  /** 상단 '조각만' 버튼 — 지금 조각 목록이면 눌린 상태로 보인다 */
+  function syncSculptureBtn() {
+    const b = $("#btnSculpture");
+    if (!b) return;
+    const on = listRef === SCULPT_REF;
+    b.setAttribute("aria-pressed", String(on));
+    b.classList.toggle("on", on);
+  }
   function renderLower(item, d) {
+    syncSculptureBtn();
     const say = `작품: ${item.t}${item.a ? ", " + item.a : ""}`;
     if ($("#srLive").textContent !== say) $("#srLive").textContent = say;
     const n = `${listTitle()} · ${pos + 1} / ${fmt(order.length)}`;
@@ -1274,6 +1286,20 @@
   $("#btnFs").addEventListener("click", toggleFs);
   $("#btnExit").addEventListener("click", exitPlayer);
   $("#btnList").addEventListener("click", exitPlayer);
+
+  // '조각만' — 재생 중이든 설정 화면이든, 조각 테마로 갈아타고 그 자리에서 이어 본다
+  $("#btnSculpture").addEventListener("click", async () => {
+    if (listRef === SCULPT_REF) { toast("지금 조각 작품만 보고 있어요"); return; }
+    const b = $("#btnSculpture");
+    b.disabled = true;
+    try {
+      await loadList(SCULPT_REF, null);
+      pickedMood = null;
+      if (started) { show(0); preloadAround(); } else { renderSrc(); syncSetup(); }
+      syncSculptureBtn();
+      toast("조각 작품만 모아 걸었어요");
+    } finally { b.disabled = false; }
+  });
   function toggleDocent() {
     S.docent = !S.docent;
     if (S.voice === "off") S.voice = "voice";
@@ -1384,6 +1410,7 @@
     renderTabs();
     await loadList(listRef, START);
     startIdForSetup = null;
+    syncSculptureBtn();
     if (!pickedMood) pickedMood = LA.MOODS.find((m) => m.list === listRef) || null;
     renderSrc(); renderTracks(); syncSetup();
     if (GO || S.autostart) begin(false); // 바로 재생: 소리·전체화면은 브라우저 정책상 한 번 눌러야 켜질 수 있다

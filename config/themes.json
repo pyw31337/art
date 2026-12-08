@@ -696,12 +696,29 @@
    "id": "g-sculpture",
    "name": "조각",
    "group": "genre",
-   "desc": "대리석과 청동으로 빚은 사람과 신",
+   "desc": "대리석과 청동으로 빚은 사람과 신 — 베일을 쓴 그리스도부터 로댕까지",
    "genres": [
     "sculpture"
    ],
    "concepts": [
     "sculpture"
+   ],
+   "pin_ids": [
+    "sculpt_veiled_christ",
+    "sculpt_michelangelo_david",
+    "sculpt_apollo_daphne",
+    "sculpt_venus_milo",
+    "sculpt_thinker",
+    "sculpt_nike_samothrace",
+    "sculpt_laocoon",
+    "sculpt_saint_teresa",
+    "sculpt_nefertiti",
+    "sculpt_bangasayusang",
+    "sculpt_psyche_cupid",
+    "sculpt_cellini_perseus"
+   ],
+   "cover_ids": [
+    "sculpt_michelangelo_david"
    ]
   },
   {
