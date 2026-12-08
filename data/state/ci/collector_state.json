@@ -1,11 +1,11 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-07T02:22:25+00:00"
+    "updated_at": "2026-12-08T07:02:44+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-07T02:22:51+00:00"
+    "updated_at": "2026-12-08T07:04:33+00:00"
   },
   "met": {
     "paintings": {
@@ -24,9 +24,9 @@
       "done": true
     },
     "topics": {
-      "word": 139
+      "word": 166
     },
-    "updated_at": "2026-12-07T02:24:53+00:00"
+    "updated_at": "2026-12-08T07:09:47+00:00"
   },
   "wd": {
     "count": {
@@ -124,7 +124,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-09T06:04:45.504254+00:00",
-    "updated_at": "2026-12-07T02:22:51+00:00"
+    "updated_at": "2026-12-08T07:04:33+00:00"
   },
   "eu": {
     "what:painting": {
@@ -199,7 +199,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 70,
+    "rr": 73,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -408,14 +408,26 @@
       "cursor": "AoREQ3eqm+zgjQM/Li8xMjMvaHR0cHNfX193d3dfc2VhcmNoY3VsdHVyZV9ncl9hZ2dyZWdhdG9yX2VkbV9tZWR1c2FfMDAwMTE0XzNfMjg3NG1hbmlmZXN0",
       "done": false
     },
-    "updated_at": "2026-12-07T02:22:57+00:00"
+    "topic:waterfall": {
+      "cursor": "AoREQn/6xtWNngM4LzEzOTAvQk9UQU5ZWFdBR1gxOTM1MDM5",
+      "done": false
+    },
+    "topic:boat": {
+      "cursor": "AoREQ3nJq7+jkQM4LzExOTAvSU5QX3Bvc3RjYXJkc18yMzc0",
+      "done": false
+    },
+    "topic:bridge": {
+      "cursor": "AoREQ3ypraj1nwM/Di8wOTQwMy9odHRwc19fX2dhbXNfdW5pX2dyYXpfYXRfb19nbV8yOTUzX0NITw==",
+      "done": false
+    },
+    "updated_at": "2026-12-08T07:04:42+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 1700
+      "start": 1800
     },
     "unit:NPG": {
-      "start": 1700
+      "start": 1800
     },
     "unit:FSG": {
       "start": 100,
@@ -450,6 +462,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-07T02:22:54+00:00"
+    "updated_at": "2026-12-08T07:04:38+00:00"
   }
 }
