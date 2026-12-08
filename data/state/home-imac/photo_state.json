@@ -216,8 +216,8 @@
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 3100,
-        "done": false
+        "offset": 0,
+        "done": true
       },
       "sunrise landscape": {
         "offset": 0,
@@ -302,7 +302,7 @@
         "done": true
       },
       "earth from space": {
-        "page": 62,
+        "page": 63,
         "done": false
       },
       "star cluster": {
