@@ -1245,6 +1245,8 @@
   }
   function openPlaylist() {
     if (!list) return;
+    // 재생목록 시트에서도 바로 '조각만' (휴대폰은 상단 버튼을 숨김) — 이미 조각 목록이면 감춘다
+    $("#plSculpture").hidden = listRef === SCULPT_REF;
     const ORD = { list: "추천순", shuffle: "셔플", chrono: "연대순", artist: "작가별" };
     $("#plSub").textContent = `${listTitle()} · ${fmt(order.length)}점 · ${ORD[S.order] || ""}${S.docFirst && S.docent && list.items.some((x) => x.s) ? " · 도슨트 있는 작품 먼저" : ""}`;
     openSheet("listPanel");
@@ -1259,6 +1261,16 @@
   });
   $("#plHere").addEventListener("click", () => { $("#plBody").scrollTop = Math.max(0, (pos - 3) * PL_ROW); plRender(true); });
   $("#plShuffle").addEventListener("click", () => { setShuffle(S.order !== "shuffle"); openPlaylistRefresh(); });
+  $("#plSculpture").addEventListener("click", async () => {
+    if (listRef === SCULPT_REF) return;
+    await loadList(SCULPT_REF, null);
+    pickedMood = null;
+    if (started) { show(0); preloadAround(); }
+    syncSculptureBtn();
+    $("#plSculpture").hidden = true;
+    openPlaylistRefresh();
+    toast("조각 작품만 모아 걸었어요");
+  });
   function openPlaylistRefresh() { const ORD = { list: "추천순", shuffle: "셔플", chrono: "연대순", artist: "작가별" }; $("#plSub").textContent = `${listTitle()} · ${fmt(order.length)}점 · ${ORD[S.order] || ""}`; $("#plBody").scrollTop = Math.max(0, (pos - 3) * PL_ROW); plRender(true); }
   const togglePlaylist = () => { if (!$("#listPanel").hidden) closeSheets(); else openPlaylist(); };
   $("#btnPlaylist").addEventListener("click", togglePlaylist);
