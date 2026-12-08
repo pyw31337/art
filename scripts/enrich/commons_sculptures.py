@@ -138,6 +138,14 @@ def main() -> int:
             fail += 1
             continue
         time.sleep(1.0)
+        # 엄지(카드·목록)용 사진을 따로 지정한 작품은 그 파일로 — 원화(img)는 그대로 둔다
+        if it.get("thumb_file") and it["thumb_file"] != f:
+            ti = commons_info(it["thumb_file"])
+            if ti:
+                info["thumb"] = ti["thumb"]
+                m = re.match(r"^(.*/)(\d+)px-([^/]+)$", ti["thumb"])
+                if m:
+                    info["thumb"] = f"{m.group(1)}{THUMB_W}px-{m.group(3)}"
         good_img, st_img = verify(info["img"])
         time.sleep(1.0)
         good_th, st_th = verify(info["thumb"])
