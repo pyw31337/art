@@ -172,7 +172,7 @@ a:hover > .pb, a:hover .pb, .pb:hover { transform: scale(1.08); }
 .toggle input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background:var(--lds-surface-1); transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 .toggle input:checked { background: var(--teal-d); }
 .toggle input:checked::after { transform: translateX(16px); }
-.badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.95); color: var(--ink); white-space: nowrap; }
+.badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: color-mix(in srgb, var(--lds-surface-1, #fff) 95%, transparent); color: var(--ink); white-space: nowrap; }
 .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .5; }
 .badge.docent::before, .badge.ok::before { background: var(--ok); opacity: 1; }
 .badge.rights::before { background: var(--warn); opacity: 1; }
