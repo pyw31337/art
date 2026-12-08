@@ -70,7 +70,7 @@ select.sort { height: 40px; padding: 0 34px 0 14px; border-radius: 999px; backgr
 .initials { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 28px; }
 .initials button { min-width: 34px; height: 34px; padding: 0 6px; border-radius: 999px; color: var(--mute); font-weight: 700; font-size: 13px; }
 .initials button:hover { color: var(--ink); }
-.initials button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.initials button[aria-pressed="true"] { background: var(--ink); color: var(--lds-canvas-1, #fff); }
 
 /* 시대 */
 .eg { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 36px 24px; }

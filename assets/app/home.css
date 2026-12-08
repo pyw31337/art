@@ -23,7 +23,7 @@
 .hx .rail .im { height: 70px; border-radius: 10px; overflow: hidden; margin-bottom: 10px; opacity: .72; transition: opacity .2s; background: rgba(255,255,255,.08); }
 .hx .rail .im img { width: 100%; height: 100%; object-fit: cover; }
 .hx .rail .bar { height: 2px; background: rgba(255,255,255,.3); margin-bottom: 8px; position: relative; overflow: hidden; }
-.hx .rail .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #fff; }
+.hx .rail .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background:var(--lds-surface-1); }
 .hx .rail button[aria-current="true"] { color: #fff; }
 .hx .rail button[aria-current="true"] .im { opacity: 1; outline: 2px solid #fff; outline-offset: 2px; }
 .hx .rail button:hover .im { opacity: 1; }
@@ -100,7 +100,7 @@
 .band .pv .lt b { font-family: var(--font-serif); font-size: 18px; color: #fff; display: block; margin-bottom: 6px; font-weight: 600; }
 .band .pv .pg { height: 3px; margin-top: 12px; display: flex; gap: 3px; }
 .band .pv .pg i { display: block; height: 100%; background: rgba(255,255,255,.3); }
-.band .pv .pg i.on { background: #fff; }
+.band .pv .pg i.on { background:var(--lds-surface-1); }
 
 /* ---------------------------------------------------------- 반응형 */
 @media (max-width: 1180px) {
@@ -184,7 +184,8 @@
 }
 @media (max-width: 560px) { .tt-tx .cta .btn { flex: 1 1 100%; } .tt-ph .b2 { display: none; } .tt-ph .a { inset: 0 16% 0 0; } }
 
-/* 조각 — 손으로 고른 조각 명작 카드 아래 CTA */
-.sc-cta { display: flex; align-items: center; gap: 18px; margin-top: 26px; flex-wrap: wrap; }
-.sc-cta #scNote { font-size: 13px; color: var(--mute); }
-@media (max-width: 720px) { .sc-cta { margin-top: 18px; } .sc-cta .btn { width: 100%; justify-content: center; } }
+
+/* 다크 모드 — 액자모드 안내 띠는 청록 바탕을 조금 더 깊게 해 흰 글씨가 읽히게 한다 */
+html[data-theme="dark"] .band { background: #24494B; }
+html[data-theme="dark"] .band .ey2 { color: #9BD4D5; }
+html[data-theme="dark"] .btn-white:hover { background: #2C2C2E; }
