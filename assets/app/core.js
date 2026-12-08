@@ -150,6 +150,7 @@
   const stats = () => get("stats.json");
   function list(ref) {
     const [type, id] = String(ref || "special:highlights").split(":");
+    if (!id) return list("special:highlights");   // "theme:" 처럼 id가 빈 참조는 기본 목록으로 (404 방지)
     if (type === "my") return myList(id);                       // 내 재생목록 (이 브라우저 설정)
     if (type === "special" && id === "favorites") return favList(); // 즐겨찾기
     if (type === "search") return searchList(decodeURIComponent(String(ref).slice(7))); // 검색 결과 재생목록 ('search:우산')
