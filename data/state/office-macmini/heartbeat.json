@@ -3,9 +3,9 @@
   "host": "bag-yeong-uui-Macmini.local",
   "macos": "26.5.1",
   "python": "3.15.2",
-  "code": "3c4ffe580",
-  "started": "2026-12-08T08:36:55+00:00",
-  "finished": "2026-12-08T08:46:12+00:00",
+  "code": "180e76943",
+  "started": "2026-12-08T10:47:01+00:00",
+  "finished": "2026-12-08T10:53:40+00:00",
   "roles": [
     "audio",
     "materialize",
@@ -17,25 +17,25 @@
     "free_gb": 3997.0,
     "total_gb": 5000.6
   },
-  "local_free_gb": 73.6,
+  "local_free_gb": 72.6,
   "r2": true,
   "voice_engine": null,
   "local_ai": "apple",
   "materialize": {
-    "processed": 300,
-    "uploaded": 300,
+    "processed": 299,
+    "uploaded": 299,
     "vault_only": 0,
-    "failed": 0
+    "failed": 1
   },
   "ops": {
     "r2_limit_bytes": 20000000000,
-    "r2_measured_bytes": 12822029075,
-    "r2_measured_at": "2026-12-07T04:12:37+00:00",
-    "r2_room_bytes": 4875947562,
-    "r2_note": "R2 여유 4.88GB",
+    "r2_measured_bytes": 15826638360,
+    "r2_measured_at": "2026-12-08T09:29:41+00:00",
+    "r2_room_bytes": 4050752036,
+    "r2_note": "R2 여유 4.05GB",
     "git_ahead": 0,
     "ledger": {
-      "media": 14600,
+      "media": 14899,
       "audio": 0,
       "desc_ko_ai": 0
     }
