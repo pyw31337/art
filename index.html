@@ -204,8 +204,8 @@
         frame: { list: "theme:sea", start: "asian_hokusai_great_wave", music: "chopin_nocturne" }, more: ["바다와 물 테마", collectionUrl("theme", "sea")], rail: ["높은 파도 아래", "작품 · 호쿠사이"] },
       { kind: "밤과 별", place: "빈센트 반 고흐 · 1889", title: "생레미의 밤,<br>별이 빛나는 밤",
         desc: "소용돌이치는 하늘 아래 잠든 마을. 드뷔시의 달빛과 함께 밤의 그림을 걸어 보세요.",
-        img: C + "e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1920px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg", pos: "50% 40%",
-        credit: "빈센트 반 고흐 · 퍼블릭 도메인", creditUrl: CF + "Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+        img: C + "0/01/Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1920px-Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg", pos: "50% 40%",
+        credit: "빈센트 반 고흐 · 퍼블릭 도메인", creditUrl: CF + "Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
         frame: { list: "theme:night", start: "art_starry_night", music: "clair_de_lune" }, more: ["밤과 별 테마", collectionUrl("theme", "night")], rail: ["별이 빛나는 밤", "작품 · 반 고흐"] },
       { kind: "르네상스", place: "산드로 보티첼리 · 1485년경", title: "바다에서 태어난<br>비너스",
         desc: "조개껍데기를 타고 해안에 닿는 사랑의 여신. 르네상스의 첫 봄을 액자로.",
@@ -420,7 +420,7 @@
           scGrid.innerHTML = picks.map((w) => {
             const meta = [w.m, w.y].filter(Boolean).map(esc).join(" · ");
             return `<a class="mood" href="${fu({ list: "theme:g-sculpture", start: w.i })}" aria-label="${esc(w.t)} 조각 액자로 보기">
-            ${img(w.th || w.im, "", "", "", { w: 420, fb: [w.im] })}
+            ${img(w.th || w.im, "", "", "", { w: 420, f: w.f, fb: [w.im] })}
             <div class="t"><div class="tm">${meta}</div><h3>${esc(w.t)}</h3><div class="mu2">${esc(w.a || "")}</div></div></a>`;
           }).join("");
           const th = (TH && TH.count) || 0;
