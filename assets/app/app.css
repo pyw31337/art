@@ -15,8 +15,8 @@
   --card: #FFFFFF;
   --ink: #16181A;
   --ink-2: #474A4C;
-  --mute: #686B6A;        /* 본문 보조 (종이 위 대비 5:1) */
-  --faint: #8F8E89;       /* 장식·숫자 보조 */
+  --mute: #666967;        /* 본문 보조 (종이 4.97:1 · bg-2 4.59:1) */
+  --faint: #6A6962;       /* 라벨·숫자 보조 (종이 4.93:1 · bg-2 4.55:1) */
   --line: #E2DED6;
   --line-2: #D3CEC3;
   --teal: #5B9A9B;
@@ -30,6 +30,10 @@
   --text: var(--ink); --muted: var(--mute); --surface: var(--card); --surface-2: var(--bg-2);
   --accent: var(--teal-d); --accent-hover: #244A4B; --accent-ink: #fff;
   --line-strong: var(--line-2);
+  /* LDS(렛츠 디자인시스템) 이름 — 앱은 밝은 종이 바탕 하나만 쓴다.
+     이 이름이 없으면 var()만 쓴 버튼·입력·토글 손잡이·배지 바탕이 투명해진다. */
+  --lds-surface-1: #FFFFFF;
+  --lds-canvas-1: #FFFFFF;
   /* 글꼴 */
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --font-serif: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", Georgia, serif;
