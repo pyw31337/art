@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261209T074338Z",
-  "observed_at": "2026-12-09T07:43:38.097543+00:00",
+  "run_id": "art-20261209T084032Z",
+  "observed_at": "2026-12-09T08:40:32.924950+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
@@ -27,7 +27,7 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-09T07:41:43+00:00"
+      "built_at": "2026-12-09T08:39:00+00:00"
     }
   },
   "counts": {
