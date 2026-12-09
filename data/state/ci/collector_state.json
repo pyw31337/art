@@ -1,11 +1,11 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-08T07:02:44+00:00"
+    "updated_at": "2026-12-09T05:25:33+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-08T07:04:33+00:00"
+    "updated_at": "2026-12-09T05:25:55+00:00"
   },
   "met": {
     "paintings": {
@@ -24,9 +24,9 @@
       "done": true
     },
     "topics": {
-      "word": 166
+      "word": 0
     },
-    "updated_at": "2026-12-08T07:09:47+00:00"
+    "updated_at": "2026-12-09T05:28:49+00:00"
   },
   "wd": {
     "count": {
@@ -124,7 +124,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-09T06:04:45.504254+00:00",
-    "updated_at": "2026-12-08T07:04:33+00:00"
+    "updated_at": "2026-12-09T05:25:55+00:00"
   },
   "eu": {
     "what:painting": {
@@ -199,7 +199,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 73,
+    "rr": 75,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -420,14 +420,22 @@
       "cursor": "AoREQ3ypraj1nwM/Di8wOTQwMy9odHRwc19fX2dhbXNfdW5pX2dyYXpfYXRfb19nbV8yOTUzX0NITw==",
       "done": false
     },
-    "updated_at": "2026-12-08T07:04:42+00:00"
+    "topic:train": {
+      "cursor": "AoREQ3Cmy46MigMuLzYyOC9QYl8xMDIyNTM=",
+      "done": false
+    },
+    "topic:car": {
+      "cursor": "AoREQ3b74PflmAM/DC8xNDIwL2l0ZW1fQVNLR0RKSllLV1A3M0VNN1ZOVEFBVEFXMktNV0VFWDY=",
+      "done": false
+    },
+    "updated_at": "2026-12-09T05:26:02+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 1800
+      "start": 1900
     },
     "unit:NPG": {
-      "start": 1800
+      "start": 1900
     },
     "unit:FSG": {
       "start": 100,
@@ -462,6 +470,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-08T07:04:38+00:00"
+    "updated_at": "2026-12-09T05:25:59+00:00"
   }
 }
