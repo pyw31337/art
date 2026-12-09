@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-09T03:47:36+00:00",
+ "generated_at": "2026-12-09T04:28:26+00:00",
  "build": {
-  "id": "d7cd04898082",
-  "built_at": "2026-12-09T03:45:57+00:00",
+  "id": "a308adb985e6",
+  "built_at": "2026-12-09T04:26:05+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -63,7 +63,7 @@
    "pct": 8.5
   },
   "voice": {
-   "n": 82,
+   "n": 85,
    "of": 67937,
    "pct": 0.1
   },
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-09T03:22:34+00:00",
-    "cursor_age_hours": 0.4,
+    "cursor_age_hours": 1.1,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-09T03:24:53+00:00",
-    "cursor_age_hours": 0.4,
+    "cursor_age_hours": 1.1,
     "auto": true
    },
    {
@@ -241,7 +241,7 @@
      "topic:bridge": "cursor:AoREQ3ypraj1nwM/Di8wOTQwMy9odHRwc19fX2dhbXNfdW5pX2dyYXpfYXRfb19nbV8yOTUzX0NITw== done:False"
     },
     "cursor_updated_at": "2026-12-08T07:04:42+00:00",
-    "cursor_age_hours": 20.7,
+    "cursor_age_hours": 21.4,
     "auto": false
    },
    {
@@ -259,7 +259,7 @@
      "topics": "1곳 · 합계 51"
     },
     "cursor_updated_at": "2026-12-09T03:30:07+00:00",
-    "cursor_age_hours": 0.3,
+    "cursor_age_hours": 1.0,
     "auto": true
    },
    {
@@ -275,7 +275,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-08T07:04:33+00:00",
-    "cursor_age_hours": 20.7,
+    "cursor_age_hours": 21.4,
     "auto": false
    },
    {
@@ -302,7 +302,7 @@
      "topicu:umbrella": "1곳 · 합계 200"
     },
     "cursor_updated_at": "2026-12-08T07:04:38+00:00",
-    "cursor_age_hours": 20.7,
+    "cursor_age_hours": 21.4,
     "auto": false
    },
    {
@@ -318,7 +318,7 @@
      "idx": 72
     },
     "cursor_updated_at": "2026-12-07T02:25:28+00:00",
-    "cursor_age_hours": 49.4,
+    "cursor_age_hours": 50.0,
     "auto": false
    }
   ],
@@ -339,7 +339,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-09T03:45:57+00:00"
+    "built_at": "2026-12-09T04:26:05+00:00"
    }
   },
   "nodes": [
@@ -356,17 +356,11 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-09T03:44:41+00:00",
-    "age_hours": 0.0,
+    "finished_at": "2026-12-09T04:24:32+00:00",
+    "age_hours": 0.1,
     "vault_free_gb": 361.5,
     "vault_total_gb": 536.7,
-    "materialize": {
-     "processed": 298,
-     "uploaded": 298,
-     "vault_only": 0,
-     "failed": 2,
-     "thumb_only": 298
-    },
+    "materialize": {},
     "voice_engine": "chatterbox"
    },
    {
@@ -380,7 +374,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-09T02:17:26+00:00",
-    "age_hours": 1.5,
+    "age_hours": 2.2,
     "vault_free_gb": 3991.4,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -2078,8 +2072,8 @@
    "severity": "low",
    "key": "voice-gap",
    "title": "녹음된 음성 도슨트가 적음",
-   "detail": "82점 / 67937점",
-   "count": 67855,
+   "detail": "85점 / 67937점",
+   "count": 67852,
    "action": null
   },
   {
@@ -2092,17 +2086,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1322046712,
+  "site_bytes": 1322050398,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 667089161,
+   "data": 667092846,
    "w": 525863693,
    "assets": 117838730,
-   "app": 11255128
+   "app": 11255129
   },
   "r2": {
    "measured_at": "2026-12-08T09:29:41+00:00",
-   "age_hours": 18.3,
+   "age_hours": 19.0,
    "bucket": "letsart-masterpieces",
    "objects": 101121,
    "bytes": 15826638360,
@@ -2160,8 +2154,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261209T034735Z",
-  "observability_observed_at": "2026-12-09T03:47:35.721179+00:00"
+  "observability_run_id": "art-20261209T042824Z",
+  "observability_observed_at": "2026-12-09T04:28:24.398594+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
