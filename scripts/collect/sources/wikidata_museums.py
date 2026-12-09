@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import json
+import html
 import re
 import time
 from pathlib import Path
@@ -103,7 +104,10 @@ TAG_BLOCK = re.compile(r"mastur|nipple|breast|genital|penis|vulva|pubic|navel|bu
 
 
 def clean_title(s: str) -> str:
-    return re.sub(r"\s+", " ", s or "").strip()
+    """위키데이터 레이블에는 HTML 숫자 엔티티가 섞인 경우가 있다.
+    예: Q27980514의 영어 레이블이 `Vulcan &#32; and&#32; Maia` — 그대로 쓰면 화면에 `&#32;`가 보인다.
+    """
+    return re.sub(r"\s+", " ", html.unescape(s or "")).strip()
 
 
 def collect(cursor: dict, budget: int, known: set, per_museum: int | None = None, only: set | None = None,

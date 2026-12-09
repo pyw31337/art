@@ -33,6 +33,7 @@
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import os
 import random
@@ -104,7 +105,10 @@ EMOJI = re.compile(
 def clean(s) -> str:
     if not s:
         return ""
-    s = EMOJI.sub("", str(s))
+    # 원천(위키데이터 등)에 HTML 엔티티가 그대로 들어온다 — Q27980514의 영어 레이블
+    # 'Vulcan &#32; and&#32; Maia'. 화면에 &#32;가 보이지 않게 빌드 때 한 번 풀어 준다.
+    s = html.unescape(str(s))
+    s = EMOJI.sub("", s)
     s = re.sub(r"<[^>]+>", "", s)
     s = re.sub(r"[ \t]+", " ", s)
     return textfix.fix_text(s.strip())  # 원문의 알려진 오기 교정 (config/text_fixes.json)

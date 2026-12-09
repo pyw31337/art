@@ -85,6 +85,32 @@ else:
     p = V2 / "search.json"
     check(p.exists(), "검색 색인(search.json) 존재 — 예전 형식")
 
+# 3b) 제목에 HTML 엔티티가 남아 있으면 안 된다.
+#     위키데이터 레이블에 `Vulcan &#32; and&#32; Maia`처럼 숫자 엔티티가 섞여 들어와 화면에 그대로 보인 적이 있다.
+ENT = re.compile(r"&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z]{2,6});")
+ent_bad: list = []
+for p in sorted((V2 / "search").glob("*.json")):
+    if p.name == "vocab.json":
+        continue
+    for row in load(p).get("rows") or []:
+        for cell in row[1:3]:
+            if isinstance(cell, str) and ENT.search(cell):
+                ent_bad.append(f"{p.name}: {cell[:40]}")
+for p in sorted((V2 / "lists").rglob("*.json")):
+    for it in load(p).get("items") or []:
+        for key in ("t", "a", "m"):
+            v = it.get(key)
+            if isinstance(v, str) and ENT.search(v):
+                ent_bad.append(f"{p.relative_to(V2)}: {v[:40]}")
+legacy = ROOT / "search-index.json"
+if legacy.exists():
+    for it in load(legacy).get("items") or []:
+        for key in ("t", "k"):
+            v = it.get(key)
+            if isinstance(v, str) and ENT.search(v):
+                ent_bad.append(f"search-index.json: {v[:40]}")
+check(not ent_bad, "제목·검색어에 HTML 엔티티(&#32; 등)가 남아 있지 않음 " + (f"({ent_bad[:3]})" if ent_bad else ""))
+
 # 4) 오늘의 명작: 앞쪽 300점은 이용조건이 확인된 작품이어야 한다 (새 형식 데이터에 u 표시가 있을 때만)
 hl = V2 / "lists" / "special" / "highlights.json"
 if hl.exists():

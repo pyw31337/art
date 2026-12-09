@@ -114,3 +114,12 @@
 2. `scripts/pipeline/` 의 예전 코덱스 하베스터(distributed vault harvester)는 **더 이상 실행하지 않는다.** 새로 예약하거나 수동으로 돌리지 않는다.
 3. 하베스터가 이미 받아 둔 원화(볼트 `ledger/*/media.jsonl` 의 sha256)는 `letsart_node.py materialize` 가 **다시 내려받지 않고 재사용**한다.
 4. 아이맥 로컬 스테이징(`~/LETS_DATA_STAGING/services/art`)에 모인 원화는 외장하드 연결 후 볼트로 합친다.
+
+---
+
+## 8. 제목·검색어의 HTML 엔티티 금지 (2026-12-10)
+
+1. 외부 원천(위키데이터·위키미디어 공용 등)의 레이블에는 HTML 엔티티가 섞여 들어온다. 예: Q27980514의 영어 레이블이 `Vulcan &#32; and&#32; Maia`, Commons 사진 크레딧의 `&amp;`.
+2. 수집기(`scripts/collect/sources/wikidata_museums.py`의 `clean_title`)와 빌드(`scripts/build_site_data.py`의 `clean`)가 `html.unescape` 후 연속 공백을 하나로 접는다. 새 수집기·새 필드를 만들 때도 제목·작가·검색어에는 같은 처리를 한다.
+3. `tests/check_build.py`가 검색 색인·목록·레거시 `search-index.json`의 `&#32;` 같은 엔티티 잔존을 실패로 잡는다(회귀 방지).
+4. 루트 `search-index.json`은 2026-12-08에 만들어진 **레거시 검색 인덱스 스냅숏**이다. 화면 검색은 `data/v2/search/*.json`(빌드 산출물)을 쓰고 이 파일을 참조하는 코드는 저장소에 없다. 생성 스크립트가 없으므로 새로 만들지 말고, 다시 만들 일이 생기면 `data/v2/search`에서 파생시키거나 추적 해제를 먼저 사용자에게 확인한다.
