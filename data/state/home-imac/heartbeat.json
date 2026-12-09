@@ -3,9 +3,9 @@
   "host": "bag-yeong-uui-iMac.local",
   "macos": "27.2.1",
   "python": "3.11.1",
-  "code": "cc3722856c",
-  "started": "2026-12-09T03:22:06+00:00",
-  "finished": "2026-12-09T03:44:41+00:00",
+  "code": "b8af558bbc",
+  "started": "2026-12-09T02:23:25+00:00",
+  "finished": "2026-12-09T04:24:32+00:00",
   "roles": [
     "audio",
     "discover",
@@ -20,27 +20,21 @@
     "free_gb": 361.5,
     "total_gb": 536.7
   },
-  "local_free_gb": 235.2,
+  "local_free_gb": 240.5,
   "r2": true,
   "voice_engine": "chatterbox",
   "local_ai": "apple",
-  "materialize": {
-    "processed": 298,
-    "uploaded": 298,
-    "vault_only": 0,
-    "failed": 2,
-    "thumb_only": 298
-  },
+  "materialize": {},
   "ops": {
     "r2_limit_bytes": 20000000000,
     "r2_measured_bytes": 15826638360,
     "r2_measured_at": "2026-12-08T09:29:41+00:00",
-    "r2_room_bytes": 3285563363,
-    "r2_note": "R2 여유 3.29GB",
+    "r2_room_bytes": 3284035319,
+    "r2_note": "R2 여유 3.28GB",
     "git_ahead": 0,
     "ledger": {
       "media": 20217,
-      "audio": 245,
+      "audio": 248,
       "desc_ko_ai": 336
     }
   }
