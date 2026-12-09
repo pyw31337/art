@@ -66,6 +66,8 @@
 .doc h3 { font-family: var(--font-serif); font-size: 24px; font-weight: 600; letter-spacing: -0.04em; }
 .doc .sub { font-size: 14px; color: var(--mute); margin: 6px 0 16px; display: flex; justify-content: space-between; gap: 10px; }
 .doc .sub a { font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+/* 2단계: 터치 영역 44px — 줄 높이는 그대로 두고 위아래로만 넓힌다 */
+.doc .sub a { display: inline-flex; align-items: center; min-height: 44px; margin: -13px 0; }
 .dr { display: flex; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); }
 .dr:hover b { color: var(--teal-d); }
 .dr .th { position: relative; width: 56px; height: 56px; border-radius: 10px; overflow: hidden; flex: none; background: var(--bg-2); }
