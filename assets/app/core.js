@@ -126,19 +126,33 @@
   function crc32(str) { const b = new TextEncoder().encode(str); let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
 
   // ------------------------------------------------------------ 데이터
+  // 12초 제한 — 응답이 없으면 끝나지 않는 로딩 대신 오류 안내로 넘어간다.
+  function fetchT(url, opts, ms) {
+    const ac = typeof AbortController === "function" ? new AbortController() : null;
+    const t = ac ? setTimeout(() => ac.abort(), ms || 12000) : 0;
+    return fetch(url, Object.assign({}, opts || {}, ac ? { signal: ac.signal } : {})).finally(() => clearTimeout(t));
+  }
+  /* 데이터 오류 안내(1단계 공통 패턴): 이유 + 다시 시도 + 마지막으로 확인된 자료 날짜 */
+  function errorBox(title) {
+    let last = "";
+    try { const v = localStorage.getItem("art.lastData"); const d = v ? new Date(v) : null; if (d && !isNaN(d)) last = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`; } catch (e) { /* ignore */ }
+    const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+    return `<div class="la-error" role="alert"><b>${esc(title)}</b><p>${offline ? "인터넷 연결이 끊겨 있습니다. 연결을 확인한 뒤 다시 시도해 주세요." : "일시적인 네트워크 문제일 수 있습니다. 잠시 후 다시 시도해 주세요."}${last ? ` 마지막으로 확인된 소장품 자료는 ${last} 기준입니다.` : ""}</p><button type="button" class="la-error__retry" onclick="location.reload()">다시 시도</button></div>`;
+  }
   let manifestP = null;
   const cache = new Map();
   function manifest() {
     if (!manifestP) {
-      manifestP = fetch(BASE + "data/v2/manifest.json", { cache: "no-cache" })
+      manifestP = fetchT(BASE + "data/v2/manifest.json", { cache: "no-cache" })
         .then((r) => r.json())
+        .then((m) => { try { if (m && m.built_at) localStorage.setItem("art.lastData", m.built_at); } catch (e) { /* ignore */ } return m; })
         .catch(() => ({ build: "dev", shards: 128 }));
     }
     return manifestP;
   }
   async function get(path) {
     if (cache.has(path)) return cache.get(path);
-    const p = manifest().then((m) => fetch(`${BASE}data/v2/${path}?v=${m.build}`)).then((r) => {
+    const p = manifest().then((m) => fetchT(`${BASE}data/v2/${path}?v=${m.build}`)).then((r) => {
       if (!r.ok) throw new Error(path + " " + r.status);
       return r.json();
     });
@@ -1052,7 +1066,7 @@
   // 날짜로 정해지는 '오늘의' 선택 (같은 날에는 누구에게나 같은 작품)
   const dayPick = (arr, salt) => (arr && arr.length ? arr[crc32(new Date().toLocaleDateString("ko-KR") + (salt || "")) % arr.length] : null);
 
-  window.LA = { BASE, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
+  window.LA = { errorBox, BASE, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
                 searchTopics, searchList, matchConcepts, todayTheme, GENRE_NAMES, ccCredit,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC,
                 MOODS, moodNow, musicById, musicShort, MOVEMENTS, THEME_GROUPS, themeGroups, seasonNow, fmtDur, dayPick, crc32 };

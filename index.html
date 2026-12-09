@@ -444,7 +444,21 @@
         return `<a class="mood" href="${fu({ list: m.list, music: m.music, start: m.start })}">${img(m.cover || t.thumb || t.cover, "", "", "", { w: 420, fb: [t.thumb, t.cover] })}${m.id === nowId ? '<span class="badge ok">지금</span>' : ""}${pb()}
           <div class="t"><div class="tm">${esc(m.time)} · ${esc(t.name || "")} ${fmt(t.count)}점</div><h3>${esc(m.name)}</h3><div class="mu2">♪ ${esc(LA.musicShort(m.music))}</div></div></a>`;
       }).join("");
-    }).catch((e) => { console.warn("홈 데이터", e); });
+    }).catch((e) => {
+      console.warn("홈 데이터", e);
+      // 빈 목록만 남기지 않는다: 자료가 필요한 구획은 숨기고, 그 자리에 이유와 다시 시도를 보여 준다.
+      const duo = document.getElementById("today") && document.getElementById("today").closest("section");
+      ["museums", "artists", "themes", "moods", "sculpture"].forEach((id) => { const s = document.getElementById(id); if (s) s.hidden = true; });
+      const anchor = duo || document.getElementById("museums");
+      if (duo) duo.hidden = true;
+      if (anchor && !document.getElementById("homeError")) {
+        const box = document.createElement("section");
+        box.className = "sec";
+        box.id = "homeError";
+        box.innerHTML = LA.errorBox("미술관·작가·테마 목록을 불러오지 못했습니다");
+        anchor.before(box);
+      }
+    });
   })();
   </script>
 </body>
