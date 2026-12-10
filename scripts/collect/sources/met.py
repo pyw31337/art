@@ -109,6 +109,50 @@ def _streams() -> list[tuple[str, dict | None]]:
     return out
 
 
+def _retry_dlq(out: list[dict], known: set, stats: dict, log, limit: int = 25) -> int:
+    """예전에 403 으로 건너뛴 작품(data/harvest_failed_dlq.json)을 다시 받아 본다.
+
+    지금은 요청 간격을 늘렸으니 대부분 받아진다 → 받은 작품은 원장에 넣고 DLQ 에서 지운다('먼저 볼 항목' 자동 개선).
+    """
+    path = ROOT / "data" / "harvest_failed_dlq.json"
+    try:
+        dlq = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    if not isinstance(dlq, list):
+        return 0
+    todo = [d for d in dlq if str(d.get("id") or "").startswith("met_")][:limit]
+    if not todo:
+        return 0
+    got, done = 0, set()
+    for d in todo:
+        oid = str(d["id"])[4:]
+        try:
+            o = get_json(f"{API}/objects/{oid}", retries=2, timeout=30)
+        except Blocked:
+            stats["blocked"] += 1
+            stats["errors"] += 1
+            break                      # 또 막혔으면 다음 실행에 맡긴다
+        except (RuntimeError, ValueError):
+            stats["errors"] += 1
+            continue
+        r = record(o) if o else None
+        done.add(d["id"])              # 받았거나(성공) 원래 공개 대상이 아님(퍼블릭도메인·이미지 없음) → DLQ 에서 뻔다
+        if r and r["id"] not in known:
+            out.append(r)
+            known.add(r["id"])
+            got += 1
+        time.sleep(REQUEST_GAP)
+    if done:
+        rest = [d for d in dlq if d.get("id") not in done]
+        try:
+            path.write_text(json.dumps(rest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        except OSError:
+            pass
+        log(f"  [met/dlq] 예전 403 대기 {len(todo)}점 중 {len(done)}점 정리 · 새 작품 {got}점")
+    return got
+
+
 def collect(cursor: dict, budget: int, known: set, workers: int = 2, log=print,
             max_seconds: float | None = None) -> tuple[list, dict]:
     """검색 1건·작품 1점의 실패로 소스 전체를 버리지 않는다.
@@ -284,6 +328,13 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 2, log=print,
 
     run_plan([("topics", None)] + [catalog[(start + k) % n] for k in range(min(2, n))], start)
     cursor["next"] = (start + 2) % n if n else 0
+
+    # 예전 403 으로 포기했던 작품 되살리기 — '먼저 볼 항목'을 스스로 졸여 간다
+    if not out_of_time() and not give_up() and len(out) < budget:
+        out_before = len(out)
+        got = _retry_dlq(out, known, stats, log, limit=max(5, min(25, budget - len(out))))
+        if len(out) > out_before:
+            log(f"  [met] 반납 대기열에서 {got}점 되살림")
 
     # 403 으로 일찍 접었어도 시간이 남아 있으면 쉬었다가 한 번 더 (워크플로를 고치지 않아도 되는 자동 재시도)
     if give_up() and not out_of_time():
