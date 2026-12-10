@@ -50,6 +50,7 @@
   var stCls = function (s) { return s === "success" ? "ok" : (s === "partial" || s === "degraded" ? "warn" : (s === "not_started" || s === "manual" || s === "unknown" ? "" : "bad")); };
   var stWord = { success: "정상", partial: "일부 실패", failed: "실패", failure: "실패", not_started: "시작 전", manual: "수동 입력", unknown: "미확인", degraded: "주의" };
   /* ---------------- 추이 (한국 날짜 하루 1점) */
+  var chartSeq = 0, chartData = {}; /* 툴팁용 차트 레지스트리: trend()가 채우고 showChartTip이 읽는다 */
   function hSeries(key) {
     return H.filter(function (p) { return p[key] != null; })
       .map(function (p) { return { date: p.date, v: Number(p[key]) }; })
@@ -102,7 +103,7 @@
       if (!i || !diffs[i]) return "";
       var h = Math.max(1.2, Math.abs(diffs[i]) / dMax * ph * 0.4);
       var col = diffs[i] < 0 ? "#C8503F" : color;
-      return '<rect x="' + (X(p) - bw / 2).toFixed(1) + '" y="' + (pt + ph - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + Math.min(3, bw / 2) + '" fill="' + col + '" opacity=".2"><title>' + esc(p.date + " " + (diffs[i] > 0 ? "+" : "−") + num(Math.abs(diffs[i])) + unit) + '</title></rect>';
+      return '<rect class="chart-bar" style="animation-delay:' + (i * 30) + 'ms" x="' + (X(p) - bw / 2).toFixed(1) + '" y="' + (pt + ph - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + Math.min(3, bw / 2) + '" fill="' + col + '" opacity=".2"><title>' + esc(p.date + " " + (diffs[i] > 0 ? "+" : "−") + num(Math.abs(diffs[i])) + unit) + '</title></rect>';
     }).join("");
     var line = s.map(function (p, i) { return (i ? "L" : "M") + X(p).toFixed(1) + " " + Y(p.v).toFixed(1); }).join(" ");
     var areaD = line + " L" + X(s[s.length - 1]).toFixed(1) + " " + (pt + ph) + " L" + X(s[0]).toFixed(1) + " " + (pt + ph) + " Z";
@@ -123,10 +124,13 @@
     }).join("");
     var dots = s.map(function (p, i) {
       var last = i === s.length - 1;
-      return '<circle cx="' + X(p).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="' + (last ? 4 : 2.6) + '" fill="' + (last ? color : "#fff") + '" stroke="' + color + '" stroke-width="' + (last ? 1 : 1.8) + '"><title>' + esc(p.date + " · " + num(p.v) + unit) + '</title></circle>';
+      return '<circle class="chart-dot" style="animation-delay:' + (150 + i * 30) + 'ms" cx="' + X(p).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="' + (last ? 4 : 2.6) + '" fill="' + (last ? color : "#fff") + '" stroke="' + color + '" stroke-width="' + (last ? 1 : 1.8) + '"><title>' + esc(p.date + " · " + num(p.v) + unit) + '</title></circle>';
     }).join("");
-    return '<svg class="chart" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="' + esc(opt.label || key) + ' 일별 추이">' + grid + bars +
-      '<path d="' + areaD + '" fill="' + color + '" opacity=".07"/><path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' + dots + xl + '</svg>';
+    var cid = "c" + (chartSeq++);
+    chartData[cid] = { s: s, diffs: diffs, unit: unit, color: color, pl: pl, pt: pt, pw: pw, ph: ph, W: W, Hh: Hh, lo: lo, hi: hi, t0: t0, span: span };
+    return '<div class="chart-wrap" data-chart="' + cid + '"><svg class="chart" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="' + esc(opt.label || key) + ' 일별 추이">' + grid + bars +
+      '<path class="chart-area" d="' + areaD + '" fill="' + color + '" opacity=".07"/><path class="chart-line" pathLength="1000" d="' + line + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<line class="chart-guide" x1="0" x2="0" y1="' + pt + '" y2="' + (pt + ph) + '" stroke="' + color + '"/><circle class="chart-hover" r="5.5" fill="' + color + '" stroke="#fff" stroke-width="1.5"/>' + dots + xl + '</svg><div class="chart-tip" hidden></div></div>';
   }
   function trendCard(title, key, color, unit, note) {
     var s = hSeries(key), last = s.length ? s[s.length - 1].v : null, pv = prevPoint(key);
@@ -138,6 +142,37 @@
     return '<div class="card tc"><div class="tc-head"><div><div class="tc-l">' + esc(title) + '</div><div class="tc-v">' + (last == null ? "—" : num(last)) + '</div></div><div class="tc-d">' + dTxt + '</div></div>' +
       trend(key, color, { unit: unit, label: title }) +
       '<p class="tc-note">' + (avg == null ? esc(note || "") : "최근 " + n + "일 하루 평균 " + (avg >= 0 ? "+" : "−") + num(Math.abs(avg)) + esc(unit) + (note ? " · " + esc(note) : "")) + '</p></div>';
+  }
+  /* ---------------- 차트 툴팁: 마우스 hover + 터치 탭/드래그 (pointer 이벤트 통합) */
+  function chartXY(d, p) { return d.pl + d.pw * (dayMs(p.date) - d.t0) / d.span; }
+  function chartY(d, v) { return d.pt + d.ph * (1 - (v - d.lo) / (d.hi - d.lo)); }
+  function showChartTip(wrap, cx, cy) {
+    var d = chartData[wrap.getAttribute("data-chart")]; if (!d) return;
+    var svg = wrap.querySelector("svg.chart"); if (!svg) return;
+    var r = svg.getBoundingClientRect(); if (!r.width) return;
+    var vx = (cx - r.left) / r.width * d.W, best = 0, bd = 1e9;
+    d.s.forEach(function (p, i) { var dd = Math.abs(chartXY(d, p) - vx); if (dd < bd) { bd = dd; best = i; } });
+    var p = d.s[best], x = chartXY(d, p), y = chartY(d, p.v);
+    var guide = wrap.querySelector(".chart-guide"), hov = wrap.querySelector(".chart-hover"), tip = wrap.querySelector(".chart-tip");
+    if (guide) { guide.setAttribute("x1", x.toFixed(1)); guide.setAttribute("x2", x.toFixed(1)); guide.classList.add("on"); }
+    if (hov) { hov.setAttribute("cx", x.toFixed(1)); hov.setAttribute("cy", y.toFixed(1)); hov.classList.add("on"); }
+    if (tip) {
+      var dv = best ? p.v - d.s[best - 1].v : null;
+      var dHtml = dv == null ? '<span class="ct-flat">첫 기록</span>'
+        : (dv ? '<span class="ct-' + (dv > 0 ? "up" : "down") + '">' + (dv > 0 ? "+" : "−") + num(Math.abs(dv)) + esc(d.unit) + ' 전일 대비</span>'
+        : '<span class="ct-flat">전일과 같음</span>');
+      tip.innerHTML = '<b>' + esc(md(p.date)) + '</b><span>누적 ' + num(p.v) + esc(d.unit) + '</span>' + dHtml;
+      tip.style.left = Math.max(14, Math.min(86, x / d.W * 100)) + "%";
+      tip.style.top = (y / d.Hh * 100) + "%";
+      tip.hidden = false; tip.classList.add("on");
+    }
+  }
+  function hideChartTip(wrap) {
+    ["chart-guide", "chart-hover", "chart-tip"].forEach(function (c) { var el = wrap.querySelector("." + c); if (el) el.classList.remove("on"); });
+    var tip = wrap.querySelector(".chart-tip"); if (tip) tip.hidden = true;
+  }
+  function hideAllChartTips() {
+    Array.prototype.forEach.call(document.querySelectorAll(".chart-wrap"), hideChartTip);
   }
   function cov(label, c, note, tone) {
     var p = c.pct == null ? 0 : c.pct;
@@ -323,6 +358,22 @@
     window.scrollTo(0, 0);
   }
   $("#main").addEventListener("click", function (e) { var b = e.target.closest("[data-copy]"); if (!b) return; if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute("data-copy")); b.textContent = "복사됨"; setTimeout(function () { b.textContent = "복사"; }, 1400); });
+  /* 차트 툴팁: 마우스 hover + 터치 탭/드래그. 차트는 render()가 다시 그리므로 #main에 한 번만 위임한다 */
+  $("#main").addEventListener("pointermove", function (e) {
+    var w = e.target.closest ? e.target.closest(".chart-wrap") : null;
+    if (!w) return;
+    if (e.pointerType === "touch" && !w.querySelector(".chart-tip.on")) return; /* 터치는 탭으로 열고 드래그로 이동 */
+    showChartTip(w, e.clientX, e.clientY);
+  });
+  $("#main").addEventListener("pointerdown", function (e) {
+    var w = e.target.closest ? e.target.closest(".chart-wrap") : null;
+    if (w) { showChartTip(w, e.clientX, e.clientY); return; }
+    hideAllChartTips();
+  });
+  $("#main").addEventListener("pointerout", function (e) {
+    var w = e.target.closest ? e.target.closest(".chart-wrap") : null;
+    if (w && (!e.relatedTarget || !w.contains(e.relatedTarget))) hideChartTip(w);
+  });
   window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
   // 폭이 바뀌면 차트 뷰박스(글자 크기)를 다시 계산한다 (모바일 ↔ 데스크톱)
   var wasNarrow = window.innerWidth <= 900;

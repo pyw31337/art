@@ -175,6 +175,27 @@ body.locked{display:grid;place-items:center}
 /* ---------- chart */
 .chart{width:100%;height:auto;display:block}
 .chart text{font-size:11px;fill:var(--mute);font-family:inherit;font-variant-numeric:tabular-nums}
+.chart-wrap{position:relative}
+.chart-line{stroke-dasharray:1000;stroke-dashoffset:1000;animation:chart-line-draw .9s ease-out .1s forwards}
+@keyframes chart-line-draw{to{stroke-dashoffset:0}}
+.chart-area{opacity:0;animation:chart-area-in .6s ease-out .55s forwards}
+@keyframes chart-area-in{to{opacity:.07}}
+.chart-bar{transform-box:fill-box;transform-origin:50% 100%;animation:chart-bar-grow .5s ease-out both}
+@keyframes chart-bar-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.chart-dot{opacity:0;animation:chart-dot-in .3s ease-out forwards}
+@keyframes chart-dot-in{to{opacity:1}}
+.chart-guide{stroke-width:1;stroke-dasharray:3 3;opacity:0;transition:opacity .15s}
+.chart-guide.on{opacity:.5}
+.chart-hover{opacity:0;transition:opacity .15s;pointer-events:none}
+.chart-hover.on{opacity:1}
+.chart-tip{position:absolute;z-index:2;pointer-events:none;min-width:118px;max-width:190px;background:#16181A;color:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.55;box-shadow:0 10px 26px -12px rgba(0,0,0,.5);transform:translate(-50%,-115%) scale(.96);opacity:0;transition:opacity .18s ease,transform .18s ease}
+.chart-tip.on{opacity:1;transform:translate(-50%,-115%) scale(1)}
+.chart-tip b{display:block;font-size:13px}
+.chart-tip span{display:block;color:rgba(255,255,255,.85)}
+.chart-tip .ct-up{color:#8FD6A8;font-weight:700}
+.chart-tip .ct-down{color:#F2A193;font-weight:700}
+.chart-tip .ct-flat{color:rgba(255,255,255,.6)}
+@media (prefers-reduced-motion:reduce){.chart-line,.chart-bar,.chart-dot{animation:none!important;stroke-dashoffset:0!important;opacity:1!important;transform:none!important}.chart-area{animation:none!important;opacity:.07!important}.chart-tip{transition:none}}
 
 /* ---------- 데일리 추이 카드 (막대=그날 증가 · 선=누적) */
 .tgrid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
