@@ -91,13 +91,35 @@ def dir_bytes(p: Path) -> int:
     return total
 
 
-def tracked_dir_bytes(names: list[str]) -> dict:
-    """배포되는 폴더별 용량(바이트). .git 은 배포물이 아니므로 제외."""
-    out = {}
-    for n in names:
-        p = ROOT / n
-        out[n] = dir_bytes(p) if p.is_dir() else (p.stat().st_size if p.exists() else 0)
-    return out
+# Pages 슬림 배포(.github/workflows/pages_slim.yml)가 _site 에 넣지 않는 것.
+# 이 목록이 워크플로와 어긋나면 화면의 배포 용량이 실제와 달라진다 — 워크플로의 rsync --exclude 와 함께 고친다.
+DEPLOY_EXCLUDE_DIRS = ("data/catalog/", "data/enrich/", "data/state/", "data/media/",
+                       ".git/", ".github/", "_site/", "scripts/", "docs/", "ops/", "tests/", "design/", "config/")
+DEPLOY_EXCLUDE_FILES = ("data/curated_ambient_themes_db.json", "data/digital_gallery_master_db.json")
+DEPLOY_EXCLUDE_PREFIXES = ("data/raw_",)
+DEPLOY_EXCLUDE_SUFFIXES = (".md",)
+
+
+def deploy_bytes() -> tuple[dict, int]:
+    """실제로 배포되는 파일만 세어 폴더별 용량(바이트)을 돌려준다 (du 가 아니라 파일 크기 합)."""
+    out = {"data": 0, "w": 0, "assets": 0, "app": 0}
+    files = 0
+    for p in ROOT.rglob("*"):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.startswith(DEPLOY_EXCLUDE_DIRS) or rel in DEPLOY_EXCLUDE_FILES:
+            continue
+        if rel.startswith(DEPLOY_EXCLUDE_PREFIXES) or rel.endswith(DEPLOY_EXCLUDE_SUFFIXES):
+            continue
+        try:
+            size = p.stat().st_size
+        except OSError:
+            continue
+        top = rel.split("/", 1)[0] if "/" in rel else "app"
+        out[top if top in out else "app"] += size
+        files += 1
+    return out, files
 
 
 SRC_LABEL = {"met": "메트로폴리탄 (회화·대표 소장품·사진·주제어)", "cma": "클리블랜드", "aic": "시카고", "nga": "워싱턴 내셔널 갤러리 (오픈데이터)",
@@ -208,14 +230,17 @@ def main():
     auto_ids = set(sources_run)
     for m in facets.get("museums") or []:
         museums.append({"id": m.get("id"), "name": m.get("name"), "city": m.get("city"), "count": m.get("count"),
-                        "auto": m.get("id") in auto_ids, "building_photo": bool(m.get("building_photo"))})
+                        "auto": m.get("id") in auto_ids, "minor": m.get("minor"),
+                        "building_photo": bool(m.get("building_photo"))})
     museums.sort(key=lambda m: -(m["count"] or 0))
-    thin = [m for m in museums if (m["count"] or 0) < 10]
+    thin_all = [m for m in museums if (m["count"] or 0) < 10]
+    # 작품 1~9점 소장처는 대부분 산세베로 예배당·칼레 시청·석굴암처럼 '그 작품 하나로 찾는 명소'라 의도된 구성이다.
+    # 점검할 것은 **자동 수집원(met·cma·aic·wd…) 미술관이 10점 미만으로 줄어든 경우**뿐이므로 그것만 경고한다.
+    thin = [m for m in thin_all if m.get("auto")]
+    thin_minor = [m for m in thin_all if not m.get("auto")]
 
-    # ---- 저장소
-    sizes = tracked_dir_bytes(["data", "w", "assets"])
-    root_files = sum(p.stat().st_size for p in ROOT.iterdir() if p.is_file())
-    sizes["app"] = root_files
+    # ---- 저장소 (배포본에 실제로 들어가는 파일만 — 예전에는 저장소 전체를 세어 1.36GB 로 과대 계상했다)
+    sizes, site_files = deploy_bytes()
     site_bytes = sum(sizes.values())
     r2_limit = budget.get("storage_limit_bytes")
     storage = {
@@ -272,10 +297,11 @@ def main():
     unver = max(unverified_in_catalog, unverified_source)
     if unver:
         excluded = os.environ.get("LETSART_INCLUDE_UNVERIFIED") != "1"
-        severity = "medium" if excluded and unverified_excluded else "high"
-        detail = (f"{unverified_excluded:,}점은 권리 확인 전까지 공개 카탈로그에서 제외 중입니다. "
-                  f"출처(ECO 디지털 갤러리) 원문이 자동 접근을 막아(403) 이용조건을 기계로 확인할 수 없어, "
-                  f"사람이 원문에서 확인해야 합니다.")
+        # 제외된 채로 두는 것은 의도된 상태다: 화면에 나가지 않으므로 이용자 위험은 없고, 남은 일은 '원문 권리 확인'뿐이다.
+        severity = "low" if (excluded and unverified_excluded and not unverified_in_catalog) else ("medium" if excluded else "high")
+        detail = (f"{unverified_excluded:,}점은 공개 카탈로그에서 제외된 상태(화면에 나가지 않음)입니다. "
+                  f"출처(ECO 디지털 갤러리) 원문이 자동 접근을 막아(403) 이용조건을 기계로 확인할 수 없어 "
+                  f"사람이 원문에서 확인해야 하고, 확인되면 그때 카탈로그에 넣습니다.")
         if not excluded:
             detail = f"작품의 {pct(unver, works)}% — 이용조건 확인 전 공개·재사용을 중단해야 합니다."
         add(severity, "rights-unverified", "이용조건을 확인하지 못한 작품", detail, unver)
@@ -286,7 +312,7 @@ def main():
     if cov["voice"]["pct"] is not None and cov["voice"]["pct"] < 5:
         add("low", "voice-gap", "녹음된 음성 도슨트가 적음", f"{stats.get('with_voice_audio')}점 / {works}점", works - (stats.get("with_voice_audio") or 0))
     if thin:
-        add("medium", "museum-thin", "작품 10점 미만 미술관", ", ".join(m["name"] for m in thin[:6]) + (" …" if len(thin) > 6 else ""), len(thin),
+        add("medium", "museum-thin", "수집이 부족한 주요 미술관", ", ".join(m["name"] for m in thin[:6]) + (" …" if len(thin) > 6 else ""), len(thin),
             {"label": "미술관 확대 계획", "url": f"https://github.com/{REPO}/blob/main/docs/COLLECTION_OPERATIONS.md"})
     if dlq:
         add("low", "dlq", "수집 실패 대기열(DLQ)", "원본 요청이 막혀 건너뛴 작품입니다 (Met 403 등).", len(dlq))
@@ -341,6 +367,7 @@ def main():
             "low": sum(i["severity"] == "low" for i in issues),
         },
         "totals": {"works": works, "photos": photos, "items": total_items, "museums": stats.get("museums"), "major_museums": stats.get("major_museums"),
+                   "venue_museums": len(thin_minor), "site_files": site_files,
                    "museums_50plus": stats.get("museums_50plus"), "by_genre": stats.get("by_genre"), "topics": stats.get("topics"),
                    "artists": stats.get("artists"), "themes": stats.get("themes"), "highlights": stats.get("highlights"), "objects": stats.get("objects")},
         "rights": {"by_rights": rights, "verified": verified, "unverified": unver,
