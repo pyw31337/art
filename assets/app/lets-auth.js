@@ -1339,19 +1339,6 @@
     return paintSettingsTab(body);
   }
 
-  function currentActions() {
-    const meta = pageMeta();
-    const liked = A.isLiked(meta.item);
-    return `<div class="lauth-now">
-      <div class="lauth-now-t"><span class="lauth-now-k">지금 이 화면</span><b>${esc((meta.title || pageKey()).slice(0, 80))}</b></div>
-      <div class="lauth-now-b">
-        <button type="button" class="lauth-chip ${liked ? 'on' : ''}" data-page-like aria-pressed="${liked}" title="좋아요 — 마이페이지에 모읍니다">${svg('heart')}<span>좋아요</span></button>
-        <button type="button" class="lauth-chip" data-page-note>${svg('note')}<span>메모</span></button>
-      </div>
-      <p class="lauth-hint2">♥ 좋아요는 이 서비스에 모으고, 👍👎 추천해요·별로예요는 맞춤 추천에 씁니다.</p>
-    </div>`;
-  }
-
   function serviceLinks() {
     const links = SERVICE_LINKS[A.app] || [];
     if (!links.length) return '';
@@ -1360,7 +1347,7 @@
   }
 
   async function paintActivityTab(body) {
-    body.innerHTML = currentActions() + serviceLinks() + `
+    body.innerHTML = serviceLinks() + `
       <div class="lauth-subtabs" role="tablist">
         ${[['likes', '좋아요'], ['views', '최근 본'], ['comments', '메모'], ['prefs', '취향']].map(([k, l]) =>
           `<button type="button" role="tab" data-sub="${k}" aria-selected="${activitySub === k}">${l}</button>`).join('')}
@@ -1371,13 +1358,6 @@
       body.querySelectorAll('[data-sub]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
       paintList();
     }));
-    body.querySelector('[data-page-like]').addEventListener('click', async () => {
-      const meta = pageMeta();
-      const on = await A.setLike(meta.item, undefined, meta);
-      if (on !== null) { body.querySelector('[data-page-like]').classList.toggle('on', on); body.querySelector('[data-page-like]').setAttribute('aria-pressed', String(on)); }
-    });
-    body.querySelector('[data-page-note]').addEventListener('click', () => openNoteComposer(body));
-
     async function paintList() {
       const list = body.querySelector('[data-list]');
       if (!list) return;
