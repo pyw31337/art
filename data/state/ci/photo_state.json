@@ -168,7 +168,7 @@
         "done": true
       },
       "earth from space": {
-        "page": 37,
+        "page": 38,
         "done": false
       },
       "star cluster": {
@@ -194,7 +194,7 @@
     },
     "p-sea": {
       "sea coast": {
-        "offset": 1850,
+        "offset": 1900,
         "done": false
       },
       "beach sunset": {
@@ -212,7 +212,7 @@
         "done": true
       },
       "meadow landscape": {
-        "offset": 1850,
+        "offset": 1900,
         "done": false
       },
       "autumn forest": {
@@ -222,7 +222,7 @@
     },
     "p-waterfall": {
       "waterfall": {
-        "offset": 1850,
+        "offset": 1900,
         "done": false
       },
       "river canyon": {
@@ -246,7 +246,7 @@
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 1800,
+        "offset": 1850,
         "done": false
       },
       "sunrise landscape": {
@@ -1167,6 +1167,7 @@
       "nps_4596a1efdc800d8b",
       "nps_45be67e99f3e65f7",
       "nps_45e34a29a225bd54",
+      "nps_463aa0dc135ecb58",
       "nps_463d99267a082c06",
       "nps_463fc3ef88026358",
       "nps_465c10c6c2bbd0fc",
@@ -1267,6 +1268,7 @@
       "nps_4ead933d1d1458e7",
       "nps_4eaef3d25f389a0d",
       "nps_4ec1291311b98207",
+      "nps_4ec2363cae452b55",
       "nps_4ec8685634c7af52",
       "nps_4eca949cb8e3100a",
       "nps_4ecee8af09443bfb",
@@ -1300,6 +1302,7 @@
       "nps_51525e53c3bf9b11",
       "nps_5155f203ae9d914f",
       "nps_516186c287e87ff9",
+      "nps_51696c3500c168e1",
       "nps_51783ce8091b33be",
       "nps_5189a3c0312622af",
       "nps_51a93192f188f73f",
@@ -1924,6 +1927,7 @@
       "nps_87c6487fdcc418e2",
       "nps_87ff616b3bec0baf",
       "nps_881a170dfc55c62a",
+      "nps_88235b54e3af4921",
       "nps_882d7b76f0351ee4",
       "nps_8842c657869dca60",
       "nps_8850a162199784f4",
@@ -2538,6 +2542,7 @@
       "nps_be675d8d7f1364bb",
       "nps_be6836544ea4a848",
       "nps_be8759b08446e730",
+      "nps_be8d6a5fd9fe6327",
       "nps_be8e7a2792e9f306",
       "nps_be903887d8d17ba2",
       "nps_bea9bbfb0fd73fcd",
@@ -2840,6 +2845,7 @@
       "nps_d910211965c2c734",
       "nps_d9206f7c9bb2ec13",
       "nps_d93cb6ce575e7ec4",
+      "nps_d945352fa5afc0ed",
       "nps_d95c9fd651167472",
       "nps_d95cb732401ff9d5",
       "nps_d98278dbbf89d7d7",
@@ -3321,8 +3327,8 @@
         "done": true
       },
       "quality:snowy street": {
-        "offset": 550,
-        "done": false
+        "offset": 0,
+        "done": true
       }
     },
     "w-fog": {
@@ -3919,7 +3925,7 @@
         "done": true
       },
       "quality:architecture detail": {
-        "offset": 450,
+        "offset": 500,
         "done": false
       },
       "featured:ornate door": {
@@ -3935,7 +3941,7 @@
         "done": true
       },
       "quality:cathedral interior": {
-        "offset": 450,
+        "offset": 500,
         "done": false
       }
     },
@@ -4181,7 +4187,7 @@
         "done": true
       },
       "quality:sculpture park": {
-        "offset": 500,
+        "offset": 550,
         "done": false
       },
       "featured:public art sculpture": {
@@ -4189,15 +4195,15 @@
         "done": true
       },
       "quality:public art sculpture": {
-        "offset": 450,
+        "offset": 500,
         "done": false
       },
       "featured:art museum interior": {
-        "offset": 450,
+        "offset": 500,
         "done": false
       },
       "quality:art museum interior": {
-        "offset": 400,
+        "offset": 450,
         "done": false
       }
     },

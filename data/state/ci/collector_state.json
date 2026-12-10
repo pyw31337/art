@@ -1,23 +1,28 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-10T09:17:48+00:00"
+    "updated_at": "2026-12-10T22:04:53+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-10T09:19:43+00:00"
+    "updated_at": "2026-12-10T22:05:20+00:00"
   },
   "met": {
-    "next": 2,
+    "next": 4,
     "streams": {
       "topics": {
-        "word": 10,
-        "got": 46
+        "word": 15,
+        "got": 121
+      },
+      "paintings:21": {
+        "offset": 700,
+        "total": 2889,
+        "got": 0
       }
     },
-    "works": 46,
+    "works": 121,
     "done_streams": 0,
-    "updated_at": "2026-12-10T09:25:11+00:00"
+    "updated_at": "2026-12-10T22:10:42+00:00"
   },
   "wd": {
     "count": {
@@ -115,7 +120,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-17T09:19:49.669216+00:00",
-    "updated_at": "2026-12-10T09:19:49+00:00"
+    "updated_at": "2026-12-10T22:05:20+00:00"
   },
   "eu": {
     "what:painting": {
@@ -190,7 +195,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 77,
+    "rr": 80,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -427,14 +432,26 @@
       "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfNDU4MTQ=",
       "done": false
     },
-    "updated_at": "2026-12-10T09:19:57+00:00"
+    "topic:city": {
+      "cursor": "AoREQ3+Q2qjyoQM/EC8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfODg1MTIw",
+      "done": false
+    },
+    "topic:nightcity": {
+      "cursor": "AoRDQXHE9dnzhAM6LzkxNjE3L3VwbXVfcGhvdG9fVUIwMjUxNjc=",
+      "done": false
+    },
+    "topic:architecture": {
+      "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfMzk4MTE=",
+      "done": false
+    },
+    "updated_at": "2026-12-10T22:05:28+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 2000
+      "start": 2100
     },
     "unit:NPG": {
-      "start": 2000
+      "start": 2100
     },
     "unit:FSG": {
       "start": 100,
@@ -469,6 +486,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-10T09:19:54+00:00"
+    "updated_at": "2026-12-10T22:05:24+00:00"
   }
 }
