@@ -26,7 +26,7 @@
         <button class="btn primary" type="submit" id="gateBtn">들어가기</button>
         <p class="gate-msg" id="gateMsg" role="alert" aria-live="polite"></p>
       </form>
-      <p class="gate-note">이 화면은 읽기 전용이에요. 비밀번호는 같은 주소를 쓰는 방문자가 화면을 잘못 열지 않도록 하는 <b>화면 잠금</b>이고, 서버 인증은 아니에요.</p>
+      <p class="gate-note">이 화면은 읽기 전용이에요. 비밀번호는 같은 주소를 쓰는 방문자가 화면을 잘못 열지 않도록 하는 <b>화면 잠금</b>이고, 서버 인증은 아니에요. 이 기기에 비밀번호가 없으면 처음 입력한 비밀번호(8자 이상)가 이 기기의 비밀번호가 돼요.</p>
       <a class="gate-back" href="../">← 렛츠아트로 돌아가기</a>
     </section>
   </main>
@@ -52,15 +52,15 @@
   <dialog class="dlg" id="pwDlg">
     <form method="dialog" id="pwForm" autocomplete="off">
       <h2 class="serif">비밀번호 변경</h2>
-      <p class="dlg-note">새 비밀번호는 <b>이 기기의 브라우저에만</b> 저장돼요. 다른 기기·브라우저에서는 기본 비밀번호가 그대로 쓰여요.</p>
+      <p class="dlg-note">새 비밀번호는 <b>이 기기의 브라우저에만</b> 저장돼요. 다른 기기·브라우저에서는 따로 설정해야 해요.</p>
       <label>현재 비밀번호<input type="password" id="pwOld" autocomplete="current-password" required></label>
-      <label>새 비밀번호 <small>4자 이상</small><input type="password" id="pwNew" autocomplete="new-password" required minlength="4"></label>
+      <label>새 비밀번호 <small>8자 이상</small><input type="password" id="pwNew" autocomplete="new-password" required minlength="8"></label>
       <p class="gate-msg" id="pwMsg" role="alert"></p>
       <div class="dlg-act">
         <button class="btn" value="cancel" type="button" id="pwCancel">닫기</button>
         <button class="btn primary" type="submit">변경</button>
       </div>
-      <button class="link tiny" type="button" id="pwReset" hidden>이 기기의 변경 지우고 기본값으로</button>
+      <button class="link tiny" type="button" id="pwReset" hidden>이 기기의 비밀번호 지우기</button>
     </form>
   </dialog>
 

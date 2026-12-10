@@ -4,20 +4,37 @@
 // - 작품 이미지(R2·미술관 CDN): 캐시 우선 + 최대 400장 유지 → 오프라인 액자 재생
 // - '오프라인 저장'(액자 설정)으로 받은 재생목록: 별도 캐시(la-offline), 앱을 업데이트해도 지우지 않음
 //   → 미술관 서버나 우리 서버가 멈춰도 저장한 목록은 계속 보여준다 (Electric Objects 서버 종료 사례의 교훈)
-const VERSION = "letsart-v2-20";
+const VERSION = "letsart-v2-21";
 const OFFLINE = "la-offline";
 const SHELL = `${VERSION}-shell`;
 const DATA = `${VERSION}-data`;
 const IMAGES = `${VERSION}-img`;
 const BASE = new URL("./", self.location).pathname;
-const SHELL_FILES = ["", "index.html", "frame.html", "explore.html", "collection.html", "work.html", "settings.html",
+const SHELL_FILES = ["", "index.html", "frame.html", "explore.html", "collection.html", "settings.html",
   "assets/app/app.css", "assets/app/home.css", "assets/app/pages.css", "assets/app/frame.css", "assets/app/core.js", "assets/app/docent.js", "assets/app/fx.js", "assets/app/frame.js", "assets/app/work.js", "assets/app/work.css",
   "manifest.webmanifest", "assets/icons/icon-192.png", "assets/icons/icon-512.png"].map((p) => BASE + p);
+// 앱 셸 캐시 상한: 네비게이션 응답이 셸 캐시에 무제한으로 쌓이지 않게 한다.
+const SHELL_MAX = 40;
 const IMAGE_HOSTS = ["r2.dev", "images.metmuseum.org", "openaccess-cdn.clevelandart.org", "www.artic.edu", "upload.wikimedia.org", "images-assets.nasa.gov", "images.pexels.com", "images.unsplash.com"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES)).catch(() => {}));
+  // addAll()은 파일 하나라도 실패하면 전체가 실패한다. 파일별로 받아서
+  // 실패한 것만 기록하고, 나머지는 캐시한다. (work.html은 w/<id>.html로
+  // 옮긴 구 주소 리다이렉트 스텁이라 셸 목록에서 뺐다.)
+  e.waitUntil((async () => {
+    const c = await caches.open(SHELL);
+    const failed = [];
+    for (const url of SHELL_FILES) {
+      try {
+        const res = await fetch(url, { cache: "no-cache" });
+        if (res && res.ok) await c.put(url, res);
+        else failed.push(url + " " + (res ? res.status : "no-response"));
+      } catch (err) { failed.push(url + " " + err); }
+    }
+    if (failed.length) console.warn("[letsart-sw] shell cache failed:", failed);
+    await trim(SHELL, SHELL_MAX);
+  })());
 });
 
 self.addEventListener("activate", (e) => {
@@ -66,7 +83,7 @@ self.addEventListener("fetch", (e) => {
   }
 
   e.respondWith(fetch(req).then((res) => {
-    if (res.ok && (req.mode === "navigate" || url.pathname.includes("/assets/"))) caches.open(SHELL).then((c) => c.put(req, res.clone()));
+    if (res.ok && (req.mode === "navigate" || url.pathname.includes("/assets/"))) caches.open(SHELL).then((c) => { c.put(req, res.clone()); trim(SHELL, SHELL_MAX); });
     return res;
   }).catch(() => caches.match(req, { ignoreSearch: req.mode === "navigate" }).then((r) => r || caches.match(BASE + "index.html"))));
 });

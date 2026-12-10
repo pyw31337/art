@@ -242,12 +242,15 @@
   /* ---------------- 잠금·비밀번호 */
   var form = $("#gateForm"), msg = $("#gateMsg");
   if (!LAAuth.supported) { msg.textContent = "이 브라우저는 보안 연결(HTTPS)에서만 로그인할 수 있어요."; $("#gateBtn").disabled = true; }
+  if (LAAuth.needsSetup()) { $("#gateTitle").innerHTML = "관리 화면<br>비밀번호를 처음 설정해 주세요"; $("#gateBtn").textContent = "비밀번호 설정하고 들어가기"; }
   form.addEventListener("submit", function (e) {
     e.preventDefault(); var pw = $("#gatePw").value; $("#gateBtn").disabled = true;
-    LAAuth.login(pw).then(function (r) {
+    // 이 기기에 비밀번호가 없으면 처음 입력한 비밀번호로 설정한다 (공용 초기 비밀번호 없음).
+    var act = LAAuth.needsSetup() ? LAAuth.setup(pw) : LAAuth.login(pw);
+    act.then(function (r) {
       $("#gateBtn").disabled = false;
       if (r.ok) { $("#gatePw").value = ""; start(); }
-      else { msg.textContent = r.wait ? r.wait + "초 뒤에 다시 시도해 주세요." : "비밀번호가 맞지 않아요."; $("#gatePw").select(); }
+      else { msg.textContent = r.wait ? r.wait + "초 뒤에 다시 시도해 주세요." : (r.reason || "비밀번호가 맞지 않아요."); $("#gatePw").select(); }
     });
   });
   $("#btnOut").addEventListener("click", function () { LAAuth.logout(); location.reload(); });
@@ -255,7 +258,7 @@
   var dlg = $("#pwDlg"), pm = $("#pwMsg");
   $("#btnPw").addEventListener("click", function () { pm.textContent = ""; $("#pwForm").reset(); $("#pwReset").hidden = !LAAuth.isCustom(); dlg.showModal(); });
   $("#pwCancel").addEventListener("click", function () { dlg.close(); });
-  $("#pwReset").addEventListener("click", function () { LAAuth.resetLocal(); pm.style.color = "var(--ok)"; pm.textContent = "이 기기의 변경을 지웠어요. 기본 비밀번호로 돌아갔어요."; $("#pwReset").hidden = true; });
+  $("#pwReset").addEventListener("click", function () { LAAuth.resetLocal(); pm.style.color = "var(--ok)"; pm.textContent = "이 기기의 비밀번호를 지웠어요. 다음에는 새로 설정해야 해요."; $("#pwReset").hidden = true; });
   $("#pwForm").addEventListener("submit", function (e) {
     e.preventDefault(); pm.style.color = "";
     LAAuth.change($("#pwOld").value, $("#pwNew").value).then(function (r) {

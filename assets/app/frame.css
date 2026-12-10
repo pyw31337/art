@@ -16,6 +16,10 @@
 .fs-main { max-width: calc(var(--maxw) + 2 * var(--gutter)); margin: 0 auto; padding: 40px var(--gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 40px; }
 .fs-steps h1 { font-family: var(--font-serif); font-size: 40px; font-weight: 600; letter-spacing: -0.05em; line-height: 1.25; }
 .fs-steps .lead { font-size: 16px; color: var(--mute); margin: 10px 0 32px; }
+/* 고르지 않고 바로 시작: 오늘의 명작(highlights)으로 바로 재생 */
+.quick-play { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 0 32px; }
+.quick-play a { text-decoration: none; }
+.quick-play span { font-size: 14px; color: var(--mute); }
 .step { background: var(--card); border-radius: var(--r-xl); padding: 30px 32px; margin-bottom: 16px; }
 .st-h { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
 .st-h .n { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--lds-canvas-1, #fff); font-size: 14px; font-weight: 800; display: grid; place-items: center; flex: none; }
