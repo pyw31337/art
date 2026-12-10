@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-10T08:28:10+00:00",
+ "generated_at": "2026-12-10T08:56:21+00:00",
  "build": {
-  "id": "e8784806675e",
-  "built_at": "2026-12-10T08:26:40+00:00",
+  "id": "0fb4729d21cf",
+  "built_at": "2026-12-10T08:54:12+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-10T07:22:38+00:00",
-    "cursor_age_hours": 1.1,
+    "cursor_age_hours": 1.6,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-10T07:24:39+00:00",
-    "cursor_age_hours": 1.1,
+    "cursor_age_hours": 1.5,
     "auto": true
    },
    {
@@ -172,7 +172,7 @@
      "…": "+72"
     },
     "cursor_updated_at": "2026-12-09T05:26:02+00:00",
-    "cursor_age_hours": 27.0,
+    "cursor_age_hours": 27.5,
     "auto": false
    },
    {
@@ -188,7 +188,7 @@
      "다음 순서": 6
     },
     "cursor_updated_at": "2026-12-10T07:26:57+00:00",
-    "cursor_age_hours": 1.0,
+    "cursor_age_hours": 1.5,
     "auto": true
    },
    {
@@ -204,7 +204,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-09T05:25:55+00:00",
-    "cursor_age_hours": 27.0,
+    "cursor_age_hours": 27.5,
     "auto": false
    },
    {
@@ -223,7 +223,7 @@
      "…": "+9"
     },
     "cursor_updated_at": "2026-12-09T05:25:59+00:00",
-    "cursor_age_hours": 27.0,
+    "cursor_age_hours": 27.5,
     "auto": false
    },
    {
@@ -239,7 +239,7 @@
      "idx": 72
     },
     "cursor_updated_at": "2026-12-07T02:25:28+00:00",
-    "cursor_age_hours": 78.0,
+    "cursor_age_hours": 78.5,
     "auto": false
    }
   ],
@@ -260,7 +260,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-10T08:26:40+00:00"
+    "built_at": "2026-12-10T08:54:12+00:00"
    }
   },
   "nodes": [
@@ -278,7 +278,7 @@
      "standardize"
     ],
     "finished_at": "2026-12-10T08:25:08+00:00",
-    "age_hours": 0.1,
+    "age_hours": 0.5,
     "vault_free_gb": 352.3,
     "vault_total_gb": 536.7,
     "materialize": {},
@@ -295,7 +295,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-10T05:35:56+00:00",
-    "age_hours": 2.9,
+    "age_hours": 3.3,
     "vault_free_gb": 3975.4,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -1282,7 +1282,7 @@
    "city": "",
    "count": 100,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002046009",
@@ -1394,7 +1394,7 @@
    "city": "",
    "count": 97,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003090002",
@@ -1546,7 +1546,7 @@
    "city": "",
    "count": 64,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003319112",
@@ -1690,7 +1690,7 @@
    "city": "바티칸",
    "count": 5,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "rodin",
@@ -1698,7 +1698,7 @@
    "city": "프랑스 파리",
    "count": 4,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01002025003",
@@ -1714,7 +1714,7 @@
    "city": "이탈리아 피렌체",
    "count": 3,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "louvre_paris",
@@ -1730,7 +1730,7 @@
    "city": "이탈리아 피렌체",
    "count": 2,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003424002",
@@ -1754,7 +1754,7 @@
    "city": "이탈리아 나폴리",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "accademia",
@@ -1762,7 +1762,7 @@
    "city": "이탈리아 피렌체",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "san_pietro_vincoli",
@@ -1770,7 +1770,7 @@
    "city": "이탈리아 로마",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "venice_colleoni",
@@ -1786,7 +1786,7 @@
    "city": "이탈리아 로마",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "calais",
@@ -1802,7 +1802,7 @@
    "city": "루마니아 타르구 지우",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "capitoline",
@@ -1810,7 +1810,7 @@
    "city": "이탈리아 로마",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "olympia",
@@ -1818,7 +1818,7 @@
    "city": "그리스 올림피아",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "neues_museum",
@@ -1826,7 +1826,7 @@
    "city": "독일 베를린",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "mann",
@@ -1834,7 +1834,7 @@
    "city": "이탈리아 나폴리",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "glyptothek",
@@ -1842,7 +1842,7 @@
    "city": "독일 뮌헨",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "reggio_calabria",
@@ -1874,7 +1874,7 @@
    "city": "미국 뉴욕",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "rio",
@@ -1882,7 +1882,7 @@
    "city": "브라질 리우데자네이루",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "chatsworth",
@@ -1890,7 +1890,7 @@
    "city": "영국 더비셔",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "padua",
@@ -1906,7 +1906,7 @@
    "city": "대한민국 경주",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01001012002",
@@ -1930,7 +1930,7 @@
    "city": "",
    "count": 1,
    "auto": false,
-   "building_photo": false
+   "building_photo": true
   },
   {
    "id": "emu_ps01003241001",
@@ -2030,17 +2030,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1345116104,
+  "site_bytes": 1345126147,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 680980453,
+   "data": 680990496,
    "w": 534792972,
    "assets": 117934311,
    "app": 11408368
   },
   "r2": {
    "measured_at": "2026-12-09T07:16:34+00:00",
-   "age_hours": 25.2,
+   "age_hours": 25.7,
    "bucket": "letsart-masterpieces",
    "objects": 114384,
    "bytes": 17411919023,
@@ -2098,8 +2098,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261210T082809Z",
-  "observability_observed_at": "2026-12-10T08:28:09.031463+00:00"
+  "observability_run_id": "art-20261210T085620Z",
+  "observability_observed_at": "2026-12-10T08:56:20.067899+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
