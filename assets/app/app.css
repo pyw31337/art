@@ -326,7 +326,6 @@ input[type="range"] { accent-color: var(--teal-d); }
 .la-footer a:hover { color: var(--teal-d); }
 .la-footer .stats { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; color: var(--ink-2); }
 .la-footer .stats b { color: var(--ink); font-variant-numeric: tabular-nums; }
-.la-footer .legal .ft-src { cursor: help; border-bottom: 1px dotted var(--line-2); }
 .la-footer .legal { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; font-size: 12px; color: var(--faint); }
 
 /* ---------------------------------------------------------- 하단 탭바 (모바일) */
@@ -452,3 +451,11 @@ html[data-theme="dark"] .fx-hint { background: color-mix(in srgb, var(--lds-surf
 .la-error b { display: block; font-size: 17px; }
 .la-error p { margin: 8px 0 0; font-size: 14px; line-height: 1.6; opacity: .78; }
 .la-error__retry { min-height: 44px; margin-top: 16px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink, #111); color: var(--bg, #fff); font: inherit; font-weight: 700; cursor: pointer; }
+
+/* (i) 정보 마크 — LDS .info-icon과 같은 패턴. hover/focus 외에 클릭·터치 토글로 고정하고, 바깥 클릭·Esc로 닫는다(JS: core.js). */
+.la-info { position: relative; display: inline-flex; width: 15px; height: 15px; color: var(--mute); cursor: help; vertical-align: -1px; }
+.la-info::before { content: ""; position: absolute; inset: -6px; }
+.la-info svg { width: 100%; height: 100%; }
+.la-info::after { content: attr(data-tip); position: absolute; z-index: 30; left: 50%; transform: translate(-50%, 2px); bottom: 100%; width: max-content; max-width: min(250px, calc(100vw - 40px)); padding: 7px 9px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 500; line-height: 1.45; border-radius: 6px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .14s ease .15s, transform .14s ease .15s, visibility 0s linear .15s; }
+.la-info:hover::after, .la-info:focus-visible::after, .la-info.tip-open::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .14s ease, transform .14s ease, visibility 0s; }
+.la-info.tip-open { color: var(--teal-d); }

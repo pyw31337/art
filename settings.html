@@ -111,20 +111,19 @@
   <main class="wrap">
     <header class="ph-band">
       <div class="kicker">My Frame</div>
-      <h1>내 액자</h1>
-      <p class="lead">나만의 재생목록, 배경음악, 액자 기본값을 이 브라우저에 저장합니다. 설정 파일로 내려받아 다른 기기에서 가져오면 그대로 이어서 쓸 수 있어요.</p>
+      <h1>내 액자 <span class="la-info" tabindex="0" role="button" aria-label="내 액자 안내" data-tip="나만의 재생목록, 배경음악, 액자 기본값을 이 브라우저에 저장합니다. 설정 파일로 내려받아 다른 기기에서 가져오면 그대로 이어서 쓸 수 있어요."><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span></h1>
       <nav class="jump" aria-label="바로 가기"><a class="chip" href="#plPanel">재생목록</a><a class="chip" href="#music">배경음악</a><a class="chip" href="#frameDefaults">액자 기본값</a><a class="chip" href="#favPanel">즐겨찾기</a><a class="chip" href="#backup">백업</a></nav>
     </header>
 
     <section class="panel" id="plPanel">
-      <header><div><h2>내 재생목록</h2><p>보고 싶은 주제·사진 테마·미술관·작가를 골라 하나의 액자 재생목록으로 묶습니다.</p></div>
+      <header><div><h2>내 재생목록</h2></div>
         <button class="btn btn-primary btn-sm" id="newPl" data-i="plus">새 재생목록</button></header>
       <div class="pl-list" id="plList"></div>
       <div class="editor" id="editor" hidden></div>
     </section>
 
     <section class="panel" id="music">
-      <header><div><h2>배경음악</h2><p>액자를 보는 동안 흐를 음악을 고릅니다. 도슨트가 말할 때는 음악 소리를 자동으로 줄여요.</p></div>
+      <header><div><h2>배경음악</h2></div>
         <label class="toggle"><input type="checkbox" id="musicOn"> 액자에서 배경음악 켜기</label></header>
       <div class="tracks" id="tracks"></div>
       <div class="field"><span>인터넷 주소로 음악 추가</span>
@@ -142,7 +141,7 @@
     </section>
 
     <section class="panel" id="frameDefaults">
-      <header><div><h2>액자 기본값</h2><p>액자 설정 화면에서 처음 골라져 있는 값입니다. 액자 화면에서 바꿔도 여기에 저장돼요.</p></div>
+      <header><div><h2>액자 기본값</h2></div>
         <a class="btn btn-line btn-sm" href="frame.html" data-i="play">액자 설정 화면 열기</a></header>
       <div class="field"><span>보기 방식</span><div class="seg" data-key="mode"><button data-v="fit">작품 전체</button><button data-v="cinematic">시네마틱 줌인</button><button data-v="fill">꽉 채우기</button></div></div>
       <div class="field"><span>화면 방향</span><div class="seg" data-key="orient"><button data-v="landscape">가로</button><button data-v="portrait">세로 피봇</button></div></div>
@@ -160,18 +159,18 @@
     </section>
 
     <section class="panel" id="favPanel">
-      <header><div><h2>즐겨찾기</h2><p>작품 페이지나 액자에서 ♥ 를 누른 작품입니다. ‘즐겨찾기’ 재생목록으로 바로 재생할 수 있어요.</p></div>
+      <header><div><h2>즐겨찾기</h2></div>
         <a class="btn btn-ghost btn-sm" id="playFav" href="frame.html?list=special:favorites" data-i="play">재생</a></header>
       <div class="fav-grid" id="favs"></div>
     </section>
 
     <section class="panel" id="tastePanel">
-      <header><div><h2>내 취향</h2><p>좋아요(♥)를 누른 작품의 사조·시대·매체·주제·색감을 겹친 취향 지도와 맞춤 추천은 ‘내 취향’에서 봅니다.</p></div>
+      <header><div><h2>내 취향</h2></div>
         <a class="btn btn-primary btn-sm" href="taste.html">내 취향 열기</a></header>
     </section>
 
     <section class="panel" id="backup">
-      <header><div><h2>설정 백업</h2><p>지금 설정을 파일(.json)로 내려받거나, 다른 곳에서 내려받은 설정 파일을 가져옵니다.</p></div></header>
+      <header><div><h2>설정 백업</h2></div></header>
       <div class="inline">
         <button class="btn btn-primary" id="exportBtn" data-i="download">설정 파일 내려받기</button>
         <label class="btn btn-ghost" for="importFile" data-i="upload">설정 파일 가져오기</label>

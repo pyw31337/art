@@ -2,7 +2,7 @@
 <html lang="ko" data-lets-app="art">
 <head>
 <script>window.LETS_SEARCH={more:'explore.html?tab=search&q={q}'};</script>
-<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211d"></script>
+<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=search2"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F5F2EC">
@@ -70,38 +70,38 @@
       </section>
 
       <section class="sec" id="museums" aria-labelledby="musH">
-        <div class="sh"><div><div class="ey">Museum</div><h2 id="musH">미술관</h2><p>공개 소장품을 매일 오전 6시에 새로 받아오는 미술관</p></div><div class="r"><a class="more-link" href="explore.html?tab=museum" id="musAll">모두 보기 →</a></div></div>
+        <div class="sh"><div><div class="ey">Museum</div><h2 id="musH">미술관 <span class="la-info" tabindex="0" role="button" aria-label="소장품 갱신 안내" data-tip="공개 소장품은 매일 오전 6시에 새로 받아옵니다."><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span></h2></div><div class="r"><a class="more-link" href="explore.html?tab=museum" id="musAll">모두 보기 →</a></div></div>
         <div class="mus" id="musBig"></div>
         <div class="subhd"><b>명작 소장처</b><span>대표작으로 만나는 세계의 미술관</span></div>
         <div class="mus2" id="musSmall"></div>
       </section>
 
       <section class="sec" id="artists" aria-labelledby="artH">
-        <div class="sh"><div><div class="ey">Artist</div><h2 id="artH">작가</h2><p>작가 한 명의 방을 통째로 액자에 걸어 보세요</p></div><div class="r"><a class="more-link" href="explore.html?tab=artist" id="artAll">모두 보기 →</a></div></div>
+        <div class="sh"><div><div class="ey">Artist</div><h2 id="artH">작가</h2></div><div class="r"><a class="more-link" href="explore.html?tab=artist" id="artAll">모두 보기 →</a></div></div>
         <div class="ptabs art-tabs" id="artTabs" role="tablist" aria-label="작가 묶음"></div>
         <div class="arts" id="artGrid" role="tabpanel"></div>
       </section>
 
       <section class="sec" id="themes" aria-labelledby="thH">
-        <div class="sh"><div><div class="ey">Theme</div><h2 id="thH">테마</h2><p id="thSub">비슷한 결의 테마끼리 묶었어요</p></div><div class="r"><a class="more-link" href="explore.html?tab=theme">테마 모두 보기 →</a></div></div>
+        <div class="sh"><div><div class="ey">Theme</div><h2 id="thH">테마</h2></div><div class="r"><a class="more-link" href="explore.html?tab=theme">테마 모두 보기 →</a></div></div>
         <div class="themes" id="themeGrid"></div>
       </section>
 
       <!-- 조각: 대리석·청동 명작만 모아 액자로 (theme:g-sculpture) -->
       <section class="sec" id="sculpture" aria-labelledby="scH">
-        <div class="sh"><div><div class="ey">Sculpture</div><h2 id="scH">조각</h2><p>베일을 쓴 그리스도부터 로댕까지 — 조각 작품만 모아 액자에</p></div>
+        <div class="sh"><div><div class="ey">Sculpture</div><h2 id="scH">조각</h2></div>
           <div class="r"><a class="more-link" href="collection.html?type=theme&amp;id=g-sculpture">조각 테마 둘러보기 →</a></div></div>
         <div class="moods" id="scGrid"></div>
         <div class="sc-cta"><a class="btn btn-primary btn-lg" href="frame.html?list=theme%3Ag-sculpture&amp;go=1"><i class="tri"></i>조각만 액자로 보기</a><span id="scNote"></span></div>
       </section>
 
       <section class="sec" id="eras" aria-labelledby="eraH" hidden>
-        <div class="sh"><div><div class="ey">Era</div><h2 id="eraH">시대로 걷기</h2><p>동양과 서양을 한 줄의 시간 위에</p></div><div class="r"><a class="more-link" href="explore.html?tab=era">시대 모두 보기 →</a></div></div>
+        <div class="sh"><div><div class="ey">Era</div><h2 id="eraH">시대로 걷기</h2></div><div class="r"><a class="more-link" href="explore.html?tab=era">시대 모두 보기 →</a></div></div>
         <div class="eras" id="eraRow"></div>
       </section>
 
       <section class="sec" id="moods" aria-labelledby="moodH">
-        <div class="sh"><div><div class="ey">Mood &amp; Music</div><h2 id="moodH">무드와 음악</h2><p>그림과 음악을 한 묶음으로, 시간에 맞춰</p></div><div class="r"><a class="more-link" href="settings.html#music">내 음악으로 만들기 →</a></div></div>
+        <div class="sh"><div><div class="ey">Mood &amp; Music</div><h2 id="moodH">무드와 음악</h2></div><div class="r"><a class="more-link" href="settings.html#music">내 음악으로 만들기 →</a></div></div>
         <div class="moods" id="moodGrid"></div>
       </section>
 
@@ -402,7 +402,6 @@
         { g: "culture", feat: "korean", lab: "조선과 근현대" },
         { g: "photo", feat: "p-space", lab: "허블 · 웹 망원경" },
       ];
-      document.getElementById("thSub").textContent = `비슷한 결의 테마끼리 묶었어요 · ${fmt(F.themes.length)}개 테마`;
       document.getElementById("themeGrid").innerHTML = GROUPS.map((G) => {
         const ts = grp(G.g); const f = themeById[G.feat] || ts[0]; if (!f) return "";
         const rest = ts.filter((t) => t.id !== f.id).sort((a, b) => b.count - a.count).slice(0, 3);

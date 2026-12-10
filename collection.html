@@ -212,7 +212,7 @@
             <h2 class="artist-headline">${esc(artistData.headline || data.title + '의 예술 세계')}</h2>
             <div class="source-info-wrap">
               <button class="source-info-btn" type="button" onclick="window.toggleSourcePopover()" aria-label="출처 안내">
-                ${icon("info")} 출처 정보
+                ${icon("info")}
               </button>
               <div class="source-popover" id="sourcePopover">
                 <strong>학술 아카이브 출처</strong>
@@ -318,8 +318,31 @@
 
         window.toggleSourcePopover = () => {
           const p = document.getElementById("sourcePopover");
-          if (p) p.classList.toggle("active");
+          if (!p) return;
+          const willOpen = !p.classList.contains("active");
+          p.classList.toggle("active");
+          if (willOpen) p.dataset.pinned = "1"; else delete p.dataset.pinned;
         };
+
+        // 롤오버로도 팝오버 열기 (클릭으로 고정한 상태가 아닐 때만 롤아웃 시 닫는다)
+        document.addEventListener("mouseover", (e) => {
+          const wrap = e.target.closest ? e.target.closest(".source-info-wrap") : null;
+          const p = document.getElementById("sourcePopover");
+          if (wrap && p) p.classList.add("active");
+        });
+        document.addEventListener("mouseout", (e) => {
+          const wrap = e.target.closest ? e.target.closest(".source-info-wrap") : null;
+          if (!wrap) return;
+          if (e.relatedTarget && wrap.contains(e.relatedTarget)) return;
+          const p = document.getElementById("sourcePopover");
+          if (p && !p.dataset.pinned) p.classList.remove("active");
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            const p = document.getElementById("sourcePopover");
+            if (p) { p.classList.remove("active"); delete p.dataset.pinned; }
+          }
+        });
 
         // 외부 클릭 시 팝오버 닫기
         document.addEventListener("click", (e) => {
@@ -327,7 +350,7 @@
           const pop = e.target.closest(".source-popover");
           if (!btn && !pop) {
             const p = document.getElementById("sourcePopover");
-            if (p) p.classList.remove("active");
+            if (p) { p.classList.remove("active"); delete p.dataset.pinned; }
           }
         });
       } else if (storyEl) {
