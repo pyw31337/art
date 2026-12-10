@@ -107,7 +107,7 @@
     var line = s.map(function (p, i) { return (i ? "L" : "M") + X(p).toFixed(1) + " " + Y(p.v).toFixed(1); }).join(" ");
     var areaD = line + " L" + X(s[s.length - 1]).toFixed(1) + " " + (pt + ph) + " L" + X(s[0]).toFixed(1) + " " + (pt + ph) + " Z";
     var ticks = [mx, (mx + mn) / 2, mn].filter(function (v, i, a) { return a.indexOf(v) === i; });
-    var grid = ticks.map(function (v) { return '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#E2DED6" stroke-dasharray="2 4"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 3.5).toFixed(1) + '" text-anchor="end">' + esc(shortNum(Math.round(v))) + '</text>'; }).join("");
+    var grid = ticks.map(function (v) { return '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#E2DED6" stroke-dasharray="2 4"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 3.5).toFixed(1) + '" text-anchor="end">' + esc((opt.fmt || shortNum)(Math.round(v))) + '</text>'; }).join("");
     var every = Math.max(1, Math.ceil(s.length / (mob ? 4 : 6)));
     var marks = [];
     s.forEach(function (p, i) {
@@ -270,7 +270,7 @@
       '<div class="card"><h2 class="serif" style="font-size:20px;font-weight:600;letter-spacing:-.04em">Cloudflare R2</h2><div style="font-family:\'Noto Serif KR\',serif;font-size:40px;font-weight:600;letter-spacing:-.05em;margin:12px 0 4px">' + bytes(r2.bytes) + '</div><p style="font-size:14px;color:var(--mute);margin-bottom:16px">무료 한도 ' + bytes(r2.limit_bytes) + ' 중 ' + pctTxt(r2.used_pct) + ' · 객체 ' + num(r2.objects) + '개 · ' + esc(ago(r2.measured_at)) + ' 측정</p><div class="bar ' + (r2.used_pct > 80 ? "bad" : r2.used_pct > 60 ? "warn" : "") + '"><i class="a" style="width:' + (r2.used_pct || 0) + '%"></i></div></div></div>' +
       '<section class="sec"><div class="grid g2"><div class="card flush"><table class="tbl"><thead><tr><th>배포물 구성</th><th class="num">용량</th><th class="num">비중</th></tr></thead><tbody>' + parts + '</tbody></table></div>' +
       '<div class="card flush"><table class="tbl"><thead><tr><th>R2 종류</th><th class="num">객체</th><th class="num">용량</th></tr></thead><tbody>' + (pref || '<tr><td colspan="3" class="t-mute">측정 기록 없음</td></tr>') + '</tbody></table></div></div></section>' +
-      '<section class="sec"><h2>용량 추이</h2><div class="card" style="margin-top:14px">' + trend("site_bytes", "#5B9A9B", { label: "배포 용량", unit: "B" }) + '</div></section>';
+      '<section class="sec"><h2>용량 추이</h2><div class="card" style="margin-top:14px">' + trend("site_bytes", "#5B9A9B", { label: "배포 용량", unit: "B", fmt: function (v) { return (v / 1000000000).toFixed(2) + " GB"; } }) + '</div></section>';
   };
 
   V.hub = function () {
