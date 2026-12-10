@@ -137,7 +137,7 @@
     let last = "";
     try { const v = localStorage.getItem("art.lastData"); const d = v ? new Date(v) : null; if (d && !isNaN(d)) last = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`; } catch (e) { /* ignore */ }
     const offline = typeof navigator !== "undefined" && navigator.onLine === false;
-    return `<div class="la-error" role="alert"><b>${esc(title)}</b><p>${offline ? "인터넷 연결이 끊겨 있습니다. 연결을 확인한 뒤 다시 시도해 주세요." : "일시적인 네트워크 문제일 수 있습니다. 잠시 후 다시 시도해 주세요."}${last ? ` 마지막으로 확인된 소장품 자료는 ${last} 기준입니다.` : ""}</p><button type="button" class="la-error__retry" onclick="location.reload()">다시 시도</button></div>`;
+    return `<div class="la-error" role="alert"><b>${esc(title)}</b><p>${offline ? "인터넷 연결이 끊겨 있습니다. 연결을 확인한 뒤 다시 시도해 주세요." : "일시적인 네트워크 문제일 수 있습니다. 잠시 후 다시 시도해 주세요."}${last ? ` <span class="la-info" tabindex="0" role="button" aria-label="마지막으로 확인된 자료 날짜" data-tip="마지막으로 확인된 소장품 자료는 ${last} 기준입니다.">${icon("info")}</span>` : ""}</p><button type="button" class="la-error__retry" onclick="location.reload()">다시 시도</button></div>`;
   }
   let manifestP = null;
   const cache = new Map();
@@ -849,11 +849,11 @@
     f.className = "la-footer";
     f.innerHTML = `<div class="wrap">
       <div class="ft">
-        <div><div class="logo">렛츠아트</div><p>세계 미술관의 공개 소장품을 거실 액자로.<br>음성 도슨트와 포커스 스크립트로 한 점씩 깊게 봅니다.</p><p class="stats" id="ftStats"></p></div>
+        <div><div class="logo">렛츠아트</div><p class="stats" id="ftStats"></p></div>
         <div><h5>둘러보기</h5><ul><li><a href="${BASE}explore.html?tab=museum">미술관</a></li><li><a href="${BASE}explore.html?tab=artist">작가</a></li><li><a href="${BASE}explore.html?tab=theme">테마</a></li><li><a href="${BASE}explore.html?tab=era">시대</a></li><li><a href="${BASE}explore.html?tab=docent">도슨트</a></li><li><a href="${BASE}taste.html">내 취향</a></li></ul></div>
         <div><h5>액자</h5><ul><li><a href="${frameUrl()}">액자모드 시작</a></li><li><a href="${BASE}settings.html">내 액자 · 음악</a></li><li><a href="${frameUrl({ list: "special:favorites" })}">즐겨찾기 재생</a></li></ul></div>
       </div>
-      <div class="legal"><span class="ft-src" title="이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면의 ⓘ에 있습니다.">ⓘ 이미지 출처·이용조건</span><span><a href="${BASE}admin/" data-admin-link>관리자</a> · © 렛츠아트 · Let's Art</span></div>
+      <div class="legal"><span class="la-info" tabindex="0" role="button" aria-label="이미지 출처 안내" data-tip="이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.">${icon("info")}</span><span><a href="${BASE}admin/" data-admin-link>관리자</a> · © 렛츠아트 · Let's Art</span></div>
     </div>`;
     document.body.appendChild(f);
     stats().then((st) => {
@@ -861,6 +861,23 @@
       if (el && st) el.innerHTML = `<span>작품 <b>${fmt(st.works)}</b></span><span>사진 <b>${fmt(st.photos)}</b></span><span>미술관 <b>${fmt(st.museums)}</b></span><span>작가 <b>${fmt(st.artists)}</b></span>`;
     }).catch(() => {});
   }
+
+
+  /* (i) 정보 마크(.la-info): hover/focus-visible 외에 클릭·터치 토글도 지원. 바깥 클릭·Esc로 닫는다. */
+  (function () {
+    function closeAll(except) {
+      var icons = document.querySelectorAll(".la-info.tip-open");
+      for (var i = 0; i < icons.length; i++) { if (icons[i] !== except) icons[i].classList.remove("tip-open"); }
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest(".la-info[data-tip]") : null;
+      if (t) { var wasOpen = t.classList.contains("tip-open"); closeAll(); if (!wasOpen) t.classList.add("tip-open"); return; }
+      closeAll();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { closeAll(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+    });
+  })();
 
   function registerSW() {
     if ("serviceWorker" in navigator && location.protocol === "https:") {

@@ -40,7 +40,7 @@
     <header class="ph-band">
       <div class="kicker">Explore</div>
       <h1 id="pgTitle">둘러보기</h1>
-      <p class="lead" id="pgLead">미술관, 작가, 테마, 시대로 골라 보고 마음에 들면 바로 액자로 거세요.</p>
+      <span class="la-info" tabindex="0" role="button" id="pgLead" aria-label="둘러보기 안내" data-tip="각 미술관이 오픈액세스로 공개했거나 소장이 확인된 작품만 모았습니다."><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
       <div class="stats" id="pgStats"></div>
       <nav class="tabs" role="tablist" aria-label="둘러보기 방식">
         <a role="tab" href="?tab=museum" data-tab="museum">미술관</a>
@@ -67,7 +67,7 @@
     document.querySelectorAll("[data-tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === tab)));
     const view = document.getElementById("view");
     const pb = (cls) => `<span class="pb${cls ? " " + cls : ""}" aria-hidden="true"><i class="tri"></i></span>`;
-    const head = (h, lead) => { document.getElementById("pgTitle").textContent = h; document.getElementById("pgLead").textContent = lead; document.title = h + " · 렛츠아트"; };
+    const head = (h, lead) => { document.getElementById("pgTitle").textContent = h; document.getElementById("pgLead").setAttribute("data-tip", lead); document.title = h + " · 렛츠아트"; };
     const stats = (pairs) => { document.getElementById("pgStats").innerHTML = pairs.filter((p) => p[0] != null).map(([n, l]) => `<span><b>${typeof n === "number" ? fmt(n) : esc(n)}</b>${esc(l)}</span>`).join(""); };
     // 카드: 사진·글을 누르면 작품 목록, 재생 배지를 누르면 액자로
     const card = (o) => `<div class="xc"><a class="cover" href="${o.href}" aria-label="${esc(o.title)} 작품 보기"></a>
