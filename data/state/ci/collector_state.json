@@ -1,32 +1,23 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-09T05:25:33+00:00"
+    "updated_at": "2026-12-10T09:17:48+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-09T05:25:55+00:00"
+    "updated_at": "2026-12-10T09:19:43+00:00"
   },
   "met": {
-    "paintings": {
-      "done": true,
-      "offset": 10000,
-      "got": 3201
+    "next": 2,
+    "streams": {
+      "topics": {
+        "word": 10,
+        "got": 46
+      }
     },
-    "highlights": {
-      "done": true,
-      "offset": 2079,
-      "got": 1325
-    },
-    "photos": {
-      "offset": 4700,
-      "got": 1582,
-      "done": true
-    },
-    "topics": {
-      "word": 0
-    },
-    "updated_at": "2026-12-09T05:28:49+00:00"
+    "works": 46,
+    "done_streams": 0,
+    "updated_at": "2026-12-10T09:25:11+00:00"
   },
   "wd": {
     "count": {
@@ -118,13 +109,13 @@
   },
   "nga": {
     "per_class": {
-      "Painting": 2922,
+      "Painting": 2929,
       "Sculpture": 700,
       "Decorative Art": 300,
       "Photograph": 1500
     },
-    "next_check": "2026-12-09T06:04:45.504254+00:00",
-    "updated_at": "2026-12-09T05:25:55+00:00"
+    "next_check": "2026-12-17T09:19:49.669216+00:00",
+    "updated_at": "2026-12-10T09:19:49+00:00"
   },
   "eu": {
     "what:painting": {
@@ -199,7 +190,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 75,
+    "rr": 77,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -428,14 +419,22 @@
       "cursor": "AoREQ3b74PflmAM/DC8xNDIwL2l0ZW1fQVNLR0RKSllLV1A3M0VNN1ZOVEFBVEFXMktNV0VFWDY=",
       "done": false
     },
-    "updated_at": "2026-12-09T05:26:02+00:00"
+    "topic:bicycle": {
+      "cursor": "AoREQ3L2ioXIiAM/FS85NTIvQ3VsdHVyYWxpYV80ZWExMjU3NV9jNmUyXzRjZGRfOGE1Yl8xMzBiOWNkMjA1N2Q=",
+      "done": false
+    },
+    "topic:street": {
+      "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfNDU4MTQ=",
+      "done": false
+    },
+    "updated_at": "2026-12-10T09:19:57+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 1900
+      "start": 2000
     },
     "unit:NPG": {
-      "start": 1900
+      "start": 2000
     },
     "unit:FSG": {
       "start": 100,
@@ -470,6 +469,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-09T05:25:59+00:00"
+    "updated_at": "2026-12-10T09:19:54+00:00"
   }
 }
