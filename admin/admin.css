@@ -131,6 +131,8 @@ body.locked{display:grid;place-items:center}
 .scroll{overflow-x:auto}
 .tbl tr.row-bad td:first-child{box-shadow:inset 3px 0 var(--bad)}
 .mini{width:120px;height:6px;border-radius:9px;background:#EFEBE3;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:10px}
+.cellwrap{display:block;max-width:300px;overflow-wrap:anywhere}
+@media(max-width:1100px){.cellwrap{max-width:220px}}
 .mini i{display:block;height:100%;background:var(--teal-d)}
 
 /* ---------- stage flow (수집 → 분석 → 품질 → 배포) */

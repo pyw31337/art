@@ -107,6 +107,8 @@ SRC_LABEL = {"met": "메트로폴리탄 (회화·대표 소장품·사진·주�
 def brief(v):
     """커서 값 요약 (중첩 dict 는 화면 한 줄로): 미술관별 개수 → '82곳 · 합계 N', 검색 묶음 → 'offset·누적'."""
     if isinstance(v, dict):
+        if "word" in v and "got" not in v:
+            return f"단어 {v['word']}"
         if v.get("offset") is not None or v.get("got") is not None:
             parts = [f"{k} {int(v[k]):,}" for k in ("offset", "got") if isinstance(v.get(k), (int, float))]
             if v.get("done"):
@@ -133,6 +135,7 @@ def cursor_brief(src: str, cur: dict) -> dict:
         got = cur.get("works") if cur.get("works") is not None else sum(int(v.get("got") or 0) for v in st.values())
         return {"검색 묶음": f"{done}/{len(st)} 완료 · 누적 {int(got):,}점", "다음 순서": cur.get("next")}
     items = [(k, brief(v)) for k, v in cur.items() if k not in ("updated_at", "node", "streams")]
+    items = [(k, (str(v)[:24] + "…" if isinstance(v, str) and len(v) > 40 else v)) for k, v in items]   # 이어받기 토큰이 길면 줄인다
     out = dict(items[:4])
     if len(items) > 4:
         out["…"] = f"+{len(items) - 4}"

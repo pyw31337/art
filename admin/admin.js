@@ -218,7 +218,7 @@
       return '<tr class="' + (s.auto && s.status !== "success" ? "row-bad" : "") + '"><td><b>' + esc(s.label || s.id.toUpperCase()) + '</b><small>' + (s.auto ? "자동 수집" : "수동 입력·외부 보관") + '</small></td>' +
         '<td>' + dot(stCls(s.status)) + esc(stWord[s.status] || s.status) + (s.error ? '<small>' + esc(s.error.slice(0, 90)) + '…</small>' : "") + '</td>' +
         '<td class="num">' + num(s.stored) + '</td><td class="num">' + (s.auto ? num(s.new) : "—") + '</td><td class="num">' + (s.seconds != null ? Math.round(s.seconds) + "초" : "—") + '</td>' +
-        '<td>' + esc(cur) + (s.cursor_updated_at ? '<small>' + esc(ago(s.cursor_updated_at)) + ' 갱신</small>' : "") + '</td></tr>';
+        '<td><span class="cellwrap">' + esc(cur) + '</span>' + (s.cursor_updated_at ? '<small>' + esc(ago(s.cursor_updated_at)) + ' 갱신</small>' : "") + '</td></tr>';
     }).join("");
     var nodes = cl.nodes.map(function (n) {
       var m = n.materialize || {};

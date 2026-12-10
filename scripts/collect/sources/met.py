@@ -242,7 +242,7 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 2, log=print,
         """검색 페이지 몇 장 → 새 작품 최대 quota 점. (이미 아는 작품뿐인 페이지는 건너뛰며 전진)"""
         st = cursor.setdefault("streams", {}).setdefault(name, {})
         got = 0
-        for _ in range(6):                      # 한 묶음이 이번 실행에 볼 페이지 수 (이미 아는 작품이 많아도 전진한다)
+        for _ in range(10):                      # 한 묶음이 이번 실행에 볼 페이지 수 (이미 아는 작품이 많아도 전진한다)
             if got >= quota or out_of_time() or give_up():
                 break
             offset = int(st.get("offset", 0))
