@@ -24,6 +24,13 @@ dl.meta dd a:hover { color: var(--teal-d); border-color: var(--teal-d); }
 .palette { display: flex; height: 28px; border-radius: 8px; overflow: hidden; margin-top: 8px; }
 .palette i { flex: 1; }
 .rights { font-size: 13px; color: var(--mute); margin-top: 28px; line-height: 1.8; }
+.rights-acc { margin-top: 28px; font-size: 13px; color: var(--mute); }
+.rights-acc summary { cursor: pointer; list-style: none; display: inline-flex; gap: 6px; align-items: center; color: var(--mute); }
+.rights-acc summary::-webkit-details-marker { display: none; }
+.rights-acc summary:hover { color: var(--ink2); }
+.rights-acc p { margin: 10px 0 0; line-height: 1.8; }
+.rights-acc a { border-bottom: 1px solid var(--line-2); }
+.ref-tip { display: inline-block; margin: 2px 0 0; font-size: 12px; color: var(--mute); border-bottom: 1px dotted var(--line-2); cursor: help; }
 .rights a { border-bottom: 1px solid var(--line-2); }
 .related { margin-top: 80px; }
 
