@@ -230,6 +230,19 @@ def do_archive(args):
         sys.exit(f"R2 자격 증명 없음 — {r2.reason}")
 
     ok, failed, freed = [], [], 0
+    pending_del: list[dict] = []
+
+    def flush():
+        """내려받아 확인한 것부터 바로 지운다 — 30분 제한에 걸려도 진행이 남는다."""
+        nonlocal freed
+        for i in range(0, len(pending_del), args.batch):
+            chunk = pending_del[i:i + args.batch]
+            resp = r2.client.delete_objects(Bucket=r2.bucket, Delete={"Objects": [{"Key": x["key"]} for x in chunk], "Quiet": True})
+            errs = {e.get("Key") for e in (resp.get("Errors") or [])}
+            freed += sum(x["size"] for x in chunk if x["key"] not in errs)
+            print(f"  R2 삭제 +{len(chunk) - len(errs):,} · 누적 {len(ok):,}개 · {human(freed)} 회수")
+        pending_del.clear()
+
     for i, o in enumerate(objs, 1):
         key = o["Key"]
         size = int(o.get("Size") or 0)
@@ -242,24 +255,21 @@ def do_archive(args):
                     raise ValueError(f"크기 불일치 {len(body)} != {size}")
                 out.write_bytes(body)
             digest = hashlib.sha256(out.read_bytes()).hexdigest()
-            ok.append({"key": key, "size": size, "sha256": digest, "path": str(out)})
         except Exception as e:  # noqa: BLE001 — 실패한 객체는 남겨 둔다
             failed.append({"key": key, "error": str(e)[:120]})
             continue
-        if i % 200 == 0:
-            print(f"  내려받는 중 {i:,}/{len(objs):,} · 실패 {len(failed)}")
+        ok.append({"key": key, "size": size, "sha256": digest, "path": str(out)})
+        pending_del.append(ok[-1])
+        if len(pending_del) >= 200:
+            flush()
+        if i % 500 == 0:
+            print(f"  내려받는 중 {i:,}/{len(objs):,} · 회수 {human(freed)} · 실패 {len(failed)}")
+    flush()
 
-    manifest = dest / "manifest.json"
+    manifest = dest / "manifest-partial.json"
     manifest.write_text(json.dumps({"archived_at": now().isoformat(timespec="seconds"), "prefixes": prefixes,
                                     "count": len(ok), "bytes": sum(x["size"] for x in ok), "objects": ok}, ensure_ascii=False), encoding="utf-8")
-    print(f"내려받기 완료 {len(ok):,}개 · 실패 {len(failed):,} · 목록 {manifest}")
-
-    for i in range(0, len(ok), args.batch):
-        chunk = ok[i:i + args.batch]
-        resp = r2.client.delete_objects(Bucket=r2.bucket, Delete={"Objects": [{"Key": x["key"]} for x in chunk], "Quiet": True})
-        errs = resp.get("Errors") or []
-        freed += sum(x["size"] for x in chunk if x["key"] not in {e.get("Key") for e in errs})
-        print(f"  R2 삭제 {min(i + len(chunk), len(ok)):,}/{len(ok):,} · {human(freed)} · 오류 {len(errs)}")
+    print(f"내려받기·삭제 완료 {len(ok):,}개 · 실패 {len(failed):,} · 목록 {manifest}")
     print(f"정리 완료 — R2 에서 {len(ok):,}개 · {human(freed)} 회수 (보관 {dest})")
     if failed:
         print("지우지 못한 객체:", len(failed))
