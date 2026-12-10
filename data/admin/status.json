@@ -12,7 +12,7 @@
  "overall": {
   "level": "attention",
   "high": 1,
-  "medium": 5,
+  "medium": 6,
   "low": 2
  },
  "totals": {
@@ -2013,6 +2013,14 @@
    }
   },
   {
+   "severity": "medium",
+   "key": "pages-size",
+   "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
+   "detail": "1341MB",
+   "count": null,
+   "action": null
+  },
+  {
    "severity": "low",
    "key": "voice-gap",
    "title": "녹음된 음성 도슨트가 적음",
@@ -2030,17 +2038,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 75089400,
+  "site_bytes": 1341461511,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 71815591,
-   "w": 0,
-   "assets": 462173,
-   "app": 2811636
+   "data": 678853695,
+   "w": 533377789,
+   "assets": 117843097,
+   "app": 11386930
   },
   "r2": {
    "measured_at": "2026-12-09T07:16:34+00:00",
-   "age_hours": 18.3,
+   "age_hours": 17.6,
    "bucket": "letsart-masterpieces",
    "objects": 114384,
    "bytes": 17411919023,
