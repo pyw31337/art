@@ -1,17 +1,17 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261210T031607Z",
-  "observed_at": "2026-12-10T03:16:07.229259+00:00",
+  "run_id": "art-20261210T034805Z",
+  "observed_at": "2026-12-10T03:48:05.515584+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
     "collect": {
       "status": "partial",
-      "ok": 0,
+      "ok": 50,
       "per_source": {
         "aic": 0,
         "cma": 0,
-        "met": 0
+        "met": 50
       },
       "failed_sources": []
     },
@@ -27,45 +27,45 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-10T03:14:07+00:00"
+      "built_at": "2026-12-10T03:46:38+00:00"
     }
   },
   "counts": {
-    "records": 69016,
-    "increment": 0,
+    "records": 69066,
+    "increment": 50,
     "by_source": {
       "curated": 33,
       "wd": 26170,
       "cma": 4878,
       "aic": 2609,
-      "met": 11048,
+      "met": 11098,
       "nga": 5422,
       "eu": 5250,
       "si": 5250,
       "emu": 8356
     },
-    "images_on_r2": 53246,
-    "with_voice_audio": 94,
+    "images_on_r2": 53529,
+    "with_voice_audio": 93,
     "with_wikipedia": 948,
-    "with_videos": 9350,
+    "with_videos": 9354,
     "museums": 204,
     "museums_50plus": 157,
-    "photos": 37356,
+    "photos": 37386,
     "by_genre": {
       "modern": 9644,
-      "painting": 36711,
-      "sculpture": 1409,
-      "print": 3173,
-      "object": 13300,
-      "photo_art": 4779,
-      "photo": 36037,
+      "painting": 36717,
+      "sculpture": 1415,
+      "print": 3194,
+      "object": 13316,
+      "photo_art": 4780,
+      "photo": 36067,
       "contemporary": 1319
     },
     "themes": 76,
     "topics": 119
   },
   "collector_node": "home-imac",
-  "note": "부분 수집: 메트로폴리탄 신규 0점 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 0점 · 공개 작품 69,016점 · 사진 37,356장",
+  "note": "부분 수집: 메트로폴리탄 신규 50점 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 50점 · 공개 작품 69,066점 · 사진 37,386장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
