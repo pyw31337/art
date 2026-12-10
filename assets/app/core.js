@@ -164,7 +164,9 @@
   const stats = () => get("stats.json");
   function list(ref) {
     const [type, id] = String(ref || "special:highlights").split(":");
-    if (!id) return list("special:highlights");   // "theme:" 처럼 id가 빈 참조는 기본 목록으로 (404 방지)
+    // id가 빈 참조("theme:" 등)는 조용히 하이라이트로 바꾸지 않는다.
+    // 불러오기가 실패하면 호출한 쪽이 이유와 다시 시도를 보여줘야 한다.
+    if (!id) throw new Error("빈 목록 참조: " + ref);
     if (type === "my") return myList(id);                       // 내 재생목록 (이 브라우저 설정)
     if (type === "special" && id === "favorites") return favList(); // 즐겨찾기
     if (type === "search") return searchList(decodeURIComponent(String(ref).slice(7))); // 검색 결과 재생목록 ('search:우산')

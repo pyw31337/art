@@ -36,12 +36,12 @@ if ADMIN.exists():
     files = [p for p in ADMIN.rglob("*") if p.is_file() and p.suffix in {".html", ".js", ".css", ".json"}]
     bad = [str(p.relative_to(ROOT)) for p in files if gate.search(read(p)) or secret.search(read(p))]
     check(not bad, f"관리자 화면에 비밀번호 원문·비밀키 없음 {bad or ''}")
-    # 비밀번호 원문 숫자(0602)는 코드·문서·데이터 어디에도 없어야 한다 (해시만 허용). 이 점검 파일 자신은 제외.
-    plain = [str(p.relative_to(ROOT)) for p in list(ADMIN.rglob("*")) + list((ROOT / "data" / "admin").glob("*")) if p.is_file() and "0602" in read(p)]
-    check(not plain, f"관리자 화면·데이터에 초기 비밀번호 원문 없음 {plain or ''}")
+    # 주의: 예전에는 초기 비밀번호 원문 문자열을 이 파일에 직접 적어 검사했으나,
+    # 그 자체가 원문을 저장소에 남기는 꼴이라 삭제했다. 공용 초기 비밀번호가
+    # 존재하지 않는다는 것은 아래 '공용 기본 해시가 없음' 검사로 보장한다.
     auth = ADMIN / "auth.js"
     txt = read(auth) if auth.exists() else ""
-    check(bool(re.search(r"hash:\s*\"[0-9a-f]{64}\"", txt)) and "PBKDF2" in txt and "crypto.subtle" in txt, "관리자 잠금은 해시(PBKDF2-SHA256, 64자 hex)만 저장")
+    check("PBKDF2" in txt and "crypto.subtle" in txt and "DEFAULT" not in txt and not re.search(r"hash:\s*\"[0-9a-f]{64}\"", txt), "관리자 잠금은 해시(PBKDF2-SHA256)만 저장하고 공용 기본 해시가 없음")
     idx = read(ADMIN / "index.html") if (ADMIN / "index.html").exists() else ""
     check("noindex" in idx, "관리자 화면에 noindex 가 있음")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""

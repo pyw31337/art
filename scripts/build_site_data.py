@@ -1234,8 +1234,16 @@ def main():
         remove_stale(PAGES, "*.html")
     urls = [SITE, SITE + "explore.html"] + [f"{SITE}w/{w['id']}.html" for w in everything]
     urls += [f"{SITE}collection.html?type={k}&amp;id={i}" for k, coll in (("museum", museums), ("theme", themes), ("artist", artists), ("era", era_index)) for i in [c["id"] for c in coll]]
-    write_if_changed(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                     + "\n".join(f"<url><loc>{u}</loc></url>" for u in urls) + "\n</urlset>\n")
+    # 사이트맵: Google은 파일당 50,000개까지만 읽는다. 5만 개 단위로 나누고
+    # sitemap.xml은 인덱스로 남겨 기존 주소가 그대로 유효하게 한다.
+    # (다음 빌드부터 적용된다 — 이 PR에서는 생성 코드만 바꾼다.)
+    SITEMAP_MAX = 50000
+    chunks = [urls[i:i + SITEMAP_MAX] for i in range(0, len(urls), SITEMAP_MAX)] or [[]]
+    for n, part in enumerate(chunks, 1):
+        write_if_changed(ROOT / f"sitemap-{n}.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                         + "\n".join(f"<url><loc>{u}</loc></url>" for u in part) + "\n</urlset>\n")
+    write_if_changed(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                     + "\n".join(f"<sitemap><loc>{SITE}sitemap-{n}.xml</loc></sitemap>" for n in range(1, len(chunks) + 1)) + "\n</sitemapindex>\n")
 
     # 검색 인덱스 (v2): 예전 search.json(8.2MB)을 ① 명화 ② 사진 두 파일로 나누고, 반복되는 작가·미술관·썸네일 주소 앞부분은
     # 사전(번호)으로 바꿔 크기를 줄인다. 화면은 명화 인덱스부터 받아 바로 검색하고, 사진 인덱스는 필요할 때만 받는다.

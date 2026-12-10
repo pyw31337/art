@@ -68,10 +68,27 @@
     pos = 0;
     if (startId) { const k = items.findIndex((x) => x.i === startId); if (k >= 0) pos = Math.max(0, order.indexOf(k)); }
   }
+  // 요청한 목록을 못 가져오면 이유와 다시 시도를 보여준다. 조용히 다른 목록으로
+  // 바꾸지 않는다 — 원래 요청(list 파라미터·lastList)을 그대로 둬야
+  // 다시 시도했을 때 사용자가 고른 목록으로 돌아갈 수 있다.
+  function showListError(ref) {
+    document.querySelectorAll("#setup .la-error").forEach((el) => el.remove());
+    const grid = $("#srcGrid");
+    if (grid) grid.insertAdjacentHTML("beforebegin", LA.errorBox("요청한 재생목록을 불러오지 못했습니다"));
+    const sel = $("#selList");
+    if (sel) sel.textContent = "목록을 불러오지 못했어요";
+  }
   async function loadList(ref, startId) {
-    try { list = await LA.list(ref); } catch (e) { ref = "special:highlights"; list = await LA.list(ref); }
-    if (!list.items || !list.items.length) { ref = "special:highlights"; list = await LA.list(ref); }
-    list = lighten(list);
+    let loaded = null, failed = false;
+    try { loaded = await LA.list(ref); } catch (e) { failed = true; }
+    if (!failed && (!loaded || !loaded.items || !loaded.items.length)) failed = true;
+    if (failed) {
+      list = null;
+      listRef = ref;
+      showListError(ref);
+      return null;
+    }
+    list = lighten(loaded);
     listRef = ref;
     store.set("lastList", ref);
     buildOrder(startId);
@@ -196,8 +213,10 @@
   async function pickList(ref, mood) {
     $("#goStart").disabled = true;
     $("#selList").textContent = "불러오는 중…";
-    await loadList(ref, startIdForSetup);
+    const ok = await loadList(ref, startIdForSetup);
     startIdForSetup = null;
+    if (!ok) return; // 목록을 못 가져왔으면 시작 버튼을 잠근 채로 이유를 보여준다
+    document.querySelectorAll("#setup .la-error").forEach((el) => el.remove());
     if (mood) { pickedMood = mood; S.musicSrc = "pick"; }
     document.querySelectorAll("#srcGrid .sc").forEach((b) => b.setAttribute("aria-selected", b.dataset.ref === ref));
     $("#goStart").disabled = false;
@@ -423,6 +442,7 @@
     btn.disabled = true;
     try {
       if (!list) await loadList(listRef);
+      if (!list) { note.textContent = "재생목록을 불러오지 못했어요. 다시 시도해 주세요."; return; }
       note.textContent = "저장 준비 중…";
       const r = await LA.saveOffline(listRef, order.map((k) => list.items[k]), (p) => { note.textContent = `저장 중 ${p.done} / ${p.total}`; });
       note.textContent = `저장 완료 · ${listTitle()} (${Math.min(LA.OFFLINE_MAX, list.items.length)}점)` + (r.failed ? ` · ${r.failed}개는 받지 못했어요` : "");
@@ -1263,7 +1283,7 @@
   $("#plShuffle").addEventListener("click", () => { setShuffle(S.order !== "shuffle"); openPlaylistRefresh(); });
   $("#plSculpture").addEventListener("click", async () => {
     if (listRef === SCULPT_REF) return;
-    await loadList(SCULPT_REF, null);
+    if (!(await loadList(SCULPT_REF, null))) return;
     pickedMood = null;
     if (started) { show(0); preloadAround(); }
     syncSculptureBtn();
@@ -1305,7 +1325,7 @@
     const b = $("#btnSculpture");
     b.disabled = true;
     try {
-      await loadList(SCULPT_REF, null);
+      if (!(await loadList(SCULPT_REF, null))) return;
       pickedMood = null;
       if (started) { show(0); preloadAround(); } else { renderSrc(); syncSetup(); }
       syncSculptureBtn();
@@ -1380,6 +1400,7 @@
   // ============================================================ 시작 · 나가기
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   function begin(withGesture) {
+    if (!list || !list.items || !list.items.length) { showListError(listRef); return; }
     started = true;
     preview.pause(); previewId = null;
     body.classList.remove("is-setup");
@@ -1420,11 +1441,12 @@
     srcTab = refTab(listRef);
     if (pickedMood && pickedMood.list === listRef) srcTab = "mood";
     renderTabs();
-    await loadList(listRef, START);
+    const listOk = await loadList(listRef, START);
     startIdForSetup = null;
     syncSculptureBtn();
     if (!pickedMood) pickedMood = LA.MOODS.find((m) => m.list === listRef) || null;
     renderSrc(); renderTracks(); syncSetup();
+    if (!listOk) { $("#goStart").disabled = true; return; } // 목록 실패 시 자동 시작하지 않는다
     if (GO || S.autostart) begin(false); // 바로 재생: 소리·전체화면은 브라우저 정책상 한 번 눌러야 켜질 수 있다
   })();
 })();

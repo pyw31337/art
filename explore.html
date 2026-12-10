@@ -160,7 +160,7 @@
 
     // ---------------------------------------------------------------- 도슨트
     if (tab === "docent") {
-      head("도슨트", "음성 해설과 포커스 스크립트가 있는 작품. 문장을 골라 듣고, 구간을 반복해 들을 수 있어요.");
+      head("도슨트 하이라이트(선별)", "선별된 작품의 음성 해설과 포커스 스크립트. 문장을 골라 듣고, 구간을 반복해 들을 수 있어요.");
       let L = null;
       try { L = await LA.list("special:docent"); } catch (e) { /* 빌드 전 */ }
       const items = (L && L.items) || [];
@@ -169,7 +169,7 @@
       const row = (x) => `<a href="${LA.frameUrl({ list: "special:docent", start: x.i, docent: 1, go: 1 })}"><span class="th">${img(x.th, "", "", "", { w: 120, f: x.f, fb: [x.im] })}</span>
           <span><b>${esc(x.t)}</b><small>${esc([x.a, x.y].filter(Boolean).join(" · "))}</small></span>
           <span class="r">${x.d || x.e ? (x.d ? "" : "약 ") + LA.fmtDur(x.d || x.e) : ""}${x.n ? ` · ${x.n}문장` : ""}<em>${x.d ? "녹음한 음성" : "기기 음성 · 자막"}</em></span></a>`;
-      view.innerHTML = items.length ? `<div class="toolbar"><p class="note">${audio ? `녹음한 음성이 있는 ${audio}점을 먼저 보여 드려요.` : ""}</p>
+      view.innerHTML = items.length ? `<div class="toolbar"><p class="note">이 탭은 선별된 하이라이트예요. 해설이 있는 모든 작품이 여기에 있는 건 아니에요.${audio ? ` 녹음한 음성이 있는 ${audio}점을 먼저 보여 드려요.` : ""}</p>
           <a class="btn btn-teal btn-sm" href="${LA.frameUrl({ list: "special:docent", docent: 1, go: 1 })}"><i class="tri" style="border-left-color:#fff"></i>처음부터 이어서 듣기</a></div>
           <div class="dl">${items.map(row).join("")}</div>`
         : `<p class="empty">도슨트 목록을 준비하고 있어요.</p>`;
