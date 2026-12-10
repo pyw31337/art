@@ -330,9 +330,11 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 2, log=print,
     cursor["next"] = (start + 2) % n if n else 0
 
     # 예전 403 으로 포기했던 작품 되살리기 — '먼저 볼 항목'을 스스로 졸여 간다
-    if not out_of_time() and not give_up() and len(out) < budget:
+    # 이번 실행이 403 으로 일찍 접혔더라도(give_up) 대기열 재시도는 따로 돌린다.
+    # 예전에는 give_up 이면 이 단계를 통째로 건너뛰어, 차단이 잦은 날엔 대기열이 영영 줄지 않았다(84건이 11-27부터 그대로).
+    if not out_of_time() and len(out) < budget:
         out_before = len(out)
-        got = _retry_dlq(out, known, stats, log, limit=max(5, min(25, budget - len(out))))
+        got = _retry_dlq(out, known, stats, log, limit=max(8, min(40, budget - len(out))))
         if len(out) > out_before:
             log(f"  [met] 반납 대기열에서 {got}점 되살림")
 
