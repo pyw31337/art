@@ -271,7 +271,8 @@ def main():
         excluded = os.environ.get("LETSART_INCLUDE_UNVERIFIED") != "1"
         severity = "medium" if excluded and unverified_excluded else "high"
         detail = (f"{unverified_excluded:,}점은 권리 확인 전까지 공개 카탈로그에서 제외 중입니다. "
-                  f"원본 기록을 보존하고 출처·이용조건을 확인해야 합니다.")
+                  f"출처(ECO 디지털 갤러리) 원문이 자동 접근을 막아(403) 이용조건을 기계로 확인할 수 없어, "
+                  f"사람이 원문에서 확인해야 합니다.")
         if not excluded:
             detail = f"작품의 {pct(unver, works)}% — 이용조건 확인 전 공개·재사용을 중단해야 합니다."
         add(severity, "rights-unverified", "이용조건을 확인하지 못한 작품", detail, unver)

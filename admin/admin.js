@@ -109,9 +109,17 @@
     var ticks = [mx, (mx + mn) / 2, mn].filter(function (v, i, a) { return a.indexOf(v) === i; });
     var grid = ticks.map(function (v) { return '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#E2DED6" stroke-dasharray="2 4"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 3.5).toFixed(1) + '" text-anchor="end">' + esc(shortNum(Math.round(v))) + '</text>'; }).join("");
     var every = Math.max(1, Math.ceil(s.length / (mob ? 4 : 6)));
-    var xl = s.map(function (p, i) {
-      if (!(i === 0 || i === s.length - 1 || i % every === 0)) return "";
-      return '<text x="' + X(p).toFixed(1) + '" y="' + (Hh - 6) + '" text-anchor="' + (i === 0 ? "start" : (i === s.length - 1 ? "end" : "middle")) + '">' + esc(md(p.date)) + '</text>';
+    var marks = [];
+    s.forEach(function (p, i) {
+      if (!(i === 0 || i === s.length - 1 || i % every === 0)) return;
+      var x = X(p), prevM = marks[marks.length - 1];
+      if (prevM && x - prevM.x < (mob ? 46 : 58)) {   // 날짜가 붙어 보이지 않게 — 마지막 날짜를 우선한다
+        if (i === s.length - 1) marks.pop(); else return;
+      }
+      marks.push({ x: x, i: i, p: p });
+    });
+    var xl = marks.map(function (m) {
+      return '<text x="' + m.x.toFixed(1) + '" y="' + (Hh - 6) + '" text-anchor="' + (m.i === 0 ? "start" : (m.i === s.length - 1 ? "end" : "middle")) + '">' + esc(md(m.p.date)) + '</text>';
     }).join("");
     var dots = s.map(function (p, i) {
       var last = i === s.length - 1;
