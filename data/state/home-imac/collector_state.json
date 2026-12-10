@@ -1,18 +1,18 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-10T05:22:38+00:00"
+    "updated_at": "2026-12-10T07:22:38+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-10T05:24:33+00:00"
+    "updated_at": "2026-12-10T07:24:39+00:00"
   },
   "met": {
-    "next": 4,
+    "next": 6,
     "streams": {
       "topics": {
-        "word": 27,
-        "got": 100
+        "word": 34,
+        "got": 150
       },
       "paintings:11": {
         "offset": 1000,
@@ -33,10 +33,22 @@
         "offset": 500,
         "total": 4750,
         "got": 0
+      },
+      "paintings:9": {
+        "offset": 28,
+        "total": 28,
+        "done": true,
+        "got": 0
+      },
+      "paintings:10": {
+        "offset": 53,
+        "total": 53,
+        "done": true,
+        "got": 4
       }
     },
-    "works": 100,
-    "done_streams": 0,
-    "updated_at": "2026-12-10T05:29:22+00:00"
+    "works": 154,
+    "done_streams": 2,
+    "updated_at": "2026-12-10T07:26:57+00:00"
   }
 }
