@@ -55,7 +55,12 @@ def load_cfg() -> list[dict]:
 
 
 def candidates(m: dict) -> list[dict]:
-    rows = sparql(LIST_Q % " ".join("wd:" + q for q in m["qids"]))
+    qids = m.get("qids") or []
+    if not qids:
+        # open_museums.json 의 명소형 항목(예: 산세베로 예배당)은 위키데이터 qid 없이 이름만 두기도 한다.
+        # 예전에는 m["qids"] 가 KeyError 로 터져 WD 수집 전체가 실패했다(2026-12-11 실행).
+        return []
+    rows = sparql(LIST_Q % " ".join("wd:" + q for q in qids))
     by: dict[str, dict] = {}
     for r in rows:
         qid = r["p"].rsplit("/", 1)[-1]
