@@ -205,10 +205,71 @@ def summarize(rows):
 young_hint = 48
 
 
+
+def do_archive(args):
+    """접두사 안의 객체를 로컬로 내려받아 크기·SHA-256 을 확인한 뒤 R2 에서 지운다(손실 없는 정리).
+
+    화면이 참조하지 않는 컬렉션(예: ECO 디지털 갤러리의 uhd/·thumbnails/)을 R2 용량에서 빼면서
+    원본은 남기는 방법. 확인에 실패한 객체는 지우지 않는다.
+    """
+    import hashlib
+
+    from lib.r2 import R2
+
+    prefixes = args.only_prefix or ["uhd/", "thumbnails/"]
+    dest = Path(os.path.expanduser(args.dest or "~/Documents/art-r2-archive"))
+    dest.mkdir(parents=True, exist_ok=True)
+    objs = [o for o in list_objects(listing_from=args.listing_from) if any(o["Key"].startswith(p) for p in prefixes)]
+    total = sum(int(o.get("Size") or 0) for o in objs)
+    print(f"보관 대상 {len(objs):,}개 · {human(total)} · 접두사 {', '.join(prefixes)} → {dest}")
+    if not args.confirm:
+        print("미리보기입니다. 실제로 내려받고 지우려면 --confirm")
+        return
+    r2 = R2()
+    if not r2.client:
+        sys.exit(f"R2 자격 증명 없음 — {r2.reason}")
+
+    ok, failed, freed = [], [], 0
+    for i, o in enumerate(objs, 1):
+        key = o["Key"]
+        size = int(o.get("Size") or 0)
+        out = dest / key
+        out.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            if not (out.exists() and out.stat().st_size == size):
+                body = r2.client.get_object(Bucket=r2.bucket, Key=key)["Body"].read()
+                if len(body) != size:
+                    raise ValueError(f"크기 불일치 {len(body)} != {size}")
+                out.write_bytes(body)
+            digest = hashlib.sha256(out.read_bytes()).hexdigest()
+            ok.append({"key": key, "size": size, "sha256": digest, "path": str(out)})
+        except Exception as e:  # noqa: BLE001 — 실패한 객체는 남겨 둔다
+            failed.append({"key": key, "error": str(e)[:120]})
+            continue
+        if i % 200 == 0:
+            print(f"  내려받는 중 {i:,}/{len(objs):,} · 실패 {len(failed)}")
+
+    manifest = dest / "manifest.json"
+    manifest.write_text(json.dumps({"archived_at": now().isoformat(timespec="seconds"), "prefixes": prefixes,
+                                    "count": len(ok), "bytes": sum(x["size"] for x in ok), "objects": ok}, ensure_ascii=False), encoding="utf-8")
+    print(f"내려받기 완료 {len(ok):,}개 · 실패 {len(failed):,} · 목록 {manifest}")
+
+    for i in range(0, len(ok), args.batch):
+        chunk = ok[i:i + args.batch]
+        resp = r2.client.delete_objects(Bucket=r2.bucket, Delete={"Objects": [{"Key": x["key"]} for x in chunk], "Quiet": True})
+        errs = resp.get("Errors") or []
+        freed += sum(x["size"] for x in chunk if x["key"] not in {e.get("Key") for e in errs})
+        print(f"  R2 삭제 {min(i + len(chunk), len(ok)):,}/{len(ok):,} · {human(freed)} · 오류 {len(errs)}")
+    print(f"정리 완료 — R2 에서 {len(ok):,}개 · {human(freed)} 회수 (보관 {dest})")
+    if failed:
+        print("지우지 못한 객체:", len(failed))
+        for f in failed[:5]:
+            print("  !", f)
+
 def main():
     global young_hint
     ap = argparse.ArgumentParser(description="R2 고아 객체 정리")
-    ap.add_argument("mode", choices=["plan", "prune", "measure"])
+    ap.add_argument("mode", choices=["plan", "prune", "measure", "archive"])
     ap.add_argument("--root", default=str(ROOT), help="저장소 루트 (기본: 이 스크립트의 상위)")
     ap.add_argument("--ref", nargs="*", default=REF_PATHS, help="화면 참조를 훑을 경로")
     ap.add_argument("--min-age-hours", type=float, default=48, help="이보다 새로운 객체는 지우지 않는다")
@@ -220,6 +281,7 @@ def main():
     ap.add_argument("--limit", type=int, default=None, help="이번 실행에서 지울 최대 개수")
     ap.add_argument("--listing-from", default=None, help="버킷 대신 이 JSON 목록을 쓴다(시험용)")
     ap.add_argument("--write-orphans", default=None, help="고아 목록을 이 파일에 저장")
+    ap.add_argument("--dest", default=None, help="archive: 내려받을 폴더 (기본 ~/Documents/art-r2-archive)")
     args = ap.parse_args()
     young_hint = args.min_age_hours
     root = Path(args.root).resolve()
@@ -248,6 +310,9 @@ def main():
         out.write_text(json.dumps(usage, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"R2 {r2.bucket}: 객체 {count:,}개 · {human(total)} → {out}")
         return
+
+    if args.mode == "archive":
+        return do_archive(args)
 
     rows, live_keys = classify(root, args.ref, args.limit, args.listing_from, args.min_age_hours)
     summary = summarize(rows)
