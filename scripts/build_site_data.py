@@ -409,6 +409,12 @@ def is_object(dept: str, cls: str, medium: str) -> bool:
     if OBJECT_DEPTS.search(dept) and not painted:
         return True
     return bool(OBJECT_MEDIUM.search(medium)) and not painted
+# 소장처 id 정정: 데이터 원천이 잘못 붙인 id 를 실제 소장처로 돌린다.
+#  louvre_paris — id 는 루브르처럼 보이지만 expanded_art_categories_db 의 로댕 작품이 쓰던 키다(표시 이름도 '파리 로댕 미술관').
+MUSEUM_ALIASES = {
+    "louvre_paris": "rodin",
+}
+
 EXTRA_MUSEUMS = {
     "europeana": {"name_kr": "유로피아나", "name_en": "Europeana", "city": "유럽 여러 기관",
                   "description": "유럽 3,000여 문화기관의 디지털 소장품을 한곳에 모은 EU 문화유산 플랫폼. 퍼블릭 도메인·CC0·CC BY 처럼 자유롭게 쓸 수 있는 이미지만 모았습니다 (제공 기관은 작품마다 표시)."},
@@ -786,6 +792,21 @@ def main():
     for w in playable:
         if w["id"].startswith("emu_") and om_by_name.get(w.get("museum_label")):
             w["museum_id"] = om_by_name[w["museum_label"]]
+    # 같은 이름의 소장처가 여러 id 로 쪼개져 있으면(예: 대구교육박물관 emu_…002·003) 작품이 많은 id 로 합친다
+    emu_ids: dict[str, dict[str, int]] = defaultdict(dict)
+    for w in playable:
+        mid = w.get("museum_id") or ""
+        if mid.startswith("emu_") and w.get("museum_label"):
+            emu_ids[w["museum_label"]][mid] = emu_ids[w["museum_label"]].get(mid, 0) + 1
+    emu_canon = {mid: max(ids, key=ids.get) for ids in emu_ids.values() for mid in ids}
+    for w in playable:
+        mid = w.get("museum_id") or ""
+        if mid in emu_canon:
+            w["museum_id"] = emu_canon[mid]
+    # 잘못 붙은 소장처 id 정정 (MUSEUM_ALIASES)
+    for w in playable:
+        if w.get("museum_id") in MUSEUM_ALIASES:
+            w["museum_id"] = MUSEUM_ALIASES[w["museum_id"]]
     by_museum = defaultdict(list)
     for w in playable:
         if w.get("museum_id"):
