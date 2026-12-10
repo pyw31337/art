@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-10T01:45:35+00:00",
+ "generated_at": "2026-12-10T02:43:33+00:00",
  "build": {
-  "id": "67a62a1dd350",
-  "built_at": "2026-12-10T01:44:05+00:00",
+  "id": "2ad8058ac58a",
+  "built_at": "2026-12-10T02:41:09+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-10T01:22:44+00:00",
-    "cursor_age_hours": 0.4,
+    "cursor_age_hours": 1.3,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-10T01:25:10+00:00",
-    "cursor_age_hours": 0.3,
+    "cursor_age_hours": 1.3,
     "auto": true
    },
    {
@@ -169,10 +169,10 @@
      "what:photograph": "cursor:AoREQ3+Q2qjyoQM/D…",
      "what:drawing": "cursor:AoREQ3+Q2qjyoQM/D…",
      "topic:umbrella": "cursor:AoREQn/C96iWogM4L…",
-     "…": "+1"
+     "…": "+72"
     },
     "cursor_updated_at": "2026-12-09T05:26:02+00:00",
-    "cursor_age_hours": 20.3,
+    "cursor_age_hours": 21.3,
     "auto": false
    },
    {
@@ -184,13 +184,13 @@
     "error": "요청 실패 3회 (403 차단 3회)",
     "label": "메트로폴리탄 (회화·대표 소장품·사진·주제어)",
     "cursor": {
-     "paintings": "offset 10,000 · 완료(포화)",
-     "highlights": "offset 2,079 · 완료",
-     "photos": "offset 10,000 · got 560",
+     "paintings": "offset 10,000 · got 0 · 완료",
+     "highlights": "offset 2,079 · got 0 · 완료",
+     "photos": "offset 10,000 · got 560 · 완료",
      "topics": "단어 149"
     },
     "cursor_updated_at": "2026-12-10T01:26:09+00:00",
-    "cursor_age_hours": 0.3,
+    "cursor_age_hours": 1.3,
     "auto": true
    },
    {
@@ -206,7 +206,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-09T05:25:55+00:00",
-    "cursor_age_hours": 20.3,
+    "cursor_age_hours": 21.3,
     "auto": false
    },
    {
@@ -222,10 +222,10 @@
      "unit:NPG": "1곳 · 합계 1,900",
      "unit:FSG": "2곳 · 합계 101",
      "unit:CHNDM": "1곳 · 합계 400",
-     "…": "+1"
+     "…": "+9"
     },
     "cursor_updated_at": "2026-12-09T05:25:59+00:00",
-    "cursor_age_hours": 20.3,
+    "cursor_age_hours": 21.3,
     "auto": false
    },
    {
@@ -241,7 +241,7 @@
      "idx": 72
     },
     "cursor_updated_at": "2026-12-07T02:25:28+00:00",
-    "cursor_age_hours": 71.3,
+    "cursor_age_hours": 72.3,
     "auto": false
    }
   ],
@@ -262,7 +262,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-10T01:44:05+00:00"
+    "built_at": "2026-12-10T02:41:09+00:00"
    }
   },
   "nodes": [
@@ -279,17 +279,11 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-10T01:42:47+00:00",
-    "age_hours": 0.0,
+    "finished_at": "2026-12-10T02:39:44+00:00",
+    "age_hours": 0.1,
     "vault_free_gb": 353.9,
     "vault_total_gb": 536.7,
-    "materialize": {
-     "processed": 295,
-     "uploaded": 295,
-     "vault_only": 0,
-     "failed": 5,
-     "thumb_only": 295
-    },
+    "materialize": {},
     "voice_engine": "chatterbox"
    },
    {
@@ -303,7 +297,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-10T00:47:02+00:00",
-    "age_hours": 1.0,
+    "age_hours": 1.9,
     "vault_free_gb": 3980.9,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -2038,17 +2032,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1341994898,
+  "site_bytes": 1342001597,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 679236053,
+   "data": 679236991,
    "w": 533526325,
-   "assets": 117843097,
+   "assets": 117848858,
    "app": 11389423
   },
   "r2": {
    "measured_at": "2026-12-09T07:16:34+00:00",
-   "age_hours": 18.5,
+   "age_hours": 19.4,
    "bucket": "letsart-masterpieces",
    "objects": 114384,
    "bytes": 17411919023,
@@ -2106,8 +2100,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261210T014534Z",
-  "observability_observed_at": "2026-12-10T01:45:34.323293+00:00"
+  "observability_run_id": "art-20261210T024332Z",
+  "observability_observed_at": "2026-12-10T02:43:32.037972+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
