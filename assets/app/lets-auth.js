@@ -168,6 +168,12 @@
     return j.user;
   };
   A.changePassword = (current, next) => api('/auth/password', { body: { current, next } });
+  A.forgotPassword = (email) => api('/auth/forgot', { body: { email } });
+  A.resetPassword = async function (email, code, password) {
+    const j = await api('/auth/reset', { body: { email, code, password } });
+    if (j.token) { setSession(j.token, j.user); if (j.settings) applySettings(j.settings); }
+    return j;
+  };
   A.deleteAccount = async function (password) {
     await api('/auth/me', { method: 'DELETE', body: { password } });
     clearSession();
@@ -412,6 +418,7 @@
           <p class="lauth-err" data-err hidden></p>
           <button type="submit" class="lauth-b1 wide" data-submit>${mode === 'signup' ? '계정 만들기' : '로그인'}</button>
         </form>
+        ${mode === 'login' ? '<p class="lauth-forgot"><button type="button" data-forgot>비밀번호를 잊으셨나요?</button></p>' : ''}
         <p class="lauth-switch">${mode === 'signup'
           ? '이미 계정이 있나요? <button type="button" data-mode="login">로그인</button>'
           : '처음이신가요? <button type="button" data-mode="signup">계정 만들기</button>'}</p>
@@ -422,6 +429,8 @@
     const submit = s.querySelector('[data-submit]');
     const showErr = (msg) => { err.hidden = false; err.textContent = msg; };
     s.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => renderLogin(s, b.dataset.mode)));
+    const fg = s.querySelector('[data-forgot]');
+    if (fg) fg.addEventListener('click', () => renderForgot(s, (form.email && form.email.value) || ''));
     // 간편 로그인 상태
     A.providersInfo().then((p) => {
       if (!p) return;
@@ -458,6 +467,81 @@
       }
     });
     setTimeout(() => { const f = s.querySelector('input[name="email"]'); if (f) f.focus(); }, 240);
+  }
+
+  /* 비밀번호 찾기 — 이메일로 6자리 코드 발송 → 코드 + 새 비밀번호 */
+  function renderForgot(s, email0) {
+    s.innerHTML = `${head('비밀번호 찾기', '가입한 이메일로 6자리 재설정 코드를 보냅니다.')}
+      <div class="lauth-pad">
+        <form class="lauth-form" data-step="1" novalidate>
+          <label class="lauth-lb">이메일<input class="lauth-in" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" value="${esc(email0 || '')}" required></label>
+          <p class="lauth-err" data-err hidden></p>
+          <button type="submit" class="lauth-b1 wide" data-submit>재설정 코드 보내기</button>
+        </form>
+        <p class="lauth-switch"><button type="button" data-back>로그인으로 돌아가기</button></p>
+        <p class="lauth-fine">코드가 오지 않으면 스팸함을 확인해 주세요. 간편 로그인(구글·네이버·카카오)으로 만든 계정은 그쪽으로 로그인한 뒤 계정에서 비밀번호를 새로 정할 수도 있습니다.</p>
+      </div>`;
+    const err = s.querySelector('[data-err]');
+    const showErr = (msg) => { err.hidden = false; err.textContent = msg; };
+    s.querySelector('[data-back]').addEventListener('click', () => renderLogin(s, 'login'));
+    s.querySelector('[data-step="1"]').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const email = String(new FormData(e.target).get('email') || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showErr('이메일 주소를 확인해 주세요.');
+      const btn = s.querySelector('[data-submit]');
+      btn.disabled = true; btn.textContent = '보내는 중…';
+      try {
+        const j = await A.forgotPassword(email);
+        if (!j.mail) {
+          showErr('이메일 발송이 아직 설정되지 않았습니다. 간편 로그인으로 들어간 뒤 계정에서 비밀번호를 새로 정해 주세요.');
+          btn.disabled = false; btn.textContent = '재설정 코드 보내기';
+          return;
+        }
+        renderForgotStep2(s, email);
+      } catch (ex) {
+        showErr(ex.message || '코드를 보내지 못했습니다.');
+        btn.disabled = false; btn.textContent = '재설정 코드 보내기';
+      }
+    });
+  }
+  function renderForgotStep2(s, email) {
+    s.innerHTML = `${head('새 비밀번호 정하기', esc(email) + ' 으로 보낸 6자리 코드를 입력해 주세요. 코드는 30분 동안만 쓸 수 있습니다.')}
+      <div class="lauth-pad">
+        <form class="lauth-form" novalidate>
+          <label class="lauth-lb">재설정 코드<input class="lauth-in" name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6자리 숫자" maxlength="6" required></label>
+          <label class="lauth-lb">새 비밀번호<input class="lauth-in" name="password" type="password" autocomplete="new-password" placeholder="8자 이상" required></label>
+          <p class="lauth-err" data-err hidden></p>
+          <button type="submit" class="lauth-b1 wide" data-submit>비밀번호 바꾸기</button>
+        </form>
+        <p class="lauth-switch"><button type="button" data-back>로그인으로 돌아가기</button> · <button type="button" data-resend>코드 다시 보내기</button></p>
+      </div>`;
+    const err = s.querySelector('[data-err]');
+    const showErr = (msg) => { err.hidden = false; err.textContent = msg; };
+    s.querySelector('[data-back]').addEventListener('click', () => renderLogin(s, 'login'));
+    s.querySelector('[data-resend]').addEventListener('click', async () => {
+      try { await A.forgotPassword(email); toast('코드를 다시 보냈습니다'); } catch (ex) { showErr(ex.message || '코드를 보내지 못했습니다.'); }
+    });
+    s.querySelector('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const fd = new FormData(e.target);
+      const code = String(fd.get('code') || '').replace(/\D/g, '');
+      const password = String(fd.get('password') || '');
+      if (code.length !== 6) return showErr('재설정 코드 6자리를 입력해 주세요.');
+      if (password.length < 8) return showErr('비밀번호는 8자 이상으로 정해 주세요.');
+      const btn = s.querySelector('[data-submit]');
+      btn.disabled = true; btn.textContent = '바꾸는 중…';
+      try {
+        await A.resetPassword(email, code, password);
+        closePanel();
+        toast('비밀번호를 바꿨습니다. 로그인했습니다');
+      } catch (ex) {
+        showErr(ex.message || '비밀번호를 바꾸지 못했습니다.');
+        btn.disabled = false; btn.textContent = '비밀번호 바꾸기';
+      }
+    });
+    setTimeout(() => { const f = s.querySelector('input[name="code"]'); if (f) f.focus(); }, 240);
   }
   function errForProvider(p) {
     const n = { google: '구글', naver: '네이버', kakao: '카카오' }[p] || p;
