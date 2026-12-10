@@ -282,8 +282,9 @@ def main():
             {"label": "수집 워크플로 보기", "url": f"https://github.com/{REPO}/actions/workflows/daily_ingest.yml"})
     for r in throttled:
         if r["id"] == "met":
-            detail = ("메트로폴리탄 API 가 요청을 잠시 막았습니다(403). 수집기는 간격을 늘려 다시 시도하고, "
-                      "같은 날 저녁 자동 재수집이 한 번 더 돌아갑니다. 묶음별 커서는 그대로 남아 있어 이어집니다.")
+            detail = ("메트로폴리탄 API 가 GitHub Actions 러너의 요청을 403 으로 막고 있습니다(같은 주소가 한국 IP·이 세션에서는 200). "
+                      "수집은 묶음별 커서를 남겨 이어지지만, 밀린 대기열(DLQ)은 러너에서 계속 막히므로 맥 노드(한국 IP)에서 재수집해야 비워집니다. "
+                      "수집기 간격·재시도는 그대로 두었습니다.")
             add("medium", "source-met", "MET 수집 차단(403) — 자동 재시도 대기", detail, None,
                 {"label": "수집 실행 내역", "url": f"https://github.com/{REPO}/actions/workflows/daily_ingest.yml"})
         else:
