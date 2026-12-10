@@ -2,10 +2,10 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-10T05:49:28+00:00",
+ "generated_at": "2026-12-10T06:24:54+00:00",
  "build": {
-  "id": "7a8b192c8ba4",
-  "built_at": "2026-12-10T05:47:35+00:00",
+  "id": "be4563408108",
+  "built_at": "2026-12-10T06:22:47+00:00",
   "age_hours": 0.0,
   "shards": 128
  },
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-10T05:22:38+00:00",
-    "cursor_age_hours": 0.4,
+    "cursor_age_hours": 1.0,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-10T05:24:33+00:00",
-    "cursor_age_hours": 0.4,
+    "cursor_age_hours": 1.0,
     "auto": true
    },
    {
@@ -172,7 +172,7 @@
      "…": "+72"
     },
     "cursor_updated_at": "2026-12-09T05:26:02+00:00",
-    "cursor_age_hours": 24.4,
+    "cursor_age_hours": 25.0,
     "auto": false
    },
    {
@@ -188,7 +188,7 @@
      "다음 순서": 4
     },
     "cursor_updated_at": "2026-12-10T05:29:22+00:00",
-    "cursor_age_hours": 0.3,
+    "cursor_age_hours": 0.9,
     "auto": true
    },
    {
@@ -204,7 +204,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-09T05:25:55+00:00",
-    "cursor_age_hours": 24.4,
+    "cursor_age_hours": 25.0,
     "auto": false
    },
    {
@@ -223,7 +223,7 @@
      "…": "+9"
     },
     "cursor_updated_at": "2026-12-09T05:25:59+00:00",
-    "cursor_age_hours": 24.4,
+    "cursor_age_hours": 25.0,
     "auto": false
    },
    {
@@ -239,7 +239,7 @@
      "idx": 72
     },
     "cursor_updated_at": "2026-12-07T02:25:28+00:00",
-    "cursor_age_hours": 75.4,
+    "cursor_age_hours": 76.0,
     "auto": false
    }
   ],
@@ -260,7 +260,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-10T05:47:35+00:00"
+    "built_at": "2026-12-10T06:22:47+00:00"
    }
   },
   "nodes": [
@@ -277,17 +277,11 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-10T05:46:04+00:00",
+    "finished_at": "2026-12-10T06:21:21+00:00",
     "age_hours": 0.1,
     "vault_free_gb": 352.8,
     "vault_total_gb": 536.7,
-    "materialize": {
-     "processed": 283,
-     "uploaded": 283,
-     "vault_only": 0,
-     "failed": 17,
-     "thumb_only": 76
-    },
+    "materialize": {},
     "voice_engine": "chatterbox"
    },
    {
@@ -301,7 +295,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-10T05:35:56+00:00",
-    "age_hours": 0.2,
+    "age_hours": 0.8,
     "vault_free_gb": 3975.4,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -2036,17 +2030,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1344189956,
+  "site_bytes": 1344190738,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 680549199,
+   "data": 680549981,
    "w": 534390058,
    "assets": 117848858,
    "app": 11401841
   },
   "r2": {
    "measured_at": "2026-12-09T07:16:34+00:00",
-   "age_hours": 22.5,
+   "age_hours": 23.1,
    "bucket": "letsart-masterpieces",
    "objects": 114384,
    "bytes": 17411919023,
@@ -2104,8 +2098,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261210T054926Z",
-  "observability_observed_at": "2026-12-10T05:49:26.898188+00:00"
+  "observability_run_id": "art-20261210T062453Z",
+  "observability_observed_at": "2026-12-10T06:24:53.203916+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
