@@ -94,6 +94,8 @@ html[data-theme="dark"] .lauth-err { color: #F0A192; }
 .lauth-b1:disabled { opacity: .6; cursor: default; }
 .lauth-switch { margin: 16px 0 0; font-size: 12.5px; color: var(--muted, #6E6552); text-align: center; }
 .lauth-switch button { font-weight: 700; color: var(--ink, #191712); text-decoration: underline; text-underline-offset: 3px; }
+.lauth-forgot { margin: 12px 0 0; font-size: 12.5px; text-align: center; }
+.lauth-forgot button { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .lauth-fine { margin: 14px 0 0; font-size: 11px; line-height: 1.6; color: var(--faint, #928872); }
 .lauth-hint { margin: 6px 0 0; font-size: 12px; color: var(--muted, #6E6552); line-height: 1.55; }
 .lauth-row { display: flex; gap: 8px; align-items: center; }

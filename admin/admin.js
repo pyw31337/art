@@ -20,7 +20,7 @@
   };
   var bytes = function (b) { if (b == null) return "—"; var u = ["B", "KB", "MB", "GB", "TB"], i = 0; while (b >= 1000 && i < 4) { b /= 1000; i++; } return (i > 1 ? b.toFixed(1) : Math.round(b)) + " " + u[i]; };
   var pctTxt = function (p) { return p == null ? "—" : p.toFixed(p < 10 ? 1 : 0) + "%"; };
-  var base = new URL("../", location.href).href;
+  var base = "https://pyw31337.github.io/art/";
   var S = null, H = [], OBS = null, GH = {}, HUB = null;
 
   function getJSON(url, opt) {
@@ -311,7 +311,7 @@
     $("#rail").innerHTML = '<div class="grp">운영</div>' + ROUTES.map(function (x) { return '<a href="#/' + x[0] + '" class="' + (x[0] === r ? "on" : "") + '"' + (x[0] === r ? ' aria-current="page"' : "") + '>' + x[1] + (x[0] === "quality" && nIssues ? '<span class="n">' + nIssues + '</span>' : "") + '</a>'; }).join("") +
       '<div class="grp">바로가기</div><a class="ext" target="_blank" rel="noopener" href="../">사이트 보기</a><a class="ext" target="_blank" rel="noopener" href="' + esc(S.links.actions) + '">Actions</a><a class="ext" target="_blank" rel="noopener" href="' + esc(S.hub.hub_url) + '">렛츠허브</a>';
     $("#topMeta").innerHTML = '<span>빌드 <b>' + esc(ago(S.build.built_at)) + '</b></span><span>읽기 전용</span>';
-    $("#main").innerHTML = V[r]() + '<p class="foot">이 화면의 수치는 빌드가 남긴 실측 파일(data/admin/status.json)과 GitHub·렛츠허브의 공개 파일을 그대로 보여 줘요. 수정 기능과 비밀값은 없어요. 비밀번호 잠금은 브라우저 안의 화면 잠금이며 서버 인증이 아니에요.</p>';
+    $("#main").innerHTML = V[r]() + '<p class="foot">이 화면의 수치는 빌드가 남긴 실측 파일(data/admin/status.json)과 GitHub·렛츠허브의 공개 파일을 그대로 보여 줘요. 수정 기능과 비밀값은 없어요. 이 화면은 Cloudflare Access(구글 로그인)로 보호돼요.</p>';
     document.title = ROUTES.filter(function (x) { return x[0] === r; })[0][1] + " · 관리 · 렛츠아트";
     var chips = $("#wfChips"); if (chips) chips.addEventListener("click", function (e) { var b = e.target.closest("[data-wf]"); if (!b) return; sessionStorage.setItem("la_wf", b.getAttribute("data-wf")); render(); });
   }
@@ -329,32 +329,15 @@
     if (narrow !== wasNarrow) { wasNarrow = narrow; if (S) render(); }
   });
 
-  /* ---------------- 잠금·비밀번호 */
-  var form = $("#gateForm"), msg = $("#gateMsg");
-  if (!LAAuth.supported) { msg.textContent = "이 브라우저는 보안 연결(HTTPS)에서만 로그인할 수 있어요."; $("#gateBtn").disabled = true; }
-  if (LAAuth.needsSetup()) { $("#gateTitle").innerHTML = "관리 화면<br>비밀번호를 처음 설정해 주세요"; $("#gateBtn").textContent = "비밀번호 설정하고 들어가기"; }
-  form.addEventListener("submit", function (e) {
-    e.preventDefault(); var pw = $("#gatePw").value; $("#gateBtn").disabled = true;
-    // 이 기기에 비밀번호가 없으면 처음 입력한 비밀번호로 설정한다 (공용 초기 비밀번호 없음).
-    var act = LAAuth.needsSetup() ? LAAuth.setup(pw) : LAAuth.login(pw);
-    act.then(function (r) {
-      $("#gateBtn").disabled = false;
-      if (r.ok) { $("#gatePw").value = ""; start(); }
-      else { msg.textContent = r.wait ? r.wait + "초 뒤에 다시 시도해 주세요." : (r.reason || "비밀번호가 맞지 않아요."); $("#gatePw").select(); }
-    });
+  /* Cloudflare Access 뒤에서 동작한다. 이 파일은 lets-admin Worker가 서빙한다.
+     기기별 화면 잠금은 제거했다. */
+  var btnOut = document.querySelector("#btnOut");
+  if (btnOut) btnOut.addEventListener("click", function () { location.href = "/"; });
+  var btnRefresh = document.querySelector("#btnRefresh");
+  if (btnRefresh) btnRefresh.addEventListener("click", function () {
+    var mn = document.querySelector("#main");
+    if (mn) mn.innerHTML = '<p class="loading">불러오는 중…</p>';
+    loadAll(true).then(render);
   });
-  $("#btnOut").addEventListener("click", function () { LAAuth.logout(); location.reload(); });
-  $("#btnRefresh").addEventListener("click", function () { $("#main").innerHTML = '<p class="loading">불러오는 중…</p>'; loadAll(true).then(render); });
-  var dlg = $("#pwDlg"), pm = $("#pwMsg");
-  $("#btnPw").addEventListener("click", function () { pm.textContent = ""; $("#pwForm").reset(); $("#pwReset").hidden = !LAAuth.isCustom(); dlg.showModal(); });
-  $("#pwCancel").addEventListener("click", function () { dlg.close(); });
-  $("#pwReset").addEventListener("click", function () { LAAuth.resetLocal(); pm.style.color = "var(--ok)"; pm.textContent = "이 기기의 비밀번호를 지웠어요. 다음에는 새로 설정해야 해요."; $("#pwReset").hidden = true; });
-  $("#pwForm").addEventListener("submit", function (e) {
-    e.preventDefault(); pm.style.color = "";
-    LAAuth.change($("#pwOld").value, $("#pwNew").value).then(function (r) {
-      if (r.ok) { pm.style.color = "var(--ok)"; pm.textContent = "바꿨어요. 이 기기에서만 적용돼요."; $("#pwForm").reset(); $("#pwReset").hidden = false; }
-      else pm.textContent = r.reason;
-    });
-  });
-  if (LAAuth.isLoggedIn()) start();
+  start();
 })();
