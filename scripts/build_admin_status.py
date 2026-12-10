@@ -17,6 +17,7 @@ import os
 import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -26,6 +27,7 @@ SITE = "https://pyw31337.github.io/art/"
 HUB_SITE = "https://pyw31337.github.io/lets/"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
 HISTORY_DAYS = 90
+KST = ZoneInfo("Asia/Seoul")   # 추이의 '하루'는 한국 날짜다 — 빌드는 UTC 로 찍히지만 사람이 보는 하루는 KST
 
 
 def load(p: Path, default=None):
@@ -49,6 +51,29 @@ def parse(ts):
 def age_hours(ts):
     d = parse(ts)
     return None if d is None else round((datetime.now(timezone.utc) - d).total_seconds() / 3600, 1)
+
+
+def kst_day(ts) -> str:
+    """UTC 시각 → 한국 날짜(YYYY-MM-DD). 시간대가 없으면 UTC 로 본다."""
+    d = parse(ts)
+    if d is None:
+        return datetime.now(KST).date().isoformat()
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
+    return d.astimezone(KST).date().isoformat()
+
+
+def collected_today() -> tuple[int, dict]:
+    """오늘(한국 날짜) 노드별 수집 신규 합계 — 노드 하나의 마지막 실행만 보면 0건으로 보인다."""
+    today = datetime.now(KST).date().isoformat()
+    by_node = {}
+    for p in sorted((DATA / "state").glob("*/last_collect_run.json")):
+        r = load(p, {}) or {}
+        if kst_day(r.get("finished_at")) != today:
+            continue
+        n = int(r.get("total_new") or 0)
+        by_node[p.parent.name] = by_node.get(p.parent.name, 0) + n
+    return sum(by_node.values()), by_node
 
 
 def pct(a, b):
@@ -80,8 +105,13 @@ SRC_LABEL = {"met": "메트로폴리탄 (회화·대표 소장품·사진·주�
 
 
 def brief(v):
-    """커서 값 요약 (중첩 dict 는 화면 한 줄로): 미술관별 개수 → '82곳 · 합계 N', 단계별 → '단계: 누적'."""
+    """커서 값 요약 (중첩 dict 는 화면 한 줄로): 미술관별 개수 → '82곳 · 합계 N', 검색 묶음 → 'offset·누적'."""
     if isinstance(v, dict):
+        if v.get("offset") is not None or v.get("got") is not None:
+            parts = [f"{k} {int(v[k]):,}" for k in ("offset", "got") if isinstance(v.get(k), (int, float))]
+            if v.get("done"):
+                parts.append("완료")
+            return " · ".join(parts) or "—"
         if v and all(isinstance(x, (int, float)) for x in v.values()):
             return f"{len(v)}곳 · 합계 {int(sum(v.values())):,}"
         parts = []
@@ -93,6 +123,20 @@ def brief(v):
     if isinstance(v, list):
         return f"{len(v)}개"
     return v
+
+
+def cursor_brief(src: str, cur: dict) -> dict:
+    """출처별 이어받기 위치를 화면에 읽히는 형태로. Met 처럼 묶음이 많은 소스는 요약한다."""
+    if src == "met" and isinstance(cur.get("streams"), dict):
+        st = {k: v for k, v in cur["streams"].items() if isinstance(v, dict)}
+        done = cur.get("done_streams") or sum(1 for v in st.values() if v.get("done"))
+        got = cur.get("works") if cur.get("works") is not None else sum(int(v.get("got") or 0) for v in st.values())
+        return {"검색 묶음": f"{done}/{len(st)} 완료 · 누적 {int(got):,}점", "다음 순서": cur.get("next")}
+    items = [(k, brief(v)) for k, v in cur.items() if k not in ("updated_at", "node", "streams")]
+    out = dict(items[:4])
+    if len(items) > 4:
+        out["…"] = f"+{len(items) - 4}"
+    return out or {}
 
 
 def main():
@@ -135,7 +179,7 @@ def main():
             "seconds": run.get("seconds"),
             "error": (run.get("error") or "")[:160] or None,
             "label": SRC_LABEL.get(key, key.upper()),
-            "cursor": {k: brief(v) for k, v in cur.items() if k not in ("updated_at", "node")} or None,
+            "cursor": cursor_brief(key, cur) or None,
             "cursor_updated_at": cur.get("updated_at"),
             "cursor_age_hours": age_hours(cur.get("updated_at")),
             "auto": key in sources_run,
@@ -203,10 +247,19 @@ def main():
     def add(sev, key, title, detail, count=None, action=None):
         issues.append({"severity": sev, "key": key, "title": title, "detail": detail, "count": count, "action": action})
 
-    failed = [r for r in src_rows if r["auto"] and r["status"] != "success"]
+    failed = [r for r in src_rows if r["auto"] and r["status"] not in ("success", "blocked", "partial", "skipped")]
+    throttled = [r for r in src_rows if r["auto"] and r["status"] in ("blocked", "partial", "skipped")]
     for r in failed:
         add("high", f"source-{r['id']}", f"{r['id'].upper()} 수집 실패", r["error"] or "마지막 실행이 실패했습니다.", None,
             {"label": "수집 워크플로 보기", "url": f"https://github.com/{REPO}/actions/workflows/daily_ingest.yml"})
+    for r in throttled:
+        if r["id"] == "met":
+            detail = ("메트로폴리탄 API 가 요청을 잠시 막았습니다(403). 수집기는 간격을 늘려 다시 시도하고, "
+                      "같은 날 저녁 자동 재수집이 한 번 더 돌아갑니다. 묶음별 커서는 그대로 남아 있어 이어집니다.")
+            add("medium", "source-met", "MET 수집 차단(403) — 자동 재시도 대기", detail, None,
+                {"label": "수집 실행 내역", "url": f"https://github.com/{REPO}/actions/workflows/daily_ingest.yml"})
+        else:
+            add("medium", f"source-{r['id']}", f"{r['id'].upper()} 수집 일부 실패", r["error"] or "일부 요청이 실패했습니다.", None)
     for r in src_rows:
         if r["auto"] and r["status"] == "success" and (r["cursor_age_hours"] or 0) > 72:
             add("medium", f"cursor-{r['id']}", f"{r['id'].upper()} 수집 커서가 3일 넘게 멈춤", f"마지막 갱신 {r['cursor_updated_at']}", None)
@@ -243,16 +296,35 @@ def main():
     order = {"high": 0, "medium": 1, "low": 2}
     issues.sort(key=lambda i: order[i["severity"]])
 
-    # ---- 추이 (하루 1점)
+    # ---- 추이 (한국 날짜로 하루 1점)
     OUT.mkdir(parents=True, exist_ok=True)
-    hist = (load(OUT / "history.json", {}) or {}).get("points") or []
-    day = (stats.get("built_at") or now_iso())[:10]
-    point = {"date": day, "built_at": stats.get("built_at"), "works": works, "photos": photos, "docent_ko": stats.get("with_korean_docent"),
-             "voice": stats.get("with_voice_audio"), "focal": len(focal), "palettes": stats.get("palettes"), "new": lc.get("total_new"),
+    raw = (load(OUT / "history.json", {}) or {}).get("points") or []
+    # 예전 포인트는 date 가 UTC 날짜였다 → built_at 을 한국 날짜로 바꾸고, 같은 날짜는 마지막 빌드만 남긴다.
+    # (하루에 두 번 빌드되어 12-09/12-10 두 점으로 갈라지고 '지난 빌드와 같음'이 뜨던 원인)
+    norm: dict[str, dict] = {}
+    for p in raw:
+        if not isinstance(p, dict):
+            continue
+        d = kst_day(p.get("built_at") or p.get("date"))
+        q = dict(p)
+        q["date"] = d
+        prev = norm.get(d)
+        if prev is None or str(q.get("built_at") or "") >= str(prev.get("built_at") or ""):
+            norm[d] = q
+
+    built = stats.get("built_at") or now_iso()
+    day = kst_day(built)
+    new_today, new_by_node = collected_today()
+    point = {"date": day, "built_at": built, "works": works, "photos": photos,
+             "museums": stats.get("museums"), "artists": stats.get("artists"),
+             "docent_ko": stats.get("with_korean_docent"), "voice": stats.get("with_voice_audio"),
+             "focal": len(focal), "palettes": stats.get("palettes"), "r2_images": stats.get("images_on_r2"),
+             "new": new_today, "new_by_node": new_by_node or None,
              "unverified": unver, "site_bytes": site_bytes}
-    hist = [p for p in hist if p.get("date") != day] + [point]
-    hist = sorted(hist, key=lambda p: p["date"])[-HISTORY_DAYS:]
-    (OUT / "history.json").write_text(json.dumps({"schema": "lets_art_admin_history_v1", "points": hist}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    norm[day] = point   # 같은 날 재빌드는 그 날의 마지막 값으로 덮어쓴다
+    hist = sorted(norm.values(), key=lambda p: p["date"])[-HISTORY_DAYS:]
+    (OUT / "history.json").write_text(json.dumps({"schema": "lets_art_admin_history_v2", "zone": "Asia/Seoul",
+                                                  "points": hist}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     status = {
         "schema": "lets_art_admin_status_v1",
@@ -271,7 +343,8 @@ def main():
                    "excluded_from_public": unverified_excluded, "verified_pct": cov["rights_verified"]["pct"]},
         "coverage": cov,
         "collect": {"started_at": lc.get("started_at"), "finished_at": lc.get("finished_at"), "node": lc.get("node"), "total_new": lc.get("total_new"),
-                    "catalog_total": lc.get("catalog_total"), "sources": src_rows, "stages": stages, "nodes": nodes},
+                    "catalog_total": lc.get("catalog_total"), "sources": src_rows, "stages": stages, "nodes": nodes,
+                    "collected_today": {"total": new_today, "by_node": new_by_node}, "today_kst": day},
         "museums": museums,
         "issues": issues,
         "storage": storage,

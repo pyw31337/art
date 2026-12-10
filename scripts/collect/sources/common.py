@@ -35,8 +35,8 @@ def get_json(url: str, headers: dict | None = None, retries: int = 4, timeout: i
             if e.code in (400, 404):
                 break
             if e.code == 403:
-                # Met 처럼 GitHub 러너 IP 를 403 으로 막는 소스가 있다 → 짧게 여러 번 두드리지 않고 간격을 늘려 재시도
-                time.sleep(5 * (attempt + 1))
+                # Met 처럼 GitHub 러너 IP 를 403 으로 막는 소스가 있다 → 짧게 여러 번 두드리지 않고 간격을 크게 늘려 재시도
+                time.sleep(10 * (attempt + 1))
                 continue
             time.sleep((15 if e.code == 429 else 2) * (attempt + 1))
         except Exception as e:  # noqa: BLE001 - 네트워크 오류는 재시도

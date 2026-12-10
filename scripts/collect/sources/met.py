@@ -1,11 +1,21 @@
 """
 메트로폴리탄 미술관(Met) 수집기 — Open Access API v1.1 (퍼블릭 도메인 이미지만). 키 불필요.
 
+왜 이렇게 바뀌었나 (2026-12-10)
+  ① Met 검색 API 는 offset+limit 이 10,000 을 넘으면 결과를 주지 않는다. 회화 전체는 1.4만 점이라
+     한 질의로는 1만 점에서 영영 끊겼다 → **부서별로 질의를 나눠** 1만 상한을 피한다.
+  ② 예전에는 누적 수가 단계 상한(cap)에 닿으면 그 단계를 `done` 으로 굳혀 버려서
+     (사진 단계 1,500점에서 영구 정지) 날마다 "신규 0건"이 됐다 → 상한은 '이번 실행 양'만 제한하고
+     `done` 은 검색 결과가 바닥났을 때만 준다.
+  ③ 주제어 단계가 `tags=true` 로 검색해 대부분 0건(예: space → 0)이었다 → 전문 검색(q=단어)으로 바꾼다.
+  ④ 하루 여러 번 403 을 맞아 소스가 통째로 '차단'으로 보였다 → 요청 간격을 두고(워커 3, 0.12s),
+     403 은 짧게 여러 번 두드리지 않고 간격을 늘려 재시도하며, 한 번 막혔다고 전체를 접지 않는다.
+
 단계(phase)를 차례로 돈다. 단계마다 검색 결과를 offset 으로 넘기며 이어 받는다 (커서 재개 가능).
-  paintings   회화 전체 (medium=Paintings, 퍼블릭 도메인 약 1.4만 점)
+  paintings   회화 전체 (medium=Paintings, 퍼블릭 도메인 약 1.4만 점) — 부서별로 나눠 받는다
   highlights  전 부서 대표 소장품 (조각·공예·사진·판화 — 멀티 장르)
-  photos      사진 부서(작가 사진)
-  topics      검색 주제어(config/search_vocab.json 의 영어 단어)로 태그 검색 → '우산' 같은 주제 검색 보강
+  photos      사진 부서(19)
+  topic:*     검색 주제어(config/search_vocab.json 의 영어 단어)로 전문 검색 → '우산' 같은 주제 검색 보강
 """
 from __future__ import annotations
 
@@ -21,13 +31,22 @@ from .common import Blocked, get_json, now_iso
 ROOT = Path(__file__).resolve().parents[3]
 API = "https://collectionapi.metmuseum.org/public/collection/v1"
 SEARCH = "https://collectionapi.metmuseum.org/public/collection/v1.1/search?"
+MAX_OFFSET = 10_000          # Met 검색 API 상한 (offset + limit ≤ 10,000)
+PAGE = 100                   # 한 번에 받는 검색 결과 수
+MAX_CONSECUTIVE_FAILS = 6    # 연속 실패(403·타임아웃)가 이만큼이면 이번 실행은 접는다
+REQUEST_GAP = 0.2            # 작품 1점 요청 사이 간격(초) — Met 권장 80 req/s 보다 훨씬 낮게
+SEARCH_GAP = 1.2             # 검색 1회 사이 간격 — Met 은 검색을 연달아 부르면 403 으로 막는다
+BLOCK_PAUSE = 45             # 403 이 연속 2번이면 이만큼 쉬었다가 다시 본다 (래스 제한이 풀리는 시간)
+
+# 회화 전체를 나눠 받을 부서 (Met departmentId). 회화가 있는 부서를 모두 넣는다.
+DEPARTMENTS = [11, 1, 21, 6, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 3, 4, 5, 7, 8]
+# (이름, 검색 조건, 부서별로 나눌지)
 PHASES = [
-    ("paintings", {"q": "*", "hasImages": "true", "isPublicDomain": "true", "medium": "Paintings"}, 20000),
-    ("highlights", {"q": "*", "hasImages": "true", "isPublicDomain": "true", "isHighlight": "true"}, 4000),
-    ("photos", {"q": "*", "hasImages": "true", "isPublicDomain": "true", "departmentId": "19"}, 1500),
+    ("paintings", {"q": "*", "hasImages": "true", "isPublicDomain": "true", "medium": "Paintings"}, True),
+    ("highlights", {"q": "*", "hasImages": "true", "isPublicDomain": "true", "isHighlight": "true"}, True),
+    ("photos", {"q": "*", "hasImages": "true", "isPublicDomain": "true", "departmentId": "19"}, False),
 ]
 TOPIC_PER_WORD = 40
-MAX_CONSECUTIVE_FAILS = 3   # 연속 실패(403·타임아웃)가 이만큼이면 이번 실행은 접는다 (IP 차단·지연 시 오래 매달리지 않게)
 
 
 def vocab_words() -> list[str]:
@@ -77,33 +96,44 @@ def record(o: dict) -> dict | None:
     return {k: v for k, v in rec.items() if v not in (None, "", [])}
 
 
-def fetch_objects(ids: list[int], workers: int) -> list[dict]:
-    def one(i):
-        try:
-            return get_json(f"{API}/objects/{i}", retries=2, timeout=30)
-        except RuntimeError:
-            return None
-    with ThreadPoolExecutor(workers) as ex:
-        return [o for o in ex.map(one, ids) if o]
+def _streams() -> list[tuple[str, dict | None]]:
+    """검색 단위 목록. 부서별로 나눈 회화 묶음 + 대표 소장품 + 사진, 맨 끝은 주제어(따로 처리)."""
+    out: list[tuple[str, dict | None]] = []
+    for name, q, split in PHASES:
+        if split:
+            for d in DEPARTMENTS:
+                out.append((f"{name}:{d}", {**q, "departmentId": str(d)}))
+        else:
+            out.append((name, q))
+    out.append(("topics", None))
+    return out
 
 
-def collect(cursor: dict, budget: int, known: set, workers: int = 4, log=print,
+def collect(cursor: dict, budget: int, known: set, workers: int = 2, log=print,
             max_seconds: float | None = None) -> tuple[list, dict]:
     """검색 1건·작품 1점의 실패로 소스 전체를 버리지 않는다.
 
-    - 요청 하나가 403/타임아웃이면 그 단계만 커서를 남기고 다음 단계로 넘어간다 (다음 실행이 같은 자리에서 이어감).
-    - 403 이 연속 MAX_CONSECUTIVE_BLOCKS 번이면 이번 실행은 접고 지금까지 모은 작품과 커서를 그대로 돌려준다.
-    - 커서에 errors/attempts 를 남겨 호출부(open_access_collector)가 '부분 성공'으로 기록하게 한다.
+    - 요청 하나가 403/타임아웃이면 그 묶음만 커서를 남기고 다음 묶음으로 넘어간다 (다음 실행이 같은 자리에서 이어감).
+    - 403 이 연속 MAX_CONSECUTIVE_FAILS 번이면 이번 실행은 접고 지금까지 모은 작품과 커서를 그대로 돌려준다.
+    - 커서에 errors/blocked 를 남겨 호출부(open_access_collector)가 '부분 성공'으로 기록하게 한다.
+    - 실행마다 시작 묶음을 한 칸씩 돌린다(next) → 뒤쪽 묶음도 며칠 안에 차례로 받는다.
     """
+    # 예전 커서 형식(단계 이름이 최상위 키)은 버린다 — 새 형식은 streams 안에 묶음별로 쌓는다
+    for legacy in ("paintings", "highlights", "photos", "topics", "dept_idx", "offset"):
+        cursor.pop(legacy, None)
+
     out: list[dict] = []
-    stats = {"errors": 0, "attempts": 0, "blocked": 0, "fails_in_row": 0}
+    stats = {"errors": 0, "attempts": 0, "blocked": 0, "fails_in_row": 0, "paused": False}
     deadline = (time.time() + max_seconds) if max_seconds else None
+    workers = max(1, int(workers))
 
     def out_of_time() -> bool:
         return deadline is not None and time.time() > deadline
 
-    def fetch(url: str):
+    def fetch(url: str, search: bool = False):
         stats["attempts"] += 1
+        if search:
+            time.sleep(SEARCH_GAP)          # 검색을 줄줄이 부르면 403 — 한 번 쉬어 간다
         try:
             d = get_json(url, retries=2, timeout=25)
             stats["fails_in_row"] = 0
@@ -113,77 +143,160 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 4, log=print,
             stats["blocked"] += 1
             stats["fails_in_row"] += 1
             log(f"  ! met 403 차단: {str(e)[:90]}")
+            if stats["fails_in_row"] == 2 and not stats.get("paused"):
+                # 한 번만 크게 쉰다 (연속 403 은 짧은 대기로는 안 풀린다)
+                stats["paused"] = True
+                log(f"  … met 이 요청을 막고 있어 {BLOCK_PAUSE}초 쉬었다가 다시 봅니다")
+                time.sleep(BLOCK_PAUSE)
         except RuntimeError as e:
             stats["errors"] += 1
             stats["fails_in_row"] += 1   # 타임아웃도 '연속 실패'로 센다 — 403 만 세면 느린 응답에서 단계를 다 쓴다
             log(f"  ! met 요청 실패: {str(e)[:90]}")
         return None
 
-    def finish() -> tuple[list, dict]:
-        cursor["errors"] = stats["errors"]
-        cursor["attempts"] = stats["attempts"]
-        cursor["blocked"] = stats["blocked"]
-        return out, cursor
+    def objects(ids: list[int], want: int) -> list[dict]:
+        """작품 정보 여러 점 — 실패한 점은 세기만 하고 넘어간다."""
+        got: list[dict] = []
+
+        def one(i: int):
+            time.sleep(REQUEST_GAP)
+            stats["attempts"] += 1
+            try:
+                o = get_json(f"{API}/objects/{i}", retries=2, timeout=30)
+                stats["fails_in_row"] = 0
+                return o, 0
+            except Blocked:
+                stats["errors"] += 1
+                stats["blocked"] += 1
+                stats["fails_in_row"] += 1
+                return None, 1
+            except RuntimeError:
+                stats["errors"] += 1
+                stats["fails_in_row"] += 1
+                return None, 0
+
+        with ThreadPoolExecutor(workers) as ex:
+            for o, _b in ex.map(one, ids[:want]):
+                if o:
+                    got.append(o)
+        if stats["fails_in_row"]:
+            log(f"  ! met 요청 실패(누적 {stats['errors']}회, 연속 {stats['fails_in_row']})")
+        return got
 
     def give_up() -> bool:
         return stats["fails_in_row"] >= MAX_CONSECUTIVE_FAILS
 
-    for name, q, cap in PHASES + [("topics", None, 10 ** 6)]:
-        if len(out) >= budget:
-            break
-        if out_of_time():
-            return finish()
-        cur = cursor.setdefault(name, {})
-        if cur.get("done"):
-            continue
-        got = int(cur.get("got", 0))
-        if name == "topics":
-            words = vocab_words()
-            wi = int(cur.get("word", 0))
-            while wi < len(words) and len(out) < budget and not out_of_time():
-                d = fetch(SEARCH + urllib.parse.urlencode({"q": words[wi], "tags": "true", "hasImages": "true",
-                                                           "isPublicDomain": "true", "limit": TOPIC_PER_WORD}))
-                if d is None:
-                    wi += 1  # 이 단어는 건너뛰고 다음 단어로 (커서는 아래에서 저장)
-                    cur["word"] = wi
-                    if give_up():
-                        return finish()
-                    continue
-                ids = [i for i in (d.get("objectIDs") or []) if f"met_{i}" not in known]
-                for o in fetch_objects(ids[: budget - len(out)], workers):
-                    r = record(o)
-                    if r:
-                        out.append(r)
-                        known.add(r["id"])
-                wi += 1
-                cur["word"] = wi  # 단어마다 커서 저장 → 중간에 멈춰도 다음 회차가 이어감
-            cur["word"] = 0 if wi >= len(words) else wi  # 한 바퀴 돌면 처음부터 (새로 공개된 작품 확인)
-            continue
-        offset = int(cur.get("offset", 0))
-        while len(out) < budget and got < cap and not out_of_time():
-            d = fetch(SEARCH + urllib.parse.urlencode({**q, "offset": offset, "limit": 100}))
+    def save() -> None:
+        streams = cursor.setdefault("streams", {})
+        cursor["works"] = sum(int(s.get("got") or 0) for s in streams.values() if isinstance(s, dict))
+        cursor["done_streams"] = sum(1 for s in streams.values() if isinstance(s, dict) and s.get("done"))
+        cursor["errors"] = stats["errors"]
+        cursor["attempts"] = stats["attempts"]
+        cursor["blocked"] = stats["blocked"]
+
+    def pull(name: str, q: dict, quota: int) -> int:
+        """검색 페이지 몇 장 → 새 작품 최대 quota 점. (이미 아는 작품뿐인 페이지는 건너뛰며 전진)"""
+        st = cursor.setdefault("streams", {}).setdefault(name, {})
+        got = 0
+        for _ in range(6):                      # 한 묶음이 이번 실행에 볼 페이지 수 (이미 아는 작품이 많아도 전진한다)
+            if got >= quota or out_of_time() or give_up():
+                break
+            offset = int(st.get("offset", 0))
+            if offset + PAGE > MAX_OFFSET:      # Met 상한 — 이 묶음은 여기서 끝 (부서로 나눠 상한을 피한다)
+                st["done"] = True
+                break
+            d = fetch(SEARCH + urllib.parse.urlencode({**q, "offset": offset, "limit": PAGE}), search=True)
             if d is None:
-                # 이 단계는 다음 실행이 같은 offset 에서 이어간다 (0건이어도 다른 단계는 계속)
-                cur.update({"offset": offset, "got": got})
-                if give_up():
-                    return finish()
+                st["offset"] = offset          # 다음 실행이 같은 자리에서 이어간다
                 break
             ids = d.get("objectIDs") or []
             if not ids:
-                cur["done"] = True
+                st["done"] = True
                 break
-            offset += len(ids)
-            ids = [i for i in ids if f"met_{i}" not in known]
-            for o in fetch_objects(ids, workers):
-                if name == "paintings" and "Painting" not in (o.get("classification") or "") and "Painting" not in (o.get("objectName") or ""):
+            st["offset"] = offset + len(ids)
+            st["total"] = d.get("total")
+            fresh = [i for i in ids if f"met_{i}" not in known]
+            if not fresh:
+                continue
+            for o in objects(fresh, max(1, quota - got)):
+                if name.startswith("paintings") and "Painting" not in (o.get("classification") or "") and "Painting" not in (o.get("objectName") or ""):
                     continue
                 r = record(o)
                 if r:
                     out.append(r)
                     known.add(r["id"])
                     got += 1
-            cur.update({"offset": offset, "got": got})
-        if got >= cap:
-            cur["done"] = True
-        log(f"  [met/{name}] 누적 {got} (offset {offset})")
-    return finish()
+                if got >= quota:
+                    break
+        st["got"] = int(st.get("got") or 0) + got
+        return got
+
+    def pull_topics(quota: int) -> int:
+        words = vocab_words()
+        if not words:
+            return 0
+        st = cursor.setdefault("streams", {}).setdefault("topics", {})
+        wi = int(st.get("word", 0)) % len(words)
+        got = 0
+        tries = 0
+        while got < quota and tries < len(words) and not out_of_time():
+            tries += 1
+            d = fetch(SEARCH + urllib.parse.urlencode({"q": words[wi], "hasImages": "true",
+                                                       "isPublicDomain": "true", "limit": TOPIC_PER_WORD}), search=True)
+            if d is None:
+                if give_up():
+                    break
+                wi = (wi + 1) % len(words)
+                continue
+            ids = [i for i in (d.get("objectIDs") or []) if f"met_{i}" not in known]
+            for o in objects(ids, quota - got):
+                r = record(o)
+                if r:
+                    out.append(r)
+                    known.add(r["id"])
+                    got += 1
+            wi = (wi + 1) % len(words)
+        st["word"] = wi
+        st["got"] = int(st.get("got") or 0) + got
+        return got
+
+    streams = _streams()
+    catalog = [s for s in streams if s[0] != "topics"]
+    n = len(catalog)
+    # 실행마다 시작 묶음을 한 칸 돌린다 (뒤쪽 부서도 며칠 안에 차례로 받는다)
+    start = int(cursor.get("next", 0)) % n if n else 0
+    cursor["next"] = (start + 1) % n
+
+    # 이번 실행 배분: 주제어 절반, 회화·대표·사진 묶음이 나머지 절반 (두 묶음씩 돌아가며)
+    topic_quota = max(20, budget // 2)
+    catalog_quota = max(10, (budget - topic_quota) // 2) if n else 0
+
+    def run_plan(plan, start_at: int) -> None:
+        for name, q in plan:
+            if len(out) >= budget or out_of_time() or give_up():
+                return
+            quota = min(topic_quota if name == "topics" else catalog_quota, budget - len(out))
+            got = pull_topics(quota) if name == "topics" else pull(name, q or {}, quota)
+            log(f"  [met/{name}] 이번 실행 +{got} (묶음 누적 {int((cursor.get('streams', {}).get(name) or {}).get('got') or 0)})")
+            if give_up():
+                log("  ! 연속 실패가 커서 이번 시도는 여기서 접습니다 (커서는 저장)")
+                return
+
+    run_plan([("topics", None)] + [catalog[(start + k) % n] for k in range(min(2, n))], start)
+    cursor["next"] = (start + 2) % n if n else 0
+
+    # 403 으로 일찍 접었어도 시간이 남아 있으면 쉬었다가 한 번 더 (워크플로를 고치지 않아도 되는 자동 재시도)
+    if give_up() and not out_of_time():
+        left = (deadline - time.time()) if deadline else 0
+        if left > 120 and len(out) < budget:
+            pause = int(min(150, max(60, left * 0.4)))
+            log(f"  … 403 차단으로 일찍 끝났습니다. {pause}초 쉬고 한 번 더 시도합니다 (남은 시간 {int(left)}초)")
+            time.sleep(pause)
+            stats["fails_in_row"] = 0
+            stats["paused"] = False
+            start2 = (start + 2) % n if n else 0
+            run_plan([("topics", None)] + [catalog[(start2 + k) % n] for k in range(min(2, n))], start2)
+            cursor["next"] = (start2 + 2) % n if n else 0
+
+    save()
+    return out, cursor

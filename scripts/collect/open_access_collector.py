@@ -313,7 +313,7 @@ def redact(msg: str) -> str:
     return re.sub(r"(api_key|wskey|serviceKey)=[^&\s]+", r"\1=***", msg)
 
 
-WORKERS = 4
+WORKERS = 2
 RUN_DEADLINE = float("inf")   # --max-seconds 로 정한 이번 실행 전체 시간 상한 (main 에서 설정)
 COLLECTORS = {"aic": collect_aic, "cma": collect_cma, "met": collect_met_v2, "nga": collect_nga, "wd": collect_wd,
               "si": collect_si, "eu": collect_eu}
@@ -332,10 +332,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-source", type=int, default=150, help="소스별 이번 실행 신규 수집 상한")
     ap.add_argument("--sources", default=None, help="기본: ci 는 aic,cma,met,nga,wd · 맥 노드는 aic,cma,met (큰 CSV·위키데이터는 CI 가 맡는다)")
-    ap.add_argument("--workers", type=int, default=4, help="메트 작품 정보 동시 요청 수")
+    ap.add_argument("--workers", type=int, default=2, help="메트 작품 정보 동시 요청 수 (Met 은 동시 요청이 많으면 403 으로 막는다)")
     ap.add_argument("--max-seconds", type=int, default=660,
                     help="이번 실행 전체 시간 상한(초). 넘기면 다음 소스로 넘어가지 않고 커서를 저장하고 끝낸다")
     ap.add_argument("--node", default=None, help="노드 이름 (기본: LETSART_NODE / ~/.letsart_node / ci)")
+    ap.add_argument("--merge-run", action="store_true",
+                    help="최근 실행 기록(data/state/<노드>/last_collect_run.json)에 합쳐 쓴다 — 403 재시도처럼 같은 날 한 소스만 다시 돌 때")
     args = ap.parse_args()
 
     global WORKERS, RUN_DEADLINE
@@ -389,6 +391,19 @@ def main() -> int:
     report["finished_at"] = now_iso()
     report["total_new"] = sum(s["new"] for s in report["sources"].values())
     report["catalog_total"] = len(known)
+    if args.merge_run:
+        # 같은 날 한 소스만 다시 돌린 경우: 그날 전체 실행 기록을 통째로 덮어쓰지 않고 합친다
+        prev = load(run_path, {}) or {}
+        if prev and (prev.get("finished_at") or "")[:10] == report["started_at"][:10]:
+            merged = dict(prev.get("sources") or {})
+            for k, v in report["sources"].items():
+                merged[k] = {**merged.get(k, {}), **v}
+                if "new" in v and "new" in merged.get(k, {}):
+                    merged[k]["new"] = int(v.get("new") or 0)  # 재시도 결과가 최종값
+            merged["met_retry"] = True if "met" in report["sources"] else prev.get("met_retry")
+            report["sources"] = {k: v for k, v in merged.items() if k != "met_retry"}
+            report["total_new"] = sum(int(s.get("new") or 0) for s in report["sources"].values())
+            report["started_at"] = prev.get("started_at") or report["started_at"]
     save(run_path, report, indent=2)
     print(f"총 신규 {report['total_new']}건, 카탈로그 {len(known)}건")
     # 부분 성공·차단도 진척이 있으므로 단계 자체는 실패시키지 않는다 (하드 실패만 exit 1 → 보고는 report_health 가 맡는다)

@@ -2,16 +2,16 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-10T00:49:55+00:00",
+ "generated_at": "2026-12-10T01:33:40+00:00",
  "build": {
   "id": "6fcfa1066155",
   "built_at": "2026-12-10T00:48:33+00:00",
-  "age_hours": 0.0,
+  "age_hours": 0.8,
   "shards": 128
  },
  "overall": {
   "level": "attention",
-  "high": 2,
+  "high": 1,
   "medium": 5,
   "low": 2
  },
@@ -112,7 +112,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-09T23:22:46+00:00",
-    "cursor_age_hours": 1.5,
+    "cursor_age_hours": 2.2,
     "auto": true
    },
    {
@@ -127,7 +127,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-09T23:25:09+00:00",
-    "cursor_age_hours": 1.4,
+    "cursor_age_hours": 2.1,
     "auto": true
    },
    {
@@ -169,81 +169,10 @@
      "what:photograph": "cursor:AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfMTAyMjM= done:False",
      "what:drawing": "cursor:AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfNDgwMTI= done:False",
      "topic:umbrella": "cursor:AoREQn/C96iWogM4LzE2NTIvQk9UQU5ZWFdBR1gxMDk3NjYy done:False",
-     "topic:rain": "cursor:AoREQnuygL/GoQM2LzE2MjQvQk9UQU5ZWExYMjY4MDM3MQ== done:False",
-     "topic:snow": "cursor:AoREQ3nJq7+jkQM4LzExOTAvSU5QX3Bvc3RjYXJkc18zNjI5 done:False",
-     "topic:fog": "cursor:AoREQnuygL/GoQM2LzE2MjQvQk9UQU5ZWExYMzkzMDMxNA== done:False",
-     "topic:sunny": "cursor:AoREQXiOzt3+mgM/Cy8yMDU5MjA5LzI4NjNfMTExMjgzOTYzODRfMWJmZjFlZGIyYl9vX2pwZw== done:False",
-     "topic:storm": "cursor:AoREQn/6xtWNngM2LzEzOTAvQk9UQU5ZWFVYMTc3MzQyMg== done:False",
-     "topic:wind": "cursor:AoREQn/C96iWogM2LzE2NTIvQk9UQU5ZWExYMjcyMzk0MA== done:False",
-     "topic:cloud": "cursor:AoREQnHW17nQlwM2LzEzNjEvQk9UQU5ZWFVYMTQxMTU1OA== done:False",
-     "topic:rainbow": "cursor:AoREQnLMn7nQlwM2LzEzNTcvQk9UQU5ZWExYMTcwNjc3Mg== done:False",
-     "topic:moon": "cursor:AoREQn/C96iWogM2LzE2NTIvQk9UQU5ZWExYMTA2MzUzMA== done:False",
-     "topic:star": "cursor:AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfNTQ3OTJmOWIxMjk2NGVlNjhlNjE4NzBkYzU4MGI5OGQ= done:False",
-     "topic:sun": "cursor:AoREQ3OG0pK2lgM/Bi8yMDQ4MjMwL2V1cm9wZWFuYV9mYXNoaW9uXzExOTAwNDM5NzM= done:False",
-     "topic:night": "cursor:AoREQ3aHk+a0igM0LzIwNjM2MDQvREVOXzI4MF8wMDU= done:False",
-     "topic:christmas": "cursor:AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV84YzA3NWFkYl85Zjk1XzRiYjJfYjU2Yl84ZmJlMjAyMmIyMTg= done:False",
-     "topic:newyear": "cursor:AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg== done:False",
-     "rr": 75,
-     "topic:seollal": "cursor:* done:True",
-     "topic:chuseok": "cursor:* done:True",
-     "topic:buddha": "cursor:AoREQnuygL/GoQM2LzE2MjQvQk9UQU5ZWExYMjkzMjUxOQ== done:False",
-     "topic:halloween": "cursor:AoREQn6f5faRkgM/DC8xMjM2L2l0ZW1fVzZGR0tGVDJGUkpQVlVLRllBQTJKUUcySEpSSkJIU1U= done:False",
-     "topic:easter": "cursor:AoREQ3Cmy46MigMtLzYyOC9QYl83MTc3MQ== done:False",
-     "topic:valentine": "cursor:AoREQXH3lJDulQM2LzEyOTIvQk9UQU5ZWFVYMTc2NzczMg== done:False",
-     "topic:wedding": "cursor:AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfZTgxMDMzMzJkN2I1NDBiY2E1MWIyNjA5MjhkZTA3M2Y= done:False",
-     "topic:festival": "cursor:AoREQ32tzPnpnQM/Mi8xMzIyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnQXRoZW5zRmVzdGl2YWxfMDAwM",
-     "topic:lantern": "cursor:AoREQniz1rOSoAM2LzE1OTMvQk9UQU5ZWExYMjg3NzM5OQ== done:False",
-     "topic:candle": "cursor:AoREQ3Pekv69iAM/FS85NTEvQ3VsdHVyYWxpYV84NWI0Y2VkY18yNTBlXzQ4MDZfYjJkMF8wYjRjMTk2MjA2MWQ= done:False",
-     "topic:coffee": "cursor:AoREQ3Pxwd34+gI/Vy8zNzYvcGhvdG9ncmFwaHlfUHJvdmlkZWRDSE9fUm95YWxfSW5zdGl0dXRlX2Zvcl9DdWx0dXJhbF9IZXJpdGFnZV9fS0lLX",
-     "topic:tea": "cursor:AoREQ3Pxwd34+gI/Vy8zNzYvcGhvdG9ncmFwaHlfUHJvdmlkZWRDSE9fUm95YWxfSW5zdGl0dXRlX2Zvcl9DdWx0dXJhbF9IZXJpdGFnZV9fS0lLX",
-     "topic:book": "cursor:AoREQ3mrx8zdnQM/Ay8yMDQ4MjA4L2V1cm9wZWFuYV9mYXNoaW9uXzE0OTAwMDc= done:False",
-     "topic:letter": "cursor:AoREQ3/D2cf2lgM/Cy85OTIvaXRlbV9LSVlZU05GWDRIRFlFNFBDRlRWUUc3UUU2TzJDTk5CNg== done:False",
-     "topic:vase": "cursor:AoREQ3P90/HfnQM/Cy8xNDkyL01tYl9BOTYyNTM0N0RCRTU0ODg4ODQzQkMyMDg5QUVGRUIxNg== done:False",
-     "topic:flower": "cursor:AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMDczYWVmOGRkMjA4NGZhNTk0YWU5ODM0MDFiMzdiMWU= done:False",
-     "topic:rose": "cursor:AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfNWYxNWJlNGMxYzNjNDUyYzkwMWYyZjY3ZjkyY2MyOGI= done:False",
-     "topic:tulip": "cursor:AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMzBlNWEyN2NlMzRkNGU4NTk4MDBmNzU2NjhiMjVlYjA= done:False",
-     "topic:sunflower": "cursor:AoREQn+Cw5DulQM2LzEzMTAvQk9UQU5ZWExYMjMxNzIzMw== done:False",
-     "topic:lotus": "cursor:AoREQn/C96iWogM2LzE2NTIvQk9UQU5ZWExYMTkzOTI2NQ== done:False",
-     "topic:cherry": "cursor:AoREBgAAAAB77dKfx9cCPw8vMjA0ODQyOS9pdGVtX09CRUtOVDdISVhTN0lDSU8zUFhLUldLU1hGM0RLN1pV done:False",
-     "topic:fruit": "cursor:AoREQ3C6j7ylkAMxLzIwMjA5MDMvS01Tc3AyOTg= done:False",
-     "topic:bread": "cursor:AoREQ3iPtJLJiQM/AS85NjYvZXVyb3BlYW5hX2Zhc2hpb25fNTAwMDYyMzM2 done:False",
-     "topic:wine": "cursor:AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV80ZWQ2NmM2Nl8zODI4XzQ2ZDZfOTdmYV8xMjljMjI5MGJkNjM= done:False",
-     "topic:table": "cursor:AoREQ3jr6LKHmQM/IC8xNDA2L011c2V1X1Byb3ZpZGVkQ0hPX211c2V1bV9kaWdpdGFsXzU3MTYzX190ZWNobmljYWxfbnVtYmVyXw== done:Fal",
-     "topic:window": "cursor:AoREQ3uBn5fioAM/LS8xMTAxL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fdGhlb2NoYXJha2lzXzAwMDE2M18xM",
-     "topic:mirror": "cursor:AoREQ3bq7du/lQMsLzIwMjQ5MTkvYzEw done:False",
-     "topic:chair": "cursor:AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfNDIxZGRlNTY1ZGUwNDU3MTliYWI2MmE1YTY5ZWFkYmI= done:False",
-     "topic:clock": "cursor:AoREQ3jr6LKHmQM/IC8xNDA2L011c2V1X1Byb3ZpZGVkQ0hPX211c2V1bV9kaWdpdGFsXzI5ODY3X190ZWNobmljYWxfbnVtYmVyXw== done:Fal",
-     "topic:music": "cursor:AoREQ3uBn5fioAM/LS8xMTAxL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fdGhlb2NoYXJha2lzXzAwMDE2M18xM",
-     "topic:dance": "cursor:AoREQ32tzPnpnQM/Mi8xMzIyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnQXRoZW5zRmVzdGl2YWxfMDAwM",
-     "topic:cat": "cursor:AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMTNhNzU0ZGM3YzQyNGI5ODlhMTI4YmMzOGEwYjEwODk= done:False",
-     "topic:dog": "cursor:AoREQ3Pekv69iAM/FS85NTEvQ3VsdHVyYWxpYV82YWJiNzRhZV9hYjlmXzQ0MTZfOTkzM185MzYwOWRjOGUzYmY= done:False",
-     "topic:horse": "cursor:AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMWQwMTA4YjRlZjVmNGExMzhkNWM5ZjAxZWU4OTMzNzY= done:False",
-     "topic:bird": "cursor:AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMmQyYmFjMmQ2NjNiNDYzMjhhMmI4ZDgxNjVkYjNkN2E= done:False",
-     "topic:owl": "cursor:AoREQnzfnsy3hQM6Lzg3Mi9OSE1VS1haT09YMTk2NFg2MFgxNDQ= done:False",
-     "topic:fish": "cursor:AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV8xZjNmZTdlNV9hMTVkXzRiMDFfOWQyNl84OTdmYzhiY2I1NGU= done:False",
-     "topic:butterfly": "cursor:AoREQ3Pxwd34+gI/Vy8zNzYvcGhvdG9ncmFwaHlfUHJvdmlkZWRDSE9fUm95YWxfSW5zdGl0dXRlX2Zvcl9DdWx0dXJhbF9IZXJpdGFnZV9fS0lLX",
-     "topic:tiger": "cursor:AoREQn3Dn5bxnQM3LzEzODkvQk9UQU5ZWExYWDAxMDI3MjE= done:False",
-     "topic:crane": "cursor:AoREQn/C96iWogM2LzE2NTIvQk9UQU5ZWFVYMTMzNjk1Mw== done:False",
-     "topic:deer": "cursor:AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV8zMmRjYjFlZl8wZDEwXzQ4YTlfYTQ5MV85ZTBmYTM1ZDA5YjE= done:False",
-     "topic:child": "cursor:AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMzA0ZTk2ODA0ZjcxNDNkNWE4MDc0NTcyMzlkNzg5NDU= done:False",
-     "topic:mother": "cursor:AoREQ3C6j7ylkAMwLzIwMjA5MDMvS01TNDU1Mg== done:False",
-     "topic:woman": "cursor:AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMTNhNzU0ZGM3YzQyNGI5ODlhMTI4YmMzOGEwYjEwODk= done:False",
-     "topic:selfportrait": "cursor:AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfNjdlNzMzYzViYjQxNDg2MWE2NjM5YmI0OGQ0ZDk4NTg= done:False",
-     "topic:sea": "cursor:AoREQ3+F+b/6nwM/KS8xNTkyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnUG9zdGFsXzAwMDIwNF83NDAwN",
-     "topic:river": "cursor:AoREQ3nJq7+jkQM5LzExOTAvSU5QX3Bvc3RjYXJkc18xMTkwNg== done:False",
-     "topic:lake": "cursor:AoREQ3eqm+zgjQM/Li8xMjMvaHR0cHNfX193d3dfc2VhcmNoY3VsdHVyZV9ncl9hZ2dyZWdhdG9yX2VkbV9tZWR1c2FfMDAwMTE0XzNfNDE4Mm1hb",
-     "topic:mountain": "cursor:AoREQ3nJq7+jkQM5LzExOTAvSU5QX3Bvc3RjYXJkc18xMDQzMQ== done:False",
-     "topic:forest": "cursor:AoREQ3jr6LKHmQM/IC8xNDA2L011c2V1X1Byb3ZpZGVkQ0hPX211c2V1bV9kaWdpdGFsXzU2MDYyX190ZWNobmljYWxfbnVtYmVyXw== done:Fal",
-     "topic:garden": "cursor:AoREQ3PA8riYmwM/DC8xNDQzL2l0ZW1fQTJITzRRTTdZNU1SVU43NklLVTU3UEZRWU1UUklRQ0s= done:False",
-     "topic:field": "cursor:AoREQ3eqm+zgjQM/Li8xMjMvaHR0cHNfX193d3dfc2VhcmNoY3VsdHVyZV9ncl9hZ2dyZWdhdG9yX2VkbV9tZWR1c2FfMDAwMTE0XzNfMjg3NG1hb",
-     "topic:waterfall": "cursor:AoREQn/6xtWNngM4LzEzOTAvQk9UQU5ZWFdBR1gxOTM1MDM5 done:False",
-     "topic:boat": "cursor:AoREQ3nJq7+jkQM4LzExOTAvSU5QX3Bvc3RjYXJkc18yMzc0 done:False",
-     "topic:bridge": "cursor:AoREQ3ypraj1nwM/Di8wOTQwMy9odHRwc19fX2dhbXNfdW5pX2dyYXpfYXRfb19nbV8yOTUzX0NITw== done:False",
-     "topic:train": "cursor:AoREQ3Cmy46MigMuLzYyOC9QYl8xMDIyNTM= done:False",
-     "topic:car": "cursor:AoREQ3b74PflmAM/DC8xNDIwL2l0ZW1fQVNLR0RKSllLV1A3M0VNN1ZOVEFBVEFXMktNV0VFWDY= done:False"
+     "…": "+72"
     },
     "cursor_updated_at": "2026-12-09T05:26:02+00:00",
-    "cursor_age_hours": 19.4,
+    "cursor_age_hours": 20.1,
     "auto": false
    },
    {
@@ -255,13 +184,13 @@
     "error": "요청 실패 1회 (403 차단 1회)",
     "label": "메트로폴리탄 (회화·대표 소장품·사진·주제어)",
     "cursor": {
-     "paintings": "3곳 · 합계 10,001",
-     "highlights": "3곳 · 합계 2,080",
-     "photos": "3곳 · 합계 10,561",
+     "paintings": "offset 10,000 · got 0 · 완료",
+     "highlights": "offset 2,079 · got 0 · 완료",
+     "photos": "offset 10,000 · got 560 · 완료",
      "topics": "1곳 · 합계 143"
     },
     "cursor_updated_at": "2026-12-09T23:30:15+00:00",
-    "cursor_age_hours": 1.3,
+    "cursor_age_hours": 2.1,
     "auto": true
    },
    {
@@ -277,7 +206,7 @@
      "next_check": "2026-12-09T06:04:45.504254+00:00"
     },
     "cursor_updated_at": "2026-12-09T05:25:55+00:00",
-    "cursor_age_hours": 19.4,
+    "cursor_age_hours": 20.1,
     "auto": false
    },
    {
@@ -293,18 +222,10 @@
      "unit:NPG": "1곳 · 합계 1,900",
      "unit:FSG": "2곳 · 합계 101",
      "unit:CHNDM": "1곳 · 합계 400",
-     "unit:HMSG": "1곳 · 합계 400",
-     "unit:NMAfA": "2곳 · 합계 201",
-     "unit:NMAAHC": "1곳 · 합계 400",
-     "unit:NMAH": "1곳 · 합계 400",
-     "topic:umbrella": "1곳 · 합계 100",
-     "topic:rain": "1곳 · 합계 100",
-     "calls_last": 2,
-     "unit:NMAA": "1곳 · 합계 200",
-     "topicu:umbrella": "1곳 · 합계 200"
+     "…": "+9"
     },
     "cursor_updated_at": "2026-12-09T05:25:59+00:00",
-    "cursor_age_hours": 19.4,
+    "cursor_age_hours": 20.1,
     "auto": false
    },
    {
@@ -320,7 +241,7 @@
      "idx": 72
     },
     "cursor_updated_at": "2026-12-07T02:25:28+00:00",
-    "cursor_age_hours": 70.4,
+    "cursor_age_hours": 71.1,
     "auto": false
    }
   ],
@@ -359,7 +280,7 @@
      "standardize"
     ],
     "finished_at": "2026-12-09T23:44:46+00:00",
-    "age_hours": 1.1,
+    "age_hours": 1.8,
     "vault_free_gb": 354.4,
     "vault_total_gb": 536.7,
     "materialize": {
@@ -382,7 +303,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-10T00:47:02+00:00",
-    "age_hours": 0.0,
+    "age_hours": 0.8,
     "vault_free_gb": 3980.9,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -393,7 +314,14 @@
     },
     "voice_engine": null
    }
-  ]
+  ],
+  "collected_today": {
+   "total": 0,
+   "by_node": {
+    "home-imac": 0
+   }
+  },
+  "today_kst": "2026-12-10"
  },
  "museums": [
   {
@@ -2032,22 +1960,22 @@
  "issues": [
   {
    "severity": "high",
-   "key": "source-met",
-   "title": "MET 수집 실패",
-   "detail": "요청 실패 1회 (403 차단 1회)",
-   "count": null,
-   "action": {
-    "label": "수집 워크플로 보기",
-    "url": "https://github.com/pyw31337/art/actions/workflows/daily_ingest.yml"
-   }
-  },
-  {
-   "severity": "high",
    "key": "r2-full",
    "title": "R2 저장 한도 80% 초과",
    "detail": "87.1% 사용",
    "count": null,
    "action": null
+  },
+  {
+   "severity": "medium",
+   "key": "source-met",
+   "title": "MET 수집 차단(403) — 자동 재시도 대기",
+   "detail": "메트로폴리탄 API 가 요청을 잠시 막았습니다(403). 수집기는 간격을 늘려 다시 시도하고, 같은 날 저녁 자동 재수집이 한 번 더 돌아갑니다. 묶음별 커서는 그대로 남아 있어 이어집니다.",
+   "count": null,
+   "action": {
+    "label": "수집 실행 내역",
+    "url": "https://github.com/pyw31337/art/actions/workflows/daily_ingest.yml"
+   }
   },
   {
    "severity": "medium",
@@ -2085,14 +2013,6 @@
    }
   },
   {
-   "severity": "medium",
-   "key": "pages-size",
-   "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1341MB",
-   "count": null,
-   "action": null
-  },
-  {
    "severity": "low",
    "key": "voice-gap",
    "title": "녹음된 음성 도슨트가 적음",
@@ -2110,17 +2030,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1341461511,
+  "site_bytes": 75089400,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 678853695,
-   "w": 533377789,
-   "assets": 117843097,
-   "app": 11386930
+   "data": 71815591,
+   "w": 0,
+   "assets": 462173,
+   "app": 2811636
   },
   "r2": {
    "measured_at": "2026-12-09T07:16:34+00:00",
-   "age_hours": 17.6,
+   "age_hours": 18.3,
    "bucket": "letsart-masterpieces",
    "objects": 114384,
    "bytes": 17411919023,

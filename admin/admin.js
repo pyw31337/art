@@ -49,29 +49,92 @@
   var dot = function (cls) { return '<span class="dot ' + cls + '"></span>'; };
   var stCls = function (s) { return s === "success" ? "ok" : (s === "partial" || s === "degraded" ? "warn" : (s === "not_started" || s === "manual" || s === "unknown" ? "" : "bad")); };
   var stWord = { success: "정상", partial: "일부 실패", failed: "실패", failure: "실패", not_started: "시작 전", manual: "수동 입력", unknown: "미확인", degraded: "주의" };
+  /* ---------------- 추이 (한국 날짜 하루 1점) */
+  function hSeries(key) {
+    return H.filter(function (p) { return p[key] != null; })
+      .map(function (p) { return { date: p.date, v: Number(p[key]) }; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  }
+  function dayMs(d) { return Date.parse(d + "T00:00:00+09:00"); }
+  function md(d) { return String(d || "").slice(5).replace("-", "/"); }
+  function shortNum(v) {
+    if (v == null) return "—"; var a = Math.abs(v);
+    if (a >= 100000000) return (v / 100000000).toFixed(1) + "억";
+    if (a >= 10000) return (v / 10000).toFixed(a >= 100000 ? 0 : 1) + "만";
+    if (a >= 1000) return (v / 1000).toFixed(1) + "천";
+    return String(v);
+  }
+  /* 전일(한국 날짜) 포인트 — 같은 날 재빌드는 한 점으로 합쳐졌으므로 '하루 전'이 진짜 비교 대상 */
+  function prevPoint(key) {
+    var s = hSeries(key); if (s.length < 2) return null;
+    var last = s[s.length - 1].date;
+    for (var i = s.length - 2; i >= 0; i--) { if (s[i].date !== last) return s[i]; }
+    return null;
+  }
   function delta(cur, key) {
-    var pts = H.filter(function (p) { return p[key] != null; });
-    if (pts.length < 2) return '<span class="flat">추이 쌓는 중</span>';
-    var d = cur - pts[pts.length - 2][key];
-    if (!d) return '<span class="flat">지난 빌드와 같음</span>';
-    return '<b class="' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "+" : "") + num(d) + '</b> 지난 빌드 대비';
+    var p = prevPoint(key);
+    if (!p) return '<span class="flat">첫 기록 — 내일부터 전일 대비가 나와요</span>';
+    var d = (cur == null ? 0 : Number(cur)) - p.v;
+    if (!d) return '<span class="flat">전일(' + md(p.date) + ')과 같음 · 늘지 않음</span>';
+    return '<b class="' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "+" : "−") + num(Math.abs(d)) + '</b> 전일(' + md(p.date) + ') 대비';
+  }
+  /* 막대 = 그날 증가분(오른쪽 축 없이 높이만), 선 = 누적 */
+  function trend(key, color, opt) {
+    opt = opt || {};
+    var s = hSeries(key);
+    if (s.length < 2) return '<p class="empty">하루 한 점씩 쌓여요. 지금 ' + s.length + '일치' + (s.length === 1 ? " — 내일부터 선이 그립니다." : ".") + '</p>';
+    var mob = window.innerWidth <= 900;
+    var W = opt.w || (mob ? 340 : 520), Hh = opt.h || (mob ? 178 : 198);
+    var pl = mob ? 38 : 46, pr = 10, pt = 16, pb = 26;
+    var pw = W - pl - pr, ph = Hh - pt - pb;
+    var t0 = dayMs(s[0].date), t1 = dayMs(s[s.length - 1].date), span = Math.max(1, t1 - t0);
+    var X = function (p) { return pl + pw * (dayMs(p.date) - t0) / span; };
+    var vs = s.map(function (p) { return p.v; });
+    var mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs);
+    var pad = (mx - mn) || Math.max(1, Math.abs(mx) * 0.04);
+    var lo = Math.max(0, mn - pad * 0.35), hi = mx + pad * 0.2;
+    var Y = function (v) { return pt + ph * (1 - (v - lo) / (hi - lo)); };
+    var diffs = s.map(function (p, i) { return i ? p.v - s[i - 1].v : 0; });
+    var dMax = Math.max.apply(null, diffs.map(function (v) { return Math.abs(v); }).concat([1]));
+    var bw = Math.max(3, Math.min(24, pw / Math.max(1, s.length) * 0.5));
+    var unit = opt.unit || "";
+    var bars = s.map(function (p, i) {
+      if (!i || !diffs[i]) return "";
+      var h = Math.max(1.2, Math.abs(diffs[i]) / dMax * ph * 0.4);
+      var col = diffs[i] < 0 ? "#C8503F" : color;
+      return '<rect x="' + (X(p) - bw / 2).toFixed(1) + '" y="' + (pt + ph - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + Math.min(3, bw / 2) + '" fill="' + col + '" opacity=".2"><title>' + esc(p.date + " " + (diffs[i] > 0 ? "+" : "−") + num(Math.abs(diffs[i])) + unit) + '</title></rect>';
+    }).join("");
+    var line = s.map(function (p, i) { return (i ? "L" : "M") + X(p).toFixed(1) + " " + Y(p.v).toFixed(1); }).join(" ");
+    var areaD = line + " L" + X(s[s.length - 1]).toFixed(1) + " " + (pt + ph) + " L" + X(s[0]).toFixed(1) + " " + (pt + ph) + " Z";
+    var ticks = [mx, (mx + mn) / 2, mn].filter(function (v, i, a) { return a.indexOf(v) === i; });
+    var grid = ticks.map(function (v) { return '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#E2DED6" stroke-dasharray="2 4"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 3.5).toFixed(1) + '" text-anchor="end">' + esc(shortNum(Math.round(v))) + '</text>'; }).join("");
+    var every = Math.max(1, Math.ceil(s.length / (mob ? 4 : 6)));
+    var xl = s.map(function (p, i) {
+      if (!(i === 0 || i === s.length - 1 || i % every === 0)) return "";
+      return '<text x="' + X(p).toFixed(1) + '" y="' + (Hh - 6) + '" text-anchor="' + (i === 0 ? "start" : (i === s.length - 1 ? "end" : "middle")) + '">' + esc(md(p.date)) + '</text>';
+    }).join("");
+    var dots = s.map(function (p, i) {
+      var last = i === s.length - 1;
+      return '<circle cx="' + X(p).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="' + (last ? 4 : 2.6) + '" fill="' + (last ? color : "#fff") + '" stroke="' + color + '" stroke-width="' + (last ? 1 : 1.8) + '"><title>' + esc(p.date + " · " + num(p.v) + unit) + '</title></circle>';
+    }).join("");
+    return '<svg class="chart" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="' + esc(opt.label || key) + ' 일별 추이">' + grid + bars +
+      '<path d="' + areaD + '" fill="' + color + '" opacity=".07"/><path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' + dots + xl + '</svg>';
+  }
+  function trendCard(title, key, color, unit, note) {
+    var s = hSeries(key), last = s.length ? s[s.length - 1].v : null, pv = prevPoint(key);
+    var d = pv ? last - pv.v : null;
+    var win = s.slice(-8), sum = 0, n = 0;
+    for (var i = 1; i < win.length; i++) { sum += win[i].v - win[i - 1].v; n++; }
+    var avg = n ? Math.round(sum / n) : null;
+    var dTxt = d == null ? '<span class="flat">첫 기록</span>' : (d ? '<b class="' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "+" : "−") + num(Math.abs(d)) + '</b><span class="tc-sub">전일 대비</span>' : '<span class="flat">전일과 같음</span>');
+    return '<div class="card tc"><div class="tc-head"><div><div class="tc-l">' + esc(title) + '</div><div class="tc-v">' + (last == null ? "—" : num(last)) + '</div></div><div class="tc-d">' + dTxt + '</div></div>' +
+      trend(key, color, { unit: unit, label: title }) +
+      '<p class="tc-note">' + (avg == null ? esc(note || "") : "최근 " + n + "일 하루 평균 " + (avg >= 0 ? "+" : "−") + num(Math.abs(avg)) + esc(unit) + (note ? " · " + esc(note) : "")) + '</p></div>';
   }
   function cov(label, c, note, tone) {
     var p = c.pct == null ? 0 : c.pct;
     return '<div class="cov-row"><div class="h"><b>' + esc(label) + '</b><span>' + num(c.n) + ' / ' + num(c.of) + (note ? " · " + esc(note) : "") + '</span><em>' + pctTxt(c.pct) + '</em></div>' +
       '<div class="bar ' + (tone || "") + '"><i class="a" style="width:' + Math.max(0.6, p) + '%"></i></div></div>';
-  }
-  function chart(key, label, color) {
-    var pts = H.filter(function (p) { return p[key] != null; });
-    if (pts.length < 2) return '<p class="empty">추이는 빌드가 쌓일수록 그려져요 (현재 ' + pts.length + '일치).</p>';
-    var W = 560, Hh = 150, pl = 8, pr = 8, pt = 14, pb = 26, mn = Math.min.apply(null, pts.map(function (p) { return p[key]; })), mx = Math.max.apply(null, pts.map(function (p) { return p[key]; }));
-    if (mx === mn) { mx += 1; }
-    var x = function (i) { return pl + (W - pl - pr) * i / (pts.length - 1); }, y = function (v) { return pt + (Hh - pt - pb) * (1 - (v - mn) / (mx - mn)); };
-    var line = pts.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p[key]).toFixed(1); }).join(" ");
-    var area = line + " L" + x(pts.length - 1).toFixed(1) + " " + (Hh - pb) + " L" + x(0).toFixed(1) + " " + (Hh - pb) + " Z";
-    var lbl = pts.map(function (p, i) { return (i === 0 || i === pts.length - 1 || pts.length < 7) ? '<text x="' + x(i).toFixed(1) + '" y="' + (Hh - 6) + '" text-anchor="' + (i === 0 ? "start" : (i === pts.length - 1 ? "end" : "middle")) + '">' + esc(p.date.slice(5).replace("-", "/")) + '</text>' : ""; }).join("");
-    var dots = pts.map(function (p, i) { return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p[key]).toFixed(1) + '" r="3.5" fill="#fff" stroke="' + color + '" stroke-width="2"><title>' + esc(p.date + " · " + num(p[key])) + '</title></circle>'; }).join("");
-    return '<svg class="chart" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="' + esc(label) + ' 추이"><path d="' + area + '" fill="' + color + '" opacity=".1"/><path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>' + dots + lbl + '</svg>';
   }
   function runRow(r) {
     var ok = r.conclusion === "success", run = r.status !== "completed";
@@ -88,31 +151,44 @@
   var V = {};
   V.overview = function () {
     var t = S.totals, o = S.overall, c = S.coverage, r = S.rights;
-    var failed = S.collect.sources.filter(function (s) { return s.auto && s.status !== "success"; });
+    var failed = S.collect.sources.filter(function (s) { return s.auto && s.status !== "success" && s.status !== "skipped"; });
+    var hardFail = failed.filter(function (s) { return s.status !== "blocked" && s.status !== "partial"; });
     var lastRun = GH.runs && GH.runs.filter(function (x) { return x.name === "Daily Open Access Ingest"; })[0];
-    var lead = o.level === "ok" ? "모든 파이프라인이 정상이에요" : (failed.length ? "수집 " + failed.length + "곳이 실패했고, 확인할 항목이 " + (o.high + o.medium + o.low) + "건 있어요" : "확인할 항목이 " + (o.high + o.medium + o.low) + "건 있어요");
+    var nIssue = o.high + o.medium + o.low;
+    var lead = o.level === "ok" ? "모든 파이프라인이 정상이에요"
+      : (hardFail.length ? "수집 " + hardFail.length + "곳이 실패했고, 확인할 항목이 " + nIssue + "건 있어요"
+        : (failed.length ? "수집 " + failed.length + "곳이 잠시 막혔고(자동 재시도), 확인할 항목이 " + nIssue + "건 있어요"
+          : "확인할 항목이 " + nIssue + "건 있어요"));
     var iss = S.issues.slice(0, 4).map(issueRow).join("") || '<p class="empty">지금은 확인할 항목이 없어요.</p>';
     var rt = r.by_rights || {}, wk = t.works || 1;
     var seg = [["cc0", "CC0", "a"], ["pd", "퍼블릭 도메인", "b"], ["curated", "직접 확인", "c"], ["unverified", "확인 중", "d"]];
     var rbar = seg.map(function (s) { return '<i class="' + s[2] + '" style="width:' + (100 * (rt[s[0]] || 0) / wk) + '%" title="' + s[1] + '"></i>'; }).join("");
     var rleg = seg.map(function (s, i) { return '<span style="--c:' + ["#2F5E5F", "#5B9A9B", "#E3A23B", "#C8503F"][i] + '">' + s[1] + ' ' + num(rt[s[0]] || 0) + '</span>'; }).join("");
+    var ct = (S.collect.collected_today || {}).total;
     return head("개요", "렛츠아트 운영 현황", "마지막 빌드 " + esc(kst(S.build.built_at)) + " · " + esc(ago(S.build.built_at))) +
       '<section class="banner ' + (o.level === "ok" ? "" : "attn") + '"><div><div class="k">' + dot(o.level === "ok" ? "ok" : "warn") + (o.level === "ok" ? "정상 운영" : "확인 필요") + '</div><h2>' + esc(lead) + '</h2><p>' +
-      (lastRun ? "마지막 일일 수집 " + esc(ago(lastRun.created_at)) + " · " + esc(lastRun.conclusion === "success" ? "성공" : lastRun.conclusion || "진행 중") : "수집은 매일 06:00(한국 시간)에 돌아요") + '</p></div>' +
+      (lastRun ? "마지막 일일 수집 " + esc(ago(lastRun.created_at)) + " · " + esc(lastRun.conclusion === "success" ? "성공" : lastRun.conclusion || "진행 중") : "수집은 매일 06:00(한국 시간)에 돌아요") +
+      (ct != null ? " · 오늘(한국 날짜) 새로 들어온 작품 " + num(ct) + "점" : "") + '</p></div>' +
       '<div class="pills">' + (o.high ? '<span class="pill">높음 ' + o.high + '</span>' : "") + (o.medium ? '<span class="pill">보통 ' + o.medium + '</span>' : "") + (o.low ? '<span class="pill">낮음 ' + o.low + '</span>' : "") + '</div></section>' +
       '<section class="sec"><div class="grid g4">' +
       kpi("명화", t.works, delta(t.works, "works")) + kpi("풍경 사진", t.photos, delta(t.photos, "photos")) +
-      kpi("미술관·박물관", t.museums, "자동 수집 " + (t.major_museums || 0) + "곳 · 나머지는 수동 입력") + kpi("작가", t.artists, "테마 " + num(t.themes) + "개") + '</div></section>' +
+      kpi("미술관·박물관", t.museums, delta(t.museums, "museums")) + kpi("작가", t.artists, delta(t.artists, "artists")) + '</div></section>' +
+      '<section class="sec"><h2>데일리 추이</h2><p class="sub">막대 = 그날 늘어난 양, 선 = 누적. 하루에 여러 번 빌드돼도 한국 날짜로 하루 한 점이에요. 점을 짚으면 그날 숫자가 보입니다.</p>' +
+      '<div class="tgrid">' + trendCard("명화", "works", "#2F5E5F", "점", "미술관 공개 컬렉션") + trendCard("풍경 사진", "photos", "#5B9A9B", "장", "위키미디어·NASA·NPS·Unsplash") +
+      trendCard("미술관·박물관", "museums", "#3F6F8A", "곳", "작품이 담긴 기관") + trendCard("작가", "artists", "#B77A12", "명", "수록 작가") + '</div></section>' +
       '<section class="sec"><div class="cols"><div class="card"><h2 class="serif" style="font-size:20px;font-weight:600;letter-spacing:-.04em;margin-bottom:22px">콘텐츠 커버리지</h2><div class="cov">' +
       cov("한국어 해설", c.docent_ko, "음성 도슨트·포커스 스크립트의 원천", c.docent_ko.pct < 20 ? "warn" : "") + cov("음성 녹음", c.voice, "", c.voice.pct < 5 ? "warn" : "") +
       cov("작품별 초점(액자 줌인 중심)", c.focal, "", "") + cov("색 팔레트", c.palette, "무드·색 검색", "") +
       cov("이미지 R2 보관", c.r2_images || { n: 0, of: 0, pct: 0 }, "외부 CDN 대신 우리 서버", "") + '</div></div>' +
       '<div class="card"><h2 class="serif" style="font-size:20px;font-weight:600;letter-spacing:-.04em;margin-bottom:6px">이용조건 상태</h2><p style="font-size:14px;color:var(--mute);margin-bottom:20px">명화 ' + num(t.works) + '점 기준</p>' +
       '<div style="font-family:\'Noto Serif KR\',serif;font-size:44px;font-weight:600;letter-spacing:-.05em">' + pctTxt(r.verified_pct) + '</div><p style="font-size:14px;color:var(--ink2);margin:2px 0 16px">확인 완료 ' + num(r.verified) + '점</p><div class="bar">' + rbar + '</div><div class="legend">' + rleg + '</div></div></div></section>' +
+      '<section class="sec"><h2>커버리지 일일 증가</h2><p class="sub">항목별로 하루에 얼마나 채워지는지 — 막대가 그날 처리한 양, 선이 누적입니다.</p><div class="tgrid">' +
+      trendCard("한국어 해설", "docent_ko", "#2F5E5F", "점", "음성·포커스 스크립트의 원천") + trendCard("음성 녹음", "voice", "#5B9A9B", "점", "신경망 음성 도슨트") +
+      trendCard("작품별 초점", "focal", "#3F6F8A", "점", "액자 줌인 중심") + trendCard("색 팔레트", "palettes", "#B77A12", "점", "무드·색 검색") +
+      trendCard("이미지 R2 보관", "r2_images", "#7A5E9B", "점", "외부 CDN 대신 우리 서버") + '</div></section>' +
       '<section class="sec"><h2>먼저 볼 항목</h2><div class="card" style="margin-top:14px">' + iss + '</div>' + (S.issues.length > 4 ? '<p style="margin-top:12px"><a class="link" href="#/quality">전체 ' + S.issues.length + '건 보기 →</a></p>' : "") + '</section>' +
-      '<section class="sec"><div class="cols"><div class="card"><h2 class="serif" style="font-size:20px;font-weight:600;letter-spacing:-.04em;margin-bottom:6px">명화 수 추이</h2><p style="font-size:14px;color:var(--mute);margin-bottom:10px">빌드마다 하루 한 점씩 쌓여요</p>' + chart("works", "명화 수", "#2F5E5F") + '</div>' +
-      '<div class="card"><h2 class="serif" style="font-size:20px;font-weight:600;letter-spacing:-.04em;margin-bottom:6px">최근 실행</h2><p style="font-size:14px;color:var(--mute);margin-bottom:6px">GitHub Actions</p>' +
-      (GH.runs ? GH.runs.slice(0, 4).map(function (r2) { return '<div style="padding:12px 0;border-top:1px solid var(--line);font-size:14px">' + dot(r2.status !== "completed" ? "run" : r2.conclusion === "success" ? "ok" : "bad") + '<b>' + esc(r2.name) + '</b><span class="t-mute" style="float:right;font-size:13px">' + esc(ago(r2.created_at)) + '</span></div>'; }).join("") + '<p style="margin-top:10px"><a class="link" href="#/deploy">배포 기록 →</a></p>' : '<p class="empty">GitHub 기록을 불러오지 못했어요. <a class="link" target="_blank" rel="noopener" href="' + esc(S.links.actions) + '">직접 열기</a></p>') + '</div></div></section>';
+      '<section class="sec"><div class="card"><h2 class="serif" style="font-size:20px;font-weight:600;letter-spacing:-.04em;margin-bottom:6px">최근 실행</h2><p style="font-size:14px;color:var(--mute);margin-bottom:6px">GitHub Actions</p>' +
+      (GH.runs ? GH.runs.slice(0, 4).map(function (r2) { return '<div style="padding:12px 0;border-top:1px solid var(--line);font-size:14px">' + dot(r2.status !== "completed" ? "run" : r2.conclusion === "success" ? "ok" : "bad") + '<b>' + esc(r2.name) + '</b><span class="t-mute" style="float:right;font-size:13px">' + esc(ago(r2.created_at)) + '</span></div>'; }).join("") + '<p style="margin-top:10px"><a class="link" href="#/deploy">배포 기록 →</a></p>' : '<p class="empty">GitHub 기록을 불러오지 못했어요. <a class="link" target="_blank" rel="noopener" href="' + esc(S.links.actions) + '">직접 열기</a></p>') + '</div></section>';
   };
   function kpi(l, v, d) { return '<div class="kpi"><div class="l">' + esc(l) + '</div><div class="v">' + num(v) + '</div><div class="d">' + d + '</div></div>'; }
   function issueRow(i) {
@@ -186,7 +262,7 @@
       '<div class="card"><h2 class="serif" style="font-size:20px;font-weight:600;letter-spacing:-.04em">Cloudflare R2</h2><div style="font-family:\'Noto Serif KR\',serif;font-size:40px;font-weight:600;letter-spacing:-.05em;margin:12px 0 4px">' + bytes(r2.bytes) + '</div><p style="font-size:14px;color:var(--mute);margin-bottom:16px">무료 한도 ' + bytes(r2.limit_bytes) + ' 중 ' + pctTxt(r2.used_pct) + ' · 객체 ' + num(r2.objects) + '개 · ' + esc(ago(r2.measured_at)) + ' 측정</p><div class="bar ' + (r2.used_pct > 80 ? "bad" : r2.used_pct > 60 ? "warn" : "") + '"><i class="a" style="width:' + (r2.used_pct || 0) + '%"></i></div></div></div>' +
       '<section class="sec"><div class="grid g2"><div class="card flush"><table class="tbl"><thead><tr><th>배포물 구성</th><th class="num">용량</th><th class="num">비중</th></tr></thead><tbody>' + parts + '</tbody></table></div>' +
       '<div class="card flush"><table class="tbl"><thead><tr><th>R2 종류</th><th class="num">객체</th><th class="num">용량</th></tr></thead><tbody>' + (pref || '<tr><td colspan="3" class="t-mute">측정 기록 없음</td></tr>') + '</tbody></table></div></div></section>' +
-      '<section class="sec"><h2>용량 추이</h2><div class="card" style="margin-top:14px">' + chart("site_bytes", "배포 용량", "#5B9A9B") + '</div></section>';
+      '<section class="sec"><h2>용량 추이</h2><div class="card" style="margin-top:14px">' + trend("site_bytes", "#5B9A9B", { label: "배포 용량", unit: "B" }) + '</div></section>';
   };
 
   V.hub = function () {
@@ -238,6 +314,12 @@
   }
   $("#main").addEventListener("click", function (e) { var b = e.target.closest("[data-copy]"); if (!b) return; if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute("data-copy")); b.textContent = "복사됨"; setTimeout(function () { b.textContent = "복사"; }, 1400); });
   window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
+  // 폭이 바뀌면 차트 뷰박스(글자 크기)를 다시 계산한다 (모바일 ↔ 데스크톱)
+  var wasNarrow = window.innerWidth <= 900;
+  window.addEventListener("resize", function () {
+    var narrow = window.innerWidth <= 900;
+    if (narrow !== wasNarrow) { wasNarrow = narrow; if (S) render(); }
+  });
 
   /* ---------------- 잠금·비밀번호 */
   var form = $("#gateForm"), msg = $("#gateMsg");

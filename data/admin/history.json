@@ -1,19 +1,7 @@
 {
- "schema": "lets_art_admin_history_v1",
+ "schema": "lets_art_admin_history_v2",
+ "zone": "Asia/Seoul",
  "points": [
-  {
-   "date": "2026-11-29",
-   "built_at": "2026-11-29T15:58:40+00:00",
-   "works": 12328,
-   "photos": 3431,
-   "docent_ko": 265,
-   "voice": 0,
-   "focal": null,
-   "palettes": 860,
-   "new": 60,
-   "unverified": 7865,
-   "site_bytes": null
-  },
   {
    "date": "2026-11-30",
    "built_at": "2026-11-30T05:08:58+00:00",
@@ -41,7 +29,7 @@
    "site_bytes": null
   },
   {
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "built_at": "2026-12-02T22:51:07+00:00",
    "works": 59624,
    "photos": 25979,
@@ -51,10 +39,13 @@
    "palettes": 7632,
    "new": 200,
    "unverified": 7865,
-   "site_bytes": 1137005924
+   "site_bytes": 1137005924,
+   "museums": 169,
+   "artists": 4469,
+   "r2_images": 15697
   },
   {
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "built_at": "2026-12-03T23:06:30+00:00",
    "works": 63798,
    "photos": 32273,
@@ -64,10 +55,13 @@
    "palettes": 8006,
    "new": 0,
    "unverified": 7865,
-   "site_bytes": 1266401895
+   "site_bytes": 1266401895,
+   "museums": 168,
+   "artists": 4545,
+   "r2_images": 18666
   },
   {
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "built_at": "2026-12-04T22:02:01+00:00",
    "works": 64667,
    "photos": 33798,
@@ -77,10 +71,13 @@
    "palettes": 8091,
    "new": 0,
    "unverified": 7865,
-   "site_bytes": 1255471532
+   "site_bytes": 1255471532,
+   "museums": 173,
+   "artists": 4776,
+   "r2_images": 29294
   },
   {
-   "date": "2026-12-05",
+   "date": "2026-12-06",
    "built_at": "2026-12-05T23:43:36+00:00",
    "works": 71553,
    "photos": 34454,
@@ -90,10 +87,13 @@
    "palettes": 8188,
    "new": 86,
    "unverified": 7865,
-   "site_bytes": 1329076373
+   "site_bytes": 1329076373,
+   "museums": 176,
+   "artists": 4688,
+   "r2_images": 29219
   },
   {
-   "date": "2026-12-06",
+   "date": "2026-12-07",
    "built_at": "2026-12-06T23:59:15+00:00",
    "works": 65693,
    "photos": 35466,
@@ -103,10 +103,13 @@
    "palettes": 839,
    "new": 0,
    "unverified": 7865,
-   "site_bytes": 1272720985
+   "site_bytes": 1272720985,
+   "museums": 176,
+   "artists": 4721,
+   "r2_images": 35645
   },
   {
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "built_at": "2026-12-07T23:05:33+00:00",
    "works": 66143,
    "photos": 36186,
@@ -116,10 +119,13 @@
    "palettes": 418,
    "new": 0,
    "unverified": 7865,
-   "site_bytes": 1286367310
+   "site_bytes": 1286367310,
+   "museums": 203,
+   "artists": 4763,
+   "r2_images": 44648
   },
   {
-   "date": "2026-12-08",
+   "date": "2026-12-09",
    "built_at": "2026-12-08T23:45:16+00:00",
    "works": 67937,
    "photos": 36919,
@@ -129,33 +135,29 @@
    "palettes": 814,
    "new": 0,
    "unverified": 7865,
-   "site_bytes": 1320831339
-  },
-  {
-   "date": "2026-12-09",
-   "built_at": "2026-12-09T23:46:13+00:00",
-   "works": 69016,
-   "photos": 37326,
-   "docent_ko": 6162,
-   "voice": 93,
-   "focal": 43985,
-   "palettes": 1209,
-   "new": 0,
-   "unverified": 7865,
-   "site_bytes": 1341175382
+   "site_bytes": 1320831339,
+   "museums": 204,
+   "artists": 4779,
+   "r2_images": 50780
   },
   {
    "date": "2026-12-10",
    "built_at": "2026-12-10T00:48:33+00:00",
    "works": 69016,
    "photos": 37326,
+   "museums": 204,
+   "artists": 4779,
    "docent_ko": 6162,
    "voice": 93,
    "focal": 43985,
    "palettes": 1209,
+   "r2_images": 52709,
    "new": 0,
+   "new_by_node": {
+    "home-imac": 0
+   },
    "unverified": 7865,
-   "site_bytes": 1341461511
+   "site_bytes": 75089400
   }
  ]
 }
