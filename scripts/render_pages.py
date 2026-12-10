@@ -17,6 +17,19 @@ SOURCES = {"met": "메트로폴리탄 미술관 오픈액세스", "cma": "클리
            "si": "스미소니언 오픈액세스 (CC0)", "eu": "유로피아나", "emu": "e뮤지엄 (국립중앙박물관 운영)"}
 
 
+def _shorten(text: str, limit: int = 260) -> str:
+    """같은 작가의 모든 작품 페이지에 되풀이되던 소개글을 한두 문장으로 줄인다(전문은 작가 페이지에)."""
+    text = (text or "").strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    for sep in (". ", "다. ", "。", "! ", "? "):
+        i = cut.rfind(sep)
+        if i > limit * 0.5:
+            return cut[:i + len(sep)].strip()
+    return cut.rstrip() + "…"
+
+
 def visit_block(d: dict) -> str:
     """'실제로 보려면' — 소장처·주소·방문 안내·지도. 소장처를 모르면 직접 찾아볼 공식 검색으로."""
     if d.get("kind") == "photo":
@@ -40,8 +53,9 @@ def visit_block(d: dict) -> str:
                 "emuseum": "e뮤지엄(전국 박물관 소장품 통합 서비스)의 소장 기록입니다. 전시 중인지는 방문 전 소장 기관에 확인하세요.",
                 "wikipedia": "위키백과 설명에 나온 소장처입니다. 방문 전 소장 기관에 확인하세요."}.get(hold.get("src"), "")
         btns = "".join(f'<a href="{h(u)}" target="_blank" rel="noopener">{h(t)} ↗</a>' for t, u in links)
-        return (f'<section class="visit"><h2>실제로 보려면</h2><p class="where"><b>{h(hold.get("name", ""))}</b>'
-                f'{f"<span>{h(where)}</span>" if where else ""}</p><div class="visit-links">{btns}</div><p class="note">{h(note)}</p></section>')
+        # 소장 기록 안내 문구는 화면에 상시 띄우지 않는다(§ UI 규칙) — 소장처 이름의 title 툴팁으로만
+        return (f'<section class="visit"><h2>실제로 보려면</h2><p class="where"><b title="{h(note)}">{h(hold.get("name", ""))}</b>'
+                f'{f"<span>{h(where)}</span>" if where else ""}</p><div class="visit-links">{btns}</div></section>')
     finds = d.get("find_links") or []
     if not finds:
         return ""
@@ -76,13 +90,13 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
     if d.get("palette"):
         body += '<h2>작품의 색</h2><div class="palette">' + "".join(f'<i style="background:{h(c)}" title="{h(c)}"></i>' for c in d["palette"]) + "</div>"
     if not body:
-        body = '<p class="faint">아직 이 작품만의 해설이 준비되지 않았습니다.</p>'
+        body = ""   # 해설이 없으면 안내 문구를 깔지 않는다(화면은 이미지만 크게 보여준다)
     note = d.get("artist_note")
     if note and note.get("p"):
-        # 작가 소개는 같은 작가의 모든 작품이 함께 쓰는 글 → 작품 해설과 구분해서 보여준다
-        link = (f' <a href="../collection.html?type=artist&amp;id={h(d["artist_id"])}">작가의 다른 작품 보기 →</a>' if d.get("artist_id") else "")
+        # 작가 소개는 같은 작가의 모든 작품이 함께 쓰는 글 → 두 문장만 두고 전문은 작가 페이지로 보낸다
+        link = (f' <a href="../collection.html?type=artist&amp;id={h(d["artist_id"])}">작가 소개 전체 보기 →</a>' if d.get("artist_id") else "")
         body += (f'<aside class="artist-note" aria-label="작가에 대하여"><h2>작가에 대하여 · {h(artist)}</h2>'
-                 f'<p>{h(note["p"])}</p><p class="faint small">이 글은 작가 소개로, 같은 작가의 다른 작품에도 함께 나옵니다.{link}</p></aside>')
+                 f'<p>{h(_shorten(note["p"]))}</p><p class="faint small">작가 소개 전문은 작가 페이지에 있습니다.{link}</p></aside>')
     # 이용조건 확인 상태(rights=unverified)는 데이터·관리자 화면에만 둔다 — 방문자 화면에는 시스템 안내 문구를 띄우지 않는다
     by = h(artist)
     if d.get("artist_id"):
@@ -112,6 +126,12 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
         src.append(f'<a href="{h(d["source_url"])}" target="_blank" rel="noopener">원문 보기</a>')
     for s in d.get("sources", []):
         src.append(f'<a href="{h(s["u"])}" target="_blank" rel="noopener">{h(s["t"])}</a>')
+    src_txt = " · ".join(x for x in src if x)
+    if d.get("kind") == "photo":
+        rights_line = f'<p class="rights">ⓘ {src_txt}</p>'  # CC BY·공공누리: 표시 의무가 있어 접지 않는다
+    else:
+        # 출처·이용조건은 화면에 상시 띄우지 않고 접어 둔다(§ LDS: 근거·출처는 접힘으로)
+        rights_line = f'<details class="rights-acc"><summary>ⓘ 출처·이용조건</summary><p>{src_txt}</p></details>'
     ld = {"@context": "https://schema.org", "@type": "VisualArtwork", "name": title, "image": d.get("img"), "url": url,
           "creator": {"@type": "Person", "name": artist} if artist else None, "dateCreated": str(d.get("year") or "") or None,
           "artMedium": d.get("medium") or None, "description": desc}
@@ -146,7 +166,7 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
       <p class="kicker">{h(kicker)}</p>
       <h1>{h(title)}</h1>
       <p class="en">{h(d.get('title_en', ''))}</p>
-      {('<p class="faint ref" title="공식 한글명이 아닌 기계 번역입니다">참고 번역(기계 번역) · ' + h(d['title_ko_ref']) + '</p>') if d.get('title_ko_ref') else ''}
+      {('<span class="ref-tip" title="공식 한글명이 아닌 기계 번역입니다: ' + h(d['title_ko_ref']) + '">ⓘ 기계 번역</span>') if d.get('title_ko_ref') else ''}
       <p class="by">{by}</p>
       <div class="w-actions" id="actions"></div>
       <section class="docent" id="docent" hidden aria-label="음성 도슨트"></section>
@@ -154,7 +174,7 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
       {visit}
       <div class="w-body">{body}</div>
       <section class="ext" id="ext" hidden aria-label="외부 해설 콘텐츠"></section>
-      <p class="rights">ⓘ {" · ".join(x for x in src if x)}</p>
+      {rights_line}
     </article>
   </div>
   <section class="related" id="related" hidden>
