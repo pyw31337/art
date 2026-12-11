@@ -117,6 +117,14 @@ def mask(v: str) -> str:
     return v[:80]
 
 
+# 작가 이름으로 찾기(--artists): 조선·근대 한국 화가. 목록 검색(name)에 작가 이름을 넣고,
+# 상세의 작가 칸에 그 이름이 있는 소장품만 받는다(다른 작가·같은 글자 유물은 버린다).
+ARTISTS = ["정선", "김홍도", "신윤복", "김정희", "안견", "장승업", "김득신", "이인문", "강세황", "심사정", "윤두서", "이암", "조희룡",
+           "김명국", "허련", "이정", "김응환", "이재관", "남계우", "채용신", "김준근", "이한철", "신사임당", "최북", "정수영", "변상벽",
+           "안중식", "조석진", "이도영", "김윤겸", "이징", "전기", "정약용", "이하응", "김수철", "이상범", "변관식", "이당 김은호", "고희동",
+           "나혜석", "이중섭", "박수근", "장욱진"]
+
+
 def probe(api: Api):
     tot, rows, _ = api.rows("list", name="산수", numOfRows=3, pageNo=1)
     print(f"[probe] list total={tot} rows={len(rows)}")
@@ -289,6 +297,7 @@ def main():
     ap.add_argument("--max-calls", type=int, default=800, help="이번 실행 최대 API 호출 (개발계정 하루 1,000회)")
     ap.add_argument("--budget", type=int, default=500, help="이번 실행 신규 작품 상한")
     ap.add_argument("--keywords", action="store_true", help="기관 전수 대신 예전 키워드 검색 방식으로 수집")
+    ap.add_argument("--artists", action="store_true", help="기관 전수 대신 한국 화가 이름(ARTISTS)으로 검색해 수집")
     ap.add_argument("--max-seconds", type=int, default=600,
                     help="이번 실행 시간 상한(초). 시간이 다 되면 지금까지 모은 작품·커서를 저장하고 정상 종료한다")
     a = ap.parse_args()
@@ -323,20 +332,21 @@ def main():
     stat = {"list": 0, "detail": 0, "new": 0, "no_kogl": 0, "no_img": 0, "fail": 0}
     kogl_n: dict[int, int] = {}
     new_rows = []
-    sweep = not a.keywords
+    sweep = not (a.keywords or a.artists)
     targets = discover_museums(api, known, state) if sweep else []
     if sweep and not targets:
         print("[emuseum] 기관 코드를 얻지 못해 키워드 방식으로 진행합니다")
         sweep = False
     if not sweep:
-        targets = QUERIES
+        targets = ARTISTS if a.artists else QUERIES
     PAGE = 100 if sweep else 50
-    qi = int(state.get("qs" if sweep else "qi", 0))
+    qkey, ckey = ("qa", "qn") if a.artists else (("qs", "m") if sweep else ("qi", "q"))
+    qi = int(state.get(qkey, 0))
     tried = 0
     timeout_hit = False
     while api.ok() and stat["new"] < a.budget and tried < len(targets) and left() > 30:
         q = targets[qi % len(targets)]
-        cur = state.setdefault("m" if sweep else "q", {}).setdefault(q, {"page": 1})
+        cur = state.setdefault(ckey, {}).setdefault(q, {"page": 1})
         if cur.get("done"):
             qi += 1
             tried += 1
@@ -380,6 +390,8 @@ def main():
                 for k, v in x.items():
                     if v and not d.get(k):
                         d[k] = v
+            if a.artists and q.split()[-1] not in (d.get("author") or ""):
+                return "other", d  # 이름만 같은 다른 작가·유물
             if not is_art_like(d):  # 교과서·교구·학사자료는 미술 작품이 아니다 — 이미지도 올리지 않는다
                 return "not_art", d
             kt = kogl_type(d)
@@ -447,6 +459,8 @@ def main():
                     stat["fail"] += 1
                     print(f"  ! {res[1]}", file=sys.stderr)
                     continue
+                if kind == "other":
+                    continue  # 기관 전수 때 다시 볼 수 있게 '봤다'로 표시하지 않는다
                 known.add(wid)
                 cs = state.setdefault("code_stats", {}).setdefault((f.get("purposeCode") or "")[:12], [0, 0])
                 if kind == "not_art":
@@ -472,7 +486,7 @@ def main():
         cur["done"] = (cur["page"] - 1) * PAGE >= total
         if sweep or cur["done"] or stat["new"] >= a.budget:
             qi += 1  # 전수 순회는 페이지마다 다음 기관으로 넘어가 모든 기관이 고루 쌓이게 한다
-        state["qs" if sweep else "qi"] = qi % len(targets)
+        state[qkey] = qi % len(targets)
     catalog.append_jsonl(ledger, new_rows)
     state["seen"] = sorted(k for k in known if k.startswith("emu_"))[-20000:]
     catalog.save_json(state_path, state)
