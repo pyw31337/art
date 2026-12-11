@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261211T151734Z",
-  "observed_at": "2026-12-11T15:17:34.531385+00:00",
+  "run_id": "art-20261211T230659Z",
+  "observed_at": "2026-12-11T23:06:59.824851+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
@@ -21,7 +21,7 @@
     },
     "analyze": {
       "status": "success",
-      "ok": 11157,
+      "ok": 11254,
       "detail": "palette extraction (cumulative)"
     },
     "quality": {

@@ -2,18 +2,18 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-11T15:17:37+00:00",
+ "generated_at": "2026-12-11T23:07:02+00:00",
  "build": {
   "id": "8ab878ed4ed0",
   "built_at": "2026-12-11T15:15:16+00:00",
-  "age_hours": 0.0,
+  "age_hours": 7.9,
   "shards": 128
  },
  "overall": {
   "level": "attention",
   "high": 1,
   "medium": 4,
-  "low": 3
+  "low": 2
  },
  "totals": {
   "works": 79737,
@@ -22,7 +22,7 @@
   "museums": 183,
   "major_museums": 148,
   "venue_museums": 28,
-  "site_files": 128877,
+  "site_files": 128993,
   "museums_50plus": 148,
   "by_genre": {
    "modern": 10183,
@@ -70,9 +70,9 @@
    "pct": 0.1
   },
   "focal": {
-   "n": 47985,
+   "n": 48785,
    "of": 117894,
-   "pct": 40.7
+   "pct": 41.4
   },
   "palette": {
    "n": 2609,
@@ -113,8 +113,8 @@
     "cursor": {
      "after_id": 0
     },
-    "cursor_updated_at": "2026-12-11T13:08:45+00:00",
-    "cursor_age_hours": 2.1,
+    "cursor_updated_at": "2026-12-11T22:02:27+00:00",
+    "cursor_age_hours": 1.1,
     "auto": true
    },
    {
@@ -141,8 +141,8 @@
     "cursor": {
      "skip": 0
     },
-    "cursor_updated_at": "2026-12-11T13:10:17+00:00",
-    "cursor_age_hours": 2.1,
+    "cursor_updated_at": "2026-12-11T22:02:32+00:00",
+    "cursor_age_hours": 1.1,
     "auto": true
    },
    {
@@ -184,10 +184,10 @@
      "what:photograph": "cursor:AoREQ3+Q2qjyoQM/D…",
      "what:drawing": "cursor:AoREQ3+Q2qjyoQM/D…",
      "topic:umbrella": "cursor:AoREQn/C96iWogM4L…",
-     "…": "+85"
+     "…": "+87"
     },
-    "cursor_updated_at": "2026-12-11T13:10:24+00:00",
-    "cursor_age_hours": 2.1,
+    "cursor_updated_at": "2026-12-11T22:02:39+00:00",
+    "cursor_age_hours": 1.1,
     "auto": true
    },
    {
@@ -199,11 +199,11 @@
     "error": "요청 실패 10회 (403 차단 8회)",
     "label": "메트로폴리탄 (회화·대표 소장품·사진·주제어)",
     "cursor": {
-     "검색 묶음": "4/6 완료 · 누적 337점",
-     "다음 순서": 10
+     "검색 묶음": "6/8 완료 · 누적 412점",
+     "다음 순서": 12
     },
-    "cursor_updated_at": "2026-12-11T13:15:10+00:00",
-    "cursor_age_hours": 2.0,
+    "cursor_updated_at": "2026-12-11T22:05:45+00:00",
+    "cursor_age_hours": 1.0,
     "auto": true
    },
    {
@@ -218,8 +218,8 @@
      "per_class": "4곳 · 합계 5,429",
      "next_check": "2026-12-17T09:19:49.669216+00:00"
     },
-    "cursor_updated_at": "2026-12-11T13:10:17+00:00",
-    "cursor_age_hours": 2.1,
+    "cursor_updated_at": "2026-12-11T22:02:32+00:00",
+    "cursor_age_hours": 1.1,
     "auto": true
    },
    {
@@ -231,14 +231,14 @@
     "error": null,
     "label": "SI",
     "cursor": {
-     "unit:SAAM": "1곳 · 합계 2,400",
-     "unit:NPG": "1곳 · 합계 2,400",
+     "unit:SAAM": "1곳 · 합계 2,500",
+     "unit:NPG": "1곳 · 합계 2,500",
      "unit:FSG": "2곳 · 합계 101",
      "unit:CHNDM": "1곳 · 합계 400",
      "…": "+9"
     },
-    "cursor_updated_at": "2026-12-11T13:10:22+00:00",
-    "cursor_age_hours": 2.1,
+    "cursor_updated_at": "2026-12-11T22:02:36+00:00",
+    "cursor_age_hours": 1.1,
     "auto": true
    },
    {
@@ -250,12 +250,12 @@
     "error": null,
     "label": "세계 미술관 80여 곳 (위키데이터·위키미디어 공용)",
     "cursor": {
-     "count": "82곳 · 합계 26,733",
+     "count": "82곳 · 합계 26,883",
      "idx": 63,
-     "exhausted": "24곳 · 합계 0"
+     "exhausted": "25곳 · 합계 0"
     },
-    "cursor_updated_at": "2026-12-11T13:19:24+00:00",
-    "cursor_age_hours": 2.0,
+    "cursor_updated_at": "2026-12-11T22:08:59+00:00",
+    "cursor_age_hours": 1.0,
     "auto": true
    }
   ],
@@ -267,7 +267,7 @@
    },
    "analyze": {
     "status": "success",
-    "ok": 11157,
+    "ok": 11254,
     "detail": "palette extraction (cumulative)"
    },
    "quality": {
@@ -293,16 +293,11 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-11T11:45:19+00:00",
-    "age_hours": 3.5,
-    "vault_free_gb": 346.7,
+    "finished_at": "2026-12-11T22:35:53+00:00",
+    "age_hours": 0.5,
+    "vault_free_gb": 343.0,
     "vault_total_gb": 536.7,
-    "materialize": {
-     "processed": 267,
-     "uploaded": 267,
-     "vault_only": 0,
-     "failed": 33
-    },
+    "materialize": {},
     "voice_engine": "chatterbox"
    },
    {
@@ -316,7 +311,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-10T05:35:56+00:00",
-    "age_hours": 33.7,
+    "age_hours": 41.5,
     "vault_free_gb": 3975.4,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -329,8 +324,11 @@
    }
   ],
   "collected_today": {
-   "total": 0,
-   "by_node": {}
+   "total": 575,
+   "by_node": {
+    "ci": 525,
+    "home-imac": 50
+   }
   },
   "today_kst": "2026-12-12"
  },
@@ -2008,7 +2006,7 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 69909,
+   "count": 69109,
    "action": null
   },
   {
@@ -2023,7 +2021,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1117MB",
+   "detail": "1120MB",
    "count": null,
    "action": null
   },
@@ -2042,28 +2040,20 @@
    "detail": "113점 / 79737점",
    "count": 79624,
    "action": null
-  },
-  {
-   "severity": "low",
-   "key": "dlq",
-   "title": "수집 실패 대기열(DLQ)",
-   "detail": "원본 요청이 막혀 건너뛴 작품입니다 (Met 403 등).",
-   "count": 36,
-   "action": null
   }
  ],
  "storage": {
-  "site_bytes": 1116908977,
+  "site_bytes": 1119741765,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 437291283,
+   "data": 440122381,
    "w": 584409260,
-   "assets": 82760981,
+   "assets": 82762671,
    "app": 12447453
   },
   "r2": {
    "measured_at": "2026-12-11T15:14:20+00:00",
-   "age_hours": 0.1,
+   "age_hours": 7.9,
    "bucket": "letsart-masterpieces",
    "objects": 129633,
    "bytes": 18445868372,
@@ -2116,8 +2106,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261211T151734Z",
-  "observability_observed_at": "2026-12-11T15:17:34.531385+00:00"
+  "observability_run_id": "art-20261211T230659Z",
+  "observability_observed_at": "2026-12-11T23:06:59.824851+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",

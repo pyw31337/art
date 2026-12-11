@@ -189,13 +189,16 @@
    "artists": 5073,
    "docent_ko": 11273,
    "voice": 113,
-   "focal": 47985,
+   "focal": 48785,
    "palettes": 2609,
    "r2_images": 64475,
-   "new": 0,
-   "new_by_node": null,
+   "new": 575,
+   "new_by_node": {
+    "ci": 525,
+    "home-imac": 50
+   },
    "unverified": 7865,
-   "site_bytes": 1116908977
+   "site_bytes": 1119741765
   }
  ]
 }
