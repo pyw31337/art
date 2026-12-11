@@ -170,7 +170,18 @@
     if (type === "my") return myList(id);                       // 내 재생목록 (이 브라우저 설정)
     if (type === "special" && id === "favorites") return favList(); // 즐겨찾기
     if (type === "search") return searchList(decodeURIComponent(String(ref).slice(7))); // 검색 결과 재생목록 ('search:우산')
+    if (type === "work") return workList(id);                    // 한 점짜리 재생목록 ('work:<작품ID>' — 사진 상세 주소가 액자모드로 넘어올 때)
     return get(`lists/${type}/${id}.json`);
+  }
+  // 사진 상세 주소(w/<작품ID>.html)는 액자모드로 바로 넘어온다. 그때 쓸 한 점짜리 재생목록.
+  // 목록 파일을 38,000개 더 만들지 않고, 이미 받아 둔 작품 상세(샤드)에서 그 자리에서 만든다.
+  async function workList(id) {
+    const d = await work(id);
+    if (!d) throw new Error("작품을 찾지 못했습니다: " + id);
+    const item = { i: d.id, t: d.title || "", a: d.artist || "", y: d.year || "",
+      th: d.thumb || d.img || "", im: d.img || "", m: d.museum_name || d.source_label || "" };
+    if (Array.isArray(d.f)) item.f = d.f;
+    return { type: "work", id: d.id, title: d.title || "", count: 1, items: [item] };
   }
 
   // ------------------------------------------------------------ 개인 설정 (localStorage, 파일로 내보내기/가져오기)

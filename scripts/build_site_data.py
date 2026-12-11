@@ -1258,13 +1258,20 @@ def main():
     pages_mode = os.environ.get("LETSART_PAGES", "all")
     for w in (everything if pages_mode != "none" else []):
         page = PAGES / f"{w['id']}.html"
+        detail = details[w["id"]]
+        # 사진은 상세 페이지를 액자모드로 넘기는 작은 안내로 쓴다 (배포 1GB 아래 유지, 2026-12-12).
+        # LETSART_PAGES=new 여도 사진은 항상 다시 쓴다 — 예전 4KB짜리 사진 페이지가 남으면 용량이 되돌아간다.
+        if detail.get("kind") == "photo":
+            write_if_changed(page, render_pages.photo_frame_page(detail, SITE))
+            continue
         if pages_mode == "new" and page.exists():
             WRITTEN.add(page.resolve())
             continue
-        write_if_changed(page, render_pages.work_page(details[w["id"]], theme_names, SITE))
+        write_if_changed(page, render_pages.work_page(detail, theme_names, SITE))
     if pages_mode == "all":
         remove_stale(PAGES, "*.html")
-    urls = [SITE, SITE + "explore.html"] + [f"{SITE}w/{w['id']}.html" for w in everything]
+    # 사진 상세는 액자모드로 넘어가는 안내 페이지라 사이트맵에는 넣지 않는다 (색인 대상은 액자모드 화면)
+    urls = [SITE, SITE + "explore.html"] + [f"{SITE}w/{w['id']}.html" for w in everything if details[w["id"]].get("kind") != "photo"]
     urls += [f"{SITE}collection.html?type={k}&amp;id={i}" for k, coll in (("museum", museums), ("theme", themes), ("artist", artists), ("era", era_index)) for i in [c["id"] for c in coll]]
     # 사이트맵: Google은 파일당 50,000개까지만 읽는다. 5만 개 단위로 나누고
     # sitemap.xml은 인덱스로 남겨 기존 주소가 그대로 유효하게 한다.
