@@ -1258,16 +1258,16 @@ def main():
     pages_mode = os.environ.get("LETSART_PAGES", "all")
     for w in (everything if pages_mode != "none" else []):
         page = PAGES / f"{w['id']}.html"
-        detail = details[w["id"]]
+        wd = details[w["id"]]   # 이름을 detail 로 두면 main() 의 detail() 함수를 가려 UnboundLocalError 가 난다
         # 사진은 상세 페이지를 액자모드로 넘기는 작은 안내로 쓴다 (배포 1GB 아래 유지, 2026-12-12).
         # LETSART_PAGES=new 여도 사진은 항상 다시 쓴다 — 예전 4KB짜리 사진 페이지가 남으면 용량이 되돌아간다.
-        if detail.get("kind") == "photo":
-            write_if_changed(page, render_pages.photo_frame_page(detail, SITE))
+        if wd.get("kind") == "photo":
+            write_if_changed(page, render_pages.photo_frame_page(wd, SITE))
             continue
         if pages_mode == "new" and page.exists():
             WRITTEN.add(page.resolve())
             continue
-        write_if_changed(page, render_pages.work_page(detail, theme_names, SITE))
+        write_if_changed(page, render_pages.work_page(wd, theme_names, SITE))
     if pages_mode == "all":
         remove_stale(PAGES, "*.html")
     # 사진 상세는 액자모드로 넘어가는 안내 페이지라 사이트맵에는 넣지 않는다 (색인 대상은 액자모드 화면)
