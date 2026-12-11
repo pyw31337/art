@@ -1,18 +1,18 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-10T22:04:53+00:00"
+    "updated_at": "2026-12-11T00:20:09+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-10T22:05:20+00:00"
+    "updated_at": "2026-12-11T00:20:34+00:00"
   },
   "met": {
-    "next": 4,
+    "next": 6,
     "streams": {
       "topics": {
-        "word": 15,
-        "got": 121
+        "word": 29,
+        "got": 187
       },
       "paintings:21": {
         "offset": 700,
@@ -20,41 +20,41 @@
         "got": 0
       }
     },
-    "works": 121,
+    "works": 187,
     "done_streams": 0,
-    "updated_at": "2026-12-10T22:10:42+00:00"
+    "updated_at": "2026-12-11T00:25:58+00:00"
   },
   "wd": {
     "count": {
       "orangerie": 13,
       "marmottan": 65,
       "orsay": 410,
-      "louvre": 475,
+      "louvre": 498,
       "lyon": 209,
       "rouen": 99,
       "brera": 188,
-      "petit_palais": 140,
-      "fabre": 453,
+      "petit_palais": 141,
+      "fabre": 467,
       "borghese": 119,
-      "accademia_venice": 336,
+      "accademia_venice": 337,
       "capodimonte": 192,
-      "mnac": 422,
-      "thyssen": 475,
-      "prado": 468,
+      "mnac": 429,
+      "thyssen": 500,
+      "prado": 493,
       "bilbao": 99,
-      "uffizi": 420,
-      "tate": 451,
-      "national_gallery": 454,
+      "uffizi": 421,
+      "tate": 453,
+      "national_gallery": 465,
       "british_museum": 93,
       "courtauld": 344,
       "wallace": 157,
       "nat_gal_scotland": 36,
-      "ashmolean": 412,
+      "ashmolean": 413,
       "fitzwilliam": 112,
       "vam": 123,
       "van_gogh": 321,
       "kroller": 201,
-      "rijksmuseum": 452,
+      "rijksmuseum": 459,
       "mauritshuis": 463,
       "frans_hals": 293,
       "ghent": 459,
@@ -97,20 +97,46 @@
       "indianapolis": 475,
       "mia": 475,
       "slam": 406,
-      "lacma": 450,
+      "lacma": 475,
       "mfah": 475,
-      "getty": 449,
+      "getty": 455,
       "tokyo_nm": 48,
       "art_gallery_nsw": 219,
       "nmwa_tokyo": 173,
-      "ngv": 250,
+      "ngv": 251,
       "nmk": 4,
       "famsf": 359,
       "npm_taipei": 300,
       "palace_museum": 46
     },
-    "idx": 72,
-    "updated_at": "2026-12-07T02:25:28+00:00"
+    "idx": 27,
+    "exhausted": {
+      "vatican": 0,
+      "sansevero": 0,
+      "accademia": 0,
+      "bargello": 0,
+      "loggia": 0,
+      "venice_colleoni": 0,
+      "san_pietro_vincoli": 0,
+      "santa_maria_vittoria": 0,
+      "rodin": 0,
+      "calais": 0,
+      "olympia": 0,
+      "neues_museum": 0,
+      "mann": 0,
+      "capitoline": 0,
+      "glyptothek": 0,
+      "reggio_calabria": 0,
+      "xian": 0,
+      "delhi": 0,
+      "liberty_island": 0,
+      "rio": 0,
+      "chatsworth": 0,
+      "padua": 0,
+      "targu_jiu": 0,
+      "seokguram": 0
+    },
+    "updated_at": "2026-12-11T00:28:16+00:00"
   },
   "nga": {
     "per_class": {
@@ -120,7 +146,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-17T09:19:49.669216+00:00",
-    "updated_at": "2026-12-10T22:05:20+00:00"
+    "updated_at": "2026-12-11T00:20:34+00:00"
   },
   "eu": {
     "what:painting": {
@@ -195,7 +221,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 80,
+    "rr": 83,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -444,14 +470,26 @@
       "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfMzk4MTE=",
       "done": false
     },
-    "updated_at": "2026-12-10T22:05:28+00:00"
+    "topic:stairs": {
+      "cursor": "AoREQ3nJq7+jkQM4LzExOTAvSU5QX3Bvc3RjYXJkc183Mjk3",
+      "done": false
+    },
+    "topic:door": {
+      "cursor": "AoREQ3nLoqzemwM/Ji8xNDE3L2h0dHBzX19fYXJjaGllZl9ubF9pZF9mb3RvX2E4YTliN2YyX2QwYjRfMTAyZF9iY2Y4XzAwMzA0ODk3NmQ4NA==",
+      "done": false
+    },
+    "topic:house": {
+      "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfNjI2NTg=",
+      "done": false
+    },
+    "updated_at": "2026-12-11T00:20:43+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 2100
+      "start": 2200
     },
     "unit:NPG": {
-      "start": 2100
+      "start": 2200
     },
     "unit:FSG": {
       "start": 100,
@@ -486,6 +524,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-10T22:05:24+00:00"
+    "updated_at": "2026-12-11T00:20:39+00:00"
   }
 }

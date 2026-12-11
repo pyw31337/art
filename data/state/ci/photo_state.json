@@ -168,7 +168,7 @@
         "done": true
       },
       "earth from space": {
-        "page": 38,
+        "page": 39,
         "done": false
       },
       "star cluster": {
@@ -194,7 +194,7 @@
     },
     "p-sea": {
       "sea coast": {
-        "offset": 1900,
+        "offset": 1950,
         "done": false
       },
       "beach sunset": {
@@ -212,7 +212,7 @@
         "done": true
       },
       "meadow landscape": {
-        "offset": 1900,
+        "offset": 1950,
         "done": false
       },
       "autumn forest": {
@@ -222,7 +222,7 @@
     },
     "p-waterfall": {
       "waterfall": {
-        "offset": 1900,
+        "offset": 1950,
         "done": false
       },
       "river canyon": {
@@ -246,7 +246,7 @@
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 1850,
+        "offset": 1900,
         "done": false
       },
       "sunrise landscape": {
@@ -330,7 +330,7 @@
     }
   },
   "nps": {
-    "fetched": "2026-12-10",
+    "fetched": "2026-12-11",
     "left": 0,
     "seen": [
       "nps_0042923eb57c186c",
@@ -3925,7 +3925,7 @@
         "done": true
       },
       "quality:architecture detail": {
-        "offset": 500,
+        "offset": 550,
         "done": false
       },
       "featured:ornate door": {
@@ -3941,7 +3941,7 @@
         "done": true
       },
       "quality:cathedral interior": {
-        "offset": 500,
+        "offset": 550,
         "done": false
       }
     },
@@ -4187,23 +4187,23 @@
         "done": true
       },
       "quality:sculpture park": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       },
       "featured:public art sculpture": {
         "offset": 0,
         "done": true
       },
       "quality:public art sculpture": {
-        "offset": 500,
+        "offset": 550,
         "done": false
       },
       "featured:art museum interior": {
-        "offset": 500,
+        "offset": 550,
         "done": false
       },
       "quality:art museum interior": {
-        "offset": 450,
+        "offset": 500,
         "done": false
       }
     },
