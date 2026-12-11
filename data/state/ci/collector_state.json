@@ -1,28 +1,40 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-11T00:20:09+00:00"
+    "updated_at": "2026-12-11T10:50:36+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-11T00:20:34+00:00"
+    "updated_at": "2026-12-11T10:51:54+00:00"
   },
   "met": {
-    "next": 6,
+    "next": 8,
     "streams": {
       "topics": {
-        "word": 29,
-        "got": 187
+        "word": 42,
+        "got": 262
       },
       "paintings:21": {
         "offset": 700,
         "total": 2889,
         "got": 0
+      },
+      "paintings:12": {
+        "offset": 294,
+        "total": 294,
+        "done": true,
+        "got": 0
+      },
+      "paintings:13": {
+        "offset": 72,
+        "total": 72,
+        "done": true,
+        "got": 0
       }
     },
-    "works": 187,
-    "done_streams": 0,
-    "updated_at": "2026-12-11T00:25:58+00:00"
+    "works": 262,
+    "done_streams": 2,
+    "updated_at": "2026-12-11T10:56:18+00:00"
   },
   "wd": {
     "count": {
@@ -55,18 +67,18 @@
       "van_gogh": 321,
       "kroller": 201,
       "rijksmuseum": 459,
-      "mauritshuis": 463,
-      "frans_hals": 293,
-      "ghent": 459,
-      "khm": 442,
-      "belvedere": 254,
+      "mauritshuis": 488,
+      "frans_hals": 294,
+      "ghent": 484,
+      "khm": 464,
+      "belvedere": 255,
       "lenbachhaus": 160,
-      "fine_arts_belgium": 437,
-      "bstgs": 451,
-      "gemaeldegalerie": 475,
-      "alte_nationalgalerie": 418,
-      "staedel": 450,
-      "skd": 443,
+      "fine_arts_belgium": 441,
+      "bstgs": 454,
+      "gemaeldegalerie": 500,
+      "alte_nationalgalerie": 433,
+      "staedel": 460,
+      "skd": 462,
       "kunsthalle_hamburg": 342,
       "kunstmuseum_basel": 332,
       "oslo": 422,
@@ -109,7 +121,7 @@
       "npm_taipei": 300,
       "palace_museum": 46
     },
-    "idx": 27,
+    "idx": 41,
     "exhausted": {
       "vatican": 0,
       "sansevero": 0,
@@ -136,7 +148,7 @@
       "targu_jiu": 0,
       "seokguram": 0
     },
-    "updated_at": "2026-12-11T00:28:16+00:00"
+    "updated_at": "2026-12-11T11:00:41+00:00"
   },
   "nga": {
     "per_class": {
@@ -146,7 +158,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-17T09:19:49.669216+00:00",
-    "updated_at": "2026-12-11T00:20:34+00:00"
+    "updated_at": "2026-12-11T10:51:54+00:00"
   },
   "eu": {
     "what:painting": {
@@ -221,7 +233,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 83,
+    "rr": 86,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -482,14 +494,26 @@
       "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfNjI2NTg=",
       "done": false
     },
-    "updated_at": "2026-12-11T00:20:43+00:00"
+    "topic:interior": {
+      "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfNjkwNTY=",
+      "done": false
+    },
+    "topic:market": {
+      "cursor": "AoREQ3TQp/eZjgMxLzgxNi9pdGVtXzMyNDYzNzU=",
+      "done": false
+    },
+    "topic:cafe": {
+      "cursor": "AoREQ3b74PflmAM/DC8xNDIwL2l0ZW1fQU40TVVLNFZTTUpNUzRDTFlOM1pKNjdEV1U2N1c0WE0=",
+      "done": false
+    },
+    "updated_at": "2026-12-11T10:52:02+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 2200
+      "start": 2300
     },
     "unit:NPG": {
-      "start": 2200
+      "start": 2300
     },
     "unit:FSG": {
       "start": 100,
@@ -524,6 +548,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-11T00:20:39+00:00"
+    "updated_at": "2026-12-11T10:51:58+00:00"
   }
 }
