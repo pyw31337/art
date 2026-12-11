@@ -876,7 +876,7 @@
     }
     document.addEventListener("click", function (e) {
       var t = e.target && e.target.closest ? e.target.closest(".la-info[data-tip]") : null;
-      if (t) { var wasOpen = t.classList.contains("tip-open"); closeAll(); if (!wasOpen) t.classList.add("tip-open"); return; }
+      if (t) { var wasOpen = t.classList.contains("tip-open"); closeAll(); if (!wasOpen) { t.classList.add("tip-open"); clampInfoTip(t); } return; }
       closeAll();
     });
     document.addEventListener("keydown", function (e) {
@@ -1095,3 +1095,71 @@
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC,
                 MOODS, moodNow, musicById, musicShort, MOVEMENTS, THEME_GROUPS, themeGroups, seasonNow, fmtDur, dayPick, crc32 };
 })();
+
+/* ==========================================================================
+   art — 320px P1/P2 수정 준비 (JS FRAGMENT — 전체 파일이 아님)
+   ⚠ 원본 core.js 전체가 아닙니다. 아래 함수는 현재 main 대조
+   (2026-12-11 18:19 KST, main 7a20c90c12a0)를 근거로 만든 것입니다.
+   PR 적용 시 원본의 (i) 툴팁 열림 처리 부분(core.js L871-886 IIFE)에
+   아래 함수를 삽입하고, 툴팁을 열 때 호출하세요.
+   기존 동작(hover·focus-visible·클릭/터치 토글 .tip-open, 바깥 클릭·Esc 닫기)은
+   그대로 유지합니다. 설명 문구는 인라인에 두지 않고 (i) 뒤에 숨기는 규칙 유지.
+
+   ※ 재대조 — 구판 전면 교체 사유: 툴팁은 별도 요소가 아니라
+   .la-info::after이다(app.css L459-460). ::after는 JS에서 직접 재지·
+   이동할 수 없어, 구판의 clampInfoTip(trigger, tip) — tip 요소의
+   getBoundingClientRect·style.transform을 쓰는 방식 — 은 동작하지 않는다.
+   대신 JS는 ::after의 실측 폭(getComputedStyle(trigger, '::after').width)으로
+   필요한 이동량 dx를 계산해 트리거에 CSS 변수 --tip-dx로 심고,
+   위/아래 뒤집기는 .tip-below 클래스로 토글한다. 실제 위치는
+   app.css fragment의 ::after 규칙이 var(--tip-dx)를 읽어 적용한다.
+   ========================================================================== */
+
+/* A-P1-2 [P1] 푸터 (i) 툴팁 좌측 잘림 — 뷰포트 기준 위치 클램프 + 위/아래 뒤집기
+   근거: 마커 중심 x≈24px, 툴팁 폭 최대 250px 중앙 정렬 → 왼쪽 약 100px 잘림
+   (app.css L459-460, core.js L861 .legal 행 맨 왼쪽 마커).
+   수정 후 계산(320px): 툴팁 폭 250px, 여유 8px → 허용 중심 범위 133~187px.
+   마커 중심 24px이면 dx = +109px으로 툴팁 left를 8px에 맞춥니다.
+   위쪽 공간이 부족하면 아래로 뒤집습니다 (.tip-below, app.css fragment 참조). */
+function clampInfoTip(trigger) {
+  if (!trigger) return;
+  // ::after는 요소가 아니라 의사 요소라 getComputedStyle로 실측합니다.
+  // visibility:hidden 상태에서도 레이아웃 박스는 있어 폭을 잴 수 있습니다.
+  var cs = window.getComputedStyle(trigger, '::after');
+  var tipW = parseFloat(cs.width) || 0;
+  if (!tipW) return;
+  var r = trigger.getBoundingClientRect();
+  var margin = 8;
+  var vw = window.innerWidth || document.documentElement.clientWidth;
+  // 툴팁은 left:50% + translateX(-50%) 기준이므로, 중심을 이동시켜 클램프합니다.
+  var center = r.left + r.width / 2;
+  var half = tipW / 2;
+  var minCenter = margin + half;
+  var maxCenter = vw - margin - half;
+  var clampedCenter = Math.max(minCenter, Math.min(maxCenter, center));
+  var dx = clampedCenter - center;
+  trigger.style.setProperty('--tip-dx', dx + 'px');
+  // 위쪽 공간이 부족하면 아래로 뒤집습니다.
+  var tipH = parseFloat(cs.height) || 0;
+  if (r.top < tipH + 12) trigger.classList.add('tip-below');
+  else trigger.classList.remove('tip-below');
+}
+
+/* 연결 방법 (적용 방식 — 웹 편집기 말미 추가):
+   - 클릭 토글: 원본 (i) IIFE의 토글 행을
+     if (!wasOpen) { t.classList.add("tip-open"); clampInfoTip(t); }
+     로 교체했다. 이 함수는 파일 말미 전역에 두었으므로, IIFE 안에서
+     호출 시점에 전역 스코프에서 찾을 수 있다.
+   - hover/focus-visible으로 열리는 경우도 같은 클램프가 필요하므로, 아래
+     리스너를 파일 말미에 둔다 (원본 IIFE 안과 동일하게 동작한다):
+       mouseover / focusin 시 .la-info[data-tip]에 clampInfoTip(t) 호출.
+   - 푸터 .legal 마커는 app.css fragment의 왼쪽 정렬 안전망이 우선하므로,
+     JS 클램프가 없어도 좌측 잘림은 막힌다. */
+document.addEventListener('mouseover', function (e) {
+  var t = e.target && e.target.closest ? e.target.closest('.la-info[data-tip]') : null;
+  if (t) clampInfoTip(t);
+});
+document.addEventListener('focusin', function (e) {
+  var t = e.target && e.target.closest ? e.target.closest('.la-info[data-tip]') : null;
+  if (t) clampInfoTip(t);
+});
