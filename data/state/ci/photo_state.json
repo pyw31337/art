@@ -168,7 +168,7 @@
         "done": true
       },
       "earth from space": {
-        "page": 40,
+        "page": 41,
         "done": false
       },
       "star cluster": {
@@ -194,7 +194,7 @@
     },
     "p-sea": {
       "sea coast": {
-        "offset": 2000,
+        "offset": 2050,
         "done": false
       },
       "beach sunset": {
@@ -212,7 +212,7 @@
         "done": true
       },
       "meadow landscape": {
-        "offset": 2000,
+        "offset": 2050,
         "done": false
       },
       "autumn forest": {
@@ -222,7 +222,7 @@
     },
     "p-waterfall": {
       "waterfall": {
-        "offset": 2000,
+        "offset": 2050,
         "done": false
       },
       "river canyon": {
@@ -246,7 +246,7 @@
     },
     "p-sky": {
       "sunset clouds": {
-        "offset": 1950,
+        "offset": 2000,
         "done": false
       },
       "sunrise landscape": {
@@ -4203,8 +4203,8 @@
         "done": true
       },
       "quality:art museum interior": {
-        "offset": 550,
-        "done": false
+        "offset": 600,
+        "done": true
       }
     },
     "m-music": {

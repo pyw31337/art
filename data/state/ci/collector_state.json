@@ -1,18 +1,18 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-11T10:50:36+00:00"
+    "updated_at": "2026-12-11T13:08:45+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-11T10:51:54+00:00"
+    "updated_at": "2026-12-11T13:10:17+00:00"
   },
   "met": {
-    "next": 8,
+    "next": 10,
     "streams": {
       "topics": {
-        "word": 42,
-        "got": 262
+        "word": 52,
+        "got": 337
       },
       "paintings:21": {
         "offset": 700,
@@ -30,11 +30,23 @@
         "total": 72,
         "done": true,
         "got": 0
+      },
+      "paintings:14": {
+        "offset": 101,
+        "total": 101,
+        "done": true,
+        "got": 0
+      },
+      "paintings:15": {
+        "offset": 364,
+        "total": 364,
+        "done": true,
+        "got": 0
       }
     },
-    "works": 262,
-    "done_streams": 2,
-    "updated_at": "2026-12-11T10:56:18+00:00"
+    "works": 337,
+    "done_streams": 4,
+    "updated_at": "2026-12-11T13:15:10+00:00"
   },
   "wd": {
     "count": {
@@ -81,25 +93,25 @@
       "skd": 462,
       "kunsthalle_hamburg": 342,
       "kunstmuseum_basel": 332,
-      "oslo": 422,
+      "oslo": 447,
       "wallraf": 360,
       "glyptotek": 83,
-      "nationalmuseum_se": 443,
-      "hermitage": 450,
-      "smk": 406,
+      "nationalmuseum_se": 468,
+      "hermitage": 475,
+      "smk": 407,
       "russian_museum": 404,
-      "tretyakov": 401,
+      "tretyakov": 402,
       "pushkin": 277,
-      "budapest": 435,
-      "fng": 424,
+      "budapest": 447,
+      "fng": 449,
       "hungarian_ng": 397,
       "warsaw": 401,
       "freer": 135,
-      "mfa_boston": 450,
-      "philadelphia": 450,
+      "mfa_boston": 475,
+      "philadelphia": 453,
       "moma": 188,
       "saam": 448,
-      "ycba": 453,
+      "ycba": 461,
       "brooklyn": 273,
       "dia": 475,
       "clark": 450,
@@ -121,7 +133,7 @@
       "npm_taipei": 300,
       "palace_museum": 46
     },
-    "idx": 41,
+    "idx": 63,
     "exhausted": {
       "vatican": 0,
       "sansevero": 0,
@@ -148,7 +160,7 @@
       "targu_jiu": 0,
       "seokguram": 0
     },
-    "updated_at": "2026-12-11T11:00:41+00:00"
+    "updated_at": "2026-12-11T13:19:24+00:00"
   },
   "nga": {
     "per_class": {
@@ -158,7 +170,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-17T09:19:49.669216+00:00",
-    "updated_at": "2026-12-11T10:51:54+00:00"
+    "updated_at": "2026-12-11T13:10:17+00:00"
   },
   "eu": {
     "what:painting": {
@@ -233,7 +245,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 86,
+    "rr": 88,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -506,14 +518,22 @@
       "cursor": "AoREQ3b74PflmAM/DC8xNDIwL2l0ZW1fQU40TVVLNFZTTUpNUzRDTFlOM1pKNjdEV1U2N1c0WE0=",
       "done": false
     },
-    "updated_at": "2026-12-11T10:52:02+00:00"
+    "topic:reading": {
+      "cursor": "AoREQ3uk4YvLgQMvLzc4NS9fNGIyOXF6NDk0",
+      "done": false
+    },
+    "topic:sleep": {
+      "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzlENEIwMDY5XzQwNDRfNEVDRV85NDQ3X0JGOTU1Q0Q4NTMyRQ==",
+      "done": false
+    },
+    "updated_at": "2026-12-11T13:10:24+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 2300
+      "start": 2400
     },
     "unit:NPG": {
-      "start": 2300
+      "start": 2400
     },
     "unit:FSG": {
       "start": 100,
@@ -548,6 +568,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-11T10:51:58+00:00"
+    "updated_at": "2026-12-11T13:10:22+00:00"
   }
 }
