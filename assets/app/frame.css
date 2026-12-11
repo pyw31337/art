@@ -240,6 +240,10 @@ details.more[open] summary::before { content: "−"; }
 .lt-m { color: var(--mute); font-size: max(13px, calc(17px * var(--u))); }
 .lt-d { color: rgba(243,241,236,.82); line-height: 1.6; font-size: max(13px, calc(17px * var(--u))); margin-top: calc(16px * var(--u)); max-width: calc(520px * var(--u)); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .lt-d:empty { display: none; }
+/* 로어서드 하단 고정 링크: 이 작가 더 보기 · 이 테마로 이어 듣기 */
+.lt-links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: calc(14px * var(--u)); }
+.lt-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: max(13px, calc(16px * var(--u))); font-weight: 700; color: #fff; border-bottom: 1px solid rgba(255,255,255,.45); }
+.lt-links a:hover { border-color: #fff; }
 .right { min-width: 0; }
 .subs { margin-bottom: calc(30px * var(--u)); min-height: calc(120px * var(--u)); }
 .no-script .subs, .no-script .doc-only, .no-script .pbar .labels, .no-script .pbar .track { display: none; }

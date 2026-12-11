@@ -260,6 +260,22 @@ function relayout() {
     $("relRow").innerHTML = others.map((w) => `<a class="work-tile" href="${LA.workUrl(w.i, from)}"><div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"', { w: 260, fb: [w.im] })}</div><p class="t">${esc(w.t)}</p><p class="a">${esc(w.y || "")}</p></a>`).join("");
   }).catch(() => {});
 
+  // ------------------------------------------------------------ 하단 고정 링크: 이 작가 더 보기 · 이 테마로 이어 듣기
+  // w/*.html 정적 페이지를 다시 만들지 않고 work.js에서 붙인다 — 이미 배포된 상세 페이지에도 바로 적용된다.
+  (function moreLinks() {
+    const links = [];
+    if (d.artist_id) links.push(`<a class="btn btn-line" href="${LA.collectionUrl("artist", d.artist_id)}">이 작가 더 보기</a>`);
+    const th = d.themes && d.themes[0];
+    if (th) links.push(`<a class="btn btn-primary" href="${LA.frameUrl({ list: "theme:" + th, go: 1 })}">이 테마로 이어 듣기</a>`);
+    if (!links.length) return;
+    const bar = document.createElement("nav");
+    bar.className = "w-morebar";
+    bar.setAttribute("aria-label", "이어서 보기");
+    bar.innerHTML = links.join("");
+    document.body.appendChild(bar);
+    document.body.classList.add("has-morebar");
+  })();
+
   LA.footer();
   LA.registerSW();
 })();

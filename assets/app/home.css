@@ -35,6 +35,15 @@
 .hx .credit { position: absolute; z-index: 2; left: var(--gutter); bottom: 108px; font-size: 11px; color: rgba(255,255,255,.55); }
 .hx .credit a:hover { color: #fff; }
 
+/* 히어로 바로 아래 고정 CTA — 슬라이드와 무관하게 항상 같은 자리.
+   아래 무드바가 위로 84px(모바일 24px) 겹치므로, 그만큼 아래 여백을 둬 버튼이 가려지지 않게 한다. */
+.hero-cta { padding: 22px 0 108px; }
+.hero-cta .wrap { display: flex; justify-content: center; }
+@media (max-width: 820px) {
+  .hero-cta { padding: 18px 0 48px; }
+  .hero-cta .btn { width: 100%; }
+}
+
 /* ---------------------------------------------------------- 지금의 무드 바 (히어로에 겹친다) */
 .moodbar { position: relative; z-index: 4; margin-top: -84px; background: var(--card); border-radius: var(--r-xl); padding: 20px 24px 20px 20px; display: flex; align-items: center; gap: 22px; box-shadow: 0 20px 50px -24px rgba(20,30,30,.35); }
 .moodbar .th { position: relative; width: 120px; height: 88px; border-radius: 14px; overflow: hidden; flex: none; background: var(--bg-2); }

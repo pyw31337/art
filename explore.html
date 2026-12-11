@@ -233,6 +233,8 @@
       const GN = LA.GENRE_NAMES || {};
       const GK = Object.keys(GN);
       const tile = (w) => `<a class="sg-t" href="${LA.workUrl(w.i)}"><span class="ph">${img(w.th, w.t, "", "", { w: 280, f: w.f, r: w.r, fb: [w.im], tall: "crop" })}</span><span class="t">${esc(w.t)}</span><span class="a">${esc(w.a || "")}</span></a>`;
+      const TRY = ["우산", "고양이", "비 오는 날", "눈", "달", "꽃병", "바다", "모네", "조각", "크리스마스"];
+      const tryChips = `<div class="chips">${TRY.map((x) => `<button type="button" class="chip" data-try="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
       let runId = 0;
       const run = async () => {
         const my = ++runId;
@@ -240,48 +242,61 @@
         const u = new URL(location.href); u.searchParams.set("tab", "search"); q ? u.searchParams.set("q", q) : u.searchParams.delete("q"); history.replaceState(null, "", u);
         const out = document.getElementById("sres");
         if (!q) {
-          out.innerHTML = `<div class="s-try"><p class="result-h">이렇게 찾아보세요</p><div class="chips">${["우산", "고양이", "비 오는 날", "눈", "달", "꽃병", "바다", "모네", "조각", "크리스마스"].map((x) => `<button type="button" class="chip" data-try="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>`;
+          out.innerHTML = `<div class="s-try"><p class="result-h">이렇게 찾아보세요</p>${tryChips}</div>`;
           return;
         }
-        out.innerHTML = `<p class="empty">찾는 중…</p>`;
         const ql = q.toLowerCase();
+        // 패싯(작가·미술관·테마)은 이미 받은 facets에서 바로 맞춘다 — 인덱스를 기다리지 않고 먼저 보인다.
         const artists = f.artists.filter((a) => (a.name + " " + (a.name_en || "")).toLowerCase().includes(ql)).slice(0, 12);
         const museums = f.museums.filter((m) => (m.name + " " + (m.name_en || "") + " " + (m.city || "")).toLowerCase().includes(ql));
         const themes = f.themes.filter((t) => (t.name + " " + (t.desc || "")).toLowerCase().includes(ql)).slice(0, 8);
-        const [works, topics] = await Promise.all([LA.search(q, 600), (LA.searchTopics ? LA.searchTopics(q) : Promise.resolve([])).catch(() => [])]);
+        const facetHtml = (museums.length ? `<p class="result-h">미술관</p><div class="chips">${museums.map((m) => `<a class="chip" href="${LA.collectionUrl("museum", m.id)}">${esc(m.name)} <small>${fmt(m.count)}</small></a>`).join("")}</div>` : "")
+          + (artists.length ? `<p class="result-h">작가</p><div class="chips">${artists.map((a) => `<a class="chip" href="${LA.collectionUrl("artist", a.id)}">${esc(a.name)} <small>${fmt(a.count)}</small></a>`).join("")}</div>` : "")
+          + (themes.length ? `<p class="result-h">테마</p><div class="chips">${themes.map((t) => `<a class="chip" href="${LA.collectionUrl("theme", t.id)}">${esc(t.name)} <small>${fmt(t.count)}</small></a>`).join("")}</div>` : "");
+        // 인덱스(10개 파트·총 24MB)가 오는 동안 카드 형태 스켈레톤을 먼저 보인다.
+        const skel = `<div class="sg-grid" aria-hidden="true">${"<div class=\"sg-t\"><span class=\"ph skeleton\"></span><span class=\"sk-t skeleton\"></span><span class=\"sk-a skeleton\"></span></div>".repeat(10)}</div>`;
+        out.innerHTML = facetHtml + skel;
+        let works = [], topics = [], done = false;
+        const paint = () => {
+          const by = {};
+          works.forEach((w) => { const g = w.g && GN[w.g] ? w.g : "painting"; (by[g] = by[g] || []).push(w); });
+          const groups = GK.filter((g) => by[g] && by[g].length);
+          const n = works.length;
+          const play = LA.frameUrl({ list: "search:" + q, mode: "cinematic", go: 1 });
+          const strong = topics.filter((t) => t.score >= 2);
+          let h = "";
+          if (n || strong.length) {
+            h += `<section class="s-hero">
+              <div class="s-hero-tx"><p class="k">통합 검색</p><h2>‘${esc(q)}’ <span>${n >= 600 ? "600점 이상" : fmt(n) + "점"}</span></h2>
+                <p class="d">${groups.map((g) => `${esc(GN[g])} ${fmt(by[g].length)}`).join(" · ") || "주제 목록"}</p></div>
+              <a class="btn btn-teal s-play" href="${play}">${icon("play")}<span>액자로 보기</span></a>
+            </section>`;
+            if (strong.length) h += `<div class="chips s-topics">${strong.map((t) => `<a class="chip" href="${LA.frameUrl({ list: t.ref, mode: "cinematic", go: 1 })}">▶ ${esc(t.name)} 주제 <small>${fmt(t.count)}점</small></a>`).join("")}</div>`;
+            if (groups.length > 1) h += `<nav class="s-jump" aria-label="장르로 건너뛰기">${groups.map((g) => `<a href="#sg-${g}">${esc(GN[g])} <small>${fmt(by[g].length)}</small></a>`).join("")}</nav>`;
+          }
+          h += facetHtml;
+          groups.forEach((g) => {
+            const L = by[g];
+            h += `<section class="sg" id="sg-${g}"><div class="sg-h"><h3>${esc(GN[g])}</h3><small>${fmt(L.length)}점</small>${L.length > 10 ? `<button type="button" class="sg-more" data-g="${g}">모두 보기</button>` : ""}</div>
+              <div class="sg-grid" data-g="${g}">${L.slice(0, 10).map(tile).join("")}</div></section>`;
+          });
+          if (!done) {
+            if (!n) h += skel;
+            else h += `<p class="s-more" role="status">더 찾는 중…</p>`;
+          }
+          if (done && !n && !museums.length && !artists.length && !themes.length) h += `<p class="empty">‘${esc(q)}’ 검색 결과가 없어요. 다른 낱말이나 영어로도 찾아보세요.</p><div class="s-try">${tryChips}</div>`;
+          out.innerHTML = h;
+          out.querySelectorAll(".sg-more").forEach((bt) => bt.addEventListener("click", () => {
+            const grid = out.querySelector(`.sg-grid[data-g="${bt.dataset.g}"]`);
+            const open = bt.dataset.open === "1";
+            grid.innerHTML = (open ? by[bt.dataset.g].slice(0, 10) : by[bt.dataset.g].slice(0, 200)).map(tile).join("");
+            bt.dataset.open = open ? "" : "1"; bt.textContent = open ? "모두 보기" : "접기";
+          }));
+        };
+        if (LA.searchTopics) LA.searchTopics(q).then((t) => { if (my !== runId) return; topics = t || []; paint(); }).catch(() => {});
+        const found = await LA.search(q, 600, { onBatch: (partial, d) => { if (my !== runId) return; works = partial; done = d; paint(); } });
         if (my !== runId) return;
-        const by = {};
-        works.forEach((w) => { const g = w.g && GN[w.g] ? w.g : "painting"; (by[g] = by[g] || []).push(w); });
-        const groups = GK.filter((g) => by[g] && by[g].length);
-        const n = works.length;
-        const play = LA.frameUrl({ list: "search:" + q, mode: "cinematic", go: 1 });
-        const strong = topics.filter((t) => t.score >= 2);
-        let h = "";
-        if (n || strong.length) {
-          h += `<section class="s-hero">
-            <div class="s-hero-tx"><p class="k">통합 검색</p><h2>‘${esc(q)}’ <span>${n >= 600 ? "600점 이상" : fmt(n) + "점"}</span></h2>
-              <p class="d">${groups.map((g) => `${esc(GN[g])} ${fmt(by[g].length)}`).join(" · ") || "주제 목록"}</p></div>
-            <a class="btn btn-teal s-play" href="${play}">${icon("play")}<span>액자로 보기</span></a>
-          </section>`;
-          if (strong.length) h += `<div class="chips s-topics">${strong.map((t) => `<a class="chip" href="${LA.frameUrl({ list: t.ref, mode: "cinematic", go: 1 })}">▶ ${esc(t.name)} 주제 <small>${fmt(t.count)}점</small></a>`).join("")}</div>`;
-          if (groups.length > 1) h += `<nav class="s-jump" aria-label="장르로 건너뛰기">${groups.map((g) => `<a href="#sg-${g}">${esc(GN[g])} <small>${fmt(by[g].length)}</small></a>`).join("")}</nav>`;
-        }
-        if (museums.length) h += `<p class="result-h">미술관</p><div class="chips">${museums.map((m) => `<a class="chip" href="${LA.collectionUrl("museum", m.id)}">${esc(m.name)} <small>${fmt(m.count)}</small></a>`).join("")}</div>`;
-        if (artists.length) h += `<p class="result-h">작가</p><div class="chips">${artists.map((a) => `<a class="chip" href="${LA.collectionUrl("artist", a.id)}">${esc(a.name)} <small>${fmt(a.count)}</small></a>`).join("")}</div>`;
-        if (themes.length) h += `<p class="result-h">테마</p><div class="chips">${themes.map((t) => `<a class="chip" href="${LA.collectionUrl("theme", t.id)}">${esc(t.name)} <small>${fmt(t.count)}</small></a>`).join("")}</div>`;
-        groups.forEach((g) => {
-          const L = by[g];
-          h += `<section class="sg" id="sg-${g}"><div class="sg-h"><h3>${esc(GN[g])}</h3><small>${fmt(L.length)}점</small>${L.length > 10 ? `<button type="button" class="sg-more" data-g="${g}">모두 보기</button>` : ""}</div>
-            <div class="sg-grid" data-g="${g}">${L.slice(0, 10).map(tile).join("")}</div></section>`;
-        });
-        if (!n && !museums.length && !artists.length && !themes.length) h += `<p class="empty">‘${esc(q)}’ 검색 결과가 없어요. 다른 낱말이나 영어로도 찾아보세요.</p>`;
-        out.innerHTML = h;
-        out.querySelectorAll(".sg-more").forEach((bt) => bt.addEventListener("click", () => {
-          const grid = out.querySelector(`.sg-grid[data-g="${bt.dataset.g}"]`);
-          const open = bt.dataset.open === "1";
-          grid.innerHTML = (open ? by[bt.dataset.g].slice(0, 10) : by[bt.dataset.g].slice(0, 200)).map(tile).join("");
-          bt.dataset.open = open ? "" : "1"; bt.textContent = open ? "모두 보기" : "접기";
-        }));
+        works = found; done = true; paint();
       };
       let t = null;
       document.getElementById("sq").addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 280); });
