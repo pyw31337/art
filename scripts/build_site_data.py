@@ -55,6 +55,7 @@ SHARDS = 128
 sys.path.insert(0, str(ROOT / "scripts"))
 from lib import catalog as cat_lib  # noqa: E402
 from lib.r2 import public_url  # noqa: E402
+from lib.blurb import short_blurb  # noqa: E402
 from collect.photo_collector import PHOTO_THEMES  # noqa: E402
 from lib import unified  # noqa: E402
 PHOTO_THEME_NAMES = {t[0]: (t[1], t[2]) for t in PHOTO_THEMES}
@@ -685,6 +686,8 @@ def main():
             ko_dup[(w_["artist_id"], title_key(en_))] += 1
     for w in works.values():
         w["year_n"] = year_num(w.get("year"))
+        w["artist"] = clean(w.get("artist")) or w.get("artist") or ""   # 원천 작가명의 &middot; 같은 엔티티
+        w["artist_en"] = clean(w.get("artist_en")) or w.get("artist_en") or ""
         name_key = w["artist_en"] or w["artist"]
         w["artist_id"] = None if is_unknown(name_key) or is_unknown(w["artist"]) else ("a-" + (slug(name_key) or hashlib.md5(name_key.encode()).hexdigest()[:10]))
         themes = classify(w, w.get("tags", ""))
@@ -823,7 +826,7 @@ def main():
         museums.append({
             "id": mid, "name": label, "name_en": meta.get("name_en") or "", "city": meta.get("city") or "",
             "desc": meta.get("description") or "", "count": len(items), "cover": cover,
-            "thumb": rep["thumb"],
+            "thumb": rep["thumb"], "short": short_blurb(meta.get("description") or "", mid),
         })
         for w in items:
             w["museum_name"] = label

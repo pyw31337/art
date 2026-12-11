@@ -76,7 +76,7 @@
       stats([[f.museums.length, "곳"], [f.museums.reduce((s, m) => s + (m.count || 0), 0), "점"]]);
       const mp = (f.collections || []).find((c) => c.id === "special:masterpieces");
       view.innerHTML = `<section class="grp" style="margin-top:36px"><div class="grp-h"><h3>오픈액세스 미술관</h3><span class="n">매일 새로 받아와요</span></div>
-          <div class="xg lg">${major.map((m) => card({ lg: 1, href: LA.collectionUrl("museum", m.id), play: LA.frameUrl({ list: "museum:" + m.id, go: 1 }), th: m.thumb || m.cover, fb: [m.cover], f: m.f, title: m.name, meta: `${m.city || m.name_en || ""} · ${fmt(m.count)}점`, desc: m.desc })).join("")}</div></section>
+          <div class="xg lg">${major.map((m) => card({ lg: 1, href: LA.collectionUrl("museum", m.id), play: LA.frameUrl({ list: "museum:" + m.id, go: 1 }), th: m.thumb || m.cover, fb: [m.cover], f: m.f, title: m.name, meta: `${m.city || m.name_en || ""} · ${fmt(m.count)}점`, desc: m.short || m.desc })).join("")}</div></section>
         ${mp && mp.count ? `<section class="grp"><div class="grp-h"><h3>명작 소장처</h3><span class="n">${fmt(mp.count)}점</span></div>
           <div class="xg lg">${card({ lg: 1, href: LA.collectionUrl("special", "masterpieces"), play: LA.frameUrl({ list: mp.id, go: 1 }), th: mp.thumb || mp.cover, fb: [mp.cover], f: mp.f, title: mp.name, meta: `여러 미술관의 대표작 · ${fmt(mp.count)}점`, desc: minor.map((m) => m.name).slice(0, 6).join(" · ") + " 등 소장 작품이 적은 곳의 명작을 한곳에 모았습니다." })}</div></section>` : ""}
         ${minor.length ? `<section class="grp"><div class="grp-h"><h3>소장처별로 보기</h3><p>수집이 늘어나면 위 카드로 올라갑니다</p></div>
@@ -170,7 +170,7 @@
     // ---------------------------------------------------------------- 작가
     if (tab === "artist") {
       head("작가", "작가 한 명의 방을 통째로 액자에 걸어 보세요.");
-      stats([[f.artists.filter((a) => a.count >= 10).length, "명 (10점 이상)"], [f.artists.length, "명 전체"]]);
+      stats([[f.artists.length, "명"], [f.artists.filter((a) => a.count >= 10).length, "명은 10점 이상"]]);
       const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
       const initial = (s) => {
         const c = (s || "").charCodeAt(0);
@@ -186,42 +186,47 @@
       const mv = (LA.MOVEMENTS || []).map((m) => `<button type="button" class="chip" data-mv="${m.id}">${esc(m.name)}</button>`).join("");
       view.innerHTML = `<div class="toolbar">
           <label class="fsearch">${icon("search")}<span class="sr-only">작가 이름</span><input id="aq" type="search" placeholder="작가 이름 (한글/영문)"></label>
-          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><label class="toggle"><input type="checkbox" id="afew"> 작품이 적은 작가도</label>
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><label class="toggle"><input type="checkbox" id="afew"> 작품 10점 이상인 작가만</label>
           <select class="sort" id="asort" aria-label="정렬"><option value="count">작품 많은 순</option><option value="name">이름순</option></select></div></div>
         ${natChips}
         ${mv ? `<div class="chips" id="mvs" style="margin-bottom:14px"><button type="button" class="chip" data-mv="" aria-pressed="true">모든 사조</button>${mv}</div>` : ""}
         <div class="initials" id="ini">${keys.map((k, i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${k}</button>`).join("")}</div>
-        <div class="ag" id="agrid"></div>`;
-      let key = "전체", mvId = "", natId = "";
+        <p class="sub" id="acount" style="margin:0 0 12px;color:var(--mute);font-size:14px"></p><div class="ag" id="agrid"></div><p style="text-align:center;margin-top:28px"><button type="button" class="chip" id="amore" hidden></button></p>`;
+      let key = "전체", mvId = "", natId = "", shown = 120;
       const draw = () => {
         const q = document.getElementById("aq").value.trim().toLowerCase();
-        const few = document.getElementById("afew").checked || !!q || natId === "한국"; // 한국 작가는 작품이 적어도 모두 보여 준다
+        const few = !document.getElementById("afew").checked || !!q; // 기본은 작품이 적은 작가까지 모두 보여 준다
         const mvSet = mvId ? new Set(((LA.MOVEMENTS || []).find((m) => m.id === mvId) || {}).ids || []) : null;
         let list = f.artists.filter((a) => (few || a.count >= 10 || mvSet) && (!mvSet || mvSet.has(a.id)) && (!natId || nat[a.id] === natId) && (!q || (a.name + " " + (a.name_en || "")).toLowerCase().includes(q)) && (key === "전체" || initial(a.name) === key));
         if (document.getElementById("asort").value === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "ko"));
-        document.getElementById("agrid").innerHTML = list.length ? list.slice(0, 300).map((a) => `
+        document.getElementById("acount").textContent = list.length ? `${fmt(list.length)}명` + (list.length > shown ? ` 중 ${fmt(shown)}명을 보고 있어요` : "") : "";
+        document.getElementById("agrid").innerHTML = list.length ? list.slice(0, shown).map((a) => `
           <a href="${LA.collectionUrl("artist", a.id)}"><div class="ph">${img(a.avatar || a.thumb, "", "", "", { w: 160, f: a.avatar ? null : a.f, fb: [a.thumb] })}</div>
           <b>${esc(a.name)}</b><span>${a.life ? esc(a.life) + " · " : ""}${fmt(a.count)}점</span></a>`).join("")
           : `<p class="empty" style="grid-column:1/-1">조건에 맞는 작가가 없습니다.</p>`;
+        const more = document.getElementById("amore");
+        more.hidden = list.length <= shown;
+        more.textContent = `작가 더 보기 (${fmt(Math.min(240, list.length - shown))}명)`;
+        more.onclick = () => { shown += 240; draw(); };
       };
-      ["aq", "asort", "afew"].forEach((id) => document.getElementById(id).addEventListener(id === "aq" ? "input" : "change", draw));
+      ["aq", "asort", "afew"].forEach((id) => document.getElementById(id).addEventListener(id === "aq" ? "input" : "change", () => { shown = 120; draw(); }));
       document.getElementById("ini").addEventListener("click", (e) => {
         const b = e.target.closest("button"); if (!b) return;
-        key = b.dataset.k;
+        key = b.dataset.k; shown = 120;
         document.querySelectorAll("#ini button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
         draw();
       });
       const nats = document.getElementById("nats");
       if (nats) nats.addEventListener("click", (e) => {
         const b = e.target.closest("[data-nat]"); if (!b) return;
-        natId = b.dataset.nat;
+        natId = b.dataset.nat; shown = 120;
         nats.querySelectorAll("[data-nat]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
         draw();
       });
       const mvs = document.getElementById("mvs");
       if (mvs) mvs.addEventListener("click", (e) => {
         const b = e.target.closest("[data-mv]"); if (!b) return;
-        mvId = b.dataset.mv;
+        mvId = b.dataset.mv; shown = 120;
         mvs.querySelectorAll("[data-mv]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
         draw();
       });

@@ -22,6 +22,9 @@
     .c-hero .kind { font-size: 13px; letter-spacing: .08em; color: var(--teal-ink); font-weight: 700; text-transform: uppercase; }
     .c-hero h1 { font-family: var(--font-serif); font-size: clamp(34px, 4.8vw, 62px); font-weight: 600; letter-spacing: -0.05em; line-height: 1.14; margin: 12px 0 8px; }
     .c-hero .sub { color: rgba(255,255,255,.82); font-size: 15px; }
+    .c-hero .desc.open { display: block; -webkit-line-clamp: unset; overflow: visible; }
+    .c-hero .desc-more { margin-top: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); background: transparent; color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+    .c-hero .desc-more:hover { background: rgba(255,255,255,.16); }
     .c-hero .desc { max-width: 62ch; color: rgba(255,255,255,.88); margin-top: 14px; font-size: 16px; line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .c-hero .hero-credit { position: absolute; z-index: 2; right: var(--gutter); bottom: 16px; font-size: 12px; color: rgba(255,255,255,.62); }
     .c-hero .hero-credit:hover { color: #fff; }
@@ -197,6 +200,17 @@
     const subParts = type === "artist" ? [meta.name_en, meta.life, meta.nation] : type === "museum" ? [meta.name_en, meta.city] : [meta.desc];
     document.getElementById("sub").textContent = subParts.filter(Boolean).join(" · ");
     document.getElementById("desc").textContent = meta.bio || (type === "museum" ? meta.desc : "") || "";
+    // 설명이 세 줄을 넘으면 접기/펼치기 버튼을 붙인다 (본문 설명·미술관 소개글 둘 다)
+    const clampToggle = (d) => {
+      if (!d || d.dataset.clamp) return; d.dataset.clamp = "1";
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "desc-more"; b.textContent = "더 보기"; b.hidden = true; b.setAttribute("aria-expanded", "false");
+      d.insertAdjacentElement("afterend", b);
+      const sync = () => { if (!d.classList.contains("open")) b.hidden = !(d.scrollHeight > d.clientHeight + 2); };
+      b.onclick = () => { const o = d.classList.toggle("open"); b.textContent = o ? "접기" : "더 보기"; b.setAttribute("aria-expanded", String(o)); };
+      requestAnimationFrame(sync); setTimeout(sync, 400); addEventListener("resize", sync);
+    };
+    clampToggle(document.getElementById("desc"));
 
     // 작가 전용 심층 스토리 & 인터랙티브 타임라인 섹션 (본문 상단에 매거진 형식으로 렌더링)
     if (type === "artist") {
@@ -402,7 +416,7 @@
           .filter(([, v]) => v && String(v).trim() && v !== "-");
         mEl.innerHTML = `
           <div class="museum-dossier-card">
-            ${mData.intro ? `<p class="desc" style="margin-top:4px">${esc(mData.intro)}</p>` : ""}
+            ${mData.intro ? `<p class="desc" id="introDesc" style="margin-top:4px">${esc(mData.intro)}</p>` : ""}
             ${facts.length ? `<dl class="museum-facts-grid" style="margin-top:18px">${facts.map(([k, v]) => `<div class="m-fact-item"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
 
             ${mData.highlights && mData.highlights.length ? `
@@ -418,6 +432,7 @@
             </div>
           </div>
         `;
+        clampToggle(document.getElementById("introDesc"));
       }
     }
 
