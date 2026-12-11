@@ -278,7 +278,7 @@
       const tl = this.d.timeline();
       const i = this._lineAt(ms);
       this.tip.hidden = false;
-      this.tip.style.left = Math.max(8, Math.min(92, (ms / tl.dur) * 100)) + "%";
+      showTipClamped(this.track, this.tip, ms / tl.dur);
       this.tip.querySelector("b").textContent = fmt(ms);
       this.tip.querySelector("span").textContent = (this.d.lines[i] || {}).t || "";
     }
@@ -334,3 +334,49 @@
   window.LA.Docent = Docent;
   window.LA.DocentBar = DocentBar;
 })();
+
+/* ==========================================================================
+   art — 320px P1/P2 수정 준비 (JS FRAGMENT — 전체 파일이 아님)
+   ⚠ 원본 docent.js 전체가 아닙니다. 아래는 현재 main 대조
+   (2026-12-11 18:19 KST, main 7a20c90c12a0)를 근거로 만든 교체용 로직입니다.
+   PR 적용 시 원본 _showTip의 위치 계산 부분을 아래 로직으로 교체하세요.
+   ========================================================================== */
+
+/* A-P2-7 [P2] 도슨트 재생바 말풍선 양끝 잘림
+   근거: .dbar-tip { transform: translateX(-50%); width: max-content;
+   max-width: min(320px, 70vw); } (app.css L359-360). 320px에서 트랙 폭 약 134px,
+   말풍선 최대 224px라 트랙 양끝에서 .docent { overflow: hidden }
+   (work.css L80)에 잘림.
+   원본 _showTip (docent.js L277-285)은 left를 8%~92%로만 클램프한다:
+     this.tip.style.left = Math.max(8, Math.min(92, (ms / tl.dur) * 100)) + "%";
+   left 단위는 %가 맞다(재대조로 확인 — 구판 NOTE의 단위 불확실성은 해소).
+   8%~92%는 말풍선 폭을 고려하지 않아, 말풍선 절반(최대 112px)이
+   트랙 밖으로 나갈 수 있다.
+   수정 후: 말풍선 실제 폭의 절반만큼 여유를 두고 중심 위치를 클램프합니다.
+   320px 계산: 트랙 134px, 말풍선 224px이면 절반 112px이 트랙 폭에 육박해
+   사실상 중앙 부근에만 둘 수 있습니다. 이때는 말풍선 폭 자체를 CSS에서
+   max-width: calc(100% - 16px)로 줄인 값(work.css fragment 참조)으로
+   다시 계산하므로, 아래 코드는 렌더링된 말풍선 폭을 실측해 클램프합니다.
+   _showTip은 tip.hidden = false를 먼저 하므로 실측이 가능하다. */
+function showTipClamped(trackEl, tipEl, ratio) {
+  if (!trackEl || !tipEl) return;
+  var trackRect = trackEl.getBoundingClientRect();
+  var tipRect = tipEl.getBoundingClientRect();
+  var half = tipRect.width / 2;
+  // 말풍선 중심이 트랙을 벗어나지 않게, 절반 폭만큼 여유를 둡니다.
+  var minX = half;
+  var maxX = Math.max(half, trackRect.width - half);
+  var x = Math.max(minX, Math.min(maxX, ratio * trackRect.width));
+  var clampedRatio = trackRect.width > 0 ? x / trackRect.width : ratio;
+  tipEl.style.left = (clampedRatio * 100) + '%';
+  // tip의 transform: translateX(-50%)은 유지합니다.
+}
+
+/* 연결 방법 (원본 docent.js _showTip L277-285):
+   아래 한 줄을
+     this.tip.style.left = Math.max(8, Math.min(92, (ms / tl.dur) * 100)) + "%";
+   에서
+     showTipClamped(this.track, this.tip, ms / tl.dur);
+   로 교체하고, 위 헬퍼를 같은 클래스 파일에 둔다.
+   (showTipClamped는 _showTip 밖의 독립 함수로 두거나 클래스 메서드로
+   넣어도 된다. this.track은 _showTip이 있는 DocentBar의 트랙 요소다.) */
