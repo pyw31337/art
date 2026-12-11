@@ -130,6 +130,13 @@
   <script>
   (function () {
     "use strict";
+    // ?q= 딥링크: 홈에 ?q=고흐 로 직접 들어오면 Enter로 검색한 것과 같은
+    // 검색 결과(explore.html?tab=search&q=...)로 바로 이동한다.
+    // (기존에는 core.js 머리말이 검색창 값만 채우고 홈에 머물렀다.)
+    // replace()라서 뒤로 가기가 홈(?q=)에 걸려 다시 튀지 않는다.
+    // 빈 검색어(?q= / 공백만)는 홈에 그대로 둔다.
+    var _q = new URLSearchParams(location.search).get("q");
+    if (_q && _q.trim()) { location.replace("explore.html?tab=search&q=" + encodeURIComponent(_q.trim())); return; }
     const { esc, fmt, img, fattr, frameUrl, workUrl, collectionUrl, icon } = LA;
     LA.header("home", { overlay: true });
     LA.footer();
