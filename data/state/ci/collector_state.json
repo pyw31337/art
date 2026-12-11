@@ -1,18 +1,18 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-11T13:08:45+00:00"
+    "updated_at": "2026-12-11T22:02:27+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-11T13:10:17+00:00"
+    "updated_at": "2026-12-11T22:02:32+00:00"
   },
   "met": {
-    "next": 10,
+    "next": 12,
     "streams": {
       "topics": {
-        "word": 52,
-        "got": 337
+        "word": 68,
+        "got": 412
       },
       "paintings:21": {
         "offset": 700,
@@ -42,11 +42,21 @@
         "total": 364,
         "done": true,
         "got": 0
+      },
+      "paintings:16": {
+        "done": true,
+        "got": 0
+      },
+      "paintings:17": {
+        "offset": 416,
+        "total": 416,
+        "done": true,
+        "got": 0
       }
     },
-    "works": 337,
-    "done_streams": 4,
-    "updated_at": "2026-12-11T13:15:10+00:00"
+    "works": 412,
+    "done_streams": 6,
+    "updated_at": "2026-12-11T22:05:45+00:00"
   },
   "wd": {
     "count": {
@@ -111,18 +121,18 @@
       "philadelphia": 453,
       "moma": 188,
       "saam": 448,
-      "ycba": 461,
+      "ycba": 462,
       "brooklyn": 273,
-      "dia": 475,
-      "clark": 450,
-      "walters": 456,
+      "dia": 500,
+      "clark": 456,
+      "walters": 481,
       "toledo": 188,
-      "nelson_atkins": 127,
-      "indianapolis": 475,
-      "mia": 475,
-      "slam": 406,
-      "lacma": 475,
-      "mfah": 475,
+      "nelson_atkins": 128,
+      "indianapolis": 500,
+      "mia": 500,
+      "slam": 407,
+      "lacma": 491,
+      "mfah": 500,
       "getty": 455,
       "tokyo_nm": 48,
       "art_gallery_nsw": 219,
@@ -158,9 +168,10 @@
       "chatsworth": 0,
       "padua": 0,
       "targu_jiu": 0,
-      "seokguram": 0
+      "seokguram": 0,
+      "korean_masters": 0
     },
-    "updated_at": "2026-12-11T13:19:24+00:00"
+    "updated_at": "2026-12-11T22:08:59+00:00"
   },
   "nga": {
     "per_class": {
@@ -170,7 +181,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-17T09:19:49.669216+00:00",
-    "updated_at": "2026-12-11T13:10:17+00:00"
+    "updated_at": "2026-12-11T22:02:32+00:00"
   },
   "eu": {
     "what:painting": {
@@ -245,7 +256,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 88,
+    "rr": 90,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -526,14 +537,22 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzlENEIwMDY5XzQwNDRfNEVDRV85NDQ3X0JGOTU1Q0Q4NTMyRQ==",
       "done": false
     },
-    "updated_at": "2026-12-11T13:10:24+00:00"
+    "topic:walk": {
+      "cursor": "AoREQ3Cmy46MigMtLzYyOC9QYl84NTkyMQ==",
+      "done": false
+    },
+    "topic:picnic": {
+      "cursor": "AoREQX/C96iWogM4LzE2NTIvQk9UQU5ZWFdBR1gxMzIyMzIw",
+      "done": false
+    },
+    "updated_at": "2026-12-11T22:02:39+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 2400
+      "start": 2500
     },
     "unit:NPG": {
-      "start": 2400
+      "start": 2500
     },
     "unit:FSG": {
       "start": 100,
@@ -568,6 +587,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-11T13:10:22+00:00"
+    "updated_at": "2026-12-11T22:02:36+00:00"
   }
 }

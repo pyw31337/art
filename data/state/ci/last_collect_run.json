@@ -1,16 +1,16 @@
 {
   "node": "ci",
-  "started_at": "2026-12-11T13:08:34+00:00",
+  "started_at": "2026-12-11T22:02:14+00:00",
   "sources": {
     "aic": {
       "status": "success",
       "new": 0,
-      "seconds": 11.4
+      "seconds": 13.0
     },
     "cma": {
       "status": "success",
       "new": 0,
-      "seconds": 91.6
+      "seconds": 5.1
     },
     "nga": {
       "status": "success",
@@ -20,27 +20,27 @@
     "si": {
       "status": "success",
       "new": 150,
-      "seconds": 5.1
+      "seconds": 3.5
     },
     "eu": {
       "status": "success",
       "new": 150,
-      "seconds": 2.6
+      "seconds": 3.0
     },
     "met": {
       "status": "partial",
       "new": 75,
-      "seconds": 285.3,
-      "errors": 10,
-      "error": "요청 실패 10회 (403 차단 8회)"
+      "seconds": 186.5,
+      "errors": 6,
+      "error": "요청 실패 6회 (403 차단 2회)"
     },
     "wd": {
       "status": "success",
       "new": 150,
-      "seconds": 253.9
+      "seconds": 194.1
     }
   },
-  "finished_at": "2026-12-11T13:19:24+00:00",
+  "finished_at": "2026-12-11T22:08:59+00:00",
   "total_new": 525,
-  "catalog_total": 79170
+  "catalog_total": 80922
 }
