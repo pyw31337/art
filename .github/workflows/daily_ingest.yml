@@ -84,6 +84,13 @@ jobs:
         timeout-minutes: 3
         run: python scripts/collect/unsplash_collector.py --max-calls 45
 
+      - name: Korean painters by name (e-museum OPEN API — 정선·김홍도 등 이름으로 먼저 찾기)
+        id: emuseum_artists
+        # 호출 한도를 전수 수집이 다 쓰기 전에, 한국 화가 이름 검색을 먼저 돌린다. 커서(qa/qn)는 따로 저장한다.
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python -u scripts/collect/emuseum_collector.py --artists --max-calls 400 --budget 300 --max-seconds 900
+
       - name: Korean museum works (e-museum OPEN API, KOGL types; originals to R2)
         id: emuseum_works
         # 자체 시간 상한을 둔다 — 30분을 다 쓰다 job 이 잘리면 커서가 저장되지 않는다.
