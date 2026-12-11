@@ -124,6 +124,12 @@ def main():
             print(f"  {ko}: 공용 분류 없음")
             continue
         info = commons_info(fl, 1920)
+        for _ in range(3):  # 일시 오류로 빠진 파일은 다시 묻는다
+            miss = [f for f in fl if f not in info]
+            if not miss:
+                break
+            time.sleep(5)
+            info.update(commons_info(miss, 1920))
         n = 0
         for f in fl:
             rid = "cm_" + hashlib.sha1(f.encode()).hexdigest()[:14]

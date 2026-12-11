@@ -151,7 +151,7 @@
 <!-- /brand:brand-2026-12-07 -->
 </head>
 <body>
-  <section class="c-hero" id="hero"><div class="wrap"><p class="kind" id="kind"></p><h1 id="title" class="skeleton" style="width:50%;height:1.2em;border-radius:8px"></h1><p class="sub" id="sub"></p><p class="desc" id="desc"></p><button type="button" class="desc-more" id="descMore" aria-expanded="false" hidden>더 보기</button><div id="museumDossier"></div><div class="c-actions" id="actions"></div></div></section>
+  <section class="c-hero" id="hero"><div class="wrap"><p class="kind" id="kind"></p><h1 id="title" class="skeleton" style="width:50%;height:1.2em;border-radius:8px"></h1><p class="sub" id="sub"></p><p class="desc" id="desc"></p><div id="museumDossier"></div><div class="c-actions" id="actions"></div></div></section>
   <main class="wrap">
     <section id="artistStorySection"></section>
     <div class="toolbar">
@@ -200,16 +200,17 @@
     const subParts = type === "artist" ? [meta.name_en, meta.life, meta.nation] : type === "museum" ? [meta.name_en, meta.city] : [meta.desc];
     document.getElementById("sub").textContent = subParts.filter(Boolean).join(" · ");
     document.getElementById("desc").textContent = meta.bio || (type === "museum" ? meta.desc : "") || "";
-    // 설명이 세 줄을 넘으면 접기/펼치기 버튼을 보여 준다
-    (() => {
-      const d = document.getElementById("desc"), b = document.getElementById("descMore");
-      const sync = () => {
-        const open = d.classList.contains("open");
-        if (!open) b.hidden = !(d.scrollHeight > d.clientHeight + 2); // 접힌 상태에서만 잘림 여부를 잰다
-      };
+    // 설명이 세 줄을 넘으면 접기/펼치기 버튼을 붙인다 (본문 설명·미술관 소개글 둘 다)
+    const clampToggle = (d) => {
+      if (!d || d.dataset.clamp) return; d.dataset.clamp = "1";
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "desc-more"; b.textContent = "더 보기"; b.hidden = true; b.setAttribute("aria-expanded", "false");
+      d.insertAdjacentElement("afterend", b);
+      const sync = () => { if (!d.classList.contains("open")) b.hidden = !(d.scrollHeight > d.clientHeight + 2); };
       b.onclick = () => { const o = d.classList.toggle("open"); b.textContent = o ? "접기" : "더 보기"; b.setAttribute("aria-expanded", String(o)); };
       requestAnimationFrame(sync); setTimeout(sync, 400); addEventListener("resize", sync);
-    })();
+    };
+    clampToggle(document.getElementById("desc"));
 
     // 작가 전용 심층 스토리 & 인터랙티브 타임라인 섹션 (본문 상단에 매거진 형식으로 렌더링)
     if (type === "artist") {
@@ -415,7 +416,7 @@
           .filter(([, v]) => v && String(v).trim() && v !== "-");
         mEl.innerHTML = `
           <div class="museum-dossier-card">
-            ${mData.intro ? `<p class="desc" style="margin-top:4px">${esc(mData.intro)}</p>` : ""}
+            ${mData.intro ? `<p class="desc" id="introDesc" style="margin-top:4px">${esc(mData.intro)}</p>` : ""}
             ${facts.length ? `<dl class="museum-facts-grid" style="margin-top:18px">${facts.map(([k, v]) => `<div class="m-fact-item"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
 
             ${mData.highlights && mData.highlights.length ? `
@@ -431,6 +432,7 @@
             </div>
           </div>
         `;
+        clampToggle(document.getElementById("introDesc"));
       }
     }
 

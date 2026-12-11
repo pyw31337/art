@@ -686,6 +686,8 @@ def main():
             ko_dup[(w_["artist_id"], title_key(en_))] += 1
     for w in works.values():
         w["year_n"] = year_num(w.get("year"))
+        w["artist"] = clean(w.get("artist")) or w.get("artist") or ""   # 원천 작가명의 &middot; 같은 엔티티
+        w["artist_en"] = clean(w.get("artist_en")) or w.get("artist_en") or ""
         name_key = w["artist_en"] or w["artist"]
         w["artist_id"] = None if is_unknown(name_key) or is_unknown(w["artist"]) else ("a-" + (slug(name_key) or hashlib.md5(name_key.encode()).hexdigest()[:10]))
         themes = classify(w, w.get("tags", ""))
