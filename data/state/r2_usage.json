@@ -1,25 +1,25 @@
 {
-  "measured_at": "2026-12-11T12:56:46+00:00",
+  "measured_at": "2026-12-11T15:14:20+00:00",
   "measured_by": "ci",
-  "objects": 126788,
-  "bytes": 17724472971,
+  "objects": 129633,
+  "bytes": 18445868372,
   "bucket": "letsart-masterpieces",
   "by_prefix": {
     "att/v1/blobs · .webp": {
-      "objects": 111866,
-      "bytes": 13325150124
+      "objects": 113066,
+      "bytes": 13442418394
     },
     "att/v1/blobs · .jpg": {
-      "objects": 14126,
-      "bytes": 4115713928
+      "objects": 15768,
+      "bytes": 4718099420
     },
     "uhd · .webp": {
       "objects": 516,
       "bytes": 157836214
     },
     "att/v1/blobs · .m4a": {
-      "objects": 173,
-      "bytes": 96332950
+      "objects": 176,
+      "bytes": 98074589
     },
     "att/v1/blobs · .mp3": {
       "objects": 38,
