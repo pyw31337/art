@@ -38,7 +38,7 @@
 .src .src-h:first-child { margin-top: 0; }
 .src .src-h small { font-size: 12px; font-weight: 600; color: var(--faint); }
 .src .src-h .go { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--teal-d); }
-.sc .tag { position: absolute; left: 10px; top: 10px; z-index: 1; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.5); padding: 3px 8px; border-radius: 999px; }
+.sc .tag { position: absolute; left: 10px; top: 10px; z-index: 1; font-size: 12px; font-weight: 700; color: #fff; background: rgba(0,0,0,.5); padding: 3px 8px; border-radius: 999px; }
 @media (max-width: 640px) { .src-bar { flex-wrap: wrap; } .src-q { flex: 1 1 100%; order: -1; margin: 0 0 4px; } }
 .step .tabs button { font-size: 15px; padding: 0 2px 12px; }
 .src { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -50,7 +50,7 @@
 .sc span.c { font-size: 12px; color: var(--faint); }
 .sc[aria-selected="true"] .im { outline: 3px solid var(--teal-d); outline-offset: 3px; }
 .sc[aria-selected="true"]::after { content: ""; position: absolute; right: 10px; top: 10px; width: 26px; height: 26px; border-radius: 50%; background: var(--teal-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 14px no-repeat; }
-.sc .mood-n { position: absolute; left: 10px; bottom: 10px; z-index: 1; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.45); padding: 3px 8px; border-radius: 999px; }
+.sc .mood-n { position: absolute; left: 10px; bottom: 10px; z-index: 1; font-size: 12px; font-weight: 700; color: #fff; background: rgba(0,0,0,.45); padding: 3px 8px; border-radius: 999px; }
 .src-more { margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
 .src-more:hover { color: var(--teal-d); }
 .src-empty { grid-column: 1 / -1; font-size: 14px; color: var(--mute); padding: 16px 0; }
@@ -125,13 +125,13 @@ details.more[open] summary::before { content: "−"; }
 .screen.fit img.a { object-fit: contain; inset: 10% 8% 26%; width: 84%; height: 64%; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 .screen.cin img.a { transform: scale(1.15); }
 .screen .g { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.8)); }
-.screen .lt { position: absolute; left: 16px; right: 16px; bottom: 14px; color: #fff; font-size: 11px; }
+.screen .lt { position: absolute; left: 16px; right: 16px; bottom: 14px; color: #fff; font-size: 12px; }
 .screen .lt b { font-family: var(--font-serif); font-size: 18px; display: block; font-weight: 600; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .screen.portrait .lt b { font-size: 14px; }
 .screen .lt .tk { display: flex; gap: 3px; margin-top: 10px; height: 3px; }
 .screen .lt .tk i { display: block; height: 100%; background: rgba(255,255,255,.3); border-radius: 2px; }
 .screen .lt .tk i.on { background:var(--lds-surface-1); }
-.screen .tag { position: absolute; left: 12px; top: 12px; font-size: 11px; font-weight: 700; background: color-mix(in srgb, var(--card, #fff) 92%, transparent); color: var(--ink); padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
+.screen .tag { position: absolute; left: 12px; top: 12px; font-size: 12px; font-weight: 700; background: color-mix(in srgb, var(--card, #fff) 92%, transparent); color: var(--ink); padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
 .sum { margin: 20px 4px 0; }
 .sum div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .sum dt { color: var(--mute); flex: none; }

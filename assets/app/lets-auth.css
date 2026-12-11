@@ -95,7 +95,7 @@ html[data-theme="dark"] .lauth-av { box-shadow: 0 0 0 1px rgba(255, 255, 255, .3
 .lauth-dot {
   position: absolute; top: -1px; right: -2px; min-width: 15px; height: 15px; padding: 0 4px;
   display: grid; place-items: center; border-radius: 999px; background: #e5484d; color: #fff;
-  font-size: 10.5px; font-weight: 800; line-height: 1; letter-spacing: -.02em;
+  font-size: 12px; font-weight: 800; line-height: 1; letter-spacing: -.02em;
 }
 
 /* 머리말이 없는 화면에서만 뜨는 작은 버튼 */
@@ -164,7 +164,7 @@ html.lauth-lock { overflow: hidden; }
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--lauth-ink); border-radius: 2px;
 }
 .lauth-tabdot { display: inline-grid; place-items: center; min-width: 15px; height: 15px; padding: 0 4px; margin-left: 4px;
-  border-radius: 999px; background: #e5484d; color: #fff; font-size: 10.5px; font-weight: 800; vertical-align: 1px; }
+  border-radius: 999px; background: #e5484d; color: #fff; font-size: 12px; font-weight: 800; vertical-align: 1px; }
 .lauth-body { overflow: auto; padding: 0; min-height: 0; }
 
 /* ───────────────────────── 내 활동 */
@@ -291,11 +291,11 @@ textarea.lauth-in { resize: vertical; min-height: 74px; }
 }
 .lauth-pv:hover { border-color: var(--lauth-ink2); }
 .lauth-pv.is-off { color: var(--lauth-mut); border-style: dashed; cursor: default; }
-.lauth-pvi { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; color: #fff; flex: none; }
+.lauth-pvi { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; flex: none; }
 .lauth-pvi.g { background: #1a73e8; }
 .lauth-pvi.n { background: #03c75a; }
 .lauth-pvi.k { background: #fee500; color: #3c1e1e; }
-.lauth-soon { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--lauth-mut); }
+.lauth-soon { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--lauth-mut); }
 .lauth-or { display: flex; align-items: center; gap: 10px; margin: 16px 0; color: var(--lauth-mut); font-size: 12px; }
 .lauth-or::before, .lauth-or::after { content: ""; flex: 1; height: 1px; background: var(--lauth-line); }
 
@@ -310,7 +310,7 @@ textarea.lauth-in { resize: vertical; min-height: 74px; }
 .lauth-prefs { display: grid; gap: 0; margin: 6px 0 10px; }
 .lauth-prefrow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--lauth-line); }
 .lauth-prefn { font-size: 14px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lauth-prefn em { font-style: normal; font-size: 11px; font-weight: 800; color: var(--lauth-accent); margin-left: 4px; }
+.lauth-prefn em { font-style: normal; font-size: 12px; font-weight: 800; color: var(--lauth-accent); margin-left: 4px; }
 .lauth-sw { position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--lauth-mut); cursor: pointer; }
 .lauth-sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .lauth-sw span { position: relative; padding-left: 34px; line-height: 22px; }
