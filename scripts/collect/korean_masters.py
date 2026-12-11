@@ -50,6 +50,18 @@ KOREAN_MASTERS = [
     ("채용신", "Chae Yong-sin", "1850–1941", ["Paintings by Chae Yong-sin", "Chae Yong-sin"]),
     ("김준근", "Kim Jun-geun", "19세기", ["Paintings by Kim Jun-geun", "Kim Jun-geun"]),
     ("이한철", "Yi Han-cheol", "1812–1893?", ["Paintings by Yi Han-cheol", "Yi Han-cheol"]),
+    ("신사임당", "Shin Saimdang", "1504–1551", ["Paintings by Shin Saimdang", "Shin Saimdang"]),
+    ("최북", "Choe Buk", "1712–1786?", ["Paintings by Choe Buk", "Choe Buk"]),
+    ("정수영", "Jeong Su-yeong", "1743–1831", ["Paintings by Jeong Su-yeong", "Jeong Su-yeong"]),
+    ("변상벽", "Byeon Sang-byeok", "18세기", ["Paintings by Byeon Sang-byeok", "Byeon Sang-byeok"]),
+    ("안중식", "An Jung-sik", "1861–1919", ["Paintings by An Jung-sik", "An Jung-sik"]),
+    ("조석진", "Jo Seok-jin", "1853–1920", ["Paintings by Jo Seok-jin", "Jo Seok-jin"]),
+    ("이도영", "Yi Do-yeong", "1884–1933", ["Paintings by Yi Do-yeong", "Yi Do-yeong"]),
+    ("나혜석", "Na Hye-seok", "1896–1948", ["Paintings by Na Hye-seok", "Na Hye-seok"]),
+    ("흥선대원군 이하응", "Heungseon Daewongun", "1820–1898", ["Paintings by Heungseon Daewongun", "Yi Ha-ung"]),
+    ("김윤겸", "Kim Yun-gyeom", "1711–1775", ["Paintings by Kim Yun-gyeom", "Kim Yun-gyeom"]),
+    ("이징", "Yi Jing", "1581–1645?", ["Paintings by Yi Jing", "Yi Jing"]),
+    ("전기", "Jeon Gi", "1825–1854", ["Paintings by Jeon Gi", "Jeon Gi"]),
 ]
 SKIP_CAT = re.compile(r"detail|residence|house|memorial|stamp|grave|tomb|museum|exhibition|statue|monument|book|portal", re.I)
 SKIP_FILE = re.compile(r"detail|crop|part of|\bpart\b|cover|stamp|signature|seal|logo|map of|statue", re.I)
@@ -94,6 +106,27 @@ def files_of(root_cats: list[str], depth: int = 1, log=print) -> list[str]:
     return list(dict.fromkeys(files))
 
 
+def _norm(t: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (t or "").lower())
+
+
+def search_files(en: str, limit: int = 100) -> list[str]:
+    """분류가 없을 때: 공용 파일 검색. 파일 이름이나 작가 칸에 작가 이름이 있는 것만 쓴다(오귀속 방지)."""
+    base = en.split(" (")[0]
+    q = {"action": "query", "list": "search", "srsearch": f'"{base}" painting', "srnamespace": "6",
+         "srlimit": str(min(limit, 50)), "format": "json"}
+    try:
+        d = get_json(API + "?" + up.urlencode(q))
+    except RuntimeError:
+        return []
+    out = []
+    for r in (d.get("query") or {}).get("search") or []:
+        t = r["title"][5:]
+        if IMG_EXT.search(t) and not SKIP_FILE.search(t):
+            out.append(t)
+    return out
+
+
 def title_of(fname: str, en: str) -> str:
     t = IMG_EXT.sub("", fname).replace("_", " ")
     t = re.sub(r"^\s*(" + re.escape(en.split(" (")[0]) + r"|[A-Z][\w\-]+ [A-Z][\w\-]+)\s*[-–—:]\s*", "", t)
@@ -120,8 +153,12 @@ def main():
         fl = files_of(cats)
         if not fl:
             time.sleep(3); fl = files_of(cats)  # 일시 오류 한 번 더
+        by_search = False
         if not fl:
-            print(f"  {ko}: 공용 분류 없음")
+            fl = search_files(en)
+            by_search = bool(fl)
+        if not fl:
+            print(f"  {ko}: 공용 분류·검색 결과 없음", flush=True)
             continue
         info = commons_info(fl, 1920)
         for _ in range(3):  # 일시 오류로 빠진 파일은 다시 묻는다
@@ -136,6 +173,8 @@ def main():
             if rid in known:
                 continue
             im = info.get(f)
+            if by_search and im and _norm(en.split(" (")[0]) not in _norm(f + " " + (im.get("artist") or "")):
+                continue  # 검색으로 찾은 파일은 이름이 파일명·작가 칸에 있어야 한다
             lic = (im or {}).get("license") or ""
             if not im or NC_ND.search(lic) or not OPEN_LICENSE.search(lic):
                 continue
