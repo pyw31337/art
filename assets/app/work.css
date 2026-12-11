@@ -149,3 +149,69 @@ dl.meta dd a:hover { color: var(--teal-d); border-color: var(--teal-d); }
 body.has-morebar { padding-bottom: calc(var(--tabbar-h) + 76px); }
 .w-morebar { position: fixed; left: 0; right: 0; bottom: var(--tabbar-h); z-index: 55; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg, #F5F2EC) 96%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
 @media (max-width: 560px) { .w-morebar .btn { flex: 1; padding: 0 12px; } }
+
+/* ==========================================================================
+   art — 320px P1/P2 수정 준비 (APPEND-ONLY FRAGMENT)
+   --------------------------------------------------------------------------
+   ⚠ 이 파일은 원본 work.css 전체가 아닙니다. 아래 블록은
+   review-art.md에 인용된 원본 규칙을 근거로 만든 "추가할 규칙"만 담고
+   있습니다. PR 적용 시 원본 파일을 교체하지 말고, 아래 블록을 원본
+   work.css 말미에 추가하거나 동일 셀렉터의 기존 @media 블록에 병합하세요.
+   원본 규칙 인용 출처: review-art.md (검토일 2026-12-11, main be5398e 시점).
+   실제 320px 렌더링 검증은 하지 않았습니다. 수치 계산만으로 검증했습니다.
+   재대조: 2026-12-11 18:19 KST, 현재 main 7a20c90c12a0 — 값 전부 확인,
+   행 번호만 정정(NOTES.md 재대조 절 참조).
+   ========================================================================== */
+
+/* A-P1-1 [P1] 작품 상세 하단 고정 바 버튼 텍스트 넘침
+   근거: @media (max-width: 560px) { .w-morebar .btn { flex: 1; padding: 0 12px; } }
+   (work.css L151). 버튼 문구는 work.js L263-269에서 확인:
+   "이 작가 더 보기" / "이 테마로 이어 듣기" 2개.
+   320px 계산: 버튼 칸 (320 - 32 - 10) / 2 = 139px.
+   "이 테마로 이어 듣기"(11자) ≈ 132px + 패딩 24px = 약 156px → 약 17px 초과.
+   .btn { white-space: nowrap } (app.css L107) 이라 줄바꿈 없이 삐져나감.
+   수정 후: 세로 쌓기 → 각 버튼 폭 288px(가용 폭 320-32). 156px 분량이
+   288px 안에 충분히 들어감. 바 높이는 커지므로 body.has-morebar의
+   padding-bottom(기존 calc(var(--tabbar-h) + 76px), work.css L149)이 부족할 수 있어
+   아래에서 함께 늘립니다. 라이브에서 바 높이 실측 후 숫자 조정 필요. */
+@media (max-width: 560px) {
+  .w-morebar {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .w-morebar .btn {
+    flex: none;
+    width: 100%;
+  }
+  /* 버튼 2개 세로 쌓기 시 바 높이 증가분 반영 (추정치: 48px 버튼×2 + gap 8px
+     + 상하 패딩. 기존 76px에서 132px로. 라이브 실측 후 확정할 것) */
+  body.has-morebar {
+    padding-bottom: calc(var(--tabbar-h) + 132px);
+  }
+}
+
+/* A-P2-6 [P2] 터치 영역 44px 미만 — 작품 상세 관련분
+   보이는 크기는 유지하고 타격 영역만 넓히는 방향. 속도 버튼·방문 링크는
+   패딩으로 높이를 44px까지 올립니다. */
+@media (max-width: 820px) {
+  /* 도슨트 속도 버튼: 기존 높이 30px → 44px (work.css L86) */
+  .docent-head .speed button {
+    min-height: 44px;
+    padding: 6px 10px;
+  }
+  /* 방문 링크: 기존 높이 약 35px(패딩 7px) → 44px (work.css L130) */
+  .visit-links a {
+    padding-top: 11px;
+    padding-bottom: 11px;
+    min-height: 44px;
+  }
+}
+
+/* A-P2-7 [P2] 도슨트 재생바 말풍선 양끝 잘림 — CSS 측 보완
+   JS 측 클램프(docent.js fragment 참조)와 함께 적용합니다.
+   말풍선 최대폭을 카드 폭 안에 가두고, 트랙 양끝에서도 카드 밖으로
+   나가지 않게 합니다. (.dbar-tip 본규칙은 app.css L359,
+   .docent overflow:hidden은 work.css L80에서 확인.) */
+.docent .dbar-tip {
+  max-width: calc(100% - 16px);
+}
