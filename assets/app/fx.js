@@ -434,15 +434,15 @@
     draw(e, ctx) {
       const S = e.S, b = e.box; if (!S.R) return;
       const Rfull = (150 + 130 * S.pulse) * S.R, g = S.tmp.getContext("2d");
-      [[Rfull, 6], [Rfull * 0.58, 14]].forEach(([R, blk]) => {
+      [[Rfull, 9], [Rfull * 0.58, 20]].forEach(([R, blk]) => {
         const x0 = Math.max(b.x, S.sx - R), y0 = Math.max(b.y, S.sy - R), x1 = Math.min(b.x + b.w, S.sx + R), y1 = Math.min(b.y + b.h, S.sy + R);
         if (x1 <= x0 || y1 <= y0) return;
-        // 블록 격자에 맞춰 영역을 잡고, 작게 줄였다가 부드럽게 보간하며 키운다 → 거친 네모 대신 부드러운 모자이크
+        // 블록 격자에 맞춰 영역을 잡고, 작게 줄여(평균색) 보간 없이 키운다 → 또렷하고 샤프한 정사각 픽셀 블록
         const gx0 = Math.floor(x0 / blk) * blk, gy0 = Math.floor(y0 / blk) * blk, gw = Math.ceil((x1 - gx0) / blk) * blk, gh = Math.ceil((y1 - gy0) / blk) * blk;
         const tw = Math.min(96, Math.max(1, gw / blk)), th = Math.min(96, Math.max(1, gh / blk));
-        g.clearRect(0, 0, 96, 96); g.imageSmoothingQuality = "low";
+        g.clearRect(0, 0, 96, 96); g.imageSmoothingQuality = "high";
         g.drawImage(e.img, (gx0 - b.x) * e.kx, (gy0 - b.y) * e.ky, gw * e.kx, gh * e.ky, 0, 0, tw, th);
-        ctx.save(); ctx.beginPath(); ctx.arc(S.sx, S.sy, R, 0, 6.2832); ctx.clip(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "medium";
+        ctx.save(); ctx.beginPath(); ctx.arc(S.sx, S.sy, R, 0, 6.2832); ctx.clip(); ctx.imageSmoothingEnabled = false;
         ctx.drawImage(S.tmp, 0, 0, tw, th, gx0, gy0, tw * blk, th * blk); ctx.restore();
       });
       ctx.lineWidth = 1.3; ctx.strokeStyle = `rgba(255,255,255,${0.5 * S.R})`; ctx.beginPath(); ctx.arc(S.sx, S.sy, Rfull, 0, 6.2832); ctx.stroke();
