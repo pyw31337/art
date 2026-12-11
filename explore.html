@@ -42,14 +42,6 @@
       <h1 id="pgTitle">둘러보기</h1>
       <span class="la-info" tabindex="0" role="button" id="pgLead" aria-label="둘러보기 안내" data-tip="각 미술관이 오픈액세스로 공개했거나 소장이 확인된 작품만 모았습니다."><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
       <div class="stats" id="pgStats"></div>
-      <nav class="tabs" role="tablist" aria-label="둘러보기 방식">
-        <a role="tab" href="?tab=museum" data-tab="museum">미술관</a>
-        <a role="tab" href="?tab=artist" data-tab="artist">작가</a>
-        <a role="tab" href="?tab=theme" data-tab="theme">테마</a>
-        <a role="tab" href="?tab=era" data-tab="era">시대</a>
-        <a role="tab" href="?tab=docent" data-tab="docent">도슨트</a>
-        <a role="tab" href="?tab=search" data-tab="search">검색</a>
-      </nav>
     </header>
     <div id="view" aria-live="polite"></div>
   </main>
@@ -186,20 +178,26 @@
         return (s || "#")[0].toUpperCase();
       };
       const keys = ["전체", ..."ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ"];
+      // 국적별 보기: data/v2/artist_nations.json (작가 id → 국가 묶음). 못 불러와도 나머지 기능은 그대로 동작한다.
+      const NATS = ["한국", "프랑스", "미국", "영국", "네덜란드·벨기에", "독일·오스트리아", "이탈리아", "스페인", "러시아", "일본", "중국", "그 밖의 유럽", "그 밖의 나라", "미상"];
+      let nat = {}; try { nat = await LA.get("artist_nations.json"); } catch (e) { nat = {}; }
+      const natCount = {}; f.artists.forEach((a) => { const g = nat[a.id]; if (g) natCount[g] = (natCount[g] || 0) + 1; });
+      const natChips = Object.keys(natCount).length ? `<div class="chips" id="nats" role="group" aria-label="국적" style="margin-bottom:14px"><button type="button" class="chip" data-nat="" aria-pressed="true">모든 나라</button>${NATS.filter((g) => natCount[g]).map((g) => `<button type="button" class="chip" data-nat="${g}">${g} <small>${fmt(natCount[g])}</small></button>`).join("")}</div>` : "";
       const mv = (LA.MOVEMENTS || []).map((m) => `<button type="button" class="chip" data-mv="${m.id}">${esc(m.name)}</button>`).join("");
       view.innerHTML = `<div class="toolbar">
           <label class="fsearch">${icon("search")}<span class="sr-only">작가 이름</span><input id="aq" type="search" placeholder="작가 이름 (한글/영문)"></label>
           <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><label class="toggle"><input type="checkbox" id="afew"> 작품이 적은 작가도</label>
           <select class="sort" id="asort" aria-label="정렬"><option value="count">작품 많은 순</option><option value="name">이름순</option></select></div></div>
+        ${natChips}
         ${mv ? `<div class="chips" id="mvs" style="margin-bottom:14px"><button type="button" class="chip" data-mv="" aria-pressed="true">모든 사조</button>${mv}</div>` : ""}
         <div class="initials" id="ini">${keys.map((k, i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${k}</button>`).join("")}</div>
         <div class="ag" id="agrid"></div>`;
-      let key = "전체", mvId = "";
+      let key = "전체", mvId = "", natId = "";
       const draw = () => {
         const q = document.getElementById("aq").value.trim().toLowerCase();
-        const few = document.getElementById("afew").checked || !!q;
+        const few = document.getElementById("afew").checked || !!q || natId === "한국"; // 한국 작가는 작품이 적어도 모두 보여 준다
         const mvSet = mvId ? new Set(((LA.MOVEMENTS || []).find((m) => m.id === mvId) || {}).ids || []) : null;
-        let list = f.artists.filter((a) => (few || a.count >= 10 || mvSet) && (!mvSet || mvSet.has(a.id)) && (!q || (a.name + " " + (a.name_en || "")).toLowerCase().includes(q)) && (key === "전체" || initial(a.name) === key));
+        let list = f.artists.filter((a) => (few || a.count >= 10 || mvSet) && (!mvSet || mvSet.has(a.id)) && (!natId || nat[a.id] === natId) && (!q || (a.name + " " + (a.name_en || "")).toLowerCase().includes(q)) && (key === "전체" || initial(a.name) === key));
         if (document.getElementById("asort").value === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "ko"));
         document.getElementById("agrid").innerHTML = list.length ? list.slice(0, 300).map((a) => `
           <a href="${LA.collectionUrl("artist", a.id)}"><div class="ph">${img(a.avatar || a.thumb, "", "", "", { w: 160, f: a.avatar ? null : a.f, fb: [a.thumb] })}</div>
@@ -211,6 +209,13 @@
         const b = e.target.closest("button"); if (!b) return;
         key = b.dataset.k;
         document.querySelectorAll("#ini button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        draw();
+      });
+      const nats = document.getElementById("nats");
+      if (nats) nats.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-nat]"); if (!b) return;
+        natId = b.dataset.nat;
+        nats.querySelectorAll("[data-nat]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
         draw();
       });
       const mvs = document.getElementById("mvs");
