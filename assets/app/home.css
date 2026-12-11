@@ -131,7 +131,7 @@
 @media (max-width: 820px) {
   .hx { height: 600px; }
   .hx::before { background: linear-gradient(180deg, rgba(8,14,22,.5) 0%, rgba(8,14,22,0) 22%, rgba(8,14,22,.15) 40%, rgba(8,14,22,.85) 78%, rgba(8,14,22,.92) 100%); }
-  .hx .hc { left: 20px; right: 20px; bottom: 96px; }
+  .hx .hc { left: 20px; right: 20px; bottom: 96px; min-width: 0; }
   .hx .hc p { display: none; }
   .hx h1 { font-size: 36px; margin: 14px 0 12px; }
   .hx .cta { margin-top: 20px; }
