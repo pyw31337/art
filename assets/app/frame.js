@@ -766,6 +766,17 @@
     const cap = d ? d.caption || (d.body && d.body[0] && String(d.body[0].p).split(/\n/)[0]) || "" : "";
     lowerCap = cap; paintDesc();
     { const cc = LA.ccCredit(d); $("#credit").textContent = cc ? cc.text : d && d.kind === "photo" ? d.credit || "" : ""; }
+    // 하단 고정 링크: 이 작가 더 보기 · 이 테마로 이어 듣기 (상세 데이터가 온 뒤에만).
+    // 이미 같은 테마 목록을 듣고 있으면 테마 링크는 숨긴다.
+    const lk = $("#lLinks");
+    if (lk) {
+      const as = [];
+      if (d && d.artist_id) as.push(`<a href="${LA.collectionUrl("artist", d.artist_id)}">이 작가 더 보기</a>`);
+      const th = d && d.themes && d.themes[0];
+      if (th && listRef !== "theme:" + th) as.push(`<a href="${LA.frameUrl({ list: "theme:" + th, go: 1 })}">이 테마로 이어 듣기</a>`);
+      lk.innerHTML = as.join("");
+      lk.hidden = !as.length;
+    }
     syncFav();
     showLower(true);
   }

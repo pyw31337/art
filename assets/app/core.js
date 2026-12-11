@@ -704,11 +704,16 @@
       }
     };
     // 명화 → 조각·사진·공예 → 풍경·주제 사진 순서로 (opts.photos === false 이면 풍경 사진 인덱스는 받지 않는다)
+    // 인덱스가 10개 파트·총 24MB라, 첫 검색은 전부 받기까지 오래 걸린다.
+    // 그래서 opts.onBatch(partial, done)가 있으면 파트마다 지금까지 모인 결과를
+    // 바로 넘겨 화면이 부분 결과부터 그릴 수 있게 한다 (순서는 그대로, 전체를 한 번에
+    // 기다리지 않는다). 호출 쪽이 onBatch를 안 쓰면 기존 동작과 같다.
     const v = await vocab();
     const parts = (v.parts && v.parts.length ? v.parts : ["paintings", "photos"]).filter((p) => !(p === "photos" && opts.photos === false));
-    for (const part of parts) {
+    for (let pi = 0; pi < parts.length; pi++) {
       if (out.length >= limit) break;
-      scan(await searchIndex(part).catch(() => []));
+      scan(await searchIndex(parts[pi]).catch(() => []));
+      if (opts.onBatch) opts.onBatch(out.slice(), out.length >= limit || pi === parts.length - 1);
     }
     return out;
   }
@@ -853,7 +858,7 @@
         <div><h5>둘러보기</h5><ul><li><a href="${BASE}explore.html?tab=museum">미술관</a></li><li><a href="${BASE}explore.html?tab=artist">작가</a></li><li><a href="${BASE}explore.html?tab=theme">테마</a></li><li><a href="${BASE}explore.html?tab=era">시대</a></li><li><a href="${BASE}explore.html?tab=docent">도슨트</a></li><li><a href="${BASE}taste.html">내 취향</a></li></ul></div>
         <div><h5>액자</h5><ul><li><a href="${frameUrl()}">액자모드 시작</a></li><li><a href="${BASE}settings.html">내 액자 · 음악</a></li><li><a href="${frameUrl({ list: "special:favorites" })}">즐겨찾기 재생</a></li></ul></div>
       </div>
-      <div class="legal"><span class="la-info" tabindex="0" role="button" aria-label="이미지 출처 안내" data-tip="이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.">${icon("info")}</span><span><a href="${BASE}admin/" data-admin-link>관리자</a> · © 렛츠아트 · Let's Art</span></div>
+      <div class="legal"><span class="la-info" tabindex="0" role="button" aria-label="이미지 출처 안내" data-tip="이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.">${icon("info")}</span><span><a href="${FAMILY.hub}">렛츠 허브로 돌아가기</a> · <a href="${BASE}admin/" data-admin-link>관리자</a> · © 렛츠아트 · Let's Art</span></div>
     </div>`;
     document.body.appendChild(f);
     stats().then((st) => {

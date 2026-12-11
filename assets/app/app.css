@@ -108,7 +108,7 @@ button { background: none; border: 0; cursor: pointer; }
 .btn:active { transform: scale(.98); }
 .btn .icon { width: 18px; height: 18px; }
 .btn-lg { height: 54px; padding: 0 28px; font-size: 16px; }
-.btn-sm { height: 40px; padding: 0 16px; font-size: 14px; }
+.btn-sm { height: 44px; padding: 0 16px; font-size: 14px; }
 .btn-white { background:var(--lds-surface-1); color: var(--ink); }
 .btn-white:hover { background: #F1EEE8; }
 .btn-glass { border-color: rgba(255,255,255,.55); color: #fff; }
