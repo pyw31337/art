@@ -38,6 +38,7 @@
       .c-hero .wrap { padding-bottom: 36px; }
     }
     .toolbar { margin: 40px 0 24px; }
+    .toolbar .tb-right { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
     .more-wrap { text-align: center; margin-top: 40px; }
     .work-tile .badge { margin-top: 8px; background: transparent; padding: 0; height: auto; color: var(--mute); }
 
@@ -152,6 +153,7 @@
     <section id="artistStorySection"></section>
     <div class="toolbar">
       <p class="muted" id="count"></p>
+      <div class="tb-right"><label class="toggle" id="docOnlyWrap" style="display:none"><input type="checkbox" id="docOnly"> 도슨트 있는 작품만 <span id="docOnlyN"></span></label>
       <select class="sort" id="sort" aria-label="정렬">
         <option value="default">추천순 (해설 있는 작품 먼저)</option>
         <option value="old">오래된 순</option>
@@ -168,13 +170,23 @@
     const { icon, esc, img, fmt, qs } = LA;
     const type = qs("type") || "theme", id = qs("id") || "";
     const ref = `${type}:${id}`;
+    // 파라미터 없음: 고를 컬렉션이 없으니 빈 화면 대신 테마 탐색으로 보낸다.
+    if (!id) { location.replace("explore.html?tab=theme"); return; }
     LA.header(type === "special" ? "home" : type, { list: ref });
     const KIND = { museum: "Museum · 미술관", theme: "Theme · 테마", artist: "Artist · 작가", era: "Era · 시대", special: "Selection · 큐레이션" };
     let data;
     try { data = await LA.list(ref); } catch (e) {
-      document.getElementById("title").classList.remove("skeleton");
-      document.getElementById("title").textContent = "컬렉션을 찾을 수 없습니다";
-      document.getElementById("actions").innerHTML = `<a class="btn btn-ghost" href="explore.html">탐색으로 돌아가기</a>`;
+      // 알 수 없는 컬렉션: 스켈레톤 자국(인라인 height)을 지우고, 이유 + 다음 행동 2개를 보인다.
+      // (예전에는 제목만 바뀌어 인라인 height:1.2em 때문에 버튼이 제목 2행과 겹쳤다.)
+      const t = document.getElementById("title");
+      t.classList.remove("skeleton"); t.removeAttribute("style");
+      t.textContent = "컬렉션을 찾을 수 없습니다";
+      document.getElementById("sub").textContent = "주소가 가리키는 컬렉션을 찾지 못했어요. 컬렉션이 삭제됐거나 주소가 바뀌었을 수 있어요.";
+      // hidden 속성은 .toolbar(display:flex)·.btn(display:inline-flex)의
+      // 작성자 규칙에 밀려 UA 기본값이 안 먹히므로 style로 숨긴다.
+      const tb = document.querySelector(".toolbar"); if (tb) tb.style.display = "none";
+      const mw = document.querySelector(".more-wrap"); if (mw) mw.style.display = "none";
+      document.getElementById("actions").innerHTML = `<a class="btn btn-ghost" href="explore.html?tab=theme">테마 둘러보기</a><a class="btn btn-ghost" href="index.html">홈으로 돌아가기</a>`;
       return;
     }
     const meta = data.meta || {};
@@ -438,8 +450,28 @@
 
     const PAGE = 48;
     let shown = 0, items = data.items.slice();
+    let sortV = "default", docOnly = false;
     const grid = document.getElementById("grid"), more = document.getElementById("more");
     const yr = (x) => { const m = String(x.y || "").match(/\d{3,4}/); return m ? +m[0] : null; };
+    // 도슨트 필터(목록 항목의 s=한국어 해설 있음) + 정렬을 함께 적용한다.
+    function refilter() {
+      items = data.items.slice();
+      if (docOnly) items = items.filter((w) => w.s);
+      if (sortV === "old") items.sort((a, b) => (yr(a) ?? 1e4) - (yr(b) ?? 1e4));
+      if (sortV === "new") items.sort((a, b) => (yr(b) ?? -1) - (yr(a) ?? -1));
+      if (sortV === "title") items.sort((a, b) => a.t.localeCompare(b.t, "ko"));
+      document.getElementById("count").textContent = docOnly
+        ? (isPhoto ? `도슨트 있는 사진 ${fmt(items.length)}장` : `도슨트 있는 작품 ${fmt(items.length)}점`)
+        : (isPhoto ? `사진 ${fmt(data.count)}장` : `작품 ${fmt(data.count)}점`);
+      draw(true);
+    }
+    // 해설 있는 작품이 한 점이라도 있을 때만 토글을 보인다.
+    const docN = data.items.filter((w) => w.s).length;
+    if (docN) {
+      document.getElementById("docOnlyWrap").style.display = "";
+      document.getElementById("docOnlyN").textContent = `(${fmt(docN)}점)`;
+    }
+    document.getElementById("docOnly").addEventListener("change", (e) => { docOnly = e.target.checked; refilter(); });
     function draw(reset) {
       if (reset) { grid.innerHTML = ""; shown = 0; }
       const chunk = items.slice(shown, shown + PAGE);
@@ -454,14 +486,7 @@
       more.hidden = shown >= items.length;
       more.textContent = `더 보기 (${fmt(items.length - shown)}점 남음)`;
     }
-    document.getElementById("sort").addEventListener("change", (e) => {
-      const v = e.target.value;
-      items = data.items.slice();
-      if (v === "old") items.sort((a, b) => (yr(a) ?? 1e4) - (yr(b) ?? 1e4));
-      if (v === "new") items.sort((a, b) => (yr(b) ?? -1) - (yr(a) ?? -1));
-      if (v === "title") items.sort((a, b) => a.t.localeCompare(b.t, "ko"));
-      draw(true);
-    });
+    document.getElementById("sort").addEventListener("change", (e) => { sortV = e.target.value; refilter(); });
     more.addEventListener("click", () => draw(false));
     // 스크롤 끝에 가까워지면 자동으로 더 불러오기
     new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && !more.hidden && draw(false)), { rootMargin: "600px" }).observe(more);
