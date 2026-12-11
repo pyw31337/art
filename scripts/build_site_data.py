@@ -1214,8 +1214,13 @@ def main():
         dd = detail(w, audio_map)
         details[w["id"]] = dd
         shards[zlib.crc32(w["id"].encode()) % SHARDS][w["id"]] = dd
+    # 화면(assets/app/*.js)이 읽지 않는 필드는 샤드에서 뺀다 — 작품 페이지는 빌드할 때 details 로 다 쓰고,
+    # 방문 안내(holding)·검색 링크(find_links)·원본 페이지(image_page)는 w/ 페이지 안에 이미 들어가 있다.
+    # 108k점 × 세 필드 ≈ 30MB 를 배포본에서 덜어낸다.
+    SITE_UNUSED = ("holding", "find_links", "image_page")
     for n in range(SHARDS):
-        dump(OUT / "works" / f"{n:03d}.json", shards.get(n, {}))
+        dump(OUT / "works" / f"{n:03d}.json",
+             {k: {kk: vv for kk, vv in v.items() if kk not in SITE_UNUSED} for k, v in shards.get(n, {}).items()})
 
     # 도슨트 하이라이트: 녹음된 음성 해설이 있는 작품 → 작품 이야기가 있는 한국어 해설 작품 (홈·탐색 '도슨트' 탭)
     #   d: 녹음 길이(초) · e: 대본 길이로 어림한 재생 시간(초, 기기 음성 기준) · n: 해설 문장 수 (기본 정보 줄 제외)
