@@ -438,3 +438,81 @@ details.more[open] summary::before { content: "−"; }
 html[data-theme="dark"] .fsetup { --tl: #1F3A3B; }
 html[data-theme="dark"] .st-h .n,
 html[data-theme="dark"] .pp { color: var(--lds-canvas-1, #121212); }
+
+/* ==========================================================================
+   art — 320px P1/P2 수정 준비 (APPEND-ONLY FRAGMENT)
+   ⚠ 원본 frame.css 전체가 아닙니다. 아래 블록만 원본 말미에 추가하세요.
+   실제 320px 렌더링 미검증.
+   재대조: 2026-12-11 18:19 KST, 현재 main 7a20c90c12a0.
+   A-P2-11은 전제 소멸로 제외. 나머지 값 전부 확인, 행 번호만 정정.
+   자세한 내용은 NOTES.md 재대조 절 참조.
+   ========================================================================== */
+
+/* A-P1-3 [P1] iOS 입력 자동 줌 — 프레임 설정 검색 입력 16px로
+   근거: .src-q input 14px (frame.css L34). */
+.src-q input {
+  font-size: 16px;
+}
+
+/* A-P2-8 [P2] 플레이어 재생바 말풍선 양끝 잘림
+   근거: .track .tip { transform: translateX(-50%); white-space: nowrap;
+   max-width: 420px; } (frame.css L274), 위치 보정 없음,
+   .player overflow: hidden (L182).
+   수정 후: 최대폭을 86vw(= 320px에서 275px)로 줄이고, left 클램프는
+   JS가 없을 경우를 대비해 CSS만으로는 완전 해결이 안 되므로 라이브 실측
+   후 frame.js에 클램프 추가 여부를 NOTES.md에서 확인하세요. */
+.track .tip {
+  max-width: min(420px, 86vw);
+}
+
+/* A-P2-11 [P2 — 제외됨] 설정 화면 하단 고정 시작 바 폭 경계
+   재대조: 전제가 소멸했다. .pvc는 그리드가 아니고(frame.css L120,
+   background + padding만 있음), .go(L141)와 .cast(L144)는 이미
+   width:100%로 세로로 쌓여 있다. 구판의 1열 쌓기 규칙은 적용할 대상이
+   없어 삭제했다. 라이브 실측 항목에서도 제외한다. */
+
+/* A-P2-15 [P2] 설정 화면 닫기 버튼 터치 높이 부족
+   근거: .fs-head .close에 패딩·높이 지정 없음 (L15) → 터치 높이 ≈ 글자 높이.
+   보이는 × 크기는 유지하고 패딩으로 44×44px 타격 영역 확보. */
+.fs-head .close {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* A-P2-6 [P2] 터치 영역 44px 미만 — 프레임 관련분 */
+.dchip,
+.cb,
+.skip {
+  /* 기존 높이 하한 38px (L217/L286/L295) → 44px */
+  min-height: 44px;
+}
+.src-q {
+  /* 기존 높이 38px (L31) → 44px */
+  min-height: 44px;
+}
+.step .tabs button {
+  /* 기존 높이 약 36px (L43) → 44px */
+  min-height: 44px;
+}
+.tr .pv-btn {
+  /* 기존 34×34px (L71) → 44×44px */
+  width: 44px;
+  height: 44px;
+}
+.ptabs.sm > * {
+  /* 기존 높이 약 35px(패딩 7px, L60) → 44px */
+  padding-top: 11px;
+  padding-bottom: 11px;
+  min-height: 44px;
+}
+
+/* A-P2-14 [P2] 11px 폰트 — 프레임 내 .screen .lt 등 최소 12px로
+   근거: .screen .lt 11px (L128).
+   (app.css fragment와 중복 적용돼도 무방합니다. 한쪽만 적용하세요.) */
+.screen .lt {
+  font-size: 12px;
+}
