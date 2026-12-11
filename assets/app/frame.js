@@ -762,7 +762,10 @@
     $("#lKick").textContent = P.classList.contains("portrait") ? n : "지금 걸린 작품";
     $("#lTitle").textContent = item.t;
     $("#lTitle").classList.toggle("long", (item.t || "").length > 26);
-    const museum = d ? (d.kind === "photo" ? "사진 · " + (d.source_label || "") : d.museum_name || item.m) : item.m;
+    // 사진은 출처 줄(credit)이 이미 "사진 …"으로 시작한다 — "사진 · 사진 · …"로 겹치지 않게 둘 중 하나만
+    const photoMuseum = d && d.kind === "photo"
+      ? (String(d.credit || "").indexOf("사진") === 0 ? d.source_label || "" : "사진 · " + (d.source_label || "")) : "";
+    const museum = d ? (d.kind === "photo" ? photoMuseum : d.museum_name || item.m) : item.m;
     const meta = [item.a, (d && d.year) || item.y, d && d.medium && String(d.medium).replace(/\s*\(.*\)$/, ""), d && d.dims, museum].filter(Boolean).map(String);
     $("#lMeta").textContent = [...new Set(meta)].join(" · ");
     const cap = d ? d.caption || (d.body && d.body[0] && String(d.body[0].p).split(/\n/)[0]) || "" : "";
