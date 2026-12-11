@@ -29,20 +29,23 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-02abd84a9e": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-02b53bff4d": {
     "miss": "2026-12-06",
     "wiki_fetched": "2026-12-06"
   },
   "a-03ded23c97": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-04084e3bbe": {
     "wiki_fetched": "2026-12-01"
   },
   "a-0422b8084d": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-04a2749349": {
     "miss": "2026-12-08",
@@ -224,7 +227,8 @@
     "wiki_fetched": "2026-12-06"
   },
   "a-0a0f1051aa": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-0afc5cbb6a": {
     "wiki_fetched": "2026-12-06",
@@ -233,7 +237,16 @@
   "a-0b8180d00e": {
     "wiki_fetched": "2026-12-01"
   },
+  "a-0b8a5b37fa": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
   "a-0bbc9a1306": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
+  "a-0c061b8957": {
+    "miss": "2026-12-11",
     "wiki_fetched": "2026-12-11"
   },
   "a-0cdfb6ed36": {
@@ -242,6 +255,10 @@
   "a-0d090f6bcd": {
     "miss": "2026-12-06",
     "wiki_fetched": "2026-12-06"
+  },
+  "a-0d4b4904ec": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
   },
   "a-0d8e19d0a2": {
     "qid": "Q494712",
@@ -413,10 +430,26 @@
     "wiki_fetched": "2026-12-11"
   },
   "a-0f7679ef4c": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "qid": "Q117133947",
+    "facts": {
+      "nationality": [
+        "대한민국"
+      ],
+      "occupations": [
+        "영화 감독"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "허건 (영화 감독)",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-1": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-1008-person": {
     "miss": "2026-12-06",
@@ -431,7 +464,8 @@
     "miss": "2026-12-07"
   },
   "a-1049-person": {
-    "wiki_fetched": "2026-12-09"
+    "wiki_fetched": "2026-12-09",
+    "miss": "2026-12-11"
   },
   "a-104ace367c": {
     "wiki_fetched": "2026-12-01"
@@ -439,6 +473,10 @@
   "a-1092-person": {
     "wiki_fetched": "2026-12-05",
     "miss": "2026-12-06"
+  },
+  "a-10a0ffe904": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
   },
   "a-10a9499ac3": {
     "wiki_fetched": "2026-12-01"
@@ -452,7 +490,8 @@
     "wiki_fetched": "2026-12-06"
   },
   "a-1131-person": {
-    "wiki_fetched": "2026-12-07"
+    "wiki_fetched": "2026-12-07",
+    "miss": "2026-12-11"
   },
   "a-1233-person": {
     "miss": "2026-12-11",
@@ -473,7 +512,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-13f187b764": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-13fae5ad63": {
     "wiki_fetched": "2026-12-01"
@@ -486,9 +526,21 @@
     "miss": "2026-12-08",
     "wiki_fetched": "2026-12-08"
   },
+  "a-148c322ffd": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
+  "a-1576ca113d": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
   "a-1634-person": {
     "wiki_fetched": "2026-12-05",
     "miss": "2026-12-11"
+  },
+  "a-1681-person": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
   },
   "a-168a6aeb36": {
     "wiki_fetched": "2026-12-01"
@@ -501,10 +553,12 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-180-person": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-186d3696dc": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-188-person": {
     "wiki_fetched": "2026-12-07",
@@ -521,7 +575,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-1a909e4f63": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-1ac3c10fff": {
     "wiki_fetched": "2026-12-06",
@@ -544,10 +599,12 @@
     "wiki_fetched": "2026-12-06"
   },
   "a-1ece9c8b30": {
-    "wiki_fetched": "2026-12-09"
+    "wiki_fetched": "2026-12-09",
+    "miss": "2026-12-11"
   },
   "a-1f69999dec": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-1f6b741d3b": {
     "wiki_fetched": "2026-12-01"
@@ -557,7 +614,8 @@
     "wiki_fetched": "2026-12-06"
   },
   "a-21f4b0bb63": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-239bbfbd80": {
     "miss": "2026-12-11",
@@ -567,11 +625,20 @@
     "wiki_fetched": "2026-12-06",
     "miss": "2026-12-07"
   },
+  "a-250-person": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
+  "a-2587-person": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
   "a-25b7dae563": {
     "wiki_fetched": "2026-12-01"
   },
   "a-25b8d14c60": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-261838d8b1": {
     "wiki_fetched": "2026-12-01"
@@ -592,7 +659,8 @@
     "miss": "2026-12-04"
   },
   "a-291-person": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-29d7fb732d": {
     "miss": "2026-12-08",
@@ -602,11 +670,32 @@
     "miss": "2026-12-10",
     "wiki_fetched": "2026-12-10"
   },
+  "a-2b223e6ca7": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
   "a-2b65c4bc40": {
     "wiki_fetched": "2026-12-01"
   },
   "a-2c1bb58543": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q6204272",
+    "facts": {
+      "birth": "1789",
+      "death": "1886",
+      "nationality": [
+        "조선"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "조희룡",
+    "en_title": "Cho Hŭiryong",
+    "fetched": "2026-12-11"
   },
   "a-2c972217e4": {
     "wiki_fetched": "2026-12-01"
@@ -619,7 +708,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-2fc7e362e7": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-2fdebddd43": {
     "wiki_fetched": "2026-12-04",
@@ -640,17 +730,20 @@
     "miss": "2026-12-11"
   },
   "a-304e25ddf8": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-30503-person": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-306fc8b391": {
     "miss": "2026-12-06",
     "wiki_fetched": "2026-12-06"
   },
   "a-311ed6f8d9": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-3178b77b20": {
     "miss": "2026-12-06",
@@ -660,35 +753,47 @@
     "wiki_fetched": "2026-12-05",
     "miss": "2026-12-11"
   },
+  "a-31b6a08e57": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
   "a-31d7a8086d": {
     "wiki_fetched": "2026-12-01"
   },
   "a-31e8a37613": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-320855db74": {
     "wiki_fetched": "2026-12-04",
     "miss": "2026-12-06"
   },
   "a-3218026cac": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-3243c78c31": {
     "wiki_fetched": "2026-12-06",
     "miss": "2026-12-11"
   },
   "a-32948-person": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-332-person": {
     "wiki_fetched": "2026-12-05",
     "miss": "2026-12-11"
   },
   "a-336d5ebc54": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-33896b6145": {
     "wiki_fetched": "2026-12-01"
+  },
+  "a-344e71f3af": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-35452-person": {
     "wiki_fetched": "2026-12-05",
@@ -754,7 +859,8 @@
     "wiki_fetched": "2026-12-11"
   },
   "a-35c0c89f52": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-36-china-south-central": {
     "wiki_fetched": "2026-12-03",
@@ -764,10 +870,12 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-36aa319284": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-37826-person": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-38f343511b": {
     "wiki_fetched": "2026-12-01"
@@ -777,7 +885,8 @@
     "miss": "2026-12-07"
   },
   "a-3bc0a73d6f": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-3f74b1c96a": {
     "wiki_fetched": "2026-12-06",
@@ -785,6 +894,10 @@
   },
   "a-3fa1326952": {
     "wiki_fetched": "2026-12-01"
+  },
+  "a-40838dbbb3": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-41b8723181": {
     "qid": "Q12587022",
@@ -816,10 +929,12 @@
     "wiki_fetched": "2026-12-11"
   },
   "a-4578bb80bb": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-45853f9543": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-4694b1ec58": {
     "wiki_fetched": "2026-12-04",
@@ -849,7 +964,8 @@
     "fetched": "2026-12-07"
   },
   "a-4745c734a2": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-478810680c": {
     "miss": "2026-12-11",
@@ -892,11 +1008,20 @@
   "a-490f7238a2": {
     "wiki_fetched": "2026-12-01"
   },
+  "a-497a7b3711": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
+  "a-49ca61461c": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
   "a-4aba91d79e": {
     "wiki_fetched": "2026-12-03"
   },
   "a-4bc2de3c51": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-4bfd91af05": {
     "wiki_fetched": "2026-12-01"
@@ -905,7 +1030,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-4db4b8f322": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-4e1ad78f4e": {
     "wiki_fetched": "2026-12-01"
@@ -1028,7 +1154,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-52598a1ba2": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-52c298a4af": {
     "miss": "2026-12-10",
@@ -1043,7 +1170,8 @@
     "wiki_fetched": "2026-12-06"
   },
   "a-5405e00cad": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-541a58f63d": {
     "wiki_fetched": "2026-12-01"
@@ -1210,15 +1338,29 @@
     },
     "wiki_fetched": "2026-12-03"
   },
+  "a-59be121eb2": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
+  "a-59ca5a27c6": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
   "a-5aaa7bc548": {
     "wiki_fetched": "2026-12-03",
     "miss": "2026-12-04"
   },
   "a-5b01409fab": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
+  },
+  "a-5b6a28ce9f": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
   },
   "a-5b6ad3f839": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-5c1005bb53": {
     "wiki_fetched": "2026-12-03",
@@ -1228,7 +1370,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-5dba353f44": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-5f8812fd20": {
     "wiki_fetched": "2026-12-06",
@@ -1241,7 +1384,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-617595a485": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-626b83a289": {
     "wiki_fetched": "2026-12-03",
@@ -1254,6 +1398,10 @@
     "wiki_fetched": "2026-12-05",
     "miss": "2026-12-11"
   },
+  "a-6467012b17": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
   "a-653da6b94b": {
     "wiki_fetched": "2026-12-01"
   },
@@ -1262,7 +1410,8 @@
     "miss": "2026-12-11"
   },
   "a-667ba1efa3": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-66bf8585a5": {
     "wiki_fetched": "2026-12-01"
@@ -1408,7 +1557,8 @@
     "miss": "2026-12-04"
   },
   "a-720-person": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-7218c43a65": {
     "miss": "2026-12-06",
@@ -1472,7 +1622,8 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-7888ad58dd": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-79190f0557": {
     "wiki_fetched": "2026-12-05",
@@ -1482,10 +1633,12 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-795-person": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-798e8781a8": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-79aad03302": {
     "miss": "2026-12-06",
@@ -1854,6 +2007,10 @@
   "a-8eb5d38fca": {
     "wiki_fetched": "2026-12-01"
   },
+  "a-913-person": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
   "a-921e2a0991": {
     "wiki_fetched": "2026-12-01"
   },
@@ -1861,7 +2018,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-92d3f52e07": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-931157af06": {
     "qid": "Q467427",
@@ -2116,6 +2274,10 @@
   "a-958b2ce3f6": {
     "wiki_fetched": "2026-12-01"
   },
+  "a-96018bf52d": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
   "a-964-person": {
     "wiki_fetched": "2026-12-03",
     "miss": "2026-12-04"
@@ -2124,7 +2286,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-97ce16bea9": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-99eeb6bde3": {
     "wiki_fetched": "2026-12-06",
@@ -2134,7 +2297,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-9b9ae6c473": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-9c35d66a67": {
     "wiki_fetched": "2026-12-01"
@@ -2181,6 +2345,10 @@
   "a-9dfa0df3d0": {
     "wiki_fetched": "2026-12-01"
   },
+  "a-9e26617358": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
   "a-9ec5d8cbbb": {
     "wiki_fetched": "2026-12-05",
     "miss": "2026-12-11"
@@ -2190,14 +2358,20 @@
     "miss": "2026-12-08"
   },
   "a-a-la-pensee-henry": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
+  },
+  "a-a12406751a": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
   },
   "a-a19d8f4810": {
     "wiki_fetched": "2026-12-06",
     "miss": "2026-12-07"
   },
   "a-a1d9dd436c": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-a2391a78e3": {
     "miss": "2026-12-10",
@@ -2252,7 +2426,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-a8c488f720": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-a91e87a5a5": {
     "wiki_fetched": "2026-12-03",
@@ -2293,11 +2468,16 @@
     "en_title": "Charles-André van Loo",
     "fetched": "2026-12-03"
   },
+  "a-a9fed5a7e6": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
   "a-aa67108081": {
     "wiki_fetched": "2026-12-01"
   },
   "a-ab4be27daa": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-abaf84e279": {
     "wiki_fetched": "2026-12-11",
@@ -3122,7 +3302,22 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-ada2586fb3": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "qid": "Q139558478",
+    "facts": {
+      "nationality": [
+        "대한민국"
+      ],
+      "genres": [
+        "포르노 영화"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-adac61a842": {
     "miss": "2026-12-06",
@@ -7178,7 +7373,8 @@
     "miss": "2026-12-04"
   },
   "a-alexandre-bida-french": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-alexandre-cabanel": {
     "qid": "Q310437",
@@ -9562,6 +9758,40 @@
     "wiki_fetched": "2026-12-07",
     "miss": "2026-12-11"
   },
+  "a-an-jung-sik": {
+    "qid": "Q10310975",
+    "facts": {
+      "birth": "1861-08-28",
+      "death": "1919-11-02",
+      "birthplace": "서울특별시",
+      "birth_coord": "Point(126.99 37.56)",
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "안중식",
+    "en_title": "An Chungsik",
+    "fetched": "2026-12-11",
+    "wiki": {
+      "lang": "ko",
+      "title": "안중식",
+      "url": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%A4%91%EC%8B%9D",
+      "sections": [
+        {
+          "h": "개요",
+          "t": "안중식(安中植, 1861년 8월 28일 - 1919년 11월 2일)은 조선 후기와 일제강점기의 화가로, 본관은 순흥, 호는 심전(心田)이다.\n도화서 출신인 그는 양천군수와 통진군수를 지냈으며, 1881년에 조석진과 함께 관비생으로 중국 유학을 다녀왔다. 고종 순종의 어진을 그렸으며 이후 1911년에 소림 조석진과 함께 조선서화미술회 교수로 활동하였으며, 1918년에 서화협회를 조직하여 회장을 지냈다.\n오원 장승업에게 그림을 배운 그는 산수와 인물, 화조를 잘 그렸으며, 시와 서예에도 능했다. 그의 주요 작품으로 《산수도》와 《군작도》, 《백악춘효도》, 《도원문진도》, 《성재수간도》, 《영광풍경》 등이 있다.\n그의 제자로는 한국 최초의 서양화가라는 춘곡 고희동, 한국 최초로 1컷짜리 시사만화를 그렸던 관제 이도영, 한국화단에 김기창 장우성 이유태 조중현 등 수많은 제자를 양성한 이당 김은호, 손기정 선수의 가슴에서 일장기를 지우고 동아일보에 게재했던 청전 이상범, 겸재 정선 이후 최고의 진경산수화가라는 소정 변관식, 스승인 심전心田의 아호에서 心자를 하사 받은 심산 노수현 등 서화미술회에서 소림 조석진과 함께 조선시대에서 일제강점기까지 한국화단의 맥을 탄탄하게 이어준 핵심적인 화가이다.\n33인 중의 위창 오세창과 우당 권동진이 3월 2일까지도 집에 놀러올 정도로 민족대표들과 가까이 지냈던 심전은 3.1 독립만세운동 과정에서 일제에 체포되어 함께 참여한 동료 제자들을 밝히라고 고문을 받아 1919년 11월 2일(음력 9월 10일) 서대문 형무소에서 병사하였다고 한다. \n백악춘효 - 등록문화재 제485호"
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-11"
+  },
+  "a-ana-barca": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
   "a-ana-dit": {
     "wiki_fetched": "2026-12-04",
     "miss": "2026-12-06"
@@ -10755,7 +10985,8 @@
     "miss": "2026-12-11"
   },
   "a-andreopoulos-b": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-andrew-carrick-gow": {
     "wiki_fetched": "2026-12-04",
@@ -10785,7 +11016,8 @@
     "fetched": "2026-12-09"
   },
   "a-andrew-ellicott-warner": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-andrew-john-henry-way": {
     "wiki_fetched": "2026-12-04",
@@ -14180,7 +14412,29 @@
     "fetched": "2026-12-03"
   },
   "a-arij-de-milde": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "qid": "Q51439157",
+    "facts": {
+      "birth": "1634",
+      "death": "1708-01-15",
+      "birthplace": "델프트",
+      "deathplace": "델프트",
+      "birth_coord": "Point(4.359166666 52.011666666)",
+      "death_coord": "Point(4.359166666 52.011666666)",
+      "nationality": [
+        "네덜란드 공화국"
+      ],
+      "occupations": [
+        "예술가",
+        "도예가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Ary de Milde",
+    "fetched": "2026-12-11"
   },
   "a-arkady-rylov": {
     "wiki_fetched": "2026-12-04",
@@ -14531,7 +14785,8 @@
     "wiki_fetched": "2026-12-06"
   },
   "a-arnold-william-brunner-american-18571925": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-arshile-gorky": {
     "wiki_fetched": "2026-12-03",
@@ -15386,7 +15641,8 @@
     "fetched": "2026-12-10"
   },
   "a-atterbury-and-company": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-attributed-to-antico": {
     "wiki_fetched": "2026-12-04",
@@ -15781,7 +16037,8 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-auguste-emile-rinquet-leprince": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-auguste-giraudon-s-artist": {
     "wiki_fetched": "2026-12-03",
@@ -16045,7 +16302,8 @@
     "fetched": "2026-12-06"
   },
   "a-auguste-xavier-leprince-french-1799-1826": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-augustin-feyen-perrin": {
     "wiki_fetched": "2026-12-04",
@@ -16235,7 +16493,8 @@
     "fetched": "2026-12-06"
   },
   "a-augustus-saint-gaudens-1-mar-1848-3-aug-1907": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-augustus-vincent-tack-9-nov-1870-22-jul-1949": {
     "wiki_fetched": "2026-12-05",
@@ -16312,7 +16571,8 @@
     "fetched": "2026-12-08"
   },
   "a-b-b-ellis": {
-    "wiki_fetched": "2026-12-09"
+    "wiki_fetched": "2026-12-09",
+    "miss": "2026-12-11"
   },
   "a-b0758a7a8e": {
     "wiki_fetched": "2026-12-01"
@@ -16387,7 +16647,8 @@
     "miss": "2026-12-11"
   },
   "a-b926795f1a": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-b96dabccbd": {
     "qid": "Q16190038",
@@ -16429,7 +16690,8 @@
     "miss": "2026-12-07"
   },
   "a-baba-corneliu": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-baccio-del-bianco": {
     "wiki_fetched": "2026-12-04",
@@ -16558,7 +16820,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-ballet-of-the-20th-century-maurice-bejart-ballet-du-xx-siecl": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-baltatu-adam": {
     "wiki_fetched": "2026-12-11",
@@ -16645,7 +16908,8 @@
     "miss": "2026-12-11"
   },
   "a-bardakas-a": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-barend-cornelis-koekkoek": {
     "qid": "Q808081",
@@ -17097,6 +17361,47 @@
     "ko_title": "",
     "en_title": "Bartholomeus Spranger",
     "fetched": "2026-12-03"
+  },
+  "a-bartholomeus-van-bassen": {
+    "qid": "Q613336",
+    "facts": {
+      "birth": "1590",
+      "death": "1652-11-28",
+      "birthplace": "헤이그",
+      "deathplace": "헤이그",
+      "birth_coord": "Point(4.31 52.08)",
+      "death_coord": "Point(4.31 52.08)",
+      "nationality": [
+        "네덜란드 공화국"
+      ],
+      "occupations": [
+        "건축가",
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Bartholomeus van Bassen",
+    "fetched": "2026-12-11",
+    "wiki": {
+      "lang": "en",
+      "title": "Bartholomeus van Bassen",
+      "url": "https://en.wikipedia.org/wiki/Bartholomeus_van_Bassen",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "Bartholomeus Corneliszoon van Bassen (1590–1652) was a Dutch Golden Age painter and architect."
+        },
+        {
+          "h": "Biography",
+          "t": "Van Bassen was the illegitimate son of Cornelis van Bassen and the grandson of Bartholt Ernst van Bassen, who both lived and died in The Hague. Little is known of his early life, but according to the Netherlands Institute for Art History he became a member of the Delft Guild of St. Luke in 1613. In 1622 he moved to The Hague, where he became a member of The Hague Guild of St. Luke two years later and where he became dean in 1627 and headman in 1636 and 1640. He is known for his architectural works, sometimes with staffage by the painters Anthonie Palamedesz., Esaias van de Velde, and Jan Martszen de Jonge.\nIn 1638 he became city architect of the Hague. He worked on the summer palace Huis Honselaarsdijk for Frederick Henry, Prince of Orange (torn down after being used as a military hospital during the War of 1812), the restoration of the City Hall, and from 1649 onwards he was involved with building the Nieuwe Kerk.\nVan Bassen was also involved in a number of nationwide architectural projects. His most important building was \"Het Koningshuis\", the summer palace of Frederick V, Elector Palatine."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-11"
   },
   "a-bartholomeus-van-der-helst": {
     "qid": "Q380704",
@@ -17890,7 +18195,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-bcdc32ef9e": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-bd014dd179": {
     "wiki_fetched": "2026-12-01"
@@ -17899,7 +18205,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-be26d0db54": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-be276deef4": {
     "miss": "2026-12-08",
@@ -18364,6 +18671,10 @@
       ]
     },
     "wiki_fetched": "2026-12-01"
+  },
+  "a-benoit-louis-prevost-1735-1804": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
   },
   "a-benozzo-gozzoli": {
     "qid": "Q248615",
@@ -19937,10 +20248,12 @@
     "fetched": "2026-12-03"
   },
   "a-bolshoi-ballet": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-bolshoi-theatre-ballet": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-bonanat-zaortiga-the-elder": {
     "wiki_fetched": "2026-12-04",
@@ -20354,7 +20667,8 @@
     "fetched": "2026-12-03"
   },
   "a-branko-silain": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-brigadier-general-charles-young-american-1864-1922": {
     "wiki_fetched": "2026-12-06",
@@ -20635,7 +20949,26 @@
     "miss": "2026-12-11"
   },
   "a-c-morgan-mcilhenney": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q21481347",
+    "facts": {
+      "birth": "1858",
+      "death": "1904",
+      "birthplace": "필라델피아",
+      "birth_coord": "Point(-75.163611111 39.952777777)",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-c-r-w-nevinson": {
     "wiki_fetched": "2026-12-04",
@@ -20672,7 +21005,8 @@
     "fetched": "2026-12-05"
   },
   "a-c03351f4ae": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-c104f4b950": {
     "wiki_fetched": "2026-12-08",
@@ -20797,13 +21131,40 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-c2c4b59f6e": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "qid": "Q716069",
+    "facts": {
+      "birth": "1963-01-05",
+      "birthplace": "탕산시",
+      "birth_coord": "Point(118.173888888 39.629444444)",
+      "nationality": [
+        "중화인민공화국"
+      ],
+      "occupations": [
+        "각본가",
+        "배우",
+        "가수",
+        "영화 감독",
+        "감독",
+        "텔레비전 배우"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/2008-03-14_Jiang_Wen.jpg/1280px-2008-03-14_Jiang_Wen.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/2008-03-14%20Jiang%20Wen.jpg",
+    "sig": "",
+    "ko_title": "장원 (배우)",
+    "en_title": "Jiang Wen",
+    "fetched": "2026-12-11"
   },
   "a-c3354b4005": {
     "wiki_fetched": "2026-12-01"
   },
   "a-c3499be76a": {
     "wiki_fetched": "2026-12-01"
+  },
+  "a-c410d9cfa7": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
   },
   "a-c46fc807f7": {
     "wiki_fetched": "2026-12-01"
@@ -22044,7 +22405,15 @@
     "miss": "2026-12-03"
   },
   "a-carl-pier": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "qid": "Q113303887",
+    "facts": {},
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-carl-rottmann": {
     "qid": "Q647805",
@@ -23297,15 +23666,25 @@
     "wiki_fetched": "2026-12-10",
     "miss": "2026-12-11"
   },
+  "a-ccd22787b6": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
   "a-cced12b9f6": {
     "wiki_fetched": "2026-12-03",
     "miss": "2026-12-03"
   },
   "a-cd4384814b": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
+  "a-cd823cf118": {
+    "miss": "2026-12-11",
     "wiki_fetched": "2026-12-11"
   },
   "a-cd9a85aede": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-ce435c1e91": {
     "miss": "2026-12-03",
@@ -24206,8 +24585,71 @@
     "wiki_fetched": "2026-12-04",
     "miss": "2026-12-05"
   },
+  "a-charles-demuth": {
+    "qid": "Q380494",
+    "facts": {
+      "birth": "1883-11-08",
+      "death": "1935-10-23",
+      "birthplace": "랭커스터",
+      "deathplace": "랭커스터",
+      "birth_coord": "Point(-76.304444444 40.039722222)",
+      "death_coord": "Point(-76.304444444 40.039722222)",
+      "nationality": [
+        "미국"
+      ],
+      "movements": [
+        "정밀주의"
+      ],
+      "genres": [
+        "정물화",
+        "인물화",
+        "도시 경관",
+        "정밀주의"
+      ],
+      "notable_works": [
+        "나는 황금의 5라는 숫자를 보았다"
+      ],
+      "occupations": [
+        "사진가",
+        "삽화가",
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Charles_Demuth-_Self-Portrait%2C_1907.jpg/1280px-Charles_Demuth-_Self-Portrait%2C_1907.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Charles%20Demuth-%20Self-Portrait%2C%201907.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Charles Demuth",
+    "fetched": "2026-12-11",
+    "wiki": {
+      "lang": "en",
+      "title": "Charles Demuth",
+      "url": "https://en.wikipedia.org/wiki/Charles_Demuth",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "Charles Henry Buckius Demuth (November 8, 1883 – October 23, 1935) was an American painter who specialized in watercolors and turned to oils late in his career, developing a style of painting known as Precisionism.\n\"Search the history of American art,\" wrote Ken Johnson in The New York Times, \"and you will discover few watercolors more beautiful than those of Charles Demuth. Combining exacting botanical observation and loosely Cubist abstraction, his watercolors of flowers, fruit and vegetables have a magical liveliness and an almost shocking sensuousness.\"\nDemuth was a lifelong resident of Lancaster, Pennsylvania. The home he shared with his mother is now the Demuth Museum, which showcases his work. He graduated from Franklin & Marshall Academy before studying at Drexel University and at Philadelphia's Pennsylvania Academy of Fine Arts. While he was a student at PAFA, he participated in a show at the academy, and also met William Carlos Williams at his boarding house. The two were fast friends and remained close for the rest of their lives.\nHe later studied at Académie Colarossi and Académie Julian in Paris, where he became a part of the avant garde art scene."
+        },
+        {
+          "h": "Early life, family and education",
+          "t": "Charles Demuth was born on 8 November 1883 in Lancaster, Pennsylvania. In 1889, when Demuth was 6 years old, his family moved to an 18th-century house at 120 East King Street. During the colonial period, the house had been a tavern. Demuth's Tobacco Shop, owned and run by his family since 1770, was next door. Demuth lived at the house with his mother Augusta for the rest of his life. He maintained a small studio on the second floor.\nDemuth attended Franklin and Marshall College and later pursued graduate study in art in Philadelphia, Pennsylvania.\nDemuth either suffered an injury when he was four years old, or may have had polio or tuberculosis of the hip, leaving him with a marked limp and requiring him to use a cane. He later developed diabetes and was one of the first people in the United States to receive insulin as a treatment. Demuth pronounced his surname with emphasis upon the first syllable, earning him the nickname \"Deem\" among close friends. From 1909 onward, Demuth maintained a romantic relationship with Robert Evans Locher, an Art Deco interior decorator and stage designer."
+        },
+        {
+          "h": "Career",
+          "t": "Throughout his career, Demuth remained deeply attached to Lancaster. The city's modest commercial and civic architecture was the subject of hundreds of his watercolors and paintings. His depictions of warehouses, factories and row houses imbue these ordinary structures (sometimes ironically) with a grandeur and glamor normally associated with cathedrals, palaces and temples. For example, his image of two Lancaster grain silos, titled My Egypt (1927), invites the viewer to compare the massive volumetric forms to pharaonic monuments like the pyramids. In 1907 he painted his first self-portrait in oil. \nWhile in Paris, Demuth met Marsden Hartley by walking up to a table of American artists and asking if he could join them. He had a great sense of humor, rich in double entendres, and they asked him to be a regular member of their group. Through Hartley, he met Alfred Stieglitz and became a member of the Stieglitz group. In 1926, he had a one-man show at the Anderson Galleries and another at Intimate Gallery, the New York gallery run by Stieglitz. Demuth was introduced to modernism during trips to Europe between 1907 and 1921."
+        },
+        {
+          "h": "Later years and death",
+          "t": "Demuth, a gay artist, was a regular patron at the Lafayette Baths. His sexual exploits there are the subject of watercolors, including his 1918 homoerotic self-portrait set in a Victorian Turkish bath.\nDemuth spent most of his life in frail health. By 1920, the effects of diabetes had begun to severely drain Demuth of artistic energy. He died at his residence in Lancaster County, Pennsylvania, at the age 51 of complications from diabetes. He is buried at the Lancaster Cemetery."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-11"
+  },
   "a-charles-demuth-american-b-lancaster-pennsylvania-18831935": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-charles-dominique-joseph-eisen": {
     "qid": "Q2744998",
@@ -25636,7 +26078,30 @@
     "wiki_fetched": "2026-12-09"
   },
   "a-charles-walter-stetson": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "qid": "Q5083338",
+    "facts": {
+      "birth": "1858-03-25",
+      "death": "1911-07-21",
+      "birthplace": "Tiverton Four Corners Historic District",
+      "deathplace": "로마",
+      "birth_coord": "Point(-71.1883 41.5714)",
+      "death_coord": "Point(12.482777777 41.893055555)",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "에칭화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Charles_Walter_Stetson.jpg/1280px-Charles_Walter_Stetson.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Charles%20Walter%20Stetson.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Signature_of_Charles_Walter_Stetson.png/500px-Signature_of_Charles_Walter_Stetson.png",
+    "ko_title": "",
+    "en_title": "Charles Walter Stetson",
+    "fetched": "2026-12-11"
   },
   "a-charles-webster-hawthorne": {
     "wiki_fetched": "2026-12-03",
@@ -25668,7 +26133,8 @@
     "fetched": "2026-12-04"
   },
   "a-charles-webster-hawthorne-american-b-lodi-illinois-18721930": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-charles-williams": {
     "wiki_fetched": "2026-12-10",
@@ -27443,6 +27909,46 @@
     "ko_title": "",
     "en_title": "",
     "fetched": "2026-12-04"
+  },
+  "a-claude-de-jongh": {
+    "qid": "Q5129091",
+    "facts": {
+      "birth": "1605",
+      "death": "1663-03-01",
+      "birthplace": "위트레흐트",
+      "deathplace": "위트레흐트",
+      "birth_coord": "Point(5.121666666 52.090833333)",
+      "death_coord": "Point(5.121666666 52.090833333)",
+      "nationality": [
+        "네덜란드 공화국"
+      ],
+      "occupations": [
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Claude de Jongh",
+    "fetched": "2026-12-11",
+    "wiki": {
+      "lang": "en",
+      "title": "Claude de Jongh",
+      "url": "https://en.wikipedia.org/wiki/Claude_de_Jongh",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "Claude de Jongh (1605, Utrecht – 1663, Utrecht), was a Dutch Golden Age painter."
+        },
+        {
+          "h": "Biography",
+          "t": "According to the Netherlands Institute for Art History he was a landscape painter who travelled to England and is registered there several times from 1625-1650."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-11"
   },
   "a-claude-deruet": {
     "qid": "Q355563",
@@ -29826,7 +30332,8 @@
     "fetched": "2026-12-05"
   },
   "a-cuban-national-ballet-ballet-nacional-de-cuba": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-cui-bai": {
     "wiki_fetched": "2026-12-03",
@@ -29900,6 +30407,10 @@
   "a-d52172f63e": {
     "wiki_fetched": "2026-12-01"
   },
+  "a-d58376632a": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
   "a-d5c745151b": {
     "wiki_fetched": "2026-12-01"
   },
@@ -29907,20 +30418,24 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-d62d8fcc09": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-d796578872": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-d8a5967dd2": {
     "miss": "2026-12-08",
     "wiki_fetched": "2026-12-08"
   },
   "a-d9ce4ad820": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-dafed13ea8": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-dai-benxiao": {
     "wiki_fetched": "2026-12-05",
@@ -31214,7 +31729,8 @@
     "wiki_fetched": "2026-12-06"
   },
   "a-db771b7d34": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-dc0416745c": {
     "wiki_fetched": "2026-12-01"
@@ -31224,7 +31740,8 @@
     "wiki_fetched": "2026-12-06"
   },
   "a-dc3e1114ab": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-dc8629b508": {
     "wiki_fetched": "2026-12-01"
@@ -31351,7 +31868,8 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-deb3c38e65": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-defendente-ferrari": {
     "wiki_fetched": "2026-12-04",
@@ -31612,7 +32130,8 @@
     "fetched": "2026-12-10"
   },
   "a-df8f936832": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-diego-de-la-cruz": {
     "wiki_fetched": "2026-12-04",
@@ -31788,7 +32307,8 @@
     "fetched": "2026-12-10"
   },
   "a-dimitrescu-stefan": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-ding-guanpeng": {
     "wiki_fetched": "2026-12-03",
@@ -33174,6 +33694,11 @@
     "fetched": "2026-12-03"
   },
   "a-duncan-phyfe": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
+  "a-durer-albrecht": {
+    "miss": "2026-12-11",
     "wiki_fetched": "2026-12-11"
   },
   "a-dutch": {
@@ -33181,7 +33706,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-duvivier-benjamin": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-dwight-william-tryon": {
     "wiki_fetched": "2026-12-03",
@@ -33381,6 +33907,10 @@
   },
   "a-e3c15b19bf": {
     "wiki_fetched": "2026-12-05",
+    "miss": "2026-12-11"
+  },
+  "a-e4ff157da9": {
+    "wiki_fetched": "2026-12-11",
     "miss": "2026-12-11"
   },
   "a-e52bd8d3f3": {
@@ -34014,7 +34544,27 @@
   },
   "a-edouard-antonin-vysekal": {
     "wiki_fetched": "2026-12-04",
-    "miss": "2026-12-10"
+    "qid": "Q22093588",
+    "facts": {
+      "birth": "1890-03-17",
+      "death": "1939-12-02",
+      "birthplace": "쿠트나호라",
+      "deathplace": "로스앤젤레스",
+      "birth_coord": "Point(15.268225887 49.948444972)",
+      "death_coord": "Point(-118.24368 34.05223)",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "예술가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Edouard Vysekal",
+    "fetched": "2026-12-11"
   },
   "a-edouard-baldus": {
     "qid": "Q71244",
@@ -35581,7 +36131,8 @@
     "fetched": "2026-12-10"
   },
   "a-edward-valois-1840-1870": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-edward-william-cooke": {
     "wiki_fetched": "2026-12-04",
@@ -36356,7 +36907,24 @@
     "fetched": "2026-12-11"
   },
   "a-eleni-politopoulou": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "qid": "Q61398131",
+    "facts": {
+      "nationality": [
+        "그리스"
+      ],
+      "occupations": [
+        "조감독",
+        "감독",
+        "비디오 아티스트"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-eleutheriade-micaela": {
     "miss": "2026-12-06",
@@ -37450,7 +38018,8 @@
     "fetched": "2026-12-04"
   },
   "a-emile-galle-french": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-emile-levy": {
     "wiki_fetched": "2026-12-03",
@@ -37662,7 +38231,8 @@
     "miss": "2026-12-06"
   },
   "a-emilian-wehrle-co": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-emily-clayton-bishop": {
     "wiki_fetched": "2026-12-11",
@@ -37876,12 +38446,17 @@
     "wiki_fetched": "2026-12-06",
     "miss": "2026-12-11"
   },
+  "a-english": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
   "a-english-bach-festival": {
     "wiki_fetched": "2026-12-05",
     "miss": "2026-12-11"
   },
   "a-english-national-ballet": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-enguerrand-quarton": {
     "wiki_fetched": "2026-12-04",
@@ -38217,7 +38792,8 @@
     "fetched": "2026-12-09"
   },
   "a-ernest-haskell-1876-1925": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-ernest-hebert": {
     "wiki_fetched": "2026-12-04",
@@ -39691,7 +40267,8 @@
     "fetched": "2026-12-07"
   },
   "a-evunji": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-ezra-ames": {
     "wiki_fetched": "2026-12-03",
@@ -39774,6 +40351,10 @@
     "en_title": "Frank Jay Haynes",
     "fetched": "2026-12-03"
   },
+  "a-f0343e47ab": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
   "a-f0470f1c9d": {
     "miss": "2026-12-11",
     "wiki_fetched": "2026-12-11"
@@ -39789,7 +40370,8 @@
     "wiki_fetched": "2026-12-10"
   },
   "a-f1fc7735da": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-f3c532840c": {
     "qid": "Q137648029",
@@ -39824,7 +40406,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-f5fded9ab3": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-f614d51d6e": {
     "wiki_fetched": "2026-12-01"
@@ -39832,6 +40415,10 @@
   "a-f61af02f32": {
     "wiki_fetched": "2026-12-04",
     "miss": "2026-12-07"
+  },
+  "a-f7b3d73987": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-f7c064d28d": {
     "qid": "Q466477",
@@ -39906,6 +40493,10 @@
   "a-f81fa79f70": {
     "wiki_fetched": "2026-12-01"
   },
+  "a-f8e04bf55e": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
   "a-f900a66bd2": {
     "wiki_fetched": "2026-12-06",
     "qid": "Q139558855",
@@ -39968,17 +40559,20 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-fad8c44136": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-faf7f9c292": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-faith-ringgold-american-1930-2024": {
     "wiki_fetched": "2026-12-05",
     "miss": "2026-12-11"
   },
   "a-familjen-topelius-zachris": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-fan-kuan": {
     "wiki_fetched": "2026-12-04",
@@ -40210,7 +40804,8 @@
     "miss": "2026-12-11"
   },
   "a-fbd7f15d85": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-fcb236d6e0": {
     "wiki_fetched": "2026-12-01"
@@ -40218,6 +40813,10 @@
   "a-fcc09a0d66": {
     "wiki_fetched": "2026-12-03",
     "miss": "2026-12-03"
+  },
+  "a-fd74535d7a": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
   },
   "a-fe4c83054b": {
     "wiki_fetched": "2026-12-04",
@@ -40726,7 +41325,8 @@
     "fetched": "2026-12-04"
   },
   "a-felix-hilaire-buhot-french-18471898": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-felix-ivo-leicher": {
     "wiki_fetched": "2026-12-04",
@@ -41938,6 +42538,31 @@
     "miss": "2026-12-01",
     "wiki_fetched": "2026-12-01"
   },
+  "a-florence-koehler": {
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q15995922",
+    "facts": {
+      "birth": "1861-11-08",
+      "death": "1944-05-04",
+      "birthplace": "잭슨",
+      "deathplace": "로마",
+      "birth_coord": "Point(-84.401388888 42.245833333)",
+      "death_coord": "Point(12.482777777 41.893055555)",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "화가",
+        "보석 디자이너"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Florence Koehler",
+    "fetched": "2026-12-11"
+  },
   "a-florentine-15th-century": {
     "miss": "2026-12-03",
     "wiki_fetched": "2026-12-03"
@@ -42085,7 +42710,29 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-ford": {
-    "wiki_fetched": "2026-12-09"
+    "wiki_fetched": "2026-12-09",
+    "qid": "Q5703729",
+    "facts": {
+      "birth": "1832-04-11",
+      "death": "1910-11-24",
+      "birthplace": "시드니",
+      "deathplace": "Harris Park",
+      "birth_coord": "Point(151.21 -33.867777777)",
+      "death_coord": "Point(151.0094444 -33.823333333)",
+      "nationality": [
+        "오스트레일리아"
+      ],
+      "occupations": [
+        "자연과학자",
+        "수채화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Helena_Scott_portrait01_big.jpg/1280px-Helena_Scott_portrait01_big.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Helena%20Scott%20portrait01%20big.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Helena Scott",
+    "fetched": "2026-12-11"
   },
   "a-ford-madox-brown": {
     "wiki_fetched": "2026-12-03",
@@ -42124,10 +42771,12 @@
     "fetched": "2026-12-03"
   },
   "a-formerly-attributed-to-qian-xuan": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-formerly-attributed-to-wu-daozi": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-fotis-raftopoulos": {
     "wiki_fetched": "2026-12-05",
@@ -42146,10 +42795,12 @@
     "miss": "2026-12-11"
   },
   "a-fotografier-fran-stromfors": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-fotografisamling-med-helsingforsmiljoer": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-fournogeraki-a": {
     "wiki_fetched": "2026-12-04",
@@ -47375,7 +48026,28 @@
     "fetched": "2026-12-03"
   },
   "a-frederick-george-richard-roth": {
-    "wiki_fetched": "2026-12-07"
+    "wiki_fetched": "2026-12-07",
+    "qid": "Q5498667",
+    "facts": {
+      "birth": "1872-04-24",
+      "death": "1944-05-21",
+      "birthplace": "브루클린",
+      "deathplace": "엥글우드",
+      "birth_coord": "Point(-73.949722222 40.650833333)",
+      "death_coord": "Point(-73.975801 40.893343)",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "조각가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Frederick Roth",
+    "fetched": "2026-12-11"
   },
   "a-frederick-goodall": {
     "wiki_fetched": "2026-12-03",
@@ -48451,7 +49123,8 @@
     "fetched": "2026-12-07"
   },
   "a-g-kourkouvalos": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-g20-seoul-summit-2010": {
     "miss": "2026-12-06",
@@ -50122,10 +50795,40 @@
     "fetched": "2026-12-11"
   },
   "a-george-collins-cox-1851-1902": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-george-dance": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q1770335",
+    "facts": {
+      "birth": "1741-04-01",
+      "death": "1825-01-14",
+      "birthplace": "시티오브런던",
+      "deathplace": "런던",
+      "birth_coord": "Point(-0.093055555 51.515555555)",
+      "death_coord": "Point(-0.1275 51.507222222)",
+      "nationality": [
+        "그레이트브리튼 아일랜드 연합왕국",
+        "그레이트브리튼 왕국"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "건축가",
+        "예술가",
+        "측량사",
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Thomas_Lawrence_%281769-1830%29_-_George_Dance_the_Younger_%281741%E2%80%931825%29%2C_Architect_and_Surveyor_-_1516_-_Guildhall_Art_Gallery.jpg/1280px-Thomas_Lawrence_%281769-1830%29_-_George_Dance_the_Younger_%281741%E2%80%931825%29%2C_Architect_and_Surveyor_-_1516_-_Guildhall_Art_Gallery.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomas%20Lawrence%20%281769-1830%29%20-%20George%20Dance%20the%20Younger%20%281741%E2%80%931825%29%2C%20Architect%20and%20Surveyor%20-%201516%20-%20Guildhall%20Art%20Gallery.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "George Dance the Younger",
+    "fetched": "2026-12-11"
   },
   "a-george-dawe": {
     "qid": "Q1507231",
@@ -53387,7 +54090,8 @@
     "fetched": "2026-12-08"
   },
   "a-gibbs-james-1682-1754": {
-    "wiki_fetched": "2026-12-07"
+    "wiki_fetched": "2026-12-07",
+    "miss": "2026-12-11"
   },
   "a-gihaut-freres-french-1815-1871": {
     "wiki_fetched": "2026-12-06",
@@ -53492,7 +54196,8 @@
     "miss": "2026-12-11"
   },
   "a-gilles-paul-cauvet-french-17311788": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-gillis-claeissens": {
     "wiki_fetched": "2026-12-03",
@@ -58158,6 +58863,28 @@
     "en_title": "",
     "fetched": "2026-12-10"
   },
+  "a-gustav-kalhammer": {
+    "qid": "Q43068493",
+    "facts": {
+      "birth": "1886-06-16",
+      "death": "1919-08-23",
+      "birthplace": "빈",
+      "deathplace": "빈",
+      "birth_coord": "Point(16.3725 48.208333333)",
+      "death_coord": "Point(16.3725 48.208333333)",
+      "occupations": [
+        "화가",
+        "그래픽 예술가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
   "a-gustav-klimt": {
     "qid": "Q34661",
     "facts": {
@@ -62363,7 +63090,34 @@
     "fetched": "2026-12-03"
   },
   "a-henri-guerard": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "qid": "Q2381615",
+    "facts": {
+      "birth": "1846-04-26",
+      "death": "1897-03-24",
+      "birthplace": "파리",
+      "deathplace": "파리 9구",
+      "birth_coord": "Point(2.352222222 48.856666666)",
+      "death_coord": "Point(2.336966666 48.878280555)",
+      "nationality": [
+        "프랑스"
+      ],
+      "movements": [
+        "자포니즘"
+      ],
+      "occupations": [
+        "조각사",
+        "화가",
+        "시각 예술가",
+        "석판화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Desboutin-Guerard.jpg/1280px-Desboutin-Guerard.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Desboutin-Guerard.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Henri Guérard",
+    "fetched": "2026-12-11"
   },
   "a-henri-harpignies": {
     "wiki": {
@@ -63273,7 +64027,31 @@
     "miss": "2026-12-11"
   },
   "a-henry-farrer": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q5721138",
+    "facts": {
+      "birth": "1843-03-23",
+      "death": "1903-02-24",
+      "birthplace": "런던",
+      "deathplace": "브루클린",
+      "birth_coord": "Point(-0.1275 51.507222222)",
+      "death_coord": "Point(-73.949722222 40.650833333)",
+      "nationality": [
+        "그레이트브리튼 아일랜드 연합왕국"
+      ],
+      "occupations": [
+        "에칭화가",
+        "판화가",
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Henry Farrer",
+    "fetched": "2026-12-11"
   },
   "a-henry-fuseli": {
     "qid": "Q122382",
@@ -64513,6 +65291,59 @@
     "wiki_fetched": "2026-12-06",
     "miss": "2026-12-11"
   },
+  "a-hieronymous-francken-ii": {
+    "qid": "Q3785502",
+    "facts": {
+      "birth": "1578",
+      "death": "1623-03-17",
+      "birthplace": "안트베르펜",
+      "deathplace": "안트베르펜",
+      "birth_coord": "Point(4.399722222 51.221111111)",
+      "death_coord": "Point(4.399722222 51.221111111)",
+      "occupations": [
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Hieronymus Francken II",
+    "fetched": "2026-12-11",
+    "wiki": {
+      "lang": "en",
+      "title": "Hieronymus Francken II",
+      "url": "https://en.wikipedia.org/wiki/Hieronymus_Francken_II",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "Hieronymus Francken the Younger or Hieronymus II (Antwerp, 1578 – Antwerp, 1623) was a Flemish painter and one of the most prominent members of the large Francken family of artists.  Along with his brother Frans Francken II he played an important role in the development of new genres in Flemish art in the early 17th century.  He was a prolific artist with a wide range who painted religious scenes, allegorical subjects, portraits, fruit pieces, genre scenes, architectural paintings and art galleries."
+        },
+        {
+          "h": "Life",
+          "t": "Hieronymus Francken II was the son of Elisabeth Mertens and Frans Francken the Elder.  His father was a painter born in Herentals who had moved with his painter father to Antwerp. There he had become one of the principal painters during the Counter-Reformation. Hieronymus had three brothers who were painters: Thomas, Frans II and Ambrosius II.\nHieronymus received his first training from his father.  He was entered into the books (liggeren) of the Antwerp Guild of Saint Luke in 1605 as a pupil of his uncle Ambrosius. Ambrosius Francken I had trained with Frans Floris and had worked some time in Fontainebleau. In 1607 Hieronymus Francken II was formally admitted as a master of the Antwerp Guild.\nIn 1609 he likely spent time in Paris, where like his brother Frans II, he may have studied under his uncle Hieronymus Francken I. Hieronymus Francken I worked most of his career in Paris and Fontainebleau and was a court painter to the French court from 1594.\nHieronymus Francken II returned to Antwerp where he spent the rest of his career. From 1616/17 he worked as \"ionckmann\" (bachelor) in the house of his father Frans Francken I (1542–1616)."
+        },
+        {
+          "h": "Work",
+          "t": "Hieronymus Francken the Younger was a versatile artist who practised in many genres. Hieronymus painted art galleries and Kunstkammer, genre scenes of elegant balls and dances, history paintings, monkey scenes (the so-called  singeries), allegorical paintings and still lifes. He also copied some of the scenes of witches and witchcraft, including portrayals of witches' sabbats, invented by his brother Frans II.\nAs the paintings of various members of the Francken family were so similar in style and they rarely signed their work, it has been difficult for a long time to identify the works by Hieronymus II. In particular the works of Hieronymus II and Frans II have been difficult to distinguish as they had a similar training and worked in close proximity and as a result their figure style and subject matter is very similar.  Various works of Hieronymus II were in the past attributed to his brother."
+        },
+        {
+          "h": "Elegant balls",
+          "t": "Hieronymus as well as his brother Frans the Younger created many paintings depicting elegant balls. They typically represent anonymous events where couples or larger groups of elegant persons are dancing on music in an interior.  It is possible that the brothers developed this subject under the influence of their uncle Hieronymus Francken I under whom they may have studied briefly during a presumed residence in Paris. Hieronymus I had developed this genre of elegant balls while working for the French court in Fontainebleau and Paris.  The execution of these works by both brothers is similar in style.\nThe architecture in these paintings was occasionally the work of another painter such as Paul Vredeman de Vries in the case of the work Elegant company in the Kunsthistorisches Museum."
+        },
+        {
+          "h": "Still lifes",
+          "t": "Some of the most original work of Hieronymus II was in the area of still lifes.  He specialized in monochrome banquet still lifes typically of simple food and pottery.  Gradually an oeuvre is being ascribed to him on the basis of his sole signed still life referred to as Still life with pottery, herring and pancakes, a print of an owl on the wall or Rich and the Poor at Table in the collection of the Royal Museum of Fine Arts Antwerp dated 1604.\nAnother still life in the Royal Museum of Fine Arts Antwerp referred to as the Poor Man's Meal has been attributed to Hieronymus II.  A very similar work was sold at Christie's on 17 May 2004 in Amsterdam as lot 72.  There exists a third similar work in a private collection.  It is believed that this composition Poor Man's Meal is a pendant to a composition representing a Rich Man's Meal of which there is only one copy preserved in a private collection."
+        },
+        {
+          "h": "Singeries",
+          "t": "Hieronymus' brother Frans the Younger had contributed to the development of the genre of the 'monkey scene', also called 'singerie' (a word, which in French means a 'comical grimace, behaviour or trick').   Comical scenes with monkeys appearing in human attire and a human environment are a pictorial genre that was initiated in Flemish painting in the 16th century and was subsequently further developed in the 17th century. The Flemish engraver Pieter van der Borcht introduced the singerie as an independent theme around 1575 in a series of prints, which are strongly embedded in the artistic tradition of Pieter Bruegel the Elder.  These prints were widely disseminated and the theme was then picked up by other Flemish artists.  The first one to do so was Frans Francken the Younger who played an important role in the development of the genre. David Teniers the Younger became the principal practitioner of the genre and developed it further with his younger brother Abraham Teniers."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-11"
+  },
   "a-hieronymus-bosch": {
     "qid": "Q130531",
     "facts": {
@@ -64842,7 +65673,8 @@
     "fetched": "2026-12-04"
   },
   "a-hishikawa-sori": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-hjalmar-munsterhjelm": {
     "wiki_fetched": "2026-12-04",
@@ -64877,7 +65709,8 @@
     "fetched": "2026-12-10"
   },
   "a-hobbs-brockunier-and-company": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-hoe-richard-march": {
     "wiki_fetched": "2026-12-06",
@@ -65286,7 +66119,8 @@
     "fetched": "2026-12-04"
   },
   "a-hrib-teodor": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-hu-jiusi": {
     "wiki_fetched": "2026-12-03",
@@ -65610,7 +66444,31 @@
     "fetched": "2026-12-03"
   },
   "a-hugh-welch-diamond": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "qid": "Q76882",
+    "facts": {
+      "birth": "1808-10-23",
+      "death": "1886-06-21",
+      "birthplace": "Goudhurst",
+      "deathplace": "트위크넘",
+      "birth_coord": "Point(0.4636 51.1112)",
+      "death_coord": "Point(-0.3369 51.4486)",
+      "nationality": [
+        "그레이트브리튼 아일랜드 연합왕국",
+        "영국"
+      ],
+      "occupations": [
+        "사진가",
+        "의사",
+        "정신과의사"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Hugh_Welch_Diamond%2C_photo_by_Henry_Peach_Robinson%2C_1869.jpg/1280px-Hugh_Welch_Diamond%2C_photo_by_Henry_Peach_Robinson%2C_1869.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Hugh%20Welch%20Diamond%2C%20photo%20by%20Henry%20Peach%20Robinson%2C%201869.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Hugh Welch Diamond",
+    "fetched": "2026-12-11"
   },
   "a-hugo-henneberg": {
     "wiki_fetched": "2026-12-04",
@@ -66814,7 +67672,23 @@
     "miss": "2026-12-11"
   },
   "a-ishikawa-kazan": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "qid": "Q28069015",
+    "facts": {
+      "nationality": [
+        "에도 막부"
+      ],
+      "occupations": [
+        "예술가",
+        "우키요에 화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-ishikawa-toyonobu": {
     "wiki_fetched": "2026-12-05",
@@ -67827,7 +68701,8 @@
     "wiki_fetched": "2026-12-06"
   },
   "a-j-w-tegner": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-jacek-malczewski": {
     "wiki_fetched": "2026-12-03",
@@ -68000,7 +68875,32 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-jacob-cats": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q6118473",
+    "facts": {
+      "birth": "1741-06-11",
+      "death": "1799-11-09",
+      "birthplace": "알토나",
+      "deathplace": "암스테르담",
+      "birth_coord": "Point(9.9333 53.55)",
+      "death_coord": "Point(4.883333333 52.366666666)",
+      "nationality": [
+        "네덜란드 공화국"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "그래픽 예술가",
+        "판화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Jacob_Cats_kunstenaar_zelfportret.png/1280px-Jacob_Cats_kunstenaar_zelfportret.png",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Jacob%20Cats%20kunstenaar%20zelfportret.png",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Jacob Cats (painter)",
+    "fetched": "2026-12-11"
   },
   "a-jacob-cornelisz-van-oostsanen": {
     "wiki": {
@@ -70791,6 +71691,64 @@
     "en_title": "James Bard",
     "fetched": "2026-12-03"
   },
+  "a-james-barry": {
+    "qid": "Q1042892",
+    "facts": {
+      "birth": "1741-10-11",
+      "death": "1806-02-22",
+      "birthplace": "코크",
+      "deathplace": "런던",
+      "birth_coord": "Point(-8.473055555 51.9)",
+      "death_coord": "Point(-0.1275 51.507222222)",
+      "nationality": [
+        "아일랜드 왕국",
+        "그레이트브리튼 아일랜드 연합왕국"
+      ],
+      "students": [
+        "윌리엄 블레이크"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "판화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Selfportrait_James_Barry_1803.jpg/1280px-Selfportrait_James_Barry_1803.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Selfportrait%20James%20Barry%201803.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "James Barry (painter)",
+    "fetched": "2026-12-11",
+    "wiki": {
+      "lang": "en",
+      "title": "James Barry (painter)",
+      "url": "https://en.wikipedia.org/wiki/James_Barry_(painter)",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "James Barry (11 October 1741 – 22 February 1806) was an Irish painter, best remembered for his six-part series of paintings entitled The Progress of Human Culture in the Great Room of the Royal Society of Arts in London. Because of his determination to create art according to his own principles rather than those of his patrons, he is also noted for being one of the earliest romantic painters working in Britain, though as an artist few rated him highly until the fully comprehensive 1983 exhibition at the Tate Gallery led to a reassessment of this \"notoriously belligerent personality\", who emerged as one of the most important Irish artists. He was also notable as a profound influence on William Blake.\nBarry was elected to the Royal Academy of Arts; and in 1782 he was appointed professor of painting at the Royal Academy schools (1782–99)."
+        },
+        {
+          "h": "Early life",
+          "t": "James Barry was born in Water Lane (now Seminary Road) on the north side of Cork, Ireland on 11 October 1741. His father had been a builder, and, at one time of his life, a coasting trader between England and Ireland. Barry actually made several voyages as a boy but convinced his father to let him study drawing and art. He first studied painting under local artist John Butts. \nAt the schools in Cork to which he was sent he was regarded as a prodigy. At about the age of seventeen, he first attempted oil painting, and between that and the age of twenty-two, when he first went to Dublin, he produced several large pictures, which decorated his father's house, such as Aeneas escaping with his Family from the Flames of Troy, Susanna and the Elders and Daniel in the Lions' Den\"."
+        },
+        {
+          "h": "Career",
+          "t": "The painting that first brought him into public notice, and gained him the acquaintance and patronage of Edmund Burke, was the Baptism of the King of Cashel, exhibited at the Royal Dublin Society in 1763. This work was purchased by a group of members of the Parliament of Ireland to be hung in the Commons Chamber of the Parliament House, Dublin. The painting was believed lost (even by Barry himself) in the fire which occurred there on 27 February 1792, but is almost certainly the painting rediscovered by William L. Pressly at Terenure College in 1976, in unexhibitable condition.\nBy the liberality of Burke and his other friends, Barry in the latter part of 1765 was enabled to go abroad. He went first to Paris, then to Rome, where he remained upwards of three years, from Rome to Florence and Bologna, and thence home through Venice. While in Italy, he became friendly with the Scottish painter Alexander Runciman and the Swedish sculptor Tobias Sergel. His letters to the Burkes, giving an account of Raphael, Michelangelo, Titian and Leonardo da Vinci, show remarkable insight. Barry painted two pictures while abroad, an Adam and Eve and a Philoctetes."
+        },
+        {
+          "h": "Final days and death",
+          "t": "After the loss of his salary, a subscription was set on foot by the Earl of Buchan to relieve him from his difficulties, and to settle him in a larger house to finish his picture of Pandora. The subscription amounted to £1000, with which an annuity was bought, but on 6 February 1806 he was seized with illness and died on the 22nd of the same month. On 4 March his remains were interred in St Paul's Cathedral, London."
+        },
+        {
+          "h": "Legacy",
+          "t": "The 1911 Encyclopædia Britannica has this to say:\nAs an artist, Barry was more distinguished for the strength of his conceptions, and for his resolute and persistent determination to apply himself only to great subjects, than for his skill in designing or for beauty in his colouring. His drawing is not especially good, his colouring ordinary. He was impulsive; sometimes morose, sometimes sociable and urbane; jealous of his contemporaries, and yet capable of pronouncing a splendid eulogy on Reynolds."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-11"
+  },
   "a-james-barton-longacre-11-aug-1794-1-jan-1869": {
     "wiki_fetched": "2026-12-03",
     "miss": "2026-12-03"
@@ -71683,6 +72641,10 @@
     "en_title": "James Seymour (artist)",
     "fetched": "2026-12-07"
   },
+  "a-james-sharples-c-1751-26-feb-1811": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
   "a-james-stuart": {
     "wiki_fetched": "2026-12-04",
     "qid": "Q2661131",
@@ -71881,7 +72843,8 @@
     "fetched": "2026-12-11"
   },
   "a-james-wallace-black-10-feb-1825-5-jan-1896": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-james-ward": {
     "wiki_fetched": "2026-12-03",
@@ -72607,7 +73570,8 @@
     "fetched": "2026-12-03"
   },
   "a-jan-des-bouvrie": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-jan-ekels-the-younger": {
     "wiki_fetched": "2026-12-04",
@@ -76137,6 +77101,50 @@
     "en_title": "Jean-Baptiste Regnault",
     "fetched": "2026-12-04"
   },
+  "a-jean-baptiste-robie": {
+    "qid": "Q3174364",
+    "facts": {
+      "birth": "1821-11-19",
+      "death": "1910-12-08",
+      "birthplace": "브뤼셀",
+      "deathplace": "생질",
+      "birth_coord": "Point(4.351666666 50.846666666)",
+      "death_coord": "Point(4.345555555 50.826666666)",
+      "nationality": [
+        "벨기에"
+      ],
+      "movements": [
+        "사실주의"
+      ],
+      "occupations": [
+        "작가",
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Jean_Malvaux_-_Portrait_of_Jean-Baptiste_Robie_%28cropped%29.jpg/1280px-Jean_Malvaux_-_Portrait_of_Jean-Baptiste_Robie_%28cropped%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean%20Malvaux%20-%20Portrait%20of%20Jean-Baptiste%20Robie%20%28cropped%29.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Jean-Baptiste Robie",
+    "fetched": "2026-12-11",
+    "wiki": {
+      "lang": "en",
+      "title": "Jean-Baptiste Robie",
+      "url": "https://en.wikipedia.org/wiki/Jean-Baptiste_Robie",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "Jean-Baptiste Robie or Jean Robie (1821–1910) was a Belgian painter who specialised in still lifes with flowers and fruit. He later painted seascapes, landscapes and Oriental scenes based on his travels in the Middle East, India and Ceylon.  He was also a writer who wrote about his travels in the East, an autobiographical essay and art theoretical works."
+        },
+        {
+          "h": "Life",
+          "t": "He was born in Brussels, the son of a smith, and was initially self-taught. With the encouragement of his friend the artist Théodore Fourmois he later began studying at the Académie Royale des Beaux-Arts in Brussels with Balthazar-François Tasson (later Tasson-Snel) and exhibited at the Brussels Salon from 1843 to 1875, as well as at the Paris Salon and elsewhere.\nHe also wrote many travel books based on his extensive travels as far as India."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-11"
+  },
   "a-jean-baptiste-santerre": {
     "wiki_fetched": "2026-12-04",
     "qid": "Q548150",
@@ -76475,7 +77483,8 @@
     "fetched": "2026-12-04"
   },
   "a-jean-charles-krafft-french-1764-1833": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-jean-christophe-alexandre": {
     "wiki_fetched": "2026-12-05",
@@ -78550,7 +79559,28 @@
     "fetched": "2026-12-04"
   },
   "a-jennie-lewis": {
-    "wiki_fetched": "2026-12-07"
+    "wiki_fetched": "2026-12-07",
+    "qid": "Q106096076",
+    "facts": {
+      "birth": "1892",
+      "death": "1944",
+      "birthplace": "샌디에고",
+      "deathplace": "프레즈노",
+      "birth_coord": "Point(-117.1625 32.715)",
+      "death_coord": "Point(-119.792222222 36.781666666)",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "판화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Jennie Lewis (artist)",
+    "fetched": "2026-12-11"
   },
   "a-jenny-legrand": {
     "wiki_fetched": "2026-12-03",
@@ -84504,7 +85534,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-john-sloan-american-b-lock-haven-pennsylvania-18711951": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-john-smart": {
     "qid": "Q6258207",
@@ -84929,7 +85960,8 @@
     "fetched": "2026-12-03"
   },
   "a-john-white-alexander-7-oct-1856-31-may-1915": {
-    "wiki_fetched": "2026-12-09"
+    "wiki_fetched": "2026-12-09",
+    "miss": "2026-12-11"
   },
   "a-john-william-casilear": {
     "wiki_fetched": "2026-12-03",
@@ -86815,7 +87847,8 @@
     "fetched": "2026-12-11"
   },
   "a-joseph-schillinger": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-joseph-siffred-duplessis": {
     "qid": "Q2286906",
@@ -89111,7 +90144,8 @@
     "fetched": "2026-12-08"
   },
   "a-julius-dessoir": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-julius-gari-melchers": {
     "wiki_fetched": "2026-12-04",
@@ -91093,7 +92127,8 @@
     "wiki_fetched": "2026-12-11"
   },
   "a-katerina-hatzigiannouli": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-katoendrukkerij-voortman-societe-anonyme-texas": {
     "miss": "2026-12-03",
@@ -91935,6 +92970,39 @@
     "wiki_fetched": "2026-12-11"
   },
   "a-kim-jun-geun": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
+  "a-kim-myeong-guk": {
+    "qid": "Q626139",
+    "facts": {
+      "birth": "1600",
+      "death": "1662",
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "김명국 (조선)",
+    "en_title": "Kim Myŏngguk",
+    "fetched": "2026-12-11",
+    "wiki": {
+      "lang": "ko",
+      "title": "김명국 (조선)",
+      "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%AA%85%EA%B5%AD_(%EC%A1%B0%EC%84%A0)",
+      "sections": [
+        {
+          "h": "개요",
+          "t": "김명국(金明國, 1600년~1662 이후)은 조선 중기의 화가이다. 본관은 안산(安山)이며, 다른 이름으로 명국(鳴國)이 있고, 자는 천여(天汝), 호는 연담(蓮潭) 또는 취옹(醉翁)이다.\n도화서(圖畵署)의 화원을 거쳐 사학교수(四學敎授)를 지냈고 1636년(인조 14)에 통신사를 따라 일본에 다녀왔다. 남송의 선승(禪僧)들의 활력이 넘치는 필치를 연상시키는 발묵(潑墨)으로 인물을 그리는 데 뛰어났으며 수석(水石)도 잘 그렸다. 임진왜란 후에 침체된 화단을 재건하는 데에 크게 공헌했고 성품이 호협하고 술을 즐겨하여 취한 후에 붓을 들여야 신운(神韻)에 가까운 그림을 그렸다고 하며 조선시대 전기의 세심한 그림에 비하여 퍽 활달한 필치를 보인다.\n화적(畵蹟)으로는 덕수궁 미술관 소장의 《관폭도(觀瀑圖)》, 《투기도(鬪碁圖)》, 《심산 행려도(深山行旅圖)》, 《어정산수도(漁艇山水圖)》, 《기려인물도(騎驢人物圖)》, 《노엽달마도(蘆葉達摩圖)》, 《은사도(隱士圖)》, 개인 소장의 《누각산수도(樓閣山水圖)》, 《수로예구도(壽老曳龜圖)》, 《달마도(達磨圖)》 등이 있다."
+        },
+        {
+          "h": "달마도",
+          "t": "일찍이 신위는 김명국의 그림을 일컬어 “인물이 생동하고 필묵이 혼융(混融) 백년 이내에는 필적할 이가 없을 것 같다”고 하였거니와 이 그림은 바로 그러한 작자의 면모를 과시하는 작품이라 하겠다. 경쾌하고 호방(豪放)한 필촉으로 중국 선종(禪宗)의 시조인 달마(達磨)의 상을 묘출하고 있는데 단숨에 그려내린 인물의 윤곽과 한점의 실수도 없는 세부의 붓끝까지 신기할 정도로 생명감이 스며 있으며 기교의 묘를 터득하고 있다. 이 그림은 일본에서 그려 그곳에 남겨두었던 작품으로 근래에 일본 화가들이 그리는 달마도는 이 그림의 필법을 종(宗)으로 삼고 있다고 전해진다.(국립박물관 소장 1폭 및 일본 동경미술학교 소장 1폭)"
+        }
+      ]
+    },
     "wiki_fetched": "2026-12-11"
   },
   "a-kinney-brothers-tobacco-company": {
@@ -92104,7 +93172,31 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-kitao-masanobu": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "qid": "Q938347",
+    "facts": {
+      "birth": "1761-09-13",
+      "death": "1816-10-27",
+      "birthplace": "Kiba",
+      "birth_coord": "Point(139.807363888 35.672291666)",
+      "nationality": [
+        "일본"
+      ],
+      "occupations": [
+        "작가",
+        "시인",
+        "예술가",
+        "화가",
+        "그래픽 예술가",
+        "수필가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/%E5%B1%B1%E6%9D%B1%E4%BA%AC%E5%82%B3.jpg/1280px-%E5%B1%B1%E6%9D%B1%E4%BA%AC%E5%82%B3.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/%E5%B1%B1%E6%9D%B1%E4%BA%AC%E5%82%B3.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Santō Kyōden",
+    "fetched": "2026-12-11"
   },
   "a-kitao-shigemasa": {
     "wiki_fetched": "2026-12-04",
@@ -92868,10 +93960,12 @@
     "miss": "2026-12-07"
   },
   "a-la-scala-theatre-ballet-corpo-di-ballo-del-teatro-alla-scala": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-lachaise-gaston-1882-1935": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-lai-afong": {
     "wiki_fetched": "2026-12-03",
@@ -93043,7 +94137,33 @@
     "fetched": "2026-12-04"
   },
   "a-lamqua": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "qid": "Q3359237",
+    "facts": {
+      "birth": "1801",
+      "death": "1860",
+      "birthplace": "광저우시",
+      "birth_coord": "Point(113.26 23.13)",
+      "nationality": [
+        "청나라"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "teachers": [
+        "조지 치너리"
+      ],
+      "occupations": [
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Lam_Qua_self_portrait.jpg/1280px-Lam_Qua_self_portrait.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Lam%20Qua%20self%20portrait.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Lam Qua",
+    "fetched": "2026-12-11"
   },
   "a-lan-ying": {
     "qid": "Q3138790",
@@ -93112,7 +94232,8 @@
     "fetched": "2026-12-08"
   },
   "a-lancia": {
-    "wiki_fetched": "2026-12-09"
+    "wiki_fetched": "2026-12-09",
+    "miss": "2026-12-11"
   },
   "a-lars-axen": {
     "wiki_fetched": "2026-12-03",
@@ -94810,6 +95931,10 @@
     },
     "wiki_fetched": "2026-12-01"
   },
+  "a-liaouris-vassilios": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
+  },
   "a-liberale-da-verona": {
     "qid": "Q1374872",
     "facts": {
@@ -96062,7 +97187,30 @@
     "fetched": "2026-12-04"
   },
   "a-louis-desire-blanquart-evrard": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "qid": "Q456697",
+    "facts": {
+      "birth": "1802-08-02",
+      "death": "1872-04-28",
+      "birthplace": "릴",
+      "deathplace": "릴",
+      "birth_coord": "Point(3.0575 50.631944444)",
+      "death_coord": "Point(3.0575 50.631944444)",
+      "nationality": [
+        "프랑스"
+      ],
+      "occupations": [
+        "사진가",
+        "인쇄자",
+        "화학자"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Louis_D%C3%A9sir%C3%A9_Blanquart-Evrard_1869_photograph_BNF_Gallica.jpg/1280px-Louis_D%C3%A9sir%C3%A9_Blanquart-Evrard_1869_photograph_BNF_Gallica.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Louis%20D%C3%A9sir%C3%A9%20Blanquart-Evrard%201869%20photograph%20BNF%20Gallica.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Louis Désiré Blanquart-Evrard",
+    "fetched": "2026-12-11"
   },
   "a-louis-dubois": {
     "wiki_fetched": "2026-12-04",
@@ -97269,7 +98417,28 @@
     "fetched": "2026-12-06"
   },
   "a-luca-di-tomme-di-nuto": {
-    "wiki_fetched": "2026-12-05"
+    "wiki_fetched": "2026-12-05",
+    "qid": "Q1857438",
+    "facts": {
+      "birth": "1330",
+      "death": "1389",
+      "birthplace": "시에나",
+      "deathplace": "시에나",
+      "birth_coord": "Point(11.331388888 43.318333333)",
+      "death_coord": "Point(11.331388888 43.318333333)",
+      "movements": [
+        "시에나 화파"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Luca di Tommè",
+    "fetched": "2026-12-11"
   },
   "a-luca-giordano": {
     "qid": "Q332494",
@@ -97646,10 +98815,12 @@
     "fetched": "2026-12-05"
   },
   "a-luchian-stefan": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-lucia-apolzan": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-lucien-henry": {
     "wiki_fetched": "2026-12-04",
@@ -99317,7 +100488,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-marco-klein-fotograful-curtei-regale": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-marco-palmezzano": {
     "wiki_fetched": "2026-12-03",
@@ -99527,6 +100699,31 @@
     "ko_title": "",
     "en_title": "Margaret Maclay Bogardus",
     "fetched": "2026-12-11"
+  },
+  "a-margaret-h-wright": {
+    "qid": "Q52155927",
+    "facts": {
+      "birth": "1869-03-28",
+      "death": "1936-01-12",
+      "birthplace": "뉴턴",
+      "deathplace": "뉴턴",
+      "birth_coord": "Point(-71.209722222 42.336944444)",
+      "death_coord": "Point(-71.209722222 42.336944444)",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "예술가",
+        "조각사"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
   },
   "a-margaret-sarah-carpenter": {
     "wiki_fetched": "2026-12-04",
@@ -102712,7 +103909,21 @@
     "miss": "2026-12-04"
   },
   "a-master-of-the-monogram-idm": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q21792495",
+    "facts": {
+      "birth": "1564",
+      "death": "1635",
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-master-of-the-months-of-lucas": {
     "wiki_fetched": "2026-12-05",
@@ -103866,7 +105077,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-maurice-prendergast-american-b-st-john-s-newfoundland-canada": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-maurice-quentin-de-la-tour": {
     "wiki_fetched": "2026-12-03",
@@ -104570,7 +105782,23 @@
     "fetched": "2026-12-03"
   },
   "a-melchior-meier": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q55127955",
+    "facts": {
+      "death": "1606",
+      "nationality": [
+        "독일"
+      ],
+      "occupations": [
+        "동판화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-mercedes-benz": {
     "miss": "2026-12-09",
@@ -104600,7 +105828,8 @@
     "miss": "2026-12-10"
   },
   "a-meyer-felix": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-meyndert-hobbema": {
     "qid": "Q336908",
@@ -104817,7 +106046,8 @@
     "fetched": "2026-12-07"
   },
   "a-michael-dorer": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-michael-sittow": {
     "wiki_fetched": "2026-12-03",
@@ -106021,7 +107251,8 @@
     "fetched": "2026-12-09"
   },
   "a-molfesis-iason": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-monogrammist-ah": {
     "wiki_fetched": "2026-12-03",
@@ -106330,7 +107561,8 @@
     "fetched": "2026-12-03"
   },
   "a-moscow-bolshoi-theatre-ballet": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-moses-b-russell": {
     "wiki_fetched": "2026-12-03",
@@ -106381,7 +107613,8 @@
     "fetched": "2026-12-04"
   },
   "a-moses-wainer-dykaar": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-mozarteum-orchestra-salzburg-mozarteumorchester-salzburg": {
     "wiki_fetched": "2026-12-04",
@@ -107835,6 +109068,21 @@
     "ko_title": "",
     "en_title": "Nicolaas Roosendael",
     "fetched": "2026-12-09"
+  },
+  "a-nicolaas-struyk": {
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q104357295",
+    "facts": {
+      "occupations": [
+        "데생화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-nicolaas-verkolje": {
     "wiki_fetched": "2026-12-04",
@@ -109378,7 +110626,30 @@
     "wiki_fetched": "2026-12-11"
   },
   "a-noel-marie-paymal-lerebours": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "qid": "Q325438",
+    "facts": {
+      "birth": "1807-02-15",
+      "death": "1873-07-23",
+      "birthplace": "파리",
+      "deathplace": "뇌이쉬르센",
+      "birth_coord": "Point(2.352222222 48.856666666)",
+      "death_coord": "Point(2.2675 48.887222222)",
+      "nationality": [
+        "프랑스"
+      ],
+      "occupations": [
+        "사진가",
+        "출판인",
+        "안경사"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/1843lerebours.png/1280px-1843lerebours.png",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/1843lerebours.png",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Noël Paymal Lerebours",
+    "fetched": "2026-12-11"
   },
   "a-noel-nicolas-coypel": {
     "wiki_fetched": "2026-12-04",
@@ -109486,7 +110757,8 @@
     "miss": "2026-12-03"
   },
   "a-o-pierre-havens-american-1838-1912": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-octave-tassaert": {
     "qid": "Q722787",
@@ -109768,7 +111040,8 @@
     "fetched": "2026-12-11"
   },
   "a-oishi-matora": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-okada-beisanjin": {
     "wiki_fetched": "2026-12-05",
@@ -111004,7 +112277,20 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-painter-of-the-boulogne-horse": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q94153221",
+    "facts": {
+      "birth": "기원전 550",
+      "nationality": [
+        "고대 아테네"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-pal-szinyei-merse": {
     "wiki": {
@@ -111290,6 +112576,46 @@
     "en_title": "Paolo Fiammingo",
     "fetched": "2026-12-09"
   },
+  "a-paolo-monaldi": {
+    "qid": "Q3894274",
+    "facts": {
+      "birth": "1710",
+      "death": "1779",
+      "birthplace": "로마",
+      "deathplace": "로마",
+      "birth_coord": "Point(12.482777777 41.893055555)",
+      "death_coord": "Point(12.482777777 41.893055555)",
+      "genres": [
+        "풍속화"
+      ],
+      "occupations": [
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Paolo Monaldi",
+    "fetched": "2026-12-11",
+    "wiki": {
+      "lang": "en",
+      "title": "Paolo Monaldi",
+      "url": "https://en.wikipedia.org/wiki/Paolo_Monaldi",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "Paolo Monaldi (1704 – 28 July 1780) was an Italian painter of the late-Baroque or Rococo style, known for painting Bambocciata, lively genre scenes of rustic and rural everyday life."
+        },
+        {
+          "h": "Biography",
+          "t": "Paolo Monaldi was born in Rome in 1704. According to Luigi Lanzi he trained with Andrea Locatelli, a specialist of landscape painting (vedute) active in Rome in the mid-18th century. Between 1765 and 1767, he worked under Paolo Anesi in the fresco decoration of the Villa Chigi, built by Cardinal Flavio Chigi along the Via Salaria in Rome. Monaldi contributed notably to pieces illustrating the myths of Diana and Endymion and Angelica and Medoro, set within a series of pastoral landscapes featuring lively popular genre scenes (bambocciate). Monaldi's rural scenes recall the work of Andrea Locatelli. Monaldi worked as a painter for the Rospigliosi family, creating several canvases and genre paintings (bambocciate) for them, including famous portraits of Prince Camillo Rospigliosi's racehorses (such as the horse Aquilino) and scenes like the Feast of Prince Rospigliosi at the Villa della Magliana. During the 1770s he participated in the decoration of Palazzo Barberini in Rome with a series of bambocciate. Monaldi died in Rome on 28 July 1780."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-11"
+  },
   "a-paolo-porpora": {
     "wiki_fetched": "2026-12-04",
     "qid": "Q3362660",
@@ -111497,7 +112823,8 @@
     "fetched": "2026-12-03"
   },
   "a-paris-opera-ballet-ballet-de-l-opera-de-paris": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-parmigianino": {
     "qid": "Q9348",
@@ -112705,6 +114032,31 @@
     },
     "wiki_fetched": "2026-12-01"
   },
+  "a-paul-storr": {
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q7153831",
+    "facts": {
+      "birth": "1771",
+      "death": "1844-03-04",
+      "birthplace": "런던",
+      "deathplace": "런던",
+      "birth_coord": "Point(-0.1275 51.507222222)",
+      "death_coord": "Point(-0.1275 51.507222222)",
+      "nationality": [
+        "그레이트브리튼 아일랜드 연합왕국",
+        "그레이트브리튼 왕국"
+      ],
+      "occupations": [
+        "조각가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Paul-Storr-1770-1844.jpg/1280px-Paul-Storr-1770-1844.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul-Storr-1770-1844.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Paul Storr",
+    "fetched": "2026-12-11"
+  },
   "a-paul-teodor-plesa": {
     "wiki_fetched": "2026-12-05",
     "miss": "2026-12-11"
@@ -113189,7 +114541,8 @@
     "fetched": "2026-12-04"
   },
   "a-peale-titian-ramsay": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-peder-als": {
     "wiki_fetched": "2026-12-04",
@@ -113388,7 +114741,8 @@
     "fetched": "2026-12-04"
   },
   "a-peer-vered": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-peeter-neeffs-the-elder": {
     "wiki_fetched": "2026-12-05",
@@ -114469,7 +115823,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-peugeot": {
-    "wiki_fetched": "2026-12-09"
+    "wiki_fetched": "2026-12-09",
+    "miss": "2026-12-11"
   },
   "a-pg": {
     "wiki_fetched": "2026-12-05",
@@ -114480,7 +115835,8 @@
     "miss": "2026-12-10"
   },
   "a-philip-alexius-de-laszlo-1869-1937": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-philip-de-laszlo": {
     "wiki": {
@@ -115820,7 +117176,32 @@
     "wiki_fetched": "2026-12-03"
   },
   "a-pierre-charles-canot": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q15433971",
+    "facts": {
+      "birth": "1710",
+      "death": "1777",
+      "birthplace": "프랑스",
+      "deathplace": "런던",
+      "birth_coord": "Point(2.0 47.0)",
+      "death_coord": "Point(-0.1275 51.507222222)",
+      "nationality": [
+        "프랑스"
+      ],
+      "occupations": [
+        "조각사",
+        "에칭화가",
+        "동판화가",
+        "판화가",
+        "데생화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Pierre-Charles Canot",
+    "fetched": "2026-12-11"
   },
   "a-pierre-charles-comte": {
     "wiki_fetched": "2026-12-04",
@@ -118799,7 +120180,8 @@
     "miss": "2026-12-06"
   },
   "a-popescu-stefan": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-poro-college-american-1918-1950s": {
     "wiki_fetched": "2026-12-06",
@@ -118814,7 +120196,8 @@
     "miss": "2026-12-04"
   },
   "a-pottier-and-stymus-manufacturing-company": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-poul-simon-christiansen": {
     "wiki_fetched": "2026-12-04",
@@ -119436,6 +120819,10 @@
     "ko_title": "라덴 살레",
     "en_title": "Raden Saleh",
     "fetched": "2026-12-10"
+  },
+  "a-raden-saleh-javanese": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
   },
   "a-radovan-niksic": {
     "wiki_fetched": "2026-12-05",
@@ -120515,6 +121902,10 @@
     "wiki_fetched": "2026-12-03",
     "miss": "2026-12-03"
   },
+  "a-remondini": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
   "a-ren-renfa": {
     "wiki_fetched": "2026-12-04",
     "qid": "Q2032614",
@@ -120642,7 +122033,8 @@
     "fetched": "2026-12-10"
   },
   "a-ressu-camil": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-reuben-moulthrop": {
     "wiki_fetched": "2026-12-05",
@@ -121204,7 +122596,33 @@
     "fetched": "2026-12-04"
   },
   "a-richard-roland-holst": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q2221664",
+    "facts": {
+      "birth": "1868-12-04",
+      "death": "1938-12-31",
+      "birthplace": "암스테르담",
+      "deathplace": "vogelzang",
+      "birth_coord": "Point(4.883333333 52.366666666)",
+      "death_coord": "Point(4.62222 52.4025)",
+      "nationality": [
+        "네덜란드 왕국"
+      ],
+      "occupations": [
+        "작가",
+        "삽화가",
+        "화가",
+        "그래픽 예술가",
+        "벽화가",
+        "디자이너"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/RRolandHolst.jpg/1280px-RRolandHolst.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/RRolandHolst.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Richard Roland Holst",
+    "fetched": "2026-12-11"
   },
   "a-richard-tongue": {
     "wiki_fetched": "2026-12-04",
@@ -121402,6 +122820,10 @@
   "a-risso-browne": {
     "wiki_fetched": "2026-12-06",
     "miss": "2026-12-11"
+  },
+  "a-rista-simo": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
   },
   "a-robert-adam": {
     "wiki_fetched": "2026-12-03",
@@ -122337,7 +123759,36 @@
     "fetched": "2026-12-11"
   },
   "a-robert-van-audenaerde": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q4072372",
+    "facts": {
+      "birth": "1663-09-30",
+      "death": "1743-06-03",
+      "birthplace": "헨트",
+      "deathplace": "헨트",
+      "birth_coord": "Point(3.725277777 51.053611111)",
+      "death_coord": "Point(3.725277777 51.053611111)",
+      "nationality": [
+        "합스부르크 네덜란드"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "시각 예술가",
+        "에칭화가",
+        "판화가",
+        "동판화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Robert van Audenaerde",
+    "fetched": "2026-12-11"
   },
   "a-robert-walker": {
     "wiki_fetched": "2026-12-04",
@@ -122484,7 +123935,8 @@
     "fetched": "2026-12-07"
   },
   "a-rodin-auguste-1840-1917": {
-    "wiki_fetched": "2026-12-07"
+    "wiki_fetched": "2026-12-07",
+    "miss": "2026-12-11"
   },
   "a-rodrigo-de-osona": {
     "wiki_fetched": "2026-12-04",
@@ -123103,7 +124555,8 @@
     "miss": "2026-12-06"
   },
   "a-royal-ballet-of-covent-garden": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-royal-danish-ballet-den-kongelige-ballet": {
     "wiki_fetched": "2026-12-05",
@@ -123165,7 +124618,29 @@
     "fetched": "2026-12-11"
   },
   "a-rudolf-wolf": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "qid": "Q53372155",
+    "facts": {
+      "birth": "1877",
+      "death": "1940",
+      "birthplace": "라이프치히",
+      "deathplace": "뮌헨",
+      "birth_coord": "Point(12.3747329 51.3406321)",
+      "death_coord": "Point(11.575 48.1375)",
+      "nationality": [
+        "독일국"
+      ],
+      "occupations": [
+        "화가",
+        "그래픽 예술가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-ruger-donoho": {
     "wiki_fetched": "2026-12-05",
@@ -123616,7 +125091,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-salvator-rosa-italian": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-salvatore-di-franco": {
     "wiki_fetched": "2026-12-04",
@@ -124774,7 +126250,8 @@
     "miss": "2026-12-11"
   },
   "a-school-of-william-matthew-prior": {
-    "wiki_fetched": "2026-12-05"
+    "wiki_fetched": "2026-12-05",
+    "miss": "2026-12-11"
   },
   "a-schoute-hermanus-petrus": {
     "wiki_fetched": "2026-12-05",
@@ -124990,7 +126467,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-sebastiano-di-re": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-sebastiano-mazzoni": {
     "wiki_fetched": "2026-12-04",
@@ -126063,6 +127541,10 @@
     },
     "wiki_fetched": "2026-12-11"
   },
+  "a-simeon-soumaine": {
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
+  },
   "a-simon-de-vlieger": {
     "qid": "Q1093129",
     "facts": {
@@ -126493,6 +127975,10 @@
       ]
     },
     "wiki_fetched": "2026-12-01"
+  },
+  "a-sipila-petri": {
+    "miss": "2026-12-11",
+    "wiki_fetched": "2026-12-11"
   },
   "a-sir-anthony-van-dyck": {
     "wiki": {
@@ -127303,7 +128789,8 @@
     "wiki_fetched": "2026-12-11"
   },
   "a-smigelschi-octavian": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-so-shiseki": {
     "wiki_fetched": "2026-12-05",
@@ -129125,7 +130612,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-tattarescu-gheorghe": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-tawaraya-sori": {
     "wiki_fetched": "2026-12-04",
@@ -129314,7 +130802,8 @@
     "fetched": "2026-12-11"
   },
   "a-the-australian-ballet": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-the-beardsley-limner": {
     "wiki_fetched": "2026-12-05",
@@ -129524,7 +131013,8 @@
     "fetched": "2026-12-03"
   },
   "a-theobald-chartran-20-jul-1849-18-jul-1907": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "miss": "2026-12-11"
   },
   "a-theodoor-rombouts": {
     "wiki_fetched": "2026-12-03",
@@ -130235,7 +131725,33 @@
     "fetched": "2026-12-09"
   },
   "a-theodorus-van-hoytema": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q2634884",
+    "facts": {
+      "birth": "1863-12-18",
+      "death": "1917-08-28",
+      "birthplace": "헤이그",
+      "deathplace": "헤이그",
+      "birth_coord": "Point(4.31 52.08)",
+      "death_coord": "Point(4.31 52.08)",
+      "nationality": [
+        "네덜란드 왕국"
+      ],
+      "occupations": [
+        "예술가",
+        "그래픽 디자이너",
+        "삽화가",
+        "화가",
+        "벽화가",
+        "디자이너"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Theo_van_Hoytema.jpg/1280px-Theo_van_Hoytema.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Theo%20van%20Hoytema.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Theo van Hoytema",
+    "fetched": "2026-12-11"
   },
   "a-theodule-ribot": {
     "qid": "Q768127",
@@ -130561,7 +132077,8 @@
     "wiki_fetched": "2026-12-11"
   },
   "a-thomas-chippendale-1718-1779": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-thomas-churchyard": {
     "wiki_fetched": "2026-12-04",
@@ -132611,7 +134128,8 @@
     "fetched": "2026-12-04"
   },
   "a-toddy-pictures-company-american-1941-1970s": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-tolita-tumaco-artist": {
     "wiki_fetched": "2026-12-05",
@@ -132788,7 +134306,31 @@
     "fetched": "2026-12-11"
   },
   "a-torii-kiyomasu-ii": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "qid": "Q2425397",
+    "facts": {
+      "birth": "1706",
+      "death": "1763-12-06",
+      "birthplace": "도쿄",
+      "deathplace": "에도",
+      "birth_coord": "Point(139.774444 35.683889)",
+      "death_coord": "Point(139.774444444 35.683888888)",
+      "nationality": [
+        "일본"
+      ],
+      "occupations": [
+        "화가",
+        "그래픽 예술가",
+        "목판사",
+        "우키요에 화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Torii_Kiyomasu_II_-_Ichikawa_Ebizo.jpg/1280px-Torii_Kiyomasu_II_-_Ichikawa_Ebizo.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Torii%20Kiyomasu%20II%20-%20Ichikawa%20Ebizo.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Torii Kiyomasu II",
+    "fetched": "2026-12-11"
   },
   "a-torii-kiyonaga": {
     "wiki_fetched": "2026-12-03",
@@ -132947,7 +134489,8 @@
     "fetched": "2026-12-03"
   },
   "a-trenk-henry": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-trophime-bigot": {
     "wiki_fetched": "2026-12-04",
@@ -133428,7 +134971,8 @@
     "miss": "2026-12-07"
   },
   "a-united-states-mint-american-founded-1792": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-united-states-pottery-company": {
     "miss": "2026-12-01",
@@ -133654,7 +135198,38 @@
     "fetched": "2026-12-06"
   },
   "a-utagawa-kunisada": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "qid": "Q467427",
+    "facts": {
+      "birth": "1786",
+      "death": "1865-01-12",
+      "birthplace": "에도",
+      "deathplace": "에도",
+      "birth_coord": "Point(139.774444444 35.683888888)",
+      "death_coord": "Point(139.774444444 35.683888888)",
+      "nationality": [
+        "일본"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "teachers": [
+        "우타가와 도요쿠니"
+      ],
+      "occupations": [
+        "삽화가",
+        "화가",
+        "그래픽 예술가",
+        "판화가",
+        "우키요에 화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Kunisada_shini_e.jpg/1280px-Kunisada_shini_e.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Kunisada%20shini%20e.jpg",
+    "sig": "",
+    "ko_title": "우타가와 구니사다",
+    "en_title": "Kunisada",
+    "fetched": "2026-12-11"
   },
   "a-utagawa-kuniyoshi": {
     "wiki_fetched": "2026-12-03",
@@ -134547,7 +136122,8 @@
     "fetched": "2026-12-04"
   },
   "a-vatsaki-maria-niki": {
-    "wiki_fetched": "2026-12-07"
+    "wiki_fetched": "2026-12-07",
+    "miss": "2026-12-11"
   },
   "a-velazquez": {
     "qid": "Q18375262",
@@ -134700,7 +136276,25 @@
     "miss": "2026-12-10"
   },
   "a-veronica-stern": {
-    "wiki_fetched": "2026-12-05"
+    "wiki_fetched": "2026-12-05",
+    "qid": "Q21462485",
+    "facts": {
+      "birth": "1717",
+      "death": "1801-10-08",
+      "birthplace": "로마",
+      "deathplace": "로마",
+      "birth_coord": "Point(12.482777777 41.893055555)",
+      "death_coord": "Point(12.482777777 41.893055555)",
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-vestax-japanese-1977-2014": {
     "wiki_fetched": "2026-12-06",
@@ -134893,6 +136487,33 @@
     "ko_title": "",
     "en_title": "Victoria Dubourg",
     "fetched": "2026-12-10"
+  },
+  "a-victorine-nordenswan": {
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q17382785",
+    "facts": {
+      "birth": "1838-06-14",
+      "death": "1872-08-25",
+      "birthplace": "헤멘린나",
+      "deathplace": "헤멘린나",
+      "birth_coord": "Point(24.466666666 60.994444444)",
+      "death_coord": "Point(24.466666666 60.994444444)",
+      "nationality": [
+        "핀란드 대공국"
+      ],
+      "teachers": [
+        "오토 멩겔베르크"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Victorine_Nordenswan.jpg/1280px-Victorine_Nordenswan.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Victorine%20Nordenswan.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Victorine Nordenswan",
+    "fetched": "2026-12-11"
   },
   "a-vienna": {
     "wiki_fetched": "2026-12-05",
@@ -135589,7 +137210,8 @@
     "fetched": "2026-12-09"
   },
   "a-visor-och-spelmansmusik": {
-    "wiki_fetched": "2026-12-07"
+    "wiki_fetched": "2026-12-07",
+    "miss": "2026-12-11"
   },
   "a-vittore-carpaccio": {
     "qid": "Q5581",
@@ -135778,7 +137400,24 @@
     "fetched": "2026-12-03"
   },
   "a-vladimir-potocnjak": {
-    "wiki_fetched": "2026-12-07"
+    "wiki_fetched": "2026-12-07",
+    "qid": "Q128426527",
+    "facts": {
+      "birth": "1924-08-11",
+      "death": "1997-03-19",
+      "nationality": [
+        "크로아티아"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-vladimir-tatlin": {
     "wiki_fetched": "2026-12-04",
@@ -135823,7 +137462,8 @@
     "miss": "2026-12-11"
   },
   "a-volkswagen": {
-    "wiki_fetched": "2026-12-09"
+    "wiki_fetched": "2026-12-09",
+    "miss": "2026-12-11"
   },
   "a-vyacheslav-schwarz": {
     "wiki_fetched": "2026-12-04",
@@ -136432,7 +138072,32 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-wang-guxiang": {
-    "wiki_fetched": "2026-12-05"
+    "wiki_fetched": "2026-12-05",
+    "qid": "Q3566068",
+    "facts": {
+      "birth": "1501",
+      "death": "1568",
+      "birthplace": "쑤저우시",
+      "birth_coord": "Point(120.619444444 31.3)",
+      "nationality": [
+        "명나라"
+      ],
+      "genres": [
+        "풍경화"
+      ],
+      "occupations": [
+        "정치인",
+        "화가",
+        "서예가",
+        "학자"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/%27Narcissus%2C_Plum_Blossoms_and_Rock%27_by_Wang_Guxiang%2C_Honolulu_Museum_of_Art%2C_2303.1.JPG/1280px-%27Narcissus%2C_Plum_Blossoms_and_Rock%27_by_Wang_Guxiang%2C_Honolulu_Museum_of_Art%2C_2303.1.JPG",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/%27Narcissus%2C%20Plum%20Blossoms%20and%20Rock%27%20by%20Wang%20Guxiang%2C%20Honolulu%20Museum%20of%20Art%2C%202303.1.JPG",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Wang_Guxiang_signature.jpg/500px-Wang_Guxiang_signature.jpg",
+    "ko_title": "",
+    "en_title": "Wang Guxiang",
+    "fetched": "2026-12-11"
   },
   "a-wang-hui": {
     "qid": "Q716222",
@@ -136739,7 +138404,8 @@
     "fetched": "2026-12-04"
   },
   "a-war-department": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-wari": {
     "miss": "2026-12-01",
@@ -136968,7 +138634,33 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-watanabe-seitei": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q3566605",
+    "facts": {
+      "birth": "1852-01-18",
+      "death": "1918-04-02",
+      "birthplace": "간다사쿠마초",
+      "deathplace": "Nihonbashi-Hamachō",
+      "birth_coord": "Point(139.776947222 35.698283333)",
+      "death_coord": "Point(139.78855 35.687986111)",
+      "nationality": [
+        "일본"
+      ],
+      "teachers": [
+        "기쿠치 요사이"
+      ],
+      "occupations": [
+        "삽화가",
+        "화가",
+        "판화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Watanabe_Seitei.jpg/1280px-Watanabe_Seitei.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Watanabe%20Seitei.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Watanabe Shōtei",
+    "fetched": "2026-12-11"
   },
   "a-watanabe-shiko": {
     "qid": "Q11562189",
@@ -138877,7 +140569,32 @@
     "fetched": "2026-12-03"
   },
   "a-william-bell": {
-    "wiki_fetched": "2026-12-08"
+    "wiki_fetched": "2026-12-08",
+    "qid": "Q16197691",
+    "facts": {
+      "birth": "1740",
+      "death": "1804",
+      "birthplace": "뉴캐슬어폰타인",
+      "deathplace": "뉴캐슬어폰타인",
+      "birth_coord": "Point(-1.613333333 54.977777777)",
+      "death_coord": "Point(-1.613333333 54.977777777)",
+      "nationality": [
+        "그레이트브리튼 아일랜드 연합왕국",
+        "그레이트브리튼 왕국"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/William_Bell%2C_Portrait_of_Mr._Bell.jpg/1280px-William_Bell%2C_Portrait_of_Mr._Bell.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/William%20Bell%2C%20Portrait%20of%20Mr.%20Bell.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "William Bell (artist)",
+    "fetched": "2026-12-11"
   },
   "a-william-blake": {
     "qid": "Q41513",
@@ -139345,7 +141062,8 @@
     "wiki_fetched": "2026-12-01"
   },
   "a-william-f-ladd": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   },
   "a-william-fettes-douglas": {
     "wiki_fetched": "2026-12-04",
@@ -139370,7 +141088,8 @@
     "fetched": "2026-12-09"
   },
   "a-william-finden-english": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "miss": "2026-12-11"
   },
   "a-william-frank-browne": {
     "wiki_fetched": "2026-12-03",
@@ -139422,7 +141141,8 @@
     "fetched": "2026-12-07"
   },
   "a-william-g-armstrong-1823-1890": {
-    "wiki_fetched": "2026-12-07"
+    "wiki_fetched": "2026-12-07",
+    "miss": "2026-12-11"
   },
   "a-william-g-jackman": {
     "wiki_fetched": "2026-12-05",
@@ -142074,7 +143794,8 @@
     "fetched": "2026-12-09"
   },
   "a-wren-christopher-1632-1722": {
-    "wiki_fetched": "2026-12-06"
+    "wiki_fetched": "2026-12-06",
+    "miss": "2026-12-11"
   },
   "a-wu-bin": {
     "qid": "Q8038873",
@@ -142787,7 +144508,35 @@
     "fetched": "2026-12-10"
   },
   "a-yanagawa-shigenobu": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "qid": "Q3084549",
+    "facts": {
+      "birth": "1787-12-27",
+      "death": "1832-12-31",
+      "birthplace": "에도",
+      "birth_coord": "Point(139.774444444 35.683888888)",
+      "nationality": [
+        "일본"
+      ],
+      "teachers": [
+        "가쓰시카 호쿠사이"
+      ],
+      "notable_works": [
+        "남총리견팔견전"
+      ],
+      "occupations": [
+        "삽화가",
+        "화가",
+        "목판사",
+        "우키요에 화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Yanagawa Shigenobu",
+    "fetched": "2026-12-11"
   },
   "a-yang-jin": {
     "wiki_fetched": "2026-12-05",
@@ -142919,7 +144668,22 @@
     "fetched": "2026-12-11"
   },
   "a-yi-am": {
-    "wiki_fetched": "2026-12-11"
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q8053434",
+    "facts": {
+      "birth": "1499",
+      "birthplace": "조선",
+      "birth_coord": "Point(126.9775 37.58)",
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Mogyeon.jpg/1280px-Mogyeon.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Mogyeon.jpg",
+    "sig": "",
+    "ko_title": "이암 (조선)",
+    "en_title": "Yi Am",
+    "fetched": "2026-12-11"
   },
   "a-yi-han-cheol": {
     "qid": "Q15732855",
@@ -142956,6 +144720,50 @@
       ]
     },
     "wiki_fetched": "2026-12-11"
+  },
+  "a-yi-jae-gwan": {
+    "wiki": {
+      "lang": "ko",
+      "title": "이재관",
+      "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9E%AC%EA%B4%80",
+      "sections": [
+        {
+          "h": "개요",
+          "t": "이재관의 다른 뜻은 다음과 같다.\n이재관(李在寬, 1783 ~ 1837)은 조선 후기의 화가이다.\n이재관(李在寬, 1942 ~ )은 군인 출신의 정치가이다.\n이재관(李在寬, 1962 ~ 2022)은 대한민국의 기업인이며, 이창희의 장남이자 전(前) 새한그룹 부회장이었다.\n이재관(李在官, 1965 ~ )은 대한민국의 공무원 출신 정치인이다.\n이재관(1996 ~ )은 대한민국의 야구 선수이다."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q12612453",
+    "facts": {},
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "이재관",
+    "en_title": "",
+    "fetched": "2026-12-11"
+  },
+  "a-yi-jing": {
+    "wiki": {
+      "lang": "ko",
+      "title": "이징",
+      "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%A7%95",
+      "sections": [
+        {
+          "h": "개요",
+          "t": "이징의 다른 뜻은 다음과 같다.\n이징(李澄, 1375 ~ 1435)은 조선 전기의 종실이다.\n이징(李徵, ? - ?)은 조선 전기의 문신이다.\n이징(李澄, 1581 ~ ?)은 조선 중기의 화가이다.\n이징(李澂, 1639 ~ 1690)은 조선 후기의 왕족 숭선군이다.\n에른스트 이징(Ernst Ising, 1900 ~ 1998)은 독일의 물리학자이다.\n이징 모형"
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-11",
+    "qid": "Q12612838",
+    "facts": {},
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "이징",
+    "en_title": "",
+    "fetched": "2026-12-11"
   },
   "a-yi-sumun": {
     "miss": "2026-12-01",
@@ -143992,6 +145800,7 @@
     "miss": "2026-12-10"
   },
   "a-zurich-pottery-and-porcelain-factory": {
-    "wiki_fetched": "2026-12-10"
+    "wiki_fetched": "2026-12-10",
+    "miss": "2026-12-11"
   }
 }
