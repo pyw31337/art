@@ -118,7 +118,7 @@ select.sort { height: 44px; padding: 0 34px 0 14px; border-radius: 999px; backgr
 .s-hero { display: flex; align-items: center; gap: 24px; justify-content: space-between; padding: 26px 30px; margin: 6px 0 18px; border-radius: var(--r-lg, 22px); background: var(--bg-2); }
 .s-hero .k { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--teal-d); text-transform: uppercase; }
 .s-hero h2 { font-family: var(--font-serif); font-size: clamp(26px, 3vw, 36px); font-weight: 600; letter-spacing: -0.04em; margin-top: 6px; }
-.s-hero h2 span { font-family: var(--font-sans, inherit); font-size: .5em; font-weight: 700; color: var(--mute); letter-spacing: -0.02em; margin-left: 6px; }
+.s-hero h2 span { font-family: var(--font-sans, inherit); font-size: max(12px, .5em); font-weight: 700; color: var(--mute); letter-spacing: -0.02em; margin-left: 6px; }
 .s-hero .d { margin-top: 8px; font-size: 14px; color: var(--mute); }
 .s-hero .s-play { flex: none; height: 52px; padding: 0 26px; font-size: 16px; }
 .s-hero .s-play .icon { width: 16px; height: 16px; }

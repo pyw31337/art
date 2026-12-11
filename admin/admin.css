@@ -174,7 +174,7 @@ body.locked{display:grid;place-items:center}
 
 /* ---------- chart */
 .chart{width:100%;height:auto;display:block}
-.chart text{font-size:11px;fill:var(--mute);font-family:inherit;font-variant-numeric:tabular-nums}
+.chart text{font-size:12px;fill:var(--mute);font-family:inherit;font-variant-numeric:tabular-nums}
 .chart-wrap{position:relative}
 .chart-line{stroke-dasharray:1000;stroke-dashoffset:1000;animation:chart-line-draw .9s ease-out .1s forwards}
 @keyframes chart-line-draw{to{stroke-dashoffset:0}}

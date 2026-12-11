@@ -27,12 +27,12 @@
 .hx .rail button[aria-current="true"] { color: #fff; }
 .hx .rail button[aria-current="true"] .im { opacity: 1; outline: 2px solid #fff; outline-offset: 2px; }
 .hx .rail button:hover .im { opacity: 1; }
-.hx .rail small { display: block; font-size: 11px; font-weight: 500; color: rgba(255,255,255,.58); margin-top: 2px; }
+.hx .rail small { display: block; font-size: 12px; font-weight: 500; color: rgba(255,255,255,.58); margin-top: 2px; }
 .hx .cnt { position: absolute; z-index: 2; right: var(--gutter); top: calc(var(--header-h) + 34px); font-size: 13px; color: rgba(255,255,255,.75); font-weight: 600; display: flex; align-items: center; gap: 14px; }
 .hx .cnt b { color: #fff; }
 .hx .cnt button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); color: #fff; display: grid; place-items: center; }
 .hx .cnt button .icon { width: 14px; height: 14px; }
-.hx .credit { position: absolute; z-index: 2; left: var(--gutter); bottom: 108px; font-size: 11px; color: rgba(255,255,255,.55); }
+.hx .credit { position: absolute; z-index: 2; left: var(--gutter); bottom: 108px; font-size: 12px; color: rgba(255,255,255,.55); }
 .hx .credit a:hover { color: #fff; }
 
 /* 히어로 바로 아래 고정 CTA — 슬라이드와 무관하게 항상 같은 자리.
