@@ -1,37 +1,37 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-11T11:22:36+00:00"
+    "updated_at": "2026-12-11T21:22:40+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-11T11:23:35+00:00"
+    "updated_at": "2026-12-11T21:23:30+00:00"
   },
   "met": {
-    "next": 34,
+    "next": 5,
     "streams": {
       "topics": {
-        "word": 110,
-        "got": 850
+        "word": 156,
+        "got": 1100
       },
       "paintings:11": {
-        "offset": 1000,
+        "offset": 1200,
         "total": 2643,
         "got": 0
       },
       "paintings:1": {
-        "offset": 700,
+        "offset": 1700,
         "total": 2309,
         "got": 0
       },
       "paintings:21": {
-        "offset": 300,
+        "offset": 500,
         "total": 2889,
         "got": 0
       },
       "paintings:6": {
-        "offset": 500,
-        "total": 4750,
+        "offset": 1500,
+        "total": 4755,
         "got": 0
       },
       "paintings:9": {
@@ -209,10 +209,39 @@
         "total": 68,
         "done": true,
         "got": 0
+      },
+      "highlights:4": {
+        "offset": 53,
+        "total": 53,
+        "done": true,
+        "got": 0
+      },
+      "highlights:5": {
+        "offset": 102,
+        "total": 102,
+        "done": true,
+        "got": 0
+      },
+      "highlights:7": {
+        "offset": 113,
+        "total": 113,
+        "done": true,
+        "got": 0
+      },
+      "highlights:8": {
+        "offset": 139,
+        "total": 139,
+        "done": true,
+        "got": 0
+      },
+      "photos": {
+        "offset": 1000,
+        "total": 27062,
+        "got": 0
       }
     },
-    "works": 867,
-    "done_streams": 28,
-    "updated_at": "2026-12-11T11:25:16+00:00"
+    "works": 1117,
+    "done_streams": 32,
+    "updated_at": "2026-12-11T21:28:26+00:00"
   }
 }
