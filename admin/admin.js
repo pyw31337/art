@@ -400,7 +400,21 @@
  * 공용 위젯(lets/js/lets-machine-widget.js)을 붙여 본문 아래에 두 기기의 오늘 작업과
  * 일별 추이를 한 줄로 보여 줍니다. 위젯은 렛츠허브의 공개 집계 파일만 읽습니다. */
 (function () {
+  /* 위젯이 스스로 .shell(왼쪽 메뉴+본문 2단 그리드) 안에 붙으면, 따라다니는 왼쪽 메뉴가
+   * 위젯 위로 겹쳐 보인다. 그래서 자리를 먼저 .shell 바깥(바로 아래)에 만들어 둔다. */
+  function ensureHost() {
+    if (document.getElementById('letsMachineWork')) return;
+    var shell = document.querySelector('.app .shell') || document.querySelector('.shell');
+    if (!shell || !shell.parentNode) return;
+    var host = document.createElement('section');
+    host.id = 'letsMachineWork';
+    host.className = 'lets-machine-work';
+    host.style.cssText = 'clear:both;position:relative;z-index:2;max-width:1360px;margin:0 auto;padding:34px 32px 100px;box-sizing:border-box';
+    shell.parentNode.insertBefore(host, shell.nextSibling);
+    shell.style.paddingBottom = '0';
+  }
   function boot() {
+    ensureHost();
     if (window.LetsMachineWidget) { window.LetsMachineWidget.mountSection('art'); return; }
     var s = document.createElement('script');
     s.src = 'https://pyw31337.github.io/lets/js/lets-machine-widget.js';

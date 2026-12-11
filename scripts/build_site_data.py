@@ -55,6 +55,7 @@ SHARDS = 128
 sys.path.insert(0, str(ROOT / "scripts"))
 from lib import catalog as cat_lib  # noqa: E402
 from lib.r2 import public_url  # noqa: E402
+from lib.blurb import short_blurb  # noqa: E402
 from collect.photo_collector import PHOTO_THEMES  # noqa: E402
 from lib import unified  # noqa: E402
 PHOTO_THEME_NAMES = {t[0]: (t[1], t[2]) for t in PHOTO_THEMES}
@@ -823,7 +824,7 @@ def main():
         museums.append({
             "id": mid, "name": label, "name_en": meta.get("name_en") or "", "city": meta.get("city") or "",
             "desc": meta.get("description") or "", "count": len(items), "cover": cover,
-            "thumb": rep["thumb"],
+            "thumb": rep["thumb"], "short": short_blurb(meta.get("description") or "", mid),
         })
         for w in items:
             w["museum_name"] = label
