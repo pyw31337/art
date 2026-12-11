@@ -170,3 +170,44 @@ select.sort { height: 44px; padding: 0 34px 0 14px; border-radius: 999px; backgr
 .grp-h h3 + .grp-more { margin-left: auto; }
 .xg > [hidden] { display: none !important; }
 @media (max-width: 640px) { .grp-h { flex-wrap: wrap; } .grp-h p { flex-basis: 100%; order: 3; text-align: left; } .grp-h .grp-more { margin-left: auto; } }
+
+/* ==========================================================================
+   art — 320px P1/P2 수정 준비 (APPEND-ONLY FRAGMENT)
+   ⚠ 원본 pages.css 전체가 아닙니다. 아래 블록만 원본 말미에 추가하세요.
+   실제 320px 렌더링 미검증.
+   재대조: 2026-12-11 18:19 KST, 현재 main 7a20c90c12a0 — 값 전부 확인,
+   행 번호만 정정(NOTES.md 재대조 절 참조).
+   ========================================================================== */
+
+/* A-P1-3 [P1] iOS 입력 자동 줌 — 탐색/검색 입력 16px로
+   근거: .fsearch input은 본문 상속 15px (pages.css L17, font-size 지정 없음). */
+.fsearch input {
+  font-size: 16px;
+}
+
+/* A-P2-5 [P2] 카드 그리드 2열 강제 → 480px 이하 1열
+   근거: .xg { grid-template-columns: repeat(2, 1fr); } (≤820px, pages.css L103),
+   .sg-grid도 ≤560px에서 2열 (L153).
+   320px 계산: 카드 폭 (288 - 14) / 2 = 137px, 이미지 높이 약 103px로 과밀.
+   수정 후: 1열 → 카드 폭 288px, 이미지 높이 약 216px(4:3)로 여유 확보. */
+@media (max-width: 480px) {
+  .xg,
+  .sg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A-P2-6 [P2] 터치 영역 44px 미만 — 탐색 관련분 */
+.initials button {
+  /* 기존 34×34px (L71) → 44×44px. 초성 버튼 시각 크기는 유지가 어려워
+     버튼 자체를 44px로 키웁니다. 행이 길어지면 가로 스크롤/줄바꿈 유지. */
+  width: 44px;
+  height: 44px;
+}
+.s-jump a,
+.grp-jump a {
+  /* 기존 높이 약 36px(패딩 7px, L127/L160) → 44px */
+  padding-top: 11px;
+  padding-bottom: 11px;
+  min-height: 44px;
+}

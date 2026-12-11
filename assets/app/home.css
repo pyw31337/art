@@ -200,3 +200,47 @@
 html[data-theme="dark"] .band { background: #24494B; }
 html[data-theme="dark"] .band .ey2 { color: #9BD4D5; }
 html[data-theme="dark"] .btn-white:hover { background: #2C2C2E; }
+
+/* ==========================================================================
+   art — 320px P1/P2 수정 준비 (APPEND-ONLY FRAGMENT)
+   ⚠ 원본 home.css 전체가 아닙니다. 아래 블록만 원본 말미에 추가하세요.
+   실제 320px 렌더링 미검증.
+   P0(.hx .hc min-width: 460px)는 PR #133으로 머지 완료되어 건드리지 않습니다.
+   재대조(2026-12-11 18:19 KST, main 7a20c90c12a0)로 ≤820px에서
+   .hx .hc min-width:0(home.css L134)이 유지됨을 확인했다.
+   ========================================================================== */
+
+/* A-P2-13 [P2, 신뢰도 하 — 조건부] "오늘의 한 점" 액션 버튼 폭 경계
+   근거: .today .act { display: flex; gap: 8px; flex-wrap: wrap; }
+   (home.css L72), 버튼은 "액자로 걸기"·"도슨트 듣기"·"작품 이야기" 3개
+   (index.html L356) — 구판의 "버튼 2개·flex:1·줄바꿈 없음" 전제는 틀렸다.
+   카드 본문 폭 244px에 버튼 3개가 flex-wrap으로 이미 줄바꿈되므로 넘침
+   위험은 낮다. 아래 규칙은 480px 이하에서 세로 쌓기로 바꾸는 안전한
+   변경이라 유지하되, 라이브 실측에서 3개 버튼 표시만 확인하면 된다. */
+@media (max-width: 480px) {
+  .today .act {
+    flex-direction: column;
+  }
+  .today .act .btn {
+    width: 100%;
+  }
+}
+
+/* A-P2-6 [P2] 터치 영역 — 홈 도슨트 목록 재생 버튼
+   근거: .dr .pp 36×36px (home.css L88). 단, 행 전체가 링크라 재생 버튼
+   자체가 유일한 진입점이 아니라는 점은 NOTES.md 참조.
+   보이는 배지 크기는 유지하고 ::after 투명 영역으로 44px 타격 확보. */
+.dr .pp {
+  position: relative;
+}
+.dr .pp::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+/* A-P2-14 [P2] 11px 폰트 — .hx .credit 최소 12px로
+   근거: .hx .credit 11px (home.css L35). */
+.hx .credit {
+  font-size: 12px;
+}

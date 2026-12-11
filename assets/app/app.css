@@ -459,3 +459,147 @@ html[data-theme="dark"] .fx-hint { background: color-mix(in srgb, var(--lds-surf
 .la-info::after { content: attr(data-tip); position: absolute; z-index: 30; left: 50%; transform: translate(-50%, 2px); bottom: 100%; width: max-content; max-width: min(250px, calc(100vw - 40px)); padding: 7px 9px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 500; line-height: 1.45; border-radius: 6px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .14s ease .15s, transform .14s ease .15s, visibility 0s linear .15s; }
 .la-info:hover::after, .la-info:focus-visible::after, .la-info.tip-open::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .14s ease, transform .14s ease, visibility 0s; }
 .la-info.tip-open { color: var(--teal-d); }
+
+/* ==========================================================================
+   art — 320px P1/P2 수정 준비 (APPEND-ONLY FRAGMENT)
+   ⚠ 원본 app.css 전체가 아닙니다. 아래 블록은 review-art.md 인용 규칙을
+   근거로 만든 추가 규칙만 담고 있습니다. 원본을 교체하지 말고 말미에
+   추가하거나 기존 @media 블록에 병합하세요. 실제 320px 렌더링 검증은
+   하지 않았습니다.
+   재대조: 2026-12-11 18:19 KST, 현재 main 7a20c90c12a0.
+   A-P1-2를 ::after 기준으로 전면 리베이스, A-P2-9·A-P2-14 선택자 교체.
+   자세한 내용은 NOTES.md 재대조 절 참조.
+   ========================================================================== */
+
+/* A-P1-2 [P1] 푸터 (i) 툴팁 좌측 잘림 — CSS 측 안전망
+   근거: 툴팁은 별도 요소가 아니라 .la-info::after이다
+   (app.css L459-460: content: attr(data-tip); left: 50%;
+   transform: translate(-50%, 2px); max-width: min(250px, calc(100vw - 40px))).
+   마커 중심 x≈24px이면 왼쪽 약 100px이 뷰포트 밖으로 잘림.
+   ※ 재대조: 구판의 `.la-info .la-tip` 선택자는 main에 없는 자식 요소를
+   가리켜 동작하지 않는다. ::after를 직접 대상으로 바꿨다.
+   max-width를 calc(100vw - 32px)로 넓히는 구판 규칙은 삭제했다 —
+   main의 250px 상한보다 넓어져 잘림이 더 커지기 때문이다.
+   JS 클램프(core.js fragment 참조)가 1차 방어, 아래 CSS는 JS 미동작 시
+   푸터 마커를 왼쪽 정렬로 고정하는 안전망이다. (i) 마크 규칙: 설명 문구는
+   인라인에 두지 않고 (i) 뒤에 숨기는 기존 구조를 유지한다. */
+/* JS 클램프용 CSS 변수: core.js가 --tip-dx를 정하면 ::after의 translate에
+   반영된다. 아래 두 규칙은 main의 transform 규칙과 동등 명시도라
+   뒤에 오는 이 파일이 이긴다. */
+.la-info::after {
+  transform: translate(calc(-50% + var(--tip-dx, 0px)), 2px);
+}
+.la-info:hover::after,
+.la-info:focus-visible::after,
+.la-info.tip-open::after {
+  transform: translate(calc(-50% + var(--tip-dx, 0px)), 0);
+}
+/* 위쪽 공간이 부족하면 아래로 뒤집기 (core.js가 .tip-below를 토글) */
+.la-info.tip-below::after {
+  bottom: auto;
+  top: 100%;
+}
+/* 푸터 .legal 행 맨 왼쪽 마커 전용: 툴팁을 왼쪽 정렬로 고정해 좌측 잘림 방지.
+   (JS 클램프가 있으면 JS가 --tip-dx를 정하지만, 푸터 마커는 이 규칙이
+   더 높은 명시도라 왼쪽 정렬이 우선한다.) */
+.la-footer .legal .la-info[data-tip]::after {
+  left: 0;
+  transform: translate(0, 2px);
+}
+.la-footer .legal .la-info[data-tip]:hover::after,
+.la-footer .legal .la-info[data-tip]:focus-visible::after,
+.la-footer .legal .la-info[data-tip].tip-open::after {
+  transform: translate(0, 0);
+}
+
+/* A-P1-3 [P1] iOS 입력 자동 줌 — 입력 폰트 16px로
+   근거: .la-search input 14px (app.css L99), 폼 입력 14px (app.css L313).
+   iOS Safari는 16px 미만 입력 포커스 시 자동 확대합니다. */
+.la-search input,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="password"],
+textarea,
+select {
+  font-size: 16px;
+}
+
+/* A-P2-6 [P2] 터치 영역 44px 미만 — 전역/헤더 관련분
+   원칙: 보이는 크기는 유지하고 padding·투명 영역으로 44px까지 넓힙니다.
+   (i) 마크는 ::before 투명 영역을 넓혀 44×44px 타격 영역을 확보합니다. */
+.la-header .fbtn {
+  /* 기존 높이 42px, ≤820px에서 36px (app.css L101/L382) → 44px */
+  min-height: 44px;
+}
+.la-header .m-search {
+  /* 기존 40×40px (L104) → 44×44px */
+  width: 44px;
+  height: 44px;
+}
+.fpill {
+  /* 기존 높이 40px (L125) → 44px */
+  min-height: 44px;
+}
+.chip {
+  /* 기존 min-height: 38px (L167) → 44px */
+  min-height: 44px;
+}
+.ptabs > * {
+  /* 기존 높이 약 40px(패딩 9px, L158) → 44px */
+  min-height: 44px;
+}
+.seg button {
+  /* 기존 높이 36px (L172) → 44px */
+  min-height: 44px;
+}
+.pb,
+.card .play {
+  /* 기존 40px (L132, L270) → 44px */
+  min-width: 44px;
+  min-height: 44px;
+}
+.pb.sm {
+  /* 기존 34px (L135) → 보이는 배지 크기는 유지하고 타격 영역만 확장.
+     배지 자체를 키우면 카드 레이아웃이 바뀌므로 ::after 투명 영역 사용. */
+  position: relative;
+}
+.pb.sm::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+.la-info {
+  /* 기존 유효 타격 27×27px (::before inset: -6px, L456-457) → 44×44px.
+     마크 시각 크기(15px)는 그대로 두고 투명 영역만 넓힙니다. */
+  position: relative;
+}
+.la-info::before {
+  inset: -14px;
+}
+
+/* A-P2-9 [P2] 푸터 링크 열 2열로 좁아 링크가 여러 줄로 꺾임
+   근거: .la-footer .ft는 4열(base, app.css L321)이 ≤820px에서 2열이 된다
+   (L411 부근: grid-template-columns: 1fr 1fr). 320px에서 2열 각 약 128px.
+   ※ 재대조: 구판의 `footer .f-links, .footer-links` 선택자는 main에 없다.
+   푸터는 core.js footer()가 그리는 .la-footer > .ft 구조다.
+   수정 후: 480px 이하 1열 → 각 링크 행 폭 288px로 여유 확보. */
+@media (max-width: 480px) {
+  .la-footer .ft {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A-P2-14 [P2] 11px 폰트 가독성 하한 — 최소 12px로
+   대상: 하단 탭바 링크(.la-tabbar a 11px, app.css L414),
+   (i) 툴팁 본문(.la-info::after 11px, L459).
+   .hx .credit·.screen .lt는 home.css·frame.css fragment에서 다룬다
+   (중복 적용돼도 무방하나 한쪽만 적용하는 것이 깔끔하다).
+   ※ 재대조: 구판의 `.tabbar-label`, `.la-info .la-tip` 선택자는 main에
+   없다. `.la-tabbar a`, `.la-info::after`로 교체했다. */
+.la-tabbar a,
+.la-info::after {
+  font-size: 12px;
+}
