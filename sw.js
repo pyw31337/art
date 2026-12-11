@@ -4,7 +4,7 @@
 // - 작품 이미지(R2·미술관 CDN): 캐시 우선 + 최대 400장 유지 → 오프라인 액자 재생
 // - '오프라인 저장'(액자 설정)으로 받은 재생목록: 별도 캐시(la-offline), 앱을 업데이트해도 지우지 않음
 //   → 미술관 서버나 우리 서버가 멈춰도 저장한 목록은 계속 보여준다 (Electric Objects 서버 종료 사례의 교훈)
-const VERSION = "letsart-v2-21";
+const VERSION = "letsart-v2-22";
 const OFFLINE = "la-offline";
 const SHELL = `${VERSION}-shell`;
 const DATA = `${VERSION}-data`;
@@ -82,7 +82,8 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  e.respondWith(fetch(req).then((res) => {
+  // no-cache: 브라우저 HTTP 캐시(10분)가 낡은 CSS·JS 를 내주어 새 HTML 과 어긋나지 않도록 매번 서버에 확인(변경 없으면 304)
+  e.respondWith(fetch(req, { cache: "no-cache" }).then((res) => {
     if (res.ok && (req.mode === "navigate" || url.pathname.includes("/assets/"))) caches.open(SHELL).then((c) => { c.put(req, res.clone()); trim(SHELL, SHELL_MAX); });
     return res;
   }).catch(() => caches.match(req, { ignoreSearch: req.mode === "navigate" }).then((r) => r || caches.match(BASE + "index.html"))));
