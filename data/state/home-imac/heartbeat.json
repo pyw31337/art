@@ -3,9 +3,9 @@
   "host": "bag-yeong-uui-iMac.local",
   "macos": "27.2.1",
   "python": "3.11.1",
-  "code": "f28e7d782d",
-  "started": "2026-12-11T03:22:07+00:00",
-  "finished": "2026-12-11T03:45:28+00:00",
+  "code": "fe722a5cfd",
+  "started": "2026-12-11T05:22:08+00:00",
+  "finished": "2026-12-11T05:42:56+00:00",
   "roles": [
     "audio",
     "discover",
@@ -17,30 +17,30 @@
   "ephemeral": false,
   "vault": "/Volumes/LETS-Developer/LETS_DATA_VAULT/services/art",
   "vault_disk": {
-    "free_gb": 347.7,
+    "free_gb": 347.5,
     "total_gb": 536.7
   },
-  "local_free_gb": 242.0,
+  "local_free_gb": 221.6,
   "r2": true,
   "voice_engine": "chatterbox",
   "local_ai": "apple",
   "materialize": {
-    "processed": 247,
-    "uploaded": 247,
+    "processed": 277,
+    "uploaded": 277,
     "vault_only": 0,
-    "failed": 53
+    "failed": 23
   },
   "ops": {
     "r2_limit_bytes": 20000000000,
     "r2_measured_bytes": 16938780060,
     "r2_measured_at": "2026-12-11T02:15:25+00:00",
-    "r2_room_bytes": 3013363383,
-    "r2_note": "R2 여유 3.01GB",
+    "r2_room_bytes": 2996242942,
+    "r2_note": "R2 여유 3.00GB",
     "git_ahead": 0,
     "ledger": {
-      "media": 26508,
-      "audio": 345,
-      "desc_ko_ai": 523
+      "media": 26785,
+      "audio": 350,
+      "desc_ko_ai": 526
     }
   }
 }
