@@ -1,89 +1,109 @@
 {
-  "built_at": "2026-12-12T01:18:33+00:00",
-  "works": 84359,
-  "photos": 38447,
+  "built_at": "2026-12-12T11:51:24+00:00",
+  "works": 86480,
+  "photos": 38654,
   "photos_by_source": {
-    "commons": 28657,
-    "nasa": 4866,
+    "commons": 28695,
+    "nasa": 5035,
     "unsplash": 4605,
     "nps": 319
   },
   "photos_by_tier": {
     "0": 9219,
-    "1": 5091,
-    "2": 22773,
-    "3": 1364
+    "1": 5260,
+    "2": 22807,
+    "3": 1368
   },
-  "with_korean_docent": 13052,
+  "with_korean_docent": 14331,
   "with_wikipedia": 951,
-  "with_voice_audio": 117,
-  "with_videos": 9824,
-  "images_on_r2": 68826,
-  "images_on_r2_original": 60497,
-  "museums": 189,
-  "artists": 5170,
+  "with_voice_audio": 128,
+  "with_videos": 9910,
+  "images_on_r2": 70368,
+  "images_on_r2_original": 62039,
+  "museums": 191,
+  "artists": 5257,
   "themes": 76,
   "by_genre": {
-    "modern": 10489,
-    "painting": 38857,
-    "sculpture": 1554,
-    "print": 4158,
-    "object": 24316,
-    "photo_art": 4985,
-    "photo": 37126,
+    "modern": 10590,
+    "painting": 39143,
+    "sculpture": 1583,
+    "print": 4397,
+    "object": 25753,
+    "photo_art": 5014,
+    "photo": 37333,
     "contemporary": 1321
   },
-  "museums_50plus": 151,
+  "museums_50plus": 153,
   "topics": 119,
   "by_source": {
     "curated": 33,
-    "wd": 26920,
+    "wd": 27070,
     "cma": 4878,
     "aic": 2609,
-    "met": 12702,
+    "met": 13027,
     "nga": 5429,
-    "eu": 6300,
-    "si": 6300,
-    "emu": 18872,
+    "eu": 6450,
+    "si": 6450,
+    "emu": 20218,
     "cm": 316
   },
   "by_rights": {
     "curated": 33,
-    "open": 5164,
-    "cc0": 30487,
-    "pd": 29801,
-    "kogl": 18874
+    "open": 5282,
+    "cc0": 30999,
+    "pd": 29946,
+    "kogl": 20220
   },
   "highlights": 632,
   "highlights_unverified": 0,
-  "objects": 25870,
-  "major_museums": 151,
+  "objects": 27336,
+  "major_museums": 153,
   "palettes": 2805,
   "excluded_unverified": true,
   "last_collect": {
-    "node": "home-imac",
-    "started_at": "2026-12-11T23:22:29+00:00",
+    "node": "ci",
+    "started_at": "2026-12-12T10:56:12+00:00",
     "sources": {
       "aic": {
         "status": "success",
         "new": 0,
-        "seconds": 25.7
+        "seconds": 13.3
       },
       "cma": {
         "status": "success",
         "new": 0,
-        "seconds": 61.6
+        "seconds": 82.4
+      },
+      "nga": {
+        "status": "success",
+        "new": 0,
+        "seconds": 0.0
+      },
+      "si": {
+        "status": "success",
+        "new": 150,
+        "seconds": 5.9
+      },
+      "eu": {
+        "status": "success",
+        "new": 150,
+        "seconds": 3.4
       },
       "met": {
         "status": "partial",
-        "new": 50,
-        "seconds": 138.6,
-        "errors": 6,
-        "error": "요청 실패 6회 (403 차단 4회)"
+        "new": 75,
+        "seconds": 198.6,
+        "errors": 8,
+        "error": "요청 실패 8회 (403 차단 6회)"
+      },
+      "wd": {
+        "status": "success",
+        "new": 150,
+        "seconds": 194.2
       }
     },
-    "finished_at": "2026-12-11T23:26:15+00:00",
-    "total_new": 50,
-    "catalog_total": 82681
+    "finished_at": "2026-12-12T11:04:30+00:00",
+    "total_new": 525,
+    "catalog_total": 85795
   }
 }
