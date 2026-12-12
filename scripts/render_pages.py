@@ -171,7 +171,7 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
 <meta property="og:image" content="{h(d.get('img', ''))}"><meta property="og:url" content="{h(url)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
-<link rel="stylesheet" href="../assets/app/app.css"><link rel="stylesheet" href="../assets/app/work.css">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0"><link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0"><link rel="stylesheet" href="../assets/app/app.css?v=20261212a"><link rel="stylesheet" href="../assets/app/work.css?v=20261212a">
 <script type="application/ld+json">{ld_json}</script>
 </head>
 <body data-work-id="{h(d['id'])}">
