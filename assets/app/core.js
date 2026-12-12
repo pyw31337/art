@@ -13,7 +13,7 @@
     // 화면별 추가 스타일은 항상 붙인다 (공통 CSS 는 SDK 가 스스로 넣는다)
     if (!document.querySelector('link[data-lets-extras]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = BASE + "assets/app/lets-extras.css?v=sso2"; l.setAttribute("data-lets-extras", "");
+      l.rel = "stylesheet"; l.href = BASE + "assets/app/lets-extras.css?v=20261212a"; l.setAttribute("data-lets-extras", "");
       document.head.appendChild(l);
     }
     if (window.LetsAuth || document.querySelector('script[data-lets-auth]')) return;
