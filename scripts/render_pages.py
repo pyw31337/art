@@ -69,7 +69,7 @@ def photo_frame_page(d: dict, site: str) -> str:
 
     사진 3만 8천 장의 정적 상세 페이지가 배포본에서 166MB를 차지해 GitHub Pages 권장 한도(1GB)를
     넘겼다. 사진은 해설·소장처·방문 안내가 없는 그림 한 장이라, 회화처럼 액자모드(frame.html)에서
-    보고 상세 페이지는 몇백 바이트짜리 안내로 줄인다(2026-12-12 사용자 지시).
+    보고 상세 페이지는 200바이트짜리 안내로 줄인다(2026-12-12 사용자 지시).
     기존 주소는 그대로 살아 있고, 액자모드가 제목·작가·출처를 함께 보여 준다.
     """
     wid = str(d["id"])
@@ -77,23 +77,10 @@ def photo_frame_page(d: dict, site: str) -> str:
     frame_url = f"../frame.html?list={ref}&go=1"
     frame_attr = frame_url.replace("&", "&amp;")
     title, artist = d.get("title", ""), d.get("artist", "")
-    if d.get("credit_links"):              # Unsplash: Photo by <사진가> on <Unsplash>
-        a1, a2 = d["credit_links"][0], d["credit_links"][-1]
-        credit = (f'Photo by <a href="{h(a1["u"])}" rel="noopener">{h(a1["t"])}</a> '
-                  f'on <a href="{h(a2["u"])}" rel="noopener">Unsplash</a>')
-    else:
-        # 사진은 CC BY·공공누리처럼 표시 의무가 있다 — 액자로 넘어가기 전 화면에도 출처를 남긴다
-        credit = " · ".join(x for x in (f"사진: {h(artist)}" if artist else "", h(d.get("rights", "")),
-                                         h(d.get("source_label", ""))) if x)
-    # 페이지는 넘기는 역할만 한다 — 그림·제목·출처는 액자모드가 보여 준다.
-    # 3만 8천 장이 1KB만 늘어도 38MB 라, 주석·새 줄·og 태그 없이 최소로 쓴다.
-    return (f"<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"UTF-8\">"
-            f"<title>{h(title)} · {h(artist)} · 렛츠아트</title>"
-            f"<meta name=\"robots\" content=\"noindex\">"
-            f"<meta http-equiv=\"refresh\" content=\"0;url={frame_attr}\"></head>"
-            f"<body style=\"background:#0c0c0d;color:#f3f0ea;padding:24px;font-family:system-ui,sans-serif\">"
-            f"<p><a href=\"{frame_attr}\" style=\"color:#93b4ff\">액자모드로 보기</a></p>"
-            f"<p style=\"font-size:13px;color:#a8a49c\">{credit}</p></body></html>\n")
+    # 페이지는 넘기는 역할만 한다 — 그림·제목·작가·출처는 액자모드가 보여 준다.
+    # 3만 8천 장이 1KB만 늘어도 38MB 라, 제목과 이동 한 줄 말고는 아무것도 넣지 않는다(212B).
+    return (f"<!DOCTYPE html><meta charset=\"utf-8\"><title>{h(title)} · {h(artist)}</title>"
+            f"<meta http-equiv=\"refresh\" content=\"0;url={frame_attr}\">\n")
 
 
 def work_page(d: dict, theme_names: dict, site: str) -> str:
