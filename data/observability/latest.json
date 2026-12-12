@@ -1,72 +1,76 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261212T012111Z",
-  "observed_at": "2026-12-12T01:21:11.817302+00:00",
+  "run_id": "art-20261212T125025Z",
+  "observed_at": "2026-12-12T12:50:25.446546+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
     "collect": {
       "status": "partial",
-      "ok": 50,
+      "ok": 525,
       "per_source": {
         "aic": 0,
         "cma": 0,
-        "met": 50
+        "nga": 0,
+        "si": 150,
+        "eu": 150,
+        "met": 75,
+        "wd": 150
       },
       "failed_sources": []
     },
     "analyze": {
       "status": "success",
-      "ok": 11353,
+      "ok": 11456,
       "detail": "palette extraction (cumulative)"
     },
     "quality": {
       "status": "success",
-      "with_korean_docent": 13052
+      "with_korean_docent": 14332
     },
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-12T01:18:33+00:00"
+      "built_at": "2026-12-12T12:48:23+00:00"
     }
   },
   "counts": {
-    "records": 84359,
-    "increment": 50,
+    "records": 86480,
+    "increment": 525,
     "by_source": {
       "curated": 33,
-      "wd": 26920,
+      "wd": 27070,
       "cma": 4878,
       "aic": 2609,
-      "met": 12702,
+      "met": 13027,
       "nga": 5429,
-      "eu": 6300,
-      "si": 6300,
-      "emu": 18872,
+      "eu": 6450,
+      "si": 6450,
+      "emu": 20218,
       "cm": 316
     },
-    "images_on_r2": 68826,
-    "with_voice_audio": 117,
-    "with_wikipedia": 951,
-    "with_videos": 9824,
-    "museums": 189,
-    "museums_50plus": 151,
-    "photos": 38447,
+    "images_on_r2": 70368,
+    "with_voice_audio": 129,
+    "with_wikipedia": 952,
+    "with_videos": 9913,
+    "museums": 191,
+    "museums_50plus": 153,
+    "photos": 38654,
     "by_genre": {
-      "modern": 10489,
-      "painting": 38857,
-      "sculpture": 1554,
-      "print": 4158,
-      "object": 24316,
-      "photo_art": 4985,
-      "photo": 37126,
+      "modern": 10590,
+      "painting": 39143,
+      "sculpture": 1583,
+      "print": 4397,
+      "object": 25753,
+      "photo_art": 5014,
+      "photo": 37333,
       "contemporary": 1321
     },
     "themes": 76,
     "topics": 119
   },
-  "collector_node": "home-imac",
-  "note": "부분 수집: 메트로폴리탄 신규 50점 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 50점 · 공개 작품 84,359점 · 사진 38,447장",
+  "collector_node": "ci",
+  "note": "부분 수집: 메트로폴리탄 신규 75점 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점, 워싱턴 내셔널 갤러리 신규 0점, si 신규 150점, eu 신규 150점, 메트로폴리탄 신규 75점, 세계 미술관(위키데이터) 신규 150점 · 공개 작품 86,480점 · 사진 38,654장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
