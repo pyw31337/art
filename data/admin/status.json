@@ -2,11 +2,11 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-12T01:21:15+00:00",
+ "generated_at": "2026-12-12T01:43:11+00:00",
  "build": {
   "id": "8cffc3aefadc",
   "built_at": "2026-12-12T01:18:33+00:00",
-  "age_hours": 0.0,
+  "age_hours": 0.4,
   "shards": 128
  },
  "overall": {
@@ -113,8 +113,8 @@
     "cursor": {
      "after_id": 0
     },
-    "cursor_updated_at": "2026-12-11T23:22:55+00:00",
-    "cursor_age_hours": 2.0,
+    "cursor_updated_at": "2026-12-12T01:24:24+00:00",
+    "cursor_age_hours": 0.3,
     "auto": true
    },
    {
@@ -141,8 +141,8 @@
     "cursor": {
      "skip": 0
     },
-    "cursor_updated_at": "2026-12-11T23:23:57+00:00",
-    "cursor_age_hours": 2.0,
+    "cursor_updated_at": "2026-12-12T01:26:36+00:00",
+    "cursor_age_hours": 0.3,
     "auto": true
    },
    {
@@ -187,7 +187,7 @@
      "…": "+90"
     },
     "cursor_updated_at": "2026-12-11T23:17:22+00:00",
-    "cursor_age_hours": 2.1,
+    "cursor_age_hours": 2.4,
     "auto": false
    },
    {
@@ -199,11 +199,11 @@
     "error": "요청 실패 6회 (403 차단 4회)",
     "label": "메트로폴리탄 (회화·대표 소장품·사진·주제어)",
     "cursor": {
-     "검색 묶음": "32/40 완료 · 누적 1,167점",
-     "다음 순서": 7
+     "검색 묶음": "32/40 완료 · 누적 1,217점",
+     "다음 순서": 9
     },
-    "cursor_updated_at": "2026-12-11T23:26:15+00:00",
-    "cursor_age_hours": 1.9,
+    "cursor_updated_at": "2026-12-12T01:27:58+00:00",
+    "cursor_age_hours": 0.3,
     "auto": true
    },
    {
@@ -219,7 +219,7 @@
      "next_check": "2026-12-17T09:19:49.669216+00:00"
     },
     "cursor_updated_at": "2026-12-11T23:17:12+00:00",
-    "cursor_age_hours": 2.1,
+    "cursor_age_hours": 2.4,
     "auto": false
    },
    {
@@ -238,7 +238,7 @@
      "…": "+9"
     },
     "cursor_updated_at": "2026-12-11T23:17:17+00:00",
-    "cursor_age_hours": 2.1,
+    "cursor_age_hours": 2.4,
     "auto": false
    },
    {
@@ -255,7 +255,7 @@
      "exhausted": "25곳 · 합계 0"
     },
     "cursor_updated_at": "2026-12-11T23:20:35+00:00",
-    "cursor_age_hours": 2.0,
+    "cursor_age_hours": 2.4,
     "auto": false
    }
   ],
@@ -294,7 +294,7 @@
      "standardize"
     ],
     "finished_at": "2026-12-12T00:44:12+00:00",
-    "age_hours": 0.6,
+    "age_hours": 1.0,
     "vault_free_gb": 342.7,
     "vault_total_gb": 536.7,
     "materialize": {
@@ -316,7 +316,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-10T05:35:56+00:00",
-    "age_hours": 43.8,
+    "age_hours": 44.1,
     "vault_free_gb": 3975.4,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -2080,7 +2080,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1015MB",
+   "detail": "998MB",
    "count": null,
    "action": null
   },
@@ -2102,17 +2102,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1014877040,
+  "site_bytes": 998436483,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 452015640,
-   "w": 468158983,
+   "data": 452016766,
+   "w": 451717300,
    "assets": 82762671,
    "app": 11939746
   },
   "r2": {
    "measured_at": "2026-12-12T01:17:36+00:00",
-   "age_hours": 0.1,
+   "age_hours": 0.4,
    "bucket": "letsart-masterpieces",
    "objects": 138569,
    "bytes": 19562263942,
