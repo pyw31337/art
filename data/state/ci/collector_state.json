@@ -1,18 +1,18 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-11T23:15:53+00:00"
+    "updated_at": "2026-12-12T10:56:26+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-11T23:17:12+00:00"
+    "updated_at": "2026-12-12T10:57:48+00:00"
   },
   "met": {
-    "next": 14,
+    "next": 16,
     "streams": {
       "topics": {
-        "word": 89,
-        "got": 487
+        "word": 102,
+        "got": 562
       },
       "paintings:21": {
         "offset": 700,
@@ -64,43 +64,55 @@
         "total": 37,
         "done": true,
         "got": 0
+      },
+      "paintings:3": {
+        "offset": 24,
+        "total": 24,
+        "done": true,
+        "got": 0
+      },
+      "paintings:4": {
+        "offset": 20,
+        "total": 20,
+        "done": true,
+        "got": 0
       }
     },
-    "works": 487,
-    "done_streams": 8,
-    "updated_at": "2026-12-11T23:19:52+00:00"
+    "works": 562,
+    "done_streams": 10,
+    "updated_at": "2026-12-12T11:01:16+00:00"
   },
   "wd": {
     "count": {
       "orangerie": 13,
       "marmottan": 65,
-      "orsay": 410,
-      "louvre": 498,
+      "orsay": 411,
+      "louvre": 520,
       "lyon": 209,
       "rouen": 99,
-      "brera": 188,
+      "brera": 190,
       "petit_palais": 141,
       "fabre": 467,
       "borghese": 119,
       "accademia_venice": 337,
-      "capodimonte": 192,
-      "mnac": 429,
-      "thyssen": 500,
-      "prado": 493,
+      "capodimonte": 196,
+      "mnac": 436,
+      "thyssen": 525,
+      "prado": 518,
       "bilbao": 99,
-      "uffizi": 421,
-      "tate": 453,
-      "national_gallery": 465,
+      "uffizi": 423,
+      "tate": 477,
+      "national_gallery": 482,
       "british_museum": 93,
       "courtauld": 344,
       "wallace": 157,
       "nat_gal_scotland": 36,
-      "ashmolean": 413,
+      "ashmolean": 428,
       "fitzwilliam": 112,
       "vam": 123,
       "van_gogh": 321,
       "kroller": 201,
-      "rijksmuseum": 459,
+      "rijksmuseum": 465,
       "mauritshuis": 488,
       "frans_hals": 294,
       "ghent": 484,
@@ -155,7 +167,7 @@
       "npm_taipei": 300,
       "palace_museum": 46
     },
-    "idx": 73,
+    "idx": 27,
     "exhausted": {
       "vatican": 0,
       "sansevero": 0,
@@ -183,7 +195,7 @@
       "seokguram": 0,
       "korean_masters": 0
     },
-    "updated_at": "2026-12-11T23:20:35+00:00"
+    "updated_at": "2026-12-12T11:04:30+00:00"
   },
   "nga": {
     "per_class": {
@@ -193,7 +205,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-17T09:19:49.669216+00:00",
-    "updated_at": "2026-12-11T23:17:12+00:00"
+    "updated_at": "2026-12-12T10:57:48+00:00"
   },
   "eu": {
     "what:painting": {
@@ -268,7 +280,7 @@
       "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
       "done": false
     },
-    "rr": 93,
+    "rr": 95,
     "topic:seollal": {
       "cursor": "*",
       "done": true
@@ -569,14 +581,22 @@
       "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMWM3ODc1MDkzYzMzNDg1YmEwYTY1YjI4MzBkNzU0Yjc=",
       "done": false
     },
-    "updated_at": "2026-12-11T23:17:22+00:00"
+    "topic:shadow": {
+      "cursor": "AoREQnH3lJDulQM2LzEyOTIvQk9UQU5ZWExYMzQ2NzQ2NA==",
+      "done": false
+    },
+    "topic:light": {
+      "cursor": "AoREQ36vuLj/ngM/DC8xNTY5L2l0ZW1fVEFKRVNTWEc2N1dKQUFLNzJUN0NQVkFJMk9FQjVWQUo=",
+      "done": false
+    },
+    "updated_at": "2026-12-12T10:57:57+00:00"
   },
   "si": {
     "unit:SAAM": {
-      "start": 2600
+      "start": 2700
     },
     "unit:NPG": {
-      "start": 2600
+      "start": 2700
     },
     "unit:FSG": {
       "start": 100,
@@ -611,6 +631,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-11T23:17:17+00:00"
+    "updated_at": "2026-12-12T10:57:54+00:00"
   }
 }
