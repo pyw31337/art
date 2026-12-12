@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://pub-685f237e5a544431bee558c5b29f3291.r2.dev">
   <title>렛츠아트 · 거실 액자 미술관</title>
   <link rel="stylesheet" href="assets/app/app.css">
-  <link rel="stylesheet" href="assets/app/home.css?v=20261209p2">
+  <link rel="stylesheet" href="assets/app/home.css?v=20261212a">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
@@ -72,6 +72,11 @@
             <div id="docList"></div>
           </aside>
         </div>
+      </section>
+
+            <section class="sec" id="insights" aria-labelledby="insH" hidden>
+        <div class="sh"><div><div class="ey">Collection Insight</div><h2 id="insH">숫자로 보는 컬렉션 <span class="la-info" tabindex="0" role="button" aria-label="집계 기준 안내" data-tip="홈이 이미 받은 소장품 집계로 계산합니다. 주제는 중복 분류라 합계와 비교할 수 없고, 주제·장르 액자 목록은 선별된 작품만 담깁니다. 최근 수집은 부분 수집으로 들어온 작품도 포함합니다."><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span></h2></div></div>
+        <div class="ins" id="insGrid"></div>
       </section>
 
       <section class="sec" id="museums" aria-labelledby="musH">
@@ -365,12 +370,47 @@
           <span class="th">${thumb(x)}</span><span class="nm"><b>${esc(x.t)}</b><span>${esc(x.a || "")}</span></span>
           <span class="du" title="${x.d ? "음성 해설 길이" : "예상 낭독 시간"}">${x.d ? LA.fmtDur(x.d) : x.e ? "약 " + LA.fmtDur(x.e) : ""}</span><span class="pp" aria-hidden="true"><i class="tri"></i></span></a>`).join("");
 
+      // ---------- 숫자로 보는 컬렉션 (이미 받은 facets/stats 집계만 사용, 추가 로드 없음)
+      try {
+        const byCount = (arr) => (arr || []).filter((x) => x && x.count > 0).slice().sort((a, b) => b.count - a.count);
+        const topics = byCount(F.topics), mus = byCount(F.museums), genres = byCount(F.genres);
+        const total = (ST.works || 0) + (ST.photos || 0);
+        const clean = (n) => String(n || "").replace(/\s*\(.*\)$/, "");
+        const cards = [];
+        if (topics.length) cards.push({ href: fu({ list: "topic:" + topics[0].id }), k: "가장 많이 그려진 주제",
+          v: `${esc(topics[0].name)} <b>${fmt(topics[0].count)}점</b>`,
+          s: topics.slice(1, 3).map((t) => `${esc(t.name)} ${fmt(t.count)}점`).join(" · ") + ` · 주제 ${fmt(topics.length)}개 중` });
+        if (mus.length) cards.push({ href: esc(collectionUrl("museum", mus[0].id)), k: "가장 큰 소장처",
+          v: `${esc(clean(mus[0].name))} <b>${fmt(mus[0].count)}점</b>`,
+          s: mus.slice(1, 3).map((m) => `${esc(clean(m.name))} ${fmt(m.count)}점`).join(" · ") + ` · 소장처 ${fmt(mus.length)}곳 중` });
+        if (genres.length && total) cards.push({ href: "explore.html?tab=theme", k: "컬렉션 구성",
+          v: `${esc(genres[0].name)} <b>${fmt(genres[0].count)}점</b>`,
+          s: `작품·사진 전체 ${fmt(total)}개의 ${(genres[0].count / total * 100).toFixed(1)}%` + (genres[1] ? ` · ${esc(genres[1].name)} ${fmt(genres[1].count)}점` : "") });
+        const lc2 = (ST.last_collect && ST.last_collect.sources) || {};
+        const fresh = Object.entries(lc2).filter(([, v]) => v && ["success", "partial"].includes(v.status) && v.new > 0)
+          .sort((a, b) => b[1].new - a[1].new);
+        const freshTotal = fresh.reduce((a, [, v]) => a + v.new, 0);
+        if (freshTotal > 0) {
+          const src = F.museums.find((m) => m.id === fresh[0][0]);
+          cards.push({ href: esc(collectionUrl("museum", fresh[0][0])), k: "최근 수집에서 들어온 작품",
+            v: `<b>${fmt(freshTotal)}점</b>`,
+            s: src ? `${esc(clean(src.name))} 소장품에서 보기` : "소장품에서 보기" });
+        } else if (ST.highlights > 0) {
+          cards.push({ href: fu({ list: "special:highlights" }), k: "선별된 하이라이트",
+            v: `<b>${fmt(ST.highlights)}점</b>`, s: "액자로 바로 재생" });
+        }
+        if (cards.length) {
+          document.getElementById("insGrid").innerHTML = cards.map((c) => `<a class="ins-c" href="${c.href}"><span class="k">${esc(c.k)}</span><span class="v">${c.v}</span><span class="s">${c.s}</span></a>`).join("");
+          document.getElementById("insights").hidden = false;
+        }
+      } catch (e) { console.warn("인사이트", e); }
+
       // ---------- 미술관
       const lc = (ST.last_collect && ST.last_collect.sources) || {};
       const big = F.museums.filter((m) => ["met", "cma", "aic"].includes(m.id)).sort((a, b) => ["met", "cma", "aic"].indexOf(a.id) - ["met", "cma", "aic"].indexOf(b.id));
       document.getElementById("musAll").textContent = `${fmt(F.museums.length)}곳 모두 보기 →`;
       document.getElementById("musBig").innerHTML = big.map((m) => {
-        const n = lc[m.id] && lc[m.id].status === "success" ? lc[m.id].new || 0 : 0;
+        const n = lc[m.id] && ["success", "partial"].includes(lc[m.id].status) ? lc[m.id].new || 0 : 0;
         return `<a class="mu" href="${fu({ list: "museum:" + m.id })}">
           <div class="ph">${img(m.thumb || m.cover, "", "", "", { w: 560, f: m.f, fb: [m.cover] })}${n ? `<span class="tg badge ok">오늘 ${fmt(n)}점 추가</span>` : ""}${pb()}</div>
           <div class="bd"><div><h3>${esc(m.name.replace(/\s*\(.*\)$/, ""))}</h3><div class="ci">${esc(m.city || "")}</div></div><div class="ct"><b>${fmt(m.count)}</b><span>작품</span></div></div></a>`;
@@ -389,7 +429,7 @@
 
       // ---------- 작가 (작품 많은 작가 + 사조별)
       const movOf = (id) => (LA.MOVEMENTS.find((mv) => mv.ids.includes(id)) || {}).name;
-      const tabs = [{ id: "top", name: "작품 많은 작가", ids: F.artists.slice(0, 6).map((a) => a.id) }].concat(LA.MOVEMENTS);
+      const tabs = [{ id: "top", name: "작품 많은 작가", ids: F.artists.filter((a) => !/unidentified|unknown|anonymous|미상|익명/i.test(a.name || "")).slice(0, 6).map((a) => a.id) }].concat(LA.MOVEMENTS);
       document.getElementById("artAll").textContent = `${fmt(F.artists.length)}명 모두 보기 →`;
       const artTabs = document.getElementById("artTabs");
       artTabs.innerHTML = tabs.map((t, i) => `<button type="button" role="tab" data-t="${t.id}" aria-selected="${i === 0}">${esc(t.name)}</button>`).join("");
@@ -459,7 +499,7 @@
       console.warn("홈 데이터", e);
       // 빈 목록만 남기지 않는다: 자료가 필요한 구획은 숨기고, 그 자리에 이유와 다시 시도를 보여 준다.
       const duo = document.getElementById("today") && document.getElementById("today").closest("section");
-      ["museums", "artists", "themes", "moods", "sculpture"].forEach((id) => { const s = document.getElementById(id); if (s) s.hidden = true; });
+      ["insights", "museums", "artists", "themes", "moods", "sculpture"].forEach((id) => { const s = document.getElementById(id); if (s) s.hidden = true; });
       const anchor = duo || document.getElementById("museums");
       if (duo) duo.hidden = true;
       if (anchor && !document.getElementById("homeError")) {
