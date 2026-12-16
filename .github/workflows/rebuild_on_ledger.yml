@@ -1,0 +1,53 @@
+name: Rebuild site after node upload
+
+# 회사 맥미니·집 아이맥 노드가 원장(data/catalog/<node>/)을 푸시하면 바로 사이트 데이터를 다시 빌드해서
+# R2 에 올라간 고화질 이미지·음성 도슨트가 다음 날을 기다리지 않고 반영되게 한다.
+# (GITHUB_TOKEN 으로 만든 커밋은 워크플로를 다시 깨우지 않으므로 반복 실행되지 않는다. [skip ci] 를 쓰면 GitHub Pages 배포까지 건너뛸 수 있어 쓰지 않는다)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/catalog/**'
+      - 'data/media/manual_links.json'
+      - 'data/media/channels.json'
+      - 'data/enrich/focal.json'          # 작품별 초점(얼굴·주인공) 갱신 → 목록 항목 "f" 반영
+      - 'data/enrich/focal_manual.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-ingest
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build site data
+        run: |
+          pip install --quiet hanja==0.15.1   # 한자 제목 → 한글 읽기 (없으면 제목이 한자로 돌아간다)
+          python scripts/build_site_data.py
+          python scripts/record_observability.py
+          python scripts/build_admin_status.py
+          python scripts/update_readme_stats.py || true
+      - name: Commit and push
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add data/ sitemap.xml README.md
+          if ! git diff --staged --quiet; then
+            git commit -q -m "chore(build): rebuild after node upload"
+            for i in 1 2 3 4; do
+              # 생성 파일(data/v2, 통계)은 같은 시각에 다른 실행이 먼저 커밋할 수 있다 → 이번 실행 결과로 덮어쓴다
+              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q && break
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 5))
+            done
+          fi

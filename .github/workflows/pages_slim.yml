@@ -1,0 +1,63 @@
+# 사이트 실행에 필요한 파일만 골라 배포하는 슬림 배포
+# Pages Source 가 "GitHub Actions" 로 바뀌었으므로(2026-12-05) 이 워크플로만이 사이트를 배포합니다.
+# 실행 시점: main 푸시 · 수집/빌드 워크플로 완료 직후(봇 커밋은 push 이벤트를 만들지 않으므로) · 3시간마다 · 수동
+# 2026-12-15: 저장소가 5GB 한도에 닿아 빌드 산출물(data/v2·w/)을 git 에서 뺐다.
+#   그래서 배포 전에 여기서 매번 빌드한다 — 원장(data/catalog)·보강 자료(data/enrich)를 읽어
+#   사이트 데이터와 작품별 페이지를 만든다(실측 약 2~4분). 배포본 구성은 예전과 같다.
+name: Pages 슬림 배포
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Rebuild site after node upload", "Daily Open Access Ingest", "Collect now (keyed sources)", "미술관 건물 사진 찾기 (위키데이터·위키백과)"]
+    types: [completed]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-slim
+  cancel-in-progress: false  # 배포 중인 것은 끝까지 두고, 대기 중인 최신 하나만 이어서 실행
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment2.outputs.page_url || steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 빌드 도구 설치
+        run: pip install --quiet hanja==0.15.1
+      - name: 사이트 데이터·작품 페이지 빌드
+        run: python scripts/build_site_data.py
+      - name: 배포 파일 고르기
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' \
+            --exclude='scripts' --exclude='docs' --exclude='ops' --exclude='tests' --exclude='design' --exclude='config' \
+            --exclude='data/catalog' --exclude='data/enrich' --exclude='data/state' --exclude='data/media' \
+            --exclude='data/raw_*' --exclude='data/curated_ambient_themes_db.json' --exclude='data/digital_gallery_master_db.json' \
+            --exclude='*.md' ./ _site/
+          touch _site/.nojekyll
+          du -sh _site
+      - name: 런타임 필수 파일 확인
+        run: test -f _site/index.html && test -f _site/data/v2/manifest.json && test -d _site/w
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true  # GitHub 쪽 일시 오류("아티팩트 메타데이터 가져오기 실패")가 5회에 1회꼴로 난다 → 한 번 더 시도
+      - name: 일시 오류면 잠시 기다린 뒤 다시 배포
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - id: deployment2
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
