@@ -1,18 +1,18 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-16T17:22:38+00:00"
+    "updated_at": "2026-12-16T19:22:41+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-16T17:25:02+00:00"
+    "updated_at": "2026-12-16T19:25:44+00:00"
   },
   "met": {
-    "next": 35,
+    "next": 37,
     "streams": {
       "topics": {
-        "word": 45,
-        "got": 3056
+        "word": 66,
+        "got": 3092
       },
       "paintings:11": {
         "offset": 2200,
@@ -242,8 +242,8 @@
         "got": 0
       }
     },
-    "works": 3086,
+    "works": 3122,
     "done_streams": 34,
-    "updated_at": "2026-12-16T17:30:07+00:00"
+    "updated_at": "2026-12-16T19:30:51+00:00"
   }
 }
