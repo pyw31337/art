@@ -24,7 +24,7 @@ def load(p: Path):
 
 
 # 1) 보안: 비밀번호 원문·토큰이 박힌 페이지가 없어야 한다.
-#    관리자 화면(admin/)은 허용하되 '해시만' 저장하는 화면 잠금(WebCrypto)이어야 한다 — 원문 비밀번호·비밀키는 계속 막는다.
+#    관리자 화면(admin/)도 원문 비밀번호·비밀키는 계속 막으며, 화면 잠금은 Cloudflare Access 가 맡는다.
 gate = re.compile(r"DEFAULT_PW\s*=|마스터 비밀번호|초기 (?:마스터 )?비밀번호\s*[:：]|password\s*[:=]=*\s*['\"][^'\"]{1,}['\"]|pass(?:word)?[\"']?\s*[:=]\s*[\"']\d{3,}[\"']", re.I)
 secret = re.compile(r"ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|AIza[0-9A-Za-z_-]{30,}|(?:secret|token|api[_-]?key)[\"']?\s*[:=]\s*[\"'][A-Za-z0-9_\-]{16,}[\"']", re.I)
 read = lambda p: p.read_text(encoding="utf-8", errors="ignore")
@@ -38,16 +38,14 @@ if ADMIN.exists():
     check(not bad, f"관리자 화면에 비밀번호 원문·비밀키 없음 {bad or ''}")
     # 주의: 예전에는 초기 비밀번호 원문 문자열을 이 파일에 직접 적어 검사했으나,
     # 그 자체가 원문을 저장소에 남기는 꼴이라 삭제했다. 공용 초기 비밀번호가
-    # 존재하지 않는다는 것은 아래 '공용 기본 해시가 없음' 검사로 보장한다.
+    # 존재하지 않는다는 것은 아래 auth.js 부재·박힌 해시 없음 검사로 보장한다.
     # 2026-12: 기기별 화면 잠금(auth.js)은 Cloudflare Access 로 대체되어 제거됐다.
-    # auth.js 가 없으면 관리자 파일에 해시·잠금 코드가 남아 있지 않은지만 본다.
+    # auth.js 가 있으면 내용과 무관하게 실패한다 — 더미 파일에 PBKDF2·crypto.subtle 문자열만 넣어 검사를 통과하거나 해시 검사를 약한 분기로 우회할 수 없어야 하며, 해시 검사는 auth.js 유무와 무관하게 모든 관리자 파일에 항상 적용한다.
     auth = ADMIN / "auth.js"
-    if auth.exists():
-        txt = read(auth)
-        ok = "PBKDF2" in txt and "crypto.subtle" in txt and "DEFAULT" not in txt and not re.search(r"hash:\s*\"[0-9a-f]{64}\"", txt)
-        check(ok, "관리자 잠금은 해시(PBKDF2-SHA256)만 저장하고 공용 기본 해시가 없음")
-    else:
-        check(not any(re.search(r"hash:\s*[\"'][0-9a-f]{64}[\"']", read(p)) for p in files), "관리자 화면 잠금은 Cloudflare Access 로 대체됨 — 코드에 박힌 해시 없음")
+    embedded_hash = re.compile(r"(?i)[\"'`]?\b\w*hash\w*[\"'`]?\s*[:=]\s*[\"'`][0-9a-f]{64}[\"'`]")
+    check(not auth.exists()
+          and not any(embedded_hash.search(read(p)) for p in files),
+          "관리자 화면 잠금은 Cloudflare Access 가 맡고 auth.js·코드에 박힌 해시가 없음")
     idx = read(ADMIN / "index.html") if (ADMIN / "index.html").exists() else ""
     check("noindex" in idx, "관리자 화면에 noindex 가 있음")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
