@@ -4,136 +4,1276 @@
     "at": "2026-12-15T15:44:22+00:00",
     "why": "다운로드 실패 https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1920px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg: HTTP Error 422: Unprocessabl"
   },
-  "eu_187751fbec56270c": {
+  "eu_db949e6e016d0db4": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:37:22+00:00",
-    "why": "다운로드 실패 https://iip-thumb.smk.dk/iiif/jp2/KKSgb5100_34.TIF.reconstructed.tif.jp2/full/full/0/native.jpg: The read operation timed out"
+    "at": "2026-12-16T00:25:09+00:00",
+    "why": "다운로드 실패 https://ttp.jhn.ngo/assets/471f5661-a2a9-42c3-8430-554eb57e1c78: HTTP Error 502: Bad Gateway"
   },
-  "eu_1c180dec1ed3b4ba": {
+  "eu_8b2d02715088b319": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:37:22+00:00",
-    "why": "다운로드 실패 https://iip-thumb.smk.dk/iiif/jp2/KKSgb5100-72.TIF.reconstructed.tif.jp2/full/full/0/native.jpg: <urlopen error timed out>"
+    "at": "2026-12-16T00:25:09+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=86876: HTTP Error 500: Internal Server Error"
   },
-  "eu_caf04833a093bc8d": {
+  "eu_a7c95f4a3dbe08c0": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:37:22+00:00",
-    "why": "다운로드 실패 https://iip-thumb.smk.dk/iiif/jp2/KMSKMSsp798.tif.jp2/full/full/0/native.jpg: The read operation timed out"
+    "at": "2026-12-16T00:25:10+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=48008: HTTP Error 500: Internal Server Error"
   },
-  "eu_f804bf5b22858a3d": {
+  "eu_1d15294e432666ee": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:38:05+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/KMS1117-cropped.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:25:14+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=40644: HTTP Error 500: Internal Server Error"
   },
-  "eu_57e68f8a02d53ef1": {
+  "eu_3f110e995c92e932": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:38:05+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/KMS3198-crop.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:25:25+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=49211: HTTP Error 500: Internal Server Error"
   },
-  "eu_ac042c2d380c23cd": {
+  "eu_dbb389567c175541": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:38:09+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/KMS1075.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:25:26+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=49502: HTTP Error 500: Internal Server Error"
   },
-  "eu_449a05ddc5f04c0c": {
+  "eu_443ce7be67bccb99": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:38:09+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/KMS1477_crop.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:25:29+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=49617: HTTP Error 500: Internal Server Error"
   },
-  "eu_84b15a4098f6bff0": {
+  "eu_35c08ee213b9882b": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:38:09+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/kms4288.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:25:31+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=48244: HTTP Error 500: Internal Server Error"
   },
-  "eu_cd7b42809d2ca7e6": {
+  "eu_b0ca82cd7b9a8dc5": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:38:09+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/KMS6990.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:25:42+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=49846: HTTP Error 500: Internal Server Error"
   },
-  "eu_3bed9a30428e6450": {
+  "eu_9c15ffc925df5852": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:38:09+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/kms1019.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:25:42+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=46386: HTTP Error 500: Internal Server Error"
   },
-  "eu_5cfb37f9851e232f": {
+  "eu_215c51bafbfd4fcd": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:38:09+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/KMSKMS3483.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:25:46+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=50250: HTTP Error 500: Internal Server Error"
   },
-  "eu_09e9a0ec538e6958": {
+  "eu_727d6b8426d51831": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:38:09+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/kms4105-crop.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:25:48+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=46914: HTTP Error 500: Internal Server Error"
   },
-  "eu_b6b36f68e1bb974d": {
+  "eu_aa6644a025a7e60e": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:38:09+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/kms4552.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:25:59+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=45734: HTTP Error 500: Internal Server Error"
   },
-  "eu_db48298193b4a2f2": {
+  "eu_b2884faa191c4ad5": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:38:17+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/KMS529.TIF.reconstructed.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:25:59+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=57692: HTTP Error 500: Internal Server Error"
   },
-  "eu_ae4ffba0d6d54496": {
+  "eu_e772e6c645451a5e": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:38:17+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/kms7003.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:26:02+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=57713: HTTP Error 500: Internal Server Error"
   },
-  "eu_47e365ab4bbc3b0b": {
+  "eu_50d1a982132d8d6e": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:38:17+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/KMSsp215.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:26:07+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=61451: HTTP Error 500: Internal Server Error"
   },
-  "eu_1379228e6bf10146": {
+  "eu_05738a8cd30e192c": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:40:27+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/KMSKMS3800.cropped.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:26:15+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=117603: HTTP Error 500: Internal Server Error"
   },
-  "eu_912379b513a42d8f": {
+  "eu_ed8639a3f671b64a": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:40:27+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/KMS4219.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:26:15+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=64141: HTTP Error 500: Internal Server Error"
   },
-  "eu_4eb2a9ab26758503": {
+  "eu_45392715bd917b09": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:40:27+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/KMS8567.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:26:19+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=68710: HTTP Error 500: Internal Server Error"
   },
-  "eu_4420aab8d744364d": {
+  "eu_20af8352335428fd": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:40:27+00:00",
-    "why": "다운로드 실패 https://api.smk.dk/api/v1/thumbnail/4b3b63d8-59f0-46fd-be66-69f6dcdc3df6.jpg: <urlopen error timed out>"
+    "at": "2026-12-16T00:26:23+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=90591: HTTP Error 500: Internal Server Error"
   },
-  "eu_b513779e0e115a39": {
+  "eu_61e171ae213fac7a": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:40:34+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/KMSKMS43.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:26:32+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=105549: HTTP Error 500: Internal Server Error"
   },
-  "eu_dfd8658d6253a507": {
+  "eu_475737104c0c66ed": {
     "n": 0,
     "tries": 1,
-    "at": "2026-12-15T23:42:32+00:00",
-    "why": "다운로드 건너뜀 https://iip-thumb.smk.dk/iiif/jp2/KMS3202-cropped.tif.jp2/full/full/0/native.jpg: 원본 호스트 iip-thumb.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+    "at": "2026-12-16T00:26:34+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=116453: HTTP Error 500: Internal Server Error"
+  },
+  "eu_e087d203d2e77d93": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:26:35+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=116720: HTTP Error 500: Internal Server Error"
+  },
+  "eu_4cfc91697bc635fc": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:26:52+00:00",
+    "why": "다운로드 실패 https://api.smk.dk/api/v1/thumbnail/2d9b5ab8-24e3-4c63-a472-e4a554b95cb5.jpg: <urlopen error timed out>"
+  },
+  "eu_0ea7bb29cb9f3e50": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:26:55+00:00",
+    "why": "다운로드 실패 https://api.smk.dk/api/v1/thumbnail/6730f471-e9e5-4990-b9fa-20591ca7b36c.jpg: <urlopen error timed out>"
+  },
+  "eu_e958110ec927fe66": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:26:58+00:00",
+    "why": "다운로드 실패 https://api.smk.dk/api/v1/thumbnail/b945c21b-e2e0-4ffe-93ea-ae597789ebe2.jpg: <urlopen error timed out>"
+  },
+  "eu_7004c292c2df5e0e": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:08+00:00",
+    "why": "다운로드 실패 https://api.smk.dk/api/v1/thumbnail/c650953c-9919-4d33-a4b9-e30ea69f0317.jpg: <urlopen error timed out>"
+  },
+  "eu_bcbf335826af187e": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:14+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=44007: HTTP Error 500: Internal Server Error"
+  },
+  "eu_d405d1cc37ab513b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:14+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=62116: HTTP Error 500: Internal Server Error"
+  },
+  "eu_cfa043ef7e859ab2": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:14+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/160fabc9-9d13-46ba-ac80-e1f13170df52.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_d2a69a3471a7ab68": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:14+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/50577cd0-46cb-4f04-bc10-99b41cb286ea.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_9f5d26d2ffb29178": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:14+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/9e37832b-4173-41f9-8ab7-e5392879287d.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_7f1936ad92dd000b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:15+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=47926: HTTP Error 500: Internal Server Error"
+  },
+  "eu_71e29ef2151e3c03": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:25+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=48506: HTTP Error 500: Internal Server Error"
+  },
+  "eu_75e7c0ac5b652607": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:28+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=54347: HTTP Error 500: Internal Server Error"
+  },
+  "eu_ad82977d25290cc3": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:28+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=117954: HTTP Error 500: Internal Server Error"
+  },
+  "eu_39be9b314608e6ed": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:31+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=46532: HTTP Error 500: Internal Server Error"
+  },
+  "eu_3520db5dfcc7a95d": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:41+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=103536: HTTP Error 500: Internal Server Error"
+  },
+  "eu_5851dddeeeb994ad": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:45+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=45301: HTTP Error 500: Internal Server Error"
+  },
+  "eu_150f23389e89c9cb": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:45+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=45302: HTTP Error 500: Internal Server Error"
+  },
+  "eu_963a77db05c7fda2": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:48+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=45305: HTTP Error 500: Internal Server Error"
+  },
+  "eu_ceb7df1fe7bdcea1": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:27:58+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=111327: HTTP Error 500: Internal Server Error"
+  },
+  "eu_efbc834c68a5575e": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:01+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=111338: HTTP Error 500: Internal Server Error"
+  },
+  "eu_1daea5b575cec65d": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:01+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=66467: HTTP Error 500: Internal Server Error"
+  },
+  "eu_99e43ac7fe5bd484": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:04+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=65784: HTTP Error 500: Internal Server Error"
+  },
+  "eu_f51751b85e01c35b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:14+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=65815: HTTP Error 500: Internal Server Error"
+  },
+  "eu_12897d5cdcdbebf1": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:18+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=69555: HTTP Error 500: Internal Server Error"
+  },
+  "eu_c17b8abb98cb3ef8": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:18+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=79053: HTTP Error 500: Internal Server Error"
+  },
+  "eu_55b1c11888b04316": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:21+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=104476: HTTP Error 500: Internal Server Error"
+  },
+  "eu_c7bfa5a7a5711874": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:31+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=104514: HTTP Error 500: Internal Server Error"
+  },
+  "eu_10a8d866500fc2de": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:34+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=105474: HTTP Error 500: Internal Server Error"
+  },
+  "eu_52e8b3aa3d69b92a": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:35+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=105971: HTTP Error 500: Internal Server Error"
+  },
+  "eu_34185644e6e82f8d": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:37+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=114156: HTTP Error 500: Internal Server Error"
+  },
+  "eu_bd349d65fb45d391": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:48+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=114155: HTTP Error 500: Internal Server Error"
+  },
+  "eu_c10d742c1ae9370e": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:51+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113689: HTTP Error 500: Internal Server Error"
+  },
+  "eu_c4f2d051bf4d601e": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:51+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113692: HTTP Error 500: Internal Server Error"
+  },
+  "eu_e638d5bb42d5febe": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:28:54+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113699: HTTP Error 500: Internal Server Error"
+  },
+  "eu_ada2083f012b5f28": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:29:04+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113703: HTTP Error 500: Internal Server Error"
+  },
+  "eu_cb1a41df257c0685": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:29:07+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113705: HTTP Error 500: Internal Server Error"
+  },
+  "eu_e520d50df6da8d3c": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:29:09+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=116759: HTTP Error 500: Internal Server Error"
+  },
+  "eu_792ad98ea45cce2b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:29:10+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=46522: HTTP Error 500: Internal Server Error"
+  },
+  "eu_e2339838fbfead3d": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:29:20+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=57639: HTTP Error 500: Internal Server Error"
+  },
+  "eu_de82815963c5fd6e": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:29:23+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=102067: HTTP Error 500: Internal Server Error"
+  },
+  "eu_3a5e23307f448011": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:29:30+00:00",
+    "why": "다운로드 실패 https://opendigi.ub.uni-tuebingen.de/opendigi/image/UAT_006_18b/UAT_006_18b_001.jp2/full/full/0/default.jpg: <urlopen error timed out>"
+  },
+  "eu_35ffc8bba2619c07": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:29:31+00:00",
+    "why": "다운로드 실패 https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_2/olf/bestand_0003143214/titlaufn_0005300081/02_0005300081_0001_2-5300081-1.jpg: <urlopen error timed out>"
+  },
+  "eu_d8debab5eb1a96ac": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:29:40+00:00",
+    "why": "다운로드 실패 https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_2/olf/bestand_0003143214/titlaufn_0005300005/02_0005300005_0001_2-5300005-1.jpg: <urlopen error timed out>"
+  },
+  "eu_1009f51716a2051a": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:29:43+00:00",
+    "why": "다운로드 실패 https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_2/olf/bestand_0003143214/titlaufn_0005301455/02_0005301455_0001_2-5301455-1.jpg: <urlopen error timed out>"
+  },
+  "eu_d96dab1e58c53164": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:29:50+00:00",
+    "why": "다운로드 실패 https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_2/olf/bestand_0003143214/titlaufn_0005306860/02_0005306860_0001_2-5306860-1.jpg: <urlopen error timed out>"
+  },
+  "eu_3a056b88fb967b2c": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:30:38+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/ca828427-8380-42b4-b03e-8cc9a8c405a3.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_1451473ff34e58f3": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:30:38+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/a7ee15fa-36f4-4c7a-aa69-a9c053cd2cc9.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_3127bb0abf7242b5": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:30:38+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/c48b8ce0-e254-4007-8d37-5b85226752d5.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_4d487d9a8405eca9": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:32:39+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/c682927c-8e11-40a3-b4f5-02870e803621.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_a7aaa657e0a1b5b6": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:34:29+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=90485: HTTP Error 500: Internal Server Error"
+  },
+  "eu_c76cf2a7217237e8": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:34:39+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=91121: HTTP Error 500: Internal Server Error"
+  },
+  "eu_8a5b84591b17483a": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:34:39+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=91122: HTTP Error 500: Internal Server Error"
+  },
+  "eu_d78ceacb2d733201": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:34:43+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=91123: HTTP Error 500: Internal Server Error"
+  },
+  "eu_3bb93221cf8191b0": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:34:46+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=62075: HTTP Error 500: Internal Server Error"
+  },
+  "eu_5d4d99f4c2bb3cf0": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:34:55+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=62077: HTTP Error 500: Internal Server Error"
+  },
+  "eu_bf6192ade6c06aad": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:34:55+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=95210: HTTP Error 500: Internal Server Error"
+  },
+  "eu_80dd927d098cce84": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:01+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=95218: HTTP Error 500: Internal Server Error"
+  },
+  "eu_25abc9c227d535ed": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:02+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=87361: HTTP Error 500: Internal Server Error"
+  },
+  "eu_9e7de1117308ba0b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:11+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=88125: HTTP Error 500: Internal Server Error"
+  },
+  "eu_125562b2ede95898": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:12+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=88133: HTTP Error 500: Internal Server Error"
+  },
+  "eu_5bad6ebc8809ad71": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:17+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=90284: HTTP Error 500: Internal Server Error"
+  },
+  "eu_059650097793ce1e": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:21+00:00",
+    "why": "다운로드 실패 https://beeldbank.ede.nl/HttpHandler//icoon.ico?file=111786252: HTTP Error 500: Internal Server Error"
+  },
+  "eu_c6acf5f57db618b5": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:21+00:00",
+    "why": "다운로드 건너뜀 https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_2/olf/bestand_0003143214/titlaufn_0005301594/02_0005301594_0001_2-5301594-1.jpg: 원본 호스트 www2.landesarchiv-bw.de 가 이번 실행에서 응답하지 않아 더"
+  },
+  "eu_6ec6c6b27f19b931": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:21+00:00",
+    "why": "다운로드 건너뜀 https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_2/olf/bestand_0003143214/titlaufn_0005301592/02_0005301592_0001_2-5301592-1.jpg: 원본 호스트 www2.landesarchiv-bw.de 가 이번 실행에서 응답하지 않아 더"
+  },
+  "eu_887ba98757e6d0e3": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:21+00:00",
+    "why": "다운로드 건너뜀 https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_2/olf/bestand_0003143214/titlaufn_0005301412/02_0005301412_0001_2-5301412-1.jpg: 원본 호스트 www2.landesarchiv-bw.de 가 이번 실행에서 응답하지 않아 더"
+  },
+  "eu_141df12bc17e203e": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:21+00:00",
+    "why": "다운로드 건너뜀 https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_2/olf/bestand_0003143214/titlaufn_0005301414/02_0005301414_0001_2-5301414-1.jpg: 원본 호스트 www2.landesarchiv-bw.de 가 이번 실행에서 응답하지 않아 더"
+  },
+  "eu_504ea0e431d7bf62": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:21+00:00",
+    "why": "다운로드 건너뜀 https://www2.landesarchiv-bw.de/exporte/digitalisate/archiv_2/olf/bestand_0003143214/titlaufn_0005306240/02_0005306240_0001_2-5306240-1.jpg: 원본 호스트 www2.landesarchiv-bw.de 가 이번 실행에서 응답하지 않아 더"
+  },
+  "eu_9c15f4c24960313c": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:31+00:00",
+    "why": "다운로드 실패 https://opendigi.ub.uni-tuebingen.de/opendigi/image/UAT_005_29b/UAT_005_29b_001.jp2/full/full/0/default.jpg: <urlopen error timed out>"
+  },
+  "eu_2ae7c8b0cdca39dc": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:31+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=44154: HTTP Error 500: Internal Server Error"
+  },
+  "eu_53d6a85148fdf829": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:33+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=56621: HTTP Error 500: Internal Server Error"
+  },
+  "eu_8be6338735992f61": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:37+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=116755: HTTP Error 500: Internal Server Error"
+  },
+  "eu_1be5e7172a4f9613": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:44+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=115602: HTTP Error 500: Internal Server Error"
+  },
+  "eu_811d5176b4f46c25": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:48+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113704: HTTP Error 500: Internal Server Error"
+  },
+  "eu_f9f5643b210f17ea": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:50+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113702: HTTP Error 500: Internal Server Error"
+  },
+  "eu_e6da048a1ba39e3b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:35:53+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113701: HTTP Error 500: Internal Server Error"
+  },
+  "eu_d2c6eedcaded97d4": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:00+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113698: HTTP Error 500: Internal Server Error"
+  },
+  "eu_dc85e8a346fff723": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:04+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113696: HTTP Error 500: Internal Server Error"
+  },
+  "eu_f9ab9d4bcc8589e4": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:06+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113691: HTTP Error 500: Internal Server Error"
+  },
+  "eu_9afa2531346533df": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:10+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113690: HTTP Error 500: Internal Server Error"
+  },
+  "eu_dad7969200b5d025": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:16+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=114157: HTTP Error 500: Internal Server Error"
+  },
+  "eu_62384ff1fa9d068f": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:20+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=114158: HTTP Error 500: Internal Server Error"
+  },
+  "eu_8f20a4f9b93d340f": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:22+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=114159: HTTP Error 500: Internal Server Error"
+  },
+  "eu_cec71b00843d7f08": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:26+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=114160: HTTP Error 500: Internal Server Error"
+  },
+  "eu_65de7e4d69345a54": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:33+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113686: HTTP Error 500: Internal Server Error"
+  },
+  "eu_755f75f7d6a1625b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:36+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113572: HTTP Error 500: Internal Server Error"
+  },
+  "eu_0bd009987a0f3aca": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:38+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=111061: HTTP Error 500: Internal Server Error"
+  },
+  "eu_e6bfcee8045282e4": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:45+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=107205: HTTP Error 500: Internal Server Error"
+  },
+  "eu_f903b8c0159d2126": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:49+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=106908: HTTP Error 500: Internal Server Error"
+  },
+  "eu_c2da667c82fead85": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:52+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=105439: HTTP Error 500: Internal Server Error"
+  },
+  "eu_7e734ee45e255438": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:36:55+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=104535: HTTP Error 500: Internal Server Error"
+  },
+  "eu_b050d2383e4335e6": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:01+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=104478: HTTP Error 500: Internal Server Error"
+  },
+  "eu_89b2a7d33502819b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:05+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=104471: HTTP Error 500: Internal Server Error"
+  },
+  "eu_4b23ac6cb74e93fd": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:09+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=104467: HTTP Error 500: Internal Server Error"
+  },
+  "eu_5015ce6b578fc5db": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:11+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=102929: HTTP Error 500: Internal Server Error"
+  },
+  "eu_1f6314ce713bec09": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:17+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=94418: HTTP Error 500: Internal Server Error"
+  },
+  "eu_e97809a959b57fdf": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:23+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=65779: HTTP Error 500: Internal Server Error"
+  },
+  "eu_baec4ebde20eb8ee": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:27+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=116568: HTTP Error 500: Internal Server Error"
+  },
+  "eu_26ae15a7d497041e": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:27+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=65788: HTTP Error 500: Internal Server Error"
+  },
+  "eu_f4fcd19669062d3f": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:34+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=111337: HTTP Error 500: Internal Server Error"
+  },
+  "eu_80fddc431a912a08": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:39+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=98653: HTTP Error 500: Internal Server Error"
+  },
+  "eu_7fd8be6694762510": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:43+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=45312: HTTP Error 500: Internal Server Error"
+  },
+  "eu_efd57c21b731b0b3": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:44+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=45310: HTTP Error 500: Internal Server Error"
+  },
+  "eu_ef7649c1e5172e1d": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:53+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=45309: HTTP Error 500: Internal Server Error"
+  },
+  "eu_a620c7404f458a73": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:59+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=45298: HTTP Error 500: Internal Server Error"
+  },
+  "eu_99eb2e46376a2224": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:37:59+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=117953: HTTP Error 500: Internal Server Error"
+  },
+  "eu_769f05e72551302b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:00+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=44138: HTTP Error 500: Internal Server Error"
+  },
+  "eu_92968d5b4e9e588b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:11+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=107357: HTTP Error 500: Internal Server Error"
+  },
+  "eu_6c9c8ff438d3e773": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:15+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=107355: HTTP Error 500: Internal Server Error"
+  },
+  "eu_351c3d9aaedd67f4": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:15+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/2fe389d4-d4e3-4c60-94a9-1f3fe11bc19e.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_f5c56f065e5f48de": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:15+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/dc6ea4c7-d5c6-4a4c-9854-52ce9d0e43c6.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_7f556ad1a9a38007": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:15+00:00",
+    "why": "다운로드 실패 https://www.inspai.cat/Inspai/serveix-imatge/imatge-fixa/756344/3600/: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c"
+  },
+  "eu_612584cae51cbd2d": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:15+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/0699df14-fb41-4012-92c4-f5fa766dc8c4.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_3152f4a83f4c67b4": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:15+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/32a313e7-cf94-4c6f-86a9-bfc97fb58ca0.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_f05306fb4f761127": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:15+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/9c07dcd2-0f10-4f52-9bfb-6e29684aed61.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_22703e7356fbbc29": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:15+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/9429fc59-990c-43e1-830e-d1011433bfc6.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_d09116894af2586f": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:15+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/85b933b1-e4c3-4091-afda-33cd46089461.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_e029f1ee316f52f3": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:15+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/3485bc6e-620d-4590-b15f-82dc133386ae.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_90034c9008ca04b0": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:16+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=115628: HTTP Error 500: Internal Server Error"
+  },
+  "eu_8fcf6d4f940144ff": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:28+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=113524: HTTP Error 500: Internal Server Error"
+  },
+  "eu_53e000dd6ec90f90": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:34+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=104477: HTTP Error 500: Internal Server Error"
+  },
+  "eu_726b019d4a3c3852": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:34+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=94595: HTTP Error 500: Internal Server Error"
+  },
+  "eu_8d2277cf502e09a2": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:34+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=65776: HTTP Error 500: Internal Server Error"
+  },
+  "eu_4e2d7731871e6be4": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:46+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=65772: HTTP Error 500: Internal Server Error"
+  },
+  "eu_48215bfec2ec0560": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:51+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=65645: HTTP Error 500: Internal Server Error"
+  },
+  "eu_7d67797f1b4ba6f9": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:51+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=65818: HTTP Error 500: Internal Server Error"
+  },
+  "eu_6942f39ba664074d": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:38:52+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=65786: HTTP Error 500: Internal Server Error"
+  },
+  "eu_e997c89b47b0fd53": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:39:05+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=57769: HTTP Error 500: Internal Server Error"
+  },
+  "eu_a450b4758a6e2e27": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:39:09+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=57686: HTTP Error 500: Internal Server Error"
+  },
+  "eu_c76e578543fbd979": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:39:10+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=57677: HTTP Error 500: Internal Server Error"
+  },
+  "eu_2fb1105c05aa6788": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:39:11+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=45750: HTTP Error 500: Internal Server Error"
+  },
+  "eu_9183bd9b7fa422c3": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:39:24+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=46919: HTTP Error 500: Internal Server Error"
+  },
+  "eu_7768e9dd0ecbbfd5": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:39:28+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=46890: HTTP Error 500: Internal Server Error"
+  },
+  "eu_75fa4125e9ffbdfa": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:39:29+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=44889: HTTP Error 500: Internal Server Error"
+  },
+  "eu_bf7d2f45199eb73d": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:39:30+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=50251: HTTP Error 500: Internal Server Error"
+  },
+  "eu_2a985c0ca7ca77dd": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:39:43+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=50249: HTTP Error 500: Internal Server Error"
+  },
+  "eu_a43dcaf11fd3cf31": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:39:46+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=49314: HTTP Error 500: Internal Server Error"
+  },
+  "eu_aa8c86651c5825c7": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:39:46+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=114257: HTTP Error 500: Internal Server Error"
+  },
+  "eu_31900dff1498a2bd": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:39:47+00:00",
+    "why": "다운로드 실패 https://collectie.museumrotterdam.nl/HttpHandler/icoon.ico?file=82155: HTTP Error 500: Internal Server Error"
+  },
+  "eu_bb6c43829437b70b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 실패 https://blm.kulturhotell.se/files/original/615aceae92bb98ba381ef9944783f9ad.jpg: <urlopen error timed out>"
+  },
+  "eu_68fcbad751e5506c": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 실패 https://ttp.jhn.ngo/assets/6e797053-83dd-4aa2-9a45-4984bf4e6c97: HTTP Error 502: Bad Gateway"
+  },
+  "eu_df1717938d0dc514": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/3c12e90a-aa80-4c6a-bf31-f72e68b0d3b7.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_feddd09ec0df85d3": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/dd76b484-e691-4043-b35b-82016828a56c.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_fa212465feeea74c": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/7b8d7eaa-7d8d-460f-9bca-9e5283d6ad5a.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_169ecdd7843e82ac": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/7f820da0-9b13-429e-a0d9-85b864ad2b2d.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_b461f8147dfd96d6": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/d7d4e3cb-00c1-4a4f-a611-fcbd88bec3f5.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_c0013fea4e13ccf8": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/9cd3e522-1f7a-45bc-8460-39451d6d40ad.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_faf87a5114c52474": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/85f55f23-62de-4bb3-8cb8-0376501cea38.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_57ad18c5d03e4ffe": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/810f0b81-f484-4bca-b583-ea91ef806c3e.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_011f6b283ed380c6": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/133a1377-9108-4dd9-a71b-bd78d9ff2248.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_58afb13926d89f26": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/ff0ef807-d3f1-4ce3-9e59-4461730a1ab2.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_248340d3be4b81cc": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/bbff2ea3-a6c7-4958-aada-1e5d03530644.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_3846671d5736ba9b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/b59a27b0-8fd8-4b7b-8da5-8c08f97699ba.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_1efc55922e81f91d": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/d88efd0f-2628-4aa6-a81f-e4bc3fbf0ccc.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_6b6eea27bfb5d955": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/8addd441-b4aa-4051-a4ad-aed9aceea73a.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_91c77e7c1c8ce80a": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/2c699820-b259-4a5e-88cf-0421db826821.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_7dd7f0f42acddccd": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/6abd2113-4cc3-46e7-8ff8-4ca899ac6cd6.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_2ef6b8c540631e61": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/d6ab9957-7f18-4fab-b05e-8f5b0e726738.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_06cb3719047da89e": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/50826832-81dc-4948-94b5-9abc5aa93c9a.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_02ae2c602d2e0cbb": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/58e18d37-5daa-4333-9259-0bdeeb235574.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_61387a232853db21": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/60be0fff-2874-4e2f-847c-5763a174d4af.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_983649f15d0ae337": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/f7581bb5-4b7c-4b45-8208-593151228592.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_e0fa9220629cdddd": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/74146712-7ec4-47c4-9ca2-e81c79229fd7.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_f44277dcf71a0f0c": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/0066c9b2-bc7d-4a4a-a0ca-c89e2ebef667.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_fb1534f2dbfbe6c8": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/423a924c-8395-4275-90e2-dbaeb1e863f3.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_bd44f04e42017a20": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/fa24439d-509f-4f31-aff0-75597e04066c.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_13ce2abd72a78a1b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/f4a5ac5c-0963-4739-bcc9-ea35f870e8ee.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_9944b084e0a465ca": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/42b48021-bb3f-4b2e-8775-87607f6abeed.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_235d928810fdd485": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/34e2122c-7044-41a7-963e-dac90713aad7.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_9075065932db456c": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/930af88c-3053-4ed1-a099-4f9989fdacdb.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_c301e34d3a4650f8": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/0e90c072-2b65-4d47-94b7-31b390ac2e5c.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_d18882b1dd64c68d": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/477e0bc1-f0f2-42de-8bfe-4e67bd34b429.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_07fb654f962e7b83": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/abdfaaf8-091c-4ef2-9c24-c68b9a086a32.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_67d1d0bfe237ba3c": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/30754fcc-fc56-49f2-92f8-20133486ebea.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_b75981c0acb20254": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/b5c8d3b9-c72f-42b4-9f27-0884ca0ba88c.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_2ed79b607cb7c69b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/3f5b0f6d-7134-4f75-9820-4242421ba9bf.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_03c4c41e42c73936": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/cdd51b93-2a65-418c-89c5-f10dc7b8dae3.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_00f065e7a7771af5": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/7ef9d7fd-f6cd-4d14-8489-a7e2b727ab64.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_8712ed53ed431afa": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/6d6c0180-d0ec-419a-9100-2b64f51e5517.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_0947b5d696c390da": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/97f29ebd-b5f7-4d97-a0d5-7c25ed4477ea.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_8156ce343d50dea8": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/e08efbb1-0e7e-4a31-99c4-c102b423f879.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_7facbe0441e92bac": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/abba196e-d829-4a57-993a-13be170352a4.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_9d13ad013a73639a": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/6008ebc9-8974-4e06-86e9-c9e1bdf1b250.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_cd609ebcb23247ab": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/4911bebd-1ca7-4904-b535-a358269d63e2.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_19c2e36c44d77dd1": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/c162d983-e682-4e42-96e1-21ee2cf33f46.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_0718fccf016347f7": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/4483041b-68e9-4ea8-9fb4-6169d5bdf215.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_8eae1f9363faafa1": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/507436f6-3ac4-4d90-8707-813656f72c95.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_9c5ade785c363da9": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/bdef7419-0355-450a-b958-9cdee0031525.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_06f2fda1a3f59b25": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/2867926d-f9b2-43c2-812a-bbd4842d3213.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_b299acea89eb11e1": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-16T00:40:03+00:00",
+    "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/08fd1ad2-6331-4919-a91e-56bb40edf59a.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
   }
 }
