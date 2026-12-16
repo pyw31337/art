@@ -48,6 +48,8 @@ if ADMIN.exists():
           "관리자 화면 잠금은 Cloudflare Access 가 맡고 auth.js·코드에 박힌 해시가 없음")
     idx = read(ADMIN / "index.html") if (ADMIN / "index.html").exists() else ""
     check("noindex" in idx, "관리자 화면에 noindex 가 있음")
+    sm = ROOT / "sitemap.xml"
+    check(not sm.exists() or "admin" not in read(sm), "sitemap 에 관리자 경로가 노출되지 않음")
     st = ROOT / "status.html"
     check(st.exists() and "admin/" in read(st), "status.html 은 /admin 으로 넘겨 줌")
     sj = ROOT / "data" / "admin" / "status.json"
