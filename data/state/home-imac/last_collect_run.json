@@ -1,0 +1,26 @@
+{
+  "node": "home-imac",
+  "started_at": "2026-12-16T01:22:06+00:00",
+  "sources": {
+    "aic": {
+      "status": "success",
+      "new": 0,
+      "seconds": 27.9
+    },
+    "cma": {
+      "status": "success",
+      "new": 0,
+      "seconds": 113.2
+    },
+    "met": {
+      "status": "partial",
+      "new": 41,
+      "seconds": 303.4,
+      "errors": 21,
+      "error": "요청 실패 21회 (403 차단 7회)"
+    }
+  },
+  "finished_at": "2026-12-16T01:29:31+00:00",
+  "total_new": 41,
+  "catalog_total": 94416
+}

@@ -1,0 +1,52 @@
+{
+ "objects": 51551,
+ "bytes": 8500753817,
+ "referenced_keys_found": 86539,
+ "by_kind": {
+  "att .webp": {
+   "objects": 30366,
+   "bytes": 4083513930
+  },
+  "uhd .webp": {
+   "objects": 7858,
+   "bytes": 2523004972
+  },
+  "att .jpg": {
+   "objects": 5292,
+   "bytes": 1713154562
+  },
+  "thumbnails .webp": {
+   "objects": 7858,
+   "bytes": 104513228
+  },
+  "att .m4a": {
+   "objects": 71,
+   "bytes": 44874118
+  },
+  "att .mp3": {
+   "objects": 37,
+   "bytes": 21953697
+  },
+  "featured .webp": {
+   "objects": 68,
+   "bytes": 9739278
+  },
+  "test_ping.txt .txt": {
+   "objects": 1,
+   "bytes": 32
+  }
+ },
+ "orphans": {
+  "att .webp": {
+   "objects": 8702,
+   "bytes": 1315991794
+  },
+  "test_ping.txt .txt": {
+   "objects": 1,
+   "bytes": 32
+  }
+ },
+ "orphan_bytes": 1315991826,
+ "jpg_png_referenced_bytes": 1713154562,
+ "est_saving_if_webp_bytes": 599604096
+}

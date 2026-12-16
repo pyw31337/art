@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /status.html
+
+Sitemap: https://pyw31337.github.io/art/sitemap.xml

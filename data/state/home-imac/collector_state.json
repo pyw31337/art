@@ -1,0 +1,249 @@
+{
+  "aic": {
+    "after_id": 0,
+    "updated_at": "2026-12-16T01:22:34+00:00"
+  },
+  "cma": {
+    "skip": 0,
+    "updated_at": "2026-12-16T01:24:27+00:00"
+  },
+  "met": {
+    "next": 19,
+    "streams": {
+      "topics": {
+        "word": 106,
+        "got": 2994
+      },
+      "paintings:11": {
+        "offset": 2200,
+        "total": 2643,
+        "got": 0
+      },
+      "paintings:1": {
+        "offset": 2324,
+        "total": 2324,
+        "got": 13
+      },
+      "paintings:21": {
+        "offset": 600,
+        "total": 2889,
+        "got": 0
+      },
+      "paintings:6": {
+        "offset": 1500,
+        "total": 4755,
+        "got": 0
+      },
+      "paintings:9": {
+        "offset": 28,
+        "total": 28,
+        "done": true,
+        "got": 0
+      },
+      "paintings:10": {
+        "offset": 53,
+        "total": 53,
+        "done": true,
+        "got": 4
+      },
+      "paintings:12": {
+        "offset": 294,
+        "total": 294,
+        "done": true,
+        "got": 0
+      },
+      "paintings:13": {
+        "offset": 72,
+        "total": 72,
+        "done": true,
+        "got": 8
+      },
+      "paintings:14": {
+        "offset": 101,
+        "total": 101,
+        "done": true,
+        "got": 0
+      },
+      "paintings:15": {
+        "offset": 364,
+        "total": 364,
+        "done": true,
+        "got": 0
+      },
+      "paintings:16": {
+        "done": true,
+        "got": 0
+      },
+      "paintings:17": {
+        "offset": 416,
+        "total": 416,
+        "done": true,
+        "got": 1
+      },
+      "paintings:18": {
+        "offset": 14,
+        "total": 14,
+        "done": true,
+        "got": 4
+      },
+      "paintings:19": {
+        "offset": 37,
+        "total": 37,
+        "done": true,
+        "got": 0
+      },
+      "paintings:3": {
+        "offset": 24,
+        "total": 24,
+        "done": true,
+        "got": 0
+      },
+      "paintings:4": {
+        "offset": 20,
+        "total": 20,
+        "done": true,
+        "got": 0
+      },
+      "paintings:5": {
+        "offset": 374,
+        "total": 374,
+        "done": true,
+        "got": 0
+      },
+      "paintings:7": {
+        "offset": 416,
+        "total": 416,
+        "done": true,
+        "got": 0
+      },
+      "paintings:8": {
+        "offset": 39,
+        "total": 39,
+        "done": true,
+        "got": 0
+      },
+      "highlights:11": {
+        "offset": 125,
+        "total": 125,
+        "done": true,
+        "got": 0
+      },
+      "highlights:1": {
+        "offset": 125,
+        "total": 125,
+        "done": true,
+        "got": 0
+      },
+      "highlights:21": {
+        "offset": 178,
+        "total": 178,
+        "got": 0,
+        "done": true
+      },
+      "highlights:6": {
+        "offset": 237,
+        "total": 237,
+        "done": true,
+        "got": 0
+      },
+      "highlights:9": {
+        "offset": 123,
+        "total": 123,
+        "done": true,
+        "got": 0
+      },
+      "highlights:10": {
+        "offset": 114,
+        "total": 114,
+        "done": true,
+        "got": 0
+      },
+      "highlights:12": {
+        "offset": 82,
+        "total": 82,
+        "done": true,
+        "got": 0
+      },
+      "highlights:13": {
+        "offset": 110,
+        "total": 110,
+        "done": true,
+        "got": 0
+      },
+      "highlights:14": {
+        "offset": 120,
+        "total": 120,
+        "done": true,
+        "got": 0
+      },
+      "highlights:15": {
+        "offset": 98,
+        "total": 98,
+        "done": true,
+        "got": 0
+      },
+      "highlights:16": {
+        "offset": 76,
+        "total": 76,
+        "done": true,
+        "got": 0
+      },
+      "highlights:17": {
+        "offset": 113,
+        "total": 113,
+        "got": 0,
+        "done": true
+      },
+      "highlights:18": {
+        "offset": 105,
+        "total": 105,
+        "done": true,
+        "got": 0
+      },
+      "highlights:19": {
+        "offset": 111,
+        "total": 111,
+        "done": true,
+        "got": 0
+      },
+      "highlights:3": {
+        "offset": 68,
+        "total": 68,
+        "done": true,
+        "got": 0
+      },
+      "highlights:4": {
+        "offset": 53,
+        "total": 53,
+        "done": true,
+        "got": 0
+      },
+      "highlights:5": {
+        "offset": 102,
+        "total": 102,
+        "done": true,
+        "got": 0
+      },
+      "highlights:7": {
+        "offset": 113,
+        "total": 113,
+        "done": true,
+        "got": 0
+      },
+      "highlights:8": {
+        "offset": 139,
+        "total": 139,
+        "done": true,
+        "got": 0
+      },
+      "photos": {
+        "offset": 1000,
+        "total": 27062,
+        "got": 0
+      }
+    },
+    "works": 3024,
+    "done_streams": 34,
+    "updated_at": "2026-12-16T01:29:31+00:00"
+  }
+}

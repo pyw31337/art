@@ -1,0 +1,82 @@
+{
+  "schema": "lets_observability_v1",
+  "run_id": "art-20261215T180011Z",
+  "observed_at": "2026-12-15T18:00:11.548101+00:00",
+  "service_id": "art",
+  "source": "met+cma+aic+nga+wikidata(80 museums) open access",
+  "stages": {
+    "collect": {
+      "status": "partial",
+      "ok": 488,
+      "per_source": {
+        "aic": 0,
+        "cma": 0,
+        "nga": 0,
+        "si": 150,
+        "eu": 150,
+        "met": 67,
+        "wd": 121
+      },
+      "failed_sources": []
+    },
+    "analyze": {
+      "status": "success",
+      "ok": 11940,
+      "detail": "palette extraction (cumulative)"
+    },
+    "quality": {
+      "status": "success",
+      "with_korean_docent": 17226
+    },
+    "publish": {
+      "status": "success",
+      "artifact": true,
+      "built_at": "2026-12-15T17:57:38+00:00"
+    }
+  },
+  "counts": {
+    "records": 93594,
+    "increment": 488,
+    "by_source": {
+      "curated": 33,
+      "wd": 27398,
+      "cma": 4878,
+      "aic": 2612,
+      "met": 14699,
+      "nga": 5429,
+      "eu": 6930,
+      "si": 6930,
+      "emu": 24369,
+      "cm": 316
+    },
+    "images_on_r2": 75351,
+    "with_voice_audio": 142,
+    "with_wikipedia": 954,
+    "with_videos": 9910,
+    "museums": 197,
+    "museums_50plus": 155,
+    "photos": 39838,
+    "by_genre": {
+      "modern": 10899,
+      "painting": 40119,
+      "sculpture": 1675,
+      "print": 5127,
+      "object": 30620,
+      "photo_art": 5154,
+      "photo": 38517,
+      "contemporary": 1321
+    },
+    "themes": 76,
+    "topics": 119
+  },
+  "collector_node": "ci",
+  "note": "부분 수집: 메트로폴리탄 신규 67점 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점, 워싱턴 내셔널 갤러리 신규 0점, si 신규 150점, eu 신규 150점, 메트로폴리탄 신규 67점, 세계 미술관(위키데이터) 신규 121점 · 공개 작품 93,594점 · 사진 39,838장",
+  "links": {
+    "admin": "https://pyw31337.github.io/art/admin/",
+    "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
+    "site": "https://pyw31337.github.io/art/",
+    "repo": "https://github.com/pyw31337/art",
+    "frame": "https://pyw31337.github.io/art/frame.html",
+    "stats_json": "https://pyw31337.github.io/art/data/v2/stats.json"
+  }
+}

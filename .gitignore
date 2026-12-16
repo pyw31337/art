@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.DS_Store
+downloads/
+assets/*
+!assets/icons/
+!assets/artists/
+!assets/museums/
+!assets/themes/
+!assets/audio/
+!assets/app/
+!assets/thumbs/
+data/r2_upload_checkpoint.json
+scripts/bin/
+*.env
+.env
+*.tmp
+*.part
+data/enrich/focal_raw.jsonl
+
+# 빌드 산출물 — Pages 슬림 배포가 배포 전에 매번 빌드한다(커밋하지 않는다). 2026-12-15
+/w/
+/data/v2/

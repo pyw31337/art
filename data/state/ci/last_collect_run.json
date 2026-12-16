@@ -1,0 +1,46 @@
+{
+  "node": "ci",
+  "started_at": "2026-12-15T15:19:24+00:00",
+  "sources": {
+    "aic": {
+      "status": "success",
+      "new": 0,
+      "seconds": 11.5
+    },
+    "cma": {
+      "status": "success",
+      "new": 0,
+      "seconds": 110.0
+    },
+    "nga": {
+      "status": "success",
+      "new": 0,
+      "seconds": 0.0
+    },
+    "si": {
+      "status": "success",
+      "new": 150,
+      "seconds": 3.9
+    },
+    "eu": {
+      "status": "success",
+      "new": 150,
+      "seconds": 2.6
+    },
+    "met": {
+      "status": "partial",
+      "new": 67,
+      "seconds": 323.6,
+      "errors": 27,
+      "error": "요청 실패 27회 (403 차단 10회)"
+    },
+    "wd": {
+      "status": "success",
+      "new": 121,
+      "seconds": 275.0
+    }
+  },
+  "finished_at": "2026-12-15T15:31:31+00:00",
+  "total_new": 488,
+  "catalog_total": 93673
+}

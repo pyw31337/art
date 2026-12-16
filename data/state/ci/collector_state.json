@@ -1,0 +1,705 @@
+{
+  "aic": {
+    "after_id": 0,
+    "updated_at": "2026-12-15T15:19:36+00:00"
+  },
+  "cma": {
+    "skip": 0,
+    "updated_at": "2026-12-15T15:21:26+00:00"
+  },
+  "met": {
+    "next": 24,
+    "streams": {
+      "topics": {
+        "word": 228,
+        "got": 799
+      },
+      "paintings:21": {
+        "offset": 700,
+        "total": 2889,
+        "got": 0
+      },
+      "paintings:12": {
+        "offset": 294,
+        "total": 294,
+        "done": true,
+        "got": 0
+      },
+      "paintings:13": {
+        "offset": 72,
+        "total": 72,
+        "done": true,
+        "got": 0
+      },
+      "paintings:14": {
+        "offset": 101,
+        "total": 101,
+        "done": true,
+        "got": 0
+      },
+      "paintings:15": {
+        "offset": 364,
+        "total": 364,
+        "done": true,
+        "got": 0
+      },
+      "paintings:16": {
+        "done": true,
+        "got": 0
+      },
+      "paintings:17": {
+        "offset": 416,
+        "total": 416,
+        "done": true,
+        "got": 0
+      },
+      "paintings:18": {
+        "offset": 14,
+        "total": 14,
+        "done": true,
+        "got": 0
+      },
+      "paintings:19": {
+        "offset": 37,
+        "total": 37,
+        "done": true,
+        "got": 0
+      },
+      "paintings:3": {
+        "offset": 24,
+        "total": 24,
+        "done": true,
+        "got": 0
+      },
+      "paintings:4": {
+        "offset": 20,
+        "total": 20,
+        "done": true,
+        "got": 0
+      },
+      "paintings:5": {
+        "offset": 0,
+        "got": 0
+      },
+      "paintings:7": {
+        "offset": 416,
+        "total": 416,
+        "got": 0
+      },
+      "paintings:8": {
+        "offset": 39,
+        "total": 39,
+        "done": true,
+        "got": 0
+      },
+      "highlights:11": {
+        "offset": 125,
+        "total": 125,
+        "done": true,
+        "got": 0
+      },
+      "highlights:1": {
+        "offset": 125,
+        "total": 125,
+        "done": true,
+        "got": 0
+      },
+      "highlights:21": {
+        "offset": 178,
+        "total": 178,
+        "done": true,
+        "got": 0
+      }
+    },
+    "works": 799,
+    "done_streams": 14,
+    "updated_at": "2026-12-15T15:26:56+00:00"
+  },
+  "wd": {
+    "count": {
+      "orangerie": 13,
+      "marmottan": 65,
+      "orsay": 411,
+      "louvre": 540,
+      "lyon": 209,
+      "rouen": 99,
+      "brera": 190,
+      "petit_palais": 141,
+      "fabre": 467,
+      "borghese": 119,
+      "accademia_venice": 337,
+      "capodimonte": 196,
+      "mnac": 436,
+      "thyssen": 525,
+      "prado": 518,
+      "bilbao": 99,
+      "uffizi": 423,
+      "tate": 477,
+      "national_gallery": 482,
+      "british_museum": 93,
+      "courtauld": 344,
+      "wallace": 157,
+      "nat_gal_scotland": 36,
+      "ashmolean": 428,
+      "fitzwilliam": 112,
+      "vam": 123,
+      "van_gogh": 321,
+      "kroller": 201,
+      "rijksmuseum": 465,
+      "mauritshuis": 513,
+      "frans_hals": 294,
+      "ghent": 484,
+      "khm": 466,
+      "belvedere": 257,
+      "lenbachhaus": 160,
+      "fine_arts_belgium": 443,
+      "bstgs": 455,
+      "gemaeldegalerie": 525,
+      "alte_nationalgalerie": 447,
+      "staedel": 485,
+      "skd": 479,
+      "kunsthalle_hamburg": 342,
+      "kunstmuseum_basel": 332,
+      "oslo": 455,
+      "wallraf": 361,
+      "glyptotek": 83,
+      "nationalmuseum_se": 493,
+      "hermitage": 475,
+      "smk": 408,
+      "russian_museum": 404,
+      "tretyakov": 402,
+      "pushkin": 277,
+      "budapest": 448,
+      "fng": 474,
+      "hungarian_ng": 397,
+      "warsaw": 401,
+      "freer": 135,
+      "mfa_boston": 476,
+      "philadelphia": 453,
+      "moma": 188,
+      "saam": 449,
+      "ycba": 463,
+      "brooklyn": 273,
+      "dia": 530,
+      "clark": 456,
+      "walters": 531,
+      "toledo": 188,
+      "nelson_atkins": 128,
+      "indianapolis": 550,
+      "mia": 550,
+      "slam": 407,
+      "lacma": 541,
+      "mfah": 550,
+      "getty": 455,
+      "tokyo_nm": 48,
+      "art_gallery_nsw": 219,
+      "nmwa_tokyo": 173,
+      "ngv": 251,
+      "nmk": 4,
+      "famsf": 359,
+      "npm_taipei": 300,
+      "palace_museum": 47
+    },
+    "idx": 8,
+    "exhausted": {
+      "vatican": 0,
+      "sansevero": 0,
+      "accademia": 0,
+      "bargello": 0,
+      "loggia": 0,
+      "venice_colleoni": 0,
+      "san_pietro_vincoli": 0,
+      "santa_maria_vittoria": 0,
+      "rodin": 0,
+      "calais": 0,
+      "olympia": 0,
+      "neues_museum": 0,
+      "mann": 0,
+      "capitoline": 0,
+      "glyptothek": 0,
+      "reggio_calabria": 0,
+      "xian": 0,
+      "delhi": 0,
+      "liberty_island": 0,
+      "rio": 0,
+      "chatsworth": 0,
+      "padua": 0,
+      "targu_jiu": 0,
+      "seokguram": 0,
+      "korean_masters": 0
+    },
+    "updated_at": "2026-12-15T15:31:31+00:00"
+  },
+  "nga": {
+    "per_class": {
+      "Painting": 2929,
+      "Sculpture": 700,
+      "Decorative Art": 300,
+      "Photograph": 1500
+    },
+    "next_check": "2026-12-17T09:19:49.669216+00:00",
+    "updated_at": "2026-12-15T15:21:26+00:00"
+  },
+  "eu": {
+    "what:painting": {
+      "cursor": "AoREQ3uBn5fioAM/LS8xMTAxL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fdGhlb2NoYXJha2lzXzAwMDE2M18xMDMxNjI=",
+      "done": false
+    },
+    "what:photograph": {
+      "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfMTAyMjM=",
+      "done": false
+    },
+    "what:drawing": {
+      "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfNDgwMTI=",
+      "done": false
+    },
+    "topic:umbrella": {
+      "cursor": "AoREQn/C96iWogM4LzE2NTIvQk9UQU5ZWFdBR1gxMDk3NjYy",
+      "done": false
+    },
+    "topic:rain": {
+      "cursor": "AoREQnuygL/GoQM2LzE2MjQvQk9UQU5ZWExYMjY4MDM3MQ==",
+      "done": false
+    },
+    "topic:snow": {
+      "cursor": "AoREQ3nJq7+jkQM4LzExOTAvSU5QX3Bvc3RjYXJkc18zNjI5",
+      "done": false
+    },
+    "topic:fog": {
+      "cursor": "AoREQnuygL/GoQM2LzE2MjQvQk9UQU5ZWExYMzkzMDMxNA==",
+      "done": false
+    },
+    "topic:sunny": {
+      "cursor": "AoREQXiOzt3+mgM/Cy8yMDU5MjA5LzI4NjNfMTExMjgzOTYzODRfMWJmZjFlZGIyYl9vX2pwZw==",
+      "done": false
+    },
+    "topic:storm": {
+      "cursor": "AoREQn/6xtWNngM2LzEzOTAvQk9UQU5ZWFVYMTc3MzQyMg==",
+      "done": false
+    },
+    "topic:wind": {
+      "cursor": "AoREQn/C96iWogM2LzE2NTIvQk9UQU5ZWExYMjcyMzk0MA==",
+      "done": false
+    },
+    "topic:cloud": {
+      "cursor": "AoREQnHW17nQlwM2LzEzNjEvQk9UQU5ZWFVYMTQxMTU1OA==",
+      "done": false
+    },
+    "topic:rainbow": {
+      "cursor": "AoREQnLMn7nQlwM2LzEzNTcvQk9UQU5ZWExYMTcwNjc3Mg==",
+      "done": false
+    },
+    "topic:moon": {
+      "cursor": "AoREQn/C96iWogM2LzE2NTIvQk9UQU5ZWExYMTA2MzUzMA==",
+      "done": false
+    },
+    "topic:star": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfNTQ3OTJmOWIxMjk2NGVlNjhlNjE4NzBkYzU4MGI5OGQ=",
+      "done": false
+    },
+    "topic:sun": {
+      "cursor": "AoREQ3OG0pK2lgM/Bi8yMDQ4MjMwL2V1cm9wZWFuYV9mYXNoaW9uXzExOTAwNDM5NzM=",
+      "done": false
+    },
+    "topic:night": {
+      "cursor": "AoREQ3aHk+a0igM0LzIwNjM2MDQvREVOXzI4MF8wMDU=",
+      "done": false
+    },
+    "topic:christmas": {
+      "cursor": "AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV84YzA3NWFkYl85Zjk1XzRiYjJfYjU2Yl84ZmJlMjAyMmIyMTg=",
+      "done": false
+    },
+    "topic:newyear": {
+      "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzEwZDM5MDVhX2U3ZGZfNGM2YV84NDZiX2EzMWE4NGNlNGUzMg==",
+      "done": false
+    },
+    "rr": 104,
+    "topic:seollal": {
+      "cursor": "*",
+      "done": true
+    },
+    "topic:chuseok": {
+      "cursor": "*",
+      "done": true
+    },
+    "topic:buddha": {
+      "cursor": "AoREQnuygL/GoQM2LzE2MjQvQk9UQU5ZWExYMjkzMjUxOQ==",
+      "done": false
+    },
+    "topic:halloween": {
+      "cursor": "AoREQn6f5faRkgM/DC8xMjM2L2l0ZW1fVzZGR0tGVDJGUkpQVlVLRllBQTJKUUcySEpSSkJIU1U=",
+      "done": false
+    },
+    "topic:easter": {
+      "cursor": "AoREQ3Cmy46MigMtLzYyOC9QYl83MTc3MQ==",
+      "done": false
+    },
+    "topic:valentine": {
+      "cursor": "AoREQXH3lJDulQM2LzEyOTIvQk9UQU5ZWFVYMTc2NzczMg==",
+      "done": false
+    },
+    "topic:wedding": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfZTgxMDMzMzJkN2I1NDBiY2E1MWIyNjA5MjhkZTA3M2Y=",
+      "done": false
+    },
+    "topic:festival": {
+      "cursor": "AoREQ32tzPnpnQM/Mi8xMzIyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnQXRoZW5zRmVzdGl2YWxfMDAwMTg1XzExNTI0NQ==",
+      "done": false
+    },
+    "topic:lantern": {
+      "cursor": "AoREQniz1rOSoAM2LzE1OTMvQk9UQU5ZWExYMjg3NzM5OQ==",
+      "done": false
+    },
+    "topic:candle": {
+      "cursor": "AoREQ3Pekv69iAM/FS85NTEvQ3VsdHVyYWxpYV84NWI0Y2VkY18yNTBlXzQ4MDZfYjJkMF8wYjRjMTk2MjA2MWQ=",
+      "done": false
+    },
+    "topic:coffee": {
+      "cursor": "AoREQ3Pxwd34+gI/Vy8zNzYvcGhvdG9ncmFwaHlfUHJvdmlkZWRDSE9fUm95YWxfSW5zdGl0dXRlX2Zvcl9DdWx0dXJhbF9IZXJpdGFnZV9fS0lLX0lSUEFfX19CcnVzc2Vsc19fQmVsZ2l1bV9fS0lLX0lSUEFfbl9fMTEwNjM1MjM=",
+      "done": false
+    },
+    "topic:tea": {
+      "cursor": "AoREQ3Pxwd34+gI/Vy8zNzYvcGhvdG9ncmFwaHlfUHJvdmlkZWRDSE9fUm95YWxfSW5zdGl0dXRlX2Zvcl9DdWx0dXJhbF9IZXJpdGFnZV9fS0lLX0lSUEFfX19CcnVzc2Vsc19fQmVsZ2l1bV9fS0lLX0lSUEFfbl9fMTEwNTU2MjI=",
+      "done": false
+    },
+    "topic:book": {
+      "cursor": "AoREQ3mrx8zdnQM/Ay8yMDQ4MjA4L2V1cm9wZWFuYV9mYXNoaW9uXzE0OTAwMDc=",
+      "done": false
+    },
+    "topic:letter": {
+      "cursor": "AoREQ3/D2cf2lgM/Cy85OTIvaXRlbV9LSVlZU05GWDRIRFlFNFBDRlRWUUc3UUU2TzJDTk5CNg==",
+      "done": false
+    },
+    "topic:vase": {
+      "cursor": "AoREQ3P90/HfnQM/Cy8xNDkyL01tYl9BOTYyNTM0N0RCRTU0ODg4ODQzQkMyMDg5QUVGRUIxNg==",
+      "done": false
+    },
+    "topic:flower": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMDczYWVmOGRkMjA4NGZhNTk0YWU5ODM0MDFiMzdiMWU=",
+      "done": false
+    },
+    "topic:rose": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfNWYxNWJlNGMxYzNjNDUyYzkwMWYyZjY3ZjkyY2MyOGI=",
+      "done": false
+    },
+    "topic:tulip": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMzBlNWEyN2NlMzRkNGU4NTk4MDBmNzU2NjhiMjVlYjA=",
+      "done": false
+    },
+    "topic:sunflower": {
+      "cursor": "AoREQn+Cw5DulQM2LzEzMTAvQk9UQU5ZWExYMjMxNzIzMw==",
+      "done": false
+    },
+    "topic:lotus": {
+      "cursor": "AoREQn/C96iWogM2LzE2NTIvQk9UQU5ZWExYMTkzOTI2NQ==",
+      "done": false
+    },
+    "topic:cherry": {
+      "cursor": "AoREBgAAAAB77dKfx9cCPw8vMjA0ODQyOS9pdGVtX09CRUtOVDdISVhTN0lDSU8zUFhLUldLU1hGM0RLN1pV",
+      "done": false
+    },
+    "topic:fruit": {
+      "cursor": "AoREQ3C6j7ylkAMxLzIwMjA5MDMvS01Tc3AyOTg=",
+      "done": false
+    },
+    "topic:bread": {
+      "cursor": "AoREQ3iPtJLJiQM/AS85NjYvZXVyb3BlYW5hX2Zhc2hpb25fNTAwMDYyMzM2",
+      "done": false
+    },
+    "topic:wine": {
+      "cursor": "AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV80ZWQ2NmM2Nl8zODI4XzQ2ZDZfOTdmYV8xMjljMjI5MGJkNjM=",
+      "done": false
+    },
+    "topic:table": {
+      "cursor": "AoREQ3jr6LKHmQM/IC8xNDA2L011c2V1X1Byb3ZpZGVkQ0hPX211c2V1bV9kaWdpdGFsXzU3MTYzX190ZWNobmljYWxfbnVtYmVyXw==",
+      "done": false
+    },
+    "topic:window": {
+      "cursor": "AoREQ3uBn5fioAM/LS8xMTAxL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fdGhlb2NoYXJha2lzXzAwMDE2M18xMTIwMDc=",
+      "done": false
+    },
+    "topic:mirror": {
+      "cursor": "AoREQ3bq7du/lQMsLzIwMjQ5MTkvYzEw",
+      "done": false
+    },
+    "topic:chair": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfNDIxZGRlNTY1ZGUwNDU3MTliYWI2MmE1YTY5ZWFkYmI=",
+      "done": false
+    },
+    "topic:clock": {
+      "cursor": "AoREQ3jr6LKHmQM/IC8xNDA2L011c2V1X1Byb3ZpZGVkQ0hPX211c2V1bV9kaWdpdGFsXzI5ODY3X190ZWNobmljYWxfbnVtYmVyXw==",
+      "done": false
+    },
+    "topic:music": {
+      "cursor": "AoREQ3uBn5fioAM/LS8xMTAxL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fdGhlb2NoYXJha2lzXzAwMDE2M18xMDMxMjk=",
+      "done": false
+    },
+    "topic:dance": {
+      "cursor": "AoREQ32tzPnpnQM/Mi8xMzIyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnQXRoZW5zRmVzdGl2YWxfMDAwMTg1XzExNzQ1MQ==",
+      "done": false
+    },
+    "topic:cat": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMTNhNzU0ZGM3YzQyNGI5ODlhMTI4YmMzOGEwYjEwODk=",
+      "done": false
+    },
+    "topic:dog": {
+      "cursor": "AoREQ3Pekv69iAM/FS85NTEvQ3VsdHVyYWxpYV82YWJiNzRhZV9hYjlmXzQ0MTZfOTkzM185MzYwOWRjOGUzYmY=",
+      "done": false
+    },
+    "topic:horse": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMWQwMTA4YjRlZjVmNGExMzhkNWM5ZjAxZWU4OTMzNzY=",
+      "done": false
+    },
+    "topic:bird": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMmQyYmFjMmQ2NjNiNDYzMjhhMmI4ZDgxNjVkYjNkN2E=",
+      "done": false
+    },
+    "topic:owl": {
+      "cursor": "AoREQnzfnsy3hQM6Lzg3Mi9OSE1VS1haT09YMTk2NFg2MFgxNDQ=",
+      "done": false
+    },
+    "topic:fish": {
+      "cursor": "AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV8xZjNmZTdlNV9hMTVkXzRiMDFfOWQyNl84OTdmYzhiY2I1NGU=",
+      "done": false
+    },
+    "topic:butterfly": {
+      "cursor": "AoREQ3Pxwd34+gI/Vy8zNzYvcGhvdG9ncmFwaHlfUHJvdmlkZWRDSE9fUm95YWxfSW5zdGl0dXRlX2Zvcl9DdWx0dXJhbF9IZXJpdGFnZV9fS0lLX0lSUEFfX19CcnVzc2Vsc19fQmVsZ2l1bV9fS0lLX0lSUEFfbl9fMTEwNjEzMTA=",
+      "done": false
+    },
+    "topic:tiger": {
+      "cursor": "AoREQn3Dn5bxnQM3LzEzODkvQk9UQU5ZWExYWDAxMDI3MjE=",
+      "done": false
+    },
+    "topic:crane": {
+      "cursor": "AoREQn/C96iWogM2LzE2NTIvQk9UQU5ZWFVYMTMzNjk1Mw==",
+      "done": false
+    },
+    "topic:deer": {
+      "cursor": "AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV8zMmRjYjFlZl8wZDEwXzQ4YTlfYTQ5MV85ZTBmYTM1ZDA5YjE=",
+      "done": false
+    },
+    "topic:child": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMzA0ZTk2ODA0ZjcxNDNkNWE4MDc0NTcyMzlkNzg5NDU=",
+      "done": false
+    },
+    "topic:mother": {
+      "cursor": "AoREQ3C6j7ylkAMwLzIwMjA5MDMvS01TNDU1Mg==",
+      "done": false
+    },
+    "topic:woman": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMTNhNzU0ZGM3YzQyNGI5ODlhMTI4YmMzOGEwYjEwODk=",
+      "done": false
+    },
+    "topic:selfportrait": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfNjdlNzMzYzViYjQxNDg2MWE2NjM5YmI0OGQ0ZDk4NTg=",
+      "done": false
+    },
+    "topic:sea": {
+      "cursor": "AoREQ3+F+b/6nwM/KS8xNTkyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnUG9zdGFsXzAwMDIwNF83NDAwNg==",
+      "done": false
+    },
+    "topic:river": {
+      "cursor": "AoREQ3nJq7+jkQM5LzExOTAvSU5QX3Bvc3RjYXJkc18xMTkwNg==",
+      "done": false
+    },
+    "topic:lake": {
+      "cursor": "AoREQ3eqm+zgjQM/Li8xMjMvaHR0cHNfX193d3dfc2VhcmNoY3VsdHVyZV9ncl9hZ2dyZWdhdG9yX2VkbV9tZWR1c2FfMDAwMTE0XzNfNDE4Mm1hbmlmZXN0",
+      "done": false
+    },
+    "topic:mountain": {
+      "cursor": "AoREQ3nJq7+jkQM5LzExOTAvSU5QX3Bvc3RjYXJkc18xMDQzMQ==",
+      "done": false
+    },
+    "topic:forest": {
+      "cursor": "AoREQ3jr6LKHmQM/IC8xNDA2L011c2V1X1Byb3ZpZGVkQ0hPX211c2V1bV9kaWdpdGFsXzU2MDYyX190ZWNobmljYWxfbnVtYmVyXw==",
+      "done": false
+    },
+    "topic:garden": {
+      "cursor": "AoREQ3PA8riYmwM/DC8xNDQzL2l0ZW1fQTJITzRRTTdZNU1SVU43NklLVTU3UEZRWU1UUklRQ0s=",
+      "done": false
+    },
+    "topic:field": {
+      "cursor": "AoREQ3eqm+zgjQM/Li8xMjMvaHR0cHNfX193d3dfc2VhcmNoY3VsdHVyZV9ncl9hZ2dyZWdhdG9yX2VkbV9tZWR1c2FfMDAwMTE0XzNfMjg3NG1hbmlmZXN0",
+      "done": false
+    },
+    "topic:waterfall": {
+      "cursor": "AoREQn/6xtWNngM4LzEzOTAvQk9UQU5ZWFdBR1gxOTM1MDM5",
+      "done": false
+    },
+    "topic:boat": {
+      "cursor": "AoREQ3nJq7+jkQM4LzExOTAvSU5QX3Bvc3RjYXJkc18yMzc0",
+      "done": false
+    },
+    "topic:bridge": {
+      "cursor": "AoREQ3ypraj1nwM/Di8wOTQwMy9odHRwc19fX2dhbXNfdW5pX2dyYXpfYXRfb19nbV8yOTUzX0NITw==",
+      "done": false
+    },
+    "topic:train": {
+      "cursor": "AoREQ3Cmy46MigMuLzYyOC9QYl8xMDIyNTM=",
+      "done": false
+    },
+    "topic:car": {
+      "cursor": "AoREQ3b74PflmAM/DC8xNDIwL2l0ZW1fQVNLR0RKSllLV1A3M0VNN1ZOVEFBVEFXMktNV0VFWDY=",
+      "done": false
+    },
+    "topic:bicycle": {
+      "cursor": "AoREQ3L2ioXIiAM/FS85NTIvQ3VsdHVyYWxpYV80ZWExMjU3NV9jNmUyXzRjZGRfOGE1Yl8xMzBiOWNkMjA1N2Q=",
+      "done": false
+    },
+    "topic:street": {
+      "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfNDU4MTQ=",
+      "done": false
+    },
+    "topic:city": {
+      "cursor": "AoREQ3+Q2qjyoQM/EC8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfODg1MTIw",
+      "done": false
+    },
+    "topic:nightcity": {
+      "cursor": "AoRDQXHE9dnzhAM6LzkxNjE3L3VwbXVfcGhvdG9fVUIwMjUxNjc=",
+      "done": false
+    },
+    "topic:architecture": {
+      "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfMzk4MTE=",
+      "done": false
+    },
+    "topic:stairs": {
+      "cursor": "AoREQ3nJq7+jkQM4LzExOTAvSU5QX3Bvc3RjYXJkc183Mjk3",
+      "done": false
+    },
+    "topic:door": {
+      "cursor": "AoREQ3nLoqzemwM/Ji8xNDE3L2h0dHBzX19fYXJjaGllZl9ubF9pZF9mb3RvX2E4YTliN2YyX2QwYjRfMTAyZF9iY2Y4XzAwMzA0ODk3NmQ4NA==",
+      "done": false
+    },
+    "topic:house": {
+      "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfNjI2NTg=",
+      "done": false
+    },
+    "topic:interior": {
+      "cursor": "AoREQ3+Q2qjyoQM/Dy8zNzgvaHR0cHNfX19yZXBveml0b3Jpal9tdW9faHJfX3ByX2lfaWRfNjkwNTY=",
+      "done": false
+    },
+    "topic:market": {
+      "cursor": "AoREQ3TQp/eZjgMxLzgxNi9pdGVtXzMyNDYzNzU=",
+      "done": false
+    },
+    "topic:cafe": {
+      "cursor": "AoREQ3b74PflmAM/DC8xNDIwL2l0ZW1fQU40TVVLNFZTTUpNUzRDTFlOM1pKNjdEV1U2N1c0WE0=",
+      "done": false
+    },
+    "topic:reading": {
+      "cursor": "AoREQ3uk4YvLgQMvLzc4NS9fNGIyOXF6NDk0",
+      "done": false
+    },
+    "topic:sleep": {
+      "cursor": "AoREQnyf94S/lwM/Cy8xMTcvXzlENEIwMDY5XzQwNDRfNEVDRV85NDQ3X0JGOTU1Q0Q4NTMyRQ==",
+      "done": false
+    },
+    "topic:walk": {
+      "cursor": "AoREQ3Cmy46MigMtLzYyOC9QYl84NTkyMQ==",
+      "done": false
+    },
+    "topic:picnic": {
+      "cursor": "AoREQX/C96iWogM4LzE2NTIvQk9UQU5ZWFdBR1gxMzIyMzIw",
+      "done": false
+    },
+    "topic:bath": {
+      "cursor": "AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV85MTEzNDIyM181MjUzXzQwYzRfOWViMF8yNjM1Yzk0OTQ2ODI=",
+      "done": false
+    },
+    "topic:sport": {
+      "cursor": "AoREQ3+F+b/6nwM/KS8xNTkyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnUG9zdGFsXzAwMDIwNF82NDgxNw==",
+      "done": false
+    },
+    "topic:work": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfMWM3ODc1MDkzYzMzNDg1YmEwYTY1YjI4MzBkNzU0Yjc=",
+      "done": false
+    },
+    "topic:shadow": {
+      "cursor": "AoREQnH3lJDulQM2LzEyOTIvQk9UQU5ZWExYMzQ2NzQ2NA==",
+      "done": false
+    },
+    "topic:light": {
+      "cursor": "AoREQ36vuLj/ngM/DC8xNTY5L2l0ZW1fVEFKRVNTWEc2N1dKQUFLNzJUN0NQVkFJMk9FQjVWQUo=",
+      "done": false
+    },
+    "topic:quiet": {
+      "cursor": "AoREQXabwLnw/QI3LzMxOC9tYXJjX25saV8wMDQwMzUyNjQ=",
+      "done": false
+    },
+    "topic:solitude": {
+      "cursor": "AoREBgAAAABw/O2n9pUDPwEvOTE2MTE4L1NfVEVLX29iamVjdF9URUtTMDAyNzQ5Ng==",
+      "done": false
+    },
+    "topic:warmth": {
+      "cursor": "AoRDQXHE9dnzhAM6LzkxNjE3L3VwbXVfcGhvdG9fVUIwMjQ1NzY=",
+      "done": false
+    },
+    "topic:spring": {
+      "cursor": "AoREQ3Pekv69iAM/FS85NTEvQ3VsdHVyYWxpYV82MTA2MzIwY183OTFmXzQyMzRfOGQzNl9iODRhYjg5YWUyNDM=",
+      "done": false
+    },
+    "topic:summer": {
+      "cursor": "AoREQ3nJq7+jkQM5LzExOTAvSU5QX3Bvc3RjYXJkc18xMDA2NA==",
+      "done": false
+    },
+    "topic:autumn": {
+      "cursor": "AoREQ3r827+ohwM/FS85MzYvQ3VsdHVyYWxpYV9mM2I4ZWY3OV81OTQ3XzQxM2FfYmFjMl8zMDE4YmI5YmQxZjI=",
+      "done": false
+    },
+    "topic:winter": {
+      "cursor": "AoREQ3nLoqzemwM/Ji8xNDE3L2h0dHBzX19fYXJjaGllZl9ubF9pZF9mb3RvX2E4YzNhOWZhX2QwYjRfMTAyZF9iY2Y4XzAwMzA0ODk3NmQ4NA==",
+      "done": false
+    },
+    "topic:angel": {
+      "cursor": "AoREQ3+GkrSqlwM/Ei8yMDQ4MDQ3L0NsYXNhdGVfODNlYmVkNWNkMDQ1NDMwMmExZTk4YjU0Yzg0YjQ1ZTg=",
+      "done": false
+    },
+    "topic:sculpture": {
+      "cursor": "AoREQ3+F+b/6nwM/KS8xNTkyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnUG9zdGFsXzAwMDIwNF82ODYyNA==",
+      "done": false
+    },
+    "updated_at": "2026-12-15T15:21:32+00:00"
+  },
+  "si": {
+    "unit:SAAM": {
+      "start": 3100
+    },
+    "unit:NPG": {
+      "start": 3000
+    },
+    "unit:FSG": {
+      "start": 100,
+      "done": true
+    },
+    "unit:CHNDM": {
+      "start": 400
+    },
+    "unit:HMSG": {
+      "start": 400
+    },
+    "unit:NMAfA": {
+      "start": 200,
+      "done": true
+    },
+    "unit:NMAAHC": {
+      "start": 400
+    },
+    "unit:NMAH": {
+      "start": 400
+    },
+    "topic:umbrella": {
+      "start": 100
+    },
+    "topic:rain": {
+      "start": 100
+    },
+    "calls_last": 2,
+    "unit:NMAA": {
+      "start": 200
+    },
+    "topicu:umbrella": {
+      "start": 200
+    },
+    "updated_at": "2026-12-15T15:21:29+00:00"
+  }
+}

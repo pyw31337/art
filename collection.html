@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko" data-lets-app="art">
+<head>
+<script>window.LETS_SEARCH={more:'explore.html?tab=search&q={q}'};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261213a"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F2EC">
+  <title>컬렉션 · 렛츠아트</title>
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261212a">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261212a">
+  <style>
+    /* 컬렉션(미술관·작가·테마·시대) — v2: 대표 이미지 머리말 + 종이 톤 본문 */
+    .c-hero { position: relative; overflow: hidden; min-height: clamp(380px, 42vw, 560px); display: flex; align-items: flex-end; background: #1b1d1f; color: #fff; }
+    .c-hero .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .c-hero.has-portrait .bgimg { filter: blur(26px) brightness(.6) saturate(1.1); transform: scale(1.15); }
+    .c-hero .portrait { position: absolute; top: 0; right: 0; height: 100%; width: min(58%, 1000px); object-fit: cover; object-position: center 22%; z-index: 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.6) 22%, #000 45%); mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.6) 22%, #000 45%); }
+    .c-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(8,10,12,.74) 0%, rgba(8,10,12,.32) 55%, rgba(8,10,12,0) 80%), linear-gradient(0deg, rgba(8,10,12,.62) 0%, rgba(8,10,12,0) 55%); }
+    .c-hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: var(--lds-sp-16, 64px); padding-bottom: var(--lds-sp-12, 48px); }
+    .c-hero.has-portrait .wrap > * { max-width: min(64ch, 48%); }
+    .c-hero .kind { font-size: var(--lds-fs-sm, 13px); letter-spacing: .08em; color: var(--teal-ink); font-weight: 700; text-transform: uppercase; }
+    .c-hero h1 { font-family: var(--font-serif); font-size: clamp(34px, 4.8vw, 62px); font-weight: 600; letter-spacing: -0.05em; line-height: 1.14; margin: var(--lds-sp-3, 12px) 0 var(--lds-sp-2, 8px); }
+    .c-hero .sub { color: rgba(255,255,255,.82); font-size: var(--lds-fs-body, 15px); }
+    .c-hero .desc.open { display: block; -webkit-line-clamp: unset; overflow: visible; }
+    .c-hero .desc-more { margin-top: var(--lds-sp-2, 8px); padding: var(--lds-sp-2, 8px) var(--lds-sp-4, 16px); border-radius: var(--lds-r-full, 999px); border: 1px solid rgba(255,255,255,.55); background: transparent; color: #fff; font: inherit; font-size: var(--lds-fs-sm, 13px); cursor: pointer; }
+    .c-hero .desc-more:hover { background: rgba(255,255,255,.16); }
+    .c-hero .desc { max-width: 62ch; color: rgba(255,255,255,.88); margin-top: var(--lds-sp-4, 16px); font-size: var(--lds-fs-lg, 17px); line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .c-hero .hero-credit { position: absolute; z-index: 2; right: var(--gutter); bottom: 16px; font-size: var(--lds-fs-caption, 12px); color: rgba(255,255,255,.62); }
+    .c-hero .hero-credit:hover { color: #fff; }
+    .c-actions { display: flex; flex-wrap: wrap; gap: var(--lds-sp-3, 12px); margin-top: var(--lds-sp-6, 24px); }
+    .c-actions .btn-primary { background: color-mix(in srgb, var(--lds-surface-1, #fff) 96%, transparent); color: var(--ink); }
+    .c-actions .btn-primary:hover { background: var(--bg-2, #F1EEE8); }
+    .c-actions .btn-ghost { border-color: rgba(255,255,255,.55); color: #fff; }
+    .c-actions .btn-ghost:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+    @media (max-width: 820px) {
+      .c-hero { min-height: 460px; }
+      .c-hero .portrait { display: none; }
+      .c-hero.has-portrait .bgimg { filter: brightness(.8); transform: none; object-position: center 20%; }
+      .c-hero.has-portrait .wrap > * { max-width: none; }
+      .c-hero .wrap { padding-bottom: var(--lds-sp-8, 32px); }
+    }
+    .toolbar { margin: var(--lds-sp-10, 40px) 0 var(--lds-sp-6, 24px); }
+    .toolbar .tb-right { display: flex; gap: var(--lds-sp-5, 20px); align-items: center; flex-wrap: wrap; }
+    .more-wrap { text-align: center; margin-top: var(--lds-sp-10, 40px); }
+    .work-tile .badge { margin-top: var(--lds-sp-2, 8px); background: transparent; padding: 0; height: auto; color: var(--mute); }
+
+    /* 미술관 정보 (머리말 안) */
+    .museum-dossier-card { margin-top: var(--lds-sp-5, 20px); }
+    .museum-facts-grid { display: flex; flex-wrap: wrap; gap: var(--lds-sp-3, 12px) var(--lds-sp-6, 24px); }
+    .m-fact-item dt { font-size: var(--lds-fs-caption, 12px); color: rgba(255,255,255,.6); font-weight: 600; }
+    .m-fact-item dd { font-size: var(--lds-fs-body, 15px); color: #fff; font-weight: 600; margin-top: 2px; max-width: 34ch; }
+    .m-actions-row { display: flex; flex-wrap: wrap; gap: var(--lds-sp-2, 8px); margin-top: var(--lds-sp-4, 16px); }
+    .m-action-btn { display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); height: 34px; padding: 0 var(--lds-sp-4, 16px); border-radius: var(--lds-r-full, 999px); border: 1px solid rgba(255,255,255,.4); color: #fff; font-size: var(--lds-fs-sm, 13px); font-weight: 600; }
+    .m-action-btn:hover { background: rgba(255,255,255,.12); }
+    .m-action-btn .icon { width: 14px; height: 14px; }
+    .m-highlights { display: flex; flex-wrap: wrap; gap: var(--lds-sp-2, 8px); margin-top: var(--lds-sp-3, 12px); }
+    .m-highlight-badge { font-size: var(--lds-fs-caption, 12px); font-weight: 600; color: rgba(255,255,255,.85); border: 1px solid rgba(255,255,255,.25); padding: 3px var(--lds-sp-3, 12px); border-radius: var(--lds-r-full, 999px); }
+    .artist-header-badge { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; display: inline-block; vertical-align: middle; margin-right: var(--lds-sp-4, 16px); }
+
+    /* 작가의 삶과 예술 (본문 위) — 카드 대신 여백과 글자 위계로 */
+    .artist-story-wrap { margin: var(--lds-sp-16, 64px) 0 var(--lds-sp-2, 8px); padding-bottom: var(--lds-sp-12, 48px); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .artist-quote-box { position: relative; padding: 0 0 0 var(--lds-sp-6, 24px); margin-bottom: var(--lds-sp-8, 32px); border-left: 3px solid var(--teal-d); }
+    .artist-quote-text { font-family: var(--font-serif); font-size: clamp(18px, 2vw, 24px); line-height: 1.6; color: var(--ink); letter-spacing: -0.03em; }
+    .artist-headline-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--lds-sp-3, 12px); margin-bottom: var(--lds-sp-4, 16px); }
+    .artist-headline { font-family: var(--font-serif); font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.3; }
+    .artist-lead { font-size: var(--lds-fs-lg, 17px); line-height: 1.8; color: var(--ink-2); max-width: 70ch; }
+    .artist-summary-p { font-size: var(--lds-fs-body, 15px); line-height: 1.85; color: var(--ink-2); max-width: 70ch; margin-top: var(--lds-sp-3, 12px); white-space: pre-line; }
+    .source-info-wrap { position: relative; }
+    .source-info-btn { display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); font-size: var(--lds-fs-sm, 13px); color: var(--mute); font-weight: 600; }
+    .source-info-btn:hover { color: var(--ink); }
+    .source-info-btn .icon { width: 15px; height: 15px; }
+    .source-popover { display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 280px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--lds-sp-4, 16px) var(--lds-sp-4, 16px); font-size: var(--lds-fs-sm, 13px); color: var(--ink-2); box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+    .source-popover.active { display: block; }
+    .source-popover p { color: var(--mute) !important; }
+    .source-popover a { display: inline-block; margin-top: var(--lds-sp-2, 8px); color: var(--teal-d); font-weight: 700; }
+    .more-block { margin-top: var(--lds-sp-3, 12px); }
+    .more-block > summary, .tl-more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); font-size: var(--lds-fs-body, 15px); font-weight: 700; color: var(--teal-d); }
+    .more-block > summary::-webkit-details-marker, .tl-more > summary::-webkit-details-marker, .chapter-item > summary::-webkit-details-marker { display: none; }
+    .more-block > summary::after, .tl-more > summary::after { content: "+"; font-weight: 600; }
+    .more-block[open] > summary::after, .tl-more[open] > summary::after { content: "–"; }
+    .artist-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--lds-sp-4, 16px) var(--lds-sp-6, 24px); margin-top: var(--lds-sp-6, 24px); padding: var(--lds-sp-6, 24px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .artist-facts dt { font-size: var(--lds-fs-caption, 12px); font-weight: 700; color: var(--faint); letter-spacing: .02em; }
+    .artist-facts dd { font-size: var(--lds-fs-body, 15px); color: var(--ink); margin-top: var(--lds-sp-1, 4px); }
+    .section-subhead { display: flex; align-items: center; gap: var(--lds-sp-3, 12px); margin: var(--lds-sp-12, 48px) 0 var(--lds-sp-5, 20px); font-family: var(--font-serif); font-size: var(--lds-fs-h2, 24px); font-weight: 600; letter-spacing: -0.04em; color: var(--ink); }
+    .section-subhead .icon { width: 20px; height: 20px; color: var(--teal-d); }
+    .timeline-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 var(--lds-sp-6, 24px); }
+    .timeline-card { padding: var(--lds-sp-4, 16px) 0 var(--lds-sp-5, 20px); border-top: 2px solid var(--line); }
+    .timeline-card:hover { border-top-color: var(--teal-d); }
+    .timeline-card-header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--lds-sp-2, 8px); }
+    .timeline-card-year { font-family: var(--font-serif); font-size: var(--lds-fs-h2, 24px); font-weight: 600; color: var(--teal-d); font-variant-numeric: tabular-nums; }
+    .timeline-card-age { font-size: var(--lds-fs-caption, 12px); color: var(--faint); font-weight: 600; }
+    .timeline-card-title { font-size: var(--lds-fs-body, 15px); font-weight: 600; color: var(--ink); line-height: 1.5; margin-top: var(--lds-sp-2, 8px); }
+    .timeline-card-desc { font-size: var(--lds-fs-body, 15px); color: var(--ink-2); line-height: 1.7; margin-top: var(--lds-sp-2, 8px); }
+    .tl-more { margin-top: var(--lds-sp-2, 8px); }
+    .tl-more > summary { font-size: var(--lds-fs-sm, 13px); }
+    .tl-sec { color: var(--faint); margin-left: var(--lds-sp-1, 4px); }
+    .chapters-stack { display: grid; gap: 0; border-top: 1px solid var(--line); }
+    .chapter-item { padding: var(--lds-sp-5, 20px) 0; border-bottom: 1px solid var(--line); }
+    .chapter-item > summary { cursor: pointer; list-style: none; }
+    .chapter-top { display: flex; align-items: baseline; gap: var(--lds-sp-4, 16px); flex-wrap: wrap; }
+    .chapter-badge { font-size: var(--lds-fs-sm, 13px); font-weight: 700; color: var(--teal-d); font-variant-numeric: tabular-nums; }
+    .chapter-heading { font-family: var(--font-serif); font-size: var(--lds-fs-h3, 20px); font-weight: 600; letter-spacing: -0.035em; color: var(--ink); }
+    .chapter-period { font-size: var(--lds-fs-sm, 13px); color: var(--faint); font-weight: 600; }
+    .chapter-toggle { margin-left: auto; font-size: var(--lds-fs-sm, 13px); font-weight: 700; color: var(--teal-d); }
+    .chapter-toggle::before { content: "펼치기 +"; }
+    .chapter-item[open] .chapter-toggle::before { content: "접기 –"; }
+    .chapter-lead { font-size: var(--lds-fs-body, 15px); color: var(--ink-2); line-height: 1.75; margin-top: var(--lds-sp-2, 8px); max-width: 72ch; }
+    .chapter-item[open] .chapter-lead { display: none; }
+    .chapter-p { font-size: var(--lds-fs-body, 15px); color: var(--ink-2); line-height: 1.85; margin-top: var(--lds-sp-3, 12px); max-width: 72ch; white-space: pre-line; }
+    .chapter-item:not([open]) .chapter-p { display: none; }
+    .artist-places { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--lds-sp-3, 12px) var(--lds-sp-6, 24px); }
+    .artist-places li { padding: var(--lds-sp-3, 12px) 0; border-bottom: 1px solid var(--line); font-size: var(--lds-fs-body, 15px); display: flex; align-items: baseline; gap: var(--lds-sp-2, 8px); flex-wrap: wrap; }
+    .artist-places li > a:first-child { font-weight: 700; color: var(--ink); }
+    .artist-places span { color: var(--mute); font-size: var(--lds-fs-sm, 13px); }
+    .artist-places .map { margin-left: auto; color: var(--teal-d); font-size: var(--lds-fs-sm, 13px); font-weight: 600; }
+    .artist-links { display: flex; flex-wrap: wrap; gap: var(--lds-sp-2, 8px); margin-top: var(--lds-sp-5, 20px); }
+    .artist-links a { display: inline-flex; align-items: center; height: 36px; padding: 0 var(--lds-sp-4, 16px); border-radius: var(--lds-r-full, 999px); border: 1px solid var(--line); font-size: var(--lds-fs-sm, 13px); font-weight: 600; color: var(--ink-2); }
+    .artist-links a:hover { border-color: var(--ink-2); color: var(--ink); }
+    .archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--lds-sp-6, 24px) var(--lds-sp-5, 20px); }
+    .archive-card { display: block; }
+    .archive-card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-sm); background: var(--bg-2); }
+    .archive-card-body { padding-top: var(--lds-sp-3, 12px); }
+    .archive-card-title { font-size: var(--lds-fs-body, 15px); font-weight: 700; color: var(--ink); line-height: 1.45; }
+    .archive-card:hover .archive-card-title { color: var(--teal-d); }
+    .archive-card-desc { font-size: var(--lds-fs-sm, 13px); color: var(--mute); margin-top: var(--lds-sp-1, 4px); line-height: 1.6; }
+  </style>
+<!-- brand:brand-2026-12-07 -->
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠아트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="렛츠아트 · 거실 액자 미술관">
+<meta property="og:description" content="세계 미술관의 공개 소장품을 거실 액자로. 음성 도슨트와 포커스 스크립트로 한 점씩 깊게.">
+<meta property="og:url" content="https://pyw31337.github.io/art/">
+<meta property="og:image" content="https://pyw31337.github.io/art/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="렛츠아트 — 세계 미술관의 공개 소장품을 거실 액자로. 음성 도슨트와 포커스 스크립트로 한 점씩 깊게.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="렛츠아트 · 거실 액자 미술관">
+<meta name="twitter:description" content="세계 미술관의 공개 소장품을 거실 액자로. 음성 도슨트와 포커스 스크립트로 한 점씩 깊게.">
+<meta name="twitter:image" content="https://pyw31337.github.io/art/og-1200x630.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- /brand:brand-2026-12-07 -->
+</head>
+<body>
+  <section class="c-hero" id="hero"><div class="wrap"><p class="kind" id="kind"></p><h1 id="title" class="skeleton" style="width:50%;height:1.2em;border-radius:8px"></h1><p class="sub" id="sub"></p><p class="desc" id="desc"></p><div id="museumDossier"></div><div class="c-actions" id="actions"></div></div></section>
+  <main class="wrap">
+    <section id="artistStorySection"></section>
+    <div class="toolbar">
+      <p class="muted" id="count"></p>
+      <div class="tb-right"><label class="toggle" id="docOnlyWrap" style="display:none"><input type="checkbox" id="docOnly"> 도슨트 있는 작품만 <span id="docOnlyN"></span></label>
+      <select class="sort" id="sort" aria-label="정렬">
+        <option value="default">추천순 (해설 있는 작품 먼저)</option>
+        <option value="old">오래된 순</option>
+        <option value="new">최근 순</option>
+        <option value="title">제목순</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more-wrap"><button class="btn btn-ghost" id="more" hidden>더 보기</button></div>
+  </main>
+  <script src="assets/app/core.js"></script>
+  <script>
+  (async function () {
+    const { icon, esc, img, fmt, qs } = LA;
+    const type = qs("type") || "theme", id = qs("id") || "";
+    const ref = `${type}:${id}`;
+    // 파라미터 없음: 고를 컬렉션이 없으니 빈 화면 대신 테마 탐색으로 보낸다.
+    if (!id) { location.replace("explore.html?tab=theme"); return; }
+    LA.header(type === "special" ? "home" : type, { list: ref });
+    const KIND = { museum: "Museum · 미술관", theme: "Theme · 테마", artist: "Artist · 작가", era: "Era · 시대", special: "Selection · 큐레이션" };
+    let data;
+    try { data = await LA.list(ref); } catch (e) {
+      // 알 수 없는 컬렉션: 스켈레톤 자국(인라인 height)을 지우고, 이유 + 다음 행동 2개를 보인다.
+      // (예전에는 제목만 바뀌어 인라인 height:1.2em 때문에 버튼이 제목 2행과 겹쳤다.)
+      const t = document.getElementById("title");
+      t.classList.remove("skeleton"); t.removeAttribute("style");
+      t.textContent = "컬렉션을 찾을 수 없습니다";
+      document.getElementById("sub").textContent = "주소가 가리키는 컬렉션을 찾지 못했어요. 컬렉션이 삭제됐거나 주소가 바뀌었을 수 있어요.";
+      // hidden 속성은 .toolbar(display:flex)·.btn(display:inline-flex)의
+      // 작성자 규칙에 밀려 UA 기본값이 안 먹히므로 style로 숨긴다.
+      const tb = document.querySelector(".toolbar"); if (tb) tb.style.display = "none";
+      const mw = document.querySelector(".more-wrap"); if (mw) mw.style.display = "none";
+      document.getElementById("actions").innerHTML = `<a class="btn btn-ghost" href="explore.html?tab=theme">테마 둘러보기</a><a class="btn btn-ghost" href="index.html">홈으로 돌아가기</a>`;
+      return;
+    }
+    const meta = data.meta || {};
+    document.title = `${data.title} · 렛츠아트`;
+    const t = document.getElementById("title");
+    t.classList.remove("skeleton"); t.removeAttribute("style"); t.textContent = data.title;
+    document.getElementById("kind").textContent = KIND[type] || "";
+    const subParts = type === "artist" ? [meta.name_en, meta.life, meta.nation] : type === "museum" ? [meta.name_en, meta.city] : [meta.desc];
+    document.getElementById("sub").textContent = subParts.filter(Boolean).join(" · ");
+    document.getElementById("desc").textContent = meta.bio || (type === "museum" ? meta.desc : "") || "";
+    // 설명이 세 줄을 넘으면 접기/펼치기 버튼을 붙인다 (본문 설명·미술관 소개글 둘 다)
+    const clampToggle = (d) => {
+      if (!d || d.dataset.clamp) return; d.dataset.clamp = "1";
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "desc-more"; b.textContent = "더 보기"; b.hidden = true; b.setAttribute("aria-expanded", "false");
+      d.insertAdjacentElement("afterend", b);
+      const sync = () => { if (!d.classList.contains("open")) b.hidden = !(d.scrollHeight > d.clientHeight + 2); };
+      b.onclick = () => { const o = d.classList.toggle("open"); b.textContent = o ? "접기" : "더 보기"; b.setAttribute("aria-expanded", String(o)); };
+      requestAnimationFrame(sync); setTimeout(sync, 400); addEventListener("resize", sync);
+    };
+    clampToggle(document.getElementById("desc"));
+
+    // 작가 전용 심층 스토리 & 인터랙티브 타임라인 섹션 (본문 상단에 매거진 형식으로 렌더링)
+    if (type === "artist") {
+      const storyEl = document.getElementById("artistStorySection");
+      // 작가별 '삶과 예술' (위키백과·위키데이터 기반, scripts/lib/profiles.py 가 만든다)
+      const artistData = await LA.get("artists/" + id.replace(/[^A-Za-z0-9._-]/g, "_") + ".json").catch(() => null);
+
+      if (artistData && storyEl) {
+        document.getElementById("desc").style.display = "none";
+
+        let html = '<div class="artist-story-wrap">';
+
+        // 1. 대표 인용구 (Quote)
+        if (artistData.quote) {
+          html += `
+            <div class="artist-quote-box">
+              <p class="artist-quote-text">${esc(artistData.quote)}</p>
+            </div>
+          `;
+        }
+
+        // 2. 헤드라인 및 출처 ⓘ 버튼 (팝오버 토글)
+        html += `
+          <div class="artist-headline-row">
+            <h2 class="artist-headline">${esc(artistData.headline || data.title + '의 예술 세계')}</h2>
+            <div class="source-info-wrap">
+              <button class="source-info-btn" type="button" onclick="window.toggleSourcePopover()" aria-label="출처 안내">
+                ${icon("info")}
+              </button>
+              <div class="source-popover" id="sourcePopover">
+                <strong>학술 아카이브 출처</strong>
+                <p style="margin-top:6px; color:rgba(255,255,255,0.7);">${esc((artistData.source && artistData.source.institution) || '위키백과 공식 아카이브 및 미술관 원장')}</p>
+                ${(artistData.source && artistData.source.wiki_url) ? `<a href="${esc(artistData.source.wiki_url)}" target="_blank" rel="noopener">공식 백과사전 학술 원문 ↗</a>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+
+        // 3. 총평 요약문 (Overview)
+        if (artistData.summary) {
+          const short = artistData.summary_short || "";
+          html += short && short !== artistData.summary
+            ? `<p class="artist-lead">${esc(short)}</p>
+               <details class="more-block"><summary>소개 전체 읽기</summary><p class="artist-summary-p">${esc(artistData.summary)}</p></details>`
+            : `<p class="artist-lead">${esc(artistData.summary)}</p>`;
+        }
+
+        // 3-1. 한눈에 보는 기본 정보 (위키데이터)
+        if (artistData.facts && artistData.facts.length) {
+          html += `<dl class="artist-facts">${artistData.facts.map((f) => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join("")}</dl>`;
+        }
+
+        // 4. 생애 연표 타임라인 (Timeline UI)
+        if (artistData.timeline && artistData.timeline.length) {
+          html += `
+            <div class="section-subhead">
+              ${icon("timeline")} 삶의 결정적 순간들 · 연표
+            </div>
+            <div class="timeline-grid">
+              ${artistData.timeline.map(item => `
+                <div class="timeline-card">
+                  <div class="timeline-card-header">
+                    <span class="timeline-card-year">${esc(item.year)}</span>
+                    <span class="timeline-card-age">${esc(item.age || '')}</span>
+                  </div>
+                  <div class="timeline-card-title">${esc(item.title)}</div>
+                  ${item.desc && item.desc !== item.title ? `<details class="tl-more"><summary>자세히</summary><div class="timeline-card-desc">${esc(item.desc)}${item.section ? `<span class="tl-sec">· ${esc(item.section)}</span>` : ""}</div></details>` : ""}
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        // 5. 생애 5대 서사 챕터 (Story Chapters)
+        if (artistData.chapters && artistData.chapters.length) {
+          html += `
+            <div class="section-subhead">
+              ${icon("book")} 생애와 작품 세계
+            </div>
+            <div class="chapters-stack">
+              ${artistData.chapters.map((c, i) => `
+                <details class="chapter-item">
+                  <summary>
+                    <div class="chapter-top">
+                      <span class="chapter-badge">CHAPTER ${esc(c.num)}</span>
+                      <h3 class="chapter-heading">${esc(c.title)}</h3>
+                      ${c.years ? `<span class="chapter-period">${esc(c.years)}</span>` : ""}
+                      <span class="chapter-toggle" aria-hidden="true"></span>
+                    </div>
+                    ${c.lead ? `<p class="chapter-lead">${esc(c.lead)}</p>` : ""}
+                  </summary>
+                  <p class="chapter-p">${esc(c.body)}</p>
+                </details>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        // 6. 역사 시각 아카이브 & 친필 서신 (Historical Archives)
+        if (artistData.archive_media && artistData.archive_media.length) {
+          html += `
+            <div class="section-subhead">
+              ${icon("image")} 초상 · 서명 · 대표작
+            </div>
+            <div class="archive-grid">
+              ${artistData.archive_media.map(m => `
+                <${m.href ? `a href="${esc(m.href)}"` : "div"} class="archive-card">
+                  <img class="archive-card-img" src="${esc(m.url)}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer" />
+                  <div class="archive-card-body">
+                    <div class="archive-card-title">${esc(m.title)}</div>
+                    <div class="archive-card-desc">${esc(m.desc)}</div>
+                  </div>
+                </${m.href ? "a" : "div"}>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        // 7. 작품을 볼 수 있는 곳 (우리 카탈로그의 소장 미술관)
+        if (artistData.places && artistData.places.length) {
+          html += `<div class="section-subhead">${icon("museum")} 작품을 볼 수 있는 곳</div>
+            <ul class="artist-places">${artistData.places.map((pl) => `<li><a href="collection.html?type=museum&id=${encodeURIComponent(pl.id)}">${esc(pl.name)}</a>
+              <span>${esc(pl.city || "")} · ${fmt(pl.count)}점</span>${pl.maps_url ? ` <a class="map" href="${esc(pl.maps_url)}" target="_blank" rel="noopener">지도 ↗</a>` : ""}</li>`).join("")}</ul>`;
+        }
+        // 8. 더 알아보기 (공식·공개 자료 딥링크)
+        if (artistData.links && artistData.links.length) {
+          html += `<div class="artist-links">${artistData.links.map((l) => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("")}</div>`;
+        }
+        html += '</div>';
+        storyEl.innerHTML = html;
+
+        window.toggleSourcePopover = () => {
+          const p = document.getElementById("sourcePopover");
+          if (!p) return;
+          const willOpen = !p.classList.contains("active");
+          p.classList.toggle("active");
+          if (willOpen) p.dataset.pinned = "1"; else delete p.dataset.pinned;
+        };
+
+        // 롤오버로도 팝오버 열기 (클릭으로 고정한 상태가 아닐 때만 롤아웃 시 닫는다)
+        document.addEventListener("mouseover", (e) => {
+          const wrap = e.target.closest ? e.target.closest(".source-info-wrap") : null;
+          const p = document.getElementById("sourcePopover");
+          if (wrap && p) p.classList.add("active");
+        });
+        document.addEventListener("mouseout", (e) => {
+          const wrap = e.target.closest ? e.target.closest(".source-info-wrap") : null;
+          if (!wrap) return;
+          if (e.relatedTarget && wrap.contains(e.relatedTarget)) return;
+          const p = document.getElementById("sourcePopover");
+          if (p && !p.dataset.pinned) p.classList.remove("active");
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            const p = document.getElementById("sourcePopover");
+            if (p) { p.classList.remove("active"); delete p.dataset.pinned; }
+          }
+        });
+
+        // 외부 클릭 시 팝오버 닫기
+        document.addEventListener("click", (e) => {
+          const btn = e.target.closest(".source-info-btn");
+          const pop = e.target.closest(".source-popover");
+          if (!btn && !pop) {
+            const p = document.getElementById("sourcePopover");
+            if (p) { p.classList.remove("active"); delete p.dataset.pinned; }
+          }
+        });
+      } else if (storyEl) {
+        const bioText = meta.full_bio || meta.bio || "";
+        if (bioText) {
+          document.getElementById("desc").style.display = "none";
+          storyEl.innerHTML = `
+            <div class="artist-story-wrap" style="padding-bottom:16px;">
+              <h2 class="artist-headline" style="margin-bottom:12px;">${esc(data.title)}의 예술 세계</h2>
+              <p class="artist-summary-p" style="margin-bottom:16px;">${esc(bioText)}</p>
+            </div>
+          `;
+        }
+      }
+
+      // 작가 타이틀 좌측에 아바타 뱃지 결합
+      const avatars = await LA.get("artist_avatars.json").catch(() => ({}));
+      const avatarUrl = avatars[id] || (meta.name && avatars[meta.name.trim().toLowerCase()]) || meta.avatar || meta.thumb || "";
+      if (avatarUrl) {
+        const titleEl = document.getElementById("title");
+        const aImg = document.createElement("img");
+        aImg.className = "artist-header-badge";
+        aImg.src = avatarUrl;
+        aImg.alt = data.title;
+        titleEl.prepend(aImg);
+      }
+    }
+
+    // 미술관 도시에 심층 분석 렌더링 (RULE #78 규격)
+    if (type === "museum") {
+      const museumDossiers = await LA.get("museum_dossiers.json").catch(() => ({}));
+      const mData = museumDossiers[id] || null;
+      if (mData) {
+        document.getElementById("desc").style.display = "none";
+        const mEl = document.getElementById("museumDossier");
+        const facts = [["설립", mData.founded], ["건축", [mData.architect, mData.style].filter(Boolean).join(" · ")], ["주소", mData.address || mData.city], ["관람 시간", mData.hours], ["입장료", mData.admission]]
+          .filter(([, v]) => v && String(v).trim() && v !== "-");
+        mEl.innerHTML = `
+          <div class="museum-dossier-card">
+            ${mData.intro ? `<p class="desc" id="introDesc" style="margin-top:4px">${esc(mData.intro)}</p>` : ""}
+            ${facts.length ? `<dl class="museum-facts-grid" style="margin-top:18px">${facts.map(([k, v]) => `<div class="m-fact-item"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+
+            ${mData.highlights && mData.highlights.length ? `
+              <div class="m-highlights">
+                <span style="font-size:12px; color:rgba(255,255,255,0.6); margin-right:4px;">대표 소장작:</span>
+                ${mData.highlights.map(h => `<span class="m-highlight-badge">${esc(h)}</span>`).join('')}
+              </div>
+            ` : ''}
+
+            <div class="m-actions-row">
+              ${mData.maps_url ? `<a class="m-action-btn" href="${esc(mData.maps_url)}" target="_blank" rel="noopener">지도에서 보기 ↗</a>` : ''}
+              ${mData.streetview_url ? `<a class="m-action-btn" href="${esc(mData.streetview_url)}" target="_blank" rel="noopener">스트리트 뷰로 건물 보기 ↗</a>` : ''}
+            </div>
+          </div>
+        `;
+        clampToggle(document.getElementById("introDesc"));
+      }
+    }
+
+    const hero = document.getElementById("hero");
+    // 작가: 1순위 초상화(위키백과 대표 이미지 → 작가 사전 아바타), 2순위 대표작 / 그 밖: 대표 이미지
+    const portrait = type === "artist" ? (meta.portrait || meta.avatar) : "";
+    if (portrait) {
+      hero.classList.add("has-portrait");
+      hero.insertAdjacentHTML("afterbegin", img(portrait, "", "bgimg", 'loading="eager"') +
+        img(portrait, (meta.name || "") + " 초상", "portrait", 'loading="eager" fetchpriority="high"'));
+      const pi = hero.querySelector(".portrait");
+      let triedOrig = false;
+      pi.addEventListener("error", () => {
+        // 원본이 1280px 보다 작으면 위키미디어가 큰 썸네일을 거절한다 → 원본 주소로 한 번 더
+        if (!triedOrig && meta.portrait_orig) { triedOrig = true; hero.querySelectorAll(".bgimg,.portrait").forEach((n) => { n.src = meta.portrait_orig; }); return; }
+        hero.classList.remove("has-portrait"); hero.querySelectorAll(".bgimg,.portrait").forEach((n) => n.remove());
+        const c = meta.cover || (data.items[0] && data.items[0].im); const ci = data.items.find((x) => x.im === c || x.th === c); if (c) hero.insertAdjacentHTML("afterbegin", img(c, "", "bgimg", LA.fattr(ci) + ' loading="eager" onload="LA.focus(this)"')); });
+    } else {
+      const cover = meta.cover || (data.items[0] && data.items[0].im);
+      const coverItem = data.items.find((x) => x.im === cover || x.th === cover);
+      if (cover) hero.insertAdjacentHTML("afterbegin", img(cover, "", "bgimg", LA.fattr(coverItem) + ' loading="eager" fetchpriority="high" onload="LA.focus(this)"'));
+      if (type === "artist" && data.items[0]) hero.insertAdjacentHTML("beforeend", `<a class="hero-credit" href="${LA.workUrl(data.items[0].i, ref)}">대표작 · ${esc(data.items[0].t)}</a>`);
+    }
+    document.getElementById("actions").innerHTML = `
+      <a class="btn btn-primary btn-lg" href="${LA.frameUrl({ list: ref })}">${icon("play")}액자로 재생</a>
+      <a class="btn btn-ghost btn-lg" href="${LA.frameUrl({ list: ref, docent: true })}">${icon("headphones")}도슨트와 함께</a>`;
+    const isPhoto = meta.group === "photo";
+    document.getElementById("count").textContent = isPhoto ? `사진 ${fmt(data.count)}장` : `작품 ${fmt(data.count)}점`;
+    if (isPhoto) document.getElementById("kind").textContent = "PHOTO · 사진 갤러리";
+
+    const PAGE = 48;
+    let shown = 0, items = data.items.slice();
+    let sortV = "default", docOnly = false;
+    const grid = document.getElementById("grid"), more = document.getElementById("more");
+    const yr = (x) => { const m = String(x.y || "").match(/\d{3,4}/); return m ? +m[0] : null; };
+    // 도슨트 필터(목록 항목의 s=한국어 해설 있음) + 정렬을 함께 적용한다.
+    function refilter() {
+      items = data.items.slice();
+      if (docOnly) items = items.filter((w) => w.s);
+      if (sortV === "old") items.sort((a, b) => (yr(a) ?? 1e4) - (yr(b) ?? 1e4));
+      if (sortV === "new") items.sort((a, b) => (yr(b) ?? -1) - (yr(a) ?? -1));
+      if (sortV === "title") items.sort((a, b) => a.t.localeCompare(b.t, "ko"));
+      document.getElementById("count").textContent = docOnly
+        ? (isPhoto ? `도슨트 있는 사진 ${fmt(items.length)}장` : `도슨트 있는 작품 ${fmt(items.length)}점`)
+        : (isPhoto ? `사진 ${fmt(data.count)}장` : `작품 ${fmt(data.count)}점`);
+      draw(true);
+    }
+    // 해설 있는 작품이 한 점이라도 있을 때만 토글을 보인다.
+    const docN = data.items.filter((w) => w.s).length;
+    if (docN) {
+      document.getElementById("docOnlyWrap").style.display = "";
+      document.getElementById("docOnlyN").textContent = `(${fmt(docN)}점)`;
+    }
+    document.getElementById("docOnly").addEventListener("change", (e) => { docOnly = e.target.checked; refilter(); });
+    function draw(reset) {
+      if (reset) { grid.innerHTML = ""; shown = 0; }
+      const chunk = items.slice(shown, shown + PAGE);
+      grid.insertAdjacentHTML("beforeend", chunk.map((w) => `
+        <a class="work-tile" href="${LA.workUrl(w.i, ref)}">
+          <div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"', { w: 260, fb: [w.im] })}</div>
+          <p class="t">${esc(w.t)}</p>
+          <p class="a">${esc(type === "artist" ? (w.y || "") + (w.m ? " · " + w.m : "") : w.a + (w.y ? ", " + w.y : ""))}</p>
+          ${w.s ? '<span class="badge docent">한국어 해설</span>' : ""}
+        </a>`).join(""));
+      shown += chunk.length;
+      more.hidden = shown >= items.length;
+      more.textContent = `더 보기 (${fmt(items.length - shown)}점 남음)`;
+    }
+    document.getElementById("sort").addEventListener("change", (e) => { sortV = e.target.value; refilter(); });
+    more.addEventListener("click", () => draw(false));
+    // 스크롤 끝에 가까워지면 자동으로 더 불러오기
+    new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && !more.hidden && draw(false)), { rootMargin: "600px" }).observe(more);
+    draw(true);
+    LA.footer();
+    LA.registerSW();
+  })();
+  </script>
+</body>
+</html>
