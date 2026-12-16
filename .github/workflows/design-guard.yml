@@ -1,0 +1,38 @@
+name: design-guard
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - '**/*.css'
+      - '**/*.js'
+      - '**/*.jsx'
+      - '**/*.ts'
+      - '**/*.tsx'
+      - '**/*.vue'
+      - '.github/workflows/design-guard.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-guard-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  design-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: check-design (경고 모드)
+        continue-on-error: true
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/pyw31337/lets/main/sdk/check-design.mjs -o "$RUNNER_TEMP/check-design.mjs"
+          sha256sum "$RUNNER_TEMP/check-design.mjs"
+          node "$RUNNER_TEMP/check-design.mjs" .
