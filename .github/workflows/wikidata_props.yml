@@ -1,0 +1,23 @@
+name: 위키데이터 속성 찾기 (일회성 조회)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 소장품 번호 속성 검색 (SPARQL)
+        run: |
+          cat > q.rq <<'Q'
+          SELECT ?p ?l ?d WHERE { ?p a wikibase:Property; wikibase:propertyType wikibase:ExternalId; rdfs:label ?l.
+            FILTER(lang(?l)="en" && (CONTAINS(LCASE(?l),"national museum of korea") || CONTAINS(LCASE(?l),"mmca") || CONTAINS(LCASE(?l),"modern and contemporary art") || CONTAINS(LCASE(?l),"emuseum") || CONTAINS(LCASE(?l),"korea") && CONTAINS(LCASE(?l),"museum")))
+            OPTIONAL { ?p schema:description ?d FILTER(lang(?d)="en") } } LIMIT 60
+          Q
+          curl -s -m 90 -A "LetsArt/1.0 (public data collector)" -H "Accept: application/sparql-results+json" --data-urlencode "query@q.rq" https://query.wikidata.org/sparql -o r.json -w "HTTP %{http_code} %{size_download}\n"
+          head -c 300 r.json; echo
+          python3 -c "import json;[print(b['p']['value'].rsplit('/',1)[1],'|',b['l']['value'],'|',b.get('d',{}).get('value','')[:80]) for b in json.load(open('r.json'))['results']['bindings']]"
