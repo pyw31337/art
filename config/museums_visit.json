@@ -9,7 +9,11 @@
   "visit": "https://www.clevelandart.org/visit",
   "admission": "상설 전시 무료",
   "qid": "Q657415",
-  "photo": "Springtime art museum.jpg"
+  "photo": "Springtime art museum.jpg",
+  "admission_amount": 0.0,
+  "admission_currency": "USD",
+  "visit_checked_at": "2026-12-17",
+  "visit_source": "https://www.clevelandart.org/plan-your-visit"
  },
  "met": {
   "name": "메트로폴리탄 미술관",
@@ -50,7 +54,12 @@
   "visit": "https://fitzmuseum.cam.ac.uk/visit-us",
   "admission": "무료",
   "qid": "Q1421440",
-  "photo": "FitzwilliamMuseum.jpg"
+  "photo": "FitzwilliamMuseum.jpg",
+  "hours": "10am–5pm · 12–5pm · 10am–4",
+  "admission_amount": 0.0,
+  "admission_currency": "GBP",
+  "visit_checked_at": "2026-12-17",
+  "visit_source": "https://fitzmuseum.cam.ac.uk/plan-your-visit"
  },
  "nmk": {
   "name": "국립중앙박물관",
@@ -71,7 +80,15 @@
   "url": "https://www.louvre.fr",
   "visit": "https://www.louvre.fr/en/visit",
   "qid": "Q19675",
-  "photo": "Cour Napoléon at night - Louvre.jpg"
+  "photo": "Cour Napoléon at night - Louvre.jpg",
+  "admission_amount": 22.0,
+  "admission_currency": "EUR",
+  "admission_krw": 31826,
+  "fx_rate_krw": 1446.65,
+  "fx_date": "2026-12-16",
+  "admission": "성인 €22 (약 31,826원 · 2026-12-16 환율)",
+  "visit_checked_at": "2026-12-17",
+  "visit_source": "https://www.louvre.fr/en/visit"
  },
  "louvre_paris": {
   "name": "로댕 미술관",
@@ -111,7 +128,9 @@
   "url": "https://www.nasjonalmuseet.no",
   "visit": "https://www.nasjonalmuseet.no/en/visit/",
   "qid": "Q1132918",
-  "photo": "Nye Nasjonalmuseet (2022) (2).jpg"
+  "photo": "Nye Nasjonalmuseet (2022) (2).jpg",
+  "visit_checked_at": "2026-12-17",
+  "visit_source": "https://www.nasjonalmuseet.no/en/"
  },
  "belvedere": {
   "name": "벨베데레 궁전 미술관",
@@ -121,7 +140,16 @@
   "url": "https://www.belvedere.at",
   "visit": "https://www.belvedere.at/en/visit",
   "qid": "Q303139",
-  "photo": "Wien - Schloss Belvedere, oberes (1).JPG"
+  "photo": "Wien - Schloss Belvedere, oberes (1).JPG",
+  "hours": "9am–6pm · 10am–6pm",
+  "admission_amount": 19.0,
+  "admission_currency": "EUR",
+  "admission_krw": 27486,
+  "fx_rate_krw": 1446.65,
+  "fx_date": "2026-12-16",
+  "admission": "성인 €19 (약 27,486원 · 2026-12-16 환율)",
+  "visit_checked_at": "2026-12-17",
+  "visit_source": "https://www.belvedere.at/en/visit"
  },
  "nga": {
   "name": "워싱턴 내셔널 갤러리",
@@ -137,7 +165,13 @@
   "city": "미국 워싱턴 D.C.",
   "qid": "Q1192305",
   "photo": "2008-0601-DC-NatlPortGall.jpg",
-  "url": "https://americanart.si.edu"
+  "url": "https://americanart.si.edu",
+  "hours": "11:30am–7:00 · 10:00am–5:30",
+  "admission_amount": 0.0,
+  "admission_currency": "USD",
+  "admission": "무료",
+  "visit_checked_at": "2026-12-17",
+  "visit_source": "https://americanart.si.edu"
  },
  "si_npg": {
   "name": "스미소니언 국립 초상화 갤러리",
@@ -153,7 +187,13 @@
   "city": "미국 뉴욕",
   "qid": "Q1129820",
   "photo": "Cooper-Hewitt-MattFlynnAHHP.jpg",
-  "url": "https://www.cooperhewitt.org"
+  "url": "https://www.cooperhewitt.org",
+  "hours": "10am–6pm",
+  "admission_amount": 0.0,
+  "admission_currency": "USD",
+  "admission": "무료",
+  "visit_checked_at": "2026-12-17",
+  "visit_source": "https://www.cooperhewitt.org"
  },
  "si_hirshhorn": {
   "name": "허시혼 미술관",
