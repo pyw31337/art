@@ -1031,14 +1031,25 @@
   const musicSrc = (t) => (t && /^https?:/i.test(t.src || "") ? t.src : BASE + ((t && t.src) || ""));
   const musicById = (id) => BUILTIN_MUSIC.find((m) => m.id === id);
   const musicShort = (id) => { const m = musicById(id); return m ? m.title.replace(/\s*\(.*\)\s*$/, "") : ""; };
-  // 사조별 작가 (facets.artists 의 id). 목록에 없는 id는 자동으로 빠진다
+// 사조·시대 카테고리 (순서대로). 작가별 분류는 빌드 때 전체 작가를 대상으로
+  // scripts/lib/movement.py 가 정해 data/v2/artist_movements.json (작가 id → 카테고리 id)
+  // 으로 내보낸다. 모든 작가가 정확히 한 카테고리에 들어가므로 합계가 전체 작가 수와 같다.
   const MOVEMENTS = [
-    { id: "impression", name: "인상주의", ids: ["a-claude-monet", "a-auguste-renoir", "a-edgar-degas", "a-camille-pissarro", "a-alfred-sisley", "a-edouard-manet", "a-berthe-morisot", "a-mary-cassatt"] },
-    { id: "post", name: "후기 인상주의", ids: ["a-vincent-van-gogh", "a-paul-cezanne", "a-paul-gauguin", "a-georges-seurat", "a-henri-de-toulouse-lautrec", "a-paul-signac"] },
-    { id: "baroque", name: "바로크", ids: ["a-rembrandt-harmenszoon-van-rijn", "a-johannes-vermeer", "a-peter-paul-rubens", "a-diego-velazquez", "a-frans-hals", "a-caravaggio"] },
-    { id: "joseon", name: "조선", ids: ["a-0d8e19d0a2", "a-e2f36b8dbc", "a-c17cfd357b", "a-b20295b20d", "a-ee63b4f069", "a-ce6a415c06", "a-94a0e0e2c0"] },
-    { id: "fin", name: "세기말", ids: ["a-gustav-klimt", "a-edvard-munch", "a-egon-schiele"] },
-    { id: "renaissance", name: "르네상스", ids: ["a-leonardo-da-vinci", "a-sandro-botticelli", "a-albrecht-durer", "a-jan-van-eyck", "a-titian"] },
+    { id: "medieval", name: "고대·중세" },
+    { id: "renaissance", name: "르네상스" },
+    { id: "baroque", name: "바로크" },
+    { id: "joseon", name: "조선" },
+    { id: "asia-traditional", name: "아시아 전통" },
+    { id: "rococo", name: "로코코·신고전" },
+    { id: "romantic", name: "낭만·사실" },
+    { id: "impression", name: "인상주의" },
+    { id: "post", name: "후기 인상주의" },
+    { id: "fin", name: "세기말" },
+    { id: "late19", name: "19세기 후반" },
+    { id: "korean-modern", name: "한국 근현대" },
+    { id: "asia-modern", name: "아시아 근현대" },
+    { id: "modern", name: "20세기·현대" },
+    { id: "unknown", name: "시대 미상" },
   ];
   // 테마 탭의 그룹 (순서대로). 데이터에 facets.theme_groups [{id,name,desc}] 가 있으면 그 이름·설명·순서가 먼저.
   const THEME_GROUP_DEFAULTS = [
