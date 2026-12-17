@@ -1,0 +1,42 @@
+name: 미술관 관람 정보 매일 수집
+
+# 관람시간·입장료를 공식 방문 페이지에서 매일 수집해 현지 가격과
+# 환율로 환산한 원화를 config/museums_visit.json 에 최신화하고 배포한다.
+on:
+  schedule:
+    - cron: '10 21 * * *'  # 매일 06:10 KST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: museum-visit-daily
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 관람시간·입장료 수집 (현지 가격 + 원화 환산)
+        run: python3 scripts/enrich/museum_visit_info.py
+      - name: 변경이 있으면 커밋하고 배포
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/museums_visit.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋·배포 생략"
+            exit 0
+          fi
+          git commit -m "미술관 관람시간·입장료 최신화 (현지 가격·원화 환산)"
+          git push
+          gh workflow run pages_slim.yml --ref main
