@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "config" / "museums_visit.json"
 KST = timezone(timedelta(hours=9))
-UA = {"User-Agent": "Mozilla/5.0 (compatible; lets-art/1.0)", "Accept-Language": "en"}
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36", "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9,ko;q=0.8"}
 
 CURRENCY = {
     "louvre": "EUR", "louvre_paris": "EUR", "uffizi": "EUR", "prado": "EUR",
@@ -28,6 +28,15 @@ FREE = {"cma", "british_museum", "nmk", "nga", "si_saam", "si_npg", "si_cooper",
         "si_hirshhorn", "si_nmaahc", "si_nmah", "si_african"}
 SYMBOL = {"USD": "$", "EUR": "€", "GBP": "£", "NOK": "kr ", "KRW": "₩"}
 RANGE = {"USD": (5, 80), "EUR": (3, 60), "GBP": (3, 60), "NOK": (50, 500), "KRW": (1000, 50000)}
+# 방문 페이지가 막히거나 비어 있을 때 추가로 시도할 공식 주소
+ALT = {
+    "nga": "https://www.nga.gov/visit.html",
+    "si_npg": "https://npg.si.edu/visit",
+    "si_hirshhorn": "https://hirshhorn.si.edu/visit/",
+    "si_nmaahc": "https://nmaahc.si.edu/visit",
+    "si_nmah": "https://americanhistory.si.edu/visit",
+    "si_african": "https://africa.si.edu/visit",
+}
 
 
 def fetch(url):
@@ -57,17 +66,17 @@ def windows(text, keywords, width=420):
 
 
 TIME = re.compile(
-    r"(\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)?)\s*[\u2013\u2014-]\s*"
-    r"(\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)?)", re.I)
+    r"(\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)?)\s*[\u2013\u2014-]\s*"
+    r"(\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)?)", re.I)
 
 
 def parse_hours(text):
     found = []
-    for _kw, win in windows(text, ["opening hours", "museum hours", "hours", "open daily", "open"]):
+    for _kw, win in windows(text, ["opening hours", "museum hours", "hours", "open daily", "open", "관람시간", "관람 시간", "운영시간"]):
         for a, b in TIME.findall(win):
-            if not (":" in a + b or re.search(r"am|pm", a + b, re.I)):
+            if not (re.search(r"[:.]\d{2}", a + b) or re.search(r"am|pm", a + b, re.I)):
                 continue
-            norm = lambda s: re.sub(r"\s+", "", s.lower().replace("a.m.", "am").replace("p.m.", "pm"))
+            norm = lambda s: re.sub(r"(\d)\.(\d{2})", r"\1:\2", re.sub(r"\s+", "", s.lower().replace("a.m.", "am").replace("p.m.", "pm")))
             item = f"{norm(a)}–{norm(b)}"
             if item not in found:
                 found.append(item)
@@ -99,6 +108,7 @@ def parse_price(mid, text):
     pats = [
         re.compile(re.escape(sym) + r"\s*(\d[\d.,]*)") ,
         re.compile(r"(\d[\d.,]*)\s*(?:" + re.escape(sym) + r"|" + cur + r")\b"),
+        re.compile(r"(\d[\d.,]*)\s*,-"),
     ]
     scores = Counter()
     for kw, win in windows(text, ["adult", "general admission", "admission", "tickets", "entrance fee", "ticket"]):
@@ -127,6 +137,17 @@ def fmt_amount(amt):
     return f"{amt:,.0f}" if amt == int(amt) else f"{amt:,.2f}"
 
 
+def fetch_any(urls):
+    last = None
+    for url in urls:  # 방문 페이지가 막히면 대체·홈 주소까지 시도한다
+        try:
+            return fetch(url)
+        except Exception as e:
+            last = e
+            print(f"{url} 수집 실패 ({e})", file=sys.stderr)
+    raise last
+
+
 def main():
     data = json.loads(CONFIG.read_text(encoding="utf-8"))
     today = datetime.now(KST).date().isoformat()
@@ -135,11 +156,15 @@ def main():
     for mid, m in data.items():
         if not isinstance(m, dict) or not (m.get("visit") or m.get("url")):
             continue
-        url = m.get("visit") or m["url"]
-        try:
-            page, final_url = fetch(url)
-        except Exception as e:  # 한 곳이 막혀도 나머지는 계속 수집한다
-            print(f"{mid}: 수집 실패 ({e}) — 기존 값 유지", file=sys.stderr)
+        urls = list(dict.fromkeys([u for u in (m.get("visit"), ALT.get(mid), m.get("url")) if u]))
+        page = final_url = None
+        for url in urls:  # 방문 페이지가 막히면 대체·홈 주소까지 시도한다
+            try:
+                    page, final_url = fetch_any(urls)
+                break
+            except Exception as e:
+                print(f"{mid}: {url} 수집 실패 ({e})", file=sys.stderr)
+        if page is None:
             kept += 1
             continue
         text = text_of(page)
