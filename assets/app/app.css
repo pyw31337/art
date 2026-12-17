@@ -256,9 +256,9 @@ a:hover .ph > img { transform: scale(1.035); }
 .mood .badge { position: absolute; left: 18px; top: 18px; z-index: 1; }
 .mood .pb { top: 16px; bottom: auto; }
 
-/* 작품 타일 (컬렉션 그리드) — 그림 비율을 지키는 메이슨리 */
-.grid { columns: 5 220px; column-gap: var(--lds-sp-6, 24px); }
-.grid > * { break-inside: avoid; margin-bottom: var(--lds-sp-8, 32px); }
+/* 작품 타일 (컬렉션 그리드) — 그림 비율을 지키는 메이슨리. 열은 collection.html 이 직접 만들어 붙인다 (CSS columns 는 더 불러올 때마다 전체를 다시 나눠 순서가 섞인다) */
+.grid { display: flex; align-items: flex-start; gap: var(--lds-sp-6, 24px); }
+.grid > .grid-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--lds-sp-8, 32px); }
 .work-tile { display: block; }
 .work-tile .frame { border-radius: var(--r-sm); overflow: hidden; background: var(--bg-2); position: relative; }
 .work-tile img { width: 100%; height: auto; min-height: 120px; object-fit: cover; transition: transform .5s ease; }
@@ -407,8 +407,8 @@ img.img-miss { opacity: 0 !important; }
   .themes > * { scroll-snap-align: start; }
   .ptabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
   .ptabs::-webkit-scrollbar { display: none; }
-  .grid { columns: 2; column-gap: var(--lds-sp-3, 12px); }
-  .grid > * { margin-bottom: var(--lds-sp-5, 20px); }
+  .grid { gap: var(--lds-sp-3, 12px); }
+  .grid > .grid-col { gap: var(--lds-sp-5, 20px); }
   .row { grid-auto-columns: 62%; }
   .row.cols-5, .row.cols-6 { grid-auto-columns: 42%; }
   .panel { padding: var(--lds-sp-6, 24px) var(--lds-sp-5, 20px); border-radius: var(--lds-r-xl, 24px); }

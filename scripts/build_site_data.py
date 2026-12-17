@@ -1089,7 +1089,24 @@ def main():
     dump(OUT / "artist_avatars.json", {a["id"]: a["avatar"] for a in artists if a.get("avatar")})
     # 작가 국적 → 국가 묶음 (둘러보기 '작가' 탭의 국적 필터). 국적이 비면 이름으로 판단한다 (scripts/lib/nation.py)
     from lib.nation import nation_group
-    dump(OUT / "artist_nations.json", {a["id"]: nation_group(a.get("nation", ""), a.get("name", ""), a.get("name_en", "")) for a in artists})
+    artist_nations = {a["id"]: nation_group(a.get("nation", ""), a.get("name", ""), a.get("name_en", "")) for a in artists}
+    dump(OUT / "artist_nations.json", artist_nations)
+    # 작가 사조·시대 분류 (둘러보기 '작가' 탭·홈 작가 탭). 전체 작가를 정확히 한 카테고리에
+    # 넣으므로 카테고리 합계 = 전체 작가 수다 (scripts/lib/movement.py).
+    from lib.movement import CATEGORIES as MOVEMENT_CATEGORIES, classify_artist
+    artist_movements = {}
+    for a in artists:
+        facts = (profiles.get(a["id"]) or {}).get("facts") or {}
+        artist_movements[a["id"]] = classify_artist(
+            artist_id=a["id"], name=a.get("name", ""), name_en=a.get("name_en", ""),
+            nation_group=artist_nations.get(a["id"], ""), nation=a.get("nation", ""),
+            movements=[a.get("movement") or ""] + list(facts.get("movements") or []),
+            life=a.get("life", ""), birth=facts.get("birth"), death=facts.get("death"),
+            work_years=[w.get("year_n") for w in by_artist.get(a["id"], [])])
+    dump(OUT / "artist_movements.json", artist_movements)
+    _mv_counts = Counter(artist_movements.values())
+    print(f"작가 사조·시대 분류 {len(artist_movements):,}명 = "
+          + " · ".join(f"{name} {_mv_counts.get(cid, 0):,}" for cid, name in MOVEMENT_CATEGORIES))
     dump(OUT / "artist_avatar_sources.json", avatar_src)  # scripts/media/cache_avatars.py 가 R2 WebP 로 만든다
     dump(OUT / "museum_photo_sources.json", museum_photo_src)  # 같은 스크립트가 건물 사진도 R2 WebP 로
     dump(OUT / "museum_dossiers.json", dossiers)

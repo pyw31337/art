@@ -127,6 +127,24 @@ if hl.exists():
     else:
         notes.append("… 오늘의 명작 이용조건 표시(u)가 없는 예전 형식 데이터 — 비율 검사는 건너뜀")
 
+# 4-1) 작가 사조·시대 분류: 모든 작가가 정확히 한 카테고리에 들어가고, 합계 = 전체, 조선 > 0
+facets = load(V2 / "facets.json")
+artist_movements = load(V2 / "artist_movements.json")
+artist_ids = [a["id"] for a in facets.get("artists", [])]
+check(set(artist_movements) == set(artist_ids),
+      f"사조 분류 작가 집합 = 전체 작가 ({len(artist_movements):,}명 / {len(artist_ids):,}명)")
+_mv_counts: dict = {}
+for _cid in artist_movements.values():
+    _mv_counts[_cid] = _mv_counts.get(_cid, 0) + 1
+check(sum(_mv_counts.values()) == len(artist_ids),
+      f"사조 카테고리 합계 {sum(_mv_counts.values()):,}명 = 전체 {len(artist_ids):,}명")
+check(_mv_counts.get("joseon", 0) > 0, f"조선 작가 {_mv_counts.get('joseon', 0):,}명 (0보다 큼)")
+_known = {"medieval", "renaissance", "baroque", "joseon", "asia-traditional", "rococo",
+          "romantic", "impression", "post", "fin", "late19", "korean-modern",
+          "asia-modern", "modern", "unknown"}
+check(set(_mv_counts) <= _known, f"사조 카테고리 id가 알려진 목록 안에 있음 {sorted(set(_mv_counts) - _known)}")
+notes.append("… 사조·시대 분류: " + " · ".join(f"{k} {v:,}" for k, v in sorted(_mv_counts.items(), key=lambda x: -x[1])))
+
 # 5) 작품 상세 샤드 하나를 열어 형식 확인
 shards = sorted((V2 / "works").glob("*.json"))
 check(len(shards) > 0, f"작품 샤드 {len(shards)}개")

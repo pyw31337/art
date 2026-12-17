@@ -9,7 +9,7 @@
   <title>컬렉션 · 렛츠아트</title>
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261212a">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261217a">
   <link rel="stylesheet" href="assets/app/pages.css?v=20261212a">
   <style>
     /* 컬렉션(미술관·작가·테마·시대) — v2: 대표 이미지 머리말 + 종이 톤 본문 */
@@ -489,20 +489,52 @@
       document.getElementById("docOnlyN").textContent = `(${fmt(docN)}점)`;
     }
     document.getElementById("docOnly").addEventListener("change", (e) => { docOnly = e.target.checked; refilter(); });
-    function draw(reset) {
-      if (reset) { grid.innerHTML = ""; shown = 0; }
-      const chunk = items.slice(shown, shown + PAGE);
-      grid.insertAdjacentHTML("beforeend", chunk.map((w) => `
+    // 메이슨리 열을 직접 만들어 가장 짧은 열에 차례로 붙인다. CSS columns 는
+    // 항목을 더 붙일 때마다 전체를 다시 나눠, 이미 본 작품이 뒤죽박죽 섞여 보인다.
+    let cols = [], colH = [];
+    const colCount = () => innerWidth <= 820 ? 2 : Math.max(2, Math.min(5, Math.floor((grid.clientWidth + 24) / 244)));
+    function buildCols() {
+      grid.innerHTML = ""; cols = []; colH = [];
+      for (let i = 0; i < colCount(); i++) {
+        const c = document.createElement("div"); c.className = "grid-col";
+        grid.appendChild(c); cols.push(c); colH.push(0);
+      }
+    }
+    const tile = (w) => `
         <a class="work-tile" href="${LA.workUrl(w.i, ref)}">
-          <div class="frame">${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"', { w: 260, fb: [w.im] })}</div>
+          <div class="frame"${w.r ? ` style="aspect-ratio:${w.r}"` : ""}>${img(w.th, w.t, "", LA.fattr(w) + ' data-tall="crop" onload="LA.focus(this)"', { w: 260, fb: [w.im] })}</div>
           <p class="t">${esc(w.t)}</p>
           <p class="a">${esc(type === "artist" ? (w.y || "") + (w.m ? " · " + w.m : "") : w.a + (w.y ? ", " + w.y : ""))}</p>
           ${w.s ? '<span class="badge docent">한국어 해설</span>' : ""}
-        </a>`).join(""));
+        </a>`;
+    function appendChunk(chunk) {
+      if (!cols.length) buildCols();
+      const colW = cols[0].clientWidth || 220;
+      for (const w of chunk) {
+        let k = 0;
+        for (let i = 1; i < colH.length; i++) if (colH[i] < colH[k]) k = i;
+        cols[k].insertAdjacentHTML("beforeend", tile(w));
+        colH[k] += colW / (w.r || 1.25) + 76;  // 이미지 높이 + 제목·작가·여백 어림
+      }
+    }
+    function draw(reset) {
+      if (reset) { buildCols(); shown = 0; }
+      const chunk = items.slice(shown, shown + PAGE);
+      appendChunk(chunk);
       shown += chunk.length;
       more.hidden = shown >= items.length;
       more.textContent = `더 보기 (${fmt(items.length - shown)}점 남음)`;
     }
+    // 창 너비가 바뀌어 열 수가 달라질 때만, 본 만큼을 원래 순서대로 다시 나눈다.
+    let resizeT = null;
+    addEventListener("resize", () => {
+      clearTimeout(resizeT);
+      resizeT = setTimeout(() => {
+        if (!shown || colCount() === cols.length) return;
+        const keep = items.slice(0, shown);
+        buildCols(); appendChunk(keep);
+      }, 200);
+    });
     document.getElementById("sort").addEventListener("change", (e) => { sortV = e.target.value; refilter(); });
     more.addEventListener("click", () => draw(false));
     // 스크롤 끝에 가까워지면 자동으로 더 불러오기

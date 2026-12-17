@@ -313,7 +313,7 @@
 
     /* 히어로·첫 페인트가 끝난 뒤에 목록 JSON(2.4MB raw / 700KB gzip)을 받는다.
        같은 시점에 받으면 히어로 이미지와 대역폭을 나눠 첫 화면이 늦어진다(2026-12-13). */
-    const startSections = () => Promise.all([LA.facets(), LA.stats(), LA.list("special:docent").catch(() => null), LA.get("eras.json").catch(() => null)]).then(([F, ST, DOC, ERAS]) => {
+    const startSections = () => Promise.all([LA.facets(), LA.stats(), LA.list("special:docent").catch(() => null), LA.get("eras.json").catch(() => null), LA.get("artist_movements.json").catch(() => ({}))]).then(([F, ST, DOC, ERAS, MV]) => {
       const themeById = Object.fromEntries(F.themes.map((t) => [t.id, t]));
       const artistById = Object.fromEntries(F.artists.map((a) => [a.id, a]));
 
@@ -444,9 +444,11 @@
         }).join("");
       });
 
-      // ---------- 작가 (작품 많은 작가 + 사조별)
-      const movOf = (id) => (LA.MOVEMENTS.find((mv) => mv.ids.includes(id)) || {}).name;
-      const tabs = [{ id: "top", name: "작품 많은 작가", ids: F.artists.filter((a) => !/unidentified|unknown|anonymous|미상|익명/i.test(a.name || "")).slice(0, 6).map((a) => a.id) }].concat(LA.MOVEMENTS);
+      // ---------- 작가 (작품 많은 작가 + 사조·시대별)
+      const movOf = (id) => (LA.MOVEMENTS.find((mv) => mv.id === (MV || {})[id]) || {}).name;
+      const named = F.artists.filter((a) => !/unidentified|unknown|anonymous|미상|익명/i.test(a.name || ""));
+      const tabs = [{ id: "top", name: "작품 많은 작가", ids: named.slice(0, 6).map((a) => a.id) }]
+        .concat(LA.MOVEMENTS.map((m) => ({ id: m.id, name: m.name, ids: named.filter((a) => (MV || {})[a.id] === m.id).slice(0, 6).map((a) => a.id) })).filter((t) => t.ids.length));
       document.getElementById("artAll").textContent = `${fmt(F.artists.length)}명 모두 보기 →`;
       const artTabs = document.getElementById("artTabs");
       artTabs.innerHTML = tabs.map((t, i) => `<button type="button" role="tab" data-t="${t.id}" aria-selected="${i === 0}">${esc(t.name)}</button>`).join("");
