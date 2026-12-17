@@ -194,7 +194,9 @@ def classify_artist(*, artist_id="", name="", name_en="", nation_group="", natio
             if year < 1392:
                 return "medieval"
             return "joseon" if year <= 1910 else "korean-modern"
-        return "joseon" if joseon_name else "unknown"
+        # 생몰·작품 연도가 없는 한국 작가는 대부분 근현대 작가다 (조선 화가는
+        # 생몰이 있거나 위 이름 목록에 있다). '시대 미상'에 묻지 않는다.
+        return "joseon" if joseon_name else "korean-modern"
 
     # 일본·중국과 그 밖의 아시아 전통 회화는 서양 사조명으로 부르지 않는다.
     is_asia = group in ASIA_GROUPS or (
