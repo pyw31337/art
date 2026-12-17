@@ -75706,7 +75706,7 @@
     "sig": "",
     "ko_title": "",
     "en_title": "",
-    "fetched": "2026-12-11"
+    "fetched": "2026-12-17"
   },
   "a-ignacio-zuloaga": {
     "wiki": {
@@ -90214,7 +90214,7 @@
     "sig": "",
     "ko_title": "",
     "en_title": "",
-    "fetched": "2026-12-11"
+    "fetched": "2026-12-17"
   },
   "a-jiang-tingxi": {
     "wiki_fetched": "2026-12-04",
@@ -122494,7 +122494,7 @@
     "sig": "",
     "ko_title": "",
     "en_title": "",
-    "fetched": "2026-12-11"
+    "fetched": "2026-12-17"
   },
   "a-nicolaas-verkolje": {
     "wiki_fetched": "2026-12-04",
@@ -141013,7 +141013,7 @@
     "sig": "",
     "ko_title": "",
     "en_title": "",
-    "fetched": "2026-12-11"
+    "fetched": "2026-12-17"
   },
   "a-sandor-bihari": {
     "wiki_fetched": "2026-12-04",
@@ -161663,14 +161663,19 @@
       ]
     },
     "wiki_fetched": "2026-12-11",
-    "qid": "Q12612838",
-    "facts": {},
+    "qid": "Q16183741",
+    "facts": {
+      "birth": "1581",
+      "occupations": [
+        "화가"
+      ]
+    },
     "p18": "",
     "p18_orig": "",
     "sig": "",
-    "ko_title": "이징",
+    "ko_title": "이징 (화가)",
     "en_title": "",
-    "fetched": "2026-12-11"
+    "fetched": "2026-12-17"
   },
   "a-yi-sumun": {
     "miss": "2026-12-01",
@@ -162717,5 +162722,851 @@
   "a-zurich-pottery-and-porcelain-factory": {
     "wiki_fetched": "2026-12-10",
     "miss": "2026-12-11"
+  },
+  "a-gheorghe-tattarescu": {
+    "qid": "Q2441977",
+    "facts": {
+      "birth": "1820-10-01",
+      "death": "1894-10-24",
+      "birthplace": "폭샤니",
+      "deathplace": "부쿠레슈티",
+      "birth_coord": "Point(27.179722222 45.699722222)",
+      "death_coord": "Point(26.097777777 44.413361111)",
+      "nationality": [
+        "루마니아"
+      ],
+      "movements": [
+        "신고전주의",
+        "아카데믹 미술"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Gheorghe_Tattarescu_-_Autoportret02.jpg/1280px-Gheorghe_Tattarescu_-_Autoportret02.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Gheorghe%20Tattarescu%20-%20Autoportret02.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Gheorghe_Tattarescu_-_Semnatura.jpg/500px-Gheorghe_Tattarescu_-_Semnatura.jpg",
+    "ko_title": "게오르게 타타레스쿠",
+    "en_title": "Gheorghe Tattarescu",
+    "fetched": "2026-12-17"
+  },
+  "a-elena-popea": {
+    "qid": "Q14541190",
+    "facts": {
+      "birth": "1879-04-15",
+      "death": "1941-06-19",
+      "birthplace": "브라쇼브",
+      "deathplace": "부쿠레슈티",
+      "birth_coord": "Point(25.610555555 45.652222222)",
+      "death_coord": "Point(26.097777777 44.413361111)",
+      "nationality": [
+        "루마니아"
+      ],
+      "movements": [
+        "인상주의",
+        "후기인상주의"
+      ],
+      "teachers": [
+        "앙드레 로트",
+        "뤼시앵 시몽"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Elena_Popea_-_Autoportret.png/1280px-Elena_Popea_-_Autoportret.png",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Elena%20Popea%20-%20Autoportret.png",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Elena Popea",
+    "fetched": "2026-12-17"
+  },
+  "a-merja-wesander": {
+    "qid": "Q137351571",
+    "facts": {
+      "occupations": [
+        "사진가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17"
+  },
+  "a-micaela-eleutheriade": {
+    "qid": "Q12735367",
+    "facts": {
+      "birth": "1900-06-17",
+      "death": "1982-12-11",
+      "birthplace": "부쿠레슈티",
+      "deathplace": "부쿠레슈티",
+      "birth_coord": "Point(26.097777777 44.413361111)",
+      "death_coord": "Point(26.097777777 44.413361111)",
+      "nationality": [
+        "루마니아"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Portret_Micaela_Eleutheriade_%281%29.jpg/1280px-Portret_Micaela_Eleutheriade_%281%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Portret%20Micaela%20Eleutheriade%20%281%29.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Micaela Eleutheriade",
+    "fetched": "2026-12-17"
+  },
+  "a-theodor-pallady": {
+    "qid": "Q568284",
+    "facts": {
+      "birth": "1871-04-11",
+      "death": "1956-08-16",
+      "birthplace": "이아시",
+      "deathplace": "부쿠레슈티",
+      "birth_coord": "Point(27.588888888 47.162222222)",
+      "death_coord": "Point(26.097777777 44.413361111)",
+      "nationality": [
+        "루마니아"
+      ],
+      "movements": [
+        "후기인상주의"
+      ],
+      "teachers": [
+        "귀스타브 모로",
+        "피에르 퓌뷔 드 샤반"
+      ],
+      "influenced_by": [
+        "앙리 마티스",
+        "폴 세잔"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Theodor_Pallady_2021_stampsheet_of_Romania_2.jpg/1280px-Theodor_Pallady_2021_stampsheet_of_Romania_2.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Theodor%20Pallady%202021%20stampsheet%20of%20Romania%202.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Theodor Pallady",
+    "fetched": "2026-12-17"
+  },
+  "a-alexandre-bida": {
+    "qid": "Q2350977",
+    "facts": {
+      "birth": "1813-10-03",
+      "death": "1895-01-02",
+      "birthplace": "툴루즈",
+      "deathplace": "Buhl",
+      "birth_coord": "Point(1.443333333 43.604444444)",
+      "death_coord": "Point(7.186388888 47.927777777)",
+      "nationality": [
+        "프랑스"
+      ],
+      "movements": [
+        "아카데믹 미술"
+      ],
+      "genres": [
+        "역사화"
+      ],
+      "teachers": [
+        "외젠 들라크루아"
+      ],
+      "students": [
+        "장폴 로랑"
+      ],
+      "occupations": [
+        "화가",
+        "에칭화가",
+        "데생화가",
+        "석판화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Alexandre_Bida_par_Etienne_Carjat.png/1280px-Alexandre_Bida_par_Etienne_Carjat.png",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Alexandre%20Bida%20par%20Etienne%20Carjat.png",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Alexandre_Bida_signature.png/500px-Alexandre_Bida_signature.png",
+    "ko_title": "알렉상드르 비다",
+    "en_title": "Alexandre Bida",
+    "fetched": "2026-12-17"
+  },
+  "a-marius-bunescu": {
+    "qid": "Q4099197",
+    "facts": {
+      "birth": "1881-05-15",
+      "death": "1971-03-31",
+      "birthplace": "카라칼",
+      "deathplace": "부쿠레슈티",
+      "birth_coord": "Point(24.347222 44.1125)",
+      "death_coord": "Point(26.097777777 44.413361111)",
+      "nationality": [
+        "루마니아"
+      ],
+      "movements": [
+        "인상주의"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Marius_Bunescu_1981_Romanian_card.jpg/1280px-Marius_Bunescu_1981_Romanian_card.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Marius%20Bunescu%201981%20Romanian%20card.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Marius Bunescu",
+    "fetched": "2026-12-17"
+  },
+  "a-yun-deok-hui": {
+    "qid": "Q12610210",
+    "facts": {
+      "birth": "1685",
+      "nationality": [
+        "조선"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "윤덕희",
+    "en_title": "",
+    "fetched": "2026-12-17"
+  },
+  "a-alexandru-ciucurencu": {
+    "qid": "Q4721120",
+    "facts": {
+      "birth": "1903-09-27",
+      "death": "1977-12-27",
+      "birthplace": "툴체아",
+      "deathplace": "부쿠레슈티",
+      "birth_coord": "Point(28.803611111 45.1775)",
+      "death_coord": "Point(26.097777777 44.413361111)",
+      "nationality": [
+        "루마니아"
+      ],
+      "movements": [
+        "야수파",
+        "후기인상주의"
+      ],
+      "teachers": [
+        "앙드레 로트",
+        "카밀 레수"
+      ],
+      "students": [
+        "호레아 파슈티나"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Alexandru_Ciucurencu.jpg/1280px-Alexandru_Ciucurencu.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Alexandru%20Ciucurencu.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Alexandru Ciucurencu",
+    "fetched": "2026-12-17"
+  },
+  "a-s-conca": {
+    "qid": "Q774781",
+    "facts": {
+      "birth": "1680-01-08",
+      "death": "1764-09-01",
+      "birthplace": "가에타",
+      "deathplace": "나폴리",
+      "birth_coord": "Point(13.566666666 41.216666666)",
+      "death_coord": "Point(14.248611111 40.835833333)",
+      "teachers": [
+        "프란체스코 솔리메나"
+      ],
+      "students": [
+        "폼페오 바토니"
+      ],
+      "occupations": [
+        "화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Sebastian_Conca_Litho.jpg/1280px-Sebastian_Conca_Litho.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Sebastian%20Conca%20Litho.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Sebastiano Conca",
+    "fetched": "2026-12-17"
+  },
+  "a-simo-rista": {
+    "qid": "Q11893546",
+    "facts": {
+      "birth": "1933-05-22",
+      "death": "2021-02-18",
+      "birthplace": "헬싱키",
+      "deathplace": "헬싱키",
+      "birth_coord": "Point(24.9375 60.170833333)",
+      "death_coord": "Point(24.9375 60.170833333)",
+      "nationality": [
+        "핀란드"
+      ],
+      "occupations": [
+        "사진가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Simo-Rista-1983.jpg/1280px-Simo-Rista-1983.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Simo-Rista-1983.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17"
+  },
+  "a-louis-abel-truchet": {
+    "qid": "Q1120855",
+    "facts": {
+      "birth": "1857-12-29",
+      "death": "1918-09-09",
+      "birthplace": "베르사유",
+      "deathplace": "오세르",
+      "birth_coord": "Point(2.135 48.805)",
+      "death_coord": "Point(3.566944444 47.7975)",
+      "nationality": [
+        "프랑스"
+      ],
+      "movements": [
+        "벨 에포크"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "teachers": [
+        "장조제프 뱅자맹콩스탕"
+      ],
+      "occupations": [
+        "화가",
+        "그래픽 예술가",
+        "디자이너",
+        "에칭화가",
+        "석판화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Louis_Abel-Truchet.png/1280px-Louis_Abel-Truchet.png",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Louis%20Abel-Truchet.png",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Abel_truchet.jpg/500px-Abel_truchet.jpg",
+    "ko_title": "",
+    "en_title": "Louis Abel-Truchet",
+    "fetched": "2026-12-17"
+  },
+  "a-sir-henry-cheere": {
+    "qid": "Q7527118",
+    "facts": {
+      "birth": "1703",
+      "death": "1781-01-15",
+      "birthplace": "런던",
+      "deathplace": "런던",
+      "birth_coord": "Point(-0.1275 51.507222222)",
+      "death_coord": "Point(-0.1275 51.507222222)",
+      "occupations": [
+        "예술가",
+        "조각가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Henry Cheere",
+    "fetched": "2026-12-17"
+  },
+  "a-jean-couvay": {
+    "qid": "Q29436055",
+    "facts": {
+      "birth": "1605",
+      "death": "1663",
+      "birthplace": "아를",
+      "deathplace": "파리",
+      "birth_coord": "Point(4.628611111 43.676944444)",
+      "death_coord": "Point(2.352222222 48.856666666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "occupations": [
+        "조각사",
+        "예술가",
+        "데생화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17"
+  },
+  "a-ion-barbulescu": {
+    "qid": "Q65007755",
+    "facts": {
+      "birth": "1887-12-16",
+      "death": "1969-11-01",
+      "birthplace": "Odobești",
+      "deathplace": "부쿠레슈티",
+      "birth_coord": "Point(27.1155094 45.7497328)",
+      "death_coord": "Point(26.097777777 44.413361111)",
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/1919_-_Ion_Barbulescu_%28B%27arg%29_desen_de_N_Petrescu_Gaina.jpg/1280px-1919_-_Ion_Barbulescu_%28B%27arg%29_desen_de_N_Petrescu_Gaina.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/1919%20-%20Ion%20Barbulescu%20%28B%27arg%29%20desen%20de%20N%20Petrescu%20Gaina.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17"
+  },
+  "a-sabin-popp": {
+    "qid": "Q19767670",
+    "facts": {
+      "birth": "1896-01-02",
+      "death": "1928",
+      "birthplace": "부쿠레슈티",
+      "deathplace": "빈",
+      "birth_coord": "Point(26.097777777 44.413361111)",
+      "death_coord": "Point(16.3725 48.208333333)",
+      "nationality": [
+        "루마니아"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Sabin_Popp_-_Autoportret_cu_legatura_galbena.jpg/1280px-Sabin_Popp_-_Autoportret_cu_legatura_galbena.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Sabin%20Popp%20-%20Autoportret%20cu%20legatura%20galbena.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17"
+  },
+  "a-antti-faven": {
+    "qid": "Q4355228",
+    "facts": {
+      "birth": "1882-05-20",
+      "death": "1948-10-17",
+      "birthplace": "헬싱키",
+      "deathplace": "스톡홀름",
+      "birth_coord": "Point(24.9375 60.170833333)",
+      "death_coord": "Point(18.068611111 59.329444444)",
+      "nationality": [
+        "핀란드 대공국",
+        "핀란드"
+      ],
+      "genres": [
+        "풍경화",
+        "초상"
+      ],
+      "occupations": [
+        "화가",
+        "그래픽 예술가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Antti_Fav%C3%A9n_2.jpg/1280px-Antti_Fav%C3%A9n_2.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Antti%20Fav%C3%A9n%202.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17"
+  },
+  "a-hermanus-petrus-schoute": {
+    "qid": "Q18092456",
+    "facts": {
+      "birth": "1747-11-28",
+      "death": "1822-05-11",
+      "birthplace": "암스테르담",
+      "deathplace": "하를럼",
+      "birth_coord": "Point(4.883333333 52.366666666)",
+      "death_coord": "Point(4.635555555 52.381388888)",
+      "nationality": [
+        "네덜란드 공화국"
+      ],
+      "occupations": [
+        "시각 예술가",
+        "동판화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/1796%2C_Detail_met_portret_Hermanus_Petrus_Schouten.jpg/1280px-1796%2C_Detail_met_portret_Hermanus_Petrus_Schouten.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/1796%2C%20Detail%20met%20portret%20Hermanus%20Petrus%20Schouten.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Handtekening_Hermanus_Petrus_Schouten_d.d._10-10-1788.jpg/500px-Handtekening_Hermanus_Petrus_Schouten_d.d._10-10-1788.jpg",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17"
+  },
+  "a-john-outrim": {
+    "qid": "Q25973016",
+    "facts": {
+      "birth": "1810",
+      "death": "1874",
+      "birthplace": "그레이트브리튼섬",
+      "deathplace": "그레이트브리튼섬",
+      "birth_coord": "Point(-2.416666666 53.833333333)",
+      "death_coord": "Point(-2.416666666 53.833333333)",
+      "nationality": [
+        "그레이트브리튼 아일랜드 연합왕국"
+      ],
+      "occupations": [
+        "그래픽 예술가",
+        "동판화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17"
+  },
+  "a-luigi-schiavonetti": {
+    "qid": "Q6700133",
+    "facts": {
+      "birth": "1765-04-01",
+      "death": "1810-06-07",
+      "birthplace": "바사노델그라파",
+      "deathplace": "런던",
+      "birth_coord": "Point(11.734166666 45.766666666)",
+      "death_coord": "Point(-0.1275 51.507222222)",
+      "occupations": [
+        "판화가",
+        "동판화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Luigi Schiavonetti",
+    "fetched": "2026-12-17"
+  },
+  "a-ua-saarinen": {
+    "qid": "Q93289382",
+    "facts": {
+      "birth": "1927-05-16",
+      "death": "1991-03-25",
+      "birthplace": "헬싱키",
+      "deathplace": "헬싱키",
+      "birth_coord": "Point(24.9375 60.170833333)",
+      "death_coord": "Point(24.9375 60.170833333)",
+      "nationality": [
+        "핀란드"
+      ],
+      "occupations": [
+        "사진가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Aero%27s_Convair_1953_%28JOKAUAS4_216-1%29.tif/1280px-Aero%27s_Convair_1953_%28JOKAUAS4_216-1%29.tif.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Aero%27s%20Convair%201953%20%28JOKAUAS4%20216-1%29.tif",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17"
+  },
+  "a-alexandru-phoebus": {
+    "qid": "Q55606233",
+    "facts": {
+      "birth": "1899",
+      "death": "1954",
+      "birthplace": "부쿠레슈티",
+      "deathplace": "부쿠레슈티",
+      "birth_coord": "Point(26.097777777 44.413361111)",
+      "death_coord": "Point(26.097777777 44.413361111)",
+      "nationality": [
+        "루마니아"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17"
+  },
+  "a-adolphe-mouilleron": {
+    "qid": "Q18576656",
+    "facts": {
+      "birth": "1820-12-20",
+      "death": "1881-02-24",
+      "birthplace": "파리",
+      "deathplace": "파리 9구",
+      "birth_coord": "Point(2.352222222 48.856666666)",
+      "death_coord": "Point(2.336966666 48.878280555)",
+      "nationality": [
+        "프랑스"
+      ],
+      "occupations": [
+        "사진가",
+        "화가",
+        "에칭화가",
+        "미술품 수집가",
+        "석판화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17"
+  },
+  "a-daniel-vrydag": {
+    "qid": "Q29422076",
+    "facts": {
+      "birth": "1765",
+      "death": "1822",
+      "birthplace": "헤이그",
+      "deathplace": "암스테르담",
+      "birth_coord": "Point(4.31 52.08)",
+      "death_coord": "Point(4.883333333 52.366666666)",
+      "nationality": [
+        "네덜란드 왕국"
+      ],
+      "occupations": [
+        "조각사",
+        "에칭화가",
+        "판화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Dani%C3%ABl_Vrijdag%2C_graveur_PK-T-739%2C_PK-T-3064.tiff/1280px-Dani%C3%ABl_Vrijdag%2C_graveur_PK-T-739%2C_PK-T-3064.tiff.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Dani%C3%ABl%20Vrijdag%2C%20graveur%20PK-T-739%2C%20PK-T-3064.tiff",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17"
+  },
+  "a-william-finden": {
+    "qid": "Q8009038",
+    "facts": {
+      "birth": "1787",
+      "death": "1852-09-20",
+      "birthplace": "런던",
+      "deathplace": "런던",
+      "birth_coord": "Point(-0.1275 51.507222222)",
+      "death_coord": "Point(-0.1275 51.507222222)",
+      "nationality": [
+        "영국"
+      ],
+      "occupations": [
+        "판화가",
+        "동판화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "William Finden",
+    "fetched": "2026-12-17"
+  },
+  "a-stefan-luchian": {
+    "qid": "Q397123",
+    "facts": {
+      "birth": "1868-01-06",
+      "death": "1916-06-28",
+      "birthplace": "Ștefănești",
+      "deathplace": "부쿠레슈티",
+      "birth_coord": "Point(27.201111111 47.792222222)",
+      "death_coord": "Point(26.097777777 44.413361111)",
+      "nationality": [
+        "루마니아"
+      ],
+      "movements": [
+        "아르누보",
+        "인상주의",
+        "상징주의",
+        "후기인상주의",
+        "모더니즘"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "teachers": [
+        "윌리암 아돌프 부그로",
+        "게오르게 타타레스쿠"
+      ],
+      "influenced_by": [
+        "에두아르 마네",
+        "에드가 드가"
+      ],
+      "occupations": [
+        "예술가",
+        "화가",
+        "수채화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Self-Portrait_Stefan_Luchian.jpg/1280px-Self-Portrait_Stefan_Luchian.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Self-Portrait%20Stefan%20Luchian.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Stefan_Luchian_-_Semnatura.png/500px-Stefan_Luchian_-_Semnatura.png",
+    "ko_title": "",
+    "en_title": "Ștefan Luchian",
+    "fetched": "2026-12-17"
+  },
+  "a-camil-ressu": {
+    "qid": "Q926472",
+    "facts": {
+      "birth": "1880-01-28",
+      "death": "1962-04-01",
+      "birthplace": "갈라치",
+      "deathplace": "부쿠레슈티",
+      "birth_coord": "Point(28.055277777 45.433611111)",
+      "death_coord": "Point(26.097777777 44.413361111)",
+      "nationality": [
+        "루마니아"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "teachers": [
+        "장폴 로랑"
+      ],
+      "students": [
+        "마린 페트레 콘스탄틴",
+        "알렉산드루 치우쿠렌쿠"
+      ],
+      "occupations": [
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/The_class_of_Camil_Ressu%2C_1927_%28cropped_to_Camil_Ressu%29.jpg/1280px-The_class_of_Camil_Ressu%2C_1927_%28cropped_to_Camil_Ressu%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20class%20of%20Camil%20Ressu%2C%201927%20%28cropped%20to%20Camil%20Ressu%29.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Camil Ressu",
+    "fetched": "2026-12-17"
+  },
+  "a-gilles-demarteau": {
+    "qid": "Q1289866",
+    "facts": {
+      "birth": "1722-01-19",
+      "death": "1776-07-31",
+      "birthplace": "리에주",
+      "deathplace": "파리",
+      "birth_coord": "Point(5.570555555 50.639722222)",
+      "death_coord": "Point(2.352222222 48.856666666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "occupations": [
+        "예술가",
+        "출판인",
+        "에칭화가",
+        "동판화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Portret_van_Gilles_Demarteau%2C_RP-P-OB-74.618_%28recadr%C3%A9%29.jpg/1280px-Portret_van_Gilles_Demarteau%2C_RP-P-OB-74.618_%28recadr%C3%A9%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Portret%20van%20Gilles%20Demarteau%2C%20RP-P-OB-74.618%20%28recadr%C3%A9%29.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Gilles Demarteau",
+    "fetched": "2026-12-17"
+  },
+  "a-stefan-dimitrescu": {
+    "qid": "Q367357",
+    "facts": {
+      "birth": "1886-01-18",
+      "death": "1933-05-07",
+      "birthplace": "Huși",
+      "deathplace": "이아시",
+      "birth_coord": "Point(28.064722222 46.673055555)",
+      "death_coord": "Point(27.588888888 47.162222222)",
+      "nationality": [
+        "루마니아"
+      ],
+      "movements": [
+        "인상주의",
+        "후기인상주의",
+        "사실주의"
+      ],
+      "influenced_by": [
+        "폴 세잔",
+        "비잔틴 미술"
+      ],
+      "occupations": [
+        "화가",
+        "미술 평론가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Stefan_Dimitrescu.jpg/1280px-Stefan_Dimitrescu.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Stefan%20Dimitrescu.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Ștefan Dimitrescu",
+    "fetched": "2026-12-17"
+  },
+  "a-octavian-smigelschi": {
+    "qid": "Q12737072",
+    "facts": {
+      "birth": "1866-03-21",
+      "death": "1912-11-10",
+      "birthplace": "Ludoș",
+      "deathplace": "부다페스트",
+      "birth_coord": "Point(23.9 45.91666667)",
+      "death_coord": "Point(19.040833333 47.498333333)",
+      "nationality": [
+        "오스트리아 제국",
+        "오스트리아-헝가리 제국"
+      ],
+      "movements": [
+        "아르누보"
+      ],
+      "occupations": [
+        "예술가",
+        "삽화가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Octavian_Smigelschi_-_crop.jpg/1280px-Octavian_Smigelschi_-_crop.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Octavian%20Smigelschi%20-%20crop.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Octavian Smigelschi",
+    "fetched": "2026-12-17"
+  },
+  "a-kimon-loghi": {
+    "qid": "Q3196915",
+    "facts": {
+      "birth": "1871",
+      "death": "1952",
+      "birthplace": "세레스",
+      "deathplace": "부쿠레슈티",
+      "birth_coord": "Point(23.55 41.083333333)",
+      "death_coord": "Point(26.097777777 44.413361111)",
+      "nationality": [
+        "루마니아"
+      ],
+      "movements": [
+        "신인상주의",
+        "상징주의"
+      ],
+      "influenced_by": [
+        "구스타프 클림트",
+        "프란츠 슈투크"
+      ],
+      "occupations": [
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Kimon_Loghi.jpg/1280px-Kimon_Loghi.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Kimon%20Loghi.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17"
   }
 }
