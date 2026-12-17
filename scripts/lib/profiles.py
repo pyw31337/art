@@ -88,7 +88,7 @@ def museum_dossiers(visit: dict, museums: list[dict]) -> dict:
         out[m["id"]] = {
             "name": v.get("name") or m["name"], "name_en": v.get("name_en") or m.get("name_en", ""),
             "intro": m.get("desc", ""), "city": v.get("city") or m.get("city", ""), "address": v.get("address", ""),
-            "hours": "방문 전 공식 사이트에서 확인 (요일·전시마다 다름)", "admission": v.get("admission") or "공식 사이트에서 확인",
+            "hours": v.get("hours") or "방문 전 공식 사이트에서 확인 (요일·전시마다 다름)", "admission": v.get("admission") or "공식 사이트에서 확인", "visit_checked_at": v.get("visit_checked_at", ""),
             "url": v.get("url", ""), "visit_url": v.get("visit", ""),
             "maps_url": maps_url(v.get("name_en") or v.get("name", ""), v.get("address", "")),
             "highlights": [], "architect": "", "style": "",
