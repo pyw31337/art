@@ -33,7 +33,16 @@
   "url": "https://www.artic.edu",
   "visit": "https://www.artic.edu/visit",
   "qid": "Q239303",
-  "photo": "Art Institute of Chicago (51575570710).jpg"
+  "photo": "Art Institute of Chicago (51575570710).jpg",
+  "hours": "5:00–8:00 · 11:00–5:00",
+  "admission_amount": 21.0,
+  "admission_currency": "USD",
+  "admission_krw": 28382,
+  "fx_rate_krw": 1351.5,
+  "fx_date": "2026-12-16",
+  "admission": "성인 $21 (약 28,382원 · 2026-12-16 환율)",
+  "visit_checked_at": "2026-12-17",
+  "visit_source": "https://www.artic.edu/visit"
  },
  "moma": {
   "name": "뉴욕 현대미술관 (MoMA)",
@@ -70,7 +79,11 @@
   "visit": "https://www.museum.go.kr/site/main/content/visitor_guide",
   "admission": "상설전시 무료",
   "qid": "Q494407",
-  "photo": "Front view of national museum of korea.jpg"
+  "photo": "Front view of national museum of korea.jpg",
+  "admission_amount": 0.0,
+  "admission_currency": "KRW",
+  "visit_checked_at": "2026-12-17",
+  "visit_source": "https://www.museum.go.kr/MUSEUM/main/index.do"
  },
  "louvre": {
   "name": "루브르 박물관",
@@ -98,7 +111,9 @@
   "url": "https://www.musee-rodin.fr",
   "visit": "https://www.musee-rodin.fr/en/visit",
   "qid": "Q650519",
-  "photo": "L'hôtel Biron (musée Rodin) à Paris, 13 juin 2021 01.jpg"
+  "photo": "L'hôtel Biron (musée Rodin) à Paris, 13 juin 2021 01.jpg",
+  "visit_checked_at": "2026-12-17",
+  "visit_source": "https://www.musee-rodin.fr"
  },
  "uffizi": {
   "name": "우피치 미술관",
@@ -108,7 +123,9 @@
   "url": "https://www.uffizi.it",
   "visit": "https://www.uffizi.it/en/pages/the-uffizi-galleries-visit",
   "qid": "Q51252",
-  "photo": "Florence, Italy - panoramio (125).jpg"
+  "photo": "Florence, Italy - panoramio (125).jpg",
+  "visit_checked_at": "2026-12-17",
+  "visit_source": "https://www.uffizi.it"
  },
  "prado": {
   "name": "프라도 미술관",
