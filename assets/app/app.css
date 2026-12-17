@@ -461,8 +461,9 @@ html[data-theme="dark"] .fx-hint { background: color-mix(in srgb, var(--lds-surf
 .la-error p { margin: var(--lds-sp-2, 8px) 0 0; font-size: var(--lds-fs-body, 15px); line-height: 1.6; opacity: .78; }
 .la-error__retry { min-height: var(--lds-hit, 44px); margin-top: var(--lds-sp-4, 16px); padding: 0 var(--lds-sp-6, 24px); border: 0; border-radius: var(--lds-r-full, 999px); background: var(--ink, #111); color: var(--bg, #fff); font: inherit; font-weight: 700; cursor: pointer; }
 
-/* (i) 정보 마크 — LDS .info-icon과 같은 패턴. hover/focus 외에 클릭·터치 토글로 고정하고, 바깥 클릭·Esc로 닫는다(JS: core.js). */
-.la-info { position: relative; display: inline-flex; width: 15px; height: 15px; color: var(--mute); cursor: help; vertical-align: -1px; }
+/* (i) 정보 마크 — LDS .info-icon과 같은 패턴. hover/focus 외에 클릭·터치 토글로 고정하고, 바깥 클릭·Esc로 닫는다(JS: core.js).
+   세로 정렬(LDS §21.4, 2026-12-18): vertical-align: middle + top: -2px — -1px 고정 보정은 h2(32px)에서 6.5px, h1(48px)에서 13px 아래로 처졌다. */
+.la-info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; color: var(--mute); cursor: help; vertical-align: middle; top: -2px; }
 .la-info::before { content: ""; position: absolute; inset: -6px; }
 .la-info svg { width: 100%; height: 100%; }
 .la-info::after { content: attr(data-tip); position: absolute; z-index: 30; left: 50%; transform: translate(-50%, 2px); bottom: 100%; width: max-content; max-width: min(250px, calc(100vw - 40px)); padding: var(--lds-sp-2, 8px) var(--lds-sp-2, 8px); background: var(--ink); color: #fff; font-size: var(--lds-fs-caption, 12px); font-weight: 500; line-height: 1.45; border-radius: var(--lds-r-sm, 6px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .14s ease .15s, transform .14s ease .15s, visibility 0s linear .15s; }
