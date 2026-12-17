@@ -56,7 +56,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from lib import catalog as cat_lib  # noqa: E402
 from lib.r2 import public_url  # noqa: E402
 from lib.blurb import short_blurb  # noqa: E402
-from lib.ko_artists import canon as ko_artist_canon, is_nonperson as ko_nonperson, is_unknown_en as ko_unknown_en, strip_bio as ko_strip_bio, alias as ko_alias  # noqa: E402
+from lib.ko_artists import canon as ko_artist_canon, is_nonperson as ko_nonperson, is_unknown_en as ko_unknown_en, strip_bio as ko_strip_bio, alias as ko_alias, tidy_name as ko_tidy  # noqa: E402
 from collect.photo_collector import PHOTO_THEMES  # noqa: E402
 from lib import unified  # noqa: E402
 PHOTO_THEME_NAMES = {t[0]: (t[1], t[2]) for t in PHOTO_THEMES}
@@ -701,7 +701,7 @@ def main():
         w["artist"] = clean(w.get("artist")) or w.get("artist") or ""   # 원천 작가명의 &middot; 같은 엔티티
         w["artist_en"] = clean(w.get("artist_en")) or w.get("artist_en") or ""
         if ko_unknown_en(w["artist"]) is False and ko_unknown_en(w["artist_en"]) is False:  # 이름 뒤에 붙은 생몰·국적·출생지를 떼어 같은 사람을 한 작가로 모은다
-            w["artist"], w["artist_en"] = ko_strip_bio(w["artist"]), ko_strip_bio(w["artist_en"])
+            w["artist"], w["artist_en"] = ko_tidy(ko_strip_bio(w["artist"])), ko_tidy(ko_strip_bio(w["artist_en"]))
         _c = ko_artist_canon(w["artist"]) or ko_alias(w["artist"]) or ko_alias(w["artist_en"])
         if _c:  # 출처마다 다른 한국 화가 표기를 한 작가로 모은다
             w["artist"], w["artist_en"] = _c
