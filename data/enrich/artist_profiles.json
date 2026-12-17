@@ -2787,8 +2787,15 @@
     "wiki_fetched": "2026-12-13"
   },
   "a-8f896dbbbe": {
-    "miss": "2026-12-14",
-    "wiki_fetched": "2026-12-14"
+    "wiki_fetched": "2026-12-14",
+    "qid": "Q313",
+    "facts": {},
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/PIA23791-Venus-RealAndEnhancedContrastViews-20200608_%28cropped%29.jpg/1280px-PIA23791-Venus-RealAndEnhancedContrastViews-20200608_%28cropped%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/PIA23791-Venus-RealAndEnhancedContrastViews-20200608%20%28cropped%29.jpg",
+    "sig": "",
+    "ko_title": "금성",
+    "en_title": "Venus",
+    "fetched": "2026-12-17"
   },
   "a-912b2f28af": {
     "miss": "2026-12-14",
@@ -19190,6 +19197,60 @@
     "miss": "2026-12-12",
     "wiki_fetched": "2026-12-12"
   },
+  "a-augustin-de-saint-aubin": {
+    "qid": "Q586091",
+    "facts": {
+      "birth": "1736-01-03",
+      "death": "1807-11-09",
+      "birthplace": "파리",
+      "deathplace": "파리",
+      "birth_coord": "Point(2.352222222 48.856666666)",
+      "death_coord": "Point(2.352222222 48.856666666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "삽화가",
+        "화가",
+        "그래픽 예술가",
+        "판화가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Augustin_de_Saint-Aubin.JPG/1280px-Augustin_de_Saint-Aubin.JPG",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Augustin%20de%20Saint-Aubin.JPG",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Augustin de Saint-Aubin",
+    "fetched": "2026-12-17",
+    "wiki": {
+      "lang": "en",
+      "title": "Augustin de Saint-Aubin",
+      "url": "https://en.wikipedia.org/wiki/Augustin_de_Saint-Aubin",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "Augustin de Saint-Aubin sometimes styled Auguste de Saint-Aubin (3 January 1736 – 9 November 1807), belongs to an important dynasty of French designers and engravers."
+        },
+        {
+          "h": "Biography",
+          "t": "Augustin de Saint-Aubin was born on 3 January 1736 in Paris to the king's embroiderer Gabriel Germain de Saint-Aubin (1696–1756). He came from a family of artists and designers, which included his six siblings: brothers Charles-Germain de Saint-Aubin and Gabriel-Jacques de Saint-Aubin, as well as Catherine Louise, Louis-Michel, Athanasius, and Agathe, who were collectively known as the \"Book of Saint-Aubin\". His niece, Marie-François, daughter of Charles, was an artist as well.\nTrained by his brother, he later studied with Étienne Fessard, Nicolas-Henry Tardieu and Laurent Cars. His first submission to the Salon was an etching in 1752.  He was approved by the Académie Royale in 1771, but did not graduate, as he failed to submit one of the required reception pieces. He took many commissions for commercial purposes like bookplates, frontispieces, invitations, tradesmen's cards, and programs, but also illustrated books such as the Decameron by Boccaccio.\nIn 1776 he was appointed as the official engraver at the Bibliothèque Royale (Royal Library). He later worked on etching the collection of antique gems owned by the Duc d'Orléans."
+        },
+        {
+          "h": "Drawings",
+          "t": "L'indiscrétion vengée\nScène dans un intérieur rustique: jeune femme implorant le roi. Paris, Louvre Museum.\nPortrait de Rochambeau. Bayonne, Musée Bonnat.\nFeu d'artifice au bal de Saint-Cloud chez Griel, 1759. Paris, Louvre Museum.\nPortrait de Vivant-Dominique, baron Denon (1747–1825) de profil. Paris, Louvre Museum.\nBal à Saint-Cloud chez Griel. Paris, Louvre Museum.\nPortrait d'une femme dans une chaise. University of Michigan Museum of Art.\nDans le Livre des Saint-Aubin. Paris, Louvre Museum."
+        },
+        {
+          "h": "Engravings",
+          "t": "Portrait de Jean-François Marmontel illustrating his Contes moraux.\nCard to gain entry to the Concert bourgeois de la rue Saint-Antoine.\nL'art du brodeur. Museum of Fine Arts, Boston\nGalerie des Modes et Costumes Français in 3 volumes Museum of Fine Arts, Boston.\nGravure d'après Gravelot (equestrian statue). Rothschild Collection, Paris, Louvre Museum.\nJean-Baptiste-Joseph Languet de Gercy, parish priest of the Church of Saint-Sulpice, Paris, Doctor of the Sorbonne (1675–1750). He is the brother of Jean-Joseph Languet de Gergy. Versailles, Palace of Versailles and Grand Trianon.\nMarquise de Pompadour (1722–1764). Versailles, Palace of Versailles and Grand Trianon.\nJean-Baptiste Lully, superintendent of the king's music (1633–1687). Versailles, Palace of Versailles and Grand Trianon.\nThomas Corneille (1625–1709), writer and playwright. Versailles, Palace of Versailles and Grand Trianon.\nLouis Bourdaloue, Jesuit and preacher (mort en 1707). Versailles, Palace of Versailles and Grand Trianon.\nAntoine-Jean Amelot de Chaillou, Secretary of State from 1776 to 1783. Versailles, Palace of Versailles and Grand Trianon.\nAllegory with Louis XVI and the Constitution."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-17"
+  },
   "a-augustin-feyen-perrin": {
     "wiki_fetched": "2026-12-04",
     "qid": "Q781120",
@@ -30362,6 +30423,10 @@
     "wiki_fetched": "2026-12-05",
     "miss": "2026-12-11"
   },
+  "a-chelsea-keramic-art-works": {
+    "miss": "2026-12-17",
+    "wiki_fetched": "2026-12-17"
+  },
   "a-chelsea-lawrence-street-factory": {
     "miss": "2026-12-12",
     "wiki_fetched": "2026-12-12"
@@ -30753,7 +30818,7 @@
   },
   "a-chimu": {
     "miss": "9999-12-31",
-    "wiki_fetched": "2026-12-15"
+    "wiki_fetched": "2026-12-17"
   },
   "a-chimu-artist": {
     "wiki_fetched": "2026-12-05",
@@ -36429,6 +36494,52 @@
       ]
     },
     "wiki_fetched": "2026-12-01"
+  },
+  "a-david-van-der-plas": {
+    "qid": "Q2486642",
+    "facts": {
+      "birth": "1647-12-11",
+      "death": "1704-05-18",
+      "birthplace": "암스테르담",
+      "deathplace": "암스테르담",
+      "birth_coord": "Point(4.883333333 52.366666666)",
+      "death_coord": "Point(4.883333333 52.366666666)",
+      "nationality": [
+        "네덜란드 공화국"
+      ],
+      "movements": [
+        "네덜란드 황금기 회화"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "occupations": [
+        "화가",
+        "에칭화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Schouburg3_Plate_I_p220_21-Maria_Sybille_Merian_22-David_vander_Plaas.jpg/1280px-Schouburg3_Plate_I_p220_21-Maria_Sybille_Merian_22-David_vander_Plaas.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Schouburg3%20Plate%20I%20p220%2021-Maria%20Sybille%20Merian%2022-David%20vander%20Plaas.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "David van der Plas",
+    "fetched": "2026-12-17",
+    "wiki": {
+      "lang": "en",
+      "title": "David van der Plas",
+      "url": "https://en.wikipedia.org/wiki/David_van_der_Plas",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "David van der Plas (11 December 1647 – 18 May 1704) was a Dutch Golden Age portrait painter."
+        },
+        {
+          "h": "Biography",
+          "t": "David van der Plas became famous as a portrait painter, and his most illustrious patron was Cornelis Tromp.  In 1684 he married Cornelia van der Gon of Haarlem, the daughter of the castellan (kastelein) of the Oude Doelen, the meeting quarters of the Haarlem schutterij (the building currently houses the Stadsbibliotheek Haarlem). David van der Plas' brother-in-law was the painter Govert van der Leeuw and his pupil was Jacob Appel.\nHis wife Cornelia van der Gon was the rich heiress of the Amsterdam architect Adriaan Dortsman (ca. 1636–1682), who designed the round Lutheran church on the Singel. The marriage was childless, and Cornelia spent her time on her doll houses, which Dortsman had helped design and which Van der Plas helped decorate. The landscape painter Jan Wijnants also painted miniatures for these doll houses. Cornelia died in 1701, and after the death of Van der Plas, the doll houses were sold at auction to Sara Rothé, who used them to decorate her own doll houses. One of these doll houses can be seen in the Gemeentemuseum Den Haag, and the other one can be seen in the Frans Hals Museum.\n== References =="
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-17"
   },
   "a-david-vinckboons": {
     "wiki_fetched": "2026-12-04",
@@ -53090,6 +53201,30 @@
     "en_title": "Frank Eugene",
     "fetched": "2026-12-06"
   },
+  "a-frank-huddlestone-potter": {
+    "qid": "Q21460368",
+    "facts": {
+      "birth": "1845-04-15",
+      "death": "1887-05-03",
+      "birthplace": "런던",
+      "deathplace": "런던",
+      "birth_coord": "Point(-0.1275 51.507222222)",
+      "death_coord": "Point(-0.1275 51.507222222)",
+      "nationality": [
+        "그레이트브리튼 아일랜드 연합왕국"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17",
+    "wiki_fetched": "2026-12-17"
+  },
   "a-frank-meadow-sutcliffe": {
     "wiki_fetched": "2026-12-03",
     "qid": "Q939537",
@@ -61528,6 +61663,58 @@
   "a-gilles-paul-cauvet-french-17311788": {
     "wiki_fetched": "2026-12-06",
     "miss": "2026-12-11"
+  },
+  "a-gilles-rousselet": {
+    "qid": "Q4400395",
+    "facts": {
+      "birth": "1610",
+      "death": "1686-07-15",
+      "birthplace": "파리",
+      "deathplace": "파리",
+      "birth_coord": "Point(2.352222222 48.856666666)",
+      "death_coord": "Point(2.352222222 48.856666666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "occupations": [
+        "삽화가",
+        "조각사",
+        "서적상",
+        "그래픽 예술가",
+        "동판화가",
+        "디자이너"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Gilles Rousselet",
+    "fetched": "2026-12-17",
+    "wiki": {
+      "lang": "en",
+      "title": "Gilles Rousselet",
+      "url": "https://en.wikipedia.org/wiki/Gilles_Rousselet",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "Gilles Rousselet, also known as Aegidius Rousselet (1610–1686) was a French burin engraver, print dealer, and draftsman, active during the Baroque-era. He was one of the most skilled engravers of the seventeenth century and a member of the Académie."
+        },
+        {
+          "h": "About",
+          "t": "Gilles Rousselet, born in 1610 in Paris, France. His father was a bookseller and possibly a printmaker. It is unknown with whom he studied engraving under, but his work was inspired by Abraham Bloemaert. \nGilles Rousselet married in 1645 to Judith Le Goux in the Saint-Nicolas-des-Champs church, and together they had fourteen children. He was the father of sculptor, Jean Rousselet (1656–1693).\nA lot of Rousselet's engraving work was a reproduction of works by other artists. During his career he reproduced work by artists, including Grégoire Huret, Claude Vignon, Jacques Stella, Laurent de La Hyre, Raphael, Pietro da Cortona, Guido Reni, Valentin de Boulogne, Nicolas Poussin, and his friend Charles Le Brun. Unlike Rousselet, many of the known engravers of the 17th century created their own original artworks and were held at higher esteem, such as Jacques Callot, Claude Mellan, Robert Nanteuil, and Israel Silvestre.\nThe Académie royale de peinture et de sculpture had always considered printmakers and engravers inferior to painters, and starting in 1663, the first engravers were admitted, starting in April with François Chauveau."
+        },
+        {
+          "h": "Death and legacy",
+          "t": "In 1678, Rousselet went blind and was no longer able to work. \nHe died on 15 July 1686 in Paris, France, and was buried eleven days later. On July 22, 1686, an inventory was made of his belongings, which included all of his prints and engraving plates. \nHe was related to engraver Marie-Anne Rousselet."
+        },
+        {
+          "h": "Collections",
+          "t": "His work is included in the public museum collections at Harvard Art Museums, the Metropolitan Museum of Art, Fine Arts Museums of San Francisco, the National Portrait Gallery, London, Rijksmuseum, National Gallery of Art, the National Gallery of Victoria, Minneapolis Institute of Art, Art Gallery of New South Wales, Victoria and Albert Museum, Philadelphia Museum of Art, National Gallery of Ireland, among others."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-17"
   },
   "a-gillis-claeissens": {
     "wiki_fetched": "2026-12-03",
@@ -80356,6 +80543,46 @@
     "en_title": "Jacques-Laurent Agasse",
     "fetched": "2026-12-04"
   },
+  "a-jacques-linard": {
+    "qid": "Q1678037",
+    "facts": {
+      "birth": "1597",
+      "death": "1645",
+      "birthplace": "트루아",
+      "deathplace": "파리 10구",
+      "birth_coord": "Point(4.078055555 48.298888888)",
+      "death_coord": "Point(2.357852777 48.875508333)",
+      "nationality": [
+        "프랑스"
+      ],
+      "occupations": [
+        "예술가",
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Jacques Linard",
+    "fetched": "2026-12-17",
+    "wiki": {
+      "lang": "en",
+      "title": "Jacques Linard",
+      "url": "https://en.wikipedia.org/wiki/Jacques_Linard",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "Jacques Linard (1597 – September 1645) was a French painter who specialized in still-lifes."
+        },
+        {
+          "h": "Biography",
+          "t": "Linard was born in Troyes and baptised on 6 September 1597. His first records of being of artist was in the 1620s. He was married in 1626 to the daughter of a Parisian Master Painter. In 1631 he is quoted as a painter.\nHis father, Jehan Linard, was also an artist, known to have been active in Troyes towards the end of the 16th century. None of his works are currently known, although guild records refer to him as a \"Master Painter\".\nThe earliest record of Jacques' presence in Paris comes from 1626. Five years later, in 1631, he married Marguerite Tréhoire (died c.1663), daughter of the painter Romain Tréhoire (died 1635). That same year, he was first officially recorded as a painter and a \"Royal Chamberlain\". He and Marguerite had three sons who died in infancy and a daughter, also Marguerite, who married Jean-Joseph Nau (1642–1698), a Counselor to the King. His sister married Claude Baudesson and gave birth to the still-life painter Nicolas Baudesson.\nOnly about fifty works of his have been positively identified."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-17"
+  },
   "a-jacques-louis-david": {
     "qid": "Q83155",
     "facts": {
@@ -80794,6 +81021,49 @@
     "ko_title": "",
     "en_title": "Jalmari Ruokokoski",
     "fetched": "2026-12-10"
+  },
+  "a-james-a-palmer": {
+    "qid": "Q34669039",
+    "facts": {
+      "birth": "1825",
+      "death": "1896-06-01",
+      "birthplace": "아일랜드",
+      "deathplace": "미국",
+      "birth_coord": "Point(-8.0 53.0)",
+      "death_coord": "Point(-98.5795 39.828175)",
+      "nationality": [
+        "미국"
+      ],
+      "occupations": [
+        "사진가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "James A. Palmer",
+    "fetched": "2026-12-17",
+    "wiki": {
+      "lang": "en",
+      "title": "James A. Palmer",
+      "url": "https://en.wikipedia.org/wiki/James_A._Palmer",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "James A. Palmer, who signed his work J. A. Palmer (c. 1825–June 1896), was an Irish-American photographer who produced thousands of stereographs about life in Aiken, South Carolina and Georgia."
+        },
+        {
+          "h": "Personal life",
+          "t": "Palmer was born in Ireland and he moved with his family and settled in Rochester, New York when he was young.\nPalmer and his wife, Mary E. Palmer, had two sons, Charles born in 1861 in Illinois and Thomas born October 1869 in Georgia.\nDuring the Civil War, he served in Company F of the 99th Illinois Volunteer Infantry Regiment and his residence was Perry, Pike County, Illinois."
+        },
+        {
+          "h": "Career",
+          "t": "Palmer specialized in photographs of the African-American community. He took family and personal portraits as well as images of their homes and scenes from cotton fields and other locations where they worked. Palmer's stereographs of the lives of African-Americans at work provide important information about how both white South Carolinians and African-Americans adjusted to the new reality. In 1864, he advertised this collection as illustrative of \"Southern plantation life\" in The Philadelphia Photographer.\nIn 1866, Palmer moved to Savannah, Georgia, where he worked as a photographer. He moved to Aiken in 1870. He was a prolific photographer at a time when the technology was still in its infancy. Palmer's continuous documentation of the lives of African-Americans before and during the Reconstruction Era (1865–1877) placed him in a rarefied company.\nAt that time, African Americans who were freed from slavery due to the Emancipation Proclamation (1863) or who had been soldiers fighting for their freedom during the Civil War tried to assimilate into a society that did not welcome them."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-17"
   },
   "a-james-abbott-mcneill-whistler": {
     "qid": "Q203643",
@@ -86467,6 +86737,28 @@
     "en_title": "Jean-Baptiste Le Prince",
     "fetched": "2026-12-10"
   },
+  "a-jean-baptiste-louis-plantar": {
+    "qid": "Q15897643",
+    "facts": {
+      "birth": "1790-12-21",
+      "death": "1879-12-18",
+      "birthplace": "파리",
+      "birth_coord": "Point(2.352222222 48.856666666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "occupations": [
+        "조각가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17",
+    "wiki_fetched": "2026-12-17"
+  },
   "a-jean-baptiste-marie-pierre": {
     "wiki_fetched": "2026-12-03",
     "qid": "Q2327270",
@@ -88031,6 +88323,57 @@
     "ko_title": "",
     "en_title": "Jean-Joseph Benjamin-Constant",
     "fetched": "2026-12-08"
+  },
+  "a-jean-joseph-taillasson": {
+    "qid": "Q3166537",
+    "facts": {
+      "birth": "1745-07-06",
+      "death": "1809-11-21",
+      "birthplace": "보르도",
+      "deathplace": "파리",
+      "birth_coord": "Point(-0.579444444 44.837777777)",
+      "death_coord": "Point(2.352222222 48.856666666)",
+      "nationality": [
+        "프랑스"
+      ],
+      "genres": [
+        "초상"
+      ],
+      "teachers": [
+        "니콜라베르나르 레피시에"
+      ],
+      "occupations": [
+        "화가",
+        "미술 평론가",
+        "데생화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Jean-Joseph_Taillasson.jpg/1280px-Jean-Joseph_Taillasson.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Joseph%20Taillasson.jpg",
+    "sig": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Signature_de_Jean_Joseph_Taillasson_1799.jpg/500px-Signature_de_Jean_Joseph_Taillasson_1799.jpg",
+    "ko_title": "",
+    "en_title": "Jean-Joseph Taillasson",
+    "fetched": "2026-12-17",
+    "wiki": {
+      "lang": "en",
+      "title": "Jean-Joseph Taillasson",
+      "url": "https://en.wikipedia.org/wiki/Jean-Joseph_Taillasson",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "Jean-Joseph Taillasson (French: [ʒɑ̃ ʒozɛf tɑjasɔ̃]; 6 July 1745 – 11 November 1809) was a French history painter, portraitist, draftsman, and art critic."
+        },
+        {
+          "h": "Biography",
+          "t": "Taillasson was born at Blaye, near Bordeaux. His poem Le Danger des règles dans les Arts was noted with approval by the Danish visitor to Paris, Tønnes Christian Bruun-Neergaard, and an elegy Sur la Nuit, he thought, seemed fit to soften the least sensitive heart. He matured his talent in the Paris ateliers of Joseph-Marie Vien (from 1764) and Nicolas Bernard Lépicié and, having won third place in the Prix de Rome competition, 1769, spent four years, 1773–77, in Italy. At his return to Paris he set an early example of neoclassicism.\nHis Observations sur quelques grands peintres offered anti-academic advice somewhat at variance with his own manner; some of the collected observations had previously appeared in the Journal des Arts. He died in Paris."
+        },
+        {
+          "h": "Selected works",
+          "t": "Self Portrait, Musée du Louvre\nJeune Homme, vêtu d'une robe, levant les bras, Musée du Louvre\nLa Nymphe surprise, Musée des Augustins, Toulouse\nTimoléon à qui les Syracusiens amènent des étrangers, Musée Ingres,  Montauban; another version is at the Musée des Beaux-Arts, Tours.\nUn Vieillard, assis, lisant, Musée du Louvre\nVieillard drapé, debout, vu de dos, Musée du Louvre.\nClaude-Louis, comte de Saint-Germain (1707-1778), 1777 Musée national de Versailles\nLa Naissance de Louis XIII, 1782 Musée des Beaux-Arts, Pau\nLa Madeleine au désert, 1784 Montreal Museum of Fine Arts\nUlysse et Néoptolème enlevant à Philoctète les flèches d'Hercule, 1784 Musée des Beaux-Arts, Bordeaux; this was his morceau de reception at the Académie royale de peinture et de sculpture.\nSabinus et Eponina découverts par les soldats de Vespasien 1787\nVirgil Reading the Aeneid to Augustus and Octavia, 1787 (National Gallery, London)\nLéandre et Héro, 1789 Musée des Beaux-Arts, Bordeaux\n\"Seigneur! Voyez ces yeux\" (Cleopatra of Syria is discovered by Rodogune to have poisoned the nuptial cup, a scene from Pierre Corneille's Rodogune (1644), 1791 Boston Museum of Fine Arts; Tønnes Christian Bruun-Neergaard considered…"
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-17"
   },
   "a-jean-joseph-weerts": {
     "qid": "Q3166545",
@@ -93021,7 +93364,7 @@
   },
   "a-john-barry": {
     "miss": "9999-12-31",
-    "wiki_fetched": "2026-12-15"
+    "wiki_fetched": "2026-12-17"
   },
   "a-john-beasley-greene": {
     "wiki_fetched": "2026-12-04",
@@ -93601,6 +93944,53 @@
     "ko_title": "",
     "en_title": "John Downman",
     "fetched": "2026-12-15"
+  },
+  "a-john-doyle": {
+    "qid": "Q5091957",
+    "facts": {
+      "birth": "1797",
+      "death": "1868-01-02",
+      "birthplace": "더블린",
+      "deathplace": "런던",
+      "birth_coord": "Point(-6.260277777 53.349722222)",
+      "death_coord": "Point(-0.1275 51.507222222)",
+      "nationality": [
+        "그레이트브리튼 아일랜드 연합왕국"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/John_Doyle_by_Henry_Edward_Doyle_mw01929.jpg/1280px-John_Doyle_by_Henry_Edward_Doyle_mw01929.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/John%20Doyle%20by%20Henry%20Edward%20Doyle%20mw01929.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "John Doyle (Irish artist)",
+    "fetched": "2026-12-17",
+    "wiki": {
+      "lang": "en",
+      "title": "John Doyle (Irish artist)",
+      "url": "https://en.wikipedia.org/wiki/John_Doyle_(Irish_artist)",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "John Doyle (1797 – 2 January 1868), known by the pen name H. B., was an Irish political cartoonist, caricaturist, painter and lithographer."
+        },
+        {
+          "h": "Early life and family",
+          "t": "He was the eldest of two sons of a Dublin silk mercer, and came from a Roman Catholic family which in the 17th century had been granted extensive estates, possibly in County Offaly or County Laois, and their own coat of arms, but had suffered for their religion and since been dispossessed.\nIn his youth he learned to paint landscapes under Gaspare Gabrielli, and miniature portraits at the Royal Dublin Society's drawing school under John Comerford. He won a gold medal in 1805 from the Dublin Society. He was commissioned to paint equestrian portraits of the Marquess of Sligo and Lord Talbot, the Irish viceroy, and in 1822 he produced six prints entitled The Life of a Racehorse.\nHe moved to London with his wife, Marianna Conan, between 1817 and 1821 vowing not to return to a country that treated Catholics so badly. His painting Turning out the Stag brought him recognition when it was exhibited at the Royal Academy in 1825. The couple had five sons and two daughters. Marianna died in 1832, giving birth to their seventh child. After her death, Marianna's brother Michael and his wife moved into the Doyle family home to help raise the children."
+        },
+        {
+          "h": "Career",
+          "t": "Doyle continued to exhibit miniatures until 1835, but by then he was experiencing greater success with his political cartoons, printed using the new reproductive medium of lithography, beginning in 1827. These were issued once a month during parliamentary sessions, and continued for twenty-two years. His caricatures were mostly faithful likenesses of their subjects, with little exaggeration, treated with sarcastic humour, often alluding to popular plays. They were signed with the letters H. B., constructed out of two Js and two Ds, Doyle's own initials. By 1840 he was prosperous enough to afford a fashionable house in Hyde Park, moving in the same circles as David Wilkie, Walter Scott, Samuel Taylor Coleridge, Charles Dickens, William Makepeace Thackeray, Thomas Macaulay, Thomas Moore and Samuel Rogers – but H. B.'s true identity remained a closely guarded secret until he revealed it in 1843 in a seventeen-page letter to Sir Robert Peel.\nIn the 1840s, at the height of his popularity, indices of H.B.'s prints were published in The Times and by the publisher McLean, but his reputation faded. His later prints were gentle in their humour and drawn in a soft, indistinct style."
+        },
+        {
+          "h": "Death and legacy",
+          "t": "He died at his home in Maida Hill, 2 January 1868, and was buried at West Norwood Cemetery. His sons included the illustrator James William Edmund (1822–1892); the painter, illustrator and cartoonist Richard (1824–1883); Henry Edward (1827–1892), who became director of the National Gallery of Ireland, and the painter Charles Altamont (1832–1893), through whom he was a grandfather of Sir Arthur Conan Doyle, the novelist and creator of Sherlock Holmes. His son, Francis, was considered the most talented by the family, died around 1843. His daughters were Annette, and Adelaide. Adelaide died around 1844.\nThe British Museum has over 900 of his drawings in its collections."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-17"
   },
   "a-john-durand": {
     "wiki_fetched": "2026-12-03",
@@ -94620,7 +95010,7 @@
   },
   "a-john-hoskins": {
     "miss": "9999-12-31",
-    "wiki_fetched": "2026-12-15"
+    "wiki_fetched": "2026-12-17"
   },
   "a-john-i-smart": {
     "qid": "Q6258207",
@@ -101518,6 +101908,62 @@
     "en_title": "Julio Romero de Torres",
     "fetched": "2026-12-08"
   },
+  "a-julius-caesar-ibbetson": {
+    "qid": "Q12060656",
+    "facts": {
+      "birth": "1759-12-29",
+      "death": "1817-10-13",
+      "birthplace": "리즈",
+      "deathplace": "Masham",
+      "birth_coord": "Point(-1.543611111 53.7975)",
+      "death_coord": "Point(-1.6541 54.2227)",
+      "nationality": [
+        "그레이트브리튼 왕국",
+        "그레이트브리튼 아일랜드 연합왕국"
+      ],
+      "genres": [
+        "풍경화"
+      ],
+      "occupations": [
+        "화가",
+        "풍경화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Julius_Caesar_Ibbetson_by_Julius_Caesar_Ibbetson_lowres_color.jpg/1280px-Julius_Caesar_Ibbetson_by_Julius_Caesar_Ibbetson_lowres_color.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Julius%20Caesar%20Ibbetson%20by%20Julius%20Caesar%20Ibbetson%20lowres%20color.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Julius Caesar Ibbetson",
+    "fetched": "2026-12-17",
+    "wiki": {
+      "lang": "en",
+      "title": "Julius Caesar Ibbetson",
+      "url": "https://en.wikipedia.org/wiki/Julius_Caesar_Ibbetson",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "Julius Caesar Ibbetson (29 December 1759 – 13 October 1817) was a British 18th-century landscape and watercolour painter."
+        },
+        {
+          "h": "Early life and education",
+          "t": "Ibbetson was born at Farnley Moor, Leeds. He was the second child of Richard Ibbetson, a clothier from Yorkshire. According to his Memoir, his mother fell on the ice and went into premature labour, causing him to be delivered by caesarean section and resulting in a middle name he attempted to hide throughout his life. Ibbetson was probably educated at a local Moravian community and then by Quakers in Leeds. According to James Mitchell in the Oxford Dictionary of National Biography, the \"unusual thoroughness\" of his education \"is reflected in the fluent prose, both of his published painting manuals and of his regular, often entertaining, and rewarding correspondence with patrons\". Ibbetson was apprenticed to John Fletcher, a ship painter in Hull, from 1772 to 1777. He then moved to London, where for the next ten years he was primarily a picture restorer for a Clarke of Leicester Fields. In 1782 wrote an account of his life, and sent it to the artist Benjamin West which was transcribed by Joseph Farington in 1805. Around 1780, Ibbetson married his first wife, Elizabeth."
+        },
+        {
+          "h": "Early work",
+          "t": "In 1785, Ibbetson began exhibiting at the Royal Academy with View of North Fleet. Mitchell calls George Biggin (1783), which is one of his earliest known works, \"an accomplished full-length portrait in the Gainsborough tradition, [which] should be considered as a milestone in the development of an artist who was entirely self-taught\". Through the efforts of Captain William Baillie in 1787, Ibbetson was made draughtsman to Colonel Charles Cathcart on the first British embassy to Peking (Beijing); he made many watercolor drawings of the animals and plants on the journey. While he was away, his Ascent of George Biggin, esq. from St. George's Fields, June 29th 1785 was exhibited at the Royal Academy to great critical and popular acclaim. The painting depicted the ascent of a balloon, designed by Vincenzo Lunardi, from St George's Fields in London."
+        },
+        {
+          "h": "Later work",
+          "t": "In 1789, Ibbetson visited the Viscount Mountstuart at Cardiff Castle in Wales. He spent decades drawing the scenery there and, according to Mitchell, \"[h]is detailed watercolours of iron furnaces, coal staithes, and copper mines foreshadow the work of Joseph Wright of Derby and J. M. W. Turner and constitute an important record of the early industrial developments in that region, but are less well known than his more numerous scenes of folk life and picturesque scenery.\" After a visit to the Isle of Wight in 1790, he began painting shipwrecks and smugglers. David Murray, 2nd Earl of Mansfield, and his wife commissioned Ibbetson to decorate Kenwood House, in 1794. This distracted him from the death of his wife and caring for their three children. Her death had \"provoked a minor nervous breakdown, exacerbated by near destitution\", but the Kenwood project relieved that stress. Four years later, he moved to Liverpool to work for Thomas Vernon. In 1801 he married his second wife, Bella Thompson in Grasmere, Westmorland."
+        },
+        {
+          "h": "Death and legacy",
+          "t": "Ibbetson died on 13 October 1817 and was buried in the churchyard of St Mary's, Masham.\nBenjamin West described Ibbetson as the \"Berchem of England\" in recognition of his debt to the Dutch 17th century landscape painters. According to Mitchell, \"[h]is watercolours are prized for their delicacy and sureness of line.\" Many were engraved for projects such as John Church's A Cabinet of Quadrupeds and John Boydell's Shakespeare Gallery. Samuel Haslem Scott described him as \"a portly, jovial person.\""
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-17"
+  },
   "a-julius-dessoir": {
     "wiki_fetched": "2026-12-11",
     "miss": "2026-12-11"
@@ -104356,6 +104802,10 @@
   "a-kikkert-jan-elias-1843-1925": {
     "wiki_fetched": "2026-12-03",
     "miss": "2026-12-04"
+  },
+  "a-kikuchi-yosai": {
+    "miss": "2026-12-17",
+    "wiki_fetched": "2026-12-17"
   },
   "a-kim-deuk-sin": {
     "qid": "Q847904",
@@ -112575,6 +113025,30 @@
     },
     "wiki_fetched": "2026-12-15"
   },
+  "a-manuel-losada-perez-de-nenin": {
+    "qid": "Q11690636",
+    "facts": {
+      "birth": "1865-10-16",
+      "death": "1949-10-09",
+      "birthplace": "빌바오",
+      "deathplace": "빌바오",
+      "birth_coord": "Point(-2.935 43.263055555)",
+      "death_coord": "Point(-2.935 43.263055555)",
+      "nationality": [
+        "스페인"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Manuel_Losada.png/1280px-Manuel_Losada.png",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Manuel%20Losada.png",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17",
+    "wiki_fetched": "2026-12-17"
+  },
   "a-maori-artist": {
     "wiki_fetched": "2026-12-15",
     "miss": "2026-12-15"
@@ -116382,6 +116856,21 @@
     "en_title": "",
     "fetched": "2026-12-11"
   },
+  "a-master-of-the-monogram-tk": {
+    "qid": "Q21792137",
+    "facts": {
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "",
+    "p18_orig": "",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17",
+    "wiki_fetched": "2026-12-17"
+  },
   "a-master-of-the-months-of-lucas": {
     "wiki_fetched": "2026-12-05",
     "qid": "Q15433504",
@@ -116595,7 +117084,7 @@
   },
   "a-master-of-the-schlagl-altarpiece": {
     "miss": "9999-12-31",
-    "wiki_fetched": "2026-12-15"
+    "wiki_fetched": "2026-12-17"
   },
   "a-master-of-the-small-passion": {
     "wiki_fetched": "2026-12-04",
@@ -126842,6 +127331,76 @@
     },
     "wiki_fetched": "2026-12-12"
   },
+  "a-paul-de-longpre": {
+    "qid": "Q7154580",
+    "facts": {
+      "birth": "1855-04-18",
+      "death": "1911-06-29",
+      "birthplace": "리옹",
+      "deathplace": "로스앤젤레스",
+      "birth_coord": "Point(4.835 45.7675)",
+      "death_coord": "Point(-118.24368 34.05223)",
+      "nationality": [
+        "프랑스"
+      ],
+      "genres": [
+        "화훼화"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Paul_de_Longpr%C3%A9_%28page_258_crop%29.jpg/1280px-Paul_de_Longpr%C3%A9_%28page_258_crop%29.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul%20de%20Longpr%C3%A9%20%28page%20258%20crop%29.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "Paul de Longpré",
+    "fetched": "2026-12-17",
+    "wiki": {
+      "lang": "en",
+      "title": "Paul de Longpré",
+      "url": "https://en.wikipedia.org/wiki/Paul_de_Longpr%C3%A9",
+      "sections": [
+        {
+          "h": "Overview",
+          "t": "Paul de Longpré  (April18, 1855 - June 29, 1911) was a French-born American painter who specialized in floral still life's and botanical watercolors. Renowned in his era as \"Le Roi des Fleurs\" (The King of Flowers), de Longpré gained widespread fame for his delicate, realistic portrayals of living flowers, often depicted alongside insects (Bumblebees), dramatic light, and intricate accessories like woven baskets or cut-glass vases. After establishing a career in Paris and New York, he relocated to Southern California in 1899, where his Moorish estate and three-acre garden in Hollywood became the town's first major tourist destination."
+        },
+        {
+          "h": "Early Life and Family (1855 - 1874)",
+          "t": "Paul de Longpré was born at six o'clock in the morning on April 18, 1855, in Villeurbanne, a suburb of Lyon, France. He belonged to a family with deep artistic and literary roots.\nClément-François Maucherat de Longpré (Paternal Grandfather): A writer and librarian in Lyon who was arrested around 1815 after authoring controversial political pamphlets.\nJean-Antoine-Marie-Victor Maucherat de Longpré (Father, b. March 16, 1811): A draftsman who designed floral patterns for Lyon's famous silk looms, with 147 of his original drawings preserved in the Musée des Tissus.\nMarie-Thérèse Pinchaud (Mother): A French Creole heiress whose dowry was later squandered by her husband.\nRaoul-Henry-Victor-Maurice Maucherat de Longpré (Younger Brother): Achieved acclaim as a painter of floral still lifes.\nWhen Paul was eight years old, his family moved to Paris. Due to financial hardships, young Paul received only about 15 months of formal schooling before entering the workforce at age ten, working up to sixteen hours a day assisting his father and brothers at the silk looms.\nDespite his lack of formal academic schooling, de Longpré was a natural artist and largely self-taught."
+        },
+        {
+          "h": "Family Life and Seasonal Workflow",
+          "t": "In March 1874, at age nineteen, de Longpré married Joséphine Estiévenard, an accomplished Parisian seamstress. While residing in Paris, the couple raised two daughters: Alice, and Blanche.To achieve absolute fidelity to nature in his artistic practice, de Longpré established a strict dual seasonal workflow. He spent six months of each year at a country cottage outside Paris, painting en plein air for up to twelve hours daily to capture living blossoms in natural sunlight. During the winter months, he returned to his Paris studio to execute high-end commercial fan decoration on silk and ivory, supplying prominent luxury boutiques across the city."
+        },
+        {
+          "h": "Conservatory Partnership and Botanical Illustration",
+          "t": "During the 1880s, de Longpré formed a pivotal working partnership with French horticulturist M. Paillet, who granted him exclusive access to his extensive private conservatory in Châtenay, a suburb of Paris. This access enabled de Longpré to conduct detailed scientific botanical studies of rare exotic plants under glass, reinforcing his strict personal rule never to paint artificial flowers or wilting studio arrangements. His growing reputation for botanical precision earned him a long-running tenure as an illustrator for the French periodical Revue Horticole from 1880 to 1901, culminating in the entire 1891 volume being illustrated exclusively by de Longpré."
+        },
+        {
+          "h": "Exhibition History and Recognition",
+          "t": "De Longpré made his formal public debut at the Paris Salon in 1877 at the age of twenty-two with his painting Fleurs des champs (Wildflowers or Field flowers). He continued to showcase major floral compositions in Paris, including two additional showing at the Paris Salon in 1879 Pivoines et lilas (Peonies and lilacs) and in 1880 Marguerites (Daises), Roses, and Pivoines (Peonies) at the Paris Independents exhibition in 1884. The peak of his official career recognition in France arrived in 1889, when his oil painting Summer Flowers was awarded a Silver Medal at the Exposition Universelle in Paris."
+        },
+        {
+          "h": "Relocation to New York",
+          "t": "Despite his success, de  Longpré suffered severe financial devastation in the late 1880's. Unfortunately, some of his earnings were poorly invested in Panama Canal securities, supporting the failed efforts of Ferdinand de Lesseps. The collapse of the Comptoir d'Escompte de Paris bank in 1889 erased de Longpré's lifesavings. Left with only $900 and his personal artwork, de Longpré accepted a commercial decorative commission in New York and departed France on October 17, 1890, carrying letters of reference from Gérôme and Bonnat."
+        },
+        {
+          "h": "Life in Hollywood",
+          "t": "De Longpré arrived in Los Angeles, Southern California with his family in 1899. Daeida Wilcox, with husband H. H. Wilcox the founders of Hollywood, was so eager to attract culture to the town that she gave him her homesite for his estate, three lots on Cahuenga on the north of Prospect (later Hollywood Boulevard), in exchange for three of his paintings.\nIn 1901, Canadian architect Louis Bourgeois designed a landmark residence for the 3-acre (1.2 ha) estate, in the Mission Revival style. The house included an art gallery to sell prints of de Longpré's paintings, and was surrounded by the expansive \"Le Roi de Fleur\" flower gardens. Estate tours became a popular tourist destination off an exclusive Balloon Route trolley spur of the Los Angeles Pacific Railroad, that later became a Pacific Electric Redcar line, and with print sales additional sources of income for de Longpré.\nPaul de Longpré is listed in the 1900 US Census, Los Angeles City Ward 5, Precincts 38 B and 73 A, with his wife Josephine and daughters Blance, Alice, and Pauline."
+        },
+        {
+          "h": "Works",
+          "t": "De Longpré only painted specimens of flowers. With a delicacy of touch and feeling for color he united scientific knowledge and art. He also knew how to give expression to the subtle essence of the flowers. Painting floral scenes almost exclusively in watercolors, in the 1900s de Longpre found inspiration in the 4,000 rose bushes he planted on his Hollywood estate. The finest of his paintings include Double Peach Blossoms and White Fringed Poppies (1902) – both widely known through popular reproductions."
+        },
+        {
+          "h": "Legacy",
+          "t": "Hollywood's De Longpre Avenue and De Longpre Park are both named after Paul de Longpré."
+        }
+      ]
+    },
+    "wiki_fetched": "2026-12-17"
+  },
   "a-paul-de-vos": {
     "wiki_fetched": "2026-12-04",
     "qid": "Q2610964",
@@ -133103,6 +133662,10 @@
     "ko_title": "",
     "en_title": "Pieter Quast",
     "fetched": "2026-12-09"
+  },
+  "a-pieter-reynders": {
+    "miss": "2026-12-17",
+    "wiki_fetched": "2026-12-17"
   },
   "a-pieter-soutman": {
     "wiki_fetched": "2026-12-03",
@@ -148479,7 +149042,7 @@
   },
   "a-thomas-stevens": {
     "miss": "9999-12-31",
-    "wiki_fetched": "2026-12-15"
+    "wiki_fetched": "2026-12-17"
   },
   "a-thomas-stothard": {
     "wiki_fetched": "2026-12-03",
@@ -148703,6 +149266,26 @@
     "ko_title": "",
     "en_title": "Thomas Dewing",
     "fetched": "2026-12-04"
+  },
+  "a-thomas-woodward": {
+    "qid": "Q18917591",
+    "facts": {
+      "birth": "1801",
+      "death": "1852",
+      "nationality": [
+        "그레이트브리튼 아일랜드 연합왕국"
+      ],
+      "occupations": [
+        "화가"
+      ]
+    },
+    "p18": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Thomas_Woodward_%281801-1852%29_-_Self_Portrait_-_FAO56_-_Worcester_City_Art_Gallery_and_Museum.jpg/1280px-Thomas_Woodward_%281801-1852%29_-_Self_Portrait_-_FAO56_-_Worcester_City_Art_Gallery_and_Museum.jpg",
+    "p18_orig": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomas%20Woodward%20%281801-1852%29%20-%20Self%20Portrait%20-%20FAO56%20-%20Worcester%20City%20Art%20Gallery%20and%20Museum.jpg",
+    "sig": "",
+    "ko_title": "",
+    "en_title": "",
+    "fetched": "2026-12-17",
+    "wiki_fetched": "2026-12-17"
   },
   "a-thomas-worlidge": {
     "wiki_fetched": "2026-12-04",
