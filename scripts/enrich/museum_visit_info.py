@@ -160,7 +160,7 @@ def main():
         page = final_url = None
         for url in urls:  # 방문 페이지가 막히면 대체·홈 주소까지 시도한다
             try:
-                    page, final_url = fetch_any(urls)
+                page, final_url = fetch_any(urls)
                 break
             except Exception as e:
                 print(f"{mid}: {url} 수집 실패 ({e})", file=sys.stderr)
