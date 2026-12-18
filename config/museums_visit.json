@@ -1,5 +1,5 @@
 {
- "_doc": "미술관 방문 정보 — 작품 페이지 '실제로 보려면'과 미술관 페이지에 쓴다. 개관 시간·입장료는 자주 바뀌어 공식 방문 안내 페이지로 연결한다. qid=위키데이터 항목, photo=위키미디어 공용 건물 사진 파일명(없으면 빌드 전에 scripts/media/cache_avatars.py 가 위키데이터 P18 에서 채움).",
+ "_doc": "미술관 방문 정보 — 작품 페이지 '실제로 보려면'과 미술관 페이지에 쓴다. 개관 시간·입장료는 자주 바뀌어 공식 방문 안내 페이지로 연결한다. 입장료는 공식 페이지에 명시된 경우만 기록하며 기관 ID만으로 무료 처리하지 않는다. qid=위키데이터 항목, photo=위키미디어 공용 건물 사진 파일명(없으면 빌드 전에 scripts/media/cache_avatars.py 가 위키데이터 P18 에서 채움).",
  "cma": {
   "name": "클리블랜드 미술관",
   "name_en": "Cleveland Museum of Art",
@@ -174,7 +174,13 @@
   "city": "미국 워싱턴 D.C.",
   "qid": "Q214867",
   "photo": "National Gallery of Art - West Building.JPG",
-  "url": "https://www.nga.gov"
+  "url": "https://www.nga.gov",
+  "visit": "https://www.nga.gov/visit.html",
+  "admission": "무료",
+  "admission_amount": 0.0,
+  "admission_currency": "USD",
+  "visit_checked_at": "2026-12-18",
+  "visit_source": "https://www.nga.gov/visit.html"
  },
  "si_saam": {
   "name": "스미소니언 미국 미술관",
@@ -183,12 +189,13 @@
   "qid": "Q1192305",
   "photo": "2008-0601-DC-NatlPortGall.jpg",
   "url": "https://americanart.si.edu",
+  "visit": "https://americanart.si.edu/visit/saam/v2",
   "hours": "11:30am–7:00 · 10:00am–5:30",
   "admission_amount": 0.0,
   "admission_currency": "USD",
   "admission": "무료",
   "visit_checked_at": "2026-12-18",
-  "visit_source": "https://americanart.si.edu"
+  "visit_source": "https://americanart.si.edu/visit/saam/v2"
  },
  "si_npg": {
   "name": "스미소니언 국립 초상화 갤러리",
@@ -196,7 +203,13 @@
   "city": "미국 워싱턴 D.C.",
   "qid": "Q1967614",
   "photo": "2008-0601-DC-NatlPortGall.jpg",
-  "url": "https://npg.si.edu"
+  "url": "https://npg.si.edu",
+  "visit": "https://npg.si.edu/visit",
+  "admission": "무료",
+  "admission_amount": 0.0,
+  "admission_currency": "USD",
+  "visit_checked_at": "2026-12-18",
+  "visit_source": "https://npg.si.edu/visit"
  },
  "si_cooper": {
   "name": "쿠퍼 휴잇 스미소니언 디자인 박물관",
@@ -205,12 +218,13 @@
   "qid": "Q1129820",
   "photo": "Cooper-Hewitt-MattFlynnAHHP.jpg",
   "url": "https://www.cooperhewitt.org",
+  "visit": "https://www.cooperhewitt.org/visit/plan-your-visit/",
   "hours": "10am–6pm",
-  "admission_amount": 0.0,
+  "admission_amount": 18.0,
   "admission_currency": "USD",
-  "admission": "무료",
+  "admission": "성인 $18",
   "visit_checked_at": "2026-12-18",
-  "visit_source": "https://www.cooperhewitt.org"
+  "visit_source": "https://www.cooperhewitt.org/visit/plan-your-visit/"
  },
  "si_hirshhorn": {
   "name": "허시혼 미술관",
@@ -218,7 +232,13 @@
   "city": "미국 워싱턴 D.C.",
   "qid": "Q1620553",
   "photo": "Hirshhorn Museum DC 2007.jpg",
-  "url": "https://hirshhorn.si.edu"
+  "url": "https://hirshhorn.si.edu",
+  "visit": "https://hirshhorn.si.edu/visit/",
+  "admission": "무료",
+  "admission_amount": 0.0,
+  "admission_currency": "USD",
+  "visit_checked_at": "2026-12-18",
+  "visit_source": "https://hirshhorn.si.edu/visit/"
  },
  "si_nmaahc": {
   "name": "스미소니언 국립 흑인 역사문화 박물관",
@@ -226,7 +246,13 @@
   "city": "미국 워싱턴 D.C.",
   "qid": "Q3073495",
   "photo": "Smithsonian-nmaahc-outside-20160720.jpg",
-  "url": "https://nmaahc.si.edu"
+  "url": "https://nmaahc.si.edu",
+  "visit": "https://nmaahc.si.edu/visit",
+  "admission": "무료",
+  "admission_amount": 0.0,
+  "admission_currency": "USD",
+  "visit_checked_at": "2026-12-18",
+  "visit_source": "https://nmaahc.si.edu/visit"
  },
  "si_nmah": {
   "name": "스미소니언 국립 미국사 박물관",
@@ -234,7 +260,13 @@
   "city": "미국 워싱턴 D.C.",
   "qid": "Q148584",
   "photo": "National Museum of American History 1.jpg",
-  "url": "https://americanhistory.si.edu"
+  "url": "https://americanhistory.si.edu",
+  "visit": "https://americanhistory.si.edu/visit",
+  "admission": "무료",
+  "admission_amount": 0.0,
+  "admission_currency": "USD",
+  "visit_checked_at": "2026-12-18",
+  "visit_source": "https://americanhistory.si.edu/visit"
  },
  "si_african": {
   "name": "스미소니언 국립 아프리카 미술관",
@@ -242,6 +274,12 @@
   "city": "미국 워싱턴 D.C.",
   "qid": "Q46812",
   "photo": "National Museum of African Art DC 2007 003.jpg",
-  "url": "https://africa.si.edu"
+  "url": "https://africa.si.edu",
+  "visit": "https://africa.si.edu/visit",
+  "admission": "무료",
+  "admission_amount": 0.0,
+  "admission_currency": "USD",
+  "visit_checked_at": "2026-12-18",
+  "visit_source": "https://africa.si.edu/visit"
  }
 }

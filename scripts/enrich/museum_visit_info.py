@@ -24,8 +24,12 @@ CURRENCY = {
     "louvre": "EUR", "louvre_paris": "EUR", "uffizi": "EUR", "prado": "EUR",
     "belvedere": "EUR", "british_museum": "GBP", "oslo": "NOK", "nmk": "KRW",
 }
-FREE = {"cma", "british_museum", "nmk", "nga", "si_saam", "si_npg", "si_cooper",
-        "si_hirshhorn", "si_nmaahc", "si_nmah", "si_african"}
+FREE_ADMISSION = re.compile(
+    r"\b(?:free\s+(?:admission|entry|tickets?|timed[- ]entry passes?)|"
+    r"(?:admission|entry)\s+(?:is|are)\s+(?:always\s+)?free|"
+    r"no\s+(?:admission|entry)\s+(?:fee|charge))\b",
+    re.I,
+)
 SYMBOL = {"USD": "$", "EUR": "€", "GBP": "£", "NOK": "kr ", "KRW": "₩"}
 RANGE = {"USD": (5, 80), "EUR": (3, 60), "GBP": (3, 60), "NOK": (50, 500), "KRW": (1000, 50000)}
 # 방문 페이지가 막히거나 비어 있을 때 추가로 시도할 공식 주소
@@ -100,8 +104,6 @@ def amount_of(raw):
 
 
 def parse_price(mid, text):
-    if mid in FREE:
-        return 0.0
     cur = CURRENCY.get(mid, "USD")
     sym = SYMBOL[cur].strip()
     lo, hi = RANGE[cur]
@@ -118,9 +120,11 @@ def parse_price(mid, text):
                 amt = amount_of(raw)
                 if amt is not None and lo <= amt <= hi:
                     scores[amt] += weight
-    if not scores:
-        return None
-    return max(scores.items(), key=lambda kv: (kv[1], kv[0]))[0]
+    if scores:
+        return max(scores.items(), key=lambda kv: (kv[1], kv[0]))[0]
+    if FREE_ADMISSION.search(text):
+        return 0.0
+    return None
 
 
 def fx_rate(cur):
