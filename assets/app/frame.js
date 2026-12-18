@@ -483,7 +483,7 @@
   // ---------- 미리 받기: 다음 4점 + 이전 1점을 화면 해상도로 받아 디코딩까지 끝내 둔다 (작은 LRU 캐시)
   const IMG_CACHE_MAX = 10;
   const imgCache = new Map(); // src → Promise<HTMLImageElement> (Map 순서 = 최근 사용 순)
-  const slowNet = () => { const c = navigator.connection || {}; return !!(c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || "")); };
+  const slowNet = () => { const c = navigator.connection || {}; return !!(c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || "")); };   /* 액자는 화면 긴 변 기준 고해상도로 받는다 (sized 가 DPR 반영, 느린 회선은 기존 주소 그대로) */   const hiSrc = (it) => (!it || !it.im ? "" : slowNet() ? it.im : LA.sized(it.im, Math.max(innerWidth || 0, innerHeight || 0, 1280)));   const preloadHi = async (it, prio) => { const hi = hiSrc(it); try { return await preload(hi, prio); } catch (e) { if (hi && it && hi !== it.im) return preload(it.im, prio); throw e; } }; // 고해상도 주소 실패 시 원래 주소로 대체
   function preload(src, prio) {
     if (!src) return Promise.reject(new Error("no src"));
     if (imgCache.has(src)) { const hit = imgCache.get(src); imgCache.delete(src); imgCache.set(src, hit); return hit; }
@@ -522,7 +522,7 @@
         if (myPos !== pos) return;
         const it = list.items[order[k]];
         if (!it) continue;
-        try { await preload(it.im, j === 0 ? "auto" : "low"); } catch (e) { /* 다음 차례에서 건너뜀 */ }
+        try { await preloadHi(it, j === 0 ? "auto" : "low"); } catch (e) { /* 다음 차례에서 건너뜀 */ }
         if (j < 2) LA.work(it.i).then((d) => { if (S.docent && S.voice === "voice" && d && d.audio && d.audio.url) warmAudio(d.audio.url); }).catch(() => {});
       }
     }, 900);
@@ -540,7 +540,7 @@
     renderScript(); renderBar(); syncLoopUI();
     LA.work(item.i).catch(() => {}); // 상세(해설) 데이터는 그림과 동시에
     let pre = null;
-    try { pre = await preload(item.im, "high"); }
+    try { pre = await preloadHi(item, "high"); }
     catch (e) { if (tries < 5 && token === showToken) return show(step || 1, tries + 1); }
     if (token !== showToken) return;
     slot = 1 - slot;
