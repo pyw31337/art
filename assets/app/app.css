@@ -89,7 +89,7 @@ button { background: none; border: 0; cursor: pointer; }
   background: color-mix(in srgb, var(--bg, #F5F2EC) 92%, transparent); backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px);
   border-bottom: 1px solid transparent; transition: background .25s, color .25s, border-color .25s;
 }
-.la-header.is-scrolled { border-bottom-color: var(--line); }
+.la-header.is-scrolled { border-bottom-color: var(--line); } .la-header > * { flex: none; } .la-header .spacer { flex: 1; } .la-header a, .la-header button { white-space: nowrap; }
 .la-header.is-overlay { position: fixed; left: 0; right: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; color: #fff; }
 .la-header.is-overlay::before { content: ""; position: absolute; inset: 0 0 -30px; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(8,14,22,.5), rgba(8,14,22,0)); transition: opacity .25s; }
 .la-header.is-overlay.is-scrolled { background: color-mix(in srgb, var(--bg, #F5F2EC) 94%, transparent); color: var(--ink); backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px); border-bottom-color: var(--line); }
