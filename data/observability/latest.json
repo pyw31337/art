@@ -1,21 +1,17 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261218T004858Z",
-  "observed_at": "2026-12-18T00:48:58.451072+00:00",
+  "run_id": "art-20261218T013732Z",
+  "observed_at": "2026-12-18T01:37:32.404797+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
     "collect": {
       "status": "partial",
-      "ok": 152,
+      "ok": 0,
       "per_source": {
         "aic": 0,
         "cma": 0,
-        "nga": 2,
-        "si": 0,
-        "eu": 0,
-        "met": 0,
-        "wd": 150
+        "met": 0
       },
       "failed_sources": []
     },
@@ -31,12 +27,12 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-18T00:46:36+00:00"
+      "built_at": "2026-12-18T01:34:51+00:00"
     }
   },
   "counts": {
     "records": 94259,
-    "increment": 152,
+    "increment": 0,
     "by_source": {
       "curated": 33,
       "wd": 27698,
@@ -49,13 +45,13 @@
       "emu": 24372,
       "cm": 316
     },
-    "images_on_r2": 78943,
+    "images_on_r2": 78985,
     "with_voice_audio": 142,
     "with_wikipedia": 955,
     "with_videos": 10135,
     "museums": 197,
     "museums_50plus": 155,
-    "photos": 40708,
+    "photos": 40738,
     "by_genre": {
       "modern": 10942,
       "painting": 40384,
@@ -63,14 +59,14 @@
       "print": 5239,
       "object": 30848,
       "photo_art": 5159,
-      "photo": 39387,
+      "photo": 39417,
       "contemporary": 1321
     },
     "themes": 76,
     "topics": 119
   },
-  "collector_node": "ci",
-  "note": "부분 수집: 메트로폴리탄 신규 0점 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점, 워싱턴 내셔널 갤러리 신규 2점, si 신규 0점, eu 신규 0점, 메트로폴리탄 신규 0점, 세계 미술관(위키데이터) 신규 150점 · 공개 작품 94,259점 · 사진 40,708장",
+  "collector_node": "home-imac",
+  "note": "부분 수집: 메트로폴리탄 신규 0점 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 0점 · 공개 작품 94,259점 · 사진 40,738장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
