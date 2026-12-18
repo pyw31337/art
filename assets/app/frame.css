@@ -417,7 +417,7 @@ details.more[open] summary::before { content: "−"; }
 .sheet .toggle { color: rgba(243,241,236,.86); }
 .sheet .toggle input { background: rgba(255,255,255,.2); }
 .sheet .toggle input:checked { background: var(--teal); }
-.toast { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); z-index: 50; background: rgba(243,241,236,.95); color: #111; padding: var(--lds-sp-3, 12px) var(--lds-sp-5, 20px); border-radius: var(--lds-r-full, 999px); font-size: var(--lds-fs-body, 15px); font-weight: 700; animation: fade 1.8s ease forwards; pointer-events: none; }
+/* app.css .toast 의 bottom 이 남아 top+bottom 으로 세로 캡슐이 되던 것 해제 */ .toast { position: absolute; left: 50%; top: 14%; bottom: auto; height: auto; width: max-content; max-width: 86%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; transform: translateX(-50%); z-index: 50; background: rgba(243,241,236,.95); color: #111; padding: var(--lds-sp-3, 12px) var(--lds-sp-5, 20px); border-radius: var(--lds-r-full, 999px); font-size: var(--lds-fs-body, 15px); font-weight: 700; animation: fade 1.8s ease forwards; pointer-events: none; }
 @keyframes fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 .player :focus-visible { outline-color: var(--teal); }
 
