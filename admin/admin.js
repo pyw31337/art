@@ -402,7 +402,7 @@
 (function () {
   /* 위젯이 스스로 .shell(왼쪽 메뉴+본문 2단 그리드) 안에 붙으면, 따라다니는 왼쪽 메뉴가
    * 위젯 위로 겹쳐 보인다. 그래서 자리를 먼저 .shell 바깥(바로 아래)에 만들어 둔다. */
-  function ensureHost() {
+  function renderNodeJobs() { var el = document.getElementById('artNodeJobs'); if (!el) return; fetch('../data/admin/status.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { var nodes = (d.collect && d.collect.nodes) || []; el.innerHTML = '<h2>렛츠아트 기기 작업 (자동 실행)</h2><p>공용 위젯은 mac-worker 큐 작업만 세어 launchd 자동 수집·음성 회차가 0건으로 보였습니다. 아래는 노드 원장·하트비트 실측입니다.</p>' + nodes.map(function (n) { var name = n.id === 'home-imac' ? '아이맥' : n.id === 'office-macmini' ? '맥미니' : n.id; var when = n.finished_at ? new Date(n.finished_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '—'; return '<p><b>' + name + '</b> 오늘 ' + (n.runs_today || 0) + '건 · 마지막 실행 ' + when + '</p>'; }).join(''); }).catch(function () { el.textContent = '기기 작업 실측을 불러오지 못했습니다.'; }); } function ensureHost() {
     if (document.getElementById('letsMachineWork')) return;
     var shell = document.querySelector('.app .shell') || document.querySelector('.shell');
     if (!shell || !shell.parentNode) return;
@@ -410,7 +410,7 @@
     host.id = 'letsMachineWork';
     host.className = 'lets-machine-work';
     host.style.cssText = 'clear:both;position:relative;z-index:2;max-width:1360px;margin:0 auto;padding:34px 32px 100px;box-sizing:border-box';
-    shell.parentNode.insertBefore(host, shell.nextSibling);
+    var own = document.createElement('section'); own.id = 'artNodeJobs'; own.style.cssText = host.style.cssText; shell.parentNode.insertBefore(own, shell.nextSibling); shell.parentNode.insertBefore(host, own.nextSibling); renderNodeJobs();
     shell.style.paddingBottom = '0';
   }
   function boot() {

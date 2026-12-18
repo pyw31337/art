@@ -1069,7 +1069,7 @@ def write_heartbeat(node: str, roles: set, ephemeral: bool, vault_path, st: dict
     except Exception as e:  # noqa: BLE001  (관제 정보 때문에 실행이 실패하면 안 된다)
         rec["ops"] = {"error": str(e)[:120]}
     name = "heartbeat_voice.json" if only == "audio" else "heartbeat.json"
-    catalog.save_json(catalog.state_dir(node) / name, rec)
+    catalog.save_json(catalog.state_dir(node) / name, rec); catalog.append_jsonl(catalog.state_dir(node) / "runs.jsonl", [{"node": node, "started": started, "finished": rec["finished"], "only": only, "error": st.get("error"), "processed": st.get("processed")}])  # 기기 작업 원장: launchd 자동 실행은 공용 mac-worker 원장에 없어 여기서 회차마다 남긴다(비밀값 없음)
 
 
 def cmd_fleet():

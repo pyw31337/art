@@ -26,7 +26,7 @@ REPO = "pyw31337/art"
 SITE = "https://pyw31337.github.io/art/"
 HUB_SITE = "https://pyw31337.github.io/lets/"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
-HISTORY_DAYS = 90
+HISTORY_DAYS = 90; node_runs_today = lambda state_dir, hb, today: (sum(1 for line in ((state_dir / "runs.jsonl").read_text(encoding="utf-8").splitlines() if (state_dir / "runs.jsonl").exists() else []) if line.strip().startswith("{") and kst_day((json.loads(line) or {}).get("finished")) == today) or (1 if hb.get("finished") and kst_day(hb.get("finished")) == today else 0))  # 아트 자동 실행(launchd)은 공용 기기 작업 원장에 없어 노드 원장(runs.jsonl)으로 센다. 원장 도입 전 오늘 회차는 하트비트 실측 1건
 KST = ZoneInfo("Asia/Seoul")   # 추이의 '하루'는 한국 날짜다 — 빌드는 UTC 로 찍히지만 사람이 보는 하루는 KST
 
 
@@ -215,14 +215,14 @@ def main():
     for hb in sorted((DATA / "state").glob("*/heartbeat.json")):
         h = load(hb, {}) or {}
         name = hb.parent.name
-        cfg = nodes_cfg.get(name, {})
+        cfg = nodes_cfg.get(name, {}); today = datetime.now(KST).date().isoformat(); runs_today = node_runs_today(hb.parent, h, today)
         nodes.append({
             "id": name, "label": cfg.get("label") or name, "active": cfg.get("active"), "ephemeral": cfg.get("ephemeral"),
             "roles": h.get("roles") or cfg.get("roles") or [],
             "finished_at": h.get("finished"), "age_hours": age_hours(h.get("finished")),
             "vault_free_gb": (h.get("vault_disk") or {}).get("free_gb"),
             "vault_total_gb": (h.get("vault_disk") or {}).get("total_gb"),
-            "materialize": h.get("materialize"), "voice_engine": h.get("voice_engine"),
+            "materialize": h.get("materialize"), "voice_engine": h.get("voice_engine"), "runs_today": runs_today, "runs_today_date": today,
         })
 
     # ---- 미술관별 작품 수
