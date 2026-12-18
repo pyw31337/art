@@ -751,7 +751,7 @@
   // 저장소 안 썸네일(assets/thumbs/…)은 페이지 깊이(w/ 상세 등)와 상관없이 BASE 기준으로
   const resolveSrc = (src) => (src && /^assets\//.test(src) ? BASE + src : src || "");
   const DPR = () => Math.min(2, Math.max(1, window.devicePixelRatio || 1));
-  const WM_BUCKETS = [250, 330, 500, 960, 1280, 1920];   // 위키미디어 표준 썸네일 폭 (그 밖의 폭은 거절·지연될 수 있음)
+  const WM_BUCKETS = [250, 330, 500, 960, 1280, 1920, 2560, 3840]; // 액자(대형·4K)용 고해상도 포함   // 위키미디어 표준 썸네일 폭 (그 밖의 폭은 거절·지연될 수 있음)
   const AIC_BUCKETS = [200, 400, 600, 843];
   /**
    * 화면에 보일 크기(css px)에 맞춰 원천 이미지 주소의 해상도를 고른다 (2배 화면 기준).
@@ -766,7 +766,7 @@
     need = Math.round(need * DPR());
     let m;
     if ((m = src.match(/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/.+\/)(\d+)px-([^/]+)$/))) {
-      const b = WM_BUCKETS.find((x) => x >= need) || 1920;
+      const b = WM_BUCKETS.find((x) => x >= need) || 3840;
       return +m[2] === b ? src : `${m[1]}${b}px-${m[3]}`;
     }
     if ((m = src.match(/^(https:\/\/www\.artic\.edu\/iiif\/2\/[^/]+\/full\/)(\d+),(\/0\/default\.jpg)$/))) {
@@ -774,9 +774,9 @@
       return `${m[1]}${b},${m[3]}`;
     }
     if (/^https:\/\/images\.unsplash\.com\//.test(src)) {
-      const u = new URL(src); u.searchParams.set("w", String(Math.min(2400, Math.ceil(need / 100) * 100))); u.searchParams.set("q", "80"); return u.toString();
+      const u = new URL(src); u.searchParams.set("w", String(Math.min(3840, Math.ceil(need / 100) * 100))); u.searchParams.set("q", need > 1600 ? "85" : "80"); return u.toString();
     }
-    if (/^https:\/\/images-assets\.nasa\.gov\/.+~(small|thumb)\.jpg$/.test(src) && need > 600) return src.replace(/~(small|thumb)\.jpg$/, "~medium.jpg");
+    if (/^https:\/\/images-assets\.nasa\.gov\/.+~(small|thumb|medium)\.jpg$/.test(src) && need > 1600) return src.replace(/~(small|thumb|medium)\.jpg$/, "~orig.jpg");     if (/^https:\/\/images-assets\.nasa\.gov\/.+~(small|thumb)\.jpg$/.test(src) && need > 600) return src.replace(/~(small|thumb)\.jpg$/, "~medium.jpg");
     if (/\.r2\.dev\/thumbnails\/\d+\.webp$/.test(src) && need > 320) return src.replace("/thumbnails/", "/uhd/");
     if (/\.r2\.dev\/featured\/thumbs\//.test(src) && need > 560) return src.replace("/featured/thumbs/", "/featured/");
     if (/^https:\/\/images\.metmuseum\.org\/CRDImages\/.+\/web-large\//.test(src) && need > 900) return src.replace("/web-large/", "/original/");
