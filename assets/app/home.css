@@ -73,8 +73,8 @@
 .today .act .btn { height: 46px; font-size: var(--lds-fs-body, 15px); padding: 0 var(--lds-sp-5, 20px); }
 .doc { background: var(--card); border-radius: var(--r-xl); padding: var(--lds-sp-8, 32px) var(--lds-sp-6, 24px) var(--lds-sp-4, 16px); }
 .doc h3 { font-family: var(--font-serif); font-size: var(--lds-fs-h2, 24px); font-weight: 600; letter-spacing: -0.04em; }
-.doc .sub { font-size: var(--lds-fs-body, 15px); color: var(--mute); margin: var(--lds-sp-2, 8px) 0 var(--lds-sp-4, 16px); display: flex; justify-content: space-between; gap: var(--lds-sp-3, 12px); }
-.doc .sub a { font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.doc .sub { font-size: var(--lds-fs-body, 15px); color: var(--mute); margin: var(--lds-sp-2, 8px) 0 var(--lds-sp-4, 16px); display: flex; align-items: baseline; justify-content: space-between; gap: var(--lds-sp-3, 12px); }
+.doc .sub a { font-weight: 600; color: var(--ink-2); white-space: nowrap; flex: none; }
 /* 2단계: 터치 영역 44px — 줄 높이는 그대로 두고 위아래로만 넓힌다 */
 .doc .sub a { display: inline-flex; align-items: center; min-height: var(--lds-hit, 44px); margin: -13px 0; }
 .dr { display: flex; align-items: center; gap: var(--lds-sp-4, 16px); padding: var(--lds-sp-3, 12px) 0; border-top: 1px solid var(--line); }
