@@ -3,15 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#123332">
 <title>마이페이지 · 렛츠아트</title>
 <meta name="description" content="렛츠아트에서 하트한 작품과 최근 본·메모·취향, 내 액자 설정과 계정을 봅니다.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://pyw31337.github.io/art/me.html">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/design/lds/tokens.css">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/design/lds/base.css">
+<link rel="stylesheet" href="assets/app/app.css?v=20261212a">
+<style>
+body{background:#f6f1e7;color:#1c2422}
+.me-hero{background:linear-gradient(135deg,#0d2b2a,#174c47 58%,#7a5a24);color:#f7f1e3;border-bottom:4px solid #c9a45c}
+.me-hero-in{max-width:1180px;margin:0 auto;padding:52px 24px 44px}
+.me-eyebrow{letter-spacing:.18em;font-size:12px;font-weight:800;color:#e8c27a;margin:0 0 12px}
+.me-hero h1{font-family:Georgia,serif;font-size:clamp(36px,6vw,64px);line-height:1.05;margin:0 0 14px;letter-spacing:-.03em}
+.me-hero p{max-width:640px;line-height:1.7;color:rgba(247,241,227,.86);margin:0 0 24px}
+.me-actions{display:flex;gap:10px;flex-wrap:wrap}
+.me-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#f7f1e3;color:#123332;font-weight:800;text-decoration:none}
+.me-actions a.ghost{background:transparent;color:#f7f1e3;box-shadow:inset 0 0 0 1px rgba(247,241,227,.55)}
+#lets-mypage{max-width:1180px;margin:0 auto;padding:30px 24px 90px}
+#lets-mypage h1,#lets-mypage h2,#lets-mypage h3{font-family:Georgia,serif;letter-spacing:-.03em;color:#123332}
+#lets-mypage a{color:#0f766e}
+#lets-mypage button{border-radius:999px}
+#lets-mypage img{border-radius:14px}
+</style>
 <script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211d"></script>
 </head>
 <body>
+<script src="assets/app/core.js"></script>
+<script>LA.header("settings");</script>
+<section class="me-hero"><div class="me-hero-in"><p class="me-eyebrow">LETSART · MY GALLERY</p><h1>내 미술관</h1><p>하트한 작품, 최근에 본 작품과 메모, 취향과 액자 설정을 한곳에서 이어 보세요. 거실 액자에 걸 다음 한 점을 고르는 공간입니다.</p><div class="me-actions"><a href="frame.html">액자 시작하기</a><a class="ghost" href="settings.html">내 액자 설정</a><a class="ghost" href="taste.html">내 취향</a></div></div></section>
 <main id="lets-mypage"></main>
 <script src="https://pyw31337.github.io/lets/sdk/lets-mypage.js?v=20261211b"></script>
 </body>
