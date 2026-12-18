@@ -220,3 +220,9 @@ select.sort { height: 44px; padding: 0 var(--lds-sp-8, 32px) 0 var(--lds-sp-4, 1
   .ph-band.split { display: block; }
   .ph-band.split .stats { margin-top: var(--lds-sp-6, 24px); justify-content: flex-start; text-align: left; }
 }
+
+/* LDS §30 — 시스템 select 대신 LDS 선택 버튼(.lds-pick). 기존 select.sort 모양을 그대로 잇는다. */
+.lds-pick.sort { height: 44px; padding: 0 var(--lds-sp-4, 16px); border-radius: var(--lds-r-full, 999px); background: var(--card); border: 1px solid var(--line); font-size: var(--lds-fs-body, 15px); font-weight: 600; color: var(--ink); }
+.view-switch.lds-collapsed { padding: 0; border: 0; background: transparent; }
+.view-switch.lds-collapsed .lds-pick--icon { width: 44px; height: 44px; padding: 0; border-radius: var(--lds-r-full, 999px); background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.view-switch.lds-collapsed .lds-pick__ic svg { width: 22px; height: 22px; fill: currentColor; }
