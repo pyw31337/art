@@ -2,7 +2,7 @@
    공통 .lauth-* 모양은 https://pyw31337.github.io/lets/sdk/lets-auth.css 가 담당한다. */
 
 /* ---------- 하단 미니 플레이어 좋아요 ---------- */
-.la-header .lauth-btn.is-user { display: inline-flex; align-items: center; gap: 8px; } .mp-re { display: flex; align-items: center; flex: none; }
+.lauth-btn.is-user { display: inline-flex !important; align-items: center; gap: 8px !important; } .lauth-btn.is-user .lauth-av { margin-right: 2px; } .mp-re { display: flex; align-items: center; flex: none; }
 .mp-re .lauth-re-b { width: 30px; height: 30px; }
 .mp-re .lauth-re-b .lauth-i { width: 15px; height: 15px; }
 @media (max-width: 720px) { .mp-re { display: none; } }
