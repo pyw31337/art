@@ -226,7 +226,7 @@
       const b = document.createElement("button");
       b.type = "button"; b.className = "desc-more"; b.textContent = "더 보기"; b.hidden = true; b.setAttribute("aria-expanded", "false");
       d.insertAdjacentElement("afterend", b);
-      const sync = () => { if (!d.classList.contains("open")) b.hidden = !(d.scrollHeight > d.clientHeight + 2); };
+      const sync = () => { const wasOpen = d.classList.contains("open"); if (wasOpen) d.classList.remove("open"); const hasMore = d.scrollHeight > d.clientHeight + 2; if (wasOpen && hasMore) d.classList.add("open"); if (!hasMore) { b.textContent = "더 보기"; b.setAttribute("aria-expanded", "false"); } b.hidden = !hasMore; }; /* 실제 잘린 내용이 있을 때만 노출 */
       b.onclick = () => { const o = d.classList.toggle("open"); b.textContent = o ? "접기" : "더 보기"; b.setAttribute("aria-expanded", String(o)); };
       requestAnimationFrame(sync); setTimeout(sync, 400); addEventListener("resize", sync);
     };
