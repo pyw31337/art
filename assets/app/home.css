@@ -19,8 +19,8 @@
 .hx .cta { display: flex; gap: var(--lds-sp-3, 12px); margin-top: var(--lds-sp-8, 32px); flex-wrap: wrap; }
 .hx .cta .btn { height: 52px; padding: 0 var(--lds-sp-6, 24px); }
 .hx .rail { position: absolute; z-index: 2; right: var(--gutter); bottom: 150px; display: flex; gap: var(--lds-sp-4, 16px); align-items: flex-end; }
-.hx .rail button { flex: 0 0 118px; width: 118px; min-width: 118px; color: rgba(255,255,255,.72); font-size: var(--lds-fs-caption, 12px); font-weight: 600; text-align: left; line-height: 1.4; }
-.hx .rail .im { height: 70px; border-radius: var(--lds-r-md, 10px); overflow: hidden; margin-bottom: var(--lds-sp-3, 12px); opacity: .72; transition: opacity .2s; background: rgba(255,255,255,.08); }
+.hx .rail button { display: flex; flex-direction: column; align-items: stretch; gap: 6px; flex: 0 0 118px; width: 118px; min-width: 118px; color: rgba(255,255,255,.72); font-size: var(--lds-fs-caption, 12px); font-weight: 600; text-align: left; line-height: 1.4; }
+.hx .rail .im { width: 100%; height: 70px; border-radius: var(--lds-r-md, 10px); overflow: hidden; margin-bottom: var(--lds-sp-3, 12px); opacity: .72; transition: opacity .2s; background: rgba(255,255,255,.08); }
 .hx .rail .im img { width: 100%; height: 100%; object-fit: cover; }
 .hx .rail .bar { height: 2px; background: rgba(255,255,255,.3); margin-bottom: var(--lds-sp-2, 8px); position: relative; overflow: hidden; }
 .hx .rail .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background:var(--lds-surface-1); }
