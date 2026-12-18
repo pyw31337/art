@@ -738,8 +738,8 @@
     el.classList.toggle("open", open);
     btn.hidden = true;
     requestAnimationFrame(() => { // 접힌 상태에서 잘렸거나(말줄임), 이미 펼쳐져 있으면 버튼을 보인다
-      const cut = lowerCap.length > 160 || el.scrollHeight > el.clientHeight + 1;
-      btn.hidden = !lowerCap || !(cut || open);
+      let cut = lowerCap.length > 160; if (!cut) { if (open) el.classList.remove("open"); cut = el.scrollHeight > el.clientHeight + 1; if (open) el.classList.add("open"); } /* 실제 잘린 내용이 있을 때만 버튼 노출 */
+      btn.hidden = !lowerCap || !cut;
       btn.textContent = open ? "접기" : "더 보기";
       btn.setAttribute("aria-expanded", String(open));
     });
