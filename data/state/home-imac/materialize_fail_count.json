@@ -1014,5 +1014,1739 @@
     "tries": 1,
     "at": "2026-12-16T01:23:09+00:00",
     "why": "다운로드 실패 https://ttp.jhn.ngo/assets/471f5661-a2a9-42c3-8430-554eb57e1c78: HTTP Error 502: Bad Gateway"
+  },
+  "met_19864": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "다운로드 실패 https://images.metmuseum.org/CRDImages/ad/original/L.2009.22.101.jpg: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message "
+  },
+  "met_20038": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "다운로드 실패 https://images.metmuseum.org/CRDImages/ad/original/L.2009.22.126.jpg: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message "
+  },
+  "met_668763": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/DP341309.jpg: text/html 212B"
+  },
+  "met_20039": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/L.2009.22.127.jpg: text/html 212B"
+  },
+  "met_19865": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/L.2009.22.102.jpg: text/html 212B"
+  },
+  "met_19866": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/L.2009.22.103.jpg: text/html 212B"
+  },
+  "met_917746": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP-43423-169.jpg: text/html 212B"
+  },
+  "met_917745": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP-43423-167.jpg: text/html 212B"
+  },
+  "met_917770": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP-43423-211.jpg: text/html 212B"
+  },
+  "met_917758": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP-43423-187.jpg: text/html 212B"
+  },
+  "met_917750": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP-43423-173.jpg: text/html 212B"
+  },
+  "met_917927": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP-43423-011.jpg: text/html 212B"
+  },
+  "met_917907": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP-43423-065.jpg: text/html 212B"
+  },
+  "met_917874": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP-43423-411.jpg: text/html 212B"
+  },
+  "met_917791": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP-43423-255.jpg: text/html 212B"
+  },
+  "met_646973": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP839998.jpg: text/html 212B"
+  },
+  "met_824219": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP886712.jpg: text/html 212B"
+  },
+  "met_53046": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/2001_433_401.jpg: text/html 212B"
+  },
+  "met_833905": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ao/original/DP-24285-003.jpg: text/html 212B"
+  },
+  "met_446204": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/is/original/wb-12.49.1.JPG: text/html 212B"
+  },
+  "met_50700": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP156669.jpg: text/html 212B"
+  },
+  "met_411215": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP-43718-001.jpg: text/html 212B"
+  },
+  "met_543999": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/eg/original/DP-16960-01.jpg: text/html 212B"
+  },
+  "met_544741": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/eg/original/EG547.jpg: text/html 212B"
+  },
+  "met_738457": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP871995.jpg: text/html 212B"
+  },
+  "met_774739": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP879276.jpg: text/html 212B"
+  },
+  "met_841625": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP-20376-001.jpg: text/html 212B"
+  },
+  "met_470123": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/cl/original/sf52-121-12s3.jpg: text/html 212B"
+  },
+  "met_200616": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-15401-051.jpg: text/html 212B"
+  },
+  "met_198573": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-787-001.jpg: text/html 212B"
+  },
+  "met_195363": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/61727.jpg: text/html 212B"
+  },
+  "met_471313": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/cl/original/DP148626.jpg: text/html 212B"
+  },
+  "met_471312": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/cl/original/cdi47-101-84.jpg: text/html 212B"
+  },
+  "met_471311": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/cl/original/cdi47-101-83.jpg: text/html 212B"
+  },
+  "met_471310": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/cl/original/cdi47-101-82-86.jpg: text/html 212B"
+  },
+  "met_471353": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/cl/original/cdi50-65-1.jpg: text/html 212B"
+  },
+  "met_202018": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:47+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/ES2824.jpg: text/html 212B"
+  },
+  "met_369247": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:48+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP829102.jpg: text/html 212B"
+  },
+  "met_368816": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:48+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP829103.jpg: text/html 212B"
+  },
+  "met_196885": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:48+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/86630.jpg: text/html 212B"
+  },
+  "met_820770": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:49+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP887494.jpg: text/html 212B"
+  },
+  "met_829345": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:49+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP886943.jpg: text/html 212B"
+  },
+  "met_339163": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:49+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP807229.jpg: text/html 212B"
+  },
+  "met_337150": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:50+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP800328.jpg: text/html 212B"
+  },
+  "met_381536": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:51+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP821179.jpg: text/html 212B"
+  },
+  "met_429272": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:51+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP831347.jpg: text/html 212B"
+  },
+  "met_73577": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:51+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP148172.jpg: text/html 212B"
+  },
+  "met_371126": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:51+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP-46363-001.jpg: text/html 212B"
+  },
+  "met_12460": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:52+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/ap50.130.37.jpg: text/html 212B"
+  },
+  "met_107865": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:52+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ci/original/roy.004.jpg: text/html 212B"
+  },
+  "met_53465": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:52+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP-12232-243.jpg: text/html 212B"
+  },
+  "met_385256": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:53+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP804155.jpg: text/html 212B"
+  },
+  "met_12055": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:53+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/DT207283.jpg: text/html 212B"
+  },
+  "met_286899": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:53+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP139577.jpg: text/html 212B"
+  },
+  "met_11925": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:54+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/DT5582.jpg: text/html 212B"
+  },
+  "met_338999": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:55+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP874290.jpg: text/html 212B"
+  },
+  "met_501871": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:55+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/mi/original/201829.jpg: text/html 212B"
+  },
+  "met_51656": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:56+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP153550.jpg: text/html 212B"
+  },
+  "met_372547": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:56+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP813433.jpg: text/html 212B"
+  },
+  "met_737730": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:56+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP-41036-002.jpg: text/html 212B"
+  },
+  "met_360852": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:56+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP823194.jpg: text/html 212B"
+  },
+  "met_423879": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:30:56+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP837129.jpg: text/html 212B"
+  },
+  "met_423871": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP837126.jpg: text/html 212B"
+  },
+  "met_423872": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP837127.jpg: text/html 212B"
+  },
+  "met_336528": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP855167.jpg: text/html 212B"
+  },
+  "met_811928": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP881793.jpg: text/html 212B"
+  },
+  "met_788067": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP883806.jpg: text/html 212B"
+  },
+  "met_335360": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP803817.jpg: text/html 212B"
+  },
+  "met_348235": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP800768.jpg: text/html 212B"
+  },
+  "met_335271": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP800860.jpg: text/html 212B"
+  },
+  "met_340348": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP802185.jpg: text/html 212B"
+  },
+  "met_426019": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP830338.jpg: text/html 212B"
+  },
+  "met_285630": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP259470.jpg: text/html 212B"
+  },
+  "met_241267": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/gr/original/DP369473.jpg: text/html 212B"
+  },
+  "met_241115": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/gr/original/DP364743.jpg: text/html 212B"
+  },
+  "met_204181": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/LC-64_164_80-001.jpg: text/html 212B"
+  },
+  "met_370754": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP801846.jpg: text/html 212B"
+  },
+  "met_468097": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/md/original/DP328910.jpg: text/html 212B"
+  },
+  "met_288081": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP148524.jpg: text/html 212B"
+  },
+  "met_342262": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:07+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP804689.jpg: text/html 212B"
+  },
+  "met_428014": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP836611.jpg: text/html 212B"
+  },
+  "met_370230": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP-26708-001.jpg: text/html 212B"
+  },
+  "met_367506": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP-26707-001.jpg: text/html 212B"
+  },
+  "met_811397": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP882176.jpg: text/html 212B"
+  },
+  "met_670704": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP849934.jpg: text/html 212B"
+  },
+  "met_645331": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP835969.jpg: text/html 212B"
+  },
+  "met_59026": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/1982_244_10_O1.JPG: text/html 212B"
+  },
+  "met_368770": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP854216.jpg: text/html 212B"
+  },
+  "met_366244": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP269452.jpg: text/html 212B"
+  },
+  "met_623629": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP833128.jpg: text/html 212B"
+  },
+  "met_54759": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP211888.jpg: text/html 212B"
+  },
+  "met_194118": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP169988.jpg: text/html 212B"
+  },
+  "met_14984": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/DP332475.jpg: text/html 212B"
+  },
+  "met_7551": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/ADA4655.jpg: text/html 212B"
+  },
+  "met_57495": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/LC-22_141_15_001.jpg: text/html 212B"
+  },
+  "met_69702": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP14270.jpg: text/html 212B"
+  },
+  "met_244284": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/gr/original/DP2243.jpg: text/html 212B"
+  },
+  "met_196717": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/81409.jpg: text/html 212B"
+  },
+  "met_69693": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP14257.jpg: text/html 212B"
+  },
+  "met_194526": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/40513.jpg: text/html 212B"
+  },
+  "met_207941": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/ES5394.jpg: text/html 212B"
+  },
+  "met_386992": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP807349.jpg: text/html 212B"
+  },
+  "met_386979": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP807340.jpg: text/html 212B"
+  },
+  "met_386987": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP807344.jpg: text/html 212B"
+  },
+  "met_367254": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP804623.jpg: text/html 212B"
+  },
+  "met_367255": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP804615.jpg: text/html 212B"
+  },
+  "met_363508": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP801059.jpg: text/html 212B"
+  },
+  "met_248740": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/gr/original/DP-14287-117.jpg: text/html 212B"
+  },
+  "met_247464": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/gr/original/DP-14287-082.jpg: text/html 212B"
+  },
+  "met_894283": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP-28214-002.jpg: text/html 212B"
+  },
+  "met_204537": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-18207-012.jpg: text/html 212B"
+  },
+  "met_654212": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP838164.jpg: text/html 212B"
+  },
+  "met_195522": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/66297.jpg: text/html 212B"
+  },
+  "met_1423": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/ADA6290.jpg: text/html 212B"
+  },
+  "met_708744": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ao/original/DP-13017-009.jpg: text/html 212B"
+  },
+  "met_209629": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-12912-057.jpg: text/html 212B"
+  },
+  "met_209905": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-12912-147.jpg: text/html 212B"
+  },
+  "met_209913": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-12912-121.jpg: text/html 212B"
+  },
+  "met_209750": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-12912-098.jpg: text/html 212B"
+  },
+  "met_209912": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-12912-119.jpg: text/html 212B"
+  },
+  "met_209911": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-12912-117.jpg: text/html 212B"
+  },
+  "met_209657": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-12912-073.jpg: text/html 212B"
+  },
+  "met_57967": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/24_110_8ab_O4_sf.jpg: text/html 212B"
+  },
+  "met_209559": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/LC-34_121_13-001.jpg: text/html 212B"
+  },
+  "met_209600": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-12912-051.jpg: text/html 212B"
+  },
+  "met_209474": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-12912-173.jpg: text/html 212B"
+  },
+  "met_209910": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-12912-115.jpg: text/html 212B"
+  },
+  "met_210088": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-12912-010.jpg: text/html 212B"
+  },
+  "met_209719": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-42086-001.jpg: text/html 212B"
+  },
+  "met_209526": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/57188.jpg: text/html 212B"
+  },
+  "met_209505": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/57210.jpg: text/html 212B"
+  },
+  "met_209930": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-41220-001.jpg: text/html 212B"
+  },
+  "met_156570": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ci/original/49.22.22_front_CP4.jpg: text/html 212B"
+  },
+  "met_209552": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/LC-33_82_6-001.jpg: text/html 212B"
+  },
+  "met_202149": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP120779.jpg: text/html 212B"
+  },
+  "met_399803": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP832049.jpg: text/html 212B"
+  },
+  "met_635399": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/DP356937.jpg: text/html 212B"
+  },
+  "met_635384": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/DP356935.jpg: text/html 212B"
+  },
+  "met_500": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/25656.jpg: text/html 212B"
+  },
+  "met_4973": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/25846.jpg: text/html 212B"
+  },
+  "met_4972": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/25804.jpg: text/html 212B"
+  },
+  "met_4971": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/25853.jpg: text/html 212B"
+  },
+  "met_4970": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/25847.jpg: text/html 212B"
+  },
+  "met_338772": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP801340.jpg: text/html 212B"
+  },
+  "met_788": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/DP235021.jpg: text/html 212B"
+  },
+  "met_917744": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP-43423-165.jpg: text/html 212B"
+  },
+  "met_917809": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP-43423-287.jpg: text/html 212B"
+  },
+  "met_571624": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/eg/original/06.1232.27_EGDP021490.jpg: text/html 212B"
+  },
+  "met_549229": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/eg/original/LC-06_1231_88_EGDP029100.jpg: text/html 212B"
+  },
+  "met_573572": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/eg/original/25.184.14.jpg: text/html 212B"
+  },
+  "met_543876": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/eg/original/41.2.11.JPG: text/html 212B"
+  },
+  "met_251115": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/gr/original/DP117040.jpg: text/html 212B"
+  },
+  "met_545821": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/eg/original/62.201.2_01.jpg: text/html 212B"
+  },
+  "met_544100": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/eg/original/DT6836.jpg: text/html 212B"
+  },
+  "met_221349": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/48760.jpg: text/html 212B"
+  },
+  "met_248795": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/gr/original/LC-13_227_15.jpg: text/html 212B"
+  },
+  "met_248717": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/gr/original/LC-12_232_18.jpg: text/html 212B"
+  },
+  "met_460908": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/rl/original/1484-1.jpg: text/html 212B"
+  },
+  "met_543998": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/eg/original/268829.jpg: text/html 212B"
+  },
+  "met_226984": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP2851.jpg: text/html 212B"
+  },
+  "met_342144": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP802273.jpg: text/html 212B"
+  },
+  "met_334719": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP803087.jpg: text/html 212B"
+  },
+  "met_395062": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP827696.jpg: text/html 212B"
+  },
+  "met_288553": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP155601.jpg: text/html 212B"
+  },
+  "met_325064": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/an/original/DP-43125-002.jpg: text/html 212B"
+  },
+  "met_188119": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/17810.jpg: text/html 212B"
+  },
+  "met_340108": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP802994.jpg: text/html 212B"
+  },
+  "met_37344": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP151603.jpg: text/html 212B"
+  },
+  "met_823862": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP885278.jpg: text/html 212B"
+  },
+  "met_254886": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/gr/original/DP158159.jpg: text/html 212B"
+  },
+  "met_359788": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP-39861-001.jpg: text/html 212B"
+  },
+  "met_702947": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP883284.jpg: text/html 212B"
+  },
+  "met_659828": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP353778.jpg: text/html 212B"
+  },
+  "met_384588": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP878410.jpg: text/html 212B"
+  },
+  "met_340073": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP802387.jpg: text/html 212B"
+  },
+  "met_365453": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP804744.jpg: text/html 212B"
+  },
+  "met_341984": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP810226.jpg: text/html 212B"
+  },
+  "met_205082": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-14061-176.jpg: text/html 212B"
+  },
+  "met_372707": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP813757.jpg: text/html 212B"
+  },
+  "met_9374": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/173374.jpg: text/html 212B"
+  },
+  "met_388783": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP217978.jpg: text/html 212B"
+  },
+  "met_364882": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP883821.jpg: text/html 212B"
+  },
+  "met_12275": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/ap50.130.118.jpg: text/html 212B"
+  },
+  "met_408118": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP828636.jpg: text/html 212B"
+  },
+  "met_368119": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP800554.jpg: text/html 212B"
+  },
+  "met_361579": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP823357.jpg: text/html 212B"
+  },
+  "met_744275": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP873990.jpg: text/html 212B"
+  },
+  "met_343038": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP810356.jpg: text/html 212B"
+  },
+  "met_189157": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-26640-001.jpg: text/html 212B"
+  },
+  "met_377601": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/MM63446.jpg: text/html 212B"
+  },
+  "met_363309": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP802833.jpg: text/html 212B"
+  },
+  "met_289717": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP208950.jpg: text/html 212B"
+  },
+  "met_471171": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/cl/original/DP256969.jpg: text/html 212B"
+  },
+  "met_204561": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-13007-001.jpg: text/html 212B"
+  },
+  "met_472276": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/cl/original/DP102830.jpg: text/html 212B"
+  },
+  "met_197338": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-19162-052-JPG_TMS_4000px_300dpi.jpg: text/html 212B"
+  },
+  "met_374215": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP820121.jpg: text/html 212B"
+  },
+  "met_344591": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP-33601-001.jpg: text/html 212B"
+  },
+  "met_355046": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP337467.jpg: text/html 212B"
+  },
+  "met_390198": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP880311.jpg: text/html 212B"
+  },
+  "met_459949": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/rl/original/DP-19531-063.jpg: text/html 212B"
+  },
+  "met_340410": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP803504.jpg: text/html 212B"
+  },
+  "met_398892": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP828119.jpg: text/html 212B"
+  },
+  "met_346177": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP-14112-001.jpg: text/html 212B"
+  },
+  "met_488136": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ma/original/sf43.47.20.jpg: text/html 212B"
+  },
+  "met_286920": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP131239.jpg: text/html 212B"
+  },
+  "met_286974": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP131294.jpg: text/html 212B"
+  },
+  "met_423066": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP837038.jpg: text/html 212B"
+  },
+  "met_16988": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/268406.jpg: text/html 212B"
+  },
+  "met_289322": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP165601.jpg: text/html 212B"
+  },
+  "met_392155": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP875367.jpg: text/html 212B"
+  },
+  "met_372694": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP813658.jpg: text/html 212B"
+  },
+  "met_665423": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DPB878930.jpg: text/html 212B"
+  },
+  "met_727241": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DPB874770.jpg: text/html 212B"
+  },
+  "met_56838": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP130280.jpg: text/html 212B"
+  },
+  "met_427172": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP837570.jpg: text/html 212B"
+  },
+  "met_288289": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP73377.jpg: text/html 212B"
+  },
+  "met_287628": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP146102.jpg: text/html 212B"
+  },
+  "met_287840": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP147447.jpg: text/html 212B"
+  },
+  "met_774855": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP-47771-017.jpg: text/html 212B"
+  },
+  "met_282068": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DT4219.jpg: text/html 212B"
+  },
+  "met_372822": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP813837.jpg: text/html 212B"
+  },
+  "met_287696": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP146125.jpg: text/html 212B"
+  },
+  "met_335407": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/28.57.103.jpg: text/html 212B"
+  },
+  "met_384404": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP168355.jpg: text/html 212B"
+  },
+  "met_289341": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ph/original/DP165621.jpg: text/html 212B"
+  },
+  "met_335342": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP803727.jpg: text/html 212B"
+  },
+  "met_744566": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP880548.jpg: text/html 212B"
+  },
+  "met_3866": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/213906.jpg: text/html 212B"
+  },
+  "met_3864": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/184806.jpg: text/html 212B"
+  },
+  "met_3873": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/189939.jpg: text/html 212B"
+  },
+  "met_3871": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/235584.jpg: text/html 212B"
+  },
+  "met_382806": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP876266.jpg: text/html 212B"
+  },
+  "met_370161": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP876311.jpg: text/html 212B"
+  },
+  "met_382805": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP876267.jpg: text/html 212B"
+  },
+  "met_384887": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP817106.jpg: text/html 212B"
+  },
+  "met_370143": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP876194.jpg: text/html 212B"
+  },
+  "met_348600": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP-39468-001.jpg: text/html 212B"
+  },
+  "met_13114": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/ap1973.290.2.jpg: text/html 212B"
+  },
+  "met_460038": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/rl/original/sf-rlc-1975-1-621-r.JPG: text/html 212B"
+  },
+  "met_394478": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP821178.jpg: text/html 212B"
+  },
+  "met_10253": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/236350.jpg: text/html 212B"
+  },
+  "met_765749": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP876553.jpg: text/html 212B"
+  },
+  "met_333996": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP821773.jpg: text/html 212B"
+  },
+  "met_254678": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/gr/original/DP145553.jpg: text/html 212B"
+  },
+  "met_323523": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/an/original/DP110474.jpg: text/html 212B"
+  },
+  "met_59154": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/10_211_1999_O1_sf.jpg: text/html 212B"
+  },
+  "met_324048": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/an/original/DP-40725-001.jpg: text/html 212B"
+  },
+  "met_454778": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/is/original/sf41-165-43b.jpg: text/html 212B"
+  },
+  "met_3100": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ad/original/DP251436.jpg: text/html 212B"
+  },
+  "met_74539": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/2008_335_16.JPG: text/html 212B"
+  },
+  "met_58820": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP281385.jpg: text/html 212B"
+  },
+  "met_72437": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP295318.jpg: text/html 212B"
+  },
+  "met_58391": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/81_1_319_O3.JPG: text/html 212B"
+  },
+  "met_44750": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/1991_253_49.jpg: text/html 212B"
+  },
+  "met_50670": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/155290.jpg: text/html 212B"
+  },
+  "met_54350": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP143993.jpg: text/html 212B"
+  },
+  "met_42243": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP342655.jpg: text/html 212B"
+  },
+  "met_59219": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/LC-91_1_948-001.jpg: text/html 212B"
+  },
+  "met_70989": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/155291.jpg: text/html 212B"
+  },
+  "met_829401": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP-21856-002-004_crd.jpg: text/html 212B"
+  },
+  "met_53761": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/176119.jpg: text/html 212B"
+  },
+  "met_52249": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/210430.jpg: text/html 212B"
+  },
+  "met_48621": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/79_2_794_O1_sf.jpg: text/html 212B"
+  },
+  "met_52739": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/24_170_11_O1_sf.jpg: text/html 212B"
+  },
+  "met_54636": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP211818.jpg: text/html 212B"
+  },
+  "met_56503": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP124579.jpg: text/html 212B"
+  },
+  "met_45899": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/79_2_465_O1_sf.jpg: text/html 212B"
+  },
+  "met_447147": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/is/original/sf20-120-32b.jpg: text/html 212B"
+  },
+  "met_466576": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/md/original/sf24-144-7s1.jpg: text/html 212B"
+  },
+  "met_54910": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP138253.jpg: text/html 212B"
+  },
+  "met_632774": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP882534.jpg: text/html 212B"
+  },
+  "met_247406": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/gr/original/DT4896.jpg: text/html 212B"
+  },
+  "met_247404": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/gr/original/DP145541.jpg: text/html 212B"
+  },
+  "met_548410": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/eg/original/1971.272.3_view_1.jpg: text/html 212B"
+  },
+  "met_338694": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP818314.jpg: text/html 212B"
+  },
+  "met_315180": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/ao/original/1987.394.118.JPG: text/html 212B"
+  },
+  "met_478469": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/md/original/Cop0277.jpg: text/html 212B"
+  },
+  "met_57351": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP-41820-002.jpg: text/html 212B"
+  },
+  "met_57338": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/as/original/DP-41818-003.jpg: text/html 212B"
+  },
+  "met_478468": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/md/original/Cop0276.jpg: text/html 212B"
+  },
+  "met_478461": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/md/original/Cop0281.jpg: text/html 212B"
+  },
+  "met_206132": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-15275-151.jpg: text/html 212B"
+  },
+  "met_206590": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-15275-155.jpg: text/html 212B"
+  },
+  "met_203391": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP-470-025.jpg: text/html 212B"
+  },
+  "met_221485": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/DP319440.jpg: text/html 212B"
+  },
+  "met_202010": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/164225.jpg: text/html 212B"
+  },
+  "met_371635": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/dp/original/DP813116.jpg: text/html 212B"
+  },
+  "met_203089": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-19T15:31:13+00:00",
+    "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/ES1944.jpg: text/html 212B"
   }
 }
