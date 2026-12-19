@@ -2,27 +2,27 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-19T11:40:02+00:00",
+ "generated_at": "2026-12-19T13:41:01+00:00",
  "build": {
-  "id": "c9829a3e0cc1",
-  "built_at": "2026-12-19T11:37:09+00:00",
-  "age_hours": 0.0,
+  "id": "ad8269b3c75e",
+  "built_at": "2026-12-19T13:37:49+00:00",
+  "age_hours": 0.1,
   "shards": 128
  },
  "overall": {
-  "level": "notice",
-  "high": 0,
-  "medium": 4,
+  "level": "attention",
+  "high": 1,
+  "medium": 3,
   "low": 2
  },
  "totals": {
   "works": 94434,
-  "photos": 41265,
-  "items": 135699,
+  "photos": 41295,
+  "items": 135729,
   "museums": 197,
   "major_museums": 155,
   "venue_museums": 36,
-  "site_files": 146668,
+  "site_files": 146698,
   "museums_50plus": 155,
   "by_genre": {
    "modern": 10974,
@@ -31,7 +31,7 @@
    "print": 5255,
    "object": 30856,
    "photo_art": 5160,
-   "photo": 39944,
+   "photo": 39974,
    "contemporary": 1321
   },
   "topics": 119,
@@ -55,9 +55,9 @@
  },
  "coverage": {
   "r2_images": {
-   "n": 82115,
+   "n": 82415,
    "of": 94434,
-   "pct": 87.0
+   "pct": 87.3
   },
   "docent_ko": {
    "n": 17228,
@@ -71,7 +71,7 @@
   },
   "focal": {
    "n": 53585,
-   "of": 135699,
+   "of": 135729,
    "pct": 39.5
   },
   "palette": {
@@ -96,8 +96,8 @@
   }
  },
  "collect": {
-  "started_at": "2026-12-19T11:22:05+00:00",
-  "finished_at": "2026-12-19T11:30:35+00:00",
+  "started_at": "2026-12-19T13:22:06+00:00",
+  "finished_at": "2026-12-19T13:30:11+00:00",
   "node": "home-imac",
   "total_new": 0,
   "catalog_total": 95092,
@@ -107,13 +107,13 @@
     "stored": 2612,
     "status": "success",
     "new": 0,
-    "seconds": 32.2,
+    "seconds": 31.7,
     "error": null,
     "label": "시카고",
     "cursor": {
      "after_id": 0
     },
-    "cursor_updated_at": "2026-12-19T11:22:37+00:00",
+    "cursor_updated_at": "2026-12-19T13:22:38+00:00",
     "cursor_age_hours": 0.3,
     "auto": true
    },
@@ -135,14 +135,14 @@
     "stored": 4878,
     "status": "success",
     "new": 0,
-    "seconds": 173.3,
+    "seconds": 153.3,
     "error": null,
     "label": "클리블랜드",
     "cursor": {
      "skip": 0
     },
-    "cursor_updated_at": "2026-12-19T11:25:31+00:00",
-    "cursor_age_hours": 0.2,
+    "cursor_updated_at": "2026-12-19T13:25:11+00:00",
+    "cursor_age_hours": 0.3,
     "auto": true
    },
    {
@@ -187,22 +187,22 @@
      "…": "+101"
     },
     "cursor_updated_at": "2026-12-19T00:01:07+00:00",
-    "cursor_age_hours": 11.6,
+    "cursor_age_hours": 13.7,
     "auto": false
    },
    {
     "id": "met",
     "stored": 15084,
-    "status": "blocked",
+    "status": "failed",
     "new": 0,
-    "seconds": 303.9,
-    "error": "요청 실패 21회 (403 차단 2회)",
+    "seconds": 300.5,
+    "error": "요청 실패 17회",
     "label": "메트로폴리탄 (회화·대표 소장품·사진·주제어)",
     "cursor": {
      "검색 묶음": "34/40 완료 · 누적 3,248점",
-     "다음 순서": 23
+     "다음 순서": 25
     },
-    "cursor_updated_at": "2026-12-19T11:30:35+00:00",
+    "cursor_updated_at": "2026-12-19T13:30:11+00:00",
     "cursor_age_hours": 0.2,
     "auto": true
    },
@@ -219,7 +219,7 @@
      "next_check": "2026-12-25T00:05:37.325328+00:00"
     },
     "cursor_updated_at": "2026-12-19T00:01:07+00:00",
-    "cursor_age_hours": 11.6,
+    "cursor_age_hours": 13.7,
     "auto": false
    },
    {
@@ -238,7 +238,7 @@
      "…": "+9"
     },
     "cursor_updated_at": "2026-12-19T00:01:07+00:00",
-    "cursor_age_hours": 11.6,
+    "cursor_age_hours": 13.7,
     "auto": false
    },
    {
@@ -255,7 +255,7 @@
      "exhausted": "25곳 · 합계 0"
     },
     "cursor_updated_at": "2026-12-19T00:07:36+00:00",
-    "cursor_age_hours": 11.5,
+    "cursor_age_hours": 13.6,
     "auto": false
    }
   ],
@@ -263,7 +263,9 @@
    "collect": {
     "status": "partial",
     "ok": 0,
-    "failed_sources": []
+    "failed_sources": [
+     "met"
+    ]
    },
    "analyze": {
     "status": "success",
@@ -276,7 +278,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-19T11:37:09+00:00"
+    "built_at": "2026-12-19T13:37:49+00:00"
    }
   },
   "nodes": [
@@ -293,9 +295,9 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-19T11:36:39+00:00",
+    "finished_at": "2026-12-19T13:37:20+00:00",
     "age_hours": 0.1,
-    "vault_free_gb": 320.6,
+    "vault_free_gb": 320.0,
     "vault_total_gb": 536.7,
     "materialize": {
      "processed": 300,
@@ -306,7 +308,7 @@
      "missing_total": 21
     },
     "voice_engine": "chatterbox",
-    "runs_today": 21,
+    "runs_today": 23,
     "runs_today_date": "2026-12-19"
    },
    {
@@ -320,7 +322,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-16T21:26:54+00:00",
-    "age_hours": 62.2,
+    "age_hours": 64.2,
     "vault_free_gb": 3943.3,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -2121,13 +2123,13 @@
  ],
  "issues": [
   {
-   "severity": "medium",
+   "severity": "high",
    "key": "source-met",
-   "title": "MET 수집 차단(403) — 자동 재시도 대기",
-   "detail": "메트로폴리탄 API 가 GitHub Actions 러너의 요청을 403 으로 막고 있습니다(같은 주소가 한국 IP·이 세션에서는 200). 수집은 묶음별 커서를 남겨 이어지지만, 밀린 대기열(DLQ)은 러너에서 계속 막히므로 맥 노드(한국 IP)에서 재수집해야 비워집니다. 수집기 간격·재시도는 그대로 두었습니다.",
+   "title": "MET 수집 실패",
+   "detail": "요청 실패 17회",
    "count": null,
    "action": {
-    "label": "수집 실행 내역",
+    "label": "수집 워크플로 보기",
     "url": "https://github.com/pyw31337/art/actions/workflows/daily_ingest.yml"
    }
   },
@@ -2136,7 +2138,7 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 82114,
+   "count": 82144,
    "action": null
   },
   {
@@ -2173,17 +2175,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1060156150,
+  "site_bytes": 1060393515,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 489490220,
-   "w": 523979640,
+   "data": 489700756,
+   "w": 524006469,
    "assets": 27729334,
    "app": 18956956
   },
   "r2": {
    "measured_at": "2026-12-15T17:25:34+00:00",
-   "age_hours": 90.2,
+   "age_hours": 92.3,
    "bucket": "letsart-masterpieces",
    "objects": 154157,
    "bytes": 22495183603,
@@ -2236,8 +2238,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261219T113959Z",
-  "observability_observed_at": "2026-12-19T11:39:59.740822+00:00"
+  "observability_run_id": "art-20261219T134057Z",
+  "observability_observed_at": "2026-12-19T13:40:57.865374+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
