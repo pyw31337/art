@@ -140,9 +140,10 @@
   .hx .rail button { width: 50px; font-size: 0; }
   .hx .rail .im { height: 34px; border-radius: var(--lds-r-sm, 6px); margin-bottom: 0; }
   .hx .rail .bar, .hx .rail small, .hx .rail .lb { display: none; }
-  .hx .cnt { top: auto; bottom: 46px; right: 20px; }
+  /* 01/05 카운터가 썸네일(왼쪽 아래)과 겹치지 않게 위 오른쪽으로 */
+  .hx .cnt { top: calc(var(--header-h) + 8px); bottom: auto; right: 20px; }
   .hx .cnt button { display: none; }
-  .hx .credit { left: 20px; right: auto; bottom: auto; top: calc(var(--header-h) + 8px); }
+  .hx .credit { left: 20px; right: auto; bottom: auto; top: calc(var(--header-h) + 8px); max-width: 60%; }
   .moodbar { margin-top: -24px; flex-wrap: wrap; padding: var(--lds-sp-4, 16px); gap: var(--lds-sp-4, 16px); border-radius: var(--lds-r-xl, 24px); }
   .moodbar .th { width: 72px; height: 72px; }
   .moodbar > div:nth-child(2) { flex: 1; }
@@ -255,3 +256,13 @@ html[data-theme="dark"] .btn-white:hover { background: #2C2C2E; }
 .ins-c .s { font-size: var(--lds-fs-sm, 13px); color: var(--mute); line-height: 1.55; word-break: keep-all; }
 @media (max-width: 960px) { .ins { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .ins { grid-template-columns: 1fr; } .ins-c { padding: var(--lds-sp-5, 20px); } }
+
+
+/* 2026-12-19 — 모바일 캐러셀 선택 버튼·오늘의 한 점 버튼 터치 44px */
+@media (max-width: 820px) {
+  .hx .rail button { min-height: 44px; align-items: center; }
+  .hx .rail .im { height: 40px; }
+}
+@media (max-width: 480px) {
+  .today .act .btn { flex: none; height: 46px; min-height: 44px; }
+}

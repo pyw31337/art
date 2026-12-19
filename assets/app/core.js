@@ -135,7 +135,7 @@
   /* 데이터 오류 안내(1단계 공통 패턴): 이유 + 다시 시도 + 마지막으로 확인된 자료 날짜 */
   function errorBox(title) {
     let last = "";
-    try { const v = localStorage.getItem("art.lastData"); const d = v ? new Date(v) : null; if (d && !isNaN(d)) last = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`; } catch (e) { /* ignore */ }
+    try { const v = localStorage.getItem("art.lastData"); const d = v ? new Date(v) : null; if (d && !isNaN(d)) last = window.LdsDate ? window.LdsDate.dateOnly(d) : `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`; } catch (e) { /* ignore */ }
     const offline = typeof navigator !== "undefined" && navigator.onLine === false;
     return `<div class="la-error" role="alert"><b>${esc(title)}</b><p>${offline ? "인터넷 연결이 끊겨 있습니다. 연결을 확인한 뒤 다시 시도해 주세요." : "일시적인 네트워크 문제일 수 있습니다. 잠시 후 다시 시도해 주세요."}${last ? ` <span class="la-info" tabindex="0" role="button" aria-label="마지막으로 확인된 자료 날짜" data-tip="마지막으로 확인된 소장품 자료는 ${last} 기준입니다.">${icon("info")}</span>` : ""}</p><button type="button" class="la-error__retry" onclick="location.reload()">다시 시도</button></div>`;
   }
@@ -828,7 +828,7 @@
     const h = document.createElement("header");
     h.className = "la-header" + (opts.overlay ? " is-overlay" : "");
     h.innerHTML = `
-      <a class="la-logo" href="${BASE}index.html" aria-label="렛츠아트 홈">렛츠아트</a>
+      <a class="la-logo" href="${BASE}index.html" aria-label="렛츠아트 홈"><img class="brand-sym" src="${BASE}assets/icons/favicon-64.png" alt="" width="22" height="22" decoding="async"><span>렛츠아트</span></a>
       <nav class="la-nav" aria-label="주요 메뉴">${NAV.map(([k, label, href]) => `<a href="${href.startsWith("#") ? "#" : BASE + href}" ${href.startsWith("#") ? 'data-lauth="panel" title="내 활동·알림·설정"' : (k === active ? 'aria-current="page"' : "")}>${label}</a>`).join("")}</nav>
       <div class="spacer"></div>
       <form class="la-search" role="search" action="${BASE}explore.html">

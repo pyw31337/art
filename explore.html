@@ -10,8 +10,8 @@
   <title>둘러보기 · 렛츠아트</title>
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261212a">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261218a">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261219a">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261219a">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
@@ -48,7 +48,7 @@
     <div id="view" aria-live="polite"></div>
   </main>
 
-  <script src="assets/app/core.js"></script>
+  <script src="assets/app/core.js?v=20261219a"></script>
   <script>
   (async function () {
     "use strict";
@@ -77,12 +77,34 @@
       const major = f.museums.filter((m) => !isMinor(m)), minor = f.museums.filter(isMinor);
       stats([[f.museums.length, "곳"], [f.museums.reduce((s, m) => s + (m.count || 0), 0), "점"]]);
       const mp = (f.collections || []).find((c) => c.id === "special:masterpieces");
+      /* 미술관이 197곳으로 늘어 한 화면이 22,000px을 넘던 문제 — 처음 12곳만 보이고 '더 보기'로 펼친다(§23.2) */
+      const MAJOR_FIRST = 12, MINOR_FIRST = 18;
+      let majorShown = MAJOR_FIRST, minorShown = MINOR_FIRST;
+      const mcard = (m) => card({ lg: 1, href: LA.collectionUrl("museum", m.id), play: LA.frameUrl({ list: "museum:" + m.id, go: 1 }), th: m.thumb || m.cover, fb: [m.cover], f: m.f, title: m.name, meta: `${m.city || m.name_en || ""} · ${fmt(m.count)}점`, desc: m.short || m.desc });
+      const minorChip = (m) => `<a class="chip" href="${LA.collectionUrl("museum", m.id)}">${esc(m.name)}</a>`;
       view.innerHTML = `<section class="grp" style="margin-top:36px"><div class="grp-h"><h3>오픈액세스 미술관</h3><span class="n">매일 새로 받아와요</span></div>
-          <div class="xg lg">${major.map((m) => card({ lg: 1, href: LA.collectionUrl("museum", m.id), play: LA.frameUrl({ list: "museum:" + m.id, go: 1 }), th: m.thumb || m.cover, fb: [m.cover], f: m.f, title: m.name, meta: `${m.city || m.name_en || ""} · ${fmt(m.count)}점`, desc: m.short || m.desc })).join("")}</div></section>
+          <div class="xg lg" id="museumMajor"></div>
+          <div class="more-wrap" style="text-align:center;margin-top:24px"><button type="button" class="btn btn-ghost btn-sm" id="museumMajorMore" hidden>미술관 더 보기</button></div></section>
         ${mp && mp.count ? `<section class="grp"><div class="grp-h"><h3>명작 소장처</h3><span class="n">${fmt(mp.count)}점</span></div>
           <div class="xg lg">${card({ lg: 1, href: LA.collectionUrl("special", "masterpieces"), play: LA.frameUrl({ list: mp.id, go: 1 }), th: mp.thumb || mp.cover, fb: [mp.cover], f: mp.f, title: mp.name, meta: `여러 미술관의 대표작 · ${fmt(mp.count)}점`, desc: minor.map((m) => m.name).slice(0, 6).join(" · ") + " 등 소장 작품이 적은 곳의 명작을 한곳에 모았습니다." })}</div></section>` : ""}
         ${minor.length ? `<section class="grp"><div class="grp-h"><h3>소장처별로 보기</h3><p>수집이 늘어나면 위 카드로 올라갑니다</p></div>
-          <div class="chips">${minor.map((m) => `<a class="chip" href="${LA.collectionUrl("museum", m.id)}">${esc(m.name)} <small>${fmt(m.count)}</small></a>`).join("")}</div></section>` : ""}`;
+          <div class="chips" id="museumMinor"></div>
+          <div class="more-wrap" style="text-align:center;margin-top:16px"><button type="button" class="btn btn-ghost btn-sm" id="museumMinorMore" hidden>더 보기</button></div></section>` : ""}`;
+      const drawMajor = () => {
+        document.getElementById("museumMajor").innerHTML = major.slice(0, majorShown).map(mcard).join("");
+        const mb = document.getElementById("museumMajorMore");
+        mb.hidden = major.length <= majorShown;
+        mb.textContent = `미술관 더 보기 (${fmt(major.length - majorShown)}곳)`;
+      };
+      const drawMinor = () => {
+        document.getElementById("museumMinor").innerHTML = minor.slice(0, minorShown).map(minorChip).join("");
+        const mb = document.getElementById("museumMinorMore");
+        mb.hidden = minor.length <= minorShown;
+        mb.textContent = `더 보기 (${fmt(minor.length - minorShown)}곳)`;
+      };
+      drawMajor(); if (minor.length) drawMinor();
+      document.getElementById("museumMajorMore").addEventListener("click", () => { majorShown += 12; drawMajor(); });
+      const mmb = document.getElementById("museumMinorMore"); if (mmb) mmb.addEventListener("click", () => { minorShown += 24; drawMinor(); });
     }
 
     // ---------------------------------------------------------------- 테마
@@ -190,13 +212,17 @@
       let mvMap = {}; try { mvMap = await LA.get("artist_movements.json"); } catch (e) { mvMap = {}; }
       const mvCount = {}; f.artists.forEach((a) => { const g = mvMap[a.id]; if (g) mvCount[g] = (mvCount[g] || 0) + 1; });
       stats([[f.artists.length, "명의 작가"], [f.artists.reduce((n, a) => n + a.count, 0), "점의 작품"], [natCount["한국"] || null, "명은 한국 작가"], [Object.keys(natCount).filter((g) => g !== "미상").length || null, "개 지역·나라"]]);
-      const natChips = Object.keys(natCount).length ? `<div class="chips" id="nats" role="group" aria-label="국적" style="margin-bottom:14px"><button type="button" class="chip" data-nat="" aria-pressed="true">모든 나라</button>${NATS.filter((g) => natCount[g]).map((g) => `<button type="button" class="chip" data-nat="${g}">${g} <small>${fmt(natCount[g])}</small></button>`).join("")}</div>` : "";
-      const mv = (LA.MOVEMENTS || []).filter((m) => mvCount[m.id]).map((m) => `<button type="button" class="chip" data-mv="${m.id}">${esc(m.name)} <small>${fmt(mvCount[m.id])}</small></button>`).join("");
+      /* 칩 8개 초과 시 접기(§23.1) · 칩에 개수 병기 금지(§23.4) */
+      const FOLD = 8;
+      const natList = NATS.filter((g) => natCount[g]);
+      const natChips = natList.length ? `<div class="chips${natList.length > FOLD ? " is-folded" : ""}" id="nats" role="group" aria-label="국적" style="margin-bottom:14px"><button type="button" class="chip" data-nat="" aria-pressed="true">모든 나라</button>${natList.map((g, i) => `<button type="button" class="chip${i >= FOLD ? " extra" : ""}" data-nat="${g}">${g}</button>`).join("")}${natList.length > FOLD ? `<button type="button" class="chip chip-more" data-fold="nats" aria-expanded="false">더 보기</button>` : ""}</div>` : "";
+      const mvList = (LA.MOVEMENTS || []).filter((m) => mvCount[m.id]);
+      const mv = mvList.map((m, i) => `<button type="button" class="chip${i >= FOLD ? " extra" : ""}" data-mv="${m.id}">${esc(m.name)}</button>`).join("") + (mvList.length > FOLD ? `<button type="button" class="chip chip-more" data-fold="mvs" aria-expanded="false">더 보기</button>` : "");
       view.innerHTML = `<div class="toolbar">
-          <label class="fsearch">${icon("search")}<span class="sr-only">작가 이름</span><input id="aq" type="search" placeholder="작가 이름 (한글/영문)"></label>
+          <label class="fsearch">${icon("search")}<span class="sr-only">작가 이름</span><input id="aq" type="search" placeholder="작가 이름"></label>
           <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><select class="sort" id="asort" aria-label="정렬"><option value="count">작품 많은 순</option><option value="name">이름순</option></select></div></div>
         ${natChips}
-        ${mv ? `<div class="chips" id="mvs" role="group" aria-label="사조·시대" style="margin-bottom:14px"><button type="button" class="chip" data-mv="" aria-pressed="true">모든 사조·시대 <small>${fmt(f.artists.length)}</small></button>${mv}</div>` : ""}
+        ${mv ? `<div class="chips${mvList.length > FOLD ? " is-folded" : ""}" id="mvs" role="group" aria-label="사조·시대" style="margin-bottom:14px"><button type="button" class="chip" data-mv="" aria-pressed="true">모든 사조·시대</button>${mv}</div>` : ""}
         <div class="initials" id="ini">${keys.map((k, i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${k}</button>`).join("")}</div>
         <p class="sub" id="acount" style="margin:0 0 12px;color:var(--mute);font-size:14px"></p><div class="ag" id="agrid"></div><nav class="chips" id="apager" aria-label="작가 목록 쪽 이동" style="justify-content:center;margin-top:28px"></nav>`;
       let key = "전체", mvId = "", natId = "", page = 1;
@@ -246,6 +272,12 @@
         mvs.querySelectorAll("[data-mv]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
         draw();
       });
+      view.querySelectorAll("[data-fold]").forEach((btn) => btn.addEventListener("click", () => {
+        const box = document.getElementById(btn.dataset.fold); if (!box) return;
+        const folded = box.classList.toggle("is-folded");
+        btn.setAttribute("aria-expanded", String(!folded));
+        btn.textContent = folded ? "더 보기" : "접기";
+      }));
       draw();
     }
 

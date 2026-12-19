@@ -9,8 +9,8 @@
   <title>컬렉션 · 렛츠아트</title>
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261217a">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261218a">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261219a">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261219a">
   <style>
     /* 컬렉션(미술관·작가·테마·시대) — v2: 대표 이미지 머리말 + 종이 톤 본문 */
     .c-hero { position: relative; overflow: hidden; min-height: clamp(380px, 42vw, 560px); display: flex; align-items: flex-end; background: #1b1d1f; color: #fff; }
@@ -36,11 +36,15 @@
     .c-actions .btn-ghost { border-color: rgba(255,255,255,.55); color: #fff; }
     .c-actions .btn-ghost:hover { background: rgba(255,255,255,.12); border-color: #fff; }
     @media (max-width: 820px) {
-      .c-hero { min-height: 460px; }
+      .c-hero { min-height: 0; }
       .c-hero .portrait { display: none; }
-      .c-hero.has-portrait .bgimg { filter: brightness(.8); transform: none; object-position: center 20%; }
+      .c-hero.has-portrait .bgimg { filter: brightness(.55); transform: none; object-position: center 20%; }
       .c-hero.has-portrait .wrap > * { max-width: none; }
-      .c-hero .wrap { padding-bottom: var(--lds-sp-8, 32px); }
+      .c-hero .wrap { padding-top: 48px; padding-bottom: var(--lds-sp-8, 32px); }
+      /* 사진 위 흰 글자 가독성 — 검정 55% 이상 스크림(§20-6) */
+      .c-hero::after { background: linear-gradient(180deg, rgba(8,10,12,.58) 0%, rgba(8,10,12,.52) 45%, rgba(8,10,12,.9) 100%), linear-gradient(90deg, rgba(8,10,12,.5), rgba(8,10,12,.5)); }
+      .c-hero .desc { -webkit-line-clamp: 4; }
+      .c-hero .desc-more { min-height: 44px; }
     }
     .toolbar { margin: var(--lds-sp-10, 40px) 0 var(--lds-sp-6, 24px); }
     .toolbar .tb-right { display: flex; gap: var(--lds-sp-5, 20px); align-items: center; flex-wrap: wrap; }
@@ -187,7 +191,7 @@
     <div class="grid" id="grid"></div>
     <div class="more-wrap"><button class="btn btn-ghost" id="more" hidden>더 보기</button></div>
   </main>
-  <script src="assets/app/core.js"></script>
+  <script src="assets/app/core.js?v=20261219a"></script>
   <script>
   (async function () {
     const { icon, esc, img, fmt, qs } = LA;
@@ -239,7 +243,7 @@
       const artistData = await LA.get("artists/" + id.replace(/[^A-Za-z0-9._-]/g, "_") + ".json").catch(() => null);
 
       if (artistData && storyEl) {
-        document.getElementById("desc").style.display = "none";
+        document.getElementById("desc").style.display = "none"; { const _d = document.getElementById("desc"); const _b = _d.nextElementSibling; if (_b && _b.classList.contains("desc-more")) _b.style.display = "none"; }
 
         let html = '<div class="artist-story-wrap">';
 
@@ -402,7 +406,7 @@
       } else if (storyEl) {
         const bioText = meta.full_bio || meta.bio || "";
         if (bioText) {
-          document.getElementById("desc").style.display = "none";
+          document.getElementById("desc").style.display = "none"; { const _d = document.getElementById("desc"); const _b = _d.nextElementSibling; if (_b && _b.classList.contains("desc-more")) _b.style.display = "none"; }
           storyEl.innerHTML = `
             <div class="artist-story-wrap" style="padding-bottom:16px;">
               <h2 class="artist-headline" style="margin-bottom:12px;">${esc(data.title)}의 예술 세계</h2>
@@ -430,7 +434,7 @@
       const museumDossiers = await LA.get("museum_dossiers.json").catch(() => ({}));
       const mData = museumDossiers[id] || null;
       if (mData) {
-        document.getElementById("desc").style.display = "none";
+        document.getElementById("desc").style.display = "none"; { const _d = document.getElementById("desc"); const _b = _d.nextElementSibling; if (_b && _b.classList.contains("desc-more")) _b.style.display = "none"; }
         const mEl = document.getElementById("museumDossier");
         const facts = [["설립", mData.founded], ["건축", [mData.architect, mData.style].filter(Boolean).join(" · ")], ["주소", mData.address || mData.city], ["관람 시간", mData.hours], ["입장료", mData.admission], ["정보 확인", mData.visit_checked_at]]
           .filter(([, v]) => v && String(v).trim() && v !== "-");

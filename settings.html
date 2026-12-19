@@ -9,8 +9,8 @@
   <title>내 액자 · 렛츠아트</title>
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261212a">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261218a">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261219a">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261219a">
   <style>
     /* 내 액자 — v2: 종이 톤 · 묶음별 카드 한 장 · 아이콘 배경 상자 없이 */
     .jump { display: flex; flex-wrap: wrap; gap: var(--lds-sp-2, 8px); margin-top: var(--lds-sp-6, 24px); }
@@ -129,7 +129,7 @@
         <label class="toggle"><input type="checkbox" id="musicOn"> 액자에서 배경음악 켜기</label></header>
       <div class="tracks" id="tracks"></div>
       <div class="field"><span>인터넷 주소로 음악 추가</span>
-        <div class="inline"><input type="url" id="musicUrl" placeholder="https://… .mp3 (직접 재생 가능한 음악 파일 주소)"><input type="text" id="musicTitle" placeholder="제목 (선택)" style="max-width:220px"><button class="btn btn-ghost btn-sm" id="addUrl">추가</button></div>
+        <div class="inline"><input type="url" id="musicUrl" placeholder="음악 파일 주소 (.mp3)"><input type="text" id="musicTitle" placeholder="제목 (선택)" style="max-width:220px"><button class="btn btn-ghost btn-sm" id="addUrl">추가</button></div>
       </div>
       <div class="field"><span>내 기기의 음악 파일 추가</span>
         <div class="inline"><input type="file" id="musicFile" accept="audio/*" multiple></div>
@@ -184,7 +184,7 @@
     </section>
   </main>
 
-  <script src="assets/app/core.js"></script>
+  <script src="assets/app/core.js?v=20261219a"></script>
   <script>
   (async function () {
     const { icon, esc, img, fmt, prefs, store } = LA;

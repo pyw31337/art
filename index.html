@@ -12,8 +12,8 @@
   <title>렛츠아트 · 거실 액자 미술관</title>
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261212a">
-  <link rel="stylesheet" href="assets/app/home.css?v=20261212b">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261219a">
+  <link rel="stylesheet" href="assets/app/home.css?v=20261219a">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
@@ -138,7 +138,7 @@
     </div>
   </main>
 
-  <script src="assets/app/core.js"></script>
+  <script src="assets/app/core.js?v=20261219a"></script>
   <script>
   (function () {
     "use strict";
@@ -320,7 +320,7 @@
       // ---------- 지금의 무드
       const moodBar = (m) => {
         const t = themeById[m.list.split(":")[1]] || {};
-        const now = new Date(); const tm = now.toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit" });
+        const now = new Date(); const tm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
         document.getElementById("moodbar").innerHTML = `
           <a class="th" href="${fu({ list: m.list, music: m.music, start: m.start })}" aria-hidden="true" tabindex="-1">${img(m.cover || t.thumb || t.cover, "", "", "", { w: 160, fb: [t.thumb] })}</a>
           <div><div class="k"><i></i>${esc(tm)} · 지금의 무드</div><h3>${esc(m.name)}</h3><div class="m">${esc(t.name || "")} ${fmt(t.count)}점 · <b>♪ ${esc(LA.musicShort(m.music))}</b></div></div>
@@ -372,7 +372,7 @@
         const d = new Date();
         const el = document.getElementById("today");
         el.innerHTML = `<a class="ph" href="${fu({ list: "special:docent", start: T.i, docent: 1 })}" aria-label="${esc(T.t)} 액자로 보기">${ph(T, "", ' loading="eager"')}${pb()}</a>
-          <div class="tx"><div class="ey2">오늘의 한 점 · ${d.getMonth() + 1}월 ${d.getDate()}일</div>
+          <div class="tx"><div class="ey2">오늘의 한 점 · ${esc(window.LdsDate ? window.LdsDate.dateOnly(d) : `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`)}</div>
             <h3>${esc(T.t)}</h3><div class="by">${esc(T.a || "")}<span>${esc(T.y || "")}</span></div>
             <p class="q" id="todayQ"></p>
             <div class="act"><a class="btn btn-dark" href="${fu({ list: "special:docent", start: T.i })}"><i class="tri"></i>액자로 걸기</a><a class="btn btn-line" href="${fu({ list: "special:docent", start: T.i, docent: 1 })}">${icon("headphones")}도슨트 듣기</a><a class="btn btn-line" href="${esc(workUrl(T.i, "home"))}">작품 이야기</a></div></div>`;
