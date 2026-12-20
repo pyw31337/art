@@ -2748,5 +2748,11 @@
     "tries": 1,
     "at": "2026-12-19T15:31:13+00:00",
     "why": "이미지가 아닌 응답 https://images.metmuseum.org/CRDImages/es/original/ES1944.jpg: text/html 212B"
+  },
+  "aic_13111": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-20T05:32:44+00:00",
+    "why": "image file is truncated (4 bytes not processed)"
   }
 }
