@@ -182,6 +182,19 @@ big = [(str(p.relative_to(ROOT)), round(p.stat().st_size / 1048576, 1))
        for p in (CAT.rglob("*.jsonl") if CAT.exists() else []) if p.stat().st_size > 90 * 1048576]
 check(not big, f"원장 파일 하나가 90MB 를 넘지 않음 (catalog.append_ledger 가 조각을 굳힌다) {big or ''}")
 
+# 9) 홈 히어로: 이미지는 사이트 안(assets/hero)에서만 — 외부 주소를 직접 부르면 429·차단 때 첫 화면이 통째로 빈다
+#    (2026-12-20 사고: 위키미디어 원본 직접 호출이 막혀 히어로가 비어 있었는데 알아채지 못했다)
+import re as _re
+_home = (ROOT / "index.html").read_text(encoding="utf-8")
+_hero = _home[_home.find("MUSEUM_SLIDES"):_home.find("const shuffled")]
+_imgs = _re.findall(r'img:\s*"([^"]+)"', _hero)
+check(len(_imgs) >= 10, f"히어로 슬라이드 이미지 {len(_imgs)}장 (10장 이상)")
+check(not _re.findall(r'img:\s*C\s*\+', _hero) and not [u for u in _imgs if u.startswith("http")],
+      "히어로 이미지가 외부 주소를 직접 쓰지 않음 (assets/hero/ 자체 보관)")
+for _u in _imgs:
+    for _f in (_u, _u.replace(".webp", "-t.webp")):
+        check((ROOT / _f).exists() and (ROOT / _f).stat().st_size > (20000 if not _f.endswith("-t.webp") else 3000), f"히어로 이미지 파일 존재 {_f}")
+
 print("\n".join(notes + fails))
 if fails:
     print(f"\n점검 실패 {len(fails)}건")
