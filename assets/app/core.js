@@ -18,7 +18,7 @@
     }
     /* 알림 발송자가 없어 전 페이지 빈 벨을 끈다 — SDK 로드 전 html 속성 */ document.documentElement.setAttribute("data-lets-nobell", ""); if (window.LetsAuth || document.querySelector('script[data-lets-auth]')) return;
     const s = document.createElement("script");
-    s.src = "https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"; s.setAttribute("data-lets-auth", ""); s.defer = true;
+    s.src = "https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"; s.setAttribute("data-lets-auth", ""); s.defer = true;
     s.onload = function () {
       ["lets-cloud.js", "lets-account-panel.js"].forEach(function (f) {
         const c = document.createElement("script");
@@ -798,7 +798,8 @@
     const f = Array.isArray(opts.f) && !/data-f=/.test(extra) ? ` data-f="${opts.f.join(",")}"` : "";
     const onload = /onload=/.test(extra) ? "" : ' onload="LA.focus(this)"';
     const lazy = /loading=/.test(extra) ? "" : opts.eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
-    return `<img src="${esc(best)}" alt="${esc(alt || "")}" class="${cls || ""}" ${lazy} decoding="async" referrerpolicy="no-referrer"${fb.length ? ` data-fb="${esc(fb.join("|"))}"` : ""}${f}${opts.tall ? ` data-tall="${opts.tall}"` : ""} onerror="LA.imgFail(this)"${onload} ${extra}>`;
+    /* LDS §32-10 흐림에서 선명하게 — 콘텐츠 이미지에 공용 blur-up 훅(data-lds-blur)을 단다 */
+    return `<img src="${esc(best)}" alt="${esc(alt || "")}" class="${cls || ""}" ${lazy} decoding="async" referrerpolicy="no-referrer" data-lds-blur${fb.length ? ` data-fb="${esc(fb.join("|"))}"` : ""}${f}${opts.tall ? ` data-tall="${opts.tall}"` : ""} onerror="LA.imgFail(this)"${onload} ${extra}>`;
   }
   /** 이미지가 안 열리면 대체 주소를 차례로 → 모두 실패하면 빈칸 대신 종이 톤 자리표시 */
   function imgFail(el) {
@@ -843,6 +844,13 @@
       <a class="fbtn" href="${frameUrl({ list: opts.list })}"><i class="tri" aria-hidden="true"></i>액자모드</a>`;
     document.body.prepend(h);
     h.querySelector("#la-q").addEventListener("focus", warmSearch, { once: true }); // 검색창을 누르면 인덱스를 미리 받기
+    const sf = h.querySelector(".la-search");
+    if (sf) sf.addEventListener("submit", (e) => {
+      const qi = sf.querySelector("#la-q");
+      if (qi && !qi.value.trim()) { e.preventDefault(); whenMotion((m) => m.shake && m.shake(qi)); qi.focus(); }
+    });
+    /* LDS §32-7 당기면 늘어나기 — 주요 스크롤 화면은 맨 위에서 당겨 새로고침. 내용은 documentElement(고정 모달 기준 유지) */
+    bindPull(document.documentElement, { content: document.documentElement, onRefresh: () => location.reload() });
     const onScroll = () => h.classList.toggle("is-scrolled", scrollY > (opts.overlay ? 60 : 4));
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -881,7 +889,10 @@
     document.body.appendChild(f);
     stats().then((st) => {
       const el = f.querySelector("#ftStats");
-      if (el && st) el.innerHTML = `<span>작품 <b>${fmt(st.works)}</b></span><span>사진 <b>${fmt(st.photos)}</b></span><span>미술관 <b>${fmt(st.museums)}</b></span><span>작가 <b>${fmt(st.artists)}</b></span>`;
+      if (el && st) {
+        el.innerHTML = `<span>작품 <b data-roll="${fmt(st.works)}">0</b></span><span>사진 <b data-roll="${fmt(st.photos)}">0</b></span><span>미술관 <b data-roll="${fmt(st.museums)}">0</b></span><span>작가 <b data-roll="${fmt(st.artists)}">0</b></span>`;
+        rollNumbers(el);
+      }
     }).catch(() => {});
   }
 
@@ -1122,10 +1133,92 @@
   // 날짜로 정해지는 '오늘의' 선택 (같은 날에는 누구에게나 같은 작품)
   const dayPick = (arr, salt) => (arr && arr.length ? arr[crc32(new Date().toLocaleDateString("ko-KR") + (salt || "")) % arr.length] : null);
 
+  /* ------------------------------------------------------------ LDS v5.9 §32 마이크로인터랙션
+     애니메이션 CSS/JS 는 서비스에 복제하지 않고 공용 SDK(window.LDSMotion)만 부른다.
+     lets-auth.js 가 sdk/lds-common.css(§32 CSS)+sdk/lds-motion.js 를 비동기로 싣므로
+     로드 전 호출은 whenMotion 이 50ms 간격으로 잠깐 재시도해 이어서 실행한다. */
+  const motion = () => window.LDSMotion || window.LdsMotion || null;
+  const motionWaiters = [];
+  let motionTimer = 0;
+  function whenMotion(fn) {
+    if (typeof fn !== "function") return;
+    const m = motion();
+    if (m) { try { fn(m); } catch (e) { /* SDK 오류는 화면 동작을 막지 않는다 */ } return; }
+    motionWaiters.push(fn);
+    if (motionTimer) return;
+    let tries = 0;
+    motionTimer = setInterval(() => {
+      const mm = motion();
+      if (mm || ++tries > 100) {
+        clearInterval(motionTimer); motionTimer = 0;
+        if (!mm) return;
+        motionWaiters.splice(0).forEach((f) => { try { f(mm); } catch (e) { /* noop */ } });
+      }
+    }, 50);
+  }
+  /* 32-2 그 자리에서 펼치기 — 카드·버튼의 자리에서 상세 시트·패널이 이어서 펼쳐진다 */
+  function motionOpen(src, fn, target) {
+    const m = motion();
+    if (m && m.expandInPlace && src && src.getBoundingClientRect && !m.reducedMotion) {
+      try { return m.expandInPlace(src, fn, { target }); } catch (e) { /* 실패 시 바로 연다 */ }
+    }
+    return Promise.resolve().then(fn);
+  }
+  /* 32-5 숫자 굴리기 — data-roll="1,234" 자리의 숫자를 0 에서 목표 값까지 굴린다 */
+  function rollNumbers(root) {
+    root = root || document;
+    const els = root.querySelectorAll ? root.querySelectorAll("[data-roll]") : [root];
+    [].forEach.call(els, (el) => {
+      if (!el || el.__ldsRolled) return;
+      const raw = el.getAttribute("data-roll");
+      if (raw == null || raw === "") return;
+      el.__ldsRolled = true;
+      const tgt = String(raw).trim();
+      const n = Number(tgt.replace(/,/g, ""));
+      const apply = (m) => {
+        if (!m || m.reducedMotion || !m.rollNumber) { el.textContent = tgt; return; }
+        el.textContent = "0";
+        if (isFinite(n) && /^[0-9,.]+$/.test(tgt)) {
+          const dec = (tgt.split(".")[1] || "").length;
+          m.rollNumber(el, n, { group: tgt.indexOf(",") >= 0, decimals: dec });
+        } else m.rollNumber(el, tgt);
+      };
+      if (motion()) apply(motion());
+      else {
+        whenMotion(apply);
+        setTimeout(() => { if (!motion()) el.textContent = tgt; }, 1500); /* SDK 미로드 시 최종값 보장 */
+      }
+    });
+  }
+  /* 32-6 뼈대 먼저 보이기 — 공용 .lds-skeleton 그룹 마크업 */
+  const skel = (rows = 3) => `<div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중">`
+    + `<span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span>`
+    + Array.from({ length: rows }, () => `<span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>`).join("")
+    + `</div>`;
+  /* 32-7 당기면 늘어나기 — SDK 로드 전이면 로드 후 이어서 바인딩 */
+  function bindPull(el, opts) {
+    if (!el) return;
+    whenMotion((m) => {
+      if (!m.bindPull || el.__ldsPullBound) return;
+      const o = Object.assign({ threshold: 64 }, opts || {});
+      if (!o.content) o.content = document.documentElement;
+      m.bindPull(el, o);
+    });
+  }
+  /* 32-1 하트 터뜨리기 — 통합 로그인 좋아요 버튼(.la-like/[data-lets-like])은
+     lets-auth 가 캡처 단계에서 전파를 멈추므로 캡처 단계에서 먼저 터뜨린다. */
+  document.addEventListener("click", (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest("[data-lets-like], [data-lets-save]") : null;
+    if (!btn || btn.getAttribute("aria-pressed") === "true") return;
+    if (window.LetsAuth && !window.LetsAuth.token) return;
+    whenMotion((m) => { if (m.heartBurst) m.heartBurst(btn, { size: 60 }); });
+  }, true);
+
   window.LA = { errorBox, BASE, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
                 searchTopics, searchList, matchConcepts, todayTheme, GENRE_NAMES, ccCredit,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC,
-                MOODS, moodNow, musicById, musicShort, musicSrc, MOVEMENTS, THEME_GROUPS, themeGroups, seasonNow, fmtDur, dayPick, crc32 };
+                MOODS, moodNow, musicById, musicShort, musicSrc, MOVEMENTS, THEME_GROUPS, themeGroups, seasonNow, fmtDur, dayPick, crc32,
+                motion, whenMotion, motionOpen, rollNumbers, bindPull, skel };
 })();
 
 /* ==========================================================================

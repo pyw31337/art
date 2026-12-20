@@ -2,15 +2,15 @@
 <html lang="ko" data-lets-app="art">
 <head>
 <script>window.LETS_SEARCH={hide:'.la-search, .m-search',more:'explore.html?tab=search&q={q}'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261218b"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F5F2EC">
   <title>내 액자 · 렛츠아트</title>
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261219a">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261220a">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261220b">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261220b">
   <style>
     /* 내 액자 — v2: 종이 톤 · 묶음별 카드 한 장 · 아이콘 배경 상자 없이 */
     .jump { display: flex; flex-wrap: wrap; gap: var(--lds-sp-2, 8px); margin-top: var(--lds-sp-6, 24px); }
@@ -120,14 +120,14 @@
     <section class="panel" id="plPanel">
       <header><div><h2>내 재생목록</h2></div>
         <button class="btn btn-primary btn-sm" id="newPl" data-i="plus">새 재생목록</button></header>
-      <div class="pl-list" id="plList"></div>
+      <div class="pl-list" id="plList"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div>
       <div class="editor" id="editor" hidden></div>
     </section>
 
     <section class="panel" id="music">
       <header><div><h2>배경음악</h2></div>
         <label class="toggle"><input type="checkbox" id="musicOn"> 액자에서 배경음악 켜기</label></header>
-      <div class="tracks" id="tracks"></div>
+      <div class="tracks" id="tracks"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div>
       <div class="field"><span>인터넷 주소로 음악 추가</span>
         <div class="inline"><input type="url" id="musicUrl" placeholder="음악 파일 주소 (.mp3)"><input type="text" id="musicTitle" placeholder="제목 (선택)" style="max-width:220px"><button class="btn btn-ghost btn-sm" id="addUrl">추가</button></div>
       </div>
@@ -184,7 +184,7 @@
     </section>
   </main>
 
-  <script src="assets/app/core.js?v=20261220a"></script>
+  <script src="assets/app/core.js?v=20261220b"></script>
   <script>
   (async function () {
     const { icon, esc, img, fmt, prefs, store } = LA;
@@ -234,15 +234,21 @@
       e.scrollIntoView({ behavior: "smooth", block: "start" });
       $("plCancel").onclick = () => { e.hidden = true; };
       $("plSave").onclick = () => {
+        const saveBtn = $("plSave");
         const sources = [...e.querySelectorAll(".pick-opt input:checked")].map((x) => x.value);
         const name = $("plName").value.trim() || sources.map((r) => label.get(r)).slice(0, 2).join(" + ") || "내 재생목록";
-        if (!sources.length) { toast("재생할 테마를 하나 이상 골라 주세요"); return; }
+        if (!sources.length) {
+          LA.whenMotion((m) => m.shake && m.shake(e.querySelector(".pick-grid") || e));
+          toast("재생할 테마를 하나 이상 골라 주세요"); return;
+        }
         prefs.update((p) => {
           const k = p.playlists.findIndex((x) => x.id === pl.id);
           const v = { id: pl.id, name, sources, shuffle: $("plShuffle").checked };
           if (k >= 0) p.playlists[k] = v; else p.playlists.push(v);
         });
-        e.hidden = true; drawPlaylists(); toast("재생목록을 저장했습니다");
+        LA.whenMotion((m) => m.setButtonDone && m.setButtonDone(saveBtn, { resetAfter: 1000 }));
+        toast("재생목록을 저장했습니다");
+        setTimeout(() => { e.hidden = true; drawPlaylists(); }, 420);
       };
     }
     $("newPl").onclick = () => openEditor(null);
@@ -377,10 +383,16 @@
       prefs.update((p) => { const s = new Set(p.music.builtin); c.checked ? s.add(c.dataset.b) : s.delete(c.dataset.b); p.music.builtin = [...s]; });
     });
     $("addUrl").onclick = () => {
-      const src = $("musicUrl").value.trim();
-      if (!/^https?:\/\//.test(src)) { toast("http(s):// 로 시작하는 주소를 넣어 주세요"); return; }
+      const inp = $("musicUrl"), btn = $("addUrl");
+      const src = inp.value.trim();
+      if (!/^https?:\/\//.test(src)) {
+        LA.whenMotion((m) => m.shake && m.shake(inp));
+        toast("http(s):// 로 시작하는 주소를 넣어 주세요"); return;
+      }
       prefs.update((p) => p.music.urls.push({ src, title: $("musicTitle").value.trim() }));
-      $("musicUrl").value = $("musicTitle").value = ""; drawMusic(); toast("음악을 추가했습니다");
+      inp.value = $("musicTitle").value = ""; drawMusic();
+      LA.whenMotion((m) => m.setButtonDone && m.setButtonDone(btn, { resetAfter: 1400 }));
+      toast("음악을 추가했습니다");
     };
     $("musicFile").onchange = async (ev) => { for (const fl of ev.target.files) await LA.localMusic.add(fl); ev.target.value = ""; drawMusic(); toast("이 브라우저에 음악을 저장했습니다"); };
     $("musicOn").onchange = () => prefs.update((p) => { p.music.enabled = $("musicOn").checked; });
@@ -410,23 +422,39 @@
     }
 
     // ---------------- 백업
-    $("exportBtn").onclick = () => {
-      const data = prefs.exportData();
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `letsart-settings-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      toast("설정 파일을 내려받았습니다");
+    $("exportBtn").onclick = async () => {
+      const btn = $("exportBtn");
+      LA.whenMotion((m) => m.setButtonLoading && m.setButtonLoading(btn, true));
+      try {
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const data = prefs.exportData();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `letsart-settings-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        LA.whenMotion((m) => { m.setButtonLoading && m.setButtonLoading(btn, false); m.setButtonDone && m.setButtonDone(btn, { resetAfter: 1600 }); });
+        toast("설정 파일을 내려받았습니다");
+      } catch (e) {
+        LA.whenMotion((m) => { m.setButtonLoading && m.setButtonLoading(btn, false); m.shake && m.shake(btn); });
+        toast("설정 파일을 내려받지 못했습니다");
+      }
     };
     $("importFile").onchange = async (ev) => {
       const fl = ev.target.files[0]; ev.target.value = "";
       if (!fl) return;
+      const btn = document.querySelector('label[for="importFile"]');
+      LA.whenMotion((m) => m.setButtonLoading && m.setButtonLoading(btn, true));
       try {
         prefs.importData(JSON.parse(await fl.text()), $("mergeImport").checked ? "merge" : "replace");
-        drawAll(); toast("설정을 가져왔습니다");
-      } catch (e) { toast(e.message || "설정 파일을 읽지 못했습니다"); }
+        drawAll();
+        LA.whenMotion((m) => { m.setButtonLoading && m.setButtonLoading(btn, false); m.setButtonDone && m.setButtonDone(btn, { resetAfter: 1600 }); });
+        toast("설정을 가져왔습니다");
+      } catch (e) {
+        LA.whenMotion((m) => { m.setButtonLoading && m.setButtonLoading(btn, false); m.shake && m.shake(btn); });
+        toast(e.message || "설정 파일을 읽지 못했습니다");
+      }
     };
     $("resetBtn").onclick = () => {
       if ($("resetBtn").dataset.confirm !== "1") { $("resetBtn").dataset.confirm = "1"; $("resetBtn").lastChild.textContent = "한 번 더 누르면 초기화됩니다"; return; }

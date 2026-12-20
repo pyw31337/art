@@ -392,6 +392,11 @@ details.more[open] summary::before { content: "−"; }
 .taphint button { display: inline-flex; align-items: center; gap: var(--lds-sp-3, 12px); height: 56px; padding: 0 var(--lds-sp-6, 24px); border-radius: var(--lds-r-full, 999px); background: rgba(243,241,236,.95); color: #111; font-weight: 800; font-size: var(--lds-fs-lg, 17px); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
 
 /* 패널 (해설 · 설정) */
+/* LDS §32-3 뒤를 어둡게 — 패널 뒤 배경 딤 (공용 --lds-scrim · --lds-scrim-blur 토큰 사용) */
+.sheet-bd { position: absolute; inset: 0; z-index: 29; opacity: 0; transition: opacity var(--lds-dur-micro, 180ms) ease; background-color: var(--lds-scrim, rgba(0, 0, 0, .5)); -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 2px)); backdrop-filter: blur(var(--lds-scrim-blur, 2px)); }
+.sheet-bd.is-on { opacity: 1; }
+.sheet-bd[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .sheet-bd { transition-duration: 0ms; } }
 .sheet { position: absolute; z-index: 30; top: 0; right: 0; bottom: 0; width: min(460px, 100%); background: rgba(18,19,20,.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-left: 1px solid var(--faint); display: flex; flex-direction: column; animation: slidein .25s ease; color: var(--ink); }
 .sheet[hidden] { display: none; }
 @keyframes slidein { from { transform: translateX(24px); opacity: 0; } }

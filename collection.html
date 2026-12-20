@@ -2,15 +2,15 @@
 <html lang="ko" data-lets-app="art">
 <head>
 <script>window.LETS_SEARCH={more:'explore.html?tab=search&q={q}'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261218b"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F5F2EC">
   <title>컬렉션 · 렛츠아트</title>
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261219a">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261220a">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261220b">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261220b">
   <style>
     /* 컬렉션(미술관·작가·테마·시대) — v2: 대표 이미지 머리말 + 종이 톤 본문 */
     .c-hero { position: relative; overflow: hidden; min-height: clamp(380px, 42vw, 560px); display: flex; align-items: flex-end; background: #1b1d1f; color: #fff; }
@@ -166,7 +166,7 @@
 <!-- /brand:brand-2026-12-07 -->
 </head>
 <body>
-  <section class="c-hero" id="hero"><div class="wrap"><p class="kind" id="kind"></p><h1 id="title" class="skeleton" style="width:50%;height:1.2em;border-radius:8px"></h1><p class="sub" id="sub"></p><p class="desc" id="desc"></p><div id="museumDossier"></div><div class="c-actions" id="actions"></div></div></section>
+  <section class="c-hero" id="hero"><div class="wrap"><p class="kind" id="kind"></p><h1 id="title" class="lds-skeleton lds-skeleton--title" style="width:50%;height:1.2em;border-radius:8px" aria-busy="true"></h1><p class="sub" id="sub"></p><p class="desc" id="desc"></p><div id="museumDossier"></div><div class="c-actions" id="actions"></div></div></section>
   <main class="wrap">
     <section id="artistStorySection"></section>
     <div class="toolbar">
@@ -191,7 +191,7 @@
     <div class="grid" id="grid"></div>
     <div class="more-wrap"><button class="btn btn-ghost" id="more" hidden>더 보기</button></div>
   </main>
-  <script src="assets/app/core.js?v=20261220a"></script>
+  <script src="assets/app/core.js?v=20261220b"></script>
   <script>
   (async function () {
     const { icon, esc, img, fmt, qs } = LA;
@@ -201,12 +201,16 @@
     if (!id) { location.replace("explore.html?tab=theme"); return; }
     LA.header(type === "special" ? "home" : type, { list: ref });
     const KIND = { museum: "Museum · 미술관", theme: "Theme · 테마", artist: "Artist · 작가", era: "Era · 시대", special: "Selection · 큐레이션" };
+    // 목록을 받는 동안 공용 .lds-skeleton 카드 뼈대를 먼저 보인다 (LDS §32-6)
+    document.getElementById("grid").innerHTML = Array.from({ length: 8 }, () =>
+      `<div class="work-tile" aria-hidden="true"><div class="frame lds-skeleton lds-skeleton--img"></div><p class="t lds-skeleton lds-skeleton--text"></p><p class="a lds-skeleton lds-skeleton--text"></p></div>`).join("");
     let data;
     try { data = await LA.list(ref); } catch (e) {
       // 알 수 없는 컬렉션: 스켈레톤 자국(인라인 height)을 지우고, 이유 + 다음 행동 2개를 보인다.
       // (예전에는 제목만 바뀌어 인라인 height:1.2em 때문에 버튼이 제목 2행과 겹쳤다.)
+      document.getElementById("grid").innerHTML = "";
       const t = document.getElementById("title");
-      t.classList.remove("skeleton"); t.removeAttribute("style");
+      t.classList.remove("skeleton", "lds-skeleton", "lds-skeleton--title"); t.removeAttribute("style"); t.removeAttribute("aria-busy");
       t.textContent = "컬렉션을 찾을 수 없습니다";
       document.getElementById("sub").textContent = "주소가 가리키는 컬렉션을 찾지 못했어요. 컬렉션이 삭제됐거나 주소가 바뀌었을 수 있어요.";
       // hidden 속성은 .toolbar(display:flex)·.btn(display:inline-flex)의
@@ -219,7 +223,7 @@
     const meta = data.meta || {};
     document.title = `${data.title} · 렛츠아트`;
     const t = document.getElementById("title");
-    t.classList.remove("skeleton"); t.removeAttribute("style"); t.textContent = data.title;
+    t.classList.remove("skeleton", "lds-skeleton", "lds-skeleton--title"); t.removeAttribute("style"); t.removeAttribute("aria-busy"); t.textContent = data.title;
     document.getElementById("kind").textContent = KIND[type] || "";
     const subParts = type === "artist" ? [meta.name_en, meta.life, meta.nation] : type === "museum" ? [meta.name_en, meta.city] : [meta.desc];
     document.getElementById("sub").textContent = subParts.filter(Boolean).join(" · ");
@@ -342,7 +346,7 @@
             <div class="archive-grid">
               ${artistData.archive_media.map(m => `
                 <${m.href ? `a href="${esc(m.href)}"` : "div"} class="archive-card">
-                  <img class="archive-card-img" src="${esc(m.url)}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer" />
+                  <img class="archive-card-img" src="${esc(m.url)}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer" data-lds-blur />
                   <div class="archive-card-body">
                     <div class="archive-card-title">${esc(m.title)}</div>
                     <div class="archive-card-desc">${esc(m.desc)}</div>
@@ -423,6 +427,7 @@
         const titleEl = document.getElementById("title");
         const aImg = document.createElement("img");
         aImg.className = "artist-header-badge";
+        aImg.setAttribute("data-lds-blur", "");
         aImg.src = avatarUrl;
         aImg.alt = data.title;
         titleEl.prepend(aImg);
@@ -488,7 +493,12 @@
       : `
       <a class="btn btn-primary btn-lg" href="${LA.frameUrl({ list: ref })}">${icon("play")}액자로 재생</a>
       <a class="btn btn-ghost btn-lg" href="${LA.frameUrl({ list: ref, docent: true })}">${icon("headphones")}도슨트와 함께</a>`;
-    document.getElementById("count").textContent = isWall ? `배경화면 ${fmt(data.count)}장` : isPhoto ? `사진 ${fmt(data.count)}장` : `작품 ${fmt(data.count)}점`;
+    const countEl = document.getElementById("count");
+    const setCount = (n, prefix, suffix) => {
+      countEl.innerHTML = `${esc(prefix)} <b data-roll="${fmt(n)}">0</b>${esc(suffix)}`;
+      LA.rollNumbers(countEl);
+    };
+    setCount(data.count, isWall ? "배경화면" : isPhoto ? "사진" : "작품", isWall || isPhoto ? "장" : "점");
     if (isWall) document.getElementById("kind").textContent = "WALLPAPER · 배경화면";
     else if (isPhoto) document.getElementById("kind").textContent = "PHOTO · 사진 갤러리";
     // 배경화면: 화면 비율(가로·데스크톱 / 세로·모바일)로 거르는 칩 — 항목의 r(가로/세로)으로 판정
@@ -517,11 +527,9 @@
       if (sortV === "old") items.sort((a, b) => (yr(a) ?? 1e4) - (yr(b) ?? 1e4));
       if (sortV === "new") items.sort((a, b) => (yr(b) ?? -1) - (yr(a) ?? -1));
       if (sortV === "title") items.sort((a, b) => a.t.localeCompare(b.t, "ko"));
-      document.getElementById("count").textContent = isWall
-        ? `배경화면 ${fmt(items.length)}장${orientV === "portrait" ? " · 세로" : orientV === "landscape" ? " · 가로" : ""}`
-        : docOnly
-        ? (isPhoto ? `도슨트 있는 사진 ${fmt(items.length)}장` : `도슨트 있는 작품 ${fmt(items.length)}점`)
-        : (isPhoto ? `사진 ${fmt(data.count)}장` : `작품 ${fmt(data.count)}점`);
+      const prefix = isWall ? "배경화면" : docOnly ? (isPhoto ? "도슨트 있는 사진" : "도슨트 있는 작품") : (isPhoto ? "사진" : "작품");
+      const suffix = (isWall || isPhoto ? "장" : "점") + (isWall ? (orientV === "portrait" ? " · 세로" : orientV === "landscape" ? " · 가로" : "") : "");
+      setCount(isWall || docOnly ? items.length : data.count, prefix, suffix);
       draw(true);
     }
     // 해설 있는 작품이 한 점이라도 있을 때만 토글을 보인다.

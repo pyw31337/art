@@ -53,6 +53,9 @@ function relayout() {
   const from = qs("from");
   LA.header("");
   relayout();
+  /* LDS §32-10 흐림에서 선명하게 — 대표 작품 이미지 */
+  const artImg = $("art");
+  if (artImg) { artImg.setAttribute("data-lds-blur", ""); LA.whenMotion((m) => m.blurImages && m.blurImages(artImg)); }
   const d = id ? await LA.work(id).catch(() => null) : null;
   if (!d) { LA.footer(); return; }
 
@@ -117,12 +120,13 @@ function relayout() {
   $("actions").innerHTML = `
     <a class="btn btn-primary" href="${LA.frameUrl({ list: listRef, start: d.id })}">${icon("frame")}액자로 보기</a>
     <button class="btn btn-ghost" id="playDocent">${icon("headphones")}도슨트 듣기</button>
-    <button class="btn btn-ghost fav-btn" id="favBtn" aria-pressed="false">${icon("heart")}<span>즐겨찾기</span></button>`;
+    <button class="btn btn-ghost fav-btn lds-tap44" id="favBtn" aria-pressed="false" data-lds-heart="true" data-lds-burst-size="96">${icon("heart")}<span>즐겨찾기</span></button>`;
   // 좋아요 (♥) — 렛츠 계정에 저장되고, 내 취향(taste.html)의 재료가 된다
   (function addLike() {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "la-like";
+    b.className = "la-like lds-tap44";
+    b.setAttribute("data-lds-heart", "true");
     b.setAttribute("data-lets-like", d.id);
     b.setAttribute("data-lets-title", d.title || "");
     b.setAttribute("data-lets-url", location.href.split("?")[0]);
@@ -143,7 +147,11 @@ function relayout() {
   })();
   const favEntry = { i: d.id, t: d.title, a: d.artist, y: d.year || "", th: d.thumb, im: d.img, m: d.museum_name || "" };
   const syncFav = () => { const on = LA.prefs.isFav(d.id); $("favBtn").setAttribute("aria-pressed", String(on)); $("favBtn").querySelector("span").textContent = on ? "즐겨찾기 됨" : "즐겨찾기"; };
-  $("favBtn").addEventListener("click", () => { LA.prefs.toggleFav(favEntry); syncFav(); });
+  $("favBtn").addEventListener("click", () => {
+    const on = LA.prefs.toggleFav(favEntry); syncFav();
+    /* LDS §32-1 하트 터뜨리기 — 켜는 클릭에서만 1회 */
+    if (on) LA.whenMotion((m) => m.heartBurst && m.heartBurst($("favBtn"), { size: 96 }));
+  });
   syncFav();
 
   // ------------------------------------------------------------ 도슨트 (전체 스크립트 + 현재 문장 포커스)
@@ -242,12 +250,22 @@ function relayout() {
     a.querySelector(".th").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(a.querySelector("b").textContent)}"></iframe>`;
   });
 
-  // ------------------------------------------------------------ 크게 보기
-  const open = () => { $("lbImg").src = d.img; $("lightbox").hidden = false; };
-  $("stage").addEventListener("click", open);
-  $("stage").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
-  $("lightbox").addEventListener("click", () => ($("lightbox").hidden = true));
-  addEventListener("keydown", (e) => { if (e.key === "Escape") $("lightbox").hidden = true; });
+  // ------------------------------------------------------------ 크게 보기 (LDS §32-2 FLIP + §32-3 스크림 토큰)
+  const lb = $("lightbox");
+  lb.style.backgroundColor = "var(--lds-scrim, rgba(0, 0, 0, .5))";
+  lb.style.backdropFilter = "blur(var(--lds-scrim-blur, 2px))";
+  lb.style.webkitBackdropFilter = "blur(var(--lds-scrim-blur, 2px))";
+  const open = (srcEl) => LA.motionOpen(srcEl || $("stage"), () => {
+    const li = $("lbImg");
+    li.setAttribute("data-lds-blur", "");
+    li.src = d.img;
+    lb.hidden = false;
+    LA.whenMotion((m) => m.blurImages && m.blurImages(li));
+  }, "#lightbox");
+  $("stage").addEventListener("click", () => open($("art") || $("stage")));
+  $("stage").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open($("art") || $("stage")); } });
+  lb.addEventListener("click", () => (lb.hidden = true));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") lb.hidden = true; });
 
   // ------------------------------------------------------------ 관련 작품
   const relRef = d.artist_id ? "artist:" + d.artist_id : from;

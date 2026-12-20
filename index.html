@@ -2,7 +2,7 @@
 <html lang="ko" data-lets-app="art">
 <head>
 <script>window.LETS_SEARCH={more:'explore.html?tab=search&q={q}'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261218b"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F5F2EC">
@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://upload.wikimedia.org">
   <link rel="preconnect" href="https://pub-685f237e5a544431bee558c5b29f3291.r2.dev">
   <title>렛츠아트 · 거실 액자 미술관</title>
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261219a">
-  <link rel="stylesheet" href="assets/app/home.css?v=20261219a">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261220b">
+  <link rel="stylesheet" href="assets/app/home.css?v=20261220b">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
@@ -67,7 +67,7 @@
       <!-- 오늘의 한 점 + 도슨트 하이라이트 -->
       <section class="sec" aria-label="오늘의 한 점과 도슨트">
         <div class="duo">
-          <article class="today" id="today"><div class="ph skeleton" style="min-height:400px"></div><div class="tx"></div></article>
+          <article class="today" id="today"><div class="ph lds-skeleton lds-skeleton--block" style="min-height:400px" aria-hidden="true"></div><div class="tx"></div></article>
           <aside class="doc" aria-labelledby="docH">
             <h3 id="docH">도슨트 하이라이트</h3>
             <div class="sub"><span id="docSub">선별된 작품의 음성 해설과 포커스 스크립트</span><a href="explore.html?tab=docent">전체 보기 →</a></div>
@@ -131,14 +131,14 @@
         </div>
         <a class="pv" id="bandPv" href="frame.html?list=theme%3Anight&amp;start=art_starry_night&amp;go=1" aria-label="별이 빛나는 밤 액자로 보기">
           <div class="amb" style="background-image:url('https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/thumbs/art_starry_night.webp')"></div>
-          <img src="https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_starry_night.webp" alt="" loading="lazy" decoding="async">
+          <img src="https://pub-685f237e5a544431bee558c5b29f3291.r2.dev/featured/art_starry_night.webp" alt="" loading="lazy" decoding="async" data-lds-blur>
           <div class="lt"><b>별이 빛나는 밤</b>빈센트 반 고흐 · 1889<div class="pg"><i class="on" style="width:9%"></i><i class="on" style="width:22%"></i><i style="width:18%"></i><i style="width:51%"></i></div></div>
         </a>
       </section>
     </div>
   </main>
 
-  <script src="assets/app/core.js?v=20261220a"></script>
+  <script src="assets/app/core.js?v=20261220b"></script>
   <script>
   (function () {
     "use strict";
@@ -252,12 +252,12 @@
     /* 첫 장만 실제로 받고 나머지는 다음 장으로 넘어갈 때·유휴 시간에 받는다.
        1920px 위키미디어 원본 5장을 한꺼번에 받으면 첫 화면 5MB 가까이 받았다(2026-12-13 실측 7.01MB). */
     const heroSrc = (h) => LA.sized(h.img, 1280);
-    bgs.innerHTML = HERO.map((h, i) => `<div class="sl-bg" data-i="${i}"><img ${i === 0 ? 'fetchpriority="high" src="' + esc(heroSrc(h)) + '"' : `data-src="${esc(heroSrc(h))}"`} decoding="async" alt="" style="object-position:${h.pos}" referrerpolicy="no-referrer"></div>`).join("");
+    bgs.innerHTML = HERO.map((h, i) => `<div class="sl-bg" data-i="${i}"><img ${i === 0 ? 'fetchpriority="high" src="' + esc(heroSrc(h)) + '"' : `data-src="${esc(heroSrc(h))}"`} decoding="async" alt="" style="object-position:${h.pos}" referrerpolicy="no-referrer" data-lds-blur></div>`).join("");
     function loadSlide(i) {
       const im = bgs.querySelector(`.sl-bg[data-i="${i}"] img[data-src]`);
       if (im) { im.src = im.dataset.src; delete im.dataset.src; }
     }
-    rail.innerHTML = HERO.map((h, i) => `<button type="button" role="tab" data-i="${i}" aria-label="${i + 1}번째: ${esc(h.rail[0])}"><div class="im"><img src="${esc(h.img.replace("/1920px-", "/250px-"))}" alt="" loading="lazy" style="object-position:${h.pos}" referrerpolicy="no-referrer"></div><div class="bar"><i></i></div><span class="lb">${esc(h.rail[0])}<small>${esc(h.rail[1])}</small></span></button>`).join("");
+    rail.innerHTML = HERO.map((h, i) => `<button type="button" role="tab" data-i="${i}" aria-label="${i + 1}번째: ${esc(h.rail[0])}"><div class="im"><img src="${esc(h.img.replace("/1920px-", "/250px-"))}" alt="" loading="lazy" style="object-position:${h.pos}" referrerpolicy="no-referrer" data-lds-blur></div><div class="bar"><i></i></div><span class="lb">${esc(h.rail[0])}<small>${esc(h.rail[1])}</small></span></button>`).join("");
     document.getElementById("heroTotal").textContent = String(HERO.length).padStart(2, "0");
     function go(i) {
       i = (i + HERO.length) % HERO.length;
@@ -395,13 +395,13 @@
         const clean = (n) => String(n || "").replace(/\s*\(.*\)$/, "");
         const cards = [];
         if (topics.length) cards.push({ href: fu({ list: "topic:" + topics[0].id }), k: "가장 많이 그려진 주제",
-          v: `${esc(topics[0].name)} <b>${fmt(topics[0].count)}점</b>`,
+          v: `${esc(topics[0].name)} <b data-roll="${fmt(topics[0].count)}">0</b>점`,
           s: topics.slice(1, 3).map((t) => `${esc(t.name)} ${fmt(t.count)}점`).join(" · ") + ` · 주제 ${fmt(topics.length)}개 중` });
         if (mus.length) cards.push({ href: esc(collectionUrl("museum", mus[0].id)), k: "가장 큰 소장처",
-          v: `${esc(clean(mus[0].name))} <b>${fmt(mus[0].count)}점</b>`,
+          v: `${esc(clean(mus[0].name))} <b data-roll="${fmt(mus[0].count)}">0</b>점`,
           s: mus.slice(1, 3).map((m) => `${esc(clean(m.name))} ${fmt(m.count)}점`).join(" · ") + ` · 소장처 ${fmt(mus.length)}곳 중` });
         if (genres.length && total) cards.push({ href: "explore.html?tab=theme", k: "컬렉션 구성",
-          v: `${esc(genres[0].name)} <b>${fmt(genres[0].count)}점</b>`,
+          v: `${esc(genres[0].name)} <b data-roll="${fmt(genres[0].count)}">0</b>점`,
           s: `작품·사진 전체 ${fmt(total)}개의 ${(genres[0].count / total * 100).toFixed(1)}%` + (genres[1] ? ` · ${esc(genres[1].name)} ${fmt(genres[1].count)}점` : "") });
         const lc2 = (ST.last_collect && ST.last_collect.sources) || {};
         const fresh = Object.entries(lc2).filter(([, v]) => v && ["success", "partial"].includes(v.status) && v.new > 0)
@@ -410,14 +410,15 @@
         if (freshTotal > 0) {
           const src = F.museums.find((m) => m.id === fresh[0][0]);
           cards.push({ href: esc(collectionUrl("museum", fresh[0][0])), k: "최근 수집에서 들어온 작품",
-            v: `<b>${fmt(freshTotal)}점</b>`,
+            v: `<b data-roll="${fmt(freshTotal)}">0</b>점`,
             s: src ? `${esc(clean(src.name))} 소장품에서 보기` : "소장품에서 보기" });
         } else if (ST.highlights > 0) {
           cards.push({ href: fu({ list: "special:highlights" }), k: "선별된 하이라이트",
-            v: `<b>${fmt(ST.highlights)}점</b>`, s: "액자로 바로 재생" });
+            v: `<b data-roll="${fmt(ST.highlights)}">0</b>점`, s: "액자로 바로 재생" });
         }
         if (cards.length) {
           document.getElementById("insGrid").innerHTML = cards.map((c) => `<a class="ins-c" href="${c.href}"><span class="k">${esc(c.k)}</span><span class="v">${c.v}</span><span class="s">${c.s}</span></a>`).join("");
+          LA.rollNumbers(document.getElementById("insGrid"));
           document.getElementById("insights").hidden = false;
         }
       } catch (e) { console.warn("인사이트", e); }

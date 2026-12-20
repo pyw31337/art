@@ -207,7 +207,7 @@
 
   /* ------------------------------------------------------------ 그리기 */
   function likeBtn(it, cls) {
-    return `<button type="button" class="la-like${cls ? " " + cls : ""}" data-lets-like="${esc(it[0])}"
+    return `<button type="button" class="la-like lds-tap44${cls ? " " + cls : ""}" data-lets-like="${esc(it[0])}" data-lds-heart="true"
       data-lets-title="${esc(it[1])}" data-lets-url="${esc(L.workUrl(it[0]))}"
       data-lets-image="${esc(it[4])}" aria-pressed="false" aria-label="${esc(it[1])} 좋아요" title="좋아요">${heartSvg()}</button>`;
   }
@@ -276,7 +276,8 @@
     if (!el) return;
     if (!A || !A.token) { el.textContent = "로그인 전"; return; }
     if (!taste) { el.textContent = "계산 중"; return; }
-    el.innerHTML = `좋아요 <b>${fmt(taste.likes.length)}</b>점${taste.views.length ? ` · 최근 본 <b>${fmt(taste.views.length)}</b>점` : ""}`;
+    el.innerHTML = `좋아요 <b data-roll="${fmt(taste.likes.length)}">0</b>점${taste.views.length ? ` · 최근 본 <b data-roll="${fmt(taste.views.length)}">0</b>점` : ""}`;
+    L.rollNumbers(el);
   }
 
   function guestBlock() {
@@ -296,7 +297,7 @@
       if (A) A.repaint(box);
       return;
     }
-    if (!taste) { box.innerHTML = `<p class="tskel">취향을 계산하는 중…</p>`; return; }
+    if (!taste) { box.innerHTML = `<div class="tskel" aria-busy="true" aria-label="불러오는 중">${L.skel(4)}<p>취향을 계산하는 중…</p></div>`; return; }
 
     const nLike = taste.likes.length;
     if (!nLike) {
@@ -324,7 +325,7 @@
         <div class="tsent">
           <p class="tey">내 취향</p>
           <h2>${sentence ? esc(sentence) : "취향을 모으는 중"}</h2>
-          <p class="tsub">좋아요 <b>${fmt(nLike)}</b>점${taste.views.length ? ` · 최근 본 <b>${fmt(taste.views.length)}</b>점` : ""}${taste.dislikes.length ? ` · 별로 <b>${fmt(taste.dislikes.length)}</b>점` : ""}의 공통점에서 뽑았습니다.</p>
+          <p class="tsub">좋아요 <b data-roll="${fmt(nLike)}">0</b>점${taste.views.length ? ` · 최근 본 <b data-roll="${fmt(taste.views.length)}">0</b>점` : ""}${taste.dislikes.length ? ` · 별로 <b data-roll="${fmt(taste.dislikes.length)}">0</b>점` : ""}의 공통점에서 뽑았습니다.</p>
         </div>
         ${themes.length ? `<div class="tcloud">${themes.map((x) => `<span class="tkw" style="font-size:${(13 + Math.min(10, x.w * 26)).toFixed(0)}px;opacity:${(0.64 + Math.min(0.36, x.w * 2.4)).toFixed(2)}">${esc(x.label)}</span>`).join("")}</div>` : ""}
         ${small ? `<p class="thint">좋아요 <b>${3 - nLike}점</b>만 더 누르면 취향 지도가 더 또렷해집니다.</p>` : ""}
@@ -352,6 +353,7 @@
             <span>${esc(it[1])}</span>
           </a>`).join("")}</div>
       </section>`;
+    L.rollNumbers(box);
     if (A) A.repaint(box);
   }
 

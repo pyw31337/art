@@ -2,16 +2,16 @@
 <html lang="ko" data-lets-app="art">
 <head>
 <script>window.LETS_SEARCH={hide:'.la-search, .m-search',more:'explore.html?tab=search&q={q}'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261218b"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F5F2EC">
   <meta name="description" content="미술관·작가·테마·시대·도슨트로 명화를 둘러보고 바로 액자로 거세요.">
   <title>둘러보기 · 렛츠아트</title>
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261219a">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261220a">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261220b">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261220b">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
@@ -48,7 +48,7 @@
     <div id="view" aria-live="polite"></div>
   </main>
 
-  <script src="assets/app/core.js?v=20261220a"></script>
+  <script src="assets/app/core.js?v=20261220b"></script>
   <script>
   (async function () {
     "use strict";
@@ -62,7 +62,11 @@
     const view = document.getElementById("view");
     const pb = (cls) => `<span class="pb${cls ? " " + cls : ""}" aria-hidden="true"><i class="tri"></i></span>`;
     const head = (h, lead) => { document.getElementById("pgTitle").textContent = h; document.getElementById("pgLead").setAttribute("data-tip", lead); document.title = h + " · 렛츠아트"; };
-    const stats = (pairs) => { document.getElementById("pgStats").innerHTML = pairs.filter((p) => p[0] != null).map(([n, l]) => `<span><b>${typeof n === "number" ? fmt(n) : esc(n)}</b>${esc(l)}</span>`).join(""); };
+    const stats = (pairs) => {
+      const el = document.getElementById("pgStats");
+      el.innerHTML = pairs.filter((p) => p[0] != null).map(([n, l]) => `<span><b${typeof n === "number" ? ` data-roll="${fmt(n)}"` : ""}>${typeof n === "number" ? "0" : esc(n)}</b>${esc(l)}</span>`).join("");
+      LA.rollNumbers(el);
+    };
     // 카드: 사진·글을 누르면 작품 목록, 재생 배지를 누르면 액자로
     const card = (o) => `<div class="xc"><a class="cover" href="${o.href}" aria-label="${esc(o.title)} 작품 보기"></a>
       <div class="ph">${img(o.th, "", "", "", { w: o.lg ? 480 : 320, f: o.f, r: o.r, fb: o.fb })}${o.tag ? `<span class="tg badge ${o.tagCls || ""}">${esc(o.tag)}</span>` : ""}<a class="pb" href="${o.play}" aria-label="${esc(o.title)} 액자로 재생"><i class="tri"></i></a></div>
@@ -314,8 +318,8 @@
         const facetHtml = (museums.length ? `<p class="result-h">미술관</p><div class="chips">${museums.map((m) => `<a class="chip" href="${LA.collectionUrl("museum", m.id)}">${esc(m.name)} <small>${fmt(m.count)}</small></a>`).join("")}</div>` : "")
           + (artists.length ? `<p class="result-h">작가</p><div class="chips">${artists.map((a) => `<a class="chip" href="${LA.collectionUrl("artist", a.id)}">${esc(a.name)} <small>${fmt(a.count)}</small></a>`).join("")}</div>` : "")
           + (themes.length ? `<p class="result-h">테마</p><div class="chips">${themes.map((t) => `<a class="chip" href="${LA.collectionUrl("theme", t.id)}">${esc(t.name)} <small>${fmt(t.count)}</small></a>`).join("")}</div>` : "");
-        // 인덱스(10개 파트·총 24MB)가 오는 동안 카드 형태 스켈레톤을 먼저 보인다.
-        const skel = `<div class="sg-grid" aria-hidden="true">${"<div class=\"sg-t\"><span class=\"ph skeleton\"></span><span class=\"sk-t skeleton\"></span><span class=\"sk-a skeleton\"></span></div>".repeat(10)}</div>`;
+        // 인덱스(10개 파트·총 24MB)가 오는 동안 공용 .lds-skeleton 카드 뼈대를 먼저 보인다 (LDS §32-6).
+        const skel = `<div class="sg-grid lds-skeleton-group" aria-busy="true" aria-label="불러오는 중">${"<div class=\"sg-t\"><span class=\"ph lds-skeleton lds-skeleton--img\"></span><span class=\"sk-t lds-skeleton lds-skeleton--text\"></span><span class=\"sk-a lds-skeleton lds-skeleton--text\"></span></div>".repeat(10)}</div>`;
         out.innerHTML = facetHtml + skel;
         let works = [], topics = [], done = false;
         const paint = () => {
@@ -361,7 +365,12 @@
       };
       let t = null;
       document.getElementById("sq").addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 280); });
-      document.getElementById("sf").addEventListener("submit", (e) => { e.preventDefault(); run(); });
+      document.getElementById("sf").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const qi = document.getElementById("sq");
+        if (!qi.value.trim()) { LA.whenMotion((m) => m.shake && m.shake(qi)); qi.focus(); return; }
+        run();
+      });
       document.getElementById("sres").addEventListener("click", (e) => { const b = e.target.closest("[data-try]"); if (!b) return; document.getElementById("sq").value = b.dataset.try; run(); });
       run();
     }

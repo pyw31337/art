@@ -288,9 +288,11 @@
     b.replaceWith(f); f.querySelector("input").focus();
     f.addEventListener("submit", (ev) => {
       ev.preventDefault();
-      const src = f.querySelector("input").value.trim(); if (!src) return;
+      const inp = f.querySelector("input"), src = inp.value.trim();
+      if (!/^https?:\/\//i.test(src)) { LA.whenMotion((m) => m.shake && m.shake(inp)); inp.focus(); return; }
       LA.prefs.update((p) => { if (!p.music.urls.some((u) => u.src === src)) p.music.urls.push({ src, title: decodeURIComponent(src.split("/").pop() || src) }); });
-      f.querySelector("input").value = ""; renderTracks(); syncSetup();
+      inp.value = ""; renderTracks(); syncSetup();
+      const sb = f.querySelector('button[type="submit"]'); if (sb) LA.whenMotion((m) => m.setButtonDone && m.setButtonDone(sb, { resetAfter: 1300 }));
     });
   });
   $("#duckLevel").addEventListener("input", (e) => { LA.prefs.update((p) => { p.music.duckLevel = Number(e.target.value); p.music.duck = Number(e.target.value) < 100; }); $("#duckOut").textContent = e.target.value + "%"; });
@@ -350,7 +352,7 @@
       sc.classList.toggle("cin", S.mode !== "fit");
       const src = it.th || it.im;
       if ($("#pvImg").dataset.src !== src) {
-        ["#pvImg", "#devL", "#devP", "#vpFit", "#vpCin"].forEach((s) => { $(s).dataset.src = src; $(s).referrerPolicy = "no-referrer"; $(s).src = src; });
+        ["#pvImg", "#devL", "#devP", "#vpFit", "#vpCin"].forEach((s) => { const im = $(s); im.dataset.src = src; im.referrerPolicy = "no-referrer"; im.setAttribute("data-lds-blur", ""); im.classList.remove("is-loaded"); im.src = src; LA.whenMotion((m) => m.blurImages && m.blurImages(im)); });
         $("#pvAmb").style.backgroundImage = $("#vpFitBg").style.backgroundImage = `url("${src}")`;
       }
       $("#pvTitle").textContent = it.t; $("#pvBy").textContent = [it.a, it.y].filter(Boolean).join(" · ");
@@ -371,7 +373,12 @@
   bindSeg("#modeCards", (v) => { S.mode = v; applySettings(); });
   $("#optDocFirst").addEventListener("change", (e) => { S.docFirst = e.target.checked; if (list) buildOrder(); syncSetup(); });
   $("#srcTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; srcTab = b.dataset.t; srcAll = false; renderTabs(); renderSrc(); });
-  $("#srcGrid").addEventListener("click", (e) => { const b = e.target.closest(".sc"); if (b) pickList(b.dataset.ref, b.dataset.mood ? LA.MOODS.find((m) => m.id === b.dataset.mood) : null); });
+  $("#srcGrid").addEventListener("click", (e) => {
+    const b = e.target.closest(".sc"); if (!b) return;
+    const ref = b.dataset.ref, mood = b.dataset.mood ? LA.MOODS.find((m) => m.id === b.dataset.mood) : null;
+    /* LDS §32-2 카드를 누른 자리에서 미리보기 화면으로 이어서 펼쳐진다 */
+    LA.motionOpen(b, () => pickList(ref, mood), "#pvScreen");
+  });
   $("#srcMore").addEventListener("click", () => { srcAll = !srcAll; renderSrc(); });
   let srcQT = null;
   $("#srcQ").addEventListener("focus", () => LA.warmSearch && LA.warmSearch(), { once: true });
@@ -385,14 +392,23 @@
   function shareUrl() {
     return LA.frameUrl({ list: listRef, mode: S.mode, orient: S.orient, go: 1, docent: S.docent ? 1 : 0, music: S.musicSrc === "off" ? "off" : pickedMood && pickedMood.music });
   }
-  $("#goCast").addEventListener("click", async () => {
-    const url = new URL(shareUrl(), location.href).toString(), note = $("#castNote");
+  $("#goCast").addEventListener("click", async (e) => {
+    const btn = e.currentTarget, url = new URL(shareUrl(), location.href).toString(), note = $("#castNote");
+    LA.whenMotion((m) => m.setButtonLoading && m.setButtonLoading(btn, true));
+    let done = false;
     try {
-      if (window.PresentationRequest) { await new PresentationRequest([url]).start(); note.textContent = "TV에서 액자를 열었어요."; return; }
-    } catch (e) { /* 연결할 TV가 없거나 취소 → 아래 방법으로 */ }
-    try { if (navigator.share) { await navigator.share({ title: "렛츠아트 액자", url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
-    try { await navigator.clipboard.writeText(url); note.innerHTML = `액자 주소를 복사했어요. TV 브라우저에서 열어 주세요.<br><small style="word-break:break-all">${esc(url)}</small>`; }
-    catch (e) { note.innerHTML = `TV 브라우저에서 이 주소를 열어 주세요.<br><small style="word-break:break-all">${esc(url)}</small>`; }
+      try {
+        if (window.PresentationRequest) { await new PresentationRequest([url]).start(); note.textContent = "TV에서 액자를 열었어요."; done = true; return; }
+      } catch (err) { /* 연결할 TV가 없거나 취소 → 아래 방법으로 */ }
+      try { if (navigator.share) { await navigator.share({ title: "렛츠아트 액자", url }); done = true; return; } } catch (err) { if (err && err.name === "AbortError") return; }
+      try { await navigator.clipboard.writeText(url); note.innerHTML = `액자 주소를 복사했어요. TV 브라우저에서 열어 주세요.<br><small style="word-break:break-all">${esc(url)}</small>`; done = true; }
+      catch (err) { note.innerHTML = `TV 브라우저에서 이 주소를 열어 주세요.<br><small style="word-break:break-all">${esc(url)}</small>`; LA.whenMotion((m) => m.shake && m.shake(btn)); }
+    } finally {
+      LA.whenMotion((m) => {
+        if (m.setButtonLoading) m.setButtonLoading(btn, false);
+        if (done && m.setButtonDone) m.setButtonDone(btn, { resetAfter: 1600 });
+      });
+    }
   });
 
   // ============================================================ 공통 설정 묶음 (세부 설정 · 플레이어 설정 패널)
@@ -446,15 +462,22 @@
   });
   async function saveOffline(btn) {
     const note = btn.parentElement.querySelector("[data-offline-note]");
-    btn.disabled = true;
+    let ok = false;
+    LA.whenMotion((m) => m.setButtonLoading && m.setButtonLoading(btn, true));
     try {
       if (!list) await loadList(listRef);
       if (!list) { note.textContent = "재생목록을 불러오지 못했어요. 다시 시도해 주세요."; return; }
       note.textContent = "저장 준비 중…";
       const r = await LA.saveOffline(listRef, order.map((k) => list.items[k]), (p) => { note.textContent = `저장 중 ${p.done} / ${p.total}`; });
       note.textContent = `저장 완료 · ${listTitle()} (${Math.min(LA.OFFLINE_MAX, list.items.length)}점)` + (r.failed ? ` · ${r.failed}개는 받지 못했어요` : "");
-    } catch (err) { note.textContent = err.message || "저장하지 못했어요."; }
-    finally { btn.disabled = false; }
+      ok = true;
+    } catch (err) { note.textContent = err.message || "저장하지 못했어요."; LA.whenMotion((m) => m.shake && m.shake(btn)); }
+    finally {
+      LA.whenMotion((m) => {
+        if (m.setButtonLoading) m.setButtonLoading(btn, false);
+        if (ok && m.setButtonDone) m.setButtonDone(btn, { resetAfter: 1800 });
+      });
+    }
   }
 
   // ============================================================ 2) 플레이어 배치 (가로/세로 · 회전 · 크기 단위 --u)
@@ -556,9 +579,10 @@
     if (pre) {
       img = pre.isConnected ? pre.cloneNode() : pre;
       img.className = "art"; img.removeAttribute("style");
-      img.referrerPolicy = "no-referrer";
+      img.referrerPolicy = "no-referrer"; img.setAttribute("data-lds-blur", "");
+      LA.whenMotion((m) => m.blurImages && m.blurImages(img));
       if (img !== old) { old.replaceWith(img); img.addEventListener("load", () => setTimeout(() => layoutMat(el), 650)); }
-    } else { img.referrerPolicy = "no-referrer"; img.src = item.im; }
+    } else { img.referrerPolicy = "no-referrer"; img.setAttribute("data-lds-blur", ""); img.src = item.im; LA.whenMotion((m) => m.blurImages && m.blurImages(img)); }
     img.alt = `${item.t} — ${item.a || ""}`;
     el.dataset.iw = (pre && pre.naturalWidth) || ""; el.dataset.ih = (pre && pre.naturalHeight) || "";
     el.querySelector(".bg").style.backgroundImage = `url("${item.th || item.im}")`;
@@ -803,7 +827,7 @@
     $("#nextUp").hidden = !nx || order.length < 2;
     if (!nx) return;
     $("#nextImg").referrerPolicy = "no-referrer";
-    { const ni = $("#nextImg"); ni.dataset.fb = nx.th && nx.im && nx.th !== nx.im ? nx.im : ""; ni.classList.remove("img-miss"); ni.onerror = () => LA.imgFail(ni); ni.src = nx.th || nx.im; }
+    { const ni = $("#nextImg"); ni.dataset.fb = nx.th && nx.im && nx.th !== nx.im ? nx.im : ""; ni.classList.remove("img-miss"); ni.setAttribute("data-lds-blur", ""); ni.onerror = () => LA.imgFail(ni); ni.src = nx.th || nx.im; LA.whenMotion((m) => m.blurImages && m.blurImages(ni)); }
     $("#nextTitle").textContent = nx.t;
   }
 
@@ -1223,7 +1247,13 @@
     const it = cur(); if (!it) return;
     const on = LA.prefs.toggleFav(Object.assign({ i: it.i, t: it.t, a: it.a, y: it.y, th: it.th, im: it.im, m: it.m }, it.f ? { f: it.f } : {}));
     syncFav(); toast(on ? "즐겨찾기에 담았어요" : "즐겨찾기에서 뺐어요");
+    /* LDS §32-1 하트 터뜨리기 — 켜는 클릭에서만 1회 */
+    if (on) LA.whenMotion((m) => m.heartBurst && m.heartBurst($("#btnFav"), { size: 96 }));
   });
+
+  /* LDS §32-7 당기면 늘어나기 — 설정 화면은 맨 위 당겨 새로고침, 재생목록 패널은 목록 다시 그리기 */
+  LA.bindPull(document.documentElement, { content: document.documentElement, onRefresh: () => { if (!started) location.reload(); } });
+  LA.bindPull($("#plBody"), { onRefresh: () => { plKey = ""; plRender(true); } });
 
   // ============================================================ 컨트롤 자동 숨김 · 전체화면 · 화면 꺼짐 방지
   let idleT = null;
@@ -1248,10 +1278,16 @@
   // ============================================================ 패널 (해설 · 설정) — 대화상자처럼 포커스 가두기
   let sheetOpener = null;
   const focusables = (el) => [...el.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((x) => !x.disabled && x.offsetParent !== null);
+  function showSheetScrim(on) {
+    const bd = $("#sheetBd"); if (!bd) return;
+    if (on) { bd.hidden = false; requestAnimationFrame(() => bd.classList.add("is-on")); }
+    else { bd.classList.remove("is-on"); setTimeout(() => { if (!document.querySelector(".sheet:not([hidden])")) bd.hidden = true; }, 200); }
+  }
   function openSheet(id) {
     if (!document.querySelector(".sheet:not([hidden])")) sheetOpener = document.activeElement;
     document.querySelectorAll(".sheet").forEach((s) => (s.hidden = s.id !== id));
     $("#btnPlaylist").setAttribute("aria-pressed", String(id === "listPanel"));
+    showSheetScrim(true);
     wake();
     const sh = document.getElementById(id);
     requestAnimationFrame(() => { const f = focusables(sh); (f[1] || f[0] || sh).focus(); });
@@ -1260,9 +1296,11 @@
     const wasOpen = !!document.querySelector(".sheet:not([hidden])");
     document.querySelectorAll(".sheet").forEach((s) => (s.hidden = true));
     $("#btnPlaylist").setAttribute("aria-pressed", "false");
+    showSheetScrim(false);
     if (wasOpen && sheetOpener && document.contains(sheetOpener)) { try { sheetOpener.focus(); } catch (e) { /* 무시 */ } }
     sheetOpener = null;
   }
+  $("#sheetBd").addEventListener("click", closeSheets);
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Tab") return;
     const sh = document.querySelector(".sheet:not([hidden])"); if (!sh) return;
@@ -1322,7 +1360,10 @@
   });
   function openPlaylistRefresh() { const ORD = { list: "추천순", shuffle: "셔플", chrono: "연대순", artist: "작가별" }; $("#plSub").textContent = `${listTitle()} · ${fmt(order.length)}점 · ${ORD[S.order] || ""}`; $("#plBody").scrollTop = Math.max(0, (pos - 3) * PL_ROW); plRender(true); }
   const togglePlaylist = () => { if (!$("#listPanel").hidden) closeSheets(); else openPlaylist(); };
-  $("#btnPlaylist").addEventListener("click", togglePlaylist);
+  $("#btnPlaylist").addEventListener("click", (e) => {
+    if (!$("#listPanel").hidden) { closeSheets(); return; }
+    LA.motionOpen(e.currentTarget, () => openPlaylist(), "#listPanel");
+  });
   $("#btnShuffle").addEventListener("click", () => setShuffle(S.order !== "shuffle"));
   function renderInfo() {
     const item = cur(), d = detail || {};
@@ -1337,8 +1378,8 @@
       ${sections || (d.desc_en ? `<h4>MUSEUM NOTE</h4><p lang="en">${esc(d.desc_en)}</p>` : '<p class="faint" style="margin-top:20px">아직 이 작품만의 해설이 없습니다.</p>')}
       ${note}${detailLink}`;
   }
-  $("#btnInfo").addEventListener("click", () => { renderInfo(); openSheet("infoPanel"); });
-  $("#btnSettings").addEventListener("click", () => { applySettings(); openSheet("settingsPanel"); });
+  $("#btnInfo").addEventListener("click", (e) => { renderInfo(); LA.motionOpen(e.currentTarget, () => openSheet("infoPanel"), "#infoPanel"); });
+  $("#btnSettings").addEventListener("click", (e) => { applySettings(); LA.motionOpen(e.currentTarget, () => openSheet("settingsPanel"), "#settingsPanel"); });
 
   // ============================================================ 버튼 · 키 · 스와이프
   const nextWork = () => { clearLoop(); show(1); };
