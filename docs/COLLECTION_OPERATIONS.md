@@ -184,3 +184,16 @@ python3 scripts/node/letsart_node.py status                                # 남
 ```
 
 유럽아나 저장본은 폭 400px 이라 화면에서 크게 보면 부드럽습니다. 원본 기관이 다시 열리면 `lowres` 기록을 보고 고화질로 교체하면 됩니다(원장에 `origin_url` 이 남아 있습니다).
+
+## 8. Pexels 배경화면 (API 키 없이 공개 웹 수집)
+
+Pexels 신규 API 키 발급이 중단된 2026-12 기준으로, `scripts/collect/pexels_wallpaper_collector.py` 가 **공개 웹페이지의 JSON**(`<script id="__NEXT_DATA__">` 또는 검색 페이지의 Next.js 데이터 JSON)을 읽어 고화질 배경화면을 수집합니다. 이미지는 Pexels 공개 CDN(`images.pexels.com`) 주소를 그대로 쓰고(핫링크, 저장 비용 0), 사진가 크레딧·원문 링크·색·태그·방향(가로/세로)을 원장에 저장합니다.
+
+- 분류: `config/themes.json` 의 `group: "wallpaper"` 테마(`wp-*`) 규칙(`wp_rx` 제목·설명·태그, `wp_lum_max` 대표색 밝기)으로 10개 분위기(어두운 밤·블랙 / 우주·별 / 자연·풍경 / 바다·물결 / 노을·하늘 / 꽃·정원 / 도시·건축 / 미니멀·추상 / 파스텔·따뜻한 감성 / 겨울·눈)에 자동 분류합니다. 테마에 안 맞는 사진(음식·기기 목업 등)은 DB에 넣지 않습니다.
+- 원장: `data/catalog/<node>/photos.jsonl` · 상태: `data/state/<node>/pexels_wallpaper_state.json`
+- 실행 경로 3가지
+  1. `--input-dir DIR` — 브라우저 세션에서 저장해 둔 JSON/HTML 페이지를 적재
+  2. `--web` — Playwright(헤드리스 크롬)로 `pexels.com/ko-kr/search/<검색어>/?page=N` 을 열어 증분 수집. `scripts/node/letsart_node.py` 의 사진 단계가 2시간마다 이 경로를 함께 호출합니다(Playwright 가 없는 기기는 스스로 건너뜀: `python3 -m pip install playwright && python3 -m playwright install chromium`).
+  3. `--api` — `PEXELS_API_KEY` 가 생기면 공식 API(v1/search)로도 수집
+- GitHub Actions `daily_ingest.yml` 에는 아직 이 단계를 넣지 않았습니다(워크플로 파일 푸시 권한 제한). 넣으려면 collect job 에 Playwright 설치 + `python scripts/collect/pexels_wallpaper_collector.py --web --per-query 1` 한 줄을 추가하면 됩니다.
+- 화면: `wallpapers.html`(분위기·화면 비율 필터), `explore.html?tab=theme` 의 배경화면 그룹, `collection.html?type=theme&id=wp-*`(비율 필터), `frame.html?list=theme:wp-*`(화면을 꽉 채우는 배경화면 모드·크레딧만), 렛츠뮤직 액자 '배경' 테마의 '배경 테마' 선택.
