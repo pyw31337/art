@@ -30,12 +30,22 @@ Pexels 의 신규 API 키 발급이 중단되어 있어(2026-12), 공개 웹페�
   python3 scripts/collect/pexels_wallpaper_collector.py --input-dir /path/to/pages --node ci
   # 맥 노드/CI 에서 증분 수집 (Playwright)
   python3 scripts/collect/pexels_wallpaper_collector.py --web --per-query 2
+
+--web 무인 수집의 Cloudflare 차단 대응 (2026-12-20 iMac 실측: 한 컨텍스트에서 연속 page.goto 하면
+2번째 요청부터 403 '잠시만 기다리십시오…' 챌린지, /discover/wallpapers/ 는 첫 요청부터 403)
+  - 한 실행에 모든 검색어(22개)를 돌지 않고, 아직 안 본 것/가장 오래전에 본 것 위주로 `--max-queries`(기본 3)개만 처리
+    (날짜 시드로 같은 날 첫 선택이 쏠리지 않게 로테이션 → 여러 회차에 걸쳐 전체 검색어를 조금씩 소화)
+  - 요청마다 4~8초 랜덤 간격(`--delay-min/--delay-max`), 검색어마다 새 browser context(ko-KR·Asia/Seoul·현실적 UA/뷰포트)
+  - `/search/<검색어>/?page=N` 경로만 사용(첫 쪽은 쿼리스트링 없는 자연 주소), `/discover/wallpapers/` 는 열지 않음
+  - `__NEXT_DATA__` 누락·Cloudflare 챌린지 감지 시 대기 후 새 컨텍스트로 1회 재시도, 그래도 막히면 이번 실행만
+    깔끔히 중단하고 그때까지의 성공분(원장·상태)은 그대로 남긴다.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -50,6 +60,19 @@ UA = "LetsArt-Wallpaper/1.0 (+https://github.com/pyw31337/art; Pexels public web
 PEXELS = "https://www.pexels.com"
 KO = PEXELS + "/ko-kr"
 LICENSE_URL = PEXELS + "/license/"
+
+# --web 차단 대응 기본값
+WEB_DEFAULT_MAX_QUERIES = 3       # 한 실행에 처리할 검색어 수 (22개 일괄 요청 금지)
+WEB_DEFAULT_DELAY_MIN = 4.0       # 요청 간 랜덤 대기(초)
+WEB_DEFAULT_DELAY_MAX = 8.0
+WEB_DEFAULT_RETRY_WAIT = 15.0     # 차단 감지 후 새 컨텍스트로 재시도하기 전 대기(초)
+WEB_RETRY_COUNT = 1               # 차단 시 재시도 횟수
+WEB_VIEWPORT = {"width": 1440, "height": 900}
+# Cloudflare 챌린지/차단 페이지 표지(제목·본문)
+CHALLENGE_RX = re.compile(
+    r"잠시만 기다리십시오|Just a moment|Attention Required|보안 확인|challenges\.cloudflare\.com|cf-chl",
+    re.I,
+)
 
 # 증분 수집 검색어 — Pexels 검색은 'wallpaper' 가 배경화면 발견의 중심이고, 나머지는 분위기별 보강.
 # (pastel 은 브라질 페이스트리 음식이 대부분이라 제외 — 파스텔은 aesthetic·wallpaper 결과에서 규칙으로 거른다)
@@ -252,53 +275,192 @@ def ingest(items: list[dict], themes: list[dict], known: set[str], queries: set[
 
 
 # ------------------------------------------------------------------ 입력: Playwright (키 없는 증분 수집)
-def fetch_web(node: str, state: dict, themes: list[dict], known: set[str], per_query: int, ledger: Path) -> int:
+def web_day_seed(now: float | None = None) -> int:
+    """날짜 로테이션 시드 — 한국 날짜(KST) 기준 일수."""
+    return int(((now if now is not None else time.time()) + 9 * 3600) // 86400)
+
+
+def select_web_queries(qstate: dict, max_queries: int, day_seed: int | None = None) -> list[str]:
+    """이번 --web 실행에서 볼 검색어를 고른다.
+
+    아직 완료되지 않은 검색어 중 '가장 오래전에 본 것'(last 없음 포함)부터 max_queries 개.
+    같은 시각(또는 모두 미시도)인 검색어가 쏠리지 않도록 날짜 시드로 목록을 회전시킨다.
+    → 한 실행은 소수만 보고, 다음 회차가 나머지를 이어 받아 전체 검색어를 조금씩 소화.
+    """
+    todo = [q for q in WEB_QUERIES if not (qstate.get(q) or {}).get("done")]
+    if not todo or max_queries <= 0:
+        return []
+    seed = web_day_seed() if day_seed is None else day_seed
+    offset = seed % len(todo)
+    rotated = todo[offset:] + todo[:offset]
+    rotated.sort(key=lambda q: ((qstate.get(q) or {}).get("last") or ""))  # 안정 정렬: 미시도·오래된 것 우선
+    return rotated[:max_queries]
+
+
+def _web_user_agent(browser) -> str:
+    """실제 크롬 버전에 맞춘 macOS UA — sec-ch-ua 와 버전이 어긋나지 않게."""
+    try:
+        ver = str(browser.version or "")
+    except Exception:  # noqa: BLE001
+        ver = ""
+    major = ver.split(".")[0] if ver and ver.split(".")[0].isdigit() else "131"
+    return ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+            f"(KHTML, like Gecko) Chrome/{major}.0.0.0 Safari/537.36")
+
+
+def _new_web_context(browser):
+    """검색어마다 새로 여는 현실적인 브라우저 컨텍스트."""
+    return browser.new_context(
+        locale="ko-KR",
+        timezone_id="Asia/Seoul",
+        user_agent=_web_user_agent(browser),
+        viewport=WEB_VIEWPORT,
+        device_scale_factor=2,
+        extra_http_headers={
+            "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+            "Upgrade-Insecure-Requests": "1",
+        },
+    )
+
+
+def _search_url(q: str, page_no: int) -> str:
+    """검색 경로만 사용(/discover/wallpapers/ 는 403). 1쪽은 쿼리스트링 없는 자연 주소."""
+    base = f"{KO}/search/{urllib.parse.quote(q)}/"
+    return base if page_no <= 1 else f"{base}?page={page_no}"
+
+
+def _read_next_data(page) -> tuple[str, bool, str]:
+    """( __NEXT_DATA__ 원문 또는 '', 챌린지 여부, 제목 )."""
+    try:
+        raw = page.evaluate("() => { const e = document.getElementById('__NEXT_DATA__'); return e ? e.textContent : ''; }")
+    except Exception:  # noqa: BLE001
+        raw = ""
+    if raw:
+        return raw, False, ""
+    try:
+        title = page.title() or ""
+        body = page.evaluate("() => document.body ? document.body.innerText.slice(0, 800) : ''") or ""
+    except Exception:  # noqa: BLE001
+        title, body = "", ""
+    return "", bool(CHALLENGE_RX.search(title + " " + body)), title
+
+
+def fetch_web(node: str, state: dict, themes: list[dict], known: set[str], per_query: int, ledger: Path,
+              *, max_queries: int = WEB_DEFAULT_MAX_QUERIES,
+              delay_min: float = WEB_DEFAULT_DELAY_MIN, delay_max: float = WEB_DEFAULT_DELAY_MAX,
+              retry_wait: float = WEB_DEFAULT_RETRY_WAIT,
+              dry_run: bool = False, save_state=None) -> int:
     try:
         from playwright.sync_api import sync_playwright  # type: ignore
     except ImportError:
         print("[pexels-wp] Playwright 가 없어 --web 수집을 건너뜁니다. (설치: python3 -m pip install playwright && python3 -m playwright install chromium)")
         return 0
-    qstate = state.setdefault("web", {}).setdefault("queries", {})
+    web = state.setdefault("web", {})
+    qstate = web.setdefault("queries", {})
+    picked = select_web_queries(qstate, max_queries)
+    if not picked:
+        print("[pexels-wp] --web: 이번에 처리할 미완료 검색어가 없습니다.")
+        return 0
+    print(f"[pexels-wp] --web: 검색어 {len(picked)}개 처리 예정 — {', '.join(picked)}")
     total = 0
+    first_request = True
+    stop_reason = ""
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True, args=["--no-sandbox", "--disable-blink-features=AutomationControlled"])
-        ctx = browser.new_context(locale="ko-KR", user_agent=(
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"))
-        page = ctx.new_page()
-        for q in WEB_QUERIES:
-            cur = qstate.setdefault(q, {"page": 1, "done": False, "last": None})
-            if cur.get("done"):
-                continue
-            for _ in range(max(0, per_query)):
-                url = f"{KO}/search/{urllib.parse.quote(q)}/?page={cur['page']}"
+        browser = pw.chromium.launch(headless=True, args=["--no-sandbox", "--disable-blink-features=AutomationControlled", "--lang=ko-KR"])
+        try:
+            for q in picked:
+                cur = qstate.setdefault(q, {"page": 1, "done": False, "last": None})
+                if cur.get("done"):
+                    continue
+                ctx = _new_web_context(browser)  # 검색어마다 새 컨텍스트
+                page = ctx.new_page()
+                processed = 0
+                attempts = 0
                 try:
-                    page.goto(url, wait_until="domcontentloaded", timeout=45000)
-                    page.wait_for_timeout(1500)
-                    raw = page.evaluate("() => { const e = document.getElementById('__NEXT_DATA__'); return e ? e.textContent : ''; }")
-                    if not raw:
-                        print(f"  ! {q} p{cur['page']}: __NEXT_DATA__ 없음 (차단·변경?)")
-                        break
-                    doc = json.loads(raw)
-                    pp = ((doc.get("props") or {}).get("pageProps") or {})
-                    init = pp.get("initialData") or {}
-                    items = [it.get("attributes") for it in (init.get("data") or []) if isinstance(it, dict)]
-                    if not items:
-                        cur["done"] = True
-                        break
-                    rows, skip = ingest(items, themes, known, {q})
-                    catalog.append_ledger(ledger, rows)
-                    total += len(rows)
-                    pag = init.get("pagination") or {}
-                    cur["page"] = int(pag.get("current_page") or cur["page"]) + 1
-                    cur["last"] = catalog.now_iso()
-                    cur["done"] = cur["page"] > int(pag.get("total_pages") or 1)
-                    print(f"  {q} p{cur['page'] - 1}: +{len(rows)} (중복 {skip['dup']} · 크기 {skip['size']} · 테마없음 {skip['theme']})")
-                    if cur["done"]:
-                        break
-                except Exception as e:  # noqa: BLE001
-                    print(f"  ! {q}: {type(e).__name__} {str(e)[:100]}")
+                    while processed < max(0, per_query) and not cur.get("done"):
+                        url = _search_url(q, int(cur.get("page") or 1))
+                        if not first_request and delay_max > 0:
+                            gap = random.uniform(min(delay_min, delay_max), max(delay_min, delay_max))
+                            if gap > 0:
+                                time.sleep(gap)
+                        first_request = False
+                        status = 0
+                        title = ""
+                        raw = ""
+                        challenge = False
+                        try:
+                            resp = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                            status = resp.status if resp else 0
+                            try:
+                                page.wait_for_selector("script#__NEXT_DATA__", state="attached", timeout=6000)
+                            except Exception:  # noqa: BLE001
+                                pass
+                            raw, challenge, title = _read_next_data(page)
+                        except Exception as e:  # noqa: BLE001
+                            title = f"{type(e).__name__}: {str(e)[:90]}"
+                        if not raw:
+                            # __NEXT_DATA__ 누락 = Cloudflare 챌린지·차단이거나 페이지 구조 변경
+                            if attempts < WEB_RETRY_COUNT:
+                                attempts += 1
+                                what = "Cloudflare 챌린지" if challenge else f"HTTP {status or '?'} {title or '구조 변경?'}"
+                                print(f"  ! {q} p{cur['page']}: __NEXT_DATA__ 없음 ({what.strip()}) — {retry_wait:.0f}초 뒤 새 컨텍스트로 재시도")
+                                try:
+                                    ctx.close()
+                                except Exception:  # noqa: BLE001
+                                    pass
+                                time.sleep(max(0.0, retry_wait) + random.uniform(0, 4))
+                                ctx = _new_web_context(browser)
+                                page = ctx.new_page()
+                                continue
+                            what = "Cloudflare 챌린지" if challenge else f"HTTP {status or '?'}"
+                            stop_reason = f"{q} p{cur['page']} __NEXT_DATA__ 없음 ({what}) — 재시도 후에도 차단/실패"
+                            print(f"  ! {q} p{cur['page']}: {stop_reason}. 이번 실행 중단(성공분은 저장).")
+                            break
+                        attempts = 0
+                        try:
+                            doc = json.loads(raw)
+                        except Exception as e:  # noqa: BLE001
+                            print(f"  ! {q} p{cur['page']}: __NEXT_DATA__ JSON 해석 실패 — {type(e).__name__} {str(e)[:80]}")
+                            stop_reason = f"{q} p{cur['page']} JSON 해석 실패"
+                            break
+                        pp = ((doc.get("props") or {}).get("pageProps") or {})
+                        init = pp.get("initialData") or {}
+                        items = [it.get("attributes") for it in (init.get("data") or []) if isinstance(it, dict)]
+                        if not items:
+                            cur["done"] = True
+                            cur["last"] = catalog.now_iso()
+                            break
+                        rows, skip = ingest(items, themes, known, {q})
+                        if not dry_run:
+                            catalog.append_ledger(ledger, rows)  # 쪽마다 바로 저장 → 중단돼도 성공분 유지
+                        total += len(rows)
+                        pag = init.get("pagination") or {}
+                        cur["page"] = int(pag.get("current_page") or cur["page"]) + 1
+                        cur["last"] = catalog.now_iso()
+                        cur["done"] = cur["page"] > int(pag.get("total_pages") or 1)
+                        processed += 1
+                        if save_state and not dry_run:
+                            save_state()
+                        print(f"  {q} p{cur['page'] - 1}: +{len(rows)} (중복 {skip['dup']} · 크기 {skip['size']} · 테마없음 {skip['theme']})")
+                finally:
+                    try:
+                        ctx.close()
+                    except Exception:  # noqa: BLE001
+                        pass
+                if stop_reason:
                     break
-        browser.close()
+        finally:
+            try:
+                browser.close()
+            except Exception:  # noqa: BLE001
+                pass
+    web["last_queries"] = picked
+    web["last_stop"] = stop_reason or "ok"
+    if stop_reason:
+        web["blocked_at"] = catalog.now_iso()
+    if save_state and not dry_run:
+        save_state()
     return total
 
 
@@ -356,8 +518,15 @@ def main():
     ap.add_argument("--web", action="store_true", help="Playwright 로 공개 페이지를 열어 증분 수집")
     ap.add_argument("--api", action="store_true", help="PEXELS_API_KEY 가 있으면 공식 API 로 증분 수집")
     ap.add_argument("--per-query", type=int, default=2, help="--web/--api 한 검색어당 이번 실행 최대 쪽 수")
+    ap.add_argument("--max-queries", type=int, default=WEB_DEFAULT_MAX_QUERIES,
+                    help=f"--web 한 실행에서 처리할 검색어 수 (기본 {WEB_DEFAULT_MAX_QUERIES}; 22개 일괄 요청 방지)")
+    ap.add_argument("--delay-min", type=float, default=WEB_DEFAULT_DELAY_MIN, help=f"--web 요청 간 최소 랜덤 대기 초 (기본 {WEB_DEFAULT_DELAY_MIN})")
+    ap.add_argument("--delay-max", type=float, default=WEB_DEFAULT_DELAY_MAX, help=f"--web 요청 간 최대 랜덤 대기 초 (기본 {WEB_DEFAULT_DELAY_MAX})")
+    ap.add_argument("--retry-wait", type=float, default=WEB_DEFAULT_RETRY_WAIT, help=f"--web 차단 감지 후 재시도 전 대기 초 (기본 {WEB_DEFAULT_RETRY_WAIT})")
     ap.add_argument("--dry-run", action="store_true", help="원장에 쓰지 않고 결과만 요약")
     a = ap.parse_args()
+    if a.max_queries < 1:
+        ap.error("--max-queries 는 1 이상이어야 합니다")
     node = catalog.current_node(a.node)
     themes = wallpaper_themes()
     if not themes:
@@ -390,15 +559,20 @@ def main():
             state["ingested_total"] = int(state.get("ingested_total") or 0) + total
             catalog.save_json(state_path, state)
         return 0
+    def _save_state():
+        catalog.save_json(state_path, state)
+
+    web_kw = dict(max_queries=a.max_queries, delay_min=a.delay_min, delay_max=a.delay_max,
+                  retry_wait=a.retry_wait, dry_run=a.dry_run, save_state=_save_state)
     if a.web:
-        total += fetch_web(node, state, themes, known, a.per_query, ledger)
+        total += fetch_web(node, state, themes, known, a.per_query, ledger, **web_kw)
     if a.api:
         total += fetch_api(node, state, themes, known, a.per_query, ledger)
     if not (a.web or a.api):
         # 인자 없이 돌리면: Playwright 가 있으면 --web, 없으면 조용히 안내만 (노드 2시간 실행에서 부담 없음)
         try:
             import playwright  # noqa: F401
-            total += fetch_web(node, state, themes, known, a.per_query, ledger)
+            total += fetch_web(node, state, themes, known, a.per_query, ledger, **web_kw)
         except ImportError:
             print("[pexels-wp] 적재할 입력이 없습니다. --input-dir(저장 페이지) 또는 --web(Playwright) / --api(PEXELS_API_KEY) 중 하나를 주세요.")
             return 0

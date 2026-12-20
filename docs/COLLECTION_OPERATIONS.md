@@ -194,6 +194,7 @@ Pexels 신규 API 키 발급이 중단된 2026-12 기준으로, `scripts/collect
 - 실행 경로 3가지
   1. `--input-dir DIR` — 브라우저 세션에서 저장해 둔 JSON/HTML 페이지를 적재
   2. `--web` — Playwright(헤드리스 크롬)로 `pexels.com/ko-kr/search/<검색어>/?page=N` 을 열어 증분 수집. `scripts/node/letsart_node.py` 의 사진 단계가 2시간마다 이 경로를 함께 호출합니다(Playwright 가 없는 기기는 스스로 건너뜀: `python3 -m pip install playwright && python3 -m playwright install chromium`).
+     - **Cloudflare 연속 요청 차단 대응(2026-12-20)**: 한 실행에 검색어 22개를 몰아서 열면 2번째 요청부터 403 `잠시만 기다리십시오…` 챌린지로 막히고 `__NEXT_DATA__` 가 없어집니다(특히 `/ko-kr/discover/wallpapers/` 는 첫 요청부터 403). 그래서 `--web` 은 ①한 실행에 미완료·가장 오래전 검색어 중 **`--max-queries`(기본 3)개만** 날짜 시드 로테이션으로 골라 처리하고, ②요청 사이에 **4~8초 랜덤 간격**(`--delay-min/--delay-max`), ③**검색어마다 새 browser context**(ko-KR·Asia/Seoul·1440×900·실제 크롬 버전에 맞춘 macOS UA), ④`/search/...` 경로만 사용합니다. `__NEXT_DATA__` 누락·챌린지를 감지하면 `--retry-wait`(기본 15초) 뒤 새 컨텍스트로 1회 재시도하고, 그래도 막히면 **이번 실행만 깔끔히 중단**하며 그때까지의 성공분(원장 쪽마다 즉시 기록, 상태 저장)은 그대로 남깁니다. `--dry-run` 은 원장·상태에 쓰지 않습니다.
   3. `--api` — `PEXELS_API_KEY` 가 생기면 공식 API(v1/search)로도 수집
 - GitHub Actions `daily_ingest.yml` 에는 아직 이 단계를 넣지 않았습니다(워크플로 파일 푸시 권한 제한). 넣으려면 collect job 에 Playwright 설치 + `python scripts/collect/pexels_wallpaper_collector.py --web --per-query 1` 한 줄을 추가하면 됩니다.
 - 화면: `wallpapers.html`(분위기·화면 비율 필터), `explore.html?tab=theme` 의 배경화면 그룹, `collection.html?type=theme&id=wp-*`(비율 필터), `frame.html?list=theme:wp-*`(화면을 꽉 채우는 배경화면 모드·크레딧만), 렛츠뮤직 액자 '배경' 테마의 '배경 테마' 선택.
