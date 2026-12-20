@@ -2,11 +2,11 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-20T00:20:09+00:00",
+ "generated_at": "2026-12-20T00:44:09+00:00",
  "build": {
-  "id": "9eb9149684d5",
-  "built_at": "2026-12-20T00:17:04+00:00",
-  "age_hours": 0.1,
+  "id": "c6c7c9f20f22",
+  "built_at": "2026-12-20T00:41:57+00:00",
+  "age_hours": 0.0,
   "shards": 128
  },
  "overall": {
@@ -17,12 +17,12 @@
  },
  "totals": {
   "works": 94584,
-  "photos": 41458,
-  "items": 136042,
+  "photos": 42319,
+  "items": 136903,
   "museums": 197,
   "major_museums": 155,
   "venue_museums": 36,
-  "site_files": 147041,
+  "site_files": 147915,
   "museums_50plus": 155,
   "by_genre": {
    "modern": 10986,
@@ -31,12 +31,12 @@
    "print": 5255,
    "object": 30856,
    "photo_art": 5160,
-   "photo": 40137,
+   "photo": 40998,
    "contemporary": 1321
   },
   "topics": 119,
   "artists": 5082,
-  "themes": 76,
+  "themes": 87,
   "highlights": 633,
   "objects": 32543
  },
@@ -71,8 +71,8 @@
   },
   "focal": {
    "n": 53585,
-   "of": 136042,
-   "pct": 39.4
+   "of": 136903,
+   "pct": 39.1
   },
   "palette": {
    "n": 3392,
@@ -114,7 +114,7 @@
      "after_id": 0
     },
     "cursor_updated_at": "2026-12-19T23:42:13+00:00",
-    "cursor_age_hours": 0.6,
+    "cursor_age_hours": 1.0,
     "auto": true
    },
    {
@@ -142,7 +142,7 @@
      "skip": 0
     },
     "cursor_updated_at": "2026-12-19T23:42:39+00:00",
-    "cursor_age_hours": 0.6,
+    "cursor_age_hours": 1.0,
     "auto": true
    },
    {
@@ -187,7 +187,7 @@
      "…": "+101"
     },
     "cursor_updated_at": "2026-12-19T23:42:39+00:00",
-    "cursor_age_hours": 0.6,
+    "cursor_age_hours": 1.0,
     "auto": true
    },
    {
@@ -203,7 +203,7 @@
      "다음 순서": 32
     },
     "cursor_updated_at": "2026-12-19T23:47:52+00:00",
-    "cursor_age_hours": 0.5,
+    "cursor_age_hours": 0.9,
     "auto": true
    },
    {
@@ -219,7 +219,7 @@
      "next_check": "2026-12-25T00:05:37.325328+00:00"
     },
     "cursor_updated_at": "2026-12-19T23:42:39+00:00",
-    "cursor_age_hours": 0.6,
+    "cursor_age_hours": 1.0,
     "auto": true
    },
    {
@@ -238,7 +238,7 @@
      "…": "+9"
     },
     "cursor_updated_at": "2026-12-19T23:42:39+00:00",
-    "cursor_age_hours": 0.6,
+    "cursor_age_hours": 1.0,
     "auto": true
    },
    {
@@ -255,7 +255,7 @@
      "exhausted": "25곳 · 합계 0"
     },
     "cursor_updated_at": "2026-12-19T23:48:32+00:00",
-    "cursor_age_hours": 0.5,
+    "cursor_age_hours": 0.9,
     "auto": true
    }
   ],
@@ -276,7 +276,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-20T00:17:04+00:00"
+    "built_at": "2026-12-20T00:41:57+00:00"
    }
   },
   "nodes": [
@@ -294,7 +294,7 @@
      "standardize"
     ],
     "finished_at": "2026-12-19T23:37:40+00:00",
-    "age_hours": 0.7,
+    "age_hours": 1.1,
     "vault_free_gb": 316.8,
     "vault_total_gb": 536.7,
     "materialize": {
@@ -306,7 +306,7 @@
      "missing_total": 21
     },
     "voice_engine": "chatterbox",
-    "runs_today": 9,
+    "runs_today": 10,
     "runs_today_date": "2026-12-20"
    },
    {
@@ -320,7 +320,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-16T21:26:54+00:00",
-    "age_hours": 74.9,
+    "age_hours": 75.3,
     "vault_free_gb": 3943.3,
     "vault_total_gb": 5000.6,
     "materialize": {
@@ -2136,7 +2136,7 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 82457,
+   "count": 83318,
    "action": null
   },
   {
@@ -2151,7 +2151,7 @@
    "severity": "medium",
    "key": "pages-size",
    "title": "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움",
-   "detail": "1063MB",
+   "detail": "1066MB",
    "count": null,
    "action": null
   },
@@ -2173,17 +2173,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1063050113,
+  "site_bytes": 1066146811,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 491413446,
-   "w": 524937805,
-   "assets": 27729334,
-   "app": 18969528
+   "data": 494316246,
+   "w": 525113312,
+   "assets": 27731601,
+   "app": 18985652
   },
   "r2": {
    "measured_at": "2026-12-15T17:25:34+00:00",
-   "age_hours": 102.9,
+   "age_hours": 103.3,
    "bucket": "letsart-masterpieces",
    "objects": 154157,
    "bytes": 22495183603,
@@ -2236,8 +2236,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261220T002005Z",
-  "observability_observed_at": "2026-12-20T00:20:05.402764+00:00"
+  "observability_run_id": "art-20261220T004406Z",
+  "observability_observed_at": "2026-12-20T00:44:06.595891+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
