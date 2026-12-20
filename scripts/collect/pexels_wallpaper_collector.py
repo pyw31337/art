@@ -37,7 +37,8 @@ Pexels 의 신규 API 키 발급이 중단되어 있어(2026-12), 공개 웹페�
     `--per-query`(기본 2)쪽만 처리 (날짜 시드로 같은 날 첫 선택이 쏠리지 않게 로테이션 → 여러 회차에 걸쳐 전체 검색어를 소화)
   - 요청마다 4~8초 랜덤 간격(`--delay-min/--delay-max`), **요청(쪽)마다 새 browser context**(ko-KR·Asia/Seoul·현실적 UA/뷰포트)
     — 검색어 하나에서 2쪽 이상을 받을 때도 같은 컨텍스트를 재사용하지 않는다(연속 요청 403 방지)
-  - `/search/<검색어>/?page=N` 경로만 사용(첫 쪽은 쿼리스트링 없는 자연 주소), `/discover/wallpapers/` 는 열지 않음
+  - `/ko-kr/search/?q=<검색어>&page=N` 정식 주소만 사용(1쪽은 page 파라미터 없음), `/discover/wallpapers/` 는 열지 않음
+    — 경로형 `/search/<검색어>/?page=2` 는 검색어에 따라 410 빈 결과(2026-12-20 iMac 실측)
   - `__NEXT_DATA__` 누락·Cloudflare 챌린지 감지 시 대기 후 새 컨텍스트로 1회 재시도, 그래도 막히면 이번 실행만
     깔끔히 중단하고 그때까지의 성공분(원장·상태)은 그대로 남긴다.
 """
@@ -347,9 +348,14 @@ def _new_web_context(browser):
 
 
 def _search_url(q: str, page_no: int) -> str:
-    """검색 경로만 사용(/discover/wallpapers/ 는 403). 1쪽은 쿼리스트링 없는 자연 주소."""
-    base = f"{KO}/search/{urllib.parse.quote(q)}/"
-    return base if page_no <= 1 else f"{base}?page={page_no}"
+    """검색은 정식 주소 `/ko-kr/search/?q=<검색어>&page=N` 만 쓴다.
+
+    2026-12-20 iMac 실측: 예전 경로 `/ko-kr/search/<검색어>/?page=N` 은 검색어에 따라 2쪽부터 HTTP 410
+    `검색 결과를 찾을 수 없어요`(data=[]) 를 주고, 그러면 수집기가 그 검색어를 다 본 것으로 착각한다.
+    `/discover/wallpapers/` 는 첫 요청부터 403 이라 열지 않는다. 1쪽은 page 파라미터 없이 연다.
+    """
+    base = f"{KO}/search/?q={urllib.parse.quote(q)}"
+    return base if page_no <= 1 else f"{base}&page={page_no}"
 
 
 def _read_next_data(page) -> tuple[str, bool, str]:
