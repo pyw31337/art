@@ -41,6 +41,9 @@
   const SCULPT_REF = "theme:g-sculpture";
   let listRef = qs("list") || (qs("genre") === "sculpture" ? SCULPT_REF : store.get("lastList", "special:highlights"));
   let list = null, order = [], pos = 0, playing = false, slot = 0, currentWork = null, detail = null, showToken = 0;
+  let isWallMode = false;  // 배경화면(wallpaper) 목록 — 꽉 채우기·도슨트 없음으로 자동 전환
+  // 배경화면은 저장된 보기 방식이 '작품 전체(fit)'여도 화면을 꽉 채워(fill) 보여 준다. 시네마틱은 그대로 존중.
+  const effMode = () => (isWallMode && S.mode === "fit" ? "fill" : S.mode);
   let timer = null, progT0 = 0, progDur = 0, workT0 = 0, lowerTimer = null, started = false;
   let lines = [], chapters = [], tl = null, scriptOn = false, sentenceLoop = false, abState = 0, abA = null;
   const fd = (ms) => LA.fmtDur((ms || 0) / 1000);
@@ -90,6 +93,7 @@
     }
     list = lighten(loaded);
     listRef = ref;
+    isWallMode = !!(list.meta && list.meta.wallpaper);
     // 한 점짜리 재생목록(사진 상세 → 액자)은 '마지막 목록'으로 남기지 않는다.
     // 남기면 다음에 액자모드를 열었을 때 그 사진 혼자만 다시 걸린다.
     if (String(ref).indexOf("work:") !== 0) store.set("lastList", ref);
@@ -130,8 +134,8 @@
     if (tab === "theme") {
       const season = LA.seasonNow();
       return [...F.themes].sort((a, b) => (b.id === season) - (a.id === season) || (b.id === "g-sculpture") - (a.id === "g-sculpture")
-        || (a.group === "photo") - (b.group === "photo") || b.count - a.count)
-        .map((t) => ({ ref: "theme:" + t.id, name: t.name + (t.group === "photo" ? " · 사진" : ""), c: fmt(t.count) + (t.group === "photo" ? "장" : "점"), th: t.thumb || t.cover, f: t.f, fb: [t.cover] }));
+        || (a.group === "wallpaper") - (b.group === "wallpaper") || (a.group === "photo") - (b.group === "photo") || b.count - a.count)
+        .map((t) => ({ ref: "theme:" + t.id, name: t.name + (t.group === "wallpaper" ? " · 배경화면" : t.group === "photo" ? " · 사진" : ""), c: fmt(t.count) + ((t.group === "photo" || t.group === "wallpaper") ? "장" : "점"), th: t.thumb || t.cover, f: t.f, fb: [t.cover] }));
     }
     if (tab === "museum") return F.museums.map((m) => ({ ref: "museum:" + m.id, name: m.name.replace(/\s*\(.*\)$/, ""), c: fmt(m.count) + "점", th: m.thumb || m.cover, f: m.f, fb: [m.cover] }));
     if (tab === "artist") return F.artists.map((a) => ({ ref: "artist:" + a.id, name: a.name, c: fmt(a.count) + "점", th: a.thumb || a.avatar, f: a.f, fb: [a.avatar] }));
@@ -307,7 +311,7 @@
   }
 
   // ---------- 요약 · 미리보기
-  const durName = () => (S.dur === "docent" ? (S.docent ? "도슨트 길이만큼" : "3분") : S.dur >= 3600 ? `${S.dur / 3600}시간` : S.dur >= 60 ? `${S.dur / 60}분` : `${S.dur}초`);
+  const durName = () => (S.dur === "docent" ? (S.docent && !isWallMode ? "도슨트 길이만큼" : "3분") : S.dur >= 3600 ? `${S.dur / 3600}시간` : S.dur >= 60 ? `${S.dur / 60}분` : `${S.dur}초`);
   const vpPortrait = () => innerHeight > innerWidth;
   function setPressed(sel, v) { document.querySelectorAll(sel + " [data-v]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === String(v)))); }
   async function syncSetup() {
@@ -322,9 +326,10 @@
     $("#selMusic").textContent = mName; $("#sumMusic").textContent = mName;
     const oName = S.orient === "portrait" ? "세로 피봇" : "가로";
     $("#selOrient").textContent = oName;
-    $("#sumScreen").textContent = `${oName} · ${MODE_NAME[S.mode]}`;
-    $("#selMode").textContent = MODE_NAME[S.mode];
-    $("#sumDocent").textContent = !S.docent ? "끄기" : `${S.voice === "text" ? "자막만" : "음성 + 자막"} · ${S.rate.toFixed(1)}×`;
+    const modeShown = isWallMode ? "배경화면 꽉 채우기" : MODE_NAME[S.mode];
+    $("#sumScreen").textContent = `${oName} · ${modeShown}`;
+    $("#selMode").textContent = modeShown;
+    $("#sumDocent").textContent = isWallMode ? "배경화면 · 도슨트 없음" : !S.docent ? "끄기" : `${S.voice === "text" ? "자막만" : "음성 + 자막"} · ${S.rate.toFixed(1)}×`;
     $("#sumDur").textContent = durName();
     $("#rotRow").hidden = (S.orient === "portrait") === vpPortrait();
     $("#rotNote").textContent = vpPortrait() ? "지금 화면은 세로예요. 화면을 가로로 눕혔다면 회전 방향을 골라 주세요." : "지금 화면은 가로예요. 화면을 세로로 세웠다면 회전 방향을 골라 주세요.";
@@ -349,7 +354,7 @@
         $("#pvAmb").style.backgroundImage = $("#vpFitBg").style.backgroundImage = `url("${src}")`;
       }
       $("#pvTitle").textContent = it.t; $("#pvBy").textContent = [it.a, it.y].filter(Boolean).join(" · ");
-      $("#pvTag").textContent = `미리보기 · ${oName} · ${S.mode === "fit" ? "작품 전체" : "시네마틱"}`;
+      $("#pvTag").textContent = `미리보기 · ${oName} · ${isWallMode ? "배경화면" : S.mode === "fit" ? "작품 전체" : "시네마틱"}`;
     }
     save();
   }
@@ -579,10 +584,11 @@
     const img = el.querySelector(".art");
     const iw = Number(el.dataset.iw) || img.naturalWidth, ih = Number(el.dataset.ih) || img.naturalHeight;
     const reset = () => { ["left", "top", "width", "height", "inset", "transformOrigin", "right", "bottom", "transform"].forEach((k) => (img.style[k] = "")); el.classList.remove("boxed"); };
-    if (S.mode === "fit" || !iw || !ih) { reset(); camStop(el); return null; }
+    const m = effMode();
+    if (m === "fit" || !iw || !ih) { reset(); camStop(el); return null; }
     const W = el.clientWidth || innerWidth, H = el.clientHeight || innerHeight;
-    const L = LA.cropLayout(iw, ih, W, H, LA.focalOf(item, iw / ih), S.mode === "cinematic" ? "cinematic" : "cover");
-    if (S.mode === "cinematic") {
+    const L = LA.cropLayout(iw, ih, W, H, LA.focalOf(item, iw / ih), m === "cinematic" ? "cinematic" : "cover");
+    if (m === "cinematic") {
       Object.assign(img.style, { inset: "auto", right: "auto", bottom: "auto", left: "0px", top: "0px", width: L.w.toFixed(1) + "px", height: L.h.toFixed(1) + "px", transformOrigin: "0 0" });
       el.classList.remove("boxed");
       const c = cams.get(el);
@@ -598,7 +604,7 @@
     item = item || currentWork;
     camStop(el);
     const L = layoutSlide(el, item);
-    if (S.mode === "cinematic" && L) camStart(el, item, L);
+    if (effMode() === "cinematic" && L) camStart(el, item, L);
   }
 
   // ============================================================ 시네마틱 카메라
@@ -705,7 +711,7 @@
   function layoutMat(el) {
     const im = el && el.querySelector(".art"), mat = el && el.querySelector(".mat");
     if (!im || !mat) return;
-    if (S.mode !== "fit" || S.mat === "off" || !im.naturalWidth) { mat.style.display = "none"; el.style.removeProperty("--mat-s"); return; }
+    if (effMode() !== "fit" || S.mat === "off" || !im.naturalWidth) { mat.style.display = "none"; el.style.removeProperty("--mat-s"); return; }
     const bw = im.offsetWidth, bh = im.offsetHeight, r = im.naturalWidth / im.naturalHeight;
     if (!bw || !bh) return;
     const pw = Math.min(bw, bh * r), ph = pw / r, m = Math.round(Math.min(bw, bh) * 0.055);
@@ -843,6 +849,11 @@
     P.style.setProperty("--resv", `calc(${has ? (p ? 850 : 356) : p ? 560 : 56}px * var(--u))`);
   }
   function prepareDocent() {
+    if (isWallMode) {
+      // 배경화면 액자: 해설·자막 없이 사진만 — 화면 전환 간격으로 넘긴다
+      lines = []; chapters = []; tl = null; P.classList.add("no-script"); resv(); renderScript(); renderBar(); setSub(-1);
+      schedule(intervalMs()); return;
+    }
     const r = S.docent ? docentLines(detail) : { lines: [], audio: null };
     lines = r.lines;
     docent.textOnly = S.voice === "text";
@@ -1176,11 +1187,13 @@
 
   // ============================================================ 화면 상태 반영
   function applySettings() {
+    const m = effMode();
     P.classList.remove("mode-fit", "mode-fill", "mode-cinematic");
-    P.classList.add("mode-" + S.mode);
+    P.classList.add("mode-" + m);
+    P.classList.toggle("is-wallpaper", isWallMode);
     P.classList.toggle("caption-quiet", S.caption === "quiet");
     P.classList.toggle("big-text", !!S.bigText);
-    P.classList.toggle("mat-on", S.mat !== "off" && S.mode === "fit");
+    P.classList.toggle("mat-on", S.mat !== "off" && m === "fit");
     applyNight();
     slides.forEach(layoutMat);
     $("#btnDocent").setAttribute("aria-pressed", String(!!S.docent));

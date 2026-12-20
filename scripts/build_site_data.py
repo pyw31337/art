@@ -997,7 +997,9 @@ def main():
     wd_origin = load("enrich/wd_origin.json", {}) or {}
     for w in everything:
         if w.get("kind") == "photo":
-            w["subj"] = []  # 검색어(topic_q)를 태그로 쓰면 느슨한 검색 결과가 모두 그 주제로 잡힌다 → 제목·설명으로만
+            # 검색어(topic_q)를 태그로 쓰면 느슨한 검색 결과가 모두 그 주제로 잡힌다 → 제목·설명으로만.
+            # Pexels 배경화면은 수집기가 붙인 실제 태그가 있어 주제어·검색에 쓴다.
+            w["subj"] = (w.get("wp_tags") or [])[:24] if w.get("wallpaper") else []
         else:
             nat = " ".join(((profiles.get(w.get("artist_id") or "") or {}).get("facts") or {}).get("nationality") or [])
             w["origin"] = " ".join(filter(None, [w.get("origin"), wd_origin.get(w["id"]), nat, "korean 한국" if w.get("korean") else "",
@@ -1009,8 +1011,27 @@ def main():
     new_theme_counts = {}
     ev_by_id = {w["id"]: w for w in everything}
     tcfg_by_id = {t["id"]: t for t in tcfg.get("themes", [])}
+    def wallpaper_order(items):
+        """배경화면 목록 순서: 해상도 좋은 것 우선 단계 안에서 가로·세로를 번갈아 — 액자와 탐색이 비율을 골고루 보여 준다."""
+        by_o = {"l": [], "p": [], "s": []}
+        for p_ in sorted(items, key=lambda x: (-min(int(x.get("orig_w") or 0), int(x.get("orig_h") or 0)), zlib.crc32(x["id"].encode()))):
+            o_ = p_.get("orient") or "l"
+            by_o["p" if o_ == "portrait" else "s" if o_ == "square" else "l"].append(p_)
+        out_ = []
+        while by_o["l"] or by_o["p"]:
+            for k_ in ("l", "p"):
+                if by_o[k_]:
+                    out_.append(by_o[k_].pop(0))
+        return out_ + by_o["s"]
+
     for t in tcfg.get("themes", []):
-        members = unified.theme_members(t, everything)
+        is_wp = bool(t.get("wallpaper")) or t.get("group") == "wallpaper"
+        if is_wp:
+            # 배경화면 테마: Pexels 배경화면만 (수집기 분류 결과 그대로) — 명화·다른 사진은 섞지 않는다
+            members = [w for w in photos if w.get("wallpaper") and (t.get("wallpaper_all") or t["id"] in (w.get("themes") or []))]
+        else:
+            members = unified.theme_members(t, everything)
+            members = [w for w in members if not w.get("wallpaper")]  # 배경화면은 '배경화면' 그룹에만
         # 큐레이션: pin_ids(맨 앞에 둘 작품) · cover_ids(대표 이미지 후보, 앞에서부터) — config/themes.json
         # 목록 맨 앞 순서는 pin_ids, 대표 이미지만 cover_ids — 둘을 따로 둔 테마도 있다 (예: 조각)
         pins = [ev_by_id[i] for i in (list(t.get("pin_ids") or []) + list(t.get("cover_ids") or [])) if i in ev_by_id]
@@ -1024,9 +1045,16 @@ def main():
             new_theme_counts[t["id"]] = len(members)
             continue
         npin = len(pins)
-        members = members[:npin] + unified.interleave(sorted(members[npin:], key=unified.quality), key=lambda w: w.get("genre_code"))[:THEME_MAX - npin]
+        if is_wp:
+            members = members[:npin] + wallpaper_order(members[npin:])[:THEME_MAX - npin]
+        else:
+            members = members[:npin] + unified.interleave(sorted(members[npin:], key=unified.quality), key=lambda w: w.get("genre_code"))[:THEME_MAX - npin]
         by_theme[t["id"]] = members
         meta = {"id": t["id"], "name": t["name"], "group": t["group"], "desc": t.get("desc", ""), "count": len(members), "mixed": 1}
+        if is_wp:
+            meta["wallpaper"] = 1
+            if t.get("wallpaper_all"):
+                meta["wallpaper_all"] = 1
         if t["id"] in theme_ids:
             theme_ids[t["id"]].update(meta)
         else:
@@ -1134,6 +1162,14 @@ def main():
             e["nc"] = 1  # 자르기·확대·시네마틱 금지 — 전체 맞춤으로만 (공공누리 제3·4유형 변경금지)
         if w.get("genre_code") and w["genre_code"] != "painting":
             e["g"] = w["genre_code"]  # 장르 (modern·print·sculpture·photo_art·object·photo·contemporary — 없으면 명화)
+        if w.get("wallpaper"):
+            # 배경화면 메타: 분위기 테마 목록(wp-*) · 방향(종횡비 r로도 알 수 있지만 명시) · Pexels 출처 표시
+            e["wp"] = 1
+            e["wt"] = [x for x in (w.get("themes") or []) if str(x).startswith("wp-")]
+            e["wo"] = {"portrait": "p", "landscape": "l"}.get(w.get("orient") or "", "s")
+            e["m"] = "Pexels"
+            if w.get("colors"):
+                e["cs"] = w["colors"][:3]
         fp = focal.get(w["id"])
         if fp and fp[6] != 0:
             e["f"] = [round(x, 2) for x in fp[:6]] + [fp[6]]  # 초점 [cx,cy,x0,y0,x1,y1,k] — 액자·썸네일이 주인공 중심으로 자른다
@@ -1652,6 +1688,17 @@ def portrait_ratio(p: dict | None):
     return None
 
 
+def orient_of(w, h) -> str:
+    """사진 방향 — 세로(모바일·피봇) / 가로(데스크톱·TV) / 정사각."""
+    try:
+        w, h = float(w), float(h)
+    except (TypeError, ValueError):
+        return ""
+    if not w or not h:
+        return ""
+    return "portrait" if h >= w * 1.05 else "landscape" if w >= h * 1.05 else "square"
+
+
 def photo_rank(grade: str | None, ow, oh) -> int:
     tier = PHOTO_TIER.get(grade or "", 2)
     if grade not in ("pro", "nasa") and ow and oh and max(int(ow), int(oh)) < LOWRES_EDGE:
@@ -1708,17 +1755,23 @@ def load_photos() -> list[dict]:
             ow, oh = r.get("orig_w") or g.get("ow"), r.get("orig_h") or g.get("oh")
             title = re.sub(r"^\d+[\s_-]+|\s*\((?:cropped|edited)\)", "", clean(r.get("title") or "")).strip() or "Untitled"
             src = PHOTO_SOURCES.get(r.get("source"), r.get("source", ""))
+            themes_r = r.get("themes") or []
+            is_wall = bool(r.get("wallpaper")) or any(str(t).startswith("wp-") for t in themes_r)
             out.append({
                 "id": r["id"], "kind": "photo", "photo_source": r.get("source"), "title": title, "title_en": "",
                 "artist": clean(r.get("creator")) or src, "artist_en": "", "artist_id": None, "year": None, "year_n": None,
                 "medium": "사진", "dims": "", "museum_id": None, "museum_name": "", "source": "photo", "rights": r.get("license") or "",
                 "license_url": r.get("license_url"), "source_label": src, "source_url": r.get("source_url") or "",
                 "img": wm_size(r["img"], 1920), "thumb": wm_size(r.get("thumb") or r["img"], 500), "w": r.get("w"), "h": r.get("h"),
-                "desc_en": clean(r.get("desc_en")), "themes": r.get("themes") or [], "tags": "", "korean": False,
+                "desc_en": clean(r.get("desc_en")), "desc_ko": clean(r.get("desc_ko")), "themes": themes_r, "tags": "", "korean": False,
                 "grade": grade, "orig_w": ow, "orig_h": oh, "q": photo_rank(grade, ow, oh),
                 "topics": r.get("topics") or [], "topic_q": r.get("topic_q") or "",
                 "creator_url": r.get("creator_url") or um.get("creator_url") or "",
                 "unsplash_url": r.get("unsplash_url") or ("https://unsplash.com/?utm_source=letsart&utm_medium=referral" if r.get("source") == "unsplash" else ""),
+                # 배경화면(월페이퍼) 메타: 방향·테마·색·태그 — 액자·배경화면 탐색 화면이 쓴다
+                "wallpaper": is_wall, "orient": r.get("orient") or (orient_of(w_, h_) if (w_ := r.get("orig_w") or r.get("w")) and (h_ := r.get("orig_h") or r.get("h")) else ""),
+                "colors": r.get("colors") or [], "wp_tags": [clean(t) for t in (r.get("tags") or []) if isinstance(t, str)][:24],
+                "px_created": r.get("px_created") or "",
             })
     return out
 
@@ -1737,6 +1790,8 @@ def photo_detail(w: dict) -> dict:
         d["license"] = "Unsplash License"
     lines = [{"l": "ko", "t": f"지금 보시는 사진은 {w['title']}입니다." if re.search(r"[가-힣]", w["title"]) else "지금 보시는 풍경 사진입니다."},
              {"l": "ko", "t": f"{w['source_label']}에 공개된 {w['artist']}의 사진이에요."}]
+    if w.get("desc_ko"):
+        lines.append({"l": "ko", "t": w["desc_ko"]})
     en = [tts_clean(x) for x in sentences(w.get("desc_en") or "", 320)]
     if en:
         lines.append({"l": "ko", "t": "사진에 붙은 설명을 원문 그대로 들려드릴게요."})

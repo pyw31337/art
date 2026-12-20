@@ -230,3 +230,6 @@ select.sort { height: 44px; padding: 0 var(--lds-sp-8, 32px) 0 var(--lds-sp-4, 1
 /* 2026-12-19 — 칩 접기(8개 초과) */
 .chips.is-folded .chip.extra { display: none; }
 .chips .chip-more { font-weight: 700; }
+/* 테마 탭 배경화면 그룹 → 비율별 배경화면 화면 링크 */
+.grp-link { color: var(--teal-d); font-weight: 700; margin-left: 6px; white-space: nowrap; }
+.grp-link:hover { text-decoration: underline; }

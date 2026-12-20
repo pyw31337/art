@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
   <link rel="stylesheet" href="assets/app/app.css?v=20261219a">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261219a">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261220a">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
@@ -48,7 +48,7 @@
     <div id="view" aria-live="polite"></div>
   </main>
 
-  <script src="assets/app/core.js?v=20261219a"></script>
+  <script src="assets/app/core.js?v=20261220a"></script>
   <script>
   (async function () {
     "use strict";
@@ -112,8 +112,10 @@
       head("테마", "비슷한 결의 테마끼리 묶었어요. 여러 테마를 묶은 나만의 재생목록은 내 액자에서 만들 수 있어요.");
       // 그룹 순서·이름: 데이터(facets.theme_groups)가 정하면 그것을, 없으면 아래 기본값. 모르는 그룹도 맨 뒤에 그대로 보여 준다.
       const G = LA.themeGroups(f);
-      const PHOTO = new Set(G.filter((g) => g.photo).map((g) => g.id));
-      stats([[f.themes.filter((t) => !PHOTO.has(t.group)).length, "개 테마"], [f.themes.filter((t) => PHOTO.has(t.group)).length || null, "개 사진 테마"]]);
+      const WALL = new Set(G.filter((g) => g.wallpaper).map((g) => g.id));
+      const PHOTO = new Set(G.filter((g) => g.photo && !g.wallpaper).map((g) => g.id));
+      const wallCount = f.themes.filter((t) => WALL.has(t.group)).reduce((s, t) => s + (t.count || 0), 0);
+      stats([[f.themes.filter((t) => !PHOTO.has(t.group) && !WALL.has(t.group)).length, "개 테마"], [f.themes.filter((t) => PHOTO.has(t.group)).length || null, "개 사진 테마"], [wallCount || null, "장 배경화면"]]);
       const obj = (f.collections || []).find((c) => c.id === "special:objects");
       const tcard = (t, unit) => card({ href: LA.collectionUrl("theme", t.id), play: LA.frameUrl({ list: "theme:" + t.id, go: 1 }), th: t.thumb || t.cover, fb: [t.cover], f: t.f, r: t.r, title: t.name, meta: `${fmt(t.count)}${unit}`, desc: t.desc });
       const sections = G.map((g) => ({ g, ts: f.themes.filter((t) => t.group === g.id && t.count > 0) })).filter((x) => x.ts.length);
@@ -123,10 +125,11 @@
       // 테마가 많아도(70여 개) 긴 목록이 되지 않게: 위에 그룹 바로가기 + 그룹마다 두 줄까지만, 나머지는 '모두 보기'
       const jump = `<nav class="grp-jump" aria-label="테마 그룹 바로가기">${sections.map(({ g, ts }) => `<a href="#g-${esc(g.id)}">${esc(g.name)} <small>${ts.length}</small></a>`).join("")}</nav>`;
       view.innerHTML = jump + sections.map(({ g, ts }, gi) => {
-        const cards = ts.map((t) => tcard(t, PHOTO.has(g.id) ? "장" : "점")).join("") + (subj && g.id === "subject" ? objCard : "");
+        const cards = ts.map((t) => tcard(t, (PHOTO.has(g.id) || WALL.has(g.id)) ? "장" : "점")).join("") + (subj && g.id === "subject" ? objCard : "");
         const n = ts.length + (subj && g.id === "subject" && objCard ? 1 : 0);
         // 카드가 1~3장뿐인 그룹은 넓은 카드로 (혼자 남은 작은 카드가 어색하지 않게)
-        return `<section class="grp" id="g-${esc(g.id)}"><div class="grp-h"><h3>${esc(g.name)} <small class="n">${n}</small></h3>${g.desc ? `<p>${esc(g.desc)}</p>` : ""}<button type="button" class="grp-more" hidden aria-expanded="false">모두 보기</button></div>
+        const wallLink = g.wallpaper ? ` <a class="grp-link" href="wallpapers.html">화면 비율로 고르기 →</a>` : "";
+        return `<section class="grp" id="g-${esc(g.id)}"><div class="grp-h"><h3>${esc(g.name)} <small class="n">${n}</small></h3>${g.desc ? `<p>${esc(g.desc)}${wallLink}</p>` : ""}<button type="button" class="grp-more" hidden aria-expanded="false">모두 보기</button></div>
           <div class="xg${n <= 3 ? " few n" + n : ""}" data-n="${n}">${cards}</div></section>`;
       }).join("") + (!subj && objCard ? `<section class="grp"><div class="grp-h"><h3>컬렉션</h3></div><div class="xg few n1">${objCard}</div></section>` : "");
       // 마지막 줄에 카드 한두 장만 남지 않도록 그룹마다 열 수를 고른다 (예: 6장 → 3×2, 9장 → 5+4)

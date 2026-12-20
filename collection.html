@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
   <link rel="stylesheet" href="assets/app/app.css?v=20261219a">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261219a">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261220a">
   <style>
     /* 컬렉션(미술관·작가·테마·시대) — v2: 대표 이미지 머리말 + 종이 톤 본문 */
     .c-hero { position: relative; overflow: hidden; min-height: clamp(380px, 42vw, 560px); display: flex; align-items: flex-end; background: #1b1d1f; color: #fff; }
@@ -191,7 +191,7 @@
     <div class="grid" id="grid"></div>
     <div class="more-wrap"><button class="btn btn-ghost" id="more" hidden>더 보기</button></div>
   </main>
-  <script src="assets/app/core.js?v=20261219a"></script>
+  <script src="assets/app/core.js?v=20261220a"></script>
   <script>
   (async function () {
     const { icon, esc, img, fmt, qs } = LA;
@@ -480,12 +480,29 @@
       if (cover) hero.insertAdjacentHTML("afterbegin", img(cover, "", "bgimg", LA.fattr(coverItem) + ' loading="eager" fetchpriority="high" onload="LA.focus(this)"'));
       if (type === "artist" && data.items[0]) hero.insertAdjacentHTML("beforeend", `<a class="hero-credit" href="${LA.workUrl(data.items[0].i, ref)}">대표작 · ${esc(data.items[0].t)}</a>`);
     }
-    document.getElementById("actions").innerHTML = `
+    const isPhoto = meta.group === "photo";
+    const isWall = !!(meta.wallpaper || meta.group === "wallpaper");
+    document.getElementById("actions").innerHTML = isWall
+      ? `<a class="btn btn-primary btn-lg" href="${LA.frameUrl({ list: ref, orient: qs("o") === "portrait" ? "portrait" : qs("o") === "landscape" ? "landscape" : "" })}">${icon("play")}액자로 재생</a>
+         <a class="btn btn-ghost btn-lg" href="wallpapers.html?m=${encodeURIComponent(id)}">배경화면 비율별로 보기</a>`
+      : `
       <a class="btn btn-primary btn-lg" href="${LA.frameUrl({ list: ref })}">${icon("play")}액자로 재생</a>
       <a class="btn btn-ghost btn-lg" href="${LA.frameUrl({ list: ref, docent: true })}">${icon("headphones")}도슨트와 함께</a>`;
-    const isPhoto = meta.group === "photo";
-    document.getElementById("count").textContent = isPhoto ? `사진 ${fmt(data.count)}장` : `작품 ${fmt(data.count)}점`;
-    if (isPhoto) document.getElementById("kind").textContent = "PHOTO · 사진 갤러리";
+    document.getElementById("count").textContent = isWall ? `배경화면 ${fmt(data.count)}장` : isPhoto ? `사진 ${fmt(data.count)}장` : `작품 ${fmt(data.count)}점`;
+    if (isWall) document.getElementById("kind").textContent = "WALLPAPER · 배경화면";
+    else if (isPhoto) document.getElementById("kind").textContent = "PHOTO · 사진 갤러리";
+    // 배경화면: 화면 비율(가로·데스크톱 / 세로·모바일)로 거르는 칩 — 항목의 r(가로/세로)으로 판정
+    let orientV = qs("o") || "all";
+    if (isWall) {
+      const bar = document.createElement("div");
+      bar.className = "ptabs sm wall-orient"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "화면 비율");
+      bar.innerHTML = `<button type="button" data-o="all">전체</button><button type="button" data-o="landscape">가로 · 데스크톱</button><button type="button" data-o="portrait">세로 · 모바일</button>`;
+      const tb = document.querySelector(".toolbar .tb-right");
+      if (tb) tb.insertBefore(bar, tb.firstChild);
+      const syncO = () => bar.querySelectorAll("[data-o]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.o === orientV)));
+      bar.addEventListener("click", (e) => { const b = e.target.closest("[data-o]"); if (!b) return; orientV = b.dataset.o; syncO(); refilter(); });
+      syncO();
+    }
 
     const PAGE = 48;
     let shown = 0, items = data.items.slice();
@@ -496,10 +513,13 @@
     function refilter() {
       items = data.items.slice();
       if (docOnly) items = items.filter((w) => w.s);
+      if (isWall && orientV !== "all") items = items.filter((w) => (orientV === "portrait" ? (w.r || 1) < 0.95 : (w.r || 1) > 1.05));
       if (sortV === "old") items.sort((a, b) => (yr(a) ?? 1e4) - (yr(b) ?? 1e4));
       if (sortV === "new") items.sort((a, b) => (yr(b) ?? -1) - (yr(a) ?? -1));
       if (sortV === "title") items.sort((a, b) => a.t.localeCompare(b.t, "ko"));
-      document.getElementById("count").textContent = docOnly
+      document.getElementById("count").textContent = isWall
+        ? `배경화면 ${fmt(items.length)}장${orientV === "portrait" ? " · 세로" : orientV === "landscape" ? " · 가로" : ""}`
+        : docOnly
         ? (isPhoto ? `도슨트 있는 사진 ${fmt(items.length)}장` : `도슨트 있는 작품 ${fmt(items.length)}점`)
         : (isPhoto ? `사진 ${fmt(data.count)}장` : `작품 ${fmt(data.count)}점`);
       draw(true);

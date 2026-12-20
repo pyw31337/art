@@ -776,6 +776,9 @@
     if (/^https:\/\/images\.unsplash\.com\//.test(src)) {
       const u = new URL(src); u.searchParams.set("w", String(Math.min(3840, Math.ceil(need / 100) * 100))); u.searchParams.set("q", need > 1600 ? "85" : "80"); return u.toString();
     }
+    if (/^https:\/\/images\.pexels\.com\//.test(src)) {
+      const u = new URL(src); u.searchParams.set("w", String(Math.min(2400, Math.max(400, Math.ceil(need / 100) * 100)))); return u.toString();
+    }
     if (/^https:\/\/images-assets\.nasa\.gov\/.+~(small|thumb|medium)\.jpg$/.test(src) && need > 1600) return src.replace(/~(small|thumb|medium)\.jpg$/, "~orig.jpg");     if (/^https:\/\/images-assets\.nasa\.gov\/.+~(small|thumb)\.jpg$/.test(src) && need > 600) return src.replace(/~(small|thumb)\.jpg$/, "~medium.jpg");
     if (/\.r2\.dev\/thumbnails\/\d+\.webp$/.test(src) && need > 320) return src.replace("/thumbnails/", "/uhd/");
     if (/\.r2\.dev\/featured\/thumbs\//.test(src) && need > 560) return src.replace("/featured/thumbs/", "/featured/");
@@ -870,7 +873,7 @@
     f.innerHTML = `<div class="wrap">
       <div class="ft">
         <div><div class="logo">렛츠아트</div><p class="stats" id="ftStats"></p></div>
-        <div><h5>둘러보기</h5><ul><li><a href="${BASE}explore.html?tab=museum">미술관</a></li><li><a href="${BASE}explore.html?tab=artist">작가</a></li><li><a href="${BASE}explore.html?tab=theme">테마</a></li><li><a href="${BASE}explore.html?tab=era">시대</a></li><li><a href="${BASE}explore.html?tab=docent">도슨트</a></li><li><a href="${BASE}taste.html">내 취향</a></li></ul></div>
+        <div><h5>둘러보기</h5><ul><li><a href="${BASE}explore.html?tab=museum">미술관</a></li><li><a href="${BASE}explore.html?tab=artist">작가</a></li><li><a href="${BASE}explore.html?tab=theme">테마</a></li><li><a href="${BASE}wallpapers.html">배경화면</a></li><li><a href="${BASE}explore.html?tab=era">시대</a></li><li><a href="${BASE}explore.html?tab=docent">도슨트</a></li><li><a href="${BASE}taste.html">내 취향</a></li></ul></div>
         <div><h5>액자</h5><ul><li><a href="${frameUrl()}">액자모드 시작</a></li><li><a href="${BASE}settings.html">내 액자 · 음악</a></li><li><a href="${frameUrl({ list: "special:favorites" })}">즐겨찾기 재생</a></li></ul></div>
       </div>
       <div class="legal"><span class="la-info" tabindex="0" role="button" aria-label="이미지 출처 안내" data-tip="이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.">${icon("info")}</span><span><a href="${BASE}admin/" data-admin-link>관리자</a> · © 렛츠아트 · Let's Art</span></div>
@@ -1064,17 +1067,18 @@
     { id: "genre", name: "장르" },
     { id: "modern", name: "현대미술" },
     { id: "photo", name: "풍경", desc: "명화와 따로 모은 세계의 풍경·도시·밤하늘 사진", photo: true },
+    { id: "wallpaper", name: "배경화면", desc: "Pexels 고화질 배경화면 — 분위기와 화면 비율로 골라 액자·데스크톱·폰 배경으로", photo: true, wallpaper: true },
   ];
   function themeGroups(f) {
     const given = (f && f.theme_groups) || [];
     const out = [], seen = new Set();
-    const add = (g) => { if (!g || !g.id || seen.has(g.id)) return; seen.add(g.id); const d = THEME_GROUP_DEFAULTS.find((x) => x.id === g.id) || {}; out.push(Object.assign({}, d, g, { photo: g.photo != null ? g.photo : d.photo || /photo/.test(g.id) })); };
+    const add = (g) => { if (!g || !g.id || seen.has(g.id)) return; seen.add(g.id); const d = THEME_GROUP_DEFAULTS.find((x) => x.id === g.id) || {}; out.push(Object.assign({}, d, g, { photo: g.photo != null ? g.photo : d.photo || /photo/.test(g.id), wallpaper: g.wallpaper != null ? g.wallpaper : !!d.wallpaper })); };
     given.forEach(add);
     THEME_GROUP_DEFAULTS.forEach(add);
     ((f && f.themes) || []).forEach((t) => add({ id: t.group, name: t.group_name || t.group }));
     return out;
   }
-  const THEME_GROUPS = { season: "계절", subject: "소재", culture: "문화와 분위기", mood: "문화와 분위기", photo: "풍경 · 사진" };
+  const THEME_GROUPS = { season: "계절", subject: "소재", culture: "문화와 분위기", mood: "문화와 분위기", photo: "풍경 · 사진", wallpaper: "배경화면" };
   /** 오늘 어울리는 테마: ① 명절·기념일 기간 → ② 지금 날씨(Open-Meteo, 키 불필요; 위치는 opts.lat/lon, 없으면 서울) → ③ 계절.
    *  반환 { theme, label, reason: "holiday"|"weather"|"season" } — 30분 동안 이 브라우저에 기억 */
   async function todayTheme(opts = {}) {

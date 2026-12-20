@@ -193,7 +193,7 @@ details.more[open] summary::before { content: "−"; }
 .slide .bg { position: absolute; inset: -120px; background-size: cover; background-position: center; filter: blur(110px) saturate(1.25); opacity: .5; }
 .slide .art { position: absolute; object-fit: contain; }
 .mode-fit .slide .art { top: calc(84px * var(--u)); bottom: var(--resv, calc(56px * var(--u))); left: 4%; right: 4%; width: 92%; height: calc(100% - 84px * var(--u) - var(--resv, calc(56px * var(--u)))); filter: drop-shadow(0 calc(40px * var(--u)) calc(60px * var(--u)) rgba(0,0,0,.7)); transition: height .6s ease, bottom .6s ease; }
-.mode-fill .slide .art, .mode-cinematic .slide .art { object-fit: fill; }
+.mode-fill .slide .art, .mode-cinematic .slide .art { object-fit: fill; max-width: none; max-height: none; }
 .mode-fill .slide .bg, .mode-cinematic .slide .bg { opacity: .35; }
 .mode-cinematic .slide .art { animation: none !important; transition: none !important; max-width: none; max-height: none; will-change: transform; backface-visibility: hidden; transform-origin: 0 0; }
 .slide .mat { position: absolute; display: none; background: #efe9dd; box-shadow: 0 30px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.06); pointer-events: none; }
@@ -516,3 +516,8 @@ html[data-theme="dark"] .pp { color: var(--lds-canvas-1, #121212); }
 .screen .lt {
   font-size: var(--lds-fs-caption, 12px);
 }
+
+/* 배경화면(Pexels wallpaper) 액자 — 작업 전체화면 꽉 채우기, 자막 없이 사진과 크레딧만 */
+.player.is-wallpaper .slide .bg { display: none; }
+.player.is-wallpaper .shade { background: linear-gradient(180deg, rgba(10,11,12,.28) 0%, rgba(10,11,12,0) 12%, rgba(10,11,12,0) 68%, rgba(10,11,12,.55) 100%); }
+.player.is-wallpaper .lower-hidden .credit { opacity: .5; }
