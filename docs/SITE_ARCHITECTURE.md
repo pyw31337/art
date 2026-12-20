@@ -74,7 +74,7 @@ scripts/record_observability.py            실측값 기록 → data/observabili
 |---|---|---|
 | `manifest.json` | 빌드 해시. 모든 데이터 요청에 `?v=<해시>` 로 붙어 캐시를 정확히 갱신 | <1KB |
 | `facets.json` | 미술관·주제·작가 목록과 실제 작품 수 | 약 40KB |
-| `lists/<type>/<id>.json` | 액자 재생목록·컬렉션 그리드 | 수 KB ~ 100KB |
+| `lists/<type>/<id>.json` | 액자 재생목록·컬렉션 그리드. 배경화면(`theme/wp-*`)은 0쪽 + 메타 인덱스이고 나머지 쪽은 `lists/wp/<id>/<n>.json` 샤드(600장씩)로 지연 로딩 | 수 KB ~ 300KB |
 | `works/<nnn>.json` | 작품 상세 + 도슨트 스크립트 (128 샤드, crc32) | 샤드당 약 30KB |
 | `search/paintings.json` | 명화 검색 색인 (반복되는 작가·미술관 이름을 사전으로 압축, `scripts/lib/search_index.py` 로 읽기). 검색창을 누를 때 미리 받음 | 원본 약 1.5MB |
 | `search/photos.json` | 풍경 사진 검색 색인. '풍경 사진도 찾기'를 켰을 때만 받음 | 원본 약 3.4MB |

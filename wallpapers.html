@@ -95,7 +95,7 @@
     <div class="more-wrap"><button class="btn btn-ghost" id="wpMore" hidden>더 보기</button></div>
   </main>
 
-  <script src="assets/app/core.js?v=20261220b"></script>
+  <script src="assets/app/core.js?v=20261221a"></script>
   <script>
   (async function () {
     "use strict";
@@ -106,39 +106,43 @@
     let moodV = startM, orientV = ["all", "landscape", "portrait"].includes(qs("o")) ? qs("o") : "all";
     const initOrient = qs("o") === "portrait" ? "portrait" : "landscape";
 
-    let f, L;
+    let f;
     try {
-      [f, L] = await Promise.all([LA.facets(), LA.list("theme:wp-all")]);
+      f = await LA.facets();
     } catch (e) {
       $("#wpGrid").innerHTML = `<p class="wp-empty">배경화면 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>`;
       LA.footer(); return;
     }
-    const all = (L && L.items) || [];
+    const facThemes = (f && f.themes) || [];
+    const allTheme = facThemes.find((t) => t.id === "wp-all") || {};
     const moods = [{
       id: "wp-all", name: "전체", desc: "모든 배경화면",
-      count: all.length
-    }].concat(((f && f.themes) || []).filter((t) => t.wallpaper && t.id !== "wp-all").map((t) => ({
+      count: allTheme.count != null ? allTheme.count : 0
+    }].concat(facThemes.filter((t) => t.wallpaper && t.id !== "wp-all").map((t) => ({
       id: t.id, name: t.name, desc: t.desc || "", count: t.count || 0
     })));
     if (!moods.some((m) => m.id === moodV)) moodV = "wp-all";
     const isPortrait = (x) => (x.r || 1) < 0.95;
     const isLandscape = (x) => (x.r || 1) > 1.05;
     const pxOf = (id) => String(id || "").replace(/^px_/, "");
+    const matchOrient = (x) => orientV === "all" || (orientV === "portrait" ? isPortrait(x) : isLandscape(x));
 
     // 분위기 칩
     const chips = $("#wpMoods");
     chips.innerHTML = moods.map((m) => `<button type="button" class="chip" data-m="${esc(m.id)}" aria-pressed="${m.id === moodV}">${esc(m.name)} <small>${fmt(m.count)}</small></button>`).join("");
     chips.addEventListener("click", (e) => {
       const b = e.target.closest("[data-m]"); if (!b) return;
+      if (moodV === b.dataset.m) return;
       moodV = b.dataset.m;
       chips.querySelectorAll("[data-m]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.m === moodV)));
-      syncUrl(); render(true);
+      syncUrl(); loadTheme();
     });
     $("#wpOrient").addEventListener("click", (e) => {
       const b = e.target.closest("[data-o]"); if (!b) return;
+      if (orientV === b.dataset.o) return;
       orientV = b.dataset.o;
       $("#wpOrient").querySelectorAll("[data-o]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.o === orientV)));
-      syncUrl(); render(true);
+      syncUrl(); resetView();
     });
     function syncUrl() {
       try { history.replaceState(null, "", `wallpapers.html?m=${encodeURIComponent(moodV)}&o=${encodeURIComponent(orientV)}`); } catch (e) { /* 무시 */ }
@@ -151,8 +155,15 @@
     }
 
     const PAGE = 60;
-    let filtered = [], shown = 0;
     const grid = $("#wpGrid"), more = $("#wpMore"), empty = $("#wpEmpty");
+    let idx = null;          // 현재 분위기 목록 인덱스(0쪽 items + meta.orient_counts·pages)
+    let matched = [];        // 지금까지 받은 쪽에서 필터(비율)를 통과한 항목
+    let shown = 0;           // 화면에 그린 수
+    let loadedPage = 0;      // 마지막으로 받은 쪽 번호 (0 = 인덱스)
+    let viewToken = 0;       // 분위기·비율이 바뀌면 진행 중인 불러오기를 버린다
+    let loadingMore = false;
+    let moreError = false;
+
     const card = (x) => {
       const o = x.wo === "p" || isPortrait(x) ? "p" : x.wo === "l" || isLandscape(x) ? "l" : "s";
       const href = LA.frameUrl({ list: "theme:" + moodV, start: x.i, orient: o === "p" ? "portrait" : "landscape", go: 1 });
@@ -167,30 +178,115 @@
         <div class="meta"><b>${esc(x.t)}</b><span>사진 ${esc(x.a || "Pexels")} · <a href="${src}" target="_blank" rel="noopener">Pexels</a></span></div>
       </article>`;
     };
-    function render(reset) {
-      const base = moodV === "wp-all" ? all : all.filter((x) => (x.wt || []).includes(moodV));
-      filtered = orientV === "all" ? base : base.filter((x) => (orientV === "portrait" ? isPortrait(x) : isLandscape(x)));
-      if (reset) { grid.innerHTML = ""; shown = 0; }
-      const chunk = filtered.slice(shown, shown + PAGE);
-      grid.insertAdjacentHTML("beforeend", chunk.map(card).join(""));
-      shown += chunk.length;
-      empty.hidden = filtered.length > 0;
-      more.hidden = shown >= filtered.length;
-      more.textContent = `더 보기 (${fmt(filtered.length - shown)}장 남음)`;
-      const lN = filtered.filter(isLandscape).length, pN = filtered.filter(isPortrait).length;
+
+    function totals() {
+      const meta = (idx && idx.meta) || {};
+      const oc = meta.orient_counts || null;
+      const count = idx ? (idx.count || 0) : 0;
+      if (oc) {
+        return {
+          all: count, l: oc.l || 0, p: oc.p || 0, s: oc.s || 0,
+          cur: orientV === "all" ? count : orientV === "portrait" ? (oc.p || 0) : (oc.l || 0), exact: true
+        };
+      }
+      const l = matched.filter(isLandscape).length, p = matched.filter(isPortrait).length;
+      return { all: count, l, p, s: 0, cur: matched.length, exact: false };
+    }
+
+    function paintStats() {
+      const t = totals();
       const mname = (moods.find((m) => m.id === moodV) || {}).name || "전체";
       const pe = $("#pgStats");
-      pe.innerHTML = `<span><b data-roll="${fmt(filtered.length)}">0</b>장</span><span><b data-roll="${fmt(lN)}">0</b>가로 · 데스크톱</span><span><b data-roll="${fmt(pN)}">0</b>세로 · 모바일</span>`;
+      pe.innerHTML = `<span><b data-roll="${fmt(t.cur)}">0</b>장</span><span><b data-roll="${fmt(t.l)}">0</b>가로 · 데스크톱</span><span><b data-roll="${fmt(t.p)}">0</b>세로 · 모바일</span>`;
       LA.rollNumbers(pe);
       document.title = (moodV === "wp-all" ? "배경화면" : mname + " 배경화면") + " · 렛츠아트";
       syncGo();
     }
-    more.addEventListener("click", () => render(false));
+
+    function updateMore() {
+      if (!idx) { more.hidden = true; return; }
+      const t = totals();
+      const pagesLeft = loadedPage + 1 < (idx.pages || 1);
+      const remaining = t.exact ? Math.max(0, t.cur - shown) : Math.max(0, matched.length - shown);
+      const done = t.exact ? remaining <= 0 : (!pagesLeft && shown >= matched.length);
+      more.hidden = done;
+      more.disabled = false;
+      more.textContent = loadingMore ? "불러오는 중…" : moreError ? "불러오지 못했어요 · 다시 눌러 주세요" : (t.exact ? `더 보기 (${fmt(remaining)}장 남음)` : "더 보기");
+      empty.hidden = !done || t.cur > 0;
+    }
+
+    // 버튼이 조금만 옮겨질 때도(한 묶음만 받고 버튼이 화면에 남는 경우) 막힘 없이 이어서 받는다.
+    let autoT = 0;
+    function autoCheck() {
+      clearTimeout(autoT);
+      autoT = setTimeout(() => {
+        if (!idx || loadingMore || more.hidden) return;
+        const r = more.getBoundingClientRect();
+        if (r.top < innerHeight + 700 && r.bottom > -400) loadMore();
+      }, 80);
+    }
+
+    // 더 보기: 받아 둔 쪽에서 60장을 채운다. 모자라면 다음 샤드를 이어 받는다(수만 장이어도 받은 쪽만 메모리에).
+    async function loadMore() {
+      if (!idx || loadingMore) return;
+      const token = viewToken;
+      loadingMore = true; more.disabled = true; moreError = false;
+      updateMore();
+      try {
+        while (matched.length - shown < PAGE && loadedPage + 1 < (idx.pages || 1)) {
+          loadedPage += 1;
+          const items = await LA.listShard(idx, loadedPage);
+          if (token !== viewToken) return;
+          for (const x of items) if (matchOrient(x)) matched.push(x);
+        }
+        if (token !== viewToken) return;
+        const chunk = matched.slice(shown, shown + PAGE);
+        if (chunk.length) grid.insertAdjacentHTML("beforeend", chunk.map(card).join(""));
+        shown += chunk.length;
+      } catch (e) {
+        if (token === viewToken) moreError = true;
+      } finally {
+        if (token === viewToken) { loadingMore = false; updateMore(); autoCheck(); }
+      }
+    }
+
+    function resetView() {
+      viewToken += 1;
+      matched = []; shown = 0; loadedPage = 0; loadingMore = false; moreError = false;
+      grid.innerHTML = ""; empty.hidden = true; more.hidden = true;
+      if (!idx) return;
+      for (const x of idx.items || []) if (matchOrient(x)) matched.push(x);
+      paintStats();
+      loadMore();
+    }
+
+    async function loadTheme() {
+      const token = ++viewToken;
+      idx = null; matched = []; shown = 0; loadedPage = 0; loadingMore = false; moreError = false;
+      grid.innerHTML = `<p class="wp-empty">배경화면을 불러오는 중…</p>`;
+      more.hidden = true; empty.hidden = true;
+      let d;
+      try {
+        d = await LA.list("theme:" + moodV, { full: false });
+      } catch (e) {
+        if (token !== viewToken) return;
+        grid.innerHTML = `<p class="wp-empty">배경화면 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>`;
+        paintStats(); return;
+      }
+      if (token !== viewToken) return;
+      idx = d; idx.items = idx.items || [];
+      grid.innerHTML = "";
+      for (const x of idx.items) if (matchOrient(x)) matched.push(x);
+      paintStats();
+      loadMore();
+    }
+
+    more.addEventListener("click", () => loadMore());
     // 스크롤 끝에 가까워지면 자동으로 더 불러오기
-    new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !more.hidden) render(false); }), { rootMargin: "700px" }).observe(more);
+    new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !more.hidden && !loadingMore) loadMore(); }), { rootMargin: "700px" }).observe(more);
     LA.footer();
     LA.registerSW && LA.registerSW();
-    render(true);
+    await loadTheme();
   })();
   </script>
 </body>

@@ -43,7 +43,7 @@ import sys
 import unicodedata
 import urllib.parse
 import zlib
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -381,8 +381,13 @@ def rights_tier(w: dict) -> int:
 THEME_MAX = 1500
 TOPIC_MAX = 800
 # 배경화면(wp-*) 목록 상한 — Pexels 수집 확대(2026-12-20)로 1500 을 금방 넘어서 별도 상한을 둔다.
-# 4,000장이면 목록 JSON 약 1.7MB(압축 약 250KB) — wallpapers.html 은 60장씩 지연 렌더한다.
-WALLPAPER_THEME_MAX = 4000
+# 수만 장까지 늘어나도 화면이 목록 전체를 한 번에 받지 않도록 **테마별 샤딩**한다(2026-12-21).
+#  · lists/theme/wp-*.json      인덱스(첫 페이지 items + meta.orient_counts·pages·page_size)
+#  · lists/wp/<wp-id>/<n>.json  n≥1 이후 페이지 샤드 (WALLPAPER_PAGE_SIZE 장씩)
+# wallpapers.html 은 인덱스만 먼저 받고 스크롤할 때 샤드를 이어 받는다(LA.listShard).
+# 액자(frame.html)·컬렉션은 기존처럼 LA.list(ref) 로 전체 페이지를 합쳐 받는다.
+WALLPAPER_THEME_MAX = 50000
+WALLPAPER_PAGE_SIZE = 600
 
 # 작품이 이보다 적은 소장처는 '미술관' 목록 맨 위에 따로 세우지 않고 '큐레이션 명작' 한 묶음으로 보여준다
 MINOR_MUSEUM_MAX = 49
@@ -1020,12 +1025,15 @@ def main():
         for p_ in sorted(items, key=lambda x: (-min(int(x.get("orig_w") or 0), int(x.get("orig_h") or 0)), zlib.crc32(x["id"].encode()))):
             o_ = p_.get("orient") or "l"
             by_o["p" if o_ == "portrait" else "s" if o_ == "square" else "l"].append(p_)
+        # pop(0) 은 O(n) — 수만 장이면 O(n²) 로 빌드가 멈춘다 → deque.popleft() 로 O(n) 교대
+        ql, qp, qs = deque(by_o["l"]), deque(by_o["p"]), deque(by_o["s"])
         out_ = []
-        while by_o["l"] or by_o["p"]:
-            for k_ in ("l", "p"):
-                if by_o[k_]:
-                    out_.append(by_o[k_].pop(0))
-        return out_ + by_o["s"]
+        while ql or qp:
+            if ql:
+                out_.append(ql.popleft())
+            if qp:
+                out_.append(qp.popleft())
+        return out_ + list(qs)
 
     for t in tcfg.get("themes", []):
         is_wp = bool(t.get("wallpaper")) or t.get("group") == "wallpaper"
@@ -1059,6 +1067,14 @@ def main():
             meta["wallpaper"] = 1
             if t.get("wallpaper_all"):
                 meta["wallpaper_all"] = 1
+            oc = {"l": 0, "p": 0, "s": 0}
+            for w_ in members:
+                o_ = w_.get("orient") or "l"
+                oc["p" if o_ == "portrait" else "s" if o_ == "square" else "l"] += 1
+            meta["sharded"] = 1
+            meta["page_size"] = WALLPAPER_PAGE_SIZE
+            meta["pages"] = max(1, (len(members) + WALLPAPER_PAGE_SIZE - 1) // WALLPAPER_PAGE_SIZE)
+            meta["orient_counts"] = oc
         if t["id"] in theme_ids:
             theme_ids[t["id"]].update(meta)
         else:
@@ -1187,6 +1203,34 @@ def main():
             data.update(extra)
         dump(p / f"{lid}.json", data)
 
+    def wp_entry(w):
+        """배경화면 목록 전용 경량 항목 — 목록이 수만 장이 되므로 반복 필드를 덜어 낸다.
+        i·t·a·th·r·wp·wt·wo 만 저장하고, im(2400px Pexels CDN 주소)·m("Pexels") 등은
+        화면(core.js)이 th 에서 파생한다(wt: 분위기 테마, wo: 방향)."""
+        e = {"i": w["id"], "t": w["title"], "a": w["artist"], "th": w["thumb"]}
+        if w.get("w") and w.get("h"):
+            e["r"] = round(w["w"] / w["h"], 3)
+        e["wp"] = 1
+        e["wt"] = [x for x in (w.get("themes") or []) if str(x).startswith("wp-")]
+        e["wo"] = {"portrait": "p", "landscape": "l"}.get(w.get("orient") or "", "s")
+        return e
+
+    def write_wallpaper_list(t, items):
+        """배경화면 테마를 페이지 샤드로 나눠 쓴다. lists/theme/<id>.json 은 0쪽 + 메타(인덱스),
+        1쪽부터는 lists/wp/<id>/<n>.json — wallpapers.html 은 받은 쪽만 메모리에 둔다."""
+        ents = [wp_entry(w) for w in items]
+        ps = WALLPAPER_PAGE_SIZE
+        pages = max(1, (len(ents) + ps - 1) // ps)
+        base = f"wp/{t['id']}"
+        dump(OUT / "lists" / "theme" / f"{t['id']}.json", {
+            "type": "theme", "id": t["id"], "title": t["name"], "count": len(ents),
+            "sharded": 1, "page_size": ps, "pages": pages, "shard_base": base, "meta": t,
+            "items": ents[:ps]})
+        for n in range(1, pages):
+            dump(OUT / "lists" / base / f"{n}.json", {
+                "type": "theme", "id": t["id"], "title": t["name"], "page": n, "pages": pages,
+                "page_size": ps, "count": len(ents), "items": ents[n * ps:(n + 1) * ps]})
+
     def sort_key(w):
         # 추천순: 회화 먼저(공예·유물은 뒤) > 이용조건 확인된 작품 > 작품 해설 > 한국어 제목 > 작가 이야기 > 연도
         return (bool(w.get("object")), rights_tier(w) == 2,
@@ -1197,6 +1241,9 @@ def main():
         write_list("museum", m["id"], sorted(by_museum[m["id"]], key=sort_key), m["name"], {"meta": m})
     for t in themes:
         items = by_theme[t["id"]]
+        if t.get("wallpaper"):
+            write_wallpaper_list(t, items)
+            continue
         if not t.get("mixed"):
             items = sorted(items, key=sort_key) if t["group"] != "photo" else photo_order(items)
         write_list("theme", t["id"], items, t["name"], {"meta": t})
