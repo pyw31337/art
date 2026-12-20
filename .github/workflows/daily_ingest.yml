@@ -78,6 +78,14 @@ jobs:
         timeout-minutes: 7
         run: python scripts/collect/photo_collector.py --per-theme 120 --per-topic 30 --sources commons,commons_qi,nasa,nps,topics
 
+      - name: Pexels 배경화면 (공개 웹 · Playwright, 매일 6검색어×2쪽 증분 — 차단 감지 시 그 실행만 중단)
+        id: pexels_wallpaper
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          python -m pip install --quiet playwright && python -m playwright install --with-deps chromium
+          python scripts/collect/pexels_wallpaper_collector.py --web --max-queries 6 --per-query 2
+
       - name: Unsplash photos (landscape + topic themes, download events; key in secrets)
         id: unsplash
         continue-on-error: true
