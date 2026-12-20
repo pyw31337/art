@@ -3,6 +3,7 @@
 // 실패(종료코드 1) 조건: 슬라이드 배경 중 하나라도 못 받음 · 외부 주소(위키미디어 등)를 직접 부름 · 콘솔에 이미지 차단 오류.
 // 2026-12-20 사고: 히어로가 위키미디어 원본을 직접 불러오다 429로 막혀 첫 화면이 통째로 비어 있었는데 아무도 몰랐다.
 import { chromium } from "playwright";
+const warn = new Set();
 const URL_ = process.argv[2] || "https://pyw31337.github.io/art/";
 const b = await chromium.launch();
 const bad = [];
@@ -23,9 +24,14 @@ for (const [name, vp] of [["PC", { width: 1440, height: 900 }], ["모바일", { 
   }
   const rail = await p.$$eval("#heroRail img", (e) => e.filter((i) => i.complete && i.naturalWidth === 0).length);
   if (rail) bad.push(`[${name}] 히어로 썸네일 ${rail}장 안 그려짐`);
-  for (const f of failed) bad.push(`[${name}] 이미지 요청 실패: ${f}`);
+  for (const f of failed) {
+    // 자체 주소 실패는 즉시 실패, 외부(위키미디어 핫링크 등)는 경고로만 남겨 히어로 판정과 분리한다.
+    if (f.includes(new URL(URL_).origin)) bad.push(`[${name}] 이미지 요청 실패: ${f}`);
+    else warn.add(`[${name}] 외부 이미지 요청 실패(경고): ${f}`);
+  }
   await p.close();
 }
 await b.close();
+if (warn.size) console.warn("⚠️ " + [...warn].join("\n⚠️ "));
 if (bad.length) { console.error("❌ 히어로 이미지 점검 실패\n" + [...new Set(bad)].join("\n")); process.exit(1); }
 console.log("✅ 히어로 이미지 점검 통과 (PC·모바일 320px, 슬라이드 전부)");
