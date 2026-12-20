@@ -769,7 +769,7 @@
    "group": "wallpaper",
    "wallpaper": true,
    "desc": "검은 밤과 어둠, OLED에 어울리는 깊고 고요한 분위기",
-   "wp_rx": "어두운|어둠|어스름|검은색|검정|검은 |블랙|야간|야경|밤하늘|달빛|고딕|으스스|실루엣|그림자|네온|\\bneon\\b|야행성|심야|한밤|밤의|밤에|늦은 밤|\\bdark\\b|\\bblack\\b|midnight|moody|shadow|silhouette|gothic|\\boled\\b",
+   "wp_rx": "어두운|어둠|어스름|검은색|검정|검은 |블랙|야간|야경|밤하늘|달빛|고딕|으스스|실루엣|그림자|네온|\\bneon\\b|야행성|심야|한밤|밤의|밤에|늦은 밤|\\bdark\\b|\\bblack\\b|midnight|moody|shadow|silhouette|gothic|\\boled\\b|noir|eclipse|smoke|smoky|late night|dim",
    "wp_lum_max": 45
   },
   {
@@ -778,7 +778,7 @@
    "group": "wallpaper",
    "wallpaper": true,
    "desc": "은하수와 성운, 달과 별이 빛나는 밤하늘",
-   "wp_rx": "우주|은하|성운|행성|별빛|별자리|별이|별의|별들|천체|천문|보름달|초승달|달빛|달이|오로라|유성|galaxy|cosmos|nebula|starry|milky way|planet|astronomy|universe|aurora|meteor|\\bspace\\b|\\bmoon\\b|\\bstars?\\b|밤하늘"
+   "wp_rx": "우주|은하|성운|행성|별빛|별자리|별이|별의|별들|천체|천문|보름달|초승달|달빛|달이|오로라|유성|은하수|galaxy|cosmos|nebula|starry|milky way|planet|astronomy|universe|aurora|meteor|constellation|celestial|comet|night sky|\\bspace\\b|\\bmoon\\b|\\bstars?\\b|밤하늘"
   },
   {
    "id": "wp-nature",
@@ -786,7 +786,7 @@
    "group": "wallpaper",
    "wallpaper": true,
    "desc": "산과 숲, 들판과 호수 — 고요한 대자연의 풍경",
-   "wp_rx": "자연|산봉우리|봉우리|산의|산이|산과|산맥|설산|\\b산\\b|숲|나무|들판|초원|계곡|폭포|호수|시골|언덕|바위|사막|모래 언덕|단풍|nature|mountain|forest|meadow|valley|waterfall|river|lake|\\bhill\\b|desert|dune|landscape|scenic|wilderness|\\btree\\b"
+   "wp_rx": "자연|산봉우리|봉우리|산의|산이|산과|산맥|설산|\\b산\\b|숲|나무|들판|초원|계곡|폭포|호수|시골|언덕|바위|사막|모래 언덕|단풍|가을|봄|안개|nature|mountain|forest|meadow|valley|waterfall|river|lake|\\bhill\\b|desert|dune|landscape|scenic|wilderness|\\btree\\b|autumn|foliage|cliff|canyon|jungle|grass|field|creek|stream|misty"
   },
   {
    "id": "wp-ocean",
@@ -794,7 +794,7 @@
    "group": "wallpaper",
    "wallpaper": true,
    "desc": "파도와 해변, 수평선의 푸른 물결",
-   "wp_rx": "바다|바닷|해변|해안|파도|물결|수평선|해양|\\b섬\\b|해수면|ocean|beach|wave|coast|shoreline|island|surf|tropical"
+   "wp_rx": "바다|바닷|해변|해안|파도|물결|수평선|해양|\\b섬\\b|해수면|산호|ocean|beach|wave|coast|shoreline|island|surf|tropical|coral|reef|lagoon|tide|underwater"
   },
   {
    "id": "wp-sky",
@@ -802,7 +802,7 @@
    "group": "wallpaper",
    "wallpaper": true,
    "desc": "일몰과 일출, 구름이 빚는 하늘의 색",
-   "wp_rx": "노을|일몰|일출|석양|황혼|새벽|동트|하늘|구름|해질녘|sunset|sunrise|\\bsky\\b|cloud|dawn|dusk|twilight|golden hour"
+   "wp_rx": "노을|일몰|일출|석양|황혼|새벽|동트|하늘|구름|해질녘|무지개|sunset|sunrise|\\bsky\\b|cloud|dawn|dusk|twilight|golden hour|rainbow|sunbeam|sunlight|horizon|overcast|sunlit"
   },
   {
    "id": "wp-flowers",
@@ -810,7 +810,7 @@
    "group": "wallpaper",
    "wallpaper": true,
    "desc": "꽃잎과 정원, 부드러운 생명의 색",
-   "wp_rx": "꽃|장미|정원|꽃잎|꽃다발|튤립|해바라기|벚꽃|화분|flower|rose|garden|floral|blossom|petal|tulip"
+   "wp_rx": "꽃|장미|정원|꽃잎|꽃다발|튤립|해바라기|벚꽃|화분|수국|라벤더|flower|rose|garden|floral|blossom|petal|tulip|cherry blossom|sakura|sunflower|lavender|daisy|orchid|bouquet"
   },
   {
    "id": "wp-city",
@@ -818,7 +818,7 @@
    "group": "wallpaper",
    "wallpaper": true,
    "desc": "스카이라인과 건축의 기하학, 도시의 밤",
-   "wp_rx": "도시|건축|빌딩|스카이라인|다리|거리|타워|고층|랜드마크|골목|도로|교회|성당|박물관|city|architecture|building|skyline|bridge|street|urban|tower|downtown|cityscape|skyscraper|landmark|road"
+   "wp_rx": "도시|건축|빌딩|스카이라인|다리|거리|타워|고층|랜드마크|골목|도로|교회|성당|박물관|city|architecture|building|skyline|bridge|street|urban|tower|downtown|cityscape|skyscraper|landmark|road|alley|plaza|monument|highway|sidewalk"
   },
   {
    "id": "wp-minimal",
@@ -826,7 +826,7 @@
    "group": "wallpaper",
    "wallpaper": true,
    "desc": "선과 면, 기하학과 그라데이션의 절제된 아름다움",
-   "wp_rx": "미니멀|추상|기하|그라데이션|도형|디지털 아트|3d|3 차원|렌더링|cgi|입체|minimal|abstract|geometric|gradient|shape|render|digital art|marble|block"
+   "wp_rx": "미니멀|추상|기하|그라데이션|도형|디지털 아트|3d|3 차원|렌더링|cgi|입체|패턴|질감|minimal|abstract|geometric|gradient|shape|render|digital art|marble|block|pattern|texture|monochrome|spiral"
   },
   {
    "id": "wp-pastel",
@@ -834,7 +834,7 @@
    "group": "wallpaper",
    "wallpaper": true,
    "desc": "부드러운 색감과 아늑한 빛, 감성적인 분위기",
-   "wp_rx": "파스텔|부드러운|따뜻한|아늑|감성|핑크|분홍|살구|크림|베이지|연한|aesthetic|pastel|soft|warm|cozy|pink|peach|cream|muted|dreamy|gentle|아기자기"
+   "wp_rx": "파스텔|부드러운|따뜻한|아늑|감성|핑크|분홍|살구|크림|베이지|연한|라벤더|aesthetic|pastel|soft|warm|cozy|pink|peach|cream|muted|dreamy|gentle|아기자기|serene|blush|calm|lavender"
   },
   {
    "id": "wp-winter",
@@ -842,7 +842,7 @@
    "group": "wallpaper",
    "wallpaper": true,
    "desc": "눈 내린 풍경과 서리, 차가운 겨울 공기",
-   "wp_rx": "눈 덮|눈이|눈길|눈송이|겨울|서리|얼음|설경|snow|winter|frost|\\bice\\b|frozen"
+   "wp_rx": "눈 덮|눈이|눈길|눈송이|겨울|서리|얼음|설경|설원|snow|winter|frost|\\bice\\b|frozen|glacier|blizzard"
   }
  ]
 }

@@ -1334,7 +1334,13 @@ def _run_steps(a, node, roles, ephemeral, vault, vault_path, st, started):
     if a.photos > 0 and "photos" in roles:
         subprocess.run([sys.executable, str(ROOT / "scripts/collect/photo_collector.py"), "--node", node, "--per-theme", str(a.photos)], check=False)
         # Pexels 배경화면 — API 키 없이 공개 웹에서 증분 수집 (Playwright 가 없는 기기에서는 스크립트가 스스로 건너뜀)
-        subprocess.run([sys.executable, str(ROOT / "scripts/collect/pexels_wallpaper_collector.py"), "--node", node, "--per-query", "1"], check=False)
+        # 2026-12-20 확대: 검색어 6개 × 검색어당 2쪽(회차당 최대 12요청, 요청마다 새 컨텍스트·4~8초 간격) → 하루 12회면 최대 144쪽
+        # 넘기기까지 10분 상한 — 사이트가 느려져도 수집 단계가 노드 회차 전체를 잡아먹지 않게
+        try:
+            subprocess.run([sys.executable, str(ROOT / "scripts/collect/pexels_wallpaper_collector.py"), "--node", node,
+                            "--web", "--max-queries", "6", "--per-query", "2"], check=False, timeout=600)
+        except subprocess.TimeoutExpired:
+            print("[photos] Pexels 배경화면 수집이 10분 상한을 넘어 이번 회차에는 건너뜁니다", file=sys.stderr)
     if a.standardize > 0 and not a.no_upload and "standardize" in roles and not ephemeral:
         # R2 원본 백업은 계속 남을 외장하드(집)에만 — 곧 지울 기기에서는 하지 않는다
         # 업로드 전에 먼저 줄여 두면 이번 실행에서 바로 새 작품을 올릴 여유가 생긴다

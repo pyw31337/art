@@ -380,6 +380,9 @@ def rights_tier(w: dict) -> int:
 # 통합 테마·주제 목록 한 파일에 담는 최대 작품 수 (목록 파일 크기·저장소 용량 관리 — 좋은 작품부터 담는다)
 THEME_MAX = 1500
 TOPIC_MAX = 800
+# 배경화면(wp-*) 목록 상한 — Pexels 수집 확대(2026-12-20)로 1500 을 금방 넘어서 별도 상한을 둔다.
+# 4,000장이면 목록 JSON 약 1.7MB(압축 약 250KB) — wallpapers.html 은 60장씩 지연 렌더한다.
+WALLPAPER_THEME_MAX = 4000
 
 # 작품이 이보다 적은 소장처는 '미술관' 목록 맨 위에 따로 세우지 않고 '큐레이션 명작' 한 묶음으로 보여준다
 MINOR_MUSEUM_MAX = 49
@@ -1044,13 +1047,14 @@ def main():
         if len(members) < 12:
             new_theme_counts[t["id"]] = len(members)
             continue
+        full_n = len(members)  # 상한으로 잘라 넣기 전 실제 매칭 수 (테마 count 는 전체 수를 센다)
         npin = len(pins)
         if is_wp:
-            members = members[:npin] + wallpaper_order(members[npin:])[:THEME_MAX - npin]
+            members = members[:npin] + wallpaper_order(members[npin:])[:WALLPAPER_THEME_MAX - npin]
         else:
             members = members[:npin] + unified.interleave(sorted(members[npin:], key=unified.quality), key=lambda w: w.get("genre_code"))[:THEME_MAX - npin]
         by_theme[t["id"]] = members
-        meta = {"id": t["id"], "name": t["name"], "group": t["group"], "desc": t.get("desc", ""), "count": len(members), "mixed": 1}
+        meta = {"id": t["id"], "name": t["name"], "group": t["group"], "desc": t.get("desc", ""), "count": full_n if is_wp else len(members), "mixed": 1}
         if is_wp:
             meta["wallpaper"] = 1
             if t.get("wallpaper_all"):
@@ -1060,7 +1064,7 @@ def main():
         else:
             themes.append(meta)
             theme_ids[t["id"]] = meta
-        new_theme_counts[t["id"]] = len(members)
+        new_theme_counts[t["id"]] = full_n if is_wp else len(members)
     # 테마 대표 이미지: 또렷한 큰 썸네일 + 주인공(얼굴) 초점 — '초상' 썸네일이 몸통만 보이던 문제
     for t in themes:
         items = by_theme.get(t["id"]) or []
