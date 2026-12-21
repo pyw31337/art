@@ -1,0 +1,28 @@
+# 조각 명작 이미지 자체 보관 — GitHub 러너에서 위키미디어 사진을 받아 assets/sculpt 에 WebP 로 채우고 PR 을 올린다(이어받기).
+name: 조각 이미지 자체 보관
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow
+      - run: python scripts/ops/selfhost_sculptures.py
+      - name: 브랜치 올리고 PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git checkout -B bot/sculpt-selfhost
+          git add assets/sculpt
+          git diff --cached --quiet && { echo "변경 없음"; exit 0; }
+          git commit -m "chore(assets): 조각 명작 이미지 자체 보관 갱신"
+          git push -f origin bot/sculpt-selfhost
+          gh pr create --base main --head bot/sculpt-selfhost --title "chore(assets): 조각 명작 이미지 자체 보관" --body "자동 생성 — 위키미디어 사진을 WebP 로 보관합니다." || true

@@ -42,6 +42,10 @@ def cards():
 def offline():
     idx = json.loads((ROOT / "assets/thumbs/index.json").read_text(encoding="utf-8")) if (ROOT / "assets/thumbs/index.json").exists() else {"files": {}}
     by_path = {v["path"]: v for v in idx["files"].values()}
+    sc = ROOT / "assets/sculpt/index.json"   # 조각 자체 보관본(selfhost_sculptures.py)이 적어 두는 가로·세로
+    if sc.exists():
+        for fn, wh in json.loads(sc.read_text(encoding="utf-8")).items():
+            by_path["assets/sculpt/" + fn] = wh
     bad, warn, ok = [], [], 0
     for kind, e, need in cards():
         u = e.get("thumb") or ""
