@@ -1,13 +1,13 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261220T004406Z",
-  "observed_at": "2026-12-20T00:44:06.595891+00:00",
+  "run_id": "art-20261221T002918Z",
+  "observed_at": "2026-12-21T00:29:18.382398+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
     "collect": {
       "status": "partial",
-      "ok": 150,
+      "ok": 0,
       "per_source": {
         "aic": 0,
         "cma": 0,
@@ -15,7 +15,7 @@
         "si": 0,
         "eu": 0,
         "met": 0,
-        "wd": 150
+        "wd": 0
       },
       "failed_sources": []
     },
@@ -31,46 +31,46 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-20T00:41:57+00:00"
+      "built_at": "2026-12-21T00:27:08+00:00"
     }
   },
   "counts": {
-    "records": 94584,
-    "increment": 150,
+    "records": 94586,
+    "increment": 0,
     "by_source": {
       "curated": 33,
       "wd": 27998,
       "cma": 4878,
       "aic": 2612,
-      "met": 15084,
+      "met": 15086,
       "nga": 5431,
       "eu": 6930,
       "si": 6930,
       "emu": 24372,
       "cm": 316
     },
-    "images_on_r2": 83626,
+    "images_on_r2": 84525,
     "with_voice_audio": 142,
     "with_wikipedia": 955,
     "with_videos": 10227,
     "museums": 197,
     "museums_50plus": 155,
-    "photos": 42319,
+    "photos": 42924,
     "by_genre": {
       "modern": 10986,
       "painting": 40640,
       "sculpture": 1687,
       "print": 5255,
-      "object": 30856,
+      "object": 30858,
       "photo_art": 5160,
-      "photo": 40998,
+      "photo": 41603,
       "contemporary": 1321
     },
     "themes": 87,
     "topics": 119
   },
   "collector_node": "ci",
-  "note": "부분 수집: 메트로폴리탄 신규 0점 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점, 워싱턴 내셔널 갤러리 신규 0점, si 신규 0점, eu 신규 0점, 메트로폴리탄 신규 0점, 세계 미술관(위키데이터) 신규 150점 · 공개 작품 94,584점 · 사진 42,319장",
+  "note": "부분 수집: 메트로폴리탄 신규 0점 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점, 워싱턴 내셔널 갤러리 신규 0점, si 신규 0점, eu 신규 0점, 메트로폴리탄 신규 0점, 세계 미술관(위키데이터) 신규 0점 · 공개 작품 94,586점 · 사진 42,924장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
