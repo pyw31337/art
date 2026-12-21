@@ -233,3 +233,7 @@ select.sort { height: 44px; padding: 0 var(--lds-sp-8, 32px) 0 var(--lds-sp-4, 1
 /* 테마 탭 배경화면 그룹 → 비율별 배경화면 화면 링크 */
 .grp-link { color: var(--teal-d); font-weight: 700; margin-left: 6px; white-space: nowrap; }
 .grp-link:hover { text-decoration: underline; }
+
+/* 내 공간 탭(내 미술관·내 액자 설정·내 취향) — 현재 페이지 칩 */
+.jump { display: flex; flex-wrap: wrap; gap: var(--lds-sp-2, 8px); margin-top: var(--lds-sp-6, 24px); }
+.jump .chip[aria-current="page"] { background: var(--ink); color: var(--lds-canvas-1, #fff); border-color: var(--ink); }
