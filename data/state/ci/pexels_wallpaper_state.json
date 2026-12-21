@@ -1,4 +1,52 @@
 {
   "last_ingest": "2026-12-20T00:31:51+00:00",
-  "ingested_total": 1722
+  "ingested_total": 1722,
+  "web": {
+    "queries": {
+      "black wallpaper": {
+        "page": 3,
+        "done": false,
+        "last": "2026-12-21T00:16:40+00:00"
+      },
+      "night wallpaper": {
+        "page": 3,
+        "done": false,
+        "last": "2026-12-21T00:16:51+00:00"
+      },
+      "moody wallpaper": {
+        "page": 3,
+        "done": false,
+        "last": "2026-12-21T00:17:01+00:00"
+      },
+      "neon wallpaper": {
+        "page": 3,
+        "done": false,
+        "last": "2026-12-21T00:17:16+00:00"
+      },
+      "night city wallpaper": {
+        "page": 3,
+        "done": false,
+        "last": "2026-12-21T00:17:28+00:00"
+      },
+      "space wallpaper": {
+        "page": 3,
+        "done": false,
+        "last": "2026-12-21T00:17:40+00:00"
+      }
+    },
+    "last_queries": [
+      "black wallpaper",
+      "night wallpaper",
+      "moody wallpaper",
+      "neon wallpaper",
+      "night city wallpaper",
+      "space wallpaper"
+    ],
+    "last_pages": {
+      "ok": 12,
+      "blocked": 0
+    },
+    "last_stop": "ok"
+  },
+  "last_run": "2026-12-21T00:17:40+00:00"
 }
