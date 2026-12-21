@@ -162,7 +162,21 @@
   }
   const facets = () => get("facets.json");
   const stats = () => get("stats.json");
-  function list(ref) {
+  // 배경화면 목록 항목은 반복 필드를 덜어 낸 경량 형식(i·t·a·th·r·wp·wt·wo)이다.
+  // 화면 코드가 기대하는 im(2400px Pexels CDN)·m·y·q·g 를 여기서 한 번만 채운다.
+  function hydrateWpItems(items) {
+    for (const x of items || []) {
+      if (!x) continue;
+      if (x.wp === undefined) x.wp = 1;
+      if (x.y === undefined) x.y = "";
+      if (x.m === undefined) x.m = "Pexels";
+      if (x.q === undefined) x.q = 0;
+      if (x.g === undefined) x.g = "photo";
+      if (!x.im && x.th) x.im = String(x.th).replace(/([?&])w=\d+/, "$1w=2400");
+    }
+    return items;
+  }
+  async function list(ref, opts) {
     const [type, id] = String(ref || "special:highlights").split(":");
     // id가 빈 참조("theme:" 등)는 조용히 하이라이트로 바꾸지 않는다.
     // 불러오기가 실패하면 호출한 쪽이 이유와 다시 시도를 보여줘야 한다.
@@ -171,7 +185,31 @@
     if (type === "special" && id === "favorites") return favList(); // 즐겨찾기
     if (type === "search") return searchList(decodeURIComponent(String(ref).slice(7))); // 검색 결과 재생목록 ('search:우산')
     if (type === "work") return workList(id);                    // 한 점짜리 재생목록 ('work:<작품ID>' — 사진 상세 주소가 액자모드로 넘어올 때)
-    return get(`lists/${type}/${id}.json`);
+    const idx = await get(`lists/${type}/${id}.json`);
+    if (idx && idx.sharded) {
+      // 배경화면 테마는 페이지 샤드(lists/wp/<id>/<n>.json)로 나뉘어 있다 — 수만 장이어도 한 번에 받지 않는다.
+      hydrateWpItems(idx.items);
+      if (opts && opts.full === false) return idx;   // wallpapers.html: 0쪽(인덱스)만 받고 스크롤할 때 샤드를 이어 받는다
+      const pages = idx.pages || 1;
+      if (pages <= 1) return idx;
+      const base = idx.shard_base || ("wp/" + id);
+      const all = (idx.items || []).slice();
+      for (let p = 1; p < pages; p += 6) {           // 액자·컬렉션: 나머지 쪽을 합쳐 예전과 같은 전체 목록으로
+        const batch = [];
+        for (let q = p; q < Math.min(pages, p + 6); q++) batch.push(get(`lists/${base}/${q}.json`).then((d) => d.items || []));
+        for (const part of await Promise.all(batch)) all.push(...hydrateWpItems(part));
+      }
+      return Object.assign({}, idx, { items: all });
+    }
+    return idx;
+  }
+  // 배경화면 테마의 page 쪽(0 = 인덱스.items). LA.list(ref, {full:false}) 로 받은 인덱스를 넘긴다.
+  async function listShard(idx, page) {
+    if (!idx) return [];
+    if (!page) return idx.items || [];
+    const base = idx.shard_base || ("wp/" + idx.id);
+    const d = await get(`lists/${base}/${page}.json`);
+    return hydrateWpItems(d.items || []);
   }
   // 사진 상세 주소(w/<작품ID>.html)는 액자모드로 바로 넘어온다. 그때 쓸 한 점짜리 재생목록.
   // 목록 파일을 38,000개 더 만들지 않고, 이미 받아 둔 작품 상세(샤드)에서 그 자리에서 만든다.
@@ -1214,7 +1252,7 @@
     whenMotion((m) => { if (m.heartBurst) m.heartBurst(btn, { size: 60 }); });
   }, true);
 
-  window.LA = { errorBox, BASE, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
+  window.LA = { errorBox, BASE, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, listShard, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
                 searchTopics, searchList, matchConcepts, todayTheme, GENRE_NAMES, ccCredit,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC,
                 MOODS, moodNow, musicById, musicShort, musicSrc, MOVEMENTS, THEME_GROUPS, themeGroups, seasonNow, fmtDur, dayPick, crc32,

@@ -191,7 +191,7 @@
     <div class="grid" id="grid"></div>
     <div class="more-wrap"><button class="btn btn-ghost" id="more" hidden>더 보기</button></div>
   </main>
-  <script src="assets/app/core.js?v=20261220b"></script>
+  <script src="assets/app/core.js?v=20261221a"></script>
   <script>
   (async function () {
     const { icon, esc, img, fmt, qs } = LA;
@@ -205,7 +205,7 @@
     document.getElementById("grid").innerHTML = Array.from({ length: 8 }, () =>
       `<div class="work-tile" aria-hidden="true"><div class="frame lds-skeleton lds-skeleton--img"></div><p class="t lds-skeleton lds-skeleton--text"></p><p class="a lds-skeleton lds-skeleton--text"></p></div>`).join("");
     let data;
-    try { data = await LA.list(ref); } catch (e) {
+    try { data = await LA.list(ref, { full: false }); } catch (e) {
       // 알 수 없는 컬렉션: 스켈레톤 자국(인라인 height)을 지우고, 이유 + 다음 행동 2개를 보인다.
       // (예전에는 제목만 바뀌어 인라인 height:1.2em 때문에 버튼이 제목 2행과 겹쳤다.)
       document.getElementById("grid").innerHTML = "";
@@ -515,22 +515,36 @@
     }
 
     const PAGE = 48;
+    // 배경화면 테마는 페이지 샤드로 나뉜다(수만 장 대응) — 0쪽만 먼저 받고 더 볼 때 다음 샤드를 이어 받는다.
+    const isSharded = !!(data.sharded && data.pages > 1);
+    const totalPages = data.pages || 1;
+    let allItems = data.items.slice(), pagesLoaded = 0, gen = 0;
     let shown = 0, items = data.items.slice();
     let sortV = "default", docOnly = false;
     const grid = document.getElementById("grid"), more = document.getElementById("more");
     const yr = (x) => { const m = String(x.y || "").match(/\d{3,4}/); return m ? +m[0] : null; };
-    // 도슨트 필터(목록 항목의 s=한국어 해설 있음) + 정렬을 함께 적용한다.
-    function refilter() {
-      items = data.items.slice();
+    // 화면 비율 필터·전체 개수는 meta.orient_counts(전체 목록 기준 실측)로 정확히 센다.
+    const wallTotal = () => {
+      if (!isWall || !meta.orient_counts) return null;
+      if (orientV === "all") return data.count || 0;
+      return orientV === "portrait" ? (meta.orient_counts.p || 0) : (meta.orient_counts.l || 0);
+    };
+    function rebuildItems() {
+      items = allItems.slice();
       if (docOnly) items = items.filter((w) => w.s);
       if (isWall && orientV !== "all") items = items.filter((w) => (orientV === "portrait" ? (w.r || 1) < 0.95 : (w.r || 1) > 1.05));
       if (sortV === "old") items.sort((a, b) => (yr(a) ?? 1e4) - (yr(b) ?? 1e4));
       if (sortV === "new") items.sort((a, b) => (yr(b) ?? -1) - (yr(a) ?? -1));
       if (sortV === "title") items.sort((a, b) => a.t.localeCompare(b.t, "ko"));
+    }
+    // 도슨트 필터(목록 항목의 s=한국어 해설 있음) + 정렬을 함께 적용한다.
+    function refilter() {
+      rebuildItems();
       const prefix = isWall ? "배경화면" : docOnly ? (isPhoto ? "도슨트 있는 사진" : "도슨트 있는 작품") : (isPhoto ? "사진" : "작품");
       const suffix = (isWall || isPhoto ? "장" : "점") + (isWall ? (orientV === "portrait" ? " · 세로" : orientV === "landscape" ? " · 가로" : "") : "");
-      setCount(isWall || docOnly ? items.length : data.count, prefix, suffix);
-      draw(true);
+      const wt = wallTotal();
+      setCount(isWall || docOnly ? (wt != null ? wt : items.length) : data.count, prefix, suffix);
+      scheduleDraw(true);
     }
     // 해설 있는 작품이 한 점이라도 있을 때만 토글을 보인다.
     const docN = data.items.filter((w) => w.s).length;
@@ -572,13 +586,57 @@
         colH[k] += colW / (w.r || 1.25) + 76;  // 이미지 높이 + 제목·작가·여백 어림
       }
     }
-    function draw(reset) {
-      if (reset) { buildCols(); shown = 0; }
-      const chunk = items.slice(shown, shown + PAGE);
-      appendChunk(chunk);
-      shown += chunk.length;
-      more.hidden = shown >= items.length;
-      more.textContent = `더 보기 (${fmt(items.length - shown)}점 남음)`;
+    function updateMore() {
+      const known = wallTotal();
+      const pagesLeft = isSharded && pagesLoaded + 1 < totalPages;
+      const remaining = known != null ? Math.max(0, known - shown) : Math.max(0, items.length - shown);
+      more.hidden = (known != null ? remaining <= 0 : shown >= items.length && !pagesLeft) || (!pagesLeft && shown >= items.length);
+      more.disabled = false;
+      more.textContent = `더 보기 (${fmt(remaining)}${isWall || isPhoto ? "장" : "점"} 남음)`;
+    }
+    // 다음 샤드 한 쪽을 받아 합친다(중복 호출은 같은 약속을 기다린다).
+    let shardPromise = null;
+    function loadNextShard() {
+      if (!isSharded || pagesLoaded + 1 >= totalPages) return Promise.resolve(false);
+      if (shardPromise) return shardPromise;
+      const pnum = pagesLoaded + 1;
+      shardPromise = LA.listShard(data, pnum).then((part) => {
+        pagesLoaded = Math.max(pagesLoaded, pnum);
+        allItems.push(...part);
+        rebuildItems();
+        return true;
+      }).catch(() => false).finally(() => { shardPromise = null; });
+      return shardPromise;
+    }
+    let drawQueue = Promise.resolve();
+    let autoT = 0;
+    function autoMore() {
+      clearTimeout(autoT);
+      autoT = setTimeout(() => {
+        if (more.hidden) return;
+        const r = more.getBoundingClientRect();
+        if (r.top < innerHeight + 600 && r.bottom > -400) scheduleDraw(false);
+      }, 80);
+    }
+    function scheduleDraw(reset) {
+      if (reset) { buildCols(); shown = 0; gen += 1; }
+      const myGen = gen;
+      drawQueue = drawQueue.then(async () => {
+        // 더 그릴 항목이 없고 아직 안 받은 쪽이 있으면 그 쪽들을 받는다(비율 필터로 빈 쪽은 건너뜀).
+        while (isSharded && shown >= items.length && pagesLoaded + 1 < totalPages) {
+          more.textContent = "불러오는 중…";
+          const ok = await loadNextShard();
+          if (myGen !== gen) return;
+          if (!ok) { more.textContent = "불러오지 못했어요 · 다시 눌러 주세요"; more.disabled = false; return; }
+        }
+        if (myGen !== gen) return;
+        const chunk = items.slice(shown, shown + PAGE);
+        appendChunk(chunk);
+        shown += chunk.length;
+        updateMore();
+        autoMore();
+      });
+      return drawQueue;
     }
     // 창 너비가 바뀌어 열 수가 달라질 때만, 본 만큼을 원래 순서대로 다시 나눈다.
     let resizeT = null;
@@ -590,7 +648,13 @@
         buildCols(); appendChunk(keep);
       }, 200);
     });
-    document.getElementById("sort").addEventListener("change", (e) => { sortV = e.target.value; refilter(); });
+    document.getElementById("sort").addEventListener("change", (e) => {
+      sortV = e.target.value;
+      // 샤드 목록을 제목순 등으로 정렬하려면 전체 쪽이 필요하다 — 이때만 나머지를 이어 받는다.
+      if (isSharded && sortV !== "default") {
+        (async () => { while (pagesLoaded + 1 < totalPages) { if (!(await loadNextShard())) break; } refilter(); })();
+      } else refilter();
+    });
     document.querySelectorAll(".view-btn").forEach((btn) => btn.addEventListener("click", () => {
       const [mode, colsN] = btn.dataset.view.split("-");
       viewMode = mode; viewCols = +colsN;
@@ -598,10 +662,10 @@
       const keep = items.slice(0, shown);
       buildCols(); appendChunk(keep);
     }));
-    more.addEventListener("click", () => draw(false));
-    // 스크롤 끝에 가까워지면 자동으로 더 불러오기
-    new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && !more.hidden && draw(false)), { rootMargin: "600px" }).observe(more);
-    draw(true);
+    more.addEventListener("click", () => scheduleDraw(false));
+    // 스크롤 끝에 가까워지면 자동으로 더 불러오기(더 보기 버튼이 보일 때만)
+    new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && !more.hidden && scheduleDraw(false)), { rootMargin: "600px" }).observe(more);
+    refilter();  // 첫 화면: URL ?o= 비율 필터와 정확한 개수를 함께 적용한다
     LA.footer();
     LA.registerSW();
   })();

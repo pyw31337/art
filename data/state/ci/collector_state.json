@@ -1,17 +1,17 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-19T23:42:13+00:00"
+    "updated_at": "2026-12-21T00:04:08+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-19T23:42:39+00:00"
+    "updated_at": "2026-12-21T00:06:28+00:00"
   },
   "met": {
-    "next": 32,
+    "next": 34,
     "streams": {
       "topics": {
-        "word": 114,
+        "word": 136,
         "got": 799
       },
       "paintings:21": {
@@ -113,7 +113,7 @@
     },
     "works": 799,
     "done_streams": 14,
-    "updated_at": "2026-12-19T23:47:52+00:00"
+    "updated_at": "2026-12-21T00:11:33+00:00"
   },
   "wd": {
     "count": {
@@ -200,7 +200,7 @@
       "npm_taipei": 300,
       "palace_museum": 47
     },
-    "idx": 73,
+    "idx": 76,
     "exhausted": {
       "vatican": 0,
       "sansevero": 0,
@@ -228,7 +228,7 @@
       "seokguram": 0,
       "korean_masters": 0
     },
-    "updated_at": "2026-12-19T23:48:32+00:00"
+    "updated_at": "2026-12-21T00:15:57+00:00"
   },
   "nga": {
     "per_class": {
@@ -238,7 +238,7 @@
       "Photograph": 1500
     },
     "next_check": "2026-12-25T00:05:37.325328+00:00",
-    "updated_at": "2026-12-19T23:42:39+00:00"
+    "updated_at": "2026-12-21T00:06:28+00:00"
   },
   "eu": {
     "what:painting": {
@@ -658,7 +658,7 @@
       "cursor": "AoREQ3+F+b/6nwM/KS8xNTkyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnUG9zdGFsXzAwMDIwNF82ODYyNA==",
       "done": false
     },
-    "updated_at": "2026-12-19T23:42:39+00:00"
+    "updated_at": "2026-12-21T00:06:28+00:00"
   },
   "si": {
     "unit:SAAM": {
@@ -700,6 +700,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-19T23:42:39+00:00"
+    "updated_at": "2026-12-21T00:06:28+00:00"
   }
 }
