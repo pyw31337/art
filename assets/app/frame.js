@@ -488,6 +488,8 @@
   }
   function layout() {
     const vw = innerWidth, vh = innerHeight, vp = vh > vw;
+    // 전체화면(노치 맥 등)에서 100vh 가 실제 보이는 높이보다 커 아래가 잘리던 문제 — 보이는 크기를 그대로 쓴다
+    document.documentElement.style.setProperty("--app-w", vw + "px"); document.documentElement.style.setProperty("--app-h", vh + "px");
     if (S.auto) S.orient = vp ? "portrait" : "landscape"; // 모니터를 돌려 세우면 브라우저가 알려 주는 대로 따라간다
     const flip = !!Number(S.flip), want = S.orient === "portrait", need = want !== vp;
     R.classList.remove("r90", "r-90", "pillar", "wide", "flip");
