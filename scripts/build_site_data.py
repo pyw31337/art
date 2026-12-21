@@ -573,6 +573,13 @@ def main():
     #  미술관 API 에 없는 대표 조각(베일을 쓴 그리스도, 베르니니, 카노바, 로댕 …)을 한국어 해설과 함께 넣는다.
     #  사진 주소·라이선스는 scripts/enrich/commons_sculptures.py 가 공용 API 로 확인해 적어 둔 값을 그대로 쓴다.
     sculpt_db = load("curated_sculptures.json", {}) or {}
+
+    def _own(u):
+        """위키미디어 주소 → 자체 보관본(assets/sculpt/<sha256 앞 12자>.webp). 보관본이 없으면 원래 주소."""
+        if not u:
+            return u
+        rel = "assets/sculpt/" + hashlib.sha256(u.encode()).hexdigest()[:12] + ".webp"
+        return rel if (ROOT / rel).exists() else u
     sculpt_works: list[dict] = []
     for a in sculpt_db.get("sculptures", []):
         if not a.get("img") or not a.get("id"):
@@ -589,7 +596,7 @@ def main():
             "museum_id": a.get("museum_key") or None, "museum_label": clean(a.get("museum")),
             "source": "wd", "rights": rights,
             "source_url": a.get("source_url") or a.get("image_page") or "",
-            "img": a.get("img"), "thumb": a.get("thumb"), "w": a.get("w"), "h": a.get("h"),
+            "img": _own(a.get("img")), "thumb": _own(a.get("thumb")), "w": a.get("w"), "h": a.get("h"),
             "desc": clean(a.get("description")), "desc_en": "", "curator": real_note(a.get("curator_notes")),
             "tags": " ".join(a.get("aesthetic_elements") or []), "genre": "sculpture",
             "fame": a.get("fame") or 60, "object": True,  # 조각은 회화 목록(오늘의 명작·셔플)에 섞지 않는다
