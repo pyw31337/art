@@ -246,16 +246,6 @@ html[data-theme="dark"] .btn-white:hover { background: #2C2C2E; }
   font-size: var(--lds-fs-caption, 12px);
 }
 
-/* 숫자로 보는 컬렉션 — 홈 인사이트 카드 (facets/stats 집계, 추가 로드 없음) */
-.ins { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--lds-sp-4, 16px); }
-.ins-c { display: flex; flex-direction: column; gap: var(--lds-sp-2, 8px); background: var(--card); border: 1px solid var(--line); border-radius: var(--lds-r-xl, 24px); padding: var(--lds-sp-6, 24px); color: inherit; text-decoration: none; min-height: var(--lds-hit, 44px); }
-.ins-c:hover { border-color: var(--teal-d); }
-.ins-c .k { font-size: var(--lds-fs-sm, 13px); font-weight: 700; color: var(--teal-d); }
-.ins-c .v { font-family: var(--font-serif); font-size: var(--lds-fs-h2, 24px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.3; word-break: keep-all; }
-.ins-c .v b { font-variant-numeric: tabular-nums; }
-.ins-c .s { font-size: var(--lds-fs-sm, 13px); color: var(--mute); line-height: 1.55; word-break: keep-all; }
-@media (max-width: 960px) { .ins { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .ins { grid-template-columns: 1fr; } .ins-c { padding: var(--lds-sp-5, 20px); } }
 
 
 /* 2026-12-19 — 모바일 캐러셀 선택 버튼·오늘의 한 점 버튼 터치 44px */
@@ -266,3 +256,7 @@ html[data-theme="dark"] .btn-white:hover { background: #2C2C2E; }
 @media (max-width: 480px) {
   .today .act .btn { flex: none; height: 46px; min-height: 44px; }
 }
+
+/* 조각 섹션 머리: 액자 버튼 + 둘러보기 링크를 한 줄(좁으면 세로)로 */
+.sc-act { display: flex; align-items: center; gap: var(--lds-sp-4, 16px); flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 560px) { .sc-act { justify-content: flex-start; width: 100%; } .sc-act .btn { min-height: 44px; } }

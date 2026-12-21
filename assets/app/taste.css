@@ -1,6 +1,6 @@
 /* 렛츠아트 — 내 취향 (taste.css)
    종이 톤 + 구분선 + 큰 제목. 박스 겹치기 없이 여백으로 나눈다. */
-.twrap { padding: calc(var(--header-h) + 44px) var(--gutter) 96px; max-width: var(--lds-page-max, 1320px); margin: 0 auto; }
+.twrap { padding: calc(var(--header-h) + 44px) var(--gutter) 96px; max-width: calc(var(--maxw) + 2 * var(--gutter)); margin: 0 auto; }
 .thead { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--lds-sp-5, 20px); flex-wrap: wrap; padding-bottom: var(--lds-sp-6, 24px); border-bottom: 1px solid var(--line); }
 .thead .tey { font-size: var(--lds-fs-caption, 12px); font-weight: 800; letter-spacing: .16em; color: var(--teal-d); text-transform: uppercase; }
 .thead h1 { font-family: var(--font-serif); font-size: clamp(32px, 4.2vw, 48px); font-weight: 600; letter-spacing: -.045em; line-height: 1.16; margin: var(--lds-sp-2, 8px) 0 var(--lds-sp-3, 12px); }
@@ -84,3 +84,5 @@
   .tlstrip { grid-auto-columns: 96px; }
   .tlcard img { width: 96px; height: 96px; }
 }
+
+.twrap .jump { margin: 0 0 var(--lds-sp-6, 24px); }
