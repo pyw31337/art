@@ -3,9 +3,9 @@
   "host": "bag-yeong-uui-Macmini.local",
   "macos": "26.5.1",
   "python": "3.15.2",
-  "code": "5389500",
-  "started": "2026-12-16T21:17:33+00:00",
-  "finished": "2026-12-16T21:26:54+00:00",
+  "code": "120b259",
+  "started": "2026-12-18T07:52:02+00:00",
+  "finished": "2026-12-18T07:53:52+00:00",
   "roles": [
     "audio",
     "materialize",
@@ -14,29 +14,28 @@
   "ephemeral": true,
   "vault": "/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/art",
   "vault_disk": {
-    "free_gb": 3943.3,
+    "free_gb": 3941.7,
     "total_gb": 5000.6
   },
-  "local_free_gb": 27.3,
+  "local_free_gb": 53.4,
   "r2": true,
   "voice_engine": null,
   "local_ai": "apple",
   "materialize": {
-    "processed": 300,
-    "uploaded": 300,
+    "processed": 0,
+    "uploaded": 0,
     "vault_only": 0,
-    "failed": 0,
-    "missing_total": 14
+    "failed": 0
   },
   "ops": {
     "r2_limit_bytes": 30000000000,
     "r2_measured_bytes": 22495183603,
     "r2_measured_at": "2026-12-15T17:25:34+00:00",
-    "r2_room_bytes": 6591675387,
-    "r2_note": "R2 여유 6.59GB",
-    "git_ahead": 0,
+    "r2_room_bytes": null,
+    "r2_note": "푸시되지 않은 커밋 17개 — git 이 막혀 있어 원장이 서버에 반영되지 않으므로 R2 업로드를 멈춥니다",
+    "git_ahead": 17,
     "ledger": {
-      "media": 24934,
+      "media": 25534,
       "audio": 0,
       "desc_ko_ai": 0
     }
