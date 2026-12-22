@@ -27,7 +27,7 @@ elif [ "$1" == "--status" ]; then
   if [ -f ~/.letsart_vault_path ]; then
     VAULT_P="$(cat ~/.letsart_vault_path)"
   else
-    VAULT_P="/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/art"
+    VAULT_P="/Volumes/LETS-Developer/LETS_DATA_VAULT/services/art"
   fi
   python3 -c "
 import json, os

@@ -58,14 +58,16 @@ python3 scripts/node/letsart_node.py run          # 수동 1회 실행 (평소�
 
 로그: `~/Library/Logs/letsart-node.log`
 
-## 4. 회사 외장하드 → 집 외장하드 합치기
+## 4. 외장하드 두 대 합치기
+
+> 회사 외장하드는 2026-12 에 반납했다. 아래는 다른 외장하드를 합칠 때 쓰는 방법이다.
 
 두 외장하드를 집 아이맥에 같이 연결한 뒤:
 
 ```bash
 python3 scripts/vault/merge_vault.py \
   --src "/Volumes/회사외장하드/LETS_DATA_VAULT/services/art" \
-  --dst "/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/art" --dry-run   # 먼저 미리보기
+  --dst "/Volumes/LETS-Developer/LETS_DATA_VAULT/services/art" --dry-run   # 먼저 미리보기
 python3 scripts/vault/merge_vault.py --src "…회사…" --dst "…집…"                 # 실제 병합
 ```
 

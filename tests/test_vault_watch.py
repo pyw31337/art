@@ -67,6 +67,8 @@ with tempfile.TemporaryDirectory() as t:
     assert "소식이" in run({**good, "finished": ago(10)}, fine)[0]
     assert "이틀" in run(good, {})[0]
     assert "10GB" in run({**good, "vault_disk": {"free_gb": 10}}, fine)[0]
+    # 이미지 안쪽은 넉넉해도 담고 있는 외장하드가 차면 알린다
+    assert "40GB" in run({**good, "vault_disk": {"free_gb": 200, "host_free_gb": 40, "usable_gb": 40}}, fine)[0]
     got = run({**good, "vault_error": "'/Volumes/A B/x' 읽기 오류"}, {**fine, "problems": ["디스크 정밀 검사 실패"]})
     assert len(got) == 2 and "/Volumes" not in got[0], got
 
@@ -82,4 +84,22 @@ with tempfile.TemporaryDirectory() as t:
         write = staticmethod(lambda *a: V.saved.append(a))
     r2 = SimpleNamespace(get=lambda k: b"other")
     assert refill.fetch(r2, V, ("blobs", "a" * 64, "webp"))[0] == "해시 불일치" and not V.saved
+
+# 여유 공간: 디스크 이미지와 그것을 담은 외장하드 중 작은 쪽으로 단계를 정한다
+sys.path.insert(0, str(ROOT / "scripts/node"))
+import letsart_node as node  # noqa: E402
+from lib import vault as vlib  # noqa: E402
+with tempfile.TemporaryDirectory() as t:
+    root = Path(t) / "LETS_DATA_VAULT/services/art"
+    (root / "blobs").mkdir(parents=True)
+    (Path(t) / "LETS_DATA_VAULT/limery").mkdir()
+    (Path(t) / "UX").mkdir()
+    free = {}
+    gb = lambda p: SimpleNamespace(free=free["host" if Path(p).name == "UX" else "in"] * 1e9, total=1e12)  # noqa: E731
+    with mock.patch.object(vlib.platform, "system", return_value="Darwin"), mock.patch("shutil.disk_usage", gb), \
+         mock.patch.object(vlib, "_mounted_images", return_value=[(f"{t}/UX/x.sparsebundle", t)]):
+        for inner, host, want in ((200, 200, "ok"), (200, 60, "no_originals"), (200, 10, "stop"), (10, 200, "stop")):
+            free.update({"in": inner, "host": host})
+            assert node.vault_level(root) == (want, min(inner, host))
+    assert set(vh.usage(root)) == {"services/art/blobs", "그 밖"}
 print("볼트 매일 검사·감시·다시 채우기 테스트 통과")

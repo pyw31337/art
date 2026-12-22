@@ -57,7 +57,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from lib import catalog, media  # noqa: E402
 from lib.r2 import R2  # noqa: E402
-from lib.vault import PROBLEMS as VAULT_PROBLEMS, Vault, find_vault  # noqa: E402
+from lib.vault import PROBLEMS as VAULT_PROBLEMS, Vault, find_vault, room as vault_room  # noqa: E402
 
 UA = "Mozilla/5.0 LetsArt-Node/2.0 (+https://github.com/pyw31337/art)"
 USAGE = catalog.STATE / "r2_usage.json"
@@ -68,6 +68,15 @@ def budget_cfg() -> dict:
 
 
 # ------------------------------------------------------------------ git
+def vault_level(root: Path) -> tuple[str, float]:
+    """볼트 여유 단계: 'ok' | 'no_originals'(다시 받을 수 있는 원본 사본은 그만 쌓음) | 'stop'(새 이미지도 쓰지 않음)"""
+    cfg = catalog.load_json(catalog.CONFIG / "vault_budget.json", {}) or {}
+    free = vault_room(root)["usable_gb"]
+    if free < float(cfg.get("stop_below_gb", 30)):
+        return "stop", free
+    return ("no_originals" if free < float(cfg.get("keep_originals_above_gb", 80)) else "ok"), free
+
+
 def git(*args, check=True) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(ROOT), *args], text=True, capture_output=True, check=check)
 
@@ -706,6 +715,12 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
     if not vault:
         print("[materialize] 외장하드 볼트를 찾지 못해 건너뜁니다 (LETSART_VAULT_ROOT 또는 ~/.letsart_vault_path 확인)")
         return {"processed": 0}
+    level, free = ("ok", 0) if ephemeral else vault_level(vault.root)
+    if level == "stop":
+        print(f"[materialize] 저장 공간이 {free}GB 뿐이라 새 이미지를 받지 않습니다 (config/vault_budget.json) — 공간이 생기면 이어서 합니다")
+        return {"processed": 0, "vault_level": level}
+    if level == "no_originals":
+        print(f"[materialize] 저장 공간 {free}GB — 미술관에서 다시 받을 수 있는 원본 사본은 쌓지 않고 표시용 이미지만 저장합니다")
     swept = vault.sweep_tmp()  # 중단된 회차가 남긴 .part — 남은 이름이 다음 rename 을 막기도 한다
     if swept:
         print(f"[materialize] 이전 실행이 남긴 임시 파일 {swept}개를 정리했습니다")
@@ -722,7 +737,7 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
 
     ledger = catalog.node_dir(node) / "media.jsonl"
     vault_ledger = vault.root / "ledger" / node / "media.jsonl"
-    stats = {"processed": 0, "uploaded": 0, "vault_only": 0, "failed": 0}
+    stats = {"processed": 0, "uploaded": 0, "vault_only": 0, "failed": 0, "vault_level": level}
     rows = []
     met_over = met_url_overrides()
     if met_over:
@@ -760,7 +775,7 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
             orig_dst = vault.root / "originals" / "sources" / f"{wid}.{ext}"
             if marks.get("lowres"):
                 orig_dst = orig_dst.with_name(f"{wid}.preview.{ext}")  # 보관 미리보기는 원화 자리에 두지 않는다
-            if not orig_dst.exists():
+            if level == "ok" and not orig_dst.exists():
                 try:  # 원화 보관은 편의 기능 — 외장하드 사정으로 복사가 안 돼도 이번 작품 처리는 계속한다(다음 회차에 다시 보관)
                     orig_dst.parent.mkdir(parents=True, exist_ok=True)
                     tmp = orig_dst.with_suffix(f".{wid}.{ext}.part")
@@ -1044,8 +1059,7 @@ def write_heartbeat(node: str, roles: set, ephemeral: bool, vault_path, st: dict
     disk = None
     try:
         if vault_path:
-            u = _sh.disk_usage(str(vault_path))
-            disk = {"free_gb": round(u.free / 1e9, 1), "total_gb": round(u.total / 1e9, 1)}
+            disk = vault_room(Path(vault_path))
     except Exception:  # noqa: BLE001
         pass
     local = _sh.disk_usage(str(Path.home()))
@@ -1401,7 +1415,10 @@ def _run_steps(a, node, roles, ephemeral, vault, vault_path, st, started):
         # R2 원본 백업은 계속 남을 외장하드(집)에만 — 곧 지울 기기에서는 하지 않는다
         # 업로드 전에 먼저 줄여 두면 이번 실행에서 바로 새 작품을 올릴 여유가 생긴다
         from standardize_r2 import standardize  # scripts/node/standardize_r2.py
-        standardize(node, vault, R2(), a.standardize)
+        if vault and vault_level(vault.root)[0] != "ok":
+            print("[표준화] 저장 공간이 부족해 원본을 백업할 수 없으므로 이번에는 건너뜁니다")
+        else:
+            standardize(node, vault, R2(), a.standardize)
     if "materialize" in roles and not a.only:
         st.update(materialize(node, vault, a.limit, not a.no_upload, ephemeral))  # st 는 호출자(run_steps)와 같은 dict 유지
     voice_job = (Path.home() / "Library/LaunchAgents/com.letsart.voice.plist").exists()

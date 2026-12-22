@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BEAT_MAX_H, CHECK_MAX_H, FREE_MIN_GB = 9, 52, 25
+BEAT_MAX_H, CHECK_MAX_H = 9, 52
 
 
 def load(p: Path) -> dict:
@@ -30,6 +30,7 @@ def hours(iso, now) -> float:
 
 def problems(root: Path, now: datetime) -> list[str]:
     out = []
+    low = load(root / "config" / "vault_budget.json").get("keep_originals_above_gb", 80)
     for node, cfg in (load(root / "config" / "nodes.json").get("nodes") or {}).items():
         if not cfg.get("active") or not cfg.get("materialize") or cfg.get("ephemeral"):
             continue   # 오래 남는 볼트를 가진 기기만 본다
@@ -40,9 +41,10 @@ def problems(root: Path, now: datetime) -> list[str]:
             out.append(f"{name}: 수집 작업 소식이 {BEAT_MAX_H}시간 넘게 없습니다 (마지막 {beat.get('finished') or '없음'})")
         if beat.get("vault_error"):
             out.append(f"{name}: 볼트를 쓸 수 없어 내장 디스크에 임시로 모으는 중입니다 — {beat['vault_error']}")
-        free = (beat.get("vault_disk") or {}).get("free_gb")
-        if free is not None and free < FREE_MIN_GB:
-            out.append(f"{name}: 볼트 여유 공간이 {free}GB 뿐입니다")
+        disk = beat.get("vault_disk") or {}
+        free = disk.get("usable_gb", disk.get("free_gb"))   # 디스크 이미지를 담은 외장하드의 여유까지 본 값
+        if free is not None and free < low:
+            out.append(f"{name}: 볼트에 쓸 수 있는 공간이 {free}GB 뿐입니다 ({low}GB 아래면 원본 사본 저장을 멈춥니다)")
         out += [f"{name}: {p}" for p in health.get("problems") or []]
         if hours(health.get("checked_at"), now) > CHECK_MAX_H:
             out.append(f"{name}: 볼트 정밀 검사가 이틀 넘게 없습니다 (마지막 {health.get('checked_at') or '없음'})")

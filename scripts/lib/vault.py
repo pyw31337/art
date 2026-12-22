@@ -101,6 +101,24 @@ def ensure_vault_image() -> Path | None:
     return None
 
 
+def room(root: Path) -> dict:
+    """볼트에 실제로 더 쓸 수 있는 공간(GB). 볼트가 디스크 이미지면 이미지를 담은 외장하드의 여유도 함께 본다.
+
+    이미지 안쪽은 넉넉해 보여도 담고 있는 외장하드가 꽉 차면 쓰기가 끊겨 이미지가 깨진다."""
+    import shutil
+    u = shutil.disk_usage(root)
+    out = {"free_gb": round(u.free / 1e9, 1), "total_gb": round(u.total / 1e9, 1)}
+    if platform.system() == "Darwin":
+        for img, mnt in _mounted_images():
+            if Path(mnt) in (root, *root.parents):
+                try:
+                    out["host_free_gb"] = round(shutil.disk_usage(Path(img).parent).free / 1e9, 1)
+                except OSError:
+                    pass
+    out["usable_gb"] = min(out["free_gb"], out.get("host_free_gb", out["free_gb"]))
+    return out
+
+
 VAULT_DIRS = ("blobs", "thumbs", "audio", "metadata", "ledger", "manifests", "checkpoints/tmp", "logs")
 PROBLEMS: list[str] = []   # 이번 실행에서 건너뛴 고장 난 볼트 (하트비트에 남긴다)
 
@@ -184,7 +202,7 @@ def find_vault(explicit: str | None = None, node: str | None = None) -> Path | N
     if node == "macmini":
         raise RuntimeError(
             "[RULE #78 VIOLATION] 회사 맥미니에는 로컬 SSD 용량이 없습니다. "
-            "외장하드(/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/art)가 반드시 마운트되어 있어야 합니다."
+            "외장하드 볼트(LETS_DATA_VAULT/services/art)가 연결돼 있어야 합니다."
         )
 
     # 아이맥(imac) 노드: 외장하드가 아직 연결되지 않았을 때 로컬 스테이징 허용
