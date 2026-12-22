@@ -124,5 +124,11 @@
     "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=NPG-NPG_75_28Lincolns-000002&max=1920: HTTP Error 404: Not Found",
     "at": "2026-12-16T05:30:35+00:00",
     "n": 3
+  },
+  "aic_13111": {
+    "url": "https://www.artic.edu/iiif/2/c86ca27c-46ad-77af-c9db-74015974da9a/full/843,/0/default.jpg",
+    "why": "image file is truncated (4 bytes not processed)",
+    "at": "2026-12-22T15:32:35+00:00",
+    "n": 3
   }
 }
