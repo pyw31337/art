@@ -11,7 +11,6 @@ R2 읽기만 하고(목록 Class A 약 200회 + 파일당 Class B 1회) R2 에�
 """
 import argparse
 import json
-import shutil
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -20,10 +19,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lib import catalog, media  # noqa: E402
 from lib.r2 import R2  # noqa: E402
-from lib.vault import Vault, vault_problem  # noqa: E402
+from lib.vault import Vault, room, vault_problem  # noqa: E402
 
 PREFIX = "att/v1/blobs/"
-MIN_FREE_GB = 25  # 볼트가 놓인 디스크가 가득 차면 볼트 전체가 위험해진다
+MIN_FREE_GB = 30  # 볼트가 놓인 디스크가 가득 차면 볼트 전체가 위험해진다 (이미지를 담은 외장하드의 여유까지 본다)
 
 
 def wanted(catalog_dir: Path) -> dict:
@@ -109,7 +108,7 @@ def main() -> int:
         for i in range(0, len(todo), 240):
             if time.time() > end:
                 stopped = "시간 상한"
-            elif shutil.disk_usage(vault.root).free < MIN_FREE_GB * 1e9:
+            elif room(vault.root)["usable_gb"] < MIN_FREE_GB:
                 stopped = f"디스크 여유 {MIN_FREE_GB}GB 미만"
             if stopped:
                 break

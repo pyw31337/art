@@ -110,7 +110,7 @@ $ git pull
 
 ### 3-3. 외장하드 확인
 ```bash
-$ ls "/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/art"
+$ ls "/Volumes/LETS-Developer/LETS_DATA_VAULT/services/art"
 ```
 `blobs metadata checkpoints …` 가 보이면 됩니다. 이름이 다르면 실제 경로를 `~/.letsart_vault_path` 에 적어 두세요:
 `echo "/Volumes/<하드이름>/LETS_DATA_VAULT/services/art" > ~/.letsart_vault_path`

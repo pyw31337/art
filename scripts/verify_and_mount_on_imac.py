@@ -46,7 +46,7 @@ def find_vault():
     if home_candidate.exists():
         return str(home_candidate)
 
-    return "/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/art"
+    return "/Volumes/LETS-Developer/LETS_DATA_VAULT/services/art"
 
 def compute_sha256(filepath):
     h = hashlib.sha256()

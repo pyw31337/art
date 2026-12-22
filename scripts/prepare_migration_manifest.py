@@ -36,7 +36,7 @@ def find_vault_root():
             candidate = os.path.join(volumes, v, "LETSART_MASTER_VAULT")
             if os.path.exists(candidate):
                 return candidate
-    return "/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/art"
+    return "/Volumes/LETS-Developer/LETS_DATA_VAULT/services/art"
 
 def compute_file_sha256(filepath):
     h = hashlib.sha256()

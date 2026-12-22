@@ -11,6 +11,7 @@ import os
 import platform
 import plistlib
 import subprocess
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -65,6 +66,25 @@ def _probe(root: Path) -> str | None:
         return f"쓰기 시험 실패: {e.strerror}"
 
 
+def usage(root: Path) -> dict:
+    """폴더별 차지하는 용량(GB) — 무엇이 공간을 쓰는지 보고 정리 순서를 정하기 위한 실측. 오래 걸리면 비워 둔다."""
+    out, dirs = {}, [d for d in sorted(root.iterdir()) if d.is_dir()]
+    if root.parent.name == "services":   # 같은 볼트를 쓰는 다른 서비스와 백업 묶음
+        dirs += [d for d in sorted(root.parent.iterdir()) if d.is_dir() and d != root]
+        dirs += [d for d in sorted(root.parent.parent.iterdir()) if d.is_dir() and d != root.parent]
+    base = root.parent.parent if root.parent.name == "services" else root
+    end = time.time() + 900
+    for d in dirs:
+        try:
+            r = subprocess.run(["du", "-sk", str(d)], capture_output=True, text=True, timeout=max(1, end - time.time()))
+            rel = d.relative_to(base).as_posix()
+            key = rel if rel.startswith("services/") or base == root else "그 밖"   # 공개 저장소라 다른 폴더 이름은 적지 않는다
+            out[key] = round(out.get(key, 0) + int(r.stdout.split()[0]) * 1024 / 1e9, 2)
+        except (OSError, ValueError, IndexError, subprocess.TimeoutExpired):
+            continue
+    return out
+
+
 def due(prev: dict | None) -> bool:
     """이상이 있었으면 매 회차 다시 보고, 정상이면 20시간에 한 번만 본다"""
     if not prev or not prev.get("ok"):
@@ -110,5 +130,5 @@ def check(root: Path, prev: dict | None = None) -> dict:
         base[k] = max(was, n)
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     return {"checked_at": now, "ok": not problems, "problems": problems, "fsck": fsck, "volume": uuid,
-            "counts": counts, "base": base,
+            "counts": counts, "base": base, "usage_gb": usage(root),
             "bad_since": None if not problems else prev.get("bad_since") or now}

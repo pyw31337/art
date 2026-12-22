@@ -1,5 +1,7 @@
 # 회사 → 집 이관 안내 (2026-11-30)
 
+> **2026-12-23**: 회사 외장하드를 반납했다. 외장하드 복사 단계(C·D·E)는 끝난 일이며, 지금 계획은 아래 [2026-12-23 결정](#2026-12-23-결정-회사-외장하드-없이-복구한다)을 따른다.
+
 오늘 할 일: 회사 맥미니·회사 외장하드의 렛츠아트 데이터와 자동화를 **집 아이맥·개인 외장하드**로 옮긴다.
 당분간은 두 대가 함께 돌고, 확인이 끝나면 회사 맥미니를 끈다.
 
@@ -99,21 +101,33 @@ python3 scripts/node/letsart_node.py retire office-macmini   # 아무 기기에�
 - 회사 맥미니에서 예약 실행까지 지우려면: `bash scripts/node/uninstall_launchd.sh`, 키 파일은 `rm -f ~/.letsart/r2.env`.
 - B 에서 내보낸 다른 서비스 자동 실행도 회사 쪽에서 `launchctl unload ~/Library/LaunchAgents/<이름>.plist` 로 끕니다.
 
-## ⛔ 2026-12-22 점검: 회사 외장하드를 아직 지우지 마세요
-집 아이맥의 볼트(`LETS-Developer` 디스크 이미지)가 **손상돼 복구할 수 없습니다**(`diskutil verifyVolume`: object map is invalid). 12/1 복사 때는 정상이었고 그 뒤에 손상됐습니다.
-폴더 99곳에서 최소 12만 개 항목이 읽히지 않습니다(렛츠아트 대부분, 렛츠로 원문 폴더 60여 곳, 라임리·뉴스·렛츠인슈 일부). 회사 외장하드가 정상 사본일 수 있으므로 아래가 모두 끝나기 전에는 E(지우기)와 H(종료)를 하지 않습니다.
-1. 정상 디스크에 새 볼트를 만든다. 지금 쓰는 디스크 이미지(exFAT 위의 sparsebundle)는 재사용하지 않는다.
-2. 회사 외장하드 → 새 볼트로 복사(C)하고, `verify_copy.py --hash` 로 **전부** 해시 검증한다(D).
-3. 손상된 볼트에서 아직 읽히는 파일 중 12/1 이후 새로 생긴 것을 `rsync --ignore-existing` 으로 더한다.
-4. 새 볼트에서 `diskutil verifyVolume` 이 정상으로 끝나는지 확인한다.
-5. 아이맥 예약 실행이 하루 이상 정상(`fleet` 에 오류 없음)인 것을 본 뒤 H 로 간다.
+## 2026-12-23 결정: 회사 외장하드 없이 복구한다
+회사 외장하드는 **반납했고**, 새 디스크도 사지 않는다. A~E 단계와 "회사 하드에서 다시 복사" 계획은 더 이상 쓰지 않는다. 가진 것은 집 아이맥, 외장하드 UX550A(1TB) 한 대, R2 뿐이다.
 
-볼트가 고장 나 있는 동안 아이맥 렛츠아트 노드는 볼트에 쓰지 않고 `~/LETS_DATA_STAGING` 에 모으며, 정상 볼트가 연결되면 자동으로 합친다.
+지금 상태
+- 새 볼트 `UX550A/Developer/LETS-Developer.sparsebundle`: 정상. 매일 정밀 검사한다(`scripts/lib/vault_health.py`, 알림 `vault_watch.yml`).
+- 손상된 옛 볼트 `UX550A/Developer/OLD-DAMAGED-vault-20261222.sparsebundle`: **아직 지우지 않는다.** 폴더 99곳에서 최소 12만 항목이 읽히지 않는다.
+
+복구 순서
+1. R2 에 있는 이미지·음성: `python3 scripts/vault/refill_from_r2.py --dry-run` 으로 양을 보고 `--minutes 100` 으로 채운다(이어받기).
+2. R2 에도 없는 표시용 이미지: 원본 주소가 있는 작품은 수집기가 미술관에서 다시 받는다. 목록은 볼트 `manifests/refill_absent.json`.
+3. 옛 볼트를 읽기 전용으로 열어, 읽히는 파일 중 새 볼트에 없는 것만 건진다(`rsync --ignore-existing`).
+4. 다른 서비스 폴더(렛츠로 원문, 라임리, 뉴스, 렛츠인슈)는 각 서비스의 원천이나 서버 사본과 대조한다. 서버에도 원천에도 없는 것이 있으면 목록으로 남긴다.
+5. 3·4 가 끝나고 새 볼트 검사가 정상인 것을 본 뒤, **영우님 확인을 받고** 옛 볼트를 지운다. 이때 외장하드 공간이 가장 크게 돌아온다.
+
+공간 규칙 (`config/vault_budget.json`)
+- 볼트는 디스크 이미지라 안쪽 여유와 외장하드 여유가 다르다. 항상 둘 중 작은 값으로 판단한다.
+- 80GB 아래: 미술관에서 다시 받을 수 있는 원본 사본(`originals/sources`)을 더 쌓지 않는다. 표시용 이미지와 R2 업로드는 계속한다.
+- 30GB 아래: 새 이미지도 받지 않는다. 외장하드가 꽉 차면 볼트가 다시 깨질 수 있다.
+- 무엇이 공간을 쓰는지는 `data/state/home-imac/vault_health.json` 의 `usage_gb` 에 매일 적힌다.
+- 볼트 안에서 파일을 지워도 디스크 이미지 크기는 바로 줄지 않는다. 볼트를 꺼낸 뒤 `hdiutil compact` 를 해야 외장하드 공간이 돌아온다.
+
+회사 맥미니는 임시 노드라 외장하드가 없어도 임시 폴더로 돌고, 결과는 R2·GitHub 에만 남긴다. 맥미니까지 반납하면 H 단계(`retire`)를 한다.
 
 ## 12월 운영 (반납 전까지 두 대 병행)
-- 회사 외장하드·로컬 데이터는 개인 외장하드로 백업 완료(12/1). 회사 맥미니는 **임시 노드**로 계속 돌며 결과는 R2·GitHub 에만 남긴다.
+- 회사 맥미니는 **임시 노드**로 계속 돌며 결과는 R2·GitHub 에만 남긴다.
 - 두 기기 상태를 한 번에 점검: `python3 scripts/node/letsart_node.py fleet` (각 기기가 실행마다 `data/state/<노드>/heartbeat.json` 을 올린다. 6시간 넘게 보고가 없으면 ⚠)
-- 반납 직전 순서: ① `retire office-macmini` ② 회사에서 `bash scripts/node/uninstall_launchd.sh` ③ `rm -f ~/.letsart/r2.env` ④ B 단계로 내보낸 다른 자동 실행 해제 ⑤ 회사 외장하드 초기화
+- 반납 직전 순서: ① `retire office-macmini` ② 회사에서 `bash scripts/node/uninstall_launchd.sh` ③ `rm -f ~/.letsart/r2.env` ④ B 단계로 내보낸 다른 자동 실행 해제
 
 ## 확인 명령
 ```bash
