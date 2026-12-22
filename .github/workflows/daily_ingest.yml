@@ -177,7 +177,7 @@ jobs:
         run: pip install --quiet Pillow==11.0.0 hanja==0.15.1
 
       - name: Build site data (1st pass, so enrichers see every new work)
-        timeout-minutes: 3
+        timeout-minutes: 10
         run: python scripts/build_site_data.py
 
       - name: Enrich with Wikidata / Wikipedia
@@ -311,7 +311,7 @@ jobs:
         run: python scripts/enrich/extract_palettes.py --budget 400
 
       - name: Build site data (2nd pass, with enrichment)
-        timeout-minutes: 4
+        timeout-minutes: 10
         run: python scripts/build_site_data.py
 
       - name: Cache artist thumbnails to R2 (240px WebP)
@@ -324,7 +324,7 @@ jobs:
           python scripts/media/cache_avatars.py --limit 320   # 7분 안에 끝나는 양 (400은 7분을 넘겼다)
 
       - name: Build site data (3rd pass, final)
-        timeout-minutes: 4
+        timeout-minutes: 10
         run: python scripts/build_site_data.py
 
       - name: Check R2 connection & measure usage (needs R2 secrets)
