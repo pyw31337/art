@@ -17,7 +17,7 @@
 .hx h1 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(32px, 4.45vw, 48px); line-height: 1.16; letter-spacing: -0.05em; margin: var(--lds-sp-5, 20px) 0 var(--lds-sp-5, 20px); }
 .hx .hc p { font-size: var(--lds-fs-lg, 17px); line-height: 1.65; color: rgba(255,255,255,.86); max-width: 34em; }
 .hx .cta { display: flex; gap: var(--lds-sp-3, 12px); margin-top: var(--lds-sp-8, 32px); flex-wrap: wrap; }
-.hx .cta .btn { height: 52px; padding: 0 var(--lds-sp-6, 24px); }
+.hx .cta .btn { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-6, 24px); }
 .hx .rail { position: absolute; z-index: 2; right: var(--gutter); bottom: 150px; display: flex; gap: var(--lds-sp-4, 16px); align-items: flex-end; }
 .hx .rail button { display: flex; flex-direction: column; align-items: stretch; gap: 6px; flex: 0 0 118px; width: 118px; min-width: 118px; color: rgba(255,255,255,.72); font-size: var(--lds-fs-caption, 12px); font-weight: 600; text-align: left; line-height: 1.4; }
 .hx .rail .im { width: 100%; height: 70px; border-radius: var(--lds-r-md, 10px); overflow: hidden; margin-bottom: var(--lds-sp-3, 12px); opacity: .72; transition: opacity .2s; background: rgba(255,255,255,.08); }
@@ -70,7 +70,7 @@
 .today .by span { color: var(--mute); font-weight: 400; margin-left: var(--lds-sp-2, 8px); }
 .today .q { font-family: var(--font-serif); font-size: var(--lds-fs-lg, 17px); line-height: 1.75; color: var(--ink-2); margin: var(--lds-sp-6, 24px) 0 var(--lds-sp-6, 24px); padding-top: var(--lds-sp-6, 24px); border-top: 1px solid var(--line); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .today .act { margin-top: auto; display: flex; gap: var(--lds-sp-2, 8px); flex-wrap: wrap; }
-.today .act .btn { height: 46px; font-size: var(--lds-fs-body, 15px); padding: 0 var(--lds-sp-5, 20px); }
+.today .act .btn { height: var(--lds-btn-h, 40px); font-size: var(--lds-fs-body, 15px); padding: 0 var(--lds-sp-5, 20px); }
 .doc { background: var(--card); border-radius: var(--r-xl); padding: var(--lds-sp-8, 32px) var(--lds-sp-6, 24px) var(--lds-sp-4, 16px); }
 .doc h3 { font-family: var(--font-serif); font-size: var(--lds-fs-h2, 24px); font-weight: 600; letter-spacing: -0.04em; }
 .doc .sub { font-size: var(--lds-fs-body, 15px); color: var(--mute); margin: var(--lds-sp-2, 8px) 0 var(--lds-sp-4, 16px); display: flex; align-items: baseline; justify-content: space-between; gap: var(--lds-sp-3, 12px); }
@@ -135,7 +135,7 @@
   .hx .hc p { display: none; }
   .hx h1 { font-size: var(--lds-fs-h1, 32px); margin: var(--lds-sp-4, 16px) 0 var(--lds-sp-3, 12px); }
   .hx .cta { margin-top: var(--lds-sp-5, 20px); }
-  .hx .cta .btn { height: 46px; font-size: var(--lds-fs-body, 15px); padding: 0 var(--lds-sp-5, 20px); }
+  .hx .cta .btn { height: var(--lds-btn-h, 40px); font-size: var(--lds-fs-body, 15px); padding: 0 var(--lds-sp-5, 20px); }
   .hx .rail { display: flex; left: 20px; right: auto; bottom: 40px; gap: var(--lds-sp-2, 8px); }
   .hx .rail button { width: 50px; font-size: 0; }
   .hx .rail .im { height: 34px; border-radius: var(--lds-r-sm, 6px); margin-bottom: 0; }
@@ -149,7 +149,7 @@
   .moodbar > div:nth-child(2) { flex: 1; }
   .moodbar h3 { font-size: var(--lds-fs-h3, 20px); }
   .moodbar .m { font-size: var(--lds-fs-caption, 12px); }
-  .moodbar .go { margin: 0; width: 100%; height: 48px; }
+  .moodbar .go { margin: 0; width: 100%; height: var(--lds-btn-h, 40px); }
   .today { grid-template-columns: 1fr; }
   .today .ph { min-height: 0; height: 300px; }
   .today .tx { padding: var(--lds-sp-6, 24px); }
@@ -250,13 +250,13 @@ html[data-theme="dark"] .btn-white:hover { background: #2C2C2E; }
 
 /* 2026-12-19 — 모바일 캐러셀 선택 버튼·오늘의 한 점 버튼 터치 44px */
 @media (max-width: 820px) {
-  .hx .rail button { min-height: 44px; align-items: center; }
+  .hx .rail button { min-height: 36px; align-items: center; }
   .hx .rail .im { height: 40px; }
 }
 @media (max-width: 480px) {
-  .today .act .btn { flex: none; height: 46px; min-height: 44px; }
+  .today .act .btn { flex: none; height: var(--lds-btn-h, 40px); min-height: var(--lds-btn-h, 40px); }
 }
 
 /* 조각 섹션 머리: 액자 버튼 + 둘러보기 링크를 한 줄(좁으면 세로)로 */
 .sc-act { display: flex; align-items: center; gap: var(--lds-sp-4, 16px); flex-wrap: wrap; justify-content: flex-end; }
-@media (max-width: 560px) { .sc-act { justify-content: flex-start; width: 100%; } .sc-act .btn { min-height: 44px; } }
+@media (max-width: 560px) { .sc-act { justify-content: flex-start; width: 100%; } .sc-act .btn { min-height: var(--lds-btn-h, 40px); } }

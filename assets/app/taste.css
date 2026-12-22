@@ -14,7 +14,7 @@
 .tempty h2 { font-family: var(--font-serif); font-size: clamp(20px, 2.6vw, 24px); font-weight: 600; letter-spacing: -.03em; margin-bottom: var(--lds-sp-3, 12px); }
 .tempty p { color: var(--ink-2); font-size: var(--lds-fs-body, 15px); line-height: 1.75; max-width: 66ch; }
 .tactions { display: flex; gap: var(--lds-sp-3, 12px); flex-wrap: wrap; margin-top: var(--lds-sp-5, 20px); }
-.tbtn { display: inline-flex; align-items: center; height: 44px; padding: 0 var(--lds-sp-5, 20px); border-radius: var(--lds-r-full, 999px); background: var(--teal-d); color: #fff; font-size: var(--lds-fs-body, 15px); font-weight: 700; }
+.tbtn { display: inline-flex; align-items: center; height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-5, 20px); border-radius: var(--lds-r-full, 999px); background: var(--teal-d); color: #fff; font-size: var(--lds-fs-body, 15px); font-weight: 700; }
 .tbtn:hover { background: #244A4B; }
 .tbtn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-2); }
 .tbtn.ghost:hover { border-color: var(--ink); background: transparent; }

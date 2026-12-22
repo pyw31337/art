@@ -138,10 +138,10 @@ details.more[open] summary::before { content: "−"; }
 .sum dd { font-weight: 700; text-align: right; }
 .sum .tot { border: 0; padding-top: var(--lds-sp-4, 16px); }
 .sum .tot dd { font-size: var(--lds-fs-lg, 17px); }
-.go { width: 100%; margin-top: var(--lds-sp-5, 20px); height: 60px; border-radius: var(--lds-r-xl, 24px); background: var(--teal-d); color: var(--accent-ink, #fff); display: flex; align-items: center; justify-content: center; gap: var(--lds-sp-3, 12px); font-size: var(--lds-fs-lg, 17px); font-weight: 800; }
+.go { width: 100%; margin-top: var(--lds-sp-5, 20px); height: 48px; border-radius: var(--lds-r-xl, 24px); background: var(--teal-d); color: var(--accent-ink, #fff); display: flex; align-items: center; justify-content: center; gap: var(--lds-sp-3, 12px); font-size: var(--lds-fs-lg, 17px); font-weight: 800; }
 .go:hover { background: var(--accent-hover); }
 .go[disabled] { opacity: .5; }
-.cast { width: 100%; margin-top: var(--lds-sp-3, 12px); height: 50px; border-radius: var(--lds-r-lg, 16px); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: var(--lds-fs-body, 15px); font-weight: 700; color: var(--ink-2); }
+.cast { width: 100%; margin-top: var(--lds-sp-3, 12px); height: 44px; border-radius: var(--lds-r-lg, 16px); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: var(--lds-fs-body, 15px); font-weight: 700; color: var(--ink-2); }
 .cast:hover { border-color: var(--ink-2); }
 .tip { font-size: var(--lds-fs-sm, 13px); color: var(--mute); margin-top: var(--lds-sp-4, 16px); text-align: center; line-height: 1.6; }
 
@@ -170,8 +170,8 @@ details.more[open] summary::before { content: "−"; }
   .pvc .sum div { border: 0; padding: 0; font-size: var(--lds-fs-caption, 12px); gap: var(--lds-sp-1, 4px); }
   .pvc .sum .tot { padding: 0; }
   .pvc .sum .tot dd { font-size: var(--lds-fs-caption, 12px); }
-  .pvc .go { margin: 0; height: 52px; font-size: var(--lds-fs-lg, 17px); border-radius: var(--lds-r-lg, 16px); }
-  .pvc .cast { margin: 0; height: 52px; width: auto; padding: 0 var(--lds-sp-4, 16px); font-size: var(--lds-fs-body, 15px); border-radius: var(--lds-r-lg, 16px); }
+  .pvc .go { margin: 0; height: 40px; gap: var(--lds-sp-2, 8px); font-size: var(--lds-fs-sm, 13px); white-space: nowrap; border-radius: var(--lds-r-lg, 16px); }
+  .pvc .cast { margin: 0; height: 40px; width: auto; padding: 0 var(--lds-sp-3, 12px); font-size: var(--lds-fs-sm, 13px); white-space: nowrap; border-radius: var(--lds-r-lg, 16px); }
   .fs-head { height: 60px; }
   .fs-head .crumb { display: none; }
 }
@@ -501,7 +501,7 @@ html[data-theme="dark"] .pp { color: var(--lds-canvas-1, #121212); }
 }
 .step .tabs button {
   /* 기존 높이 약 36px (L43) → 44px */
-  min-height: var(--lds-hit, 44px);
+  min-height: 36px;
 }
 .tr .pv-btn {
   /* 기존 34×34px (L71) → 44×44px */
@@ -510,9 +510,9 @@ html[data-theme="dark"] .pp { color: var(--lds-canvas-1, #121212); }
 }
 .ptabs.sm > * {
   /* 기존 높이 약 35px(패딩 7px, L60) → 44px */
-  padding-top: var(--lds-sp-3, 12px);
-  padding-bottom: var(--lds-sp-3, 12px);
-  min-height: var(--lds-hit, 44px);
+  padding-top: var(--lds-sp-1, 4px);
+  padding-bottom: var(--lds-sp-1, 4px);
+  min-height: var(--lds-btn-h, 40px);
 }
 
 /* A-P2-14 [P2] 11px 폰트 — 프레임 내 .screen .lt 등 최소 12px로

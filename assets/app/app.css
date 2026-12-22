@@ -108,17 +108,17 @@ button { background: none; border: 0; cursor: pointer; }
 .la-search .icon { width: 16px; height: 16px; opacity: .75; }
 .la-search input, .la-search input[type="search"] { flex: 1; height: 100%; padding: 0; border-radius: 0; background: none; border: 0; -webkit-appearance: none; appearance: none; font-size: var(--lds-fs-body, 15px); outline: none; color: inherit; }
 .la-search input::placeholder { color: currentColor; opacity: .55; }
-.la-header .fbtn { height: 42px; padding: 0 var(--lds-sp-5, 20px); border-radius: var(--lds-r-full, 999px); background: var(--ink); color: var(--lds-canvas-1, #fff); font-weight: 700; font-size: var(--lds-fs-body, 15px); display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); white-space: nowrap; }
+.la-header .fbtn { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-5, 20px); border-radius: var(--lds-r-full, 999px); background: var(--ink); color: var(--lds-canvas-1, #fff); font-weight: 700; font-size: var(--lds-fs-body, 15px); display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); white-space: nowrap; }
 .is-overlay:not(.is-scrolled) .fbtn { background:var(--lds-surface-1); color: var(--ink); }
 .la-header .fbtn .tri { border-left-width: 8px; border-top-width: 5px; border-bottom-width: 5px; }
 .la-header .m-search { display: none; width: 40px; height: 40px; place-items: center; }
 
 /* ---------------------------------------------------------- 버튼 */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--lds-sp-2, 8px); height: 48px; padding: 0 var(--lds-sp-6, 24px); border-radius: var(--lds-r-full, 999px); font-weight: 700; font-size: var(--lds-fs-body, 15px); white-space: nowrap; transition: background .15s, color .15s, border-color .15s, transform .15s; border: 1px solid transparent; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--lds-sp-2, 8px); height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-6, 24px); border-radius: var(--lds-r-full, 999px); font-weight: 700; font-size: var(--lds-fs-body, 15px); white-space: nowrap; transition: background .15s, color .15s, border-color .15s, transform .15s; border: 1px solid transparent; }
 .btn:active { transform: scale(.98); }
 .btn .icon { width: 18px; height: 18px; }
-.btn-lg { height: 54px; padding: 0 var(--lds-sp-6, 24px); font-size: var(--lds-fs-lg, 17px); }
-.btn-sm { height: 44px; padding: 0 var(--lds-sp-4, 16px); font-size: var(--lds-fs-body, 15px); }
+.btn-lg { height: var(--lds-btn-h, 44px); padding: 0 var(--lds-sp-6, 24px); font-size: var(--lds-fs-lg, 17px); }
+.btn-sm { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-4, 16px); font-size: var(--lds-fs-body, 15px); }
 .btn-white { background:var(--lds-surface-1); color: var(--ink); }
 .btn-white:hover { background: #F1EEE8; }
 .btn-glass { border-color: rgba(255,255,255,.55); color: #fff; }
@@ -165,7 +165,7 @@ a:hover > .pb, a:hover .pb, .pb:hover { transform: scale(1.08); }
 
 /* ---------------------------------------------------------- 탭 · 칩 · 세그먼트 */
 .ptabs { display: flex; gap: var(--lds-sp-2, 8px); flex-wrap: wrap; }
-.ptabs > * { flex: none; font-size: var(--lds-fs-body, 15px); font-weight: 600; color: var(--ink-2); padding: var(--lds-sp-2, 8px) var(--lds-sp-4, 16px); border-radius: var(--lds-r-full, 999px); border: 1px solid var(--line); white-space: nowrap; transition: .15s; }
+.ptabs > * { flex: none; font-size: var(--lds-fs-body, 15px); font-weight: 600; color: var(--ink-2); padding: var(--lds-sp-1, 4px) var(--lds-sp-4, 16px); border-radius: var(--lds-r-full, 999px); border: 1px solid var(--line); white-space: nowrap; transition: .15s; }
 .ptabs > *:hover { border-color: var(--ink-2); }
 .ptabs > [aria-selected="true"], .ptabs > [aria-pressed="true"], .ptabs > .on { background: var(--ink); color: var(--lds-canvas-1, #fff); border-color: var(--ink); }
 .tabs { display: flex; gap: var(--lds-sp-8, 32px); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
@@ -469,7 +469,7 @@ html[data-theme="dark"] .fx-hint { background: color-mix(in srgb, var(--lds-surf
    이 서비스 제목 서체는 잉크 중심이 x-height 중심보다 위에 있어 middle 정렬만으로는 아이콘이
    h2(32px) 2.8px, h1(48px) 5.2px 처진다. 아이콘이 제목의 font-size 를 물려받으므로
    같은 비율(em)만큼 더 올린다 — 0.15em 에서 두 크기 모두 0.4px 안쪽으로 맞는다. */
-h1 .la-info, h2 .la-info { top: -0.15em; }
+h1 .la-info, h2 .la-info { top: 0; vertical-align: text-bottom; } /* 글자가 ⓘ보다 크면 아래에 맞춘다 (LDS §33-4) */
 .la-info::before { content: ""; position: absolute; inset: -6px; }
 .la-info svg { width: 100%; height: 100%; }
 .la-info::after { content: attr(data-tip); position: absolute; z-index: 30; left: 50%; transform: translate(-50%, 2px); bottom: 100%; width: max-content; max-width: min(250px, calc(100vw - 40px)); padding: var(--lds-sp-2, 8px) var(--lds-sp-2, 8px); background: var(--ink); color: #fff; font-size: var(--lds-fs-caption, 12px); font-weight: 500; line-height: 1.45; border-radius: var(--lds-r-sm, 6px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .14s ease .15s, transform .14s ease .15s, visibility 0s linear .15s; }
@@ -548,7 +548,7 @@ select {
    (i) 마크는 ::before 투명 영역을 넓혀 44×44px 타격 영역을 확보합니다. */
 .la-header .fbtn {
   /* 기존 높이 42px, ≤820px에서 36px (app.css L101/L382) → 44px */
-  min-height: var(--lds-hit, 44px);
+  min-height: var(--lds-btn-h, 40px);
 }
 .la-header .m-search {
   /* 기존 40×40px (L104) → 44×44px */
@@ -557,19 +557,19 @@ select {
 }
 .fpill {
   /* 기존 높이 40px (L125) → 44px */
-  min-height: var(--lds-hit, 44px);
+  min-height: var(--lds-btn-h, 40px);
 }
 .chip {
-  /* 기존 min-height: 38px (L167) → 44px */
-  min-height: var(--lds-hit, 44px);
+  /* 기존 min-height: var(--lds-btn-h, 40px) (L167) → 44px */
+  min-height: var(--lds-btn-h, 40px);
 }
 .ptabs > * {
   /* 기존 높이 약 40px(패딩 9px, L158) → 44px */
-  min-height: var(--lds-hit, 44px);
+  min-height: var(--lds-btn-h, 40px);
 }
 .seg button {
   /* 기존 높이 36px (L172) → 44px */
-  min-height: var(--lds-hit, 44px);
+  min-height: var(--lds-btn-h, 40px);
 }
 .pb,
 .card .play {
@@ -628,7 +628,7 @@ select {
 .la-like svg { width: 20px; height: 20px; }
 .la-like[aria-pressed="true"] { color: var(--lds-heart, #e0245e); border-color: currentColor; }
 .la-like[aria-pressed="true"] svg { fill: currentColor; }
-.fav-btn { min-height: 44px; }
+.fav-btn { min-height: var(--lds-btn-h, 40px); }
 
 /* ============================================================================
    2026-12-19 UI 감사 4조 — 320/768 보완
@@ -637,10 +637,11 @@ select {
   /* 하단 탭바 가운데 '액자' 원형 버튼이 위로 솟은 만큼 본문 끝 여백을 더 준다(§4-3) */
   body { padding-bottom: calc(var(--tabbar-h) + 34px); }
   /* 버튼·탭·작은 칩 터치 타깃 44px */
-  .btn, .btn-sm, .btn-lg, .chip, .la-header .fbtn, .la-header .m-search,
-  .la-footer .la-info, .la-info, .artist-links a, .m-action-btn, .desc-more, .view-btn {
+  .la-header .m-search, .la-footer .la-info, .la-info, .artist-links a, .m-action-btn, .view-btn {
     min-height: 44px;
   }
+  /* 글자 버튼은 얇고 넓게 — 모바일 36px (LDS §33-3) */
+  .btn, .btn-sm, .chip, .la-header .fbtn, .desc-more { min-height: var(--lds-btn-h, 36px); }
   .la-header .m-search { width: 44px; height: 44px; display: grid; place-items: center; }
   .la-logo { min-height: 44px; }
   .la-tabbar a { min-height: 44px; }
