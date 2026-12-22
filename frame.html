@@ -12,8 +12,8 @@
   <title>액자모드 · 렛츠아트</title>
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261222s">
-  <link rel="stylesheet" href="assets/app/frame.css?v=20261222s">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261223a">
+  <link rel="stylesheet" href="assets/app/frame.css?v=20261223a">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
@@ -140,11 +140,13 @@
         <div class="shade"></div>
       </main>
 
-      <!-- 위: 브랜드 · 재생목록 · 보기 방식 · 방향 · 음악 · 포커스 스크립트 · 닫기 -->
+      <!-- 위: 나가기 · 브랜드 · 재생목록 · 보기 방식 · 방향 · 음악 · 포커스 스크립트 · 닫기 -->
       <div class="ftop chrome-part" id="ftop">
-        <div class="brand">렛츠아트<button type="button" id="btnList" class="lname" aria-label="재생목록 바꾸기"></button></div>
+        <button type="button" class="dchip back-home" id="btnHome" aria-label="메인 화면으로 나가기" title="메인 화면으로 돌아가기"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>나가기</span></button>
+        <div class="brand"><a class="brand-home" id="brandHome" href="index.html" aria-label="렛츠아트 메인으로">렛츠아트</a><button type="button" id="btnList" class="lname" aria-label="재생목록 바꾸기"></button></div>
         <button type="button" class="dchip" id="btnSculpture" aria-pressed="false" title="조각 작품만 모아서 액자로 보기">조각만</button>
         <div class="ml"></div>
+        <span class="ftop-brk" aria-hidden="true"></span>
         <div class="dseg" id="segMode" role="group" aria-label="보기 방식"><button type="button" data-v="fit">작품 전체</button><button type="button" data-v="cinematic">시네마틱</button></div>
         <div class="dseg" id="segOrient" role="group" aria-label="화면 방향"><button type="button" data-v="landscape">가로</button><button type="button" data-v="portrait">세로</button></div>
         <button type="button" class="dchip ic" id="btnPlaylist" aria-label="재생목록 보기" title="재생목록 (L)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
@@ -157,7 +159,7 @@
         <button type="button" class="dchip" id="btnScript" aria-pressed="false" aria-controls="script">포커스 스크립트</button>
         <button type="button" class="dchip ic" id="btnSettings" aria-label="액자 설정">__settings__</button>
         <button type="button" class="dchip ic" id="btnFs" aria-label="전체화면">__expand__</button>
-        <button type="button" class="dchip ic x" id="btnExit" aria-label="액자 닫기">__close__</button>
+        <button type="button" class="dchip ic x" id="btnExit" aria-label="액자 설정 화면으로" title="액자 설정으로 돌아가기">__close__</button>
       </div>
 
       <!-- 아래: 로어서드 + 자막 + 재생바 + 컨트롤 -->
@@ -234,9 +236,9 @@
 
   </div>
 
-  <script src="assets/app/core.js?v=20261221a"></script>
+  <script src="assets/app/core.js?v=20261223a"></script>
   <script src="assets/app/docent.js?v=20261220b"></script>
   <script src="assets/app/fx.js?v=20261220b"></script>
-  <script src="assets/app/frame.js?v=20261220b"></script>
+  <script src="assets/app/frame.js?v=20261223a"></script>
 </body>
 </html>
