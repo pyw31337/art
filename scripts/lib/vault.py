@@ -270,6 +270,9 @@ class Vault:
         p = self.blob(sha, kind, ext)
         if p.exists():
             return p
+        # 내장 임시 폴더(LETS_DATA_STAGING)처럼 처음 쓰는 곳은 종류별 폴더가 없다 → 만들어 둔다(2026-12-23 음성 작업이 이 때문에 멈춤)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        self.tmp_dir.mkdir(parents=True, exist_ok=True)
         # 임시 파일도 외장하드 내부 self.tmp_dir 에 생성하여 동일 파티션 atomic rename 보장
         tmp = self.tmp_dir / f"{sha}.{kind}.part"
         try:
