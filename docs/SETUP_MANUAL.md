@@ -201,3 +201,10 @@ $ python3 scripts/vault/merge_vault.py --src "…" --dst "…"
 
 ## 원격 연결(Claude 가 직접 설치해 주기)
 집 아이맥의 `Develop` 폴더가 Claude 원격 목록에는 보이지만 클라우드 세션에 연결할 수 없는 상태였습니다. 맥의 Claude 앱을 최신으로 업데이트하고, 앱의 설정 → Claude Code → Remote Control 에서 `~/Developer/art` 폴더를 추가하면 다음부터는 제가 직접 설치·점검을 실행할 수 있습니다 (실행 전마다 맥에서 승인을 묻습니다).
+
+## 볼트 매일 검사와 복구 (2026-12-23)
+
+- 집 아이맥 수집기가 하루 한 번 볼트를 정밀 검사(`fsck_apfs` 읽기 전용 · 쓰기 시험 · 파일 수 감소)하고 `data/state/home-imac/vault_health.json` 에 남긴다.
+- `볼트 감시` 워크플로가 하루 네 번 이 기록을 본다. 이상이 있거나, 수집 소식이 9시간·검사 소식이 이틀 넘게 끊기면 `vault-broken` 이슈를 열고 정상이 되면 닫는다.
+- 파일을 일부러 많이 지웠다면 '줄어듦' 경고가 계속 나온다. `vault_health.json` 을 지우면 다음 회차에 기준을 새로 잡는다.
+- 볼트에서 사라진 이미지·음성은 `python3 scripts/vault/refill_from_r2.py --dry-run` 으로 세고, `--dry-run` 을 빼면 R2 에서 다시 받는다(여러 번 실행해도 이어서 한다).
