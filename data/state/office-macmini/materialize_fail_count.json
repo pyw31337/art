@@ -1275,5 +1275,11 @@
     "tries": 1,
     "at": "2026-12-16T00:40:03+00:00",
     "why": "다운로드 건너뜀 https://api.smk.dk/api/v1/thumbnail/08fd1ad2-6331-4919-a91e-56bb40edf59a.jpg: 원본 호스트 api.smk.dk 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "si_ld1-1643399756728-1643399782262-0": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-22T07:19:28+00:00",
+    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=NPG-S_NPG_88_6Sherman-000001&max=1920: HTTP Error 404: Not Found"
   }
 }
