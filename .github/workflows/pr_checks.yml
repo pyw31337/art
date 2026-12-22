@@ -26,7 +26,7 @@ jobs:
       - name: 보강 정체 감지 테스트
         run: python tests/test_stall.py
       - name: 고장 난 볼트 감지 테스트
-        run: python tests/test_vault_health.py
+        run: python tests/test_vault_health.py && python tests/test_vault_watch.py
       - name: JS syntax
         run: for f in assets/app/*.js admin/*.js sw.js; do node --check "$f"; done
       - name: Build site data

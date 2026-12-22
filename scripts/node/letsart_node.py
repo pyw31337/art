@@ -1335,6 +1335,20 @@ def ensure_site_data() -> str:
         return "새로 만듦"
 
 
+def vault_health_daily(node: str, root: Path):
+    """하루 한 번 볼트를 정밀 검사해 vault_health.json 에 남긴다 (알림은 vault_watch.yml)."""
+    if VAULT_PROBLEMS or "STAGING" in str(root).upper():
+        return  # 고장 난 볼트는 하트비트의 vault_error 로 이미 알린다
+    from lib import vault_health
+    path = catalog.state_dir(node) / "vault_health.json"
+    prev = catalog.load_json(path, {}) or {}
+    if not vault_health.due(prev):
+        return
+    rec = vault_health.check(root, prev)
+    catalog.save_json(path, rec)
+    print(f"[vault] 정밀 검사: {'이상 없음' if rec['ok'] else '✗ ' + ' · '.join(rec['problems'])} (디스크 검사: {rec['fsck']})")
+
+
 def run_steps(a, node, roles, ephemeral, vault, vault_path):
     """한 회차 실행. 어느 단계에서 예외가 나도 하트비트·원장 푸시까지 남긴다 —
     materialize 크래시 하나로 조용히 멈춰 '이미지 0점'만 찍히던 일(2026-12-14 집 아이맥)이 없게."""
@@ -1349,6 +1363,11 @@ def run_steps(a, node, roles, ephemeral, vault, vault_path):
         print(f"[node] ✗ 이번 회차가 중단되었습니다 — {err}", file=sys.stderr)
         import traceback
         traceback.print_exc()
+    if vault and not a.only:
+        try:
+            vault_health_daily(node, vault.root)
+        except Exception as e:  # noqa: BLE001  (검사 때문에 기록·푸시가 막히면 안 된다)
+            print(f"[vault] 정밀 검사를 마치지 못했습니다: {e}", file=sys.stderr)
     write_heartbeat(node, roles, ephemeral, vault_path, st, started, only=a.only)
     if not a.no_git:
         when = datetime.now().strftime("%Y-%m-%d %H:%M")

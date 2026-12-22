@@ -1,0 +1,48 @@
+# 외장하드 볼트 감시 — 집 아이맥이 올린 검사 결과를 하루 네 번 보고, 이상이 있거나 소식이 끊기면
+# 'vault-broken' 이슈를 열어 알린다. 정상으로 돌아오면 이슈를 자동으로 닫는다. (2026-12 볼트 손상 이후)
+name: 볼트 감시
+on:
+  schedule:
+    - cron: "37 1,7,13,19 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: vault-watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            config
+            data/state
+            scripts/ops
+      - id: check
+        run: python3 scripts/ops/vault_watch.py | tee vault_watch.log
+        shell: bash
+        continue-on-error: true
+      - name: 이상이 있으면 이슈 열기 · 정상이면 닫기
+        uses: actions/github-script@v7
+        env:
+          OUTCOME: ${{ steps.check.outcome }}
+        with:
+          script: |
+            const log = require('fs').readFileSync('vault_watch.log', 'utf8').slice(0, 3500);
+            const label = 'vault-broken';
+            const open = (await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: label })).data;
+            if (process.env.OUTCOME === 'failure') {
+              if (open.length) { // 같은 문제로 하루 네 번 알리지 않게 본문만 최신으로 고친다
+                await github.rest.issues.update({ ...context.repo, issue_number: open[0].number, body: log });
+                return;
+              }
+              try { await github.rest.issues.createLabel({ ...context.repo, name: label, color: 'd73a4a' }); } catch (e) {}
+              await github.rest.issues.create({ ...context.repo, title: '🚨 외장하드 볼트에 이상이 있습니다', body: log, labels: [label] });
+              core.setFailed('볼트 이상');
+            } else for (const i of open) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: i.number, body: '정상으로 돌아왔습니다.' });
+              await github.rest.issues.update({ ...context.repo, issue_number: i.number, state: 'closed' });
+            }
