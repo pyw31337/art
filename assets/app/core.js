@@ -918,11 +918,16 @@
     f.className = "la-footer";
     f.innerHTML = `<div class="wrap">
       <div class="ft">
-        <div><div class="logo">렛츠아트</div><p class="stats" id="ftStats"></p></div>
-        <div><h5>둘러보기</h5><ul><li><a href="${BASE}explore.html?tab=museum">미술관</a></li><li><a href="${BASE}explore.html?tab=artist">작가</a></li><li><a href="${BASE}explore.html?tab=theme">테마</a></li><li><a href="${BASE}wallpapers.html">배경화면</a></li><li><a href="${BASE}explore.html?tab=era">시대</a></li><li><a href="${BASE}explore.html?tab=docent">도슨트</a></li><li><a href="${BASE}taste.html">내 취향</a></li></ul></div>
-        <div><h5>액자</h5><ul><li><a href="${frameUrl()}">액자모드 시작</a></li><li><a href="${BASE}settings.html">내 액자 · 음악</a></li><li><a href="${frameUrl({ list: "special:favorites" })}">즐겨찾기 재생</a></li></ul></div>
+        <div class="ft-brand">
+          <a class="logo" href="${BASE}index.html">렛츠아트</a>
+          <p class="ft-desc">세계 미술관의 공개 소장품과 사진을 거실 액자로 감상하는 멀티 윈도우 갤러리.</p>
+          <p class="stats" id="ftStats"></p>
+        </div>
+        <div><h5>둘러보기</h5><ul><li><a href="${BASE}explore.html?tab=museum">미술관</a></li><li><a href="${BASE}explore.html?tab=artist">작가</a></li><li><a href="${BASE}explore.html?tab=theme">테마</a></li><li><a href="${BASE}explore.html?tab=era">시대</a></li><li><a href="${BASE}explore.html?tab=docent">도슨트</a></li><li><a href="${BASE}wallpapers.html">배경화면</a></li></ul></div>
+        <div><h5>액자 · 감상</h5><ul><li><a href="${frameUrl()}">액자모드 시작</a></li><li><a href="${frameUrl({ list: "special:highlights", go: 1 })}">오늘의 추천 재생</a></li><li><a href="${BASE}settings.html">내 액자 · 음악</a></li><li><a href="${frameUrl({ list: "special:favorites" })}">즐겨찾기 재생</a></li><li><a href="${BASE}taste.html">내 취향</a></li></ul></div>
+        <div><h5>컬렉션 · 안내</h5><ul><li><a href="${BASE}collection.html?type=theme&id=g-sculpture">조각 명작</a></li><li><a href="${BASE}collection.html?type=theme&id=korean">한국 미술</a></li><li><a href="${BASE}collection.html?type=theme&id=impressionism">인상주의</a></li><li><a href="${BASE}glossary.html">미술 용어 사전</a></li><li><a href="${BASE}status.html">수집 · 운영 현황</a></li></ul></div>
       </div>
-      <div class="legal"><span class="la-info" tabindex="0" role="button" aria-label="이미지 출처 안내" data-tip="이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.">${icon("info")}</span><span><a href="${BASE}admin/" data-admin-link>관리자</a> · © 렛츠아트 · Let's Art</span></div>
+      <div class="legal"><span class="legal-src">출처 · 이용안내 <span class="la-info" tabindex="0" role="button" aria-label="이미지 출처 안내" data-tip="이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 스미소니언 · 유로피아나 · e뮤지엄 · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.">${icon("info")}</span></span><span><a href="${BASE}admin/" data-admin-link>관리자</a> · © 렛츠아트 · Let's Art</span></div>
     </div>`;
     document.body.appendChild(f);
     stats().then((st) => {
@@ -1116,7 +1121,7 @@
     { id: "genre", name: "장르" },
     { id: "modern", name: "현대미술" },
     { id: "photo", name: "풍경", desc: "명화와 따로 모은 세계의 풍경·도시·밤하늘 사진", photo: true },
-    { id: "wallpaper", name: "배경화면", desc: "Pexels 고화질 배경화면 — 분위기와 화면 비율로 골라 액자·데스크톱·폰 배경으로", photo: true, wallpaper: true },
+    { id: "wallpaper", name: "배경화면", desc: "", photo: true, wallpaper: true },
   ];
   function themeGroups(f) {
     const given = (f && f.theme_groups) || [];
