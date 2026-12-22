@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261222T025622Z",
-  "observed_at": "2026-12-22T02:56:22.547238+00:00",
+  "run_id": "art-20261222T050727Z",
+  "observed_at": "2026-12-22T05:07:27.014154+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
@@ -20,9 +20,9 @@
       "failed_sources": []
     },
     "analyze": {
-      "status": "success",
+      "status": "partial",
       "ok": 11940,
-      "detail": "palette extraction (cumulative)"
+      "detail": "palette extraction (cumulative) · 7일째 증가 없음"
     },
     "quality": {
       "status": "success",
@@ -31,7 +31,7 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-22T02:53:11+00:00"
+      "built_at": "2026-12-22T05:04:54+00:00"
     }
   },
   "counts": {
