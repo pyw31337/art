@@ -99,6 +99,17 @@ python3 scripts/node/letsart_node.py retire office-macmini   # 아무 기기에�
 - 회사 맥미니에서 예약 실행까지 지우려면: `bash scripts/node/uninstall_launchd.sh`, 키 파일은 `rm -f ~/.letsart/r2.env`.
 - B 에서 내보낸 다른 서비스 자동 실행도 회사 쪽에서 `launchctl unload ~/Library/LaunchAgents/<이름>.plist` 로 끕니다.
 
+## ⛔ 2026-12-22 점검: 회사 외장하드를 아직 지우지 마세요
+집 아이맥의 볼트(`LETS-Developer` 디스크 이미지)가 **손상돼 복구할 수 없습니다**(`diskutil verifyVolume`: object map is invalid). 12/1 복사 때는 정상이었고 그 뒤에 손상됐습니다.
+폴더 99곳에서 최소 12만 개 항목이 읽히지 않습니다(렛츠아트 대부분, 렛츠로 원문 폴더 60여 곳, 라임리·뉴스·렛츠인슈 일부). 회사 외장하드가 정상 사본일 수 있으므로 아래가 모두 끝나기 전에는 E(지우기)와 H(종료)를 하지 않습니다.
+1. 정상 디스크에 새 볼트를 만든다. 지금 쓰는 디스크 이미지(exFAT 위의 sparsebundle)는 재사용하지 않는다.
+2. 회사 외장하드 → 새 볼트로 복사(C)하고, `verify_copy.py --hash` 로 **전부** 해시 검증한다(D).
+3. 손상된 볼트에서 아직 읽히는 파일 중 12/1 이후 새로 생긴 것을 `rsync --ignore-existing` 으로 더한다.
+4. 새 볼트에서 `diskutil verifyVolume` 이 정상으로 끝나는지 확인한다.
+5. 아이맥 예약 실행이 하루 이상 정상(`fleet` 에 오류 없음)인 것을 본 뒤 H 로 간다.
+
+볼트가 고장 나 있는 동안 아이맥 렛츠아트 노드는 볼트에 쓰지 않고 `~/LETS_DATA_STAGING` 에 모으며, 정상 볼트가 연결되면 자동으로 합친다.
+
 ## 12월 운영 (반납 전까지 두 대 병행)
 - 회사 외장하드·로컬 데이터는 개인 외장하드로 백업 완료(12/1). 회사 맥미니는 **임시 노드**로 계속 돌며 결과는 R2·GitHub 에만 남긴다.
 - 두 기기 상태를 한 번에 점검: `python3 scripts/node/letsart_node.py fleet` (각 기기가 실행마다 `data/state/<노드>/heartbeat.json` 을 올린다. 6시간 넘게 보고가 없으면 ⚠)

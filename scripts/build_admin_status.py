@@ -222,6 +222,7 @@ def main():
             "id": name, "label": cfg.get("label") or name, "active": cfg.get("active"), "ephemeral": cfg.get("ephemeral"),
             "roles": h.get("roles") or cfg.get("roles") or [],
             "finished_at": h.get("finished"), "age_hours": age_hours(h.get("finished")),
+            "vault_error": bool(h.get("vault_error")),   # 경로가 들어 있는 원문은 공개하지 않는다
             "vault_free_gb": (h.get("vault_disk") or {}).get("free_gb"),
             "vault_total_gb": (h.get("vault_disk") or {}).get("total_gb"),
             "materialize": h.get("materialize"), "voice_engine": h.get("voice_engine"), "runs_today": runs_today, "runs_today_date": today,
@@ -354,6 +355,10 @@ def main():
     norm[day] = point   # 같은 날 재빌드는 그 날의 마지막 값으로 덮어쓴다
     hist = sorted(norm.values(), key=lambda p: p["date"])[-HISTORY_DAYS:]
 
+    for nd in nodes:
+        if nd["active"] and nd["vault_error"]:
+            add("high", f"vault-{nd['id']}", f"{nd['label'].split(' — ')[0]} 외장하드 볼트가 고장",
+                "볼트를 읽을 수 없어 이 기기 로컬에 임시로 모으고 있습니다. 볼트를 다시 만들고 정상 사본에서 복원하세요.", None)
     for key, s in stall.stalled(hist).items():
         add("high", f"stalled-{key}", f"{s['label']} 수치가 {s['days']}일째 그대로",
             f"{s['since']} 부터 {s['value']:,}에서 늘지 않았습니다. 보강 단계가 실제로 돌고 있는지 확인하세요.", None,
