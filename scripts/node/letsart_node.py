@@ -1298,6 +1298,41 @@ def drain_staging(vault_root: Path):
     print("[staging] ✓ 모두 외장하드에 있음 확인 — 아이맥 로컬 스테이징을 지웠습니다")
 
 
+SITE_DATA_MAX_AGE_H = 20
+
+
+def ensure_site_data() -> str:
+    """보강 단계(요약·번역·구어체·음성)가 읽는 data/v2 를 이 기기에서 만든다.
+
+    2026-12-15 에 data/v2 를 git 에서 뺀 뒤로 pull 해도 이 폴더가 오지 않아, 보강 단계들이 대상 0건으로
+    조용히 끝나고 있었다. 20시간 안에 만든 것이 있으면 그대로 쓴다. 결과 문구는 하트비트에 남긴다."""
+    import fcntl
+    v2 = ROOT / "data" / "v2"
+    stamp = v2 / ".node_build"   # data/v2 가 지워지면 함께 사라진다 → 다시 만든다
+    (Path.home() / ".letsart").mkdir(parents=True, exist_ok=True)
+    with open(Path.home() / ".letsart" / "site_build.lock", "a") as lock:  # 음성 전용 예약 실행과 겹치지 않게
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if stamp.exists() and time.time() - stamp.stat().st_mtime < SITE_DATA_MAX_AGE_H * 3600:
+            return "재사용"
+        # hanja 가 없으면 도슨트 문장이 서버 빌드와 달라져 원문 해시가 어긋난다 → 없이는 만들지 않는다
+        probe = [sys.executable, "-c", "import hanja"]
+        if subprocess.run(probe, capture_output=True).returncode != 0:
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "hanja==0.15.1"], check=False)
+            if subprocess.run(probe, capture_output=True).returncode != 0:
+                return "실패: hanja 미설치"
+        print("[site-data] 보강 단계가 읽을 data/v2 를 만듭니다 (하루 1회, 몇 분 걸림)")
+        stamp.unlink(missing_ok=True)
+        try:
+            r = subprocess.run([sys.executable, str(ROOT / "scripts/build_site_data.py")], check=False, timeout=1800,
+                               env={**os.environ, "LETSART_PAGES": "none"})
+        except subprocess.TimeoutExpired:
+            return "실패: 빌드 30분 초과"
+        if r.returncode != 0 or not any((v2 / "works").glob("*.json")):
+            return f"실패: 빌드 종료 코드 {r.returncode}"
+        stamp.write_text(catalog.now_iso() + "\n", encoding="utf-8")
+        return "새로 만듦"
+
+
 def run_steps(a, node, roles, ephemeral, vault, vault_path):
     """한 회차 실행. 어느 단계에서 예외가 나도 하트비트·원장 푸시까지 남긴다 —
     materialize 크래시 하나로 조용히 멈춰 '이미지 0점'만 찍히던 일(2026-12-14 집 아이맥)이 없게."""
@@ -1348,6 +1383,16 @@ def _run_steps(a, node, roles, ephemeral, vault, vault_path, st, started):
         standardize(node, vault, R2(), a.standardize)
     if "materialize" in roles and not a.only:
         st.update(materialize(node, vault, a.limit, not a.no_upload, ephemeral))  # st 는 호출자(run_steps)와 같은 dict 유지
+    voice_job = (Path.home() / "Library/LaunchAgents/com.letsart.voice.plist").exists()
+    wants_text = "naturalize" in roles and (a.summarize > 0 or a.translate_desc > 0 or a.naturalize > 0)
+    wants_audio = a.audio > 0 and "audio" in roles and (a.only == "audio" or not voice_job)
+    if wants_text or wants_audio:
+        st["site_data"] = ensure_site_data()
+        print(f"[site-data] {st['site_data']}")
+        if st["site_data"].startswith("실패"):
+            print("[site-data] ✗ 입력 데이터가 없어 해설·음성 단계를 건너뜁니다", file=sys.stderr)
+            st["error"] = f"site_data {st['site_data']}"
+            return
     if a.summarize > 0 and "naturalize" in roles:
         # 작가 프로필의 짧은 요약·챕터 핵심·연표 제목을 로컬 AI 로 다듬는다 (원문은 그대로, 작가 shard 로 두 기기가 나눠서)
         subprocess.run([sys.executable, str(ROOT / "scripts/enrich/summarize_profiles.py"), "--node", node, "--artists", str(a.summarize)], check=False)
@@ -1355,7 +1400,6 @@ def _run_steps(a, node, roles, ephemeral, vault, vault_path, st, started):
         subprocess.run([sys.executable, str(ROOT / "scripts/enrich/translate_desc_en.py"), "--node", node, "--limit", str(a.translate_desc)], check=False)
     if a.naturalize > 0 and "naturalize" in roles:  # 음성 합성 전에 구어체로 다듬어 두면 이번 실행에서 바로 자연스러운 음성이 만들어진다
         subprocess.run([sys.executable, str(ROOT / "scripts/enrich/naturalize_docent.py"), "--node", node, "--limit", str(a.naturalize)], check=False)
-    voice_job = (Path.home() / "Library/LaunchAgents/com.letsart.voice.plist").exists()
     if voice_job and not a.only and a.audio > 0 and "audio" in roles:
         print("[audio] 음성 전용 예약 작업(com.letsart.voice)이 따로 돌고 있어 이 실행에서는 건너뜁니다")
     if a.audio > 0 and "audio" in roles and (a.only == "audio" or not voice_job):

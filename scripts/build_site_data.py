@@ -1384,6 +1384,7 @@ def main():
     # 작품별 정적 상세 페이지 + 사이트맵
     import render_pages  # scripts/render_pages.py
     theme_names = {t["id"]: t["name"] for t in themes}
+    # LETSART_PAGES=none → data/v2 만 만든다. git 이 추적하는 파일(사이트맵 등)은 건드리지 않는다 (맥 노드의 보강 입력용).
     # LETSART_PAGES=new → 아직 없는 작품 페이지만 새로 쓴다 (전체 3만여 장을 다시 쓰지 않는다).
     pages_mode = os.environ.get("LETSART_PAGES", "all")
     for w in (everything if pages_mode != "none" else []):
@@ -1408,11 +1409,12 @@ def main():
     # (다음 빌드부터 적용된다 — 이 PR에서는 생성 코드만 바꾼다.)
     SITEMAP_MAX = 50000
     chunks = [urls[i:i + SITEMAP_MAX] for i in range(0, len(urls), SITEMAP_MAX)] or [[]]
-    for n, part in enumerate(chunks, 1):
+    for n, part in enumerate(chunks if pages_mode != "none" else [], 1):
         write_if_changed(ROOT / f"sitemap-{n}.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                          + "\n".join(f"<url><loc>{u}</loc></url>" for u in part) + "\n</urlset>\n")
-    write_if_changed(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                     + "\n".join(f"<sitemap><loc>{SITE}sitemap-{n}.xml</loc></sitemap>" for n in range(1, len(chunks) + 1)) + "\n</sitemapindex>\n")
+    if pages_mode != "none":
+        write_if_changed(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                         + "\n".join(f"<sitemap><loc>{SITE}sitemap-{n}.xml</loc></sitemap>" for n in range(1, len(chunks) + 1)) + "\n</sitemapindex>\n")
 
     # 검색 인덱스 (v2): 예전 search.json(8.2MB)을 ① 명화 ② 사진 두 파일로 나누고, 반복되는 작가·미술관·썸네일 주소 앞부분은
     # 사전(번호)으로 바꿔 크기를 줄인다. 화면은 명화 인덱스부터 받아 바로 검색하고, 사진 인덱스는 필요할 때만 받는다.
@@ -1515,13 +1517,14 @@ def main():
     srcs = (last_run.get("sources") or {}).values()
     attempted = len(list(srcs))
     succeeded = sum(1 for s in (last_run.get("sources") or {}).values() if s.get("status") == "success")
-    (D / "collection_health_pulse.json").write_text(json.dumps({
-        "version": "4.0.0", "last_monitored_at": stats["built_at"],
-        "collector_sources_attempted": attempted, "collector_sources_succeeded": succeeded,
-        "pipeline_health_score": round(succeeded / attempted * 100, 1) if attempted else None,
-        "last_run_new_works": last_run.get("total_new"),
-        "total_artworks_indexed": stats["works"], "by_source": stats["by_source"], "by_rights": stats["by_rights"],
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if pages_mode != "none":
+        (D / "collection_health_pulse.json").write_text(json.dumps({
+            "version": "4.0.0", "last_monitored_at": stats["built_at"],
+            "collector_sources_attempted": attempted, "collector_sources_succeeded": succeeded,
+            "pipeline_health_score": round(succeeded / attempted * 100, 1) if attempted else None,
+            "last_run_new_works": last_run.get("total_new"),
+            "total_artworks_indexed": stats["works"], "by_source": stats["by_source"], "by_rights": stats["by_rights"],
+        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"작품 {stats['works']} · 미술관 {len(museums)} · 작가 {len(artists)} · 주제 {len(themes)} · 빌드 {h}")
     print("출처:", dict(src_count))

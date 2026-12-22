@@ -201,3 +201,9 @@ Pexels 신규 API 키 발급이 중단된 2026-12 기준으로, `scripts/collect
   3. `--api` — `PEXELS_API_KEY` 가 생기면 공식 API(v1/search)로도 수집
 - GitHub Actions `daily_ingest.yml` collect job 도 `Collect scenic photos` 단계 뒤에서 Playwright 설치 + `python scripts/collect/pexels_wallpaper_collector.py --web --max-queries 6 --per-query 2`(timeout 12분, `continue-on-error`)를 매일 06:00 KST 1회 돌립니다. 차단을 감지하면 그 실행만 깔끔히 중단하고 성공분(원장·상태)은 그대로 남깁니다(2026-12-21 웹 커밋 `05a032e`).
 - 화면: `wallpapers.html`(분위기·화면 비율 필터), `explore.html?tab=theme` 의 배경화면 그룹, `collection.html?type=theme&id=wp-*`(비율 필터), `frame.html?list=theme:wp-*`(화면을 꽉 채우는 배경화면 모드·크레딧만), 렛츠뮤직 액자 '배경' 테마의 '배경 테마' 선택.
+
+## 보강 단계의 입력(data/v2)과 정체 감지 (2026-12-22)
+- `data/v2` 는 git 에 없다(2026-12-15~). 이를 읽는 단계(초점·색·아바타·해설 번역·구어체·음성·작가 요약)는 **같은 실행 안에서 먼저 빌드**해야 한다. 없으면 바로 실패하거나 대상 0건으로 조용히 끝난다.
+  - GitHub Actions: `daily_ingest.yml` publish job 은 빌드 → 초점·색·아바타 → 최종 빌드 순서다(`tests/check_build.py` 가 순서를 검사).
+  - 맥 노드: `letsart_node.py` 의 `ensure_site_data()` 가 하루 1회 `LETSART_PAGES=none` 으로 만든다(git 추적 파일은 건드리지 않음). 결과는 하트비트 `materialize.site_data` 에 남는다.
+- 해설·음성·초점·색 수치가 3일 이상 그대로면 관리 화면에 '높음'으로 뜨고 `pipeline-health` 이슈에 적힌다(`scripts/lib/stall.py`).
