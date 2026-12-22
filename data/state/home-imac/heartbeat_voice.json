@@ -3,9 +3,9 @@
   "host": "bag-yeong-uui-iMac.local",
   "macos": "27.2.1",
   "python": "3.11.1",
-  "code": "cf4fb4c190",
-  "started": "2026-12-22T06:23:07+00:00",
-  "finished": "2026-12-22T08:25:47+00:00",
+  "code": "21d38688d5",
+  "started": "2026-12-22T10:23:07+00:00",
+  "finished": "2026-12-22T12:32:40+00:00",
   "roles": [
     "audio",
     "discover",
@@ -17,27 +17,27 @@
   "ephemeral": false,
   "vault": "/Users/pyw31337/LETS_DATA_STAGING/services/art",
   "vault_disk": {
-    "free_gb": 75.6,
+    "free_gb": 71.2,
     "total_gb": 494.4
   },
-  "local_free_gb": 75.6,
+  "local_free_gb": 71.2,
   "r2": true,
   "voice_engine": "chatterbox",
   "local_ai": "apple",
   "materialize": {
-    "site_data": "새로 만듦"
+    "site_data": "재사용"
   },
   "vault_error": "/Volumes/LETS-Developer/LETS_DATA_VAULT/services/art: blobs 폴더 항목 64,785개가 읽히지 않음 (디스크 손상 의심)",
   "ops": {
     "r2_limit_bytes": 30000000000,
     "r2_measured_bytes": 22495183603,
     "r2_measured_at": "2026-12-15T17:25:34+00:00",
-    "r2_room_bytes": 5517141741,
-    "r2_note": "R2 여유 5.52GB",
+    "r2_room_bytes": 5444723695,
+    "r2_note": "R2 여유 5.44GB",
     "git_ahead": 0,
     "ledger": {
-      "media": 48726,
-      "audio": 517,
+      "media": 49312,
+      "audio": 522,
       "desc_ko_ai": 617
     }
   }
