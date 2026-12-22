@@ -196,7 +196,7 @@ body.has-morebar { padding-bottom: calc(var(--tabbar-h) + 76px); }
 @media (max-width: 820px) {
   /* 도슨트 속도 버튼: 기존 높이 30px → 44px (work.css L86) */
   .docent-head .speed button {
-    min-height: var(--lds-hit, 44px);
+    min-height: 36px;
     padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px);
   }
   /* 방문 링크: 기존 높이 약 35px(패딩 7px) → 44px (work.css L130) */
