@@ -93,6 +93,10 @@ def main() -> int:
         md += ["", "### 실패한 단계 (continue-on-error 로 계속 진행됨)", *[f"- `{s}`" for s in failed_steps]]
     if warn_sources:
         md += ["", "### 부분 수집·차단 (다른 노드가 보완)", *[f"- `{s}` — {sources.get(s, {}).get('error') or ''}" for s in warn_sources]]
+    # 단계가 성공으로 끝나도 결과가 늘지 않으면 문제다 (build_admin_status.py 가 추이로 판정)
+    stalls = [i for i in load("data/admin/status.json").get("issues") or [] if str(i.get("key", "")).startswith("stalled-")]
+    if stalls:
+        md += ["", "### 며칠째 늘지 않는 보강 지표", *[f"- {i['title']} — {i['detail']}" for i in stalls]]
     text = "\n".join(md)
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -100,7 +104,7 @@ def main() -> int:
             f.write(text + "\n")
 
     run_url = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
-    problem = bool(failed_sources or failed_steps)
+    problem = bool(failed_sources or failed_steps or stalls)
     try:
         open_issues = api("GET", f"/issues?state=open&labels={LABEL}&per_page=5") or []
         if problem:
@@ -124,7 +128,7 @@ def main() -> int:
     if (problem or warn_sources) and hook:
         try:
             msg = (f"렛츠아트 수집 점검: 실패 출처 {failed_sources or '-'} · 부분/차단 {warn_sources or '-'} · "
-                   f"실패 단계 {failed_steps or '-'}\n{run_url}")
+                   f"실패 단계 {failed_steps or '-'} · 정체 {[i['title'] for i in stalls] or '-'}\n{run_url}")
             urllib.request.urlopen(urllib.request.Request(hook, data=json.dumps({"text": msg, "content": msg}).encode(),
                                                           headers={"Content-Type": "application/json"}), timeout=15)
         except Exception as e:

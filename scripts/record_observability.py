@@ -7,7 +7,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,13 +22,17 @@ def load(p: Path):
 
 import sys
 sys.path.insert(0, str(ROOT / "scripts"))
-from lib import catalog  # noqa: E402
+from lib import catalog, stall  # noqa: E402
 
 run = catalog.latest_collect_run()
 stats = load(ROOT / "data/v2/stats.json") or {}
 palettes = load(ROOT / "data/enrich/palettes.json") or {}
 now = datetime.now(timezone.utc)
 sources = run.get("sources") or {}
+# 색 추출이 며칠째 늘지 않으면 누적값이 있어도 성공이 아니다
+points = (load(ROOT / "data/admin/history.json") or {}).get("points") or []
+today = {**(points[-1] if points else {}), "date": now.astimezone(timezone(timedelta(hours=9))).date().isoformat(), "palettes": stats.get("palettes")}
+palettes_stalled = stall.stalled([p for p in points if p.get("date") != today["date"]] + [today]).get("palettes")
 failed = [k for k, v in sources.items() if v.get("status") not in ("success", "partial", "blocked", "skipped")]
 partial = [k for k, v in sources.items() if v.get("status") in ("partial", "blocked", "skipped")]
 
@@ -71,7 +75,8 @@ payload = {
     "stages": {
         "collect": {"status": collect_status, "ok": run.get("total_new"),
                     "per_source": {k: v.get("new") for k, v in sources.items()}, "failed_sources": failed},
-        "analyze": {"status": "success" if palettes else "not_started", "ok": len(palettes), "detail": "palette extraction (cumulative)"},
+        "analyze": {"status": "not_started" if not palettes else "partial" if palettes_stalled else "success", "ok": len(palettes),
+                    "detail": "palette extraction (cumulative)" + (f" · {palettes_stalled['days']}일째 증가 없음" if palettes_stalled else "")},
         "quality": {"status": "success" if stats else "not_started", "with_korean_docent": stats.get("with_korean_docent")},
         "publish": {"status": "success" if stats else "not_started", "artifact": bool(stats), "built_at": stats.get("built_at")},
     },

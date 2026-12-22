@@ -195,6 +195,20 @@ for _u in _imgs:
     for _f in (_u, _u.replace(".webp", "-t.webp")):
         check((ROOT / _f).exists() and (ROOT / _f).stat().st_size > (20000 if not _f.endswith("-t.webp") else 3000), f"히어로 이미지 파일 존재 {_f}")
 
+# 9-1) 홈이 여는 액자 재생목록이 실제로 있어야 한다 (로댕 슬라이드가 없는 museum:louvre_paris 를 열던 사고)
+for _l, _st in sorted(set(_re.findall(r'frame: \{ list: "([^"]+)"(?:, start: "([^"]+)")?', _home))):
+    _t, _i = _l.split(":", 1)
+    _p = V2 / "lists" / _t / f"{_i}.json"
+    _its = {x.get("i") for x in load(_p).get("items") or []} if _p.exists() else set()
+    check(bool(_its) and (not _st or _st in _its), f"홈 액자 목록 {_l}{' 시작 작품 ' + _st if _st else ''} 존재")
+
+# 10) data/v2 를 읽는 보강 단계는 같은 job 안에서 빌드 다음에 와야 한다 (data/v2 는 git 에 없다)
+_wf = (ROOT / ".github/workflows/daily_ingest.yml").read_text(encoding="utf-8")
+_pub = _wf[_wf.index("\n  publish:"):]
+for _s in ("focal_points.py", "extract_palettes.py", "cache_avatars.py"):
+    check(0 < _pub.find("run: python scripts/build_site_data.py") < _pub.find(f"python scripts/{'media' if 'avatars' in _s else 'enrich'}/{_s}"),
+          f"매일 수집: {_s} 앞에 사이트 빌드가 있음")
+
 print("\n".join(notes + fails))
 if fails:
     print(f"\n점검 실패 {len(fails)}건")

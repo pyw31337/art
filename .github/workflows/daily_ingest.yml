@@ -270,12 +270,12 @@ jobs:
           fi
 
   # ─────────────────────────────────────────────────────────── ③ 빌드·배포·음성 (약 30분)
-  #  단계 상한 합(46분)이 job 상한보다 작아야 마지막 커밋이 잘리지 않는다 → 50분.
+  #  단계 상한 합(62분)이 job 상한보다 작아야 마지막 커밋이 잘리지 않는다 → 70분.
   publish:
     needs: [collect, enrich]
     if: always() && !cancelled()
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
         with:
@@ -295,6 +295,11 @@ jobs:
         timeout-minutes: 10
         run: python scripts/enrich/mirror_si_images.py --budget 300 --max-seconds 540
 
+      - name: Build site data (2nd pass — focal·palettes·avatars 가 읽는 data/v2)
+        # data/v2 는 git 에 없다(2026-12-15~) → 이 job 에서 먼저 만들지 않으면 아래 단계가 바로 실패한다
+        timeout-minutes: 10
+        run: python scripts/build_site_data.py
+
       - name: Focal points — faces & salient subject per artwork (incremental)
         # 액자(시네마틱·꽉 채우기)·썸네일이 그림을 자를 때 얼굴·주인공이 잘리지 않도록 작품별 초점을 실측한다
         id: focal
@@ -310,17 +315,11 @@ jobs:
         timeout-minutes: 3
         run: python scripts/enrich/extract_palettes.py --budget 400
 
-      - name: Build site data (2nd pass, with enrichment)
-        timeout-minutes: 10
-        run: python scripts/build_site_data.py
-
       - name: Cache artist thumbnails to R2 (240px WebP)
         id: avatars
         continue-on-error: true
-        # 안에서 사이트 빌드를 한 번 더 돌린 뒤 아바타를 받는다 — 빌드(약 1.5분)까지 포함해 9분
-        timeout-minutes: 9
+        timeout-minutes: 8
         run: |
-          python scripts/build_site_data.py >/dev/null
           python scripts/media/cache_avatars.py --limit 320   # 7분 안에 끝나는 양 (400은 7분을 넘겼다)
 
       - name: Build site data (3rd pass, final)

@@ -23,6 +23,8 @@ jobs:
         run: pip install --quiet hanja==0.15.1
       - name: Python syntax
         run: python -m compileall -q scripts tests
+      - name: 보강 정체 감지 테스트
+        run: python tests/test_stall.py
       - name: JS syntax
         run: for f in assets/app/*.js admin/*.js sw.js; do node --check "$f"; done
       - name: Build site data

@@ -19,6 +19,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from lib import stall  # scripts/lib/stall.py
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = DATA / "admin"
@@ -324,9 +326,6 @@ def main():
         add("high", "r2-full", "R2 저장 한도 80% 초과", f"{storage['r2']['used_pct']}% 사용", None)
     if site_bytes > 800_000_000:
         add("medium", "pages-size", "배포 용량이 GitHub Pages 권장 한도(1GB)에 가까움", f"{round(site_bytes / 1e6)}MB", None)
-    order = {"high": 0, "medium": 1, "low": 2}
-    issues.sort(key=lambda i: order[i["severity"]])
-
     # ---- 추이 (한국 날짜로 하루 1점)
     OUT.mkdir(parents=True, exist_ok=True)
     raw = (load(OUT / "history.json", {}) or {}).get("points") or []
@@ -354,6 +353,13 @@ def main():
              "unverified": unver, "site_bytes": site_bytes}
     norm[day] = point   # 같은 날 재빌드는 그 날의 마지막 값으로 덮어쓴다
     hist = sorted(norm.values(), key=lambda p: p["date"])[-HISTORY_DAYS:]
+
+    for key, s in stall.stalled(hist).items():
+        add("high", f"stalled-{key}", f"{s['label']} 수치가 {s['days']}일째 그대로",
+            f"{s['since']} 부터 {s['value']:,}에서 늘지 않았습니다. 보강 단계가 실제로 돌고 있는지 확인하세요.", None,
+            {"label": "수집 실행 내역", "url": f"https://github.com/{REPO}/actions/workflows/daily_ingest.yml"})
+    order = {"high": 0, "medium": 1, "low": 2}
+    issues.sort(key=lambda i: order[i["severity"]])
     (OUT / "history.json").write_text(json.dumps({"schema": "lets_art_admin_history_v2", "zone": "Asia/Seoul",
                                                   "points": hist}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
