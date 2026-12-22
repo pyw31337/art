@@ -2886,5 +2886,53 @@
     "tries": 1,
     "at": "2026-12-22T17:32:57+00:00",
     "why": "다운로드 건너뜀 https://ft.codingplus.gr/ft-museum/media/collectiveaccess/images/1/7/8/1/20713_ca_object_representations_media_178114_original.jpg: 원본 호스트 ft.codingplus.gr 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "eu_b847409abd06cd83": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-22T19:35:52+00:00",
+    "why": "다운로드 실패 https://iip-thumb.smk.dk/iiif/jp2/KMSKMS7105.tif.jp2/full/full/0/native.jpg: <urlopen error timed out>"
+  },
+  "eu_4d487d9a8405eca9": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-22T19:35:53+00:00",
+    "why": "다운로드 실패 https://api.smk.dk/api/v1/thumbnail/c682927c-8e11-40a3-b4f5-02870e803621.jpg: <urlopen error timed out>"
+  },
+  "eu_67528943c3162083": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-22T19:36:03+00:00",
+    "why": "다운로드 실패 https://digitalgallery.promoter.it/files/original/7686b99e35ad61c1b1dee05d8dfcd849.jpg: <urlopen error timed out>"
+  },
+  "eu_3127bb0abf7242b5": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-22T19:37:05+00:00",
+    "why": "다운로드 실패 https://api.smk.dk/api/v1/thumbnail/c48b8ce0-e254-4007-8d37-5b85226752d5.jpg: <urlopen error timed out>"
+  },
+  "eu_1451473ff34e58f3": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-22T19:37:06+00:00",
+    "why": "다운로드 실패 https://api.smk.dk/api/v1/thumbnail/a7ee15fa-36f4-4c7a-aa69-a9c053cd2cc9.jpg: <urlopen error timed out>"
+  },
+  "eu_3a056b88fb967b2c": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-22T19:37:06+00:00",
+    "why": "다운로드 실패 https://api.smk.dk/api/v1/thumbnail/ca828427-8380-42b4-b03e-8cc9a8c405a3.jpg: <urlopen error timed out>"
+  },
+  "eu_7b56aefc0a9a711b": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-22T19:37:07+00:00",
+    "why": "다운로드 실패 https://iip-thumb.smk.dk/iiif/jp2/kms3145.tif.jp2/full/full/0/native.jpg: <urlopen error timed out>"
+  },
+  "eu_8c45c25a8efd1abb": {
+    "n": 0,
+    "tries": 1,
+    "at": "2026-12-22T19:37:25+00:00",
+    "why": "다운로드 실패 https://iip-thumb.smk.dk/iiif/jp2/KMS1230.tif.jp2/full/full/0/native.jpg: <urlopen error timed out>"
   }
 }
