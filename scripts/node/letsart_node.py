@@ -57,7 +57,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from lib import catalog, media  # noqa: E402
 from lib.r2 import R2  # noqa: E402
-from lib.vault import Vault, find_vault  # noqa: E402
+from lib.vault import PROBLEMS as VAULT_PROBLEMS, Vault, find_vault  # noqa: E402
 
 UA = "Mozilla/5.0 LetsArt-Node/2.0 (+https://github.com/pyw31337/art)"
 USAGE = catalog.STATE / "r2_usage.json"
@@ -1056,6 +1056,8 @@ def write_heartbeat(node: str, roles: set, ephemeral: bool, vault_path, st: dict
            "vault": str(vault_path) if vault_path else None, "vault_disk": disk,
            "local_free_gb": round(local.free / 1e9, 1), "r2": bool(r2.available), "voice_engine": voice, "local_ai": local_ai(),
            "materialize": st}
+    if VAULT_PROBLEMS:  # 외장하드가 고장 나 로컬에 모으는 중 — 관리 화면이 경고로 띄운다
+        rec["vault_error"] = " · ".join(VAULT_PROBLEMS)[:300]
     try:  # 허브(렛츠허브) 관제용: R2 여유·푸시 지연·누적 건수 (비밀값 없음)
         cfg = budget_cfg()
         room, why = r2_allowance(cfg)

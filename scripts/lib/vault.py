@@ -101,6 +101,35 @@ def ensure_vault_image() -> Path | None:
     return None
 
 
+VAULT_DIRS = ("blobs", "thumbs", "audio", "metadata", "ledger", "manifests", "checkpoints/tmp", "logs")
+PROBLEMS: list[str] = []   # 이번 실행에서 건너뛴 고장 난 볼트 (하트비트에 남긴다)
+
+
+def _missing_entries(d: Path) -> int:
+    """폴더에 있어야 할 항목 수보다 덜 읽히는 개수. APFS·HFS+ 는 폴더의 링크 수 = 항목 수 + 2 이다.
+    링크 수를 세지 않는 파일시스템(exFAT 등은 1)에서는 판단하지 않는다(0)."""
+    expected = d.stat().st_nlink - 2
+    return max(0, expected - len(os.listdir(d))) if expected > 0 else 0
+
+
+def vault_problem(root: Path) -> str | None:
+    """볼트가 고장 났으면 이유를, 쓸 수 있으면 None 을 돌려준다.
+
+    2026-12-20 집 아이맥: 디스크 이미지의 APFS 가 손상돼 폴더가 '없는 것'처럼 보이고 만들 수도 없어
+    매 실행이 시작하자마자 죽었다. 고장 난 볼트에는 파일을 쓰지 않는다."""
+    try:
+        for d in (".", *VAULT_DIRS):
+            p = root / d
+            p.mkdir(parents=True, exist_ok=True)   # 이름만 남고 내용이 사라진 폴더는 여기서 오류가 난다
+            if platform.system() == "Darwin" and _missing_entries(p):
+                n = _missing_entries(p)   # 다른 작업이 막 쓰는 중이었을 수 있어 한 번 더 센다
+                if n:
+                    return f"{d} 폴더 항목 {n:,}개가 읽히지 않음 (디스크 손상 의심)"
+    except OSError as e:
+        return f"읽기·쓰기 오류: {e}"
+    return None
+
+
 def find_vault(explicit: str | None = None, node: str | None = None) -> Path | None:
     """우선순위: 인자 > LETSART_VAULT_ROOT > ~/.letsart_vault_path > /Volumes/*/LETS_DATA_VAULT/services/art
     - macmini 노드: 외장하드 마운트 필수 (로컬 SSD 적재 절대 불가)
@@ -128,7 +157,7 @@ def find_vault(explicit: str | None = None, node: str | None = None) -> Path | N
         mnt = ensure_vault_image()
         if mnt and (mnt / "LETS_DATA_VAULT" / "services" / "art").is_dir():
             cands.append(mnt / "LETS_DATA_VAULT" / "services" / "art")
-            found_image = True  # 이미지가 열려 있으면 다른 외장하드(exFAT 포함)는 뒤지지 않는다
+            found_image = vault_problem(cands[-1]) is None  # 고장 났으면 아래에서 다른 외장하드를 찾는다. 정상으로 열려 있으면 다른 외장하드(exFAT 포함)는 뒤지지 않는다
     vols = Path("/Volumes")
     if vols.exists() and not found_image:
         for v in sorted(vols.iterdir()):
@@ -141,7 +170,13 @@ def find_vault(explicit: str | None = None, node: str | None = None) -> Path | N
 
     for c in cands:
         if c and c.exists() and c.is_dir():
-            return c
+            problem = vault_problem(c)
+            if not problem:
+                return c
+            msg = f"{c}: {problem}"
+            if msg not in PROBLEMS:
+                PROBLEMS.append(msg)
+                print(f"[vault] ✗ 고장 난 볼트라 쓰지 않습니다 — {msg}")
 
     # 노드별 폴백 정책
     if node == "ci":
@@ -177,7 +212,7 @@ class Vault:
             self.root = Path(root)
 
         # 필수 디렉터리 구조 자동 생성 (외장하드 파티션 내부)
-        for d in ("blobs", "thumbs", "audio", "metadata", "ledger", "manifests", "checkpoints/tmp", "logs"):
+        for d in VAULT_DIRS:
             (self.root / d).mkdir(parents=True, exist_ok=True)
 
         self.tmp_dir = self.root / "checkpoints" / "tmp"
