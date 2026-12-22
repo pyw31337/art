@@ -2,14 +2,14 @@
   "web": {
     "queries": {
       "sunset wallpaper": {
-        "page": 2,
+        "page": 4,
         "done": false,
-        "last": "2026-12-20T03:30:36+00:00"
+        "last": "2026-12-22T21:05:38+00:00"
       },
       "sky wallpaper": {
-        "page": 2,
+        "page": 4,
         "done": false,
-        "last": "2026-12-20T03:30:45+00:00"
+        "last": "2026-12-22T21:05:55+00:00"
       },
       "flowers wallpaper": {
         "page": 2,
@@ -285,15 +285,35 @@
         "page": 3,
         "done": false,
         "last": "2026-12-22T19:32:21+00:00"
+      },
+      "desktop wallpaper": {
+        "page": 3,
+        "done": false,
+        "last": "2026-12-22T21:04:31+00:00"
+      },
+      "phone wallpaper": {
+        "page": 3,
+        "done": false,
+        "last": "2026-12-22T21:04:49+00:00"
+      },
+      "aesthetic wallpaper": {
+        "page": 3,
+        "done": false,
+        "last": "2026-12-22T21:05:05+00:00"
+      },
+      "pastel aesthetic": {
+        "page": 3,
+        "done": false,
+        "last": "2026-12-22T21:05:21+00:00"
       }
     },
     "last_queries": [
-      "winter forest wallpaper",
-      "pink wallpaper",
-      "dreamy wallpaper",
-      "cozy wallpaper",
-      "wallpaper",
-      "wallpaper 4k"
+      "desktop wallpaper",
+      "phone wallpaper",
+      "aesthetic wallpaper",
+      "pastel aesthetic",
+      "sunset wallpaper",
+      "sky wallpaper"
     ],
     "last_stop": "ok",
     "last_pages": {
@@ -301,5 +321,5 @@
       "blocked": 0
     }
   },
-  "last_run": "2026-12-22T19:32:21+00:00"
+  "last_run": "2026-12-22T21:05:55+00:00"
 }
