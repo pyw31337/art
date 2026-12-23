@@ -112,6 +112,17 @@ def parse_price(mid, text):
         re.compile(r"(\d[\d.,]*)\s*(?:" + re.escape(sym) + r"|" + cur + r")\b"),
         re.compile(r"(\d[\d.,]*)\s*,-"),
     ]
+    # '성인' 글자 바로 뒤에 붙은 금액이 있으면 그것이 성인 요금이다. 넓은 창에서 많이 나온 금액을 고르면
+    # 학생·장애인 요금($6)이 성인 요금($18)을 이긴다(쿠퍼 휴잇, 2026-12-23).
+    s = re.escape(sym)
+    adult = Counter()
+    for raw in re.findall(r"(?i)(?<!older )\badults?\b((?:(?!" + s + r"|senior|student|child|youth|member|disabilit|free).){0,60}?" + s + r"\s*\d[\d.,]*)", text):
+        amt = amount_of(re.search(r"(\d[\d.,]*)$", raw).group(1).rstrip(".,"))
+        if amt is not None and lo <= amt <= hi:
+            adult[amt] += 1
+    if adult:
+        # 횟수가 같으면 먼저 나온 표(일반 입장)를 쓴다 — 시카고 미술관은 뒤에 지역민·빠른 입장 표가 이어진다
+        return adult.most_common(1)[0][0]
     scores = Counter()
     for kw, win in windows(text, ["adult", "general admission", "admission", "tickets", "entrance fee", "ticket"]):
         weight = 3 if kw in ("adult", "general admission") else 1

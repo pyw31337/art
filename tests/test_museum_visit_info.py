@@ -34,7 +34,14 @@ class MuseumVisitInfoTests(unittest.TestCase):
 
     def test_cooper_hewitt_fee_is_parsed_instead_of_forced_free(self):
         self.assertEqual(parse_price("si_cooper", "Adults $18 Seniors $12"), 18.0)
+        page = ("Admission Buy Online/Buy at Door Adults $18 Seniors (62 & above) $12 Visitors with Disabilities $6 "
+                "Students (with ID) $6 18 & under Free Guest of Cooper Hewitt Member $9 tickets")
+        self.assertEqual(parse_price("si_cooper", page), 18.0)
         self.assertIsNone(parse_price("si_cooper", "Opening hours and visitor information."))
+
+    def test_first_adult_price_wins_over_later_tables(self):
+        page = "General Adult $32 Seniors (65+) $26 Children Free Chicago Adult $20 Seniors $14 Fast Pass Adult $40"
+        self.assertEqual(parse_price("aic", page), 32.0)
 
     def test_eight_venues_have_officially_sourced_admission_values(self):
         data = json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -46,7 +53,9 @@ class MuseumVisitInfoTests(unittest.TestCase):
                 self.assertEqual(record["admission_currency"], "USD")
                 self.assertEqual(record["visit_source"], record["visit"])
                 self.assertTrue(record["visit"].startswith("https://"))
-                self.assertEqual(record["visit_checked_at"], "2026-12-18")
+                # 확인 날짜는 수집할 때마다 바뀐다 — 형식과 하한만 본다
+                self.assertRegex(record["visit_checked_at"], r"^\d{4}-\d{2}-\d{2}$")
+                self.assertGreaterEqual(record["visit_checked_at"], "2026-12-18")
 
 
 if __name__ == "__main__":
