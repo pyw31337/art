@@ -37,7 +37,7 @@
   if (recMusic === "off") S.musicSrc = "off";
   const save = () => store.set("frame", Object.assign({}, S, { v: 5 }));
 
-  // 조각만 보기: ?genre=sculpture 또는 화면의 '조각만' 버튼 → 조각 테마(theme:g-sculpture) 재생목록
+  // 예전 주소 ?genre=sculpture 는 조각 테마로 연다
   const SCULPT_REF = "theme:g-sculpture";
   let listRef = qs("list") || (qs("genre") === "sculpture" ? SCULPT_REF : store.get("lastList", "special:highlights"));
   let list = null, order = [], pos = 0, playing = false, slot = 0, currentWork = null, detail = null, showToken = 0;
@@ -226,7 +226,7 @@
     if (mood) { pickedMood = mood; S.musicSrc = "pick"; }
     document.querySelectorAll("#srcGrid .sc").forEach((b) => b.setAttribute("aria-selected", b.dataset.ref === ref));
     $("#goStart").disabled = false;
-    renderTracks(); syncSetup(); syncSculptureBtn();
+    renderTracks(); syncSetup();
   }
 
   // ---------- 음악
@@ -778,16 +778,7 @@
     });
   }
   $("#lMore").addEventListener("click", () => { S.descOpen = !S.descOpen; save(); paintDesc(); });
-  /** 상단 '조각만' 버튼 — 지금 조각 목록이면 눌린 상태로 보인다 */
-  function syncSculptureBtn() {
-    const b = $("#btnSculpture");
-    if (!b) return;
-    const on = listRef === SCULPT_REF;
-    b.setAttribute("aria-pressed", String(on));
-    b.classList.toggle("on", on);
-  }
   function renderLower(item, d) {
-    syncSculptureBtn();
     const say = `작품: ${item.t}${item.a ? ", " + item.a : ""}`;
     if ($("#srLive").textContent !== say) $("#srLive").textContent = say;
     const n = `${listTitle()} · ${pos + 1} / ${fmt(order.length)}`;
@@ -1335,8 +1326,6 @@
   }
   function openPlaylist() {
     if (!list) return;
-    // 재생목록 시트에서도 바로 '조각만' (휴대폰은 상단 버튼을 숨김) — 이미 조각 목록이면 감춘다
-    $("#plSculpture").hidden = listRef === SCULPT_REF;
     const ORD = { list: "추천순", shuffle: "셔플", chrono: "연대순", artist: "작가별" };
     $("#plSub").textContent = `${listTitle()} · ${fmt(order.length)}점 · ${ORD[S.order] || ""}${S.docFirst && S.docent && list.items.some((x) => x.s) ? " · 도슨트 있는 작품 먼저" : ""}`;
     openSheet("listPanel");
@@ -1351,16 +1340,6 @@
   });
   $("#plHere").addEventListener("click", () => { $("#plBody").scrollTop = Math.max(0, (pos - 3) * PL_ROW); plRender(true); });
   $("#plShuffle").addEventListener("click", () => { setShuffle(S.order !== "shuffle"); openPlaylistRefresh(); });
-  $("#plSculpture").addEventListener("click", async () => {
-    if (listRef === SCULPT_REF) return;
-    if (!(await loadList(SCULPT_REF, null))) return;
-    pickedMood = null;
-    if (started) { show(0); preloadAround(); }
-    syncSculptureBtn();
-    $("#plSculpture").hidden = true;
-    openPlaylistRefresh();
-    toast("조각 작품만 모아 걸었어요");
-  });
   function openPlaylistRefresh() { const ORD = { list: "추천순", shuffle: "셔플", chrono: "연대순", artist: "작가별" }; $("#plSub").textContent = `${listTitle()} · ${fmt(order.length)}점 · ${ORD[S.order] || ""}`; $("#plBody").scrollTop = Math.max(0, (pos - 3) * PL_ROW); plRender(true); }
   const togglePlaylist = () => { if (!$("#listPanel").hidden) closeSheets(); else openPlaylist(); };
   $("#btnPlaylist").addEventListener("click", (e) => {
@@ -1421,19 +1400,6 @@
   if (brandHomeEl) brandHomeEl.addEventListener("click", () => { stopMediaForLeave(); });
   $("#btnList").addEventListener("click", exitPlayer);
 
-  // '조각만' — 재생 중이든 설정 화면이든, 조각 테마로 갈아타고 그 자리에서 이어 본다
-  $("#btnSculpture").addEventListener("click", async () => {
-    if (listRef === SCULPT_REF) { toast("지금 조각 작품만 보고 있어요"); return; }
-    const b = $("#btnSculpture");
-    b.disabled = true;
-    try {
-      if (!(await loadList(SCULPT_REF, null))) return;
-      pickedMood = null;
-      if (started) { show(0); preloadAround(); } else { renderSrc(); syncSetup(); }
-      syncSculptureBtn();
-      toast("조각 작품만 모아 걸었어요");
-    } finally { b.disabled = false; }
-  });
   function toggleDocent() {
     S.docent = !S.docent;
     if (S.voice === "off") S.voice = "voice";
@@ -1545,7 +1511,6 @@
     renderTabs();
     const listOk = await loadList(listRef, START);
     startIdForSetup = null;
-    syncSculptureBtn();
     if (!pickedMood) pickedMood = LA.MOODS.find((m) => m.list === listRef) || null;
     renderSrc(); renderTracks(); syncSetup();
     if (!listOk) { $("#goStart").disabled = true; return; } // 목록 실패 시 자동 시작하지 않는다

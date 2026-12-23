@@ -37,3 +37,5 @@ jobs:
         run: python tests/check_build.py
       - name: Check thumbnail resolution (카드 썸네일 저해상도·차단 호스트 점검)
         run: python tests/check_thumbs.py
+      - name: 화면 모양 점검 (원형 버튼·간격·체크박스·가로 넘침)
+        run: npm install --no-save --no-audit --no-fund playwright-core@1.56 && node tests/check_ui.js
