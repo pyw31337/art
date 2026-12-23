@@ -10,7 +10,7 @@
   <title>둘러보기 · 렛츠아트</title>
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261223c">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261223d">
   <link rel="stylesheet" href="assets/app/pages.css?v=20261223c">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -303,10 +303,12 @@
         draw();
       };
       if (mStack && LA.makeMobileFilter) {
+        const iniCount = {};
+        f.artists.forEach((a) => { const k = initial(a.name); iniCount[k] = (iniCount[k] || 0) + 1; });
         if (natList.length) {
           mNat = LA.makeMobileFilter({
             id: "mArtistNat", title: "나라 선택", defaultValue: "", defaultLabel: "모든 나라", value: natId,
-            options: [{ value: "", label: "모든 나라" }, ...natList.map((g) => ({ value: g, label: g }))],
+            options: [{ value: "", label: "모든 나라", sub: fmt(f.artists.length) + "명" }, ...natList.map((g) => ({ value: g, label: g, sub: fmt(natCount[g]) + "명" }))],
             onChange: setNat
           });
           mStack.appendChild(mNat.el);
@@ -314,7 +316,7 @@
         if (mvList.length) {
           mMv = LA.makeMobileFilter({
             id: "mArtistMv", title: "사조·시대 선택", defaultValue: "", defaultLabel: "모든 사조·시대", value: mvId,
-            options: [{ value: "", label: "모든 사조·시대" }, ...mvList.map((m) => ({ value: m.id, label: m.name }))],
+            options: [{ value: "", label: "모든 사조·시대", sub: fmt(f.artists.length) + "명" }, ...mvList.map((m) => ({ value: m.id, label: m.name, sub: fmt(mvCount[m.id]) + "명" }))],
             onChange: setMv
           });
           mStack.appendChild(mMv.el);
@@ -322,7 +324,7 @@
         mIni = LA.makeMobileFilter({
           id: "mArtistIni", title: "초성 · 알파벳", defaultValue: "전체", defaultLabel: "전체 · ㄱㄴㄷ", value: key,
           grid: "initials",
-          options: keys.map((k) => ({ value: k, label: k === "전체" ? "전체" : k })),
+          options: keys.map((k) => ({ value: k, label: k === "전체" ? "전체" : k, sub: k === "전체" ? fmt(f.artists.length) + "명" : fmt(iniCount[k] || 0) })),
           onChange: setIni
         });
         mStack.appendChild(mIni.el);
