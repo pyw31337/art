@@ -468,7 +468,7 @@ html[data-theme="dark"] .fx-hint { background: color-mix(in srgb, var(--lds-surf
 
 /* (i) 정보 마크 — LDS .info-icon과 같은 패턴. hover/focus 외에 클릭·터치 토글로 고정하고, 바깥 클릭·Esc로 닫는다(JS: core.js).
    세로 정렬(LDS §21.4, 2026-12-18): vertical-align: middle + top: -2px — -1px 고정 보정은 h2(32px)에서 6.5px, h1(48px)에서 13px 아래로 처졌다. */
-.la-info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; color: var(--mute); cursor: help; vertical-align: middle; top: -2px; }
+.la-info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; aspect-ratio: 1 / 1; flex-shrink: 0; color: var(--mute); cursor: help; vertical-align: middle; top: -2px; }
 /* 세리프·디스플레이 제목 광학 보정 (LDS §21.4 예외, 2026-12-18 실측)
    이 서비스 제목 서체는 잉크 중심이 x-height 중심보다 위에 있어 middle 정렬만으로는 아이콘이
    h2(32px) 2.8px, h1(48px) 5.2px 처진다. 아이콘이 제목의 font-size 를 물려받으므로
@@ -641,7 +641,7 @@ select {
   /* 하단 탭바 가운데 '액자' 원형 버튼이 위로 솟은 만큼 본문 끝 여백을 더 준다(§4-3) */
   body { padding-bottom: calc(var(--tabbar-h) + 34px); }
   /* 버튼·탭·작은 칩 터치 타깃 44px */
-  .la-header .m-search, .la-footer .la-info, .la-info, .artist-links a, .m-action-btn, .view-btn {
+  .la-header .m-search, .artist-links a, .m-action-btn, .view-btn {
     min-height: 44px;
   }
   /* 글자 버튼은 얇고 넓게 — 모바일 36px (LDS §33-3) */
@@ -657,7 +657,7 @@ select {
   .la-info::before { inset: -14px; }
   .desc-more { display: inline-flex; align-items: center; padding: 0 16px; }
   .m-action-btn { height: auto; }
-  .view-btn { width: 40px; height: 44px; }
+  .view-btn { width: 44px; height: 44px; aspect-ratio: 1 / 1; flex-shrink: 0; }
 }
 
 @media (max-width: 480px) {
@@ -756,7 +756,7 @@ html.la-sheet-open, html.la-sheet-open body { overflow: hidden; }
   .m-filter-stack.is-row .m-filter-btn { flex: 1 1 0; min-width: 0; }
   .m-filter-btn {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    width: 100%; min-height: 38px; padding: 0 13px; border-radius: 11px;
+    width: 100%; height: 40px; min-height: 40px; box-sizing: border-box; padding: 0 13px; border-radius: 11px;
     background: var(--card, #fff); border: 1px solid var(--line);
     font-size: 13.5px; font-weight: 600; color: var(--ink-2); text-align: left;
     transition: border-color .15s ease, background .15s ease;
