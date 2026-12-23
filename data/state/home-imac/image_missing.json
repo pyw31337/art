@@ -130,5 +130,11 @@
     "why": "image file is truncated (4 bytes not processed)",
     "at": "2026-12-22T15:32:35+00:00",
     "n": 3
+  },
+  "si_ld1-1643399756728-1643399765467-0": {
+    "url": "https://ids.si.edu/ids/deliveryService?id=NPG-NPG_80_45Jefferson-000002&max=1920",
+    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=NPG-NPG_80_45Jefferson-000002&max=1920: HTTP Error 404: Not Found",
+    "at": "2026-12-23T21:32:44+00:00",
+    "n": 3
   }
 }
