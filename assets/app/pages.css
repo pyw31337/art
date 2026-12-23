@@ -347,9 +347,10 @@ select.sort { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-8, 32px) 0
   .artist-sort-desk { display: none !important; }
   .artist-sort-mob { display: flex; flex: none; margin-left: auto; }
   .artist-sort-mob .m-filter-btn {
-    width: auto; height: 40px; min-height: 40px; padding: 0 12px 0 14px; border-radius: 999px;
+    width: auto; height: 36px; min-height: 36px; padding: 0 12px 0 14px; border-radius: 999px; position: relative;
     font-size: 12.5px; gap: 4px;
   }
+  .artist-sort-mob .m-filter-btn::before { content: ""; position: absolute; inset: -4px 0; }
   .artist-sort-mob .m-filter-btn .m-f-val { flex: none; }
   .artist-sort-mob .m-filter-btn .m-f-chev { width: 13px; height: 13px; }
   .ag .cnt-badge { min-width: 20px; height: 19px; padding: 0 5px; }
