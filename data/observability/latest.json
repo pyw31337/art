@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261223T055122Z",
-  "observed_at": "2026-12-23T05:51:22.185993+00:00",
+  "run_id": "art-20261223T083240Z",
+  "observed_at": "2026-12-23T08:32:40.437440+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
@@ -13,7 +13,9 @@
         "cma": 0,
         "met": 0
       },
-      "failed_sources": []
+      "failed_sources": [
+        "met"
+      ]
     },
     "analyze": {
       "status": "success",
@@ -27,7 +29,7 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-23T05:48:29+00:00"
+      "built_at": "2026-12-23T08:29:45+00:00"
     }
   },
   "counts": {
@@ -45,13 +47,13 @@
       "emu": 24372,
       "cm": 316
     },
-    "images_on_r2": 85654,
-    "with_voice_audio": 150,
+    "images_on_r2": 85773,
+    "with_voice_audio": 149,
     "with_wikipedia": 956,
     "with_videos": 10278,
     "museums": 197,
     "museums_50plus": 155,
-    "photos": 45800,
+    "photos": 46075,
     "by_genre": {
       "modern": 11040,
       "painting": 40886,
@@ -59,14 +61,14 @@
       "print": 5255,
       "object": 30860,
       "photo_art": 5160,
-      "photo": 44479,
+      "photo": 44754,
       "contemporary": 1321
     },
     "themes": 87,
     "topics": 119
   },
   "collector_node": "home-imac",
-  "note": "부분 수집: 메트로폴리탄 신규 0점 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 0점 · 공개 작품 94,888점 · 사진 45,800장",
+  "note": "수집 실패: 메트로폴리탄 실패 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점 · 공개 작품 94,888점 · 사진 46,075장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
