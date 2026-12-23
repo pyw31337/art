@@ -248,6 +248,7 @@ select.sort { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-8, 32px) 0
 .grp-first { margin-top: 36px; }
 .eg-first { margin-top: 36px; }
 #nats { margin-top: 28px; }
+#apager .chip { min-width: 40px; height: 40px; min-height: 40px; padding: 0 10px; }
 
 @media (max-width: 767px) {
   /* 1. 상단 중복 통계 생략 — 첫 화면부터 실제 콘텐츠 노출 */

@@ -217,6 +217,12 @@ _links = re.findall(r"collection\.html\?type=(\w+)&id=([\w-]+)", read(ROOT / "as
 _dead = [f"{t}:{i}" for t, i in _links if not (V2 / "lists" / t / f"{i}.json").exists()]
 check(bool(_links) and not _dead, f"공통 메뉴·바닥글의 컬렉션 링크 {len(_links)}개가 모두 실제 목록을 가리킴 {_dead or ''}")
 
+_terms = load(V2 / "glossary.json").get("terms") or {}
+_noplay = [t for t, g in _terms.items() if not g.get("play") or not (V2 / "lists" / (g["play"].replace(":", "/") + ".json")).exists()]
+check(bool(_terms) and not _noplay, f"용어 {len(_terms)}개 모두 '테마 재생' 목록이 있음 {_noplay[:5] or ''}")
+_nohero = [t for t, g in _terms.items() if not g.get("heroes")]
+check(not _nohero, f"용어 화면 모두 히어로용 큰 그림이 있음 {_nohero[:5] or ''}")
+
 print("\n".join(notes + fails))
 if fails:
     print(f"\n점검 실패 {len(fails)}건")

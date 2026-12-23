@@ -37,8 +37,6 @@
   /* 디자인시스템 이행: 액센트 배리에이션(딥 틸)만 토큰으로 덮어쓴다.
      종이색·잉크·선 색은 밝은 바탕 전용이라 리터럴로 유지한다
      (다크에서 뒤집히는 토큰에 매핑하면 종이 바탕과 충돌). */
-  --lds-accent: #2F5E5F; --lds-accent-deep: #244A4B;
-  --lds-accent-soft: #DDEBEA; --lds-focus: #2F5E5F;
   /* lets-extras/work.css가 쓰던 미정의 이름 별칭 */
   --rule: var(--line); --rule-2: var(--line-2); --serif: var(--font-serif);
   --paper-3: var(--card); --ink2: var(--ink-2);
@@ -55,6 +53,13 @@
   --tabbar-h: 0px;
   --sec-gap: var(--lds-sec-gap, clamp(40px, 6vw, 72px));
   color-scheme: light;
+}
+/* 강조색: lets-auth.js 가 공통 스타일을 나중에 다시 불러오면 :root 값이 기본 파랑(#1d4ed8)으로 돌아간다.
+   그래서 체크박스·슬라이더만 파랗게 보였다. 우선순위를 한 단계 높여 지킨다. */
+html:root, html:root[data-theme] {
+  --lds-accent: #2F5E5F; --lds-accent-deep: #244A4B;
+  --lds-accent-soft: #DDEBEA; --lds-focus: #2F5E5F;
+  --lds-accent-ink: #fff; --lds-on-accent: #fff;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
@@ -186,6 +191,18 @@ a:hover > .pb, a:hover .pb, .pb:hover { transform: scale(1.08); }
 .toggle input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background:var(--lds-surface-1); transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 .toggle input:checked { background: var(--teal-d); }
 .toggle input:checked::after { transform: translateX(16px); }
+/* 체크박스 — 시스템 모양 대신 렛츠아트 모양: 종이색 원, 고르면 딥 틸 바탕에 흰 체크 (토글 스위치 .toggle 은 따로) */
+input[type="checkbox"]:not(.toggle input) {
+  appearance: none; -webkit-appearance: none; flex: none; width: 24px; height: 24px; min-width: 24px; min-height: 24px; margin: 0;
+  border: 1.5px solid var(--line-2); border-radius: 50%; background: var(--card) center / 14px 14px no-repeat; cursor: pointer;
+  position: relative; transition: background-color .15s, border-color .15s;
+}
+input[type="checkbox"]:not(.toggle input)::before { content: ""; position: absolute; inset: -10px; }   /* 손가락이 닿는 넓이 44px */
+input[type="checkbox"]:not(.toggle input):hover { border-color: var(--teal-d); }
+input[type="checkbox"]:not(.toggle input):checked {
+  background-color: var(--teal-d); border-color: var(--teal-d);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
 .badge { justify-content:center; line-height:1; display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); min-height:24px; padding: 0 var(--lds-sp-3, 12px); border-radius: var(--lds-r-full, 999px); font-size: var(--lds-fs-caption, 12px); font-weight: 700; background: color-mix(in srgb, var(--lds-surface-1, #fff) 95%, transparent); color: var(--ink); white-space: nowrap; }
 .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .5; }
 .badge.docent::before, .badge.ok::before { background: var(--ok); opacity: 1; }
@@ -351,6 +368,8 @@ input[type="range"] { accent-color: var(--teal-d); }
 .toast { position: fixed; left: 50%; bottom: calc(28px + var(--tabbar-h)); transform: translateX(-50%); z-index: 200; background: var(--ink); color: var(--lds-canvas-1, #fff); padding: var(--lds-sp-3, 12px) var(--lds-sp-5, 20px); border-radius: var(--lds-r-full, 999px); font-size: var(--lds-fs-body, 15px); font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
 
 /* 초점 크롭 (LA.focus): 아주 세로로 긴 그림이 넓은 칸에 올 때 흐린 배경 + 그림 전체 */
+/* 공통 스타일의 로딩용 회색 바탕은 그림이 뜨면 지운다 — 남으면 비율이 다른 그림 양옆에 흰 판처럼 보인다 */
+img.is-loaded, img.focus-bg, img.focus-tall { background-color: transparent !important; }
 img.focus-bg { filter: blur(26px) brightness(.75) saturate(1.1) !important; transform: scale(1.15); object-position: 50% 30% !important; }
 img.focus-tall { object-fit: contain !important; object-position: 50% 50% !important; animation: none !important; transform: none !important; position: absolute; inset: 0; }
 
@@ -661,7 +680,7 @@ select {
 }
 
 @media (max-width: 480px) {
-  .toggle { flex-wrap: wrap; max-width: 100%; overflow-wrap: anywhere; word-break: keep-all; }
+  .toggle { flex-wrap: nowrap; max-width: 100%; overflow-wrap: anywhere; word-break: keep-all; }
   .inline .toggle { flex-basis: 100%; margin-left: 0 !important; }
 }
 

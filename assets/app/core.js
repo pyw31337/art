@@ -1058,17 +1058,50 @@
     el.style.transformOrigin = `${(((L.left + L.fx) / W) * 100).toFixed(1)}% ${(((L.top + L.fy) / H) * 100).toFixed(1)}%`;
   }
 
-  // ------------------------------------------------------------ 공통 히어로 배경 (오늘의 명작 중 가로로 넓은 작품 하나)
-  async function heroBackdrop(el) {
+  // ------------------------------------------------------------ 공통 히어로 배경
+  /** 히어로에 큰 그림을 건다. cands: [{i,t,a,im,r,f}] — 앞에서부터, 안 열리거나 흐려 보일 만큼 작으면 다음 그림으로 넘어간다.
+   *  그림이 하나도 없으면 오늘의 명작에서 고른다: 히어로가 검은 빈칸으로 남지 않게 한다. */
+  function heroImage(el, cands) {
     if (!el) return;
+    const xs = (cands || []).filter((x) => x && x.im);
+    if (!xs.length) return heroBackdrop(el);
+    const credit = document.createElement("a");
+    credit.className = "hero-credit";
+    let best = null;                                    // 충분히 큰 그림이 없을 때 되돌아갈, 그중 가장 큰 것
+    const put = (k, last) => {
+      const x = xs[k];
+      if (!x) { if (best && !last) put(best.k, true); else if (!best) heroBackdrop(el); return; }
+      const im = new Image();
+      im.referrerPolicy = "no-referrer"; im.decoding = "async"; im.alt = "";
+      im.className = "bgimg";
+      im.dataset.tall = "crop";                         // 히어로는 늘 꽉 채운다 (양옆이 빈 띠로 남지 않게)
+      // 얼굴(1)·사람이 고친(3) 초점만 믿는다. 자동 추정(2)은 넓은 히어로에서 다리만 남기도 해서 조금 위쪽을 기본으로 쓴다
+      im.setAttribute("data-f", (Array.isArray(x.f) && (x.f[6] === 1 || x.f[6] === 3) ? x.f : [0.5, 0.4, 0.5, 0.4, 0.5, 0.4, 0]).join(","));
+      im.onerror = () => put(k + 1, last);
+      im.onload = () => {
+        if (!last && im.naturalWidth < Math.min(1400, el.clientWidth)) {
+          if (!best || im.naturalWidth > best.w) best = { k, w: im.naturalWidth };
+          put(k + 1); return;
+        }
+        im.onload = im.onerror = null;
+        el.insertBefore(im, el.firstChild);
+        focus(im);
+        requestAnimationFrame(() => im.classList.add("on"));
+        credit.href = workUrl(x.i); credit.textContent = [x.t, x.a].filter(Boolean).join(" · ");
+        el.appendChild(credit);
+      };
+      im.src = sized(x.im, el.clientWidth, { h: el.clientHeight, r: x.r });
+    };
+    put(0);
+  }
+  /** 오늘의 명작 중 비율을 아는 가로 그림 (세로 인물화는 넓은 히어로에서 얼굴이 잘린다) */
+  async function heroBackdrop(el) {
     try {
       const l = await list("special:highlights");
-      // 비율을 아는 가로 그림만 (세로 인물화는 넓은 히어로에서 얼굴이 잘린다)
-      const pool = l.items.filter((x) => x.im && x.r && x.r >= 1.25);
-      const x = (pool.length ? pool : l.items)[Math.floor(Math.random() * Math.max(1, (pool.length || l.items.length)))];
-      if (!x) return;
-      el.insertAdjacentHTML("afterbegin", img(x.im, "", "bgimg", fattr(x) + ' loading="eager" fetchpriority="high" onload="LA.focus(this);this.classList.add(\'on\')"'));
-      el.insertAdjacentHTML("beforeend", `<a class="credit" href="${esc(workUrl(x.i))}">${esc(x.t)} · ${esc(x.a)}</a>`);
+      const pool = l.items.filter((x) => x.im && x.r >= 1.25 && !/artic\.edu/.test(x.im));
+      const from = Math.floor(Math.random() * pool.length);
+      const xs = pool.slice(from).concat(pool.slice(0, from)).slice(0, 6);
+      if (xs.length) heroImage(el, xs);
     } catch (e) { /* 배경 없이도 동작 */ }
   }
 
@@ -1369,7 +1402,7 @@
     };
   }
 
-  window.LA = { errorBox, BASE, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, listShard, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
+  window.LA = { errorBox, BASE, heroImage, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, listShard, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
                 searchTopics, searchList, matchConcepts, todayTheme, GENRE_NAMES, ccCredit,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC,
                 MOODS, moodNow, musicById, musicShort, musicSrc, MOVEMENTS, THEME_GROUPS, themeGroups, seasonNow, fmtDur, dayPick, crc32,
