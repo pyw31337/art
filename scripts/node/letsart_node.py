@@ -671,6 +671,37 @@ def plan_queue(node: str, cat: dict, done: dict, missing: dict | None = None) ->
     return own + steal, len(own), len(steal)
 
 
+def keep_original(vault: Vault, wid: str, raw: bytes, lowres: bool = False):
+    """미술관에서 받은 원본을 볼트 originals/sources 에 그대로 보관한다 (편의 기능 — 실패해도 작품 처리는 계속)."""
+    ext = "webp" if media.is_webp(raw) else ("png" if raw[:8] == b"\x89PNG\r\n\x1a\n" else "jpg")
+    # 보관 미리보기는 원화 자리에 두지 않는다
+    dst = vault.root / "originals" / "sources" / (f"{wid}.preview.{ext}" if lowres else f"{wid}.{ext}")
+    if dst.exists():
+        return
+    try:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        tmp = dst.with_suffix(f".{wid}.{ext}.part")
+        tmp.write_bytes(raw)
+        tmp.replace(dst)
+    except OSError as e:
+        print(f"  ! 원화 보관 실패 {wid} ({type(e).__name__}: {e}) — 표시용 이미지는 그대로 저장", file=sys.stderr)
+
+
+def encode_display(raw: bytes, cfg: dict) -> tuple[bytes, bytes, int, int]:
+    """원본 바이트 → (표시용 WebP, 썸네일 WebP, 폭, 높이)"""
+    import io
+
+    from PIL import Image
+    edge = int(cfg.get("display_max_edge", 1920))
+    disp, w, h = media.to_webp(raw, edge, int(cfg.get("display_quality", 70)))
+    if media.is_webp(raw):
+        ow, oh = Image.open(io.BytesIO(raw)).size
+        if max(ow, oh) <= edge and len(raw) <= len(disp):
+            disp, w, h = raw, ow, oh
+    thumb, _, _ = media.to_webp(disp, int(cfg.get("thumb_max_edge", 480)), int(cfg.get("thumb_quality", 70)))
+    return disp, thumb, w, h
+
+
 def materialize(node: str, vault: Vault | None, limit: int, upload: bool, ephemeral: bool = False,
                 only: list[str] | None = None, source: str | None = None) -> dict:
     cfg = budget_cfg()
@@ -754,8 +785,6 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
         print(f"[materialize] 볼트에 이미 있는 원화 {len(reuse):,}점은 내려받지 않고 재사용")
 
     def prepare(wid):
-        from PIL import Image
-        import io
         rec = cat[wid]
         raw = None
         marks: dict = {}
@@ -771,26 +800,9 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
             raw, src_url, marks = download_for_work(wid, src_url, rec,
                                                     tries=int((counts.get(wid) or {}).get("tries") or 0),
                                                     host_dead=_url_host(rec["remote_image_url"]) in down_before)
-            ext = "webp" if media.is_webp(raw) else ("png" if raw[:8] == b"\x89PNG\r\n\x1a\n" else "jpg")
-            orig_dst = vault.root / "originals" / "sources" / f"{wid}.{ext}"
-            if marks.get("lowres"):
-                orig_dst = orig_dst.with_name(f"{wid}.preview.{ext}")  # 보관 미리보기는 원화 자리에 두지 않는다
-            if level == "ok" and not orig_dst.exists():
-                try:  # 원화 보관은 편의 기능 — 외장하드 사정으로 복사가 안 돼도 이번 작품 처리는 계속한다(다음 회차에 다시 보관)
-                    orig_dst.parent.mkdir(parents=True, exist_ok=True)
-                    tmp = orig_dst.with_suffix(f".{wid}.{ext}.part")
-                    tmp.write_bytes(raw)
-                    tmp.replace(orig_dst)
-                except OSError as e:
-                    print(f"  ! 원화 보관 실패 {wid} ({type(e).__name__}: {e}) — 표시용 이미지는 그대로 저장", file=sys.stderr)
-        edge = int(cfg.get("display_max_edge", 1920))
-        q = int(cfg.get("display_quality", 70))
-        disp, w, h = media.to_webp(raw, edge, q)
-        if media.is_webp(raw):
-            ow, oh = Image.open(io.BytesIO(raw)).size
-            if max(ow, oh) <= edge and len(raw) <= len(disp):
-                disp, w, h = raw, ow, oh
-        thumb, _, _ = media.to_webp(disp, int(cfg.get("thumb_max_edge", 480)), int(cfg.get("thumb_quality", 70)))
+            if level == "ok":
+                keep_original(vault, wid, raw, bool(marks.get("lowres")))
+        disp, thumb, w, h = encode_display(raw, cfg)
         return wid, disp, thumb, w, h, marks
 
     if ephemeral and not (allowance and allowance > 0):
@@ -952,6 +964,107 @@ def materialize(node: str, vault: Vault | None, limit: int, upload: bool, epheme
 
 
 # ------------------------------------------------------------------ commands
+def refetch_lost(node: str, vault: Vault, minutes: float, upload: bool = True) -> dict:
+    """원장에는 있는데 볼트에서 사라진 원화를 다시 채운다 (2026-12-22 볼트 손상 뒤 13,818점).
+
+    R2 에 있는 작품은 R2 에서(내용 해시 확인), 없으면 미술관에서 materialize 와 같은 방법으로 받는다.
+    같은 파일이 만들어지면 원장은 그대로다. 미술관이 이미지를 바꿔 해시가 달라졌으면 replaces 를 단 줄을 덧붙인다
+    (이전 줄은 지우지 않는다). 원장이 'R2 에 있다'고 말하는데 없던 파일은 R2 에도 다시 올린다."""
+    if "STAGING" in str(vault.root).upper():
+        return {}  # 외장하드가 빠진 동안에는 전부 '사라진 것'으로 보인다
+    path = catalog.state_dir(node) / "refetch_failed.json"
+    failed = catalog.load_json(path, {}) or {}
+    ago = lambda **k: (datetime.now(timezone.utc) - timedelta(**k)).isoformat()  # noqa: E731
+    day, month = ago(hours=20), ago(days=30)
+    have = {p.name for p in (vault.root / "blobs").iterdir()}
+    lost = {i: r for i, r in catalog.load_media().items() if f"{r['sha256']}.webp" not in have}
+    if not lost:
+        return {}
+    failed = {i: v for i, v in failed.items() if i in lost}
+    # 하루 안에 실패한 작품과, 주소가 없다고 세 번 확인된 작품(30일)은 건너뛴다
+    todo = sorted((i for i in lost if not (f := failed.get(i))
+                   or f["at"] < (month if f["n"] >= 3 else day)), key=lambda i: lost[i]["sha256"])  # 해시 순 = 미술관이 골고루 섞인다
+    st = {"lost": len(lost), "restored": 0, "changed": 0, "failed": 0}
+    print(f"[refetch] 볼트에서 사라진 원화 {len(lost):,}점 → 이번에 {len(todo):,}점 시도 (최대 {minutes:g}분)")
+    cfg, cat, over = budget_cfg(), catalog.load_catalog(), met_url_overrides()
+    prefix = cfg.get("key_prefix", "att/v1/blobs/")
+    r2 = R2() if upload else None
+    r2_ok = bool(r2 and r2.available and r2_allowance(cfg)[0] is not None)
+    rows, end = [], time.time() + minutes * 60
+
+    def one(wid):
+        """돌려주는 값: 덧붙일 원장 줄(내용이 같으면 None)"""
+        old, rec = lost[wid], cat.get(wid) or {}
+        if old.get("r2"):
+            if not r2_ok:
+                raise TransientDownload("R2 를 쓸 수 없어 다음에 처리")
+            key = f"{prefix}{old['sha256']}.webp"
+            if r2.exists(key):
+                data = r2.get(key)
+                if media.sha256(data) == old["sha256"]:
+                    vault.write(old["sha256"], data)
+                    return None
+        if not rec.get("remote_image_url"):
+            raise PermanentDownload("미술관 이미지 주소가 없음")
+        raw, _, marks = download_for_work(wid, (over.get(wid) or {}).get("url") or rec["remote_image_url"], rec)
+        if marks.get("lowres") and not old.get("lowres"):
+            raise PermanentDownload("원본은 없고 작은 미리보기만 남음")  # 원화 자리를 미리보기로 바꾸지 않는다
+        disp, thumb, w, h = encode_display(raw, cfg)
+        sha, tsha = media.sha256(disp), media.sha256(thumb)
+        ops = 0
+        if old.get("r2"):  # R2 먼저 — 여기서 실패하면 볼트에도 쓰지 않아 다음에 다시 시도한다
+            ops = int(r2.put(f"{prefix}{sha}.webp", disp, "image/webp")) + int(r2.put(f"{prefix}{tsha}.webp", thumb, "image/webp"))
+        if level == "ok":
+            keep_original(vault, wid, raw, bool(marks.get("lowres")))
+        new_thumb = bool(old.get("r2")) or not old.get("thumb_r2")  # R2 에 올라가 있는 썸네일은 그대로 쓴다
+        if new_thumb or tsha == old.get("thumb_sha256"):
+            vault.write(tsha, thumb, "thumbs")
+        vault.write(sha, disp)
+        if sha == old["sha256"]:
+            return None
+        row = {**old, "sha256": sha, "bytes": len(disp), "w": w, "h": h, "uploads": ops,
+               "replaces": old["sha256"], "node": node, "at": catalog.now_iso()}
+        if new_thumb:
+            row.update(thumb_sha256=tsha, thumb_bytes=len(thumb))
+        return row
+
+    def save():
+        for f in (catalog.node_dir(node) / "media.jsonl", vault.root / "ledger" / node / "media.jsonl"):
+            catalog.append_jsonl(f, rows)
+        rows.clear()
+        catalog.save_json(path, failed)
+
+    with ThreadPoolExecutor(4) as ex:
+        for k in range(0, len(todo), 80):
+            level, free = vault_level(vault.root)
+            if time.time() > end or level == "stop":
+                st["stopped"] = "시간 상한" if level != "stop" else f"저장 공간 {free}GB"
+                break
+            jobs = {wid: ex.submit(one, wid) for wid in todo[k:k + 80]}
+            for wid, job in jobs.items():
+                try:
+                    row = job.result()
+                except Exception as e:  # noqa: BLE001  (한 점의 실패가 전체를 멈추지 않게)
+                    st["failed"] += 1
+                    n = int((failed.get(wid) or {}).get("n") or 0)
+                    # 회선·기관 장애와 볼트 쓰기 오류는 작품 주소의 문제가 아니므로 횟수를 올리지 않는다
+                    n = 3 if isinstance(e, MetNoImage) else n if isinstance(e, (TransientDownload, OSError)) else n + 1
+                    failed[wid] = {"n": n, "at": catalog.now_iso(), "why": str(e)[:200]}
+                    continue
+                failed.pop(wid, None)
+                st["restored"] += 1
+                if row:
+                    st["changed"] += 1
+                    rows.append(row)
+            save()
+            if (k // 80) % 10 == 9:
+                print(f"  … {st['restored']:,}/{len(todo):,} · 실패 {st['failed']}", flush=True)
+    save()
+    st["left"] = len(lost) - st["restored"]
+    print(f"[refetch] 끝 {st}")
+    return st
+
+
 def cmd_status(node: str, vault_arg: str | None):
     cfg = catalog.nodes_config()
     me = (cfg.get("nodes") or {}).get(node)
@@ -1197,6 +1310,7 @@ def main():
     ap.add_argument("--vault", help="외장하드 볼트 경로 (기본: 자동 탐색)")
     ap.add_argument("--discover", type=int, default=100, help="소스별 신규 발견 상한 (0 이면 건너뜀)")
     ap.add_argument("--limit", type=int, default=300, help="이번 실행에서 이미지 처리할 최대 작품 수")
+    ap.add_argument("--refetch-minutes", type=float, default=40, help="볼트에서 사라진 원화를 다시 받는 데 쓰는 최대 시간(분, 0 이면 건너뜀)")
     ap.add_argument("--audio", type=int, default=40, help="이번 실행에서 음성 도슨트를 만들 최대 작품 수 (0 이면 건너뜀)")
     ap.add_argument("--summarize", type=int, default=8, help="로컬 AI 로 프로필을 다듬을 작가 수 (0 이면 건너뜀)")
     ap.add_argument("--translate-desc", type=int, default=40, help="[gemma3:12b(Ollama) 번역, 도슨트에 'AI 번역' 안내가 붙음] 미술관 영문 해설을 로컬 LLM 으로 한국어로 옮길 작품 수 (0 이면 건너뜀)")
@@ -1421,6 +1535,8 @@ def _run_steps(a, node, roles, ephemeral, vault, vault_path, st, started):
             standardize(node, vault, R2(), a.standardize)
     if "materialize" in roles and not a.only:
         st.update(materialize(node, vault, a.limit, not a.no_upload, ephemeral))  # st 는 호출자(run_steps)와 같은 dict 유지
+        if vault and not ephemeral and a.refetch_minutes > 0 and (got := refetch_lost(node, vault, a.refetch_minutes, not a.no_upload)):
+            st["refetch"] = got
     voice_job = (Path.home() / "Library/LaunchAgents/com.letsart.voice.plist").exists()
     wants_text = "naturalize" in roles and (a.summarize > 0 or a.translate_desc > 0 or a.naturalize > 0)
     wants_audio = a.audio > 0 and "audio" in roles and (a.only == "audio" or not voice_job)

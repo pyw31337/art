@@ -227,7 +227,8 @@ def load_catalog() -> dict[str, dict]:
 
 
 def load_media() -> dict[str, dict]:
-    """모든 노드의 media.jsonl 을 합친다. 작품당 하나: R2 에 올라간 기록 > 외장하드에만 있는 기록, 같은 조건이면 먼저 기록된 것."""
+    """모든 노드의 media.jsonl 을 합친다. 작품당 하나: R2 에 올라간 기록 > 외장하드에만 있는 기록, 같은 조건이면 먼저 기록된 것.
+    볼트에서 사라진 원화를 다시 받아 내용이 달라진 줄(replaces)은 그 이전 기록을 대신한다."""
     out: dict[str, dict] = {}
     rows = []
     for node in all_nodes_on_disk():
@@ -241,7 +242,7 @@ def load_media() -> dict[str, dict]:
             continue
         cur = out.get(wid)
         rank = lambda r: 2 if r.get("r2") else 1 if r.get("thumb_r2") else 0  # noqa: E731
-        if cur is None or rank(rec) > rank(cur):
+        if cur is None or rank(rec) > rank(cur) or (rec.get("replaces") == cur["sha256"] and rank(rec) == rank(cur)):
             out[wid] = rec
     return out
 
