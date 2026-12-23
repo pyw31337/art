@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
   <link rel="stylesheet" href="assets/app/app.css?v=20261223a">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261223a">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261223b">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
@@ -173,10 +173,15 @@
       try { E = await LA.get("eras.json"); } catch (e) { /* 아직 빌드 전 */ }
       const eras = (E && E.eras) || [];
       stats([[eras.length || null, "개 시대"], [eras.reduce((s, e) => s + (e.count || 0), 0) || null, "점"]]);
-      view.innerHTML = eras.length ? `<div class="eg" style="margin-top:36px">${eras.map((e) => `<div class="ec xc"><a class="cover" href="${LA.collectionUrl("era", e.id)}" aria-label="${esc(e.name)} 작품 보기"></a>
+      view.innerHTML = eras.length ? `<div class="eg" style="margin-top:36px">${eras.map((e) => {
+          const per = e.period || `${e.from}–${e.to}${e.scope === "korean" ? " · 한국" : e.scope === "asian" ? " · 동아시아" : ""}`;
+          const kws = (e.overview && e.overview.keywords) || [];
+          const who = (e.artists || []).slice(0, 3).join(" · ");
+          return `<div class="ec xc"><a class="cover" href="${LA.collectionUrl("era", e.id)}" aria-label="${esc(e.name)} 작품 보기"></a>
           <div class="ph">${img(e.thumb || e.cover, "", "", "", { w: 360, f: e.f, fb: [e.cover] })}<a class="pb" href="${LA.frameUrl({ list: "era:" + e.id, go: 1 })}" aria-label="${esc(e.name)} 액자로 재생"><i class="tri"></i></a></div>
-          <span class="yr">${e.from}–${e.to}${e.scope === "korean" ? " · 한국" : ""}</span><h4>${esc(e.name)}<small>${fmt(e.count)}점</small></h4>
-          <p>${esc(e.desc || "")}</p>${(e.artists || []).length ? `<p class="who">${esc(e.artists.slice(0, 4).join(" · "))}</p>` : ""}</div>`).join("")}</div>`
+          <span class="yr">${esc(per)}</span><h4>${esc(e.name)}<small>${fmt(e.count)}점</small></h4>
+          <p class="era-sum">${esc(e.summary || e.desc || "")}</p>${who ? `<p class="who">${esc(who)}</p>` : (kws.length ? `<p class="who">${esc(kws.slice(0, 3).join(" · "))}</p>` : "")}</div>`;
+        }).join("")}</div>`
         : `<p class="empty">시대별 목록을 준비하고 있어요.</p>`;
     }
 

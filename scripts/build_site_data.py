@@ -151,8 +151,28 @@ def year_num(y):
         return None
     if isinstance(y, (int, float)):
         return int(y)
-    m = re.search(r"(\d{3,4})", str(y))
-    return int(m.group(1)) if m else None
+    s = str(y).strip()
+    if not s:
+        return None
+    # 기원전 / BCE / BC 표기 처리 (예: "330-320 BCE", "about 2495–2345 BCE", "기원전 500년")
+    m_bc = re.search(r"(?:기원전\s*(\d{1,4})|(\d{1,4})\s*(?:[–\-~]|to)?\s*\d{0,4}\s*B\.?C\.?E?\.?)", s, re.I)
+    if m_bc:
+        v = int(m_bc.group(1) or m_bc.group(2))
+        return -v if v > 0 else v
+    m_neg = re.match(r"^(-\d{1,4})\b", s)
+    if m_neg:
+        return int(m_neg.group(1))
+    m = re.search(r"(\d{3,4})", s)
+    if m:
+        v = int(m.group(1))
+        if v <= 2035:
+            return v
+    m_c = re.search(r"(\d{1,2})(?:st|nd|rd|th)\s+century", s, re.I)
+    if m_c:
+        c = int(m_c.group(1))
+        v = (c - 1) * 100 + 50
+        return -v if re.search(r"B\.?C\.?E?\.?", s, re.I) else v
+    return None
 
 
 UNKNOWN = {"", "unknown", "unknown artist", "작가 미상", "미상", "anonymous", "none"}
@@ -1320,23 +1340,63 @@ def main():
     obj_cover = unified.pick_cover([w for w in objects if w.get("source") in ("met", "nga", "cma")][:300] or objects[:300], focal)
     write_list("special", "objects", objects, "공예·유물", {"meta": {"desc": "칼·유리·도자기·필사본 낱장처럼 액자보다 전시실이 어울리는 소장품"}})
 
-    # 시대 묶음: 홈 '시대로 걷기' · 탐색 '시대' 탭 · 연대순 액자 (제작 연도가 확인된 회화만, 연도순)
+    # 시대 묶음: 홈 '시대로 걷기' · 탐색 '시대' 탭 · 연대순 액자 (config/eras.json 기반, 연도순)
+    era_cfg_raw = cat_lib.load_json(ROOT / "config/eras.json", {}) or {}
+    era_defs = era_cfg_raw.get("eras") or [
+        {"id": eid, "name": name, "from": y0, "to": y1, "scope": scope, "desc": desc}
+        for eid, name, y0, y1, scope, desc in ERAS
+    ]
     era_index = []
-    for eid, name, y0, y1, scope, desc in ERAS:
+    for ed in era_defs:
+        eid = ed["id"]
+        name = ed["name"]
+        y0, y1 = ed["from"], ed["to"]
+        scope = ed.get("scope") or "western"
+        desc = ed.get("desc") or ""
+        pool = playable if ed.get("include_objects") else paintings
         def in_scope(w, scope=scope):
             th = set(w.get("themes") or [])
+            if scope == "all":
+                return True
             if scope == "korean":
                 return "korean" in th
+            if scope == "asian":
+                return "asian" in th and "korean" not in th
             return not th & {"korean", "asian"}
-        items = [w for w in paintings if in_scope(w) and ((w.get("year_n") and y0 <= w["year_n"] <= y1)
-                 or (scope == "korean" and not w.get("year_n") and any(n in (w.get("artist") or "") for n in JOSEON_PAINTERS)))]
+        items = [w for w in pool if in_scope(w) and ((w.get("year_n") is not None and y0 <= w["year_n"] <= y1)
+                 or (scope == "korean" and w.get("year_n") is None and any(n in (w.get("artist") or "") for n in JOSEON_PAINTERS)))]
         if len(items) < 12:
             continue
-        items.sort(key=lambda w: (w.get("year_n") or 9999, sort_key(w)))
-        top = [n for n, _ in Counter(w["artist"] for w in items if not is_unknown(w["artist"])).most_common(3)]
-        best = sorted(items, key=lambda w: (rights_tier(w) == 2, w["source"] != "curated", w.get("story") is None, not w.get("wiki_ko"), not w.get("desc")))[0]
-        meta = {"id": eid, "name": name, "from": y0, "to": y1, "scope": scope, "desc": desc, "count": len(items),
-                "artists": top, "cover": best["img"], "thumb": best["thumb"]}
+        items.sort(key=lambda w: (w.get("year_n") if w.get("year_n") is not None else 9999, sort_key(w)))
+        top = [n for n, _ in Counter(w["artist"] for w in items if not is_unknown(w["artist"])).most_common(4)]
+        pinned = next((w for w in items if w["id"] == ed.get("cover_id")), None) if ed.get("cover_id") else None
+        best = pinned or sorted(items, key=lambda w: (
+            "artic.edu/iiif" in (w.get("thumb") or ""),
+            rights_tier(w) == 2,
+            bool(w.get("object")),
+            w["source"] != "curated",
+            w.get("story") is None,
+            not w.get("wiki_ko"),
+            not w.get("desc"),
+        ))[0]
+        meta = {
+            "id": eid,
+            "name": name,
+            "name_en": ed.get("name_en") or "",
+            "from": y0,
+            "to": y1,
+            "period": ed.get("period") or f"{y0}–{y1}",
+            "scope": scope,
+            "desc": desc,
+            "summary": ed.get("summary") or desc,
+            "overview": ed.get("overview") or None,
+            "count": len(items),
+            "artists": top,
+            "cover": best["img"],
+            "thumb": best["thumb"],
+        }
+        if pinned:
+            meta["cover_fixed"] = True
         if focal.get(best["id"]) and focal[best["id"]][6] != 0:
             meta["f"] = [round(x, 2) for x in focal[best["id"]][:6]] + [focal[best["id"]][6]]
         write_list("era", eid, items, name, {"meta": meta})

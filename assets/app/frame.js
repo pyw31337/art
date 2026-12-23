@@ -139,7 +139,7 @@
     }
     if (tab === "museum") return F.museums.map((m) => ({ ref: "museum:" + m.id, name: m.name.replace(/\s*\(.*\)$/, ""), c: fmt(m.count) + "점", th: m.thumb || m.cover, f: m.f, fb: [m.cover] }));
     if (tab === "artist") return F.artists.map((a) => ({ ref: "artist:" + a.id, name: a.name, c: fmt(a.count) + "점", th: a.thumb || a.avatar, f: a.f, fb: [a.avatar] }));
-    if (tab === "era") return ((ERAS && ERAS.eras) || []).map((e) => ({ ref: "era:" + e.id, name: e.name, c: `${e.from}–${e.to} · ${fmt(e.count)}점`, th: e.thumb || e.cover, f: e.f, fb: [e.cover] }));
+    if (tab === "era") return ((ERAS && ERAS.eras) || []).map((e) => ({ ref: "era:" + e.id, name: e.name, c: `${e.period || `${e.from}–${e.to}`} · ${fmt(e.count)}점`, th: e.thumb || e.cover, f: e.f, fb: [e.cover] }));
     if (tab === "mood") {
       const now = LA.moodNow().id;
       return LA.MOODS.map((m) => { const t = F.themes.find((x) => "theme:" + x.id === m.list) || {}; return { ref: m.list, name: m.name, c: `${m.time} · ♪ ${LA.musicShort(m.music)}`, th: m.cover || t.thumb, mood: m, now: m.id === now }; });

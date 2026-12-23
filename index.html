@@ -510,7 +510,7 @@
             const who = shuffled((e.artists || []).slice()).slice(0, 2).map((n) => n.split(" ").slice(-1)[0]).join(", ");
             return `<a class="era${e.scope === "korean" ? " kr" : ""}" href="${fu({ list: "era:" + e.id, start: pick && pick.i })}">
               <div class="ph">${src ? img(src, "", "", "", { w: 260, f: fpt, fb }) : ""}${pb(1)}</div>
-              <div class="yr">${e.from} — ${e.to}</div><h4>${esc(e.name)} <small class="tnum">${fmt(e.count)}</small></h4><p>${esc(who)}</p></a>`;
+              <div class="yr">${esc(e.period || `${e.from} — ${e.to}`)}</div><h4>${esc(e.name)} <small class="tnum">${fmt(e.count)}</small></h4><p>${esc(who)}</p></a>`;
           }).join("");
         };
         renderEras(null);
