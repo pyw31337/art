@@ -10,6 +10,9 @@
   ③ 주제어 단계가 `tags=true` 로 검색해 대부분 0건(예: space → 0)이었다 → 전문 검색(q=단어)으로 바꾼다.
   ④ 하루 여러 번 403 을 맞아 소스가 통째로 '차단'으로 보였다 → 요청 간격을 두고(워커 3, 0.12s),
      403 은 짧게 여러 번 두드리지 않고 간격을 늘려 재시도하며, 한 번 막혔다고 전체를 접지 않는다.
+  ⑤ 2026-12-24 호출량 완화: 몰아 보내는 요청이 403(봇/레이트 제한)을 부른다(집 아이맥 실측: 회차당 336초·27회 실패·신규 0)
+     → 맥 노드는 CAUTIOUS_PROFILE(예산 30점·워커 1·요청 간격 1.0초·검색 3.0초·연속 2실패면 중단),
+       ci 노드는 open_access_collector 가 met 수집 자체를 건너뛴다.
 
 단계(phase)를 차례로 돈다. 단계마다 검색 결과를 offset 으로 넘기며 이어 받는다 (커서 재개 가능).
   paintings   회화 전체 (medium=Paintings, 퍼블릭 도메인 약 1.4만 점) — 부서별로 나눠 받는다
@@ -37,6 +40,34 @@ MAX_CONSECUTIVE_FAILS = 6    # 연속 실패(403·타임아웃)가 이만큼이�
 REQUEST_GAP = 0.2            # 작품 1점 요청 사이 간격(초) — Met 권장 80 req/s 보다 훨씬 낮게
 SEARCH_GAP = 1.2             # 검색 1회 사이 간격 — Met 은 검색을 연달아 부르면 403 으로 막는다
 BLOCK_PAUSE = 45             # 403 이 연속 2번이면 이만큼 쉬었다가 다시 본다 (래스 제한이 풀리는 시간)
+
+# ── 호출량 프로파일 (2026-12-24)
+# Met 은 짧은 시간에 요청을 몰아 보내면 403(봇/레이트 제한)으로 막힌다 — 집 아이맥 실측:
+# 회차당 336.6초 · 요청 실패 27회(403 차단 9회) · 신규 0건. 기본 프로파일은 기존 동작 그대로 두고,
+# 맥 노드(open_access_collector 가 ci 이외 노드에 넘김)는 CAUTIOUS_PROFILE 로 소량·느린 간격·빠른 중단을 쓴다.
+DEFAULT_PROFILE = {
+    "request_gap": REQUEST_GAP,              # 작품 1점 요청 사이 간격(초)
+    "search_gap": SEARCH_GAP,                # 검색 1회 사이 간격(초)
+    "block_pause": BLOCK_PAUSE,              # pause_at 번 연속 실패하면 한 번 쉬는 시간(초)
+    "pause_at": 2,
+    "max_consecutive_fails": MAX_CONSECUTIVE_FAILS,
+    "retry_after_block": True,               # 403 으로 접었어도 시간이 남으면 한 번 더 시도
+    "dlq_after_block": True,                 # 403 으로 접어도 DLQ 재시도는 따로 돌린다
+    "dlq_max": 40,
+    "retry_403": True,                       # get_json 이 403 을 10·20초 간격으로 재시도
+}
+CAUTIOUS_PROFILE = {
+    **DEFAULT_PROFILE,
+    "request_gap": 1.0,                      # 0.2 → 1.0초 (5배 느리게)
+    "search_gap": 3.0,                       # 1.2 → 3.0초
+    "block_pause": 20,                       # 45 → 20초 — 첫 403 에서 한 번만 쉰다
+    "pause_at": 1,
+    "max_consecutive_fails": 2,              # 연속 2번 실패면 이번 회차 met 은 접는다 (6 → 2)
+    "retry_after_block": False,              # 150초 더 쉬고 다시 시도하지 않는다
+    "dlq_after_block": False,                # 막힌 상태로 DLQ 를 더 두드리지 않는다
+    "dlq_max": 5,
+    "retry_403": False,                      # 403 을 10·20초씩 기다리며 다시 두드리지 않고 바로 Blocked
+}
 
 # 회화 전체를 나눠 받을 부서 (Met departmentId). 회화가 있는 부서를 모두 넣는다.
 DEPARTMENTS = [11, 1, 21, 6, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 3, 4, 5, 7, 8]
@@ -109,7 +140,8 @@ def _streams() -> list[tuple[str, dict | None]]:
     return out
 
 
-def _retry_dlq(out: list[dict], known: set, stats: dict, log, limit: int = 25) -> int:
+def _retry_dlq(out: list[dict], known: set, stats: dict, log, limit: int = 25,
+               gap: float = REQUEST_GAP, retry_403: bool = True) -> int:
     """예전에 403 으로 건너뛴 작품(data/harvest_failed_dlq.json)을 다시 받아 본다.
 
     지금은 요청 간격을 늘렸으니 대부분 받아진다 → 받은 작품은 원장에 넣고 DLQ 에서 지운다('먼저 볼 항목' 자동 개선).
@@ -128,7 +160,7 @@ def _retry_dlq(out: list[dict], known: set, stats: dict, log, limit: int = 25) -
     for d in todo:
         oid = str(d["id"])[4:]
         try:
-            o = get_json(f"{API}/objects/{oid}", retries=2, timeout=30)
+            o = get_json(f"{API}/objects/{oid}", retries=2, timeout=30, retry_403=retry_403)
         except Blocked:
             stats["blocked"] += 1
             stats["errors"] += 1
@@ -142,7 +174,7 @@ def _retry_dlq(out: list[dict], known: set, stats: dict, log, limit: int = 25) -
             out.append(r)
             known.add(r["id"])
             got += 1
-        time.sleep(REQUEST_GAP)
+        time.sleep(gap)
     if done:
         rest = [d for d in dlq if d.get("id") not in done]
         try:
@@ -154,11 +186,12 @@ def _retry_dlq(out: list[dict], known: set, stats: dict, log, limit: int = 25) -
 
 
 def collect(cursor: dict, budget: int, known: set, workers: int = 2, log=print,
-            max_seconds: float | None = None) -> tuple[list, dict]:
+            max_seconds: float | None = None, profile: dict | None = None) -> tuple[list, dict]:
     """검색 1건·작품 1점의 실패로 소스 전체를 버리지 않는다.
 
     - 요청 하나가 403/타임아웃이면 그 묶음만 커서를 남기고 다음 묶음으로 넘어간다 (다음 실행이 같은 자리에서 이어감).
-    - 403 이 연속 MAX_CONSECUTIVE_FAILS 번이면 이번 실행은 접고 지금까지 모은 작품과 커서를 그대로 돌려준다.
+    - 403 이 연속 cfg["max_consecutive_fails"] 번(기본 6, CAUTIOUS_PROFILE 은 2)이면 이번 실행은 접고 지금까지 모은 작품과 커서를 그대로 돌려준다.
+    - profile 인자로 간격·중단 기준을 바꿀 수 있다 (DEFAULT_PROFILE 은 예전 동작 그대로).
     - 커서에 errors/blocked 를 남겨 호출부(open_access_collector)가 '부분 성공'으로 기록하게 한다.
     - 실행마다 시작 묶음을 한 칸씩 돌린다(next) → 뒤쪽 묶음도 며칠 안에 차례로 받는다.
     """
@@ -166,6 +199,7 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 2, log=print,
     for legacy in ("paintings", "highlights", "photos", "topics", "dept_idx", "offset"):
         cursor.pop(legacy, None)
 
+    cfg = {**DEFAULT_PROFILE, **(profile or {})}
     out: list[dict] = []
     stats = {"errors": 0, "attempts": 0, "blocked": 0, "fails_in_row": 0, "paused": False}
     deadline = (time.time() + max_seconds) if max_seconds else None
@@ -175,11 +209,13 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 2, log=print,
         return deadline is not None and time.time() > deadline
 
     def fetch(url: str, search: bool = False):
+        if give_up():                       # 이미 이번 회차를 접었으면 더 요청하지 않는다
+            return None
         stats["attempts"] += 1
         if search:
-            time.sleep(SEARCH_GAP)          # 검색을 줄줄이 부르면 403 — 한 번 쉬어 간다
+            time.sleep(cfg["search_gap"])   # 검색을 줄줄이 부르면 403 — 한 번 쉬어 간다
         try:
-            d = get_json(url, retries=2, timeout=25)
+            d = get_json(url, retries=2, timeout=25, retry_403=cfg["retry_403"])
             stats["fails_in_row"] = 0
             return d
         except Blocked as e:
@@ -187,11 +223,11 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 2, log=print,
             stats["blocked"] += 1
             stats["fails_in_row"] += 1
             log(f"  ! met 403 차단: {str(e)[:90]}")
-            if stats["fails_in_row"] == 2 and not stats.get("paused"):
+            if stats["fails_in_row"] >= cfg["pause_at"] and not stats.get("paused"):
                 # 한 번만 크게 쉰다 (연속 403 은 짧은 대기로는 안 풀린다)
                 stats["paused"] = True
-                log(f"  … met 이 요청을 막고 있어 {BLOCK_PAUSE}초 쉬었다가 다시 봅니다")
-                time.sleep(BLOCK_PAUSE)
+                log(f"  … met 이 요청을 막고 있어 {cfg['block_pause']}초 쉬었다가 다시 봅니다")
+                time.sleep(cfg["block_pause"])
         except RuntimeError as e:
             stats["errors"] += 1
             stats["fails_in_row"] += 1   # 타임아웃도 '연속 실패'로 센다 — 403 만 세면 느린 응답에서 단계를 다 쓴다
@@ -203,10 +239,12 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 2, log=print,
         got: list[dict] = []
 
         def one(i: int):
-            time.sleep(REQUEST_GAP)
+            if give_up():                    # 403 이 연달아 나면 남은 작품 요청도 보내지 않는다
+                return None, 0
+            time.sleep(cfg["request_gap"])
             stats["attempts"] += 1
             try:
-                o = get_json(f"{API}/objects/{i}", retries=2, timeout=30)
+                o = get_json(f"{API}/objects/{i}", retries=2, timeout=30, retry_403=cfg["retry_403"])
                 stats["fails_in_row"] = 0
                 return o, 0
             except Blocked:
@@ -228,7 +266,7 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 2, log=print,
         return got
 
     def give_up() -> bool:
-        return stats["fails_in_row"] >= MAX_CONSECUTIVE_FAILS
+        return stats["fails_in_row"] >= cfg["max_consecutive_fails"]
 
     def save() -> None:
         streams = cursor.setdefault("streams", {})
@@ -283,7 +321,7 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 2, log=print,
         wi = int(st.get("word", 0)) % len(words)
         got = 0
         tries = 0
-        while got < quota and tries < len(words) and not out_of_time():
+        while got < quota and tries < len(words) and not out_of_time() and not give_up():
             tries += 1
             d = fetch(SEARCH + urllib.parse.urlencode({"q": words[wi], "hasImages": "true",
                                                        "isPublicDomain": "true", "limit": TOPIC_PER_WORD}), search=True)
@@ -332,14 +370,15 @@ def collect(cursor: dict, budget: int, known: set, workers: int = 2, log=print,
     # 예전 403 으로 포기했던 작품 되살리기 — '먼저 볼 항목'을 스스로 졸여 간다
     # 이번 실행이 403 으로 일찍 접혔더라도(give_up) 대기열 재시도는 따로 돌린다.
     # 예전에는 give_up 이면 이 단계를 통째로 건너뛰어, 차단이 잦은 날엔 대기열이 영영 줄지 않았다(84건이 11-27부터 그대로).
-    if not out_of_time() and len(out) < budget:
+    if (cfg["dlq_after_block"] or not give_up()) and not out_of_time() and len(out) < budget:
         out_before = len(out)
-        got = _retry_dlq(out, known, stats, log, limit=max(8, min(40, budget - len(out))))
+        got = _retry_dlq(out, known, stats, log, limit=min(cfg["dlq_max"], max(8, min(40, budget - len(out)))),
+                         gap=cfg["request_gap"], retry_403=cfg["retry_403"])
         if len(out) > out_before:
             log(f"  [met] 반납 대기열에서 {got}점 되살림")
 
     # 403 으로 일찍 접었어도 시간이 남아 있으면 쉬었다가 한 번 더 (워크플로를 고치지 않아도 되는 자동 재시도)
-    if give_up() and not out_of_time():
+    if cfg["retry_after_block"] and give_up() and not out_of_time():
         left = (deadline - time.time()) if deadline else 0
         if left > 120 and len(out) < budget:
             pause = int(min(150, max(60, left * 0.4)))

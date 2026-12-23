@@ -268,6 +268,10 @@ def collect_met_v2(cursor: dict, budget: int, known: set, seconds: float | None 
     cursor.pop("updated_at", None)
     # 이번 실행에 배분된 시간만 met 에 준다 — 다른 소스(위키데이터·스미소니언·유로피아나)도 돌아야 한다
     left = max(45.0, min(seconds if seconds else RUN_DEADLINE - time.time(), 300))
+    if NODE != "ci":
+        # 맥 노드(집 아이맥): 소량·느린 간격·403 빠른 중단 (met.CAUTIOUS_PROFILE) — 회차 전체가 336초씩 늘어지지 않게
+        return met_src.collect(cursor, min(budget, MET_CAUTIOUS_BUDGET), known, workers=1,
+                               max_seconds=min(left, MET_CAUTIOUS_SECONDS), profile=met_src.CAUTIOUS_PROFILE)
     return met_src.collect(cursor, budget, known, workers=WORKERS, max_seconds=left)
 
 
@@ -315,6 +319,13 @@ def redact(msg: str) -> str:
 
 WORKERS = 2
 RUN_DEADLINE = float("inf")   # --max-seconds 로 정한 이번 실행 전체 시간 상한 (main 에서 설정)
+NODE = "ci"                  # 수집 노드 이름 (main 에서 설정)
+
+# Met 은 짧은 시간에 요청을 몰아 보내면 403(봇/레이트 제한)으로 막힌다 (2026-12-24 실측).
+# ci(GitHub Actions) 는 met 직접 수집을 건너뛰고, 맥 노드(집 아이맥)만 소량·느린 간격으로 시도한다.
+CI_SKIP_SOURCES = ("met",)
+MET_CAUTIOUS_BUDGET = 30     # 맥 노드 회차당 met 신규 작품 상한 (기본 150 → 30)
+MET_CAUTIOUS_SECONDS = 90    # 맥 노드 회차당 met 에 주는 시간 상한(초) (기본 최대 300 → 90)
 COLLECTORS = {"aic": collect_aic, "cma": collect_cma, "met": collect_met_v2, "nga": collect_nga, "wd": collect_wd,
               "si": collect_si, "eu": collect_eu}
 # 소스별 시간 배분을 받는 수집기 (느린 소스만) — 나머지는 소량이라 배분 없이도 금방 끝난다
@@ -331,7 +342,8 @@ def run_source(src: str, cursor: dict, budget: int, known: set, seconds: float):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-source", type=int, default=150, help="소스별 이번 실행 신규 수집 상한")
-    ap.add_argument("--sources", default=None, help="기본: ci 는 aic,cma,met,nga,wd · 맥 노드는 aic,cma,met (큰 CSV·위키데이터는 CI 가 맡는다)")
+    ap.add_argument("--sources", default=None, help="기본: ci 는 aic,cma,nga,wd,si,eu (met 제외) · 맥 노드는 aic,cma,met")
+    ap.add_argument("--met-on-ci", action="store_true", help="ci 노드에서도 met 수집을 강제로 시도한다 (기본: 건너뜀 — 러너에서 403 차단·회차 지연)")
     ap.add_argument("--workers", type=int, default=2, help="메트 작품 정보 동시 요청 수 (Met 은 동시 요청이 많으면 403 으로 막는다)")
     ap.add_argument("--max-seconds", type=int, default=660,
                     help="이번 실행 전체 시간 상한(초). 넘기면 다음 소스로 넘어가지 않고 커서를 저장하고 끝낸다")
@@ -340,10 +352,11 @@ def main() -> int:
                     help="최근 실행 기록(data/state/<노드>/last_collect_run.json)에 합쳐 쓴다 — 403 재시도처럼 같은 날 한 소스만 다시 돌 때")
     args = ap.parse_args()
 
-    global WORKERS, RUN_DEADLINE
+    global WORKERS, RUN_DEADLINE, NODE
     WORKERS = max(1, args.workers)
     RUN_DEADLINE = time.time() + max(60, args.max_seconds)
     node = catalog.current_node(args.node)
+    NODE = node
     works_path = catalog.node_dir(node) / "works.jsonl"
     state_path = catalog.state_dir(node) / "collector_state.json"
     run_path = catalog.state_dir(node) / "last_collect_run.json"
@@ -353,8 +366,18 @@ def main() -> int:
     report = {"node": node, "started_at": now_iso(), "sources": {}}
 
     if not args.sources:
-        args.sources = "aic,cma,met,nga,wd,si,eu" if node == "ci" else "aic,cma,met"
+        args.sources = "aic,cma,nga,wd,si,eu" if node == "ci" else "aic,cma,met"
     todo = [s.strip() for s in args.sources.split(",") if s.strip()]
+    # 2026-12-24: ci 러너의 met 직접 수집 중단 — 워크플로(--sources 에 met 포함)를 고치지 않아도 여기서 거른다
+    skipped_sources: dict[str, str] = {}
+    if node == "ci" and not args.met_on_ci:
+        for s in list(todo):
+            if s in CI_SKIP_SOURCES:
+                todo.remove(s)
+                skipped_sources[s] = "ci 노드에서는 met 직접 수집을 건너뜁니다 (home-imac 노드가 소량·느린 간격으로 시도)"
+                print(f"[{node}/{s}] {skipped_sources[s]}")
+    if skipped_sources:
+        report["skipped_sources"] = skipped_sources
     for idx, src in enumerate(todo):
         if time.time() > RUN_DEADLINE:
             report["sources"][src] = {"status": "skipped", "new": 0, "error": "시간 상한(--max-seconds) 도달"}
@@ -407,6 +430,8 @@ def main() -> int:
     save(run_path, report, indent=2)
     print(f"총 신규 {report['total_new']}건, 카탈로그 {len(known)}건")
     # 부분 성공·차단도 진척이 있으므로 단계 자체는 실패시키지 않는다 (하드 실패만 exit 1 → 보고는 report_health 가 맡는다)
+    if not report["sources"]:
+        return 0 if skipped_sources else 1   # 요청한 소스를 노드 규칙으로 모두 건너뛴 경우는 정상 종료
     return 0 if any(s["status"] in ("success", "partial", "blocked", "skipped") for s in report["sources"].values()) else 1
 
 

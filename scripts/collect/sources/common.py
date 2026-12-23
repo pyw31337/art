@@ -20,7 +20,9 @@ class Blocked(RuntimeError):
     """403 — 인증·허용 문제가 아니라 클라우드 IP 차단/봇 차단일 가능성이 큰 응답."""
 
 
-def get_json(url: str, headers: dict | None = None, retries: int = 4, timeout: int = 60, data: bytes | None = None):
+def get_json(url: str, headers: dict | None = None, retries: int = 4, timeout: int = 60, data: bytes | None = None,
+             retry_403: bool = True):
+    # retry_403=False: 403 을 기다렸다 다시 두드리지 않고 바로 Blocked 로 알린다 (2026-12-24, met 호출량 완화)
     h = {"User-Agent": UA, "Accept": "application/json"}
     if headers:
         h.update(headers)
@@ -36,6 +38,8 @@ def get_json(url: str, headers: dict | None = None, retries: int = 4, timeout: i
                 break
             if e.code == 403:
                 # Met 처럼 GitHub 러너 IP 를 403 으로 막는 소스가 있다 → 짧게 여러 번 두드리지 않고 간격을 크게 늘려 재시도
+                if not retry_403:
+                    break
                 time.sleep(10 * (attempt + 1))
                 continue
             time.sleep((15 if e.code == 429 else 2) * (attempt + 1))
