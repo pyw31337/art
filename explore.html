@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
   <link rel="stylesheet" href="assets/app/app.css?v=20261223d">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261223c">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261223e">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
@@ -245,14 +245,16 @@
       const natChips = natList.length ? `<div class="chips m-sheet-src${natList.length > FOLD ? " is-folded" : ""}" id="nats" role="group" aria-label="국적" style="margin-bottom:14px"><button type="button" class="chip" data-nat="" aria-pressed="true">모든 나라</button>${natList.map((g, i) => `<button type="button" class="chip${i >= FOLD ? " extra" : ""}" data-nat="${g}">${g}</button>`).join("")}${natList.length > FOLD ? `<button type="button" class="chip chip-more" data-fold="nats" aria-expanded="false">더 보기</button>` : ""}</div>` : "";
       const mvList = (LA.MOVEMENTS || []).filter((m) => mvCount[m.id]);
       const mv = mvList.map((m, i) => `<button type="button" class="chip${i >= FOLD ? " extra" : ""}" data-mv="${m.id}">${esc(m.name)}</button>`).join("") + (mvList.length > FOLD ? `<button type="button" class="chip chip-more" data-fold="mvs" aria-expanded="false">더 보기</button>` : "");
-      view.innerHTML = `<div class="toolbar">
-          <label class="fsearch">${icon("search")}<span class="sr-only">작가 이름</span><input id="aq" type="search" placeholder="작가 이름"></label>
-          <div class="sort-wrap"><select class="sort" id="asort" aria-label="정렬"><option value="count">작품 많은 순</option><option value="name">이름순</option></select></div></div>
-        <div class="m-filter-stack" id="artistMobileFilters"></div>
+      view.innerHTML = `<div class="m-filter-stack" id="artistMobileFilters"></div>
         ${natChips}
         ${mv ? `<div class="chips m-sheet-src${mvList.length > FOLD ? " is-folded" : ""}" id="mvs" role="group" aria-label="사조·시대" style="margin-bottom:14px"><button type="button" class="chip" data-mv="" aria-pressed="true">모든 사조·시대</button>${mv}</div>` : ""}
         <div class="initials m-sheet-src" id="ini">${keys.map((k, i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${k}</button>`).join("")}</div>
-        <p class="sub" id="acount" style="margin:0 0 10px;color:var(--mute);font-size:13px"></p><div class="ag" id="agrid"></div><nav class="chips" id="apager" aria-label="작가 목록 쪽 이동" style="justify-content:center;margin-top:28px"></nav>`;
+        <form class="artist-search" id="artistSearch" role="search">
+          <label class="fsearch">${icon("search")}<span class="sr-only">작가 이름</span><input id="aq" type="search" placeholder="작가 이름" enterkeyhint="search" autocomplete="off"></label>
+          <button type="submit" class="artist-search-btn">검색</button></form>
+        <div class="artist-list-head"><p class="sub" id="acount"></p>
+          <div class="sort-wrap artist-sort-desk"><select class="sort" id="asort" aria-label="정렬"><option value="count">작품 많은 순</option><option value="name">이름순</option></select></div>
+          <div class="artist-sort-mob" id="artistSortMobile"></div></div><div class="ag" id="agrid"></div><nav class="chips" id="apager" aria-label="작가 목록 쪽 이동" style="justify-content:center;margin-top:28px"></nav>`;
       let key = "전체", mvId = "", natId = "", page = 1;
       const PER = 120;
       const draw = () => {
@@ -265,8 +267,8 @@
         const from = (page - 1) * PER;
         document.getElementById("acount").textContent = list.length ? `${fmt(list.length)}명` + (pages > 1 ? ` 중 ${fmt(from + 1)}–${fmt(Math.min(from + PER, list.length))}번째` : "") : "";
         document.getElementById("agrid").innerHTML = list.length ? list.slice(from, from + PER).map((a) => `
-          <a href="${LA.collectionUrl("artist", a.id)}"><div class="ph">${img(a.avatar || a.thumb, "", "", "", { w: 160, f: a.avatar ? null : a.f, fb: [a.thumb] })}</div>
-          <b>${esc(a.name)}</b><span>${a.life ? esc(a.life) + " · " : ""}${fmt(a.count)}점</span></a>`).join("")
+          <a href="${LA.collectionUrl("artist", a.id)}" aria-label="${esc(a.name)}${a.life ? ", " + esc(a.life) : ""}, 작품 ${fmt(a.count)}점"><div class="phw"><div class="ph">${img(a.avatar || a.thumb, "", "", "", { w: 160, f: a.avatar ? null : a.f, fb: [a.thumb] })}</div>${a.count ? `<span class="cnt-badge" aria-hidden="true">${fmt(a.count)}</span>` : ""}</div>
+          <b>${esc(a.name)}</b>${a.life ? `<span>${esc(a.life)}</span>` : ""}</a>`).join("")
           : `<p class="empty" style="grid-column:1/-1">조건에 맞는 작가가 없습니다.</p>`;
         const pg = document.getElementById("apager");
         const nums = [...new Set([1, page - 2, page - 1, page, page + 1, page + 2, pages].filter((n) => n >= 1 && n <= pages))].sort((a, b) => a - b);
@@ -280,6 +282,8 @@
         pg.onclick = (e) => { const b = e.target.closest("[data-pg]"); if (!b || b.disabled) return; page = +b.dataset.pg; draw(); document.getElementById("acount").scrollIntoView({ block: "start" }); };
       };
       ["aq", "asort"].forEach((id) => document.getElementById(id).addEventListener(id === "aq" ? "input" : "change", () => { page = 1; draw(); }));
+      // 검색 버튼 · 엔터: 입력값으로 다시 그리고 키보드를 내린다
+      document.getElementById("artistSearch").addEventListener("submit", (e) => { e.preventDefault(); page = 1; draw(); document.getElementById("aq").blur(); });
       let mNat = null, mMv = null, mIni = null;
       const mStack = document.getElementById("artistMobileFilters");
       const nats = document.getElementById("nats");
@@ -328,6 +332,17 @@
           onChange: setIni
         });
         mStack.appendChild(mIni.el);
+        // 목록 헤더 우측 정렬: 모바일은 백드롭 시트로 고른다
+        const sortSel = document.getElementById("asort");
+        const sortMob = document.getElementById("artistSortMobile");
+        if (sortMob) {
+          const mSort = LA.makeMobileFilter({
+            id: "mArtistSort", title: "정렬", defaultValue: "count", defaultLabel: "작품 많은 순", value: sortSel.value,
+            options: [...sortSel.options].map((o) => ({ value: o.value, label: o.textContent })),
+            onChange: (v) => { sortSel.value = v; page = 1; draw(); }
+          });
+          sortMob.appendChild(mSort.el);
+        }
       }
       document.getElementById("ini").addEventListener("click", (e) => {
         const b = e.target.closest("button"); if (!b) return;
