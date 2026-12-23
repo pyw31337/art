@@ -295,6 +295,14 @@ def sync_era_list_covers(out: Path, eras: dict):
         _dump(p, d)
 
 
+def era_picks(items: list, n: int = 12) -> list:
+    """홈 '시대로 걷기' 가 방문마다 바꿔 보여 줄 대표작 후보. 시대 목록 전체(12개 합계 22MB)를 홈에서 받지 않게
+    eras.json 에 조금만 싣는다. 목록이 연도순이라 앞에서만 뽑으면 초반 작품에 몰리므로 고르게 건너뛰며 고른다."""
+    ok = [x for x in items if x.get("th") and not x.get("u") and "artic.edu" not in x["th"]]
+    step = max(1, len(ok) // n)
+    return [{k: x[k] for k in ("i", "th", "f") if x.get(k)} for x in ok[step // 2::step][:n]]
+
+
 def choose_thumbs(out: Path, facets: dict, log):
     idx = _load(THUMBS / "index.json", {}) or {}
     local = idx.get("files", {})
@@ -352,6 +360,8 @@ def choose_thumbs(out: Path, facets: dict, log):
             a.pop("f", None)
             a.pop("th_src", None)
     if eras:
+        for e in eras.get("eras") or []:
+            e["picks"] = era_picks(items_of("era", e["id"]))
         _dump(out / "eras.json", eras)
         sync_era_list_covers(out, eras)
     log(f"주제어가 맞는 대표 그림 {n_rel}개")

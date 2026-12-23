@@ -12,8 +12,8 @@
   <title>렛츠아트 · 거실 액자 미술관</title>
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261223c">
-  <link rel="stylesheet" href="assets/app/home.css?v=20261223c">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261223k">
+  <link rel="stylesheet" href="assets/app/home.css?v=20261223k">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
@@ -134,7 +134,7 @@
     </div>
   </main>
 
-  <script src="assets/app/core.js?v=20261223c"></script>
+  <script src="assets/app/core.js?v=20261223k"></script>
   <script>
   (function () {
     "use strict";
@@ -501,27 +501,15 @@
       if (eras && eras.length) {
         document.getElementById("eras").hidden = false;
         const eraList = shuffleNoRepeat(eras, "la_home_era", (e) => e.id);
-        const renderEras = (byId) => {
-          document.getElementById("eraRow").innerHTML = eraList.map((e) => {
-            const pick = byId && byId[e.id];
-            const src = (pick && (pick.th || pick.im)) || e.thumb || e.cover;
-            const fb = [pick && pick.im, e.thumb, e.cover].filter(Boolean);
-            const fpt = (pick && pick.f) || e.f;
-            const who = shuffled((e.artists || []).slice()).slice(0, 2).map((n) => n.split(" ").slice(-1)[0]).join(", ");
-            return `<a class="era${e.scope === "korean" ? " kr" : ""}" href="${fu({ list: "era:" + e.id, start: pick && pick.i })}">
-              <div class="ph">${src ? img(src, "", "", "", { w: 260, f: fpt, fb }) : ""}${pb(1)}</div>
+        // 대표작 후보(picks)는 빌드가 eras.json 에 조금만 담아 둔다 — 시대 목록 전체(수 MB)를 홈에서 받지 않는다
+        document.getElementById("eraRow").innerHTML = eraList.map((e) => {
+          const pick = shuffled(e.picks || [])[0];
+          const src = (pick && pick.th) || e.thumb || e.cover;
+          const who = shuffled((e.artists || []).slice()).slice(0, 2).map((n) => n.split(" ").slice(-1)[0]).join(", ");
+          return `<a class="era${e.scope === "korean" ? " kr" : ""}" href="${fu({ list: "era:" + e.id, start: pick && pick.i })}">
+              <div class="ph">${src ? img(src, "", "", "", { w: 260, f: pick ? pick.f : e.f, fb: [e.thumb, e.cover].filter(Boolean) }) : ""}${pb(1)}</div>
               <div class="yr">${esc(e.period || `${e.from} — ${e.to}`)}</div><h4>${esc(e.name)} <small class="tnum">${fmt(e.count)}</small></h4><p>${esc(who)}</p></a>`;
-          }).join("");
-        };
-        renderEras(null);
-        Promise.all(eraList.map((e) => LA.list("era:" + e.id).catch(() => null))).then((ls) => {
-          const byId = {};
-          eraList.forEach((e, i) => {
-            const items = ((ls[i] && ls[i].items) || []).filter((x) => x.th || x.im);
-            if (items.length) byId[e.id] = shuffled(items.slice(0, 24))[0];
-          });
-          if (Object.keys(byId).length) renderEras(byId);
-        }).catch(() => {});
+        }).join("");
       }
 
       // ---------- 무드와 음악 (매 방문 랜덤)
