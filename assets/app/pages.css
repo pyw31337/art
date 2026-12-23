@@ -309,3 +309,45 @@ select.sort { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-8, 32px) 0
   .dl small { font-size: 12px; }
   .dl .r { font-size: 12px; }
 }
+
+/* ============================================================================
+   2026-12-23 작가 탐색 — 분류 필터 → 검색창+검색 버튼 → 목록 헤더(건수 · 정렬), 작품수 캡슐 뱃지
+   ============================================================================ */
+.artist-search { display: flex; align-items: stretch; gap: 8px; margin: 0 0 20px; }
+.artist-search .fsearch { flex: 1 1 auto; min-width: 0; width: auto; height: 48px; box-sizing: border-box; }
+.artist-search-btn {
+  flex: none; height: 48px; box-sizing: border-box; padding: 0 22px; border-radius: var(--lds-r-full, 999px);
+  background: var(--ink); color: var(--lds-canvas-1, #fff); border: 1px solid var(--ink);
+  font-size: var(--lds-fs-body, 15px); font-weight: 700; white-space: nowrap;
+}
+.artist-list-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 14px; min-height: 40px; }
+.artist-list-head #acount { margin: 0; color: var(--mute); font-size: 13px; min-width: 0; }
+.artist-list-head .sort-wrap { flex: none; display: flex; align-items: center; margin-left: auto; }
+.artist-sort-mob { display: none; }
+.ag .phw { position: relative; display: block; }
+.ag .cnt-badge {
+  position: absolute; top: 0; right: 0; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 24px; height: 20px; padding: 0 6px; box-sizing: border-box;
+  border-radius: 999px; background: var(--ink); color: var(--lds-canvas-1, #fff);
+  border: 1.5px solid var(--bg, #F5F2EC);
+  font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none;
+}
+@media (max-width: 767px) {
+  #artistMobileFilters.m-filter-stack { margin: 12px 0 6px; }
+  .artist-search { margin: 0 0 12px; gap: 6px; }
+  .artist-search .fsearch { height: 40px; }
+  .artist-search-btn { height: 40px; padding: 0 16px; font-size: 13.5px; }
+  .artist-list-head { margin: 0 0 10px; min-height: 40px; }
+  .artist-list-head #acount { font-size: 12.5px; }
+  .artist-sort-desk { display: none !important; }
+  .artist-sort-mob { display: flex; flex: none; margin-left: auto; }
+  .artist-sort-mob .m-filter-btn {
+    width: auto; height: 40px; min-height: 40px; padding: 0 12px 0 14px; border-radius: 999px;
+    font-size: 12.5px; gap: 4px;
+  }
+  .artist-sort-mob .m-filter-btn .m-f-val { flex: none; }
+  .artist-sort-mob .m-filter-btn .m-f-chev { width: 13px; height: 13px; }
+  .ag .cnt-badge { min-width: 20px; height: 17px; padding: 0 5px; font-size: 10px; border-width: 1.5px; }
+}
