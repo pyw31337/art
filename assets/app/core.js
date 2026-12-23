@@ -927,7 +927,7 @@
         <div><h5>액자 · 감상</h5><ul><li><a href="${frameUrl()}">액자모드 시작</a></li><li><a href="${frameUrl({ list: "special:highlights", go: 1 })}">오늘의 추천 재생</a></li><li><a href="${BASE}settings.html">내 액자 · 음악</a></li><li><a href="${frameUrl({ list: "special:favorites" })}">즐겨찾기 재생</a></li><li><a href="${BASE}taste.html">내 취향</a></li></ul></div>
         <div><h5>컬렉션 · 안내</h5><ul><li><a href="${BASE}collection.html?type=theme&id=g-sculpture">조각 명작</a></li><li><a href="${BASE}collection.html?type=theme&id=korean">한국 미술</a></li><li><a href="${BASE}collection.html?type=theme&id=impressionism">인상주의</a></li><li><a href="${BASE}glossary.html">미술 용어 사전</a></li><li><a href="${BASE}status.html">수집 · 운영 현황</a></li></ul></div>
       </div>
-      <div class="legal"><span class="legal-src">출처 · 이용안내 <span class="la-info" tabindex="0" role="button" aria-label="이미지 출처 안내" data-tip="이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 스미소니언 · 유로피아나 · e뮤지엄 · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.">${icon("info")}</span></span><span><a href="${BASE}admin/" data-admin-link>관리자</a> · © 렛츠아트 · Let's Art</span></div>
+      <div class="legal"><span class="legal-src">출처 · 이용안내 <span class="la-info" tabindex="0" role="button" aria-label="이미지 출처 안내" data-tip="이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 스미소니언 · 유로피아나 · e뮤지엄 · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.">${icon("info")}</span></span><span>© 렛츠아트 · Let's Art</span></div>
     </div>`;
     document.body.appendChild(f);
     stats().then((st) => {
