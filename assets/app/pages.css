@@ -247,6 +247,7 @@ select.sort { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-8, 32px) 0
    ============================================================================ */
 .grp-first { margin-top: 36px; }
 .eg-first { margin-top: 36px; }
+#nats { margin-top: 28px; }
 
 @media (max-width: 767px) {
   /* 1. 상단 중복 통계 생략 — 첫 화면부터 실제 콘텐츠 노출 */
@@ -331,11 +332,12 @@ select.sort { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-8, 32px) 0
   min-width: 24px; height: 20px; padding: 0 6px; box-sizing: border-box;
   border-radius: 999px; background: var(--ink); color: var(--lds-canvas-1, #fff);
   border: 1.5px solid var(--bg, #F5F2EC);
-  font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: -0.01em;
+  font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none;
 }
 @media (max-width: 767px) {
   #artistMobileFilters.m-filter-stack { margin: 12px 0 6px; }
+  #themeJumpMobile { margin-top: 12px; }
   .artist-search { margin: 0 0 12px; gap: 6px; }
   .artist-search .fsearch { height: 40px; }
   .artist-search-btn { height: 40px; padding: 0 16px; font-size: 13.5px; }
@@ -349,5 +351,5 @@ select.sort { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-8, 32px) 0
   }
   .artist-sort-mob .m-filter-btn .m-f-val { flex: none; }
   .artist-sort-mob .m-filter-btn .m-f-chev { width: 13px; height: 13px; }
-  .ag .cnt-badge { min-width: 20px; height: 17px; padding: 0 5px; font-size: 10px; border-width: 1.5px; }
+  .ag .cnt-badge { min-width: 20px; height: 19px; padding: 0 5px; }
 }

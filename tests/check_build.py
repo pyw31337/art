@@ -209,6 +209,14 @@ for _s in ("focal_points.py", "extract_palettes.py", "cache_avatars.py"):
     check(0 < _pub.find("run: python scripts/build_site_data.py") < _pub.find(f"python scripts/{'media' if 'avatars' in _s else 'enrich'}/{_s}"),
           f"매일 수집: {_s} 앞에 사이트 빌드가 있음")
 
+# 홈이 시대 목록 전체(12개 22MB)를 받지 않고 eras.json 의 대표작 후보만 쓰는지, 공통 바닥글 링크가 실제 목록을 가리키는지
+_eras = load(V2 / "eras.json").get("eras") or []
+check(bool(_eras) and all(len(e.get("picks") or []) >= 5 for e in _eras), f"시대 {len(_eras)}개 모두 홈용 대표작 후보가 있음")
+check('LA.list("era:' not in read(ROOT / "index.html"), "홈이 시대 목록 전체를 내려받지 않음")
+_links = re.findall(r"collection\.html\?type=(\w+)&id=([\w-]+)", read(ROOT / "assets/app/core.js"))
+_dead = [f"{t}:{i}" for t, i in _links if not (V2 / "lists" / t / f"{i}.json").exists()]
+check(bool(_links) and not _dead, f"공통 메뉴·바닥글의 컬렉션 링크 {len(_links)}개가 모두 실제 목록을 가리킴 {_dead or ''}")
+
 print("\n".join(notes + fails))
 if fails:
     print(f"\n점검 실패 {len(fails)}건")

@@ -209,3 +209,9 @@ Pexels 신규 API 키 발급이 중단된 2026-12 기준으로, `scripts/collect
   - GitHub Actions: `daily_ingest.yml` publish job 은 빌드 → 초점·색·아바타 → 최종 빌드 순서다(`tests/check_build.py` 가 순서를 검사).
   - 맥 노드: `letsart_node.py` 의 `ensure_site_data()` 가 하루 1회 `LETSART_PAGES=none` 으로 만든다(git 추적 파일은 건드리지 않음). 결과는 하트비트 `materialize.site_data` 에 남는다.
 - 해설·음성·초점·색 수치가 3일 이상 그대로면 관리 화면에 '높음'으로 뜨고 `pipeline-health` 이슈에 적힌다(`scripts/lib/stall.py`).
+
+## 볼트에서 사라진 원화 다시 받기 (2026-12-23)
+- 집 아이맥의 정기 실행(2시간마다)이 `letsart_node.py` 의 `refetch_lost` 단계에서, 원장에는 있는데 볼트에 없는 원화를 최대 40분씩 채운다(`--refetch-minutes`, 0 이면 끔).
+- R2 에 있는 작품은 R2 에서, 없으면 미술관에서 받는다. 원장이 'R2 에 있다'고 말하는데 실제로 없으면 R2 에도 다시 올린다.
+- 미술관이 이미지를 바꿔 내용이 달라졌으면 원장에 `replaces`(이전 해시)를 단 줄을 덧붙인다. 이전 줄은 지우지 않는다.
+- 실패는 `data/state/<노드>/refetch_failed.json` 에 남고 하루 뒤 다시 시도한다. 주소가 없다고 세 번 확인되면 30일 쉰다. 진행 상황은 `heartbeat.json` 의 `materialize.refetch` 에서 본다.

@@ -925,7 +925,7 @@
         </div>
         <div><h5>둘러보기</h5><ul><li><a href="${BASE}explore.html?tab=museum">미술관</a></li><li><a href="${BASE}explore.html?tab=artist">작가</a></li><li><a href="${BASE}explore.html?tab=theme">테마</a></li><li><a href="${BASE}explore.html?tab=era">시대</a></li><li><a href="${BASE}explore.html?tab=docent">도슨트</a></li><li><a href="${BASE}wallpapers.html">배경화면</a></li></ul></div>
         <div><h5>액자 · 감상</h5><ul><li><a href="${frameUrl()}">액자모드 시작</a></li><li><a href="${frameUrl({ list: "special:highlights", go: 1 })}">오늘의 추천 재생</a></li><li><a href="${BASE}settings.html">내 액자 · 음악</a></li><li><a href="${frameUrl({ list: "special:favorites" })}">즐겨찾기 재생</a></li><li><a href="${BASE}taste.html">내 취향</a></li></ul></div>
-        <div><h5>컬렉션 · 안내</h5><ul><li><a href="${BASE}collection.html?type=theme&id=g-sculpture">조각 명작</a></li><li><a href="${BASE}collection.html?type=theme&id=korean">한국 미술</a></li><li><a href="${BASE}collection.html?type=theme&id=impressionism">인상주의</a></li><li><a href="${BASE}glossary.html">미술 용어 사전</a></li><li><a href="${BASE}status.html">수집 · 운영 현황</a></li></ul></div>
+        <div><h5>컬렉션 · 안내</h5><ul><li><a href="${BASE}collection.html?type=theme&id=g-sculpture">조각 명작</a></li><li><a href="${BASE}collection.html?type=theme&id=korean">한국 미술</a></li><li><a href="${BASE}collection.html?type=era&id=impression">인상주의</a></li><li><a href="${BASE}glossary.html">미술 용어 사전</a></li><li><a href="${BASE}status.html">수집 · 운영 현황</a></li></ul></div>
       </div>
       <div class="legal"><span class="legal-src">출처 · 이용안내 <span class="la-info" tabindex="0" role="button" aria-label="이미지 출처 안내" data-tip="이미지 출처: 메트로폴리탄 미술관(CC0) · 클리블랜드 미술관(CC0) · 시카고 미술관(Public Domain) · 스미소니언 · 유로피아나 · e뮤지엄 · 위키미디어 공용 외. 작품별 출처와 이용조건은 상세 화면에 표시합니다.">${icon("info")}</span></span><span>© 렛츠아트 · Let's Art</span></div>
     </div>`;
@@ -1259,7 +1259,7 @@
 
 
   // ------------------------------------------------------------ 모바일 1줄 필터 + 백드롭 바텀시트 선택기
-  let _sheetBg = null, _sheetActiveTrigger = null, _sheetKeyFn = null;
+  let _sheetBg = null, _sheetActiveTrigger = null, _sheetKeyFn = null, _sheetBack = null;
   function closeFilterSheet() {
     if (!_sheetBg) return;
     _sheetBg.classList.remove("is-open");
@@ -1269,6 +1269,8 @@
       _sheetActiveTrigger = null;
     }
     if (_sheetKeyFn) { document.removeEventListener("keydown", _sheetKeyFn); _sheetKeyFn = null; }
+    if (_sheetBack && _sheetBack.isConnected) _sheetBack.focus({ preventScroll: true });   // 닫으면 눌렀던 버튼으로 돌아간다
+    _sheetBack = null;
     const bg = _sheetBg;
     setTimeout(() => { if (!bg.classList.contains("is-open")) bg.hidden = true; }, 220);
   }
@@ -1313,8 +1315,17 @@
     _sheetBg.hidden = false;
     document.documentElement.classList.add("la-sheet-open");
     requestAnimationFrame(() => _sheetBg.classList.add("is-open"));
+    _sheetBack = trigger || document.activeElement;
+    const cur = boxEl.querySelector('[aria-pressed="true"]') || boxEl.querySelector(".m-sheet-opt");
+    if (cur) cur.focus({ preventScroll: true });   // 키보드·화면낭독기가 시트 안에서 시작하게
     if (_sheetKeyFn) document.removeEventListener("keydown", _sheetKeyFn);
-    _sheetKeyFn = (e) => { if (e.key === "Escape") closeFilterSheet(); };
+    _sheetKeyFn = (e) => {
+      if (e.key === "Escape") return closeFilterSheet();
+      if (e.key !== "Tab") return;
+      const f = [..._sheetBg.querySelectorAll("button")];   // 시트가 열려 있는 동안 뒤 화면으로 넘어가지 않게
+      const edge = e.shiftKey ? f[0] : f[f.length - 1];
+      if (document.activeElement === edge) { e.preventDefault(); (e.shiftKey ? f[f.length - 1] : f[0]).focus(); }
+    };
     document.addEventListener("keydown", _sheetKeyFn);
   }
   function makeMobileFilter(cfg) {

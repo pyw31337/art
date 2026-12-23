@@ -28,9 +28,11 @@ MIN_FREE_GB = 30  # 볼트가 놓인 디스크가 가득 차면 볼트 전체가
 def wanted(catalog_dir: Path) -> dict:
     """{(폴더, sha, 확장자): 대표 작품 id} — 원장이 '볼트에 있어야 한다'고 말하는 것 전부"""
     out = {}
-    for f in sorted(catalog_dir.glob("*/media.jsonl")):
+    files = sorted(catalog_dir.glob("*/media.jsonl"))
+    replaced = {r["replaces"] for f in files for r in catalog.read_jsonl(f) if r.get("replaces")}  # 다시 받은 새 파일로 바뀐 옛 해시
+    for f in files:
         for r in catalog.read_jsonl(f):
-            if r.get("sha256"):
+            if r.get("sha256") and r["sha256"] not in replaced:
                 out.setdefault(("blobs", r["sha256"], "webp"), r.get("id"))
             if r.get("thumb_sha256"):
                 out.setdefault(("thumbs", r["thumb_sha256"], "webp"), r.get("id"))

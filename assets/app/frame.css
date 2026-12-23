@@ -15,6 +15,7 @@
 .fs-head > * { flex: none; } .fs-head a, .fs-head button { white-space: nowrap; } .fs-head .crumb { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .fs-head .close { margin-left: auto; font-size: var(--lds-fs-body, 15px); font-weight: 600; color: var(--ink-2); }
 .fs-main { max-width: calc(var(--maxw) + 2 * var(--gutter)); margin: 0 auto; padding: 40px var(--gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: var(--lds-sp-10, 40px); }
 .fs-steps h1 { font-family: var(--font-serif); font-size: var(--lds-fs-display, clamp(32px, 5vw, 48px)); font-weight: 600; letter-spacing: -0.05em; line-height: 1.25; }
+.fs-steps .quick-play { margin-top: var(--lds-sp-4, 16px); }
 .fs-steps .lead { font-size: var(--lds-fs-lg, 17px); color: var(--mute); margin: var(--lds-sp-3, 12px) 0 var(--lds-sp-8, 32px); }
 /* 고르지 않고 바로 시작: 오늘의 명작(highlights)으로 바로 재생 */
 .quick-play { display: flex; align-items: center; flex-wrap: wrap; gap: var(--lds-sp-3, 12px); margin: 0 0 var(--lds-sp-8, 32px); }
