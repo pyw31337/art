@@ -370,7 +370,7 @@ details.more[open] summary::before { content: "−"; }
 /* 세로 레이아웃 (세로 화면 · 피봇) */
 .portrait .ftop .lname { display: none; }
 .portrait.mode-fit .slide .art { top: max(116px, calc(148px * var(--u))); left: 6%; right: 6%; width: 88%; }
-.portrait .fbottom { left: max(20px, calc(48px * var(--u))); right: max(20px, calc(48px * var(--u))); bottom: max(30px, calc(44px * var(--u))); grid-template-columns: minmax(0, 1fr); gap: 0; }
+.portrait .fbottom { left: max(20px, calc(48px * var(--u))); right: max(20px, calc(48px * var(--u))); bottom: max(40px, calc(54px * var(--u))); grid-template-columns: minmax(0, 1fr); gap: 0; }
 .portrait .pbar { min-width: 0; width: 100%; }
 .portrait .lt-t { font-size: max(26px, calc(54px * var(--u))); }
 .portrait .lt-m, .portrait .lt-d { font-size: max(13px, calc(17px * var(--u))); }
@@ -396,7 +396,7 @@ details.more[open] summary::before { content: "−"; }
 .narrow .ftop .dchip { height: 36px; min-height: 36px; padding: 0 10px; font-size: 12px; }
 .narrow .ftop .dchip.ic { width: 36px; padding: 0; }
 .narrow .ftop .dseg button { padding: 5px 9px; font-size: 11px; }
-.narrow .fbottom { left: 14px; right: 14px; bottom: calc(24px + env(safe-area-inset-bottom)); }
+.narrow .fbottom { left: 14px; right: 14px; bottom: calc(34px + env(safe-area-inset-bottom)); }
 .narrow .pbar { min-width: 0; width: 100%; }
 .narrow .cb.doc-only { padding: 0 var(--lds-sp-3, 12px); }
 .narrow .sep, .narrow #pbTime { display: none; }
@@ -423,7 +423,7 @@ details.more[open] summary::before { content: "−"; }
 .credit { position: absolute; right: calc(24px * var(--u)); bottom: 8px; z-index: 4; font-size: max(12px, calc(12px * var(--u))); letter-spacing: -0.01em; color: rgba(255,255,255,.74); text-shadow: 0 1px 6px rgba(0,0,0,.85); max-width: 55%; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .6s; }
 .lower-hidden .credit { opacity: .6; }
 .taphint { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 8; }
-.taphint button { display: inline-flex; align-items: center; gap: var(--lds-sp-3, 12px); height: 56px; padding: 0 var(--lds-sp-6, 24px); border-radius: var(--lds-r-full, 999px); background: rgba(243,241,236,.95); color: #111; font-weight: 800; font-size: var(--lds-fs-lg, 17px); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.taphint button { display: inline-flex; align-items: center; gap: var(--lds-sp-3, 12px); height: 52px; padding: 0 var(--lds-sp-6, 24px); border-radius: var(--lds-r-full, 999px); background: rgba(243,241,236,.95); color: #111; font-weight: 800; font-size: var(--lds-fs-body, 15px); white-space: nowrap; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
 
 /* 패널 (해설 · 설정) */
 /* LDS §32-3 뒤를 어둡게 — 패널 뒤 배경 딤 (공용 --lds-scrim · --lds-scrim-blur 토큰 사용) */
