@@ -12,8 +12,8 @@
   <title>렛츠아트 · 거실 액자 미술관</title>
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261222s">
-  <link rel="stylesheet" href="assets/app/home.css?v=20261222s">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261223a">
+  <link rel="stylesheet" href="assets/app/home.css?v=20261223a">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
@@ -134,7 +134,7 @@
     </div>
   </main>
 
-  <script src="assets/app/core.js?v=20261221a"></script>
+  <script src="assets/app/core.js?v=20261223a"></script>
   <script>
   (function () {
     "use strict";
@@ -325,45 +325,71 @@
       };
       moodBar(LA.moodNow());
 
-      // ---------- 오늘의 테마 (LA.todayTheme: 명절·기념일 기간 → 서울의 지금 날씨 → 계절)
+      // 직전 방문과 같은 1번 항목이 연속 노출되지 않도록 sessionStorage 기반 비반복 셔플
+      const shuffleNoRepeat = (arr, storeKey, idOf) => {
+        const list = shuffled(arr || []);
+        if (list.length < 2) return list;
+        let prev = "";
+        try { prev = sessionStorage.getItem(storeKey) || ""; } catch (e) {}
+        if (prev && String(idOf(list[0])) === prev) {
+          const idx = list.findIndex((x, k) => k > 0 && String(idOf(x)) !== prev);
+          if (idx > 0) [list[0], list[idx]] = [list[idx], list[0]];
+        }
+        try { sessionStorage.setItem(storeKey, String(idOf(list[0]))); } catch (e) {}
+        return list;
+      };
+
+      // ---------- 오늘의 테마 (명절·날씨·계절 후보 + 풍부한 큐레이션 테마 풀에서 매 방문 랜덤)
       (async () => {
         const box = document.getElementById("todayTheme");
         try {
-          const tt = await LA.todayTheme();
-          const t = tt && themeById[tt.theme];
+          const tt = await LA.todayTheme().catch(() => null);
+          const ttTheme = tt && themeById[tt.theme];
+          const pool = F.themes.filter((x) => !x.wallpaper && x.group !== "wallpaper" && (x.count || 0) >= 30 && (x.thumb || x.cover));
+          const candidates = [];
+          if (ttTheme) {
+            const ttWhy = tt.reason === "holiday" ? `${tt.label || ttTheme.name} 기간`
+              : tt.reason === "weather" ? `${tt.place || "서울"} · 지금 ${tt.label || "날씨"}`
+              : `${ttTheme.name}의 계절`;
+            const ttKind = tt.reason === "holiday" ? "명절 · 기념일" : tt.reason === "weather" ? "오늘의 날씨" : "오늘의 계절";
+            candidates.push({ theme: ttTheme, why: ttWhy, kind: ttKind });
+          }
+          const grpLabel = (g) => (LA.THEME_GROUPS && LA.THEME_GROUPS[g]) || "큐레이션 테마";
+          for (const x of shuffled(pool)) {
+            if (ttTheme && x.id === ttTheme.id) continue;
+            candidates.push({ theme: x, why: grpLabel(x.group), kind: grpLabel(x.group) });
+          }
+          const picked = shuffleNoRepeat(candidates.slice(0, 24), "la_home_tt", (c) => c.theme.id)[0];
+          const t = picked && picked.theme;
           if (!t) return;
           const L = await LA.list("theme:" + t.id).catch(() => null);
-          const items = ((L && L.items) || []).filter((x) => x.th && !x.u);
-          const lead = items.find((x) => x.i === t.th_src) || items[0];
-          const rest = items.filter((x) => x !== lead && x.f && (!x.r || (x.r > 0.6 && x.r < 1.9))).slice(0, 12);
-          const two = [rest[0], rest[Math.min(rest.length - 1, 5)]].filter(Boolean);
-          const why = tt.reason === "holiday" ? `${tt.label || t.name} 기간`
-            : tt.reason === "weather" ? `${tt.place || "서울"} · 지금 ${tt.label || "날씨"}`
-            : `${t.name}의 계절`;
-          const kind = tt.reason === "holiday" ? "명절 · 기념일" : tt.reason === "weather" ? "오늘의 날씨" : "오늘의 계절";
+          const items = shuffled(((L && L.items) || []).filter((x) => x.th && !x.u));
+          const lead = items[0];
+          const rest = items.filter((x) => x !== lead && (!x.r || (x.r > 0.6 && x.r < 1.9)));
+          const two = rest.slice(0, 2);
           const play = fu({ list: "theme:" + t.id, mode: "cinematic" });
           box.innerHTML = `
             <a class="tt-ph" href="${play}" aria-label="${esc(t.name)} 액자로 보기">
-              <span class="a">${img(t.cover || (lead && lead.im) || t.thumb, "", "", "", { w: 900, f: t.f || (lead && lead.f), fb: [t.thumb, lead && lead.th].filter(Boolean) })}</span>
+              <span class="a">${img((lead && (lead.im || lead.th)) || t.cover || t.thumb, "", "", "", { w: 900, f: (lead && lead.f) || t.f, fb: [lead && lead.th, t.thumb, t.cover].filter(Boolean) })}</span>
               ${two.map((x, k) => `<span class="b b${k + 1}">${img(x.th, "", "", "", { w: 320, f: x.f, fb: [x.im] })}</span>`).join("")}
               ${pb()}
             </a>
             <div class="tt-tx">
-              <div class="ey"><i aria-hidden="true"></i>오늘의 테마 · ${esc(why)}</div>
+              <div class="ey"><i aria-hidden="true"></i>오늘의 테마 · ${esc(picked.why)}</div>
               <h2 id="ttH">${esc(t.name)}</h2>
               <p class="d">${esc(t.desc || "")}</p>
-              <p class="m">${esc(kind)} · ${fmt(t.count)}점${lead ? ` · 대표작 〈${esc(lead.t)}〉` : ""}</p>
-              <div class="cta"><a class="btn btn-teal" href="${play}"><i class="tri"></i>오늘의 테마로 액자 시작</a><a class="btn btn-line" href="${esc(LA.collectionUrl("theme", t.id))}">작품 모두 보기</a></div>
+              <p class="m">${esc(picked.kind)} · ${fmt(t.count)}점${lead ? ` · 대표작 〈${esc(lead.t)}〉` : ""}</p>
+              <div class="cta"><a class="btn btn-teal" href="${play}"><i class="tri"></i>이 테마로 액자 시작</a><a class="btn btn-line" href="${esc(LA.collectionUrl("theme", t.id))}">작품 모두 보기</a></div>
             </div>`;
           box.hidden = false;
-        } catch (e) { /* 날씨·달력을 못 받으면 섹션을 숨긴 채로 */ }
+        } catch (e) { /* 테마 데이터를 못 받으면 섹션을 숨긴 채로 */ }
       })();
       document.getElementById("moodbar").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (b) moodBar(LA.MOODS.find((x) => x.id === b.dataset.m)); });
 
-      // ---------- 오늘의 한 점 (도슨트가 있는 작품 중 날짜로 고정 선택) + 도슨트 하이라이트
+      // ---------- 오늘의 한 점 + 도슨트 하이라이트 (매 방문 랜덤)
       const docItems = (DOC && DOC.items) || [];
       const todayPool = docItems.filter((x) => x.im && x.s);
-      const T = LA.dayPick(todayPool, "today");
+      const T = shuffleNoRepeat(todayPool.length ? todayPool : docItems, "la_home_today", (x) => x.i)[0];
       if (T) {
         const d = new Date();
         const el = document.getElementById("today");
@@ -377,15 +403,21 @@
           document.getElementById("todayQ").textContent = String(q || "").split("\n")[0];
         }).catch(() => {});
       }
-      const docShow = docItems.filter((x) => x.i !== (T && T.i)).sort((a, b) => (b.d ? 1 : 0) - (a.d ? 1 : 0)).slice(0, 5);
+      const docRest = docItems.filter((x) => x.i !== (T && T.i));
+      const docAudio = docRest.filter((x) => x.d);
+      const docText = docRest.filter((x) => !x.d);
+      const docPool = shuffleNoRepeat(docAudio.length >= 5 ? docAudio : docRest, "la_home_doc", (x) => x.i);
+      const docShow = (docAudio.length >= 5 ? docPool : docPool.concat(shuffled(docText))).slice(0, 5);
       document.getElementById("docSub").textContent = DOC && DOC.meta && DOC.meta.with_audio ? `음성 해설 ${fmt(DOC.meta.with_audio)}점 · 포커스 스크립트 ${fmt(docItems.length)}점` : "음성 해설과 포커스 스크립트가 있는 작품";
       document.getElementById("docList").innerHTML = docShow.map((x) => `<a class="dr" href="${fu({ list: "special:docent", start: x.i, docent: 1 })}">
           <span class="th">${thumb(x)}</span><span class="nm"><b>${esc(x.t)}</b><span>${esc(x.a || "")}</span></span>
           <span class="du" title="${x.d ? "음성 해설 길이" : "예상 낭독 시간"}">${x.d ? LA.fmtDur(x.d) : x.e ? "약 " + LA.fmtDur(x.e) : ""}</span><span class="pp" aria-hidden="true"><i class="tri"></i></span></a>`).join("");
 
-      // ---------- 미술관
+      // ---------- 미술관 (매 방문 랜덤)
       const lc = (ST.last_collect && ST.last_collect.sources) || {};
-      const big = F.museums.filter((m) => ["met", "cma", "aic"].includes(m.id)).sort((a, b) => ["met", "cma", "aic"].indexOf(a.id) - ["met", "cma", "aic"].indexOf(b.id));
+      const majorMusPool = F.museums.filter((m) => !m.minor && (m.count || 0) >= 200 && (m.thumb || m.cover));
+      const big = shuffleNoRepeat(majorMusPool.length >= 3 ? majorMusPool : F.museums, "la_home_musbig", (m) => m.id).slice(0, 3);
+      const bigIds = new Set(big.map((m) => m.id));
       document.getElementById("musAll").textContent = `${fmt(F.museums.length)}곳 모두 보기 →`;
       document.getElementById("musBig").innerHTML = big.map((m) => {
         const n = lc[m.id] && ["success", "partial"].includes(lc[m.id].status) ? lc[m.id].new || 0 : 0;
@@ -393,23 +425,28 @@
           <div class="ph">${img(m.thumb || m.cover, "", "", "", { w: 560, f: m.f, fb: [m.cover] })}${n ? `<span class="tg badge ok">오늘 ${fmt(n)}점 추가</span>` : ""}${pb()}</div>
           <div class="bd"><div><h3>${esc(m.name.replace(/\s*\(.*\)$/, ""))}</h3><div class="ci">${esc(m.city || "")}</div></div><div class="ct"><b>${fmt(m.count)}</b><span>작품</span></div></div></a>`;
       }).join("");
-      const smallIds = ["louvre", "moma", "prado", "uffizi", "nmk"];
-      const small = smallIds.map((id) => F.museums.find((m) => m.id === id)).filter(Boolean);
+      const smallPool = F.museums.filter((m) => !bigIds.has(m.id) && (m.count || 0) >= 50 && (m.thumb || m.cover));
+      const small = shuffleNoRepeat(smallPool.length >= 5 ? smallPool.slice(0, 30) : F.museums.filter((m) => !bigIds.has(m.id)), "la_home_mussmall", (m) => m.id).slice(0, 5);
       Promise.all(small.map((m) => LA.list("museum:" + m.id).catch(() => null))).then((ls) => {
         document.getElementById("musSmall").innerHTML = small.map((m, i) => {
-          const pref = { louvre: "art_mona_lisa", moma: "art_starry_night", nmk: "asian_shin_yunbok_beauty" }[m.id];
-          const items = ((ls[i] && ls[i].items) || []).slice().sort((a, b) => (b.i === pref) - (a.i === pref));
+          const rawItems = ((ls[i] && ls[i].items) || []).filter((x) => x.im || x.th);
+          const items = shuffled(rawItems.slice(0, 24));
           const top = items[0];
-          return `<a class="m2" href="${fu({ list: "museum:" + m.id, start: items[0] && items[0].i })}"><div class="ph">${top ? ph(top, "", "", 360) : img(m.thumb || m.cover, "", "", "", { w: 360, fb: [m.cover] })}${pb(1)}</div>
+          return `<a class="m2" href="${fu({ list: "museum:" + m.id, start: top && top.i })}"><div class="ph">${top ? ph(top, "", "", 360) : img(m.thumb || m.cover, "", "", "", { w: 360, fb: [m.cover] })}${pb(1)}</div>
             <h4>${esc(m.name.replace(/\s*\(.*\)$/, "").replace(/^(파리|마드리드|피렌체|빈|오슬로) /, ""))}</h4><p>${esc(items.slice(0, 2).map((x) => x.t.replace(/\s*\(.*\)$/, "")).join(", ") || m.city || "")}</p></a>`;
         }).join("");
       });
 
-      // ---------- 작가 (작품 많은 작가 + 사조·시대별)
+      // ---------- 작가 (매 방문 랜덤 셔플)
       const movOf = (id) => (LA.MOVEMENTS.find((mv) => mv.id === (MV || {})[id]) || {}).name;
-      const named = F.artists.filter((a) => !/unidentified|unknown|anonymous|미상|익명/i.test(a.name || ""));
-      const tabs = [{ id: "top", name: "작품 많은 작가", ids: named.slice(0, 6).map((a) => a.id) }]
-        .concat(LA.MOVEMENTS.map((m) => ({ id: m.id, name: m.name, ids: named.filter((a) => (MV || {})[a.id] === m.id).slice(0, 6).map((a) => a.id) })).filter((t) => t.ids.length));
+      const named = F.artists.filter((a) => !/unidentified|unknown|anonymous|미상|익명/i.test(a.name || "") && (a.thumb || a.avatar));
+      const topPool = shuffleNoRepeat(named.slice(0, 36), "la_home_art", (a) => a.id).slice(0, 6);
+      const tabs = [{ id: "top", name: "작품 많은 작가", ids: topPool.map((a) => a.id) }]
+        .concat(LA.MOVEMENTS.map((m) => ({
+          id: m.id,
+          name: m.name,
+          ids: shuffled(named.filter((a) => (MV || {})[a.id] === m.id).slice(0, 24)).slice(0, 6).map((a) => a.id),
+        })).filter((t) => t.ids.length));
       document.getElementById("artAll").textContent = `${fmt(F.artists.length)}명 모두 보기 →`;
       const artTabs = document.getElementById("artTabs");
       artTabs.innerHTML = tabs.map((t, i) => `<button type="button" role="tab" data-t="${t.id}" aria-selected="${i === 0}">${esc(t.name)}</button>`).join("");
@@ -425,28 +462,28 @@
       artTabs.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) showArt(b.dataset.t); });
       showArt("top");
 
-      // ---------- 테마 4묶음
-      const grp = (g) => F.themes.filter((t) => t.group === g || (g === "culture" && t.group === "mood"));
-      const season = LA.seasonNow();
-      const GROUPS = [
-        { g: "season", feat: season, lab: "지금 이 계절" },
-        { g: "subject", feat: "portrait", lab: "사람의 얼굴과 내면" },
-        { g: "culture", feat: "korean", lab: "조선과 근현대" },
-        { g: "photo", feat: "p-space", lab: "허블 · 웹 망원경" },
-      ];
-      document.getElementById("themeGrid").innerHTML = GROUPS.map((G) => {
-        const ts = grp(G.g); const f = themeById[G.feat] || ts[0]; if (!f) return "";
-        const rest = ts.filter((t) => t.id !== f.id).sort((a, b) => b.count - a.count).slice(0, 3);
-        return `<div class="tg4"><a class="big" href="${fu({ list: "theme:" + f.id })}">${img(f.thumb || f.cover, "", "", "", { w: 420, f: f.f, fb: [f.cover] })}<div class="lab"><span>${esc(G.lab)}</span><b>${esc(f.name)}</b></div>${pb()}</a>
-          <div class="gh">${esc(LA.THEME_GROUPS[G.g])}<span>${ts.length}개</span></div>
+      // ---------- 테마 4묶음 (그룹·대표 테마·하위 목록 매 방문 랜덤)
+      const availGroups = Object.keys(LA.THEME_GROUPS || {}).filter((g) => g !== "wallpaper" && F.themes.filter((t) => t.group === g && (t.thumb || t.cover)).length >= 4);
+      const pickedGroups = shuffleNoRepeat(availGroups, "la_home_thgrp", (g) => g).slice(0, 4);
+      document.getElementById("themeGrid").innerHTML = pickedGroups.map((g) => {
+        const ts = shuffled(F.themes.filter((t) => t.group === g && (t.thumb || t.cover)));
+        const f = ts[0]; if (!f) return "";
+        const rest = ts.slice(1, 4);
+        const gMeta = (LA.THEME_GROUP_LIST || []).find((x) => x.id === g);
+        const lab = (gMeta && gMeta.name) || LA.THEME_GROUPS[g] || g;
+        return `<div class="tg4"><a class="big" href="${fu({ list: "theme:" + f.id })}">${img(f.thumb || f.cover, "", "", "", { w: 420, f: f.f, fb: [f.cover] })}<div class="lab"><span>${esc(lab)}</span><b>${esc(f.name)}</b></div>${pb()}</a>
+          <div class="gh">${esc(LA.THEME_GROUPS[g])}<span>${ts.length}개</span></div>
           <ul>${rest.map((t) => `<li><a href="${fu({ list: "theme:" + t.id })}">${esc(t.name)}<span>${fmt(t.count)}</span></a></li>`).join("")}</ul></div>`;
       }).join("");
 
-      // ---------- 조각 (테마: g-sculpture · 손으로 고른 조각 명작 special:sculpture)
+      // ---------- 조각 (매 방문 랜덤)
       const scGrid = document.getElementById("scGrid");
       if (scGrid) {
         Promise.all([LA.list("special:sculpture").catch(() => null), LA.list("theme:g-sculpture").catch(() => null)]).then(([SC, TH]) => {
-          const picks = ((SC && SC.items) || []).slice(0, 4);
+          const scItems = ((SC && SC.items) || []).filter((w) => w.th || w.im);
+          const thItems = ((TH && TH.items) || []).filter((w) => w.th || w.im);
+          const pool = scItems.length >= 8 ? scItems : scItems.concat(thItems.filter((x) => !scItems.some((s) => s.i === x.i)).slice(0, 24));
+          const picks = shuffleNoRepeat(pool, "la_home_sc", (w) => w.i).slice(0, 4);
           if (!picks.length) { document.getElementById("sculpture").hidden = true; return; }
           scGrid.innerHTML = picks.map((w) => {
             const meta = [w.m, w.y].filter(Boolean).map(esc).join(" · ");
@@ -459,18 +496,38 @@
         }).catch(() => { document.getElementById("sculpture").hidden = true; });
       }
 
-      // ---------- 시대
+      // ---------- 시대로 걷기 (매 방문 순서 · 대표작 · 작가 셔플)
       const eras = ERAS && ERAS.eras;
       if (eras && eras.length) {
         document.getElementById("eras").hidden = false;
-        document.getElementById("eraRow").innerHTML = eras.map((e) => `<a class="era${e.scope === "korean" ? " kr" : ""}" href="${fu({ list: "era:" + e.id })}">
-          <div class="ph">${e.cover || e.thumb ? img(e.thumb || e.cover, "", "", "", { w: 260, f: e.f, fb: [e.cover] }) : ""}${pb(1)}</div>
-          <div class="yr">${e.from} — ${e.to}</div><h4>${esc(e.name)} <small class="tnum">${fmt(e.count)}</small></h4><p>${esc((e.artists || []).slice(0, 2).map((n) => n.split(" ").slice(-1)[0]).join(", "))}</p></a>`).join("");
+        const eraList = shuffleNoRepeat(eras, "la_home_era", (e) => e.id);
+        const renderEras = (byId) => {
+          document.getElementById("eraRow").innerHTML = eraList.map((e) => {
+            const pick = byId && byId[e.id];
+            const src = (pick && (pick.th || pick.im)) || e.thumb || e.cover;
+            const fb = [pick && pick.im, e.thumb, e.cover].filter(Boolean);
+            const fpt = (pick && pick.f) || e.f;
+            const who = shuffled((e.artists || []).slice()).slice(0, 2).map((n) => n.split(" ").slice(-1)[0]).join(", ");
+            return `<a class="era${e.scope === "korean" ? " kr" : ""}" href="${fu({ list: "era:" + e.id, start: pick && pick.i })}">
+              <div class="ph">${src ? img(src, "", "", "", { w: 260, f: fpt, fb }) : ""}${pb(1)}</div>
+              <div class="yr">${e.from} — ${e.to}</div><h4>${esc(e.name)} <small class="tnum">${fmt(e.count)}</small></h4><p>${esc(who)}</p></a>`;
+          }).join("");
+        };
+        renderEras(null);
+        Promise.all(eraList.map((e) => LA.list("era:" + e.id).catch(() => null))).then((ls) => {
+          const byId = {};
+          eraList.forEach((e, i) => {
+            const items = ((ls[i] && ls[i].items) || []).filter((x) => x.th || x.im);
+            if (items.length) byId[e.id] = shuffled(items.slice(0, 24))[0];
+          });
+          if (Object.keys(byId).length) renderEras(byId);
+        }).catch(() => {});
       }
 
-      // ---------- 무드와 음악
+      // ---------- 무드와 음악 (매 방문 랜덤)
       const nowId = LA.moodNow().id;
-      document.getElementById("moodGrid").innerHTML = LA.MOODS.map((m) => {
+      const moodList = shuffleNoRepeat(LA.MOODS, "la_home_mood", (m) => m.id);
+      document.getElementById("moodGrid").innerHTML = moodList.map((m) => {
         const t = themeById[m.list.split(":")[1]] || {};
         return `<a class="mood" href="${fu({ list: m.list, music: m.music, start: m.start })}">${img(m.cover || t.thumb || t.cover, "", "", "", { w: 420, fb: [t.thumb, t.cover] })}${m.id === nowId ? '<span class="badge ok">지금</span>' : ""}${pb()}
           <div class="t"><div class="tm">${esc(m.time)} · ${esc(t.name || "")} ${fmt(t.count)}점</div><h3>${esc(m.name)}</h3><div class="mu2">♪ ${esc(LA.musicShort(m.music))}</div></div></a>`;

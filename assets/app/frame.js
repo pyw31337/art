@@ -502,7 +502,8 @@
     const u = Math.max(0.42, Math.min(1.6, portrait ? Math.min(W / 1080, H / 1920) : Math.min(W / 1920, H / 1080)));
     P.style.setProperty("--u", u.toFixed(3));
     P.classList.toggle("portrait", portrait);
-    P.classList.toggle("narrow", W < 760);
+    P.classList.toggle("compact", portrait || W < 1180);
+    P.classList.toggle("narrow", W < 600);
     setPressedAll("orient", S.auto ? "auto" : S.orient); setPressedAll("flip", S.flip ? 1 : 0);
     if (currentWork) { layoutSlide(slides[slot], currentWork); setTimeout(() => slides.forEach(layoutMat), 650); $("#lKick").textContent = portrait ? `${listTitle()} · ${pos + 1} / ${fmt(order.length)}` : "지금 걸린 작품"; }
     requestAnimationFrame(renderBar);
@@ -1391,7 +1392,33 @@
   $("#btnPrev").addEventListener("click", prevWork);
   $("#nextUp").addEventListener("click", nextWork);
   $("#btnFs").addEventListener("click", toggleFs);
+  function stopMediaForLeave() {
+    clearTimeout(timer); clearTimeout(lowerTimer);
+    try { docent.stop(); } catch (e) {}
+    clearLoop();
+    try { bgm.pause(); bgmOn = false; } catch (e) {}
+    try { if (wakeLock) wakeLock.release(); } catch (e) {}
+    exitFs();
+  }
+  function goHome() {
+    stopMediaForLeave();
+    try {
+      const ref = document.referrer;
+      if (ref) {
+        const u = new URL(ref);
+        if (u.origin === location.origin && !/\/frame\.html$/i.test(u.pathname)) {
+          if (history.length > 1) { history.back(); return; }
+          location.href = ref;
+          return;
+        }
+      }
+    } catch (e) {}
+    location.href = "index.html";
+  }
   $("#btnExit").addEventListener("click", exitPlayer);
+  $("#btnHome").addEventListener("click", goHome);
+  const brandHomeEl = $("#brandHome");
+  if (brandHomeEl) brandHomeEl.addEventListener("click", () => { stopMediaForLeave(); });
   $("#btnList").addEventListener("click", exitPlayer);
 
   // '조각만' — 재생 중이든 설정 화면이든, 조각 테마로 갈아타고 그 자리에서 이어 본다

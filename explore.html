@@ -10,8 +10,8 @@
   <title>둘러보기 · 렛츠아트</title>
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261222s">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261222s">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261223a">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261223a">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
@@ -39,16 +39,15 @@
 </head>
 <body>
   <main class="wrap">
-    <header class="ph-band">
+    <header class="ph-band split">
       <div class="kicker">Explore</div>
-      <h1 id="pgTitle">둘러보기</h1>
-      <span class="la-info" tabindex="0" role="button" id="pgLead" aria-label="둘러보기 안내" data-tip="각 미술관이 오픈액세스로 공개했거나 소장이 확인된 작품만 모았습니다."><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+      <h1 id="pgTitle"><span id="pgTitleText">둘러보기</span> <span class="la-info" tabindex="0" role="button" id="pgLead" aria-label="둘러보기 안내" data-tip="각 미술관이 오픈액세스로 공개했거나 소장이 확인된 작품만 모았습니다."><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span></h1>
       <div class="stats" id="pgStats"></div>
     </header>
     <div id="view" aria-live="polite"></div>
   </main>
 
-  <script src="assets/app/core.js?v=20261221a"></script>
+  <script src="assets/app/core.js?v=20261223a"></script>
   <script>
   (async function () {
     "use strict";
@@ -61,7 +60,7 @@
     document.querySelectorAll("[data-tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === tab)));
     const view = document.getElementById("view");
     const pb = (cls) => `<span class="pb${cls ? " " + cls : ""}" aria-hidden="true"><i class="tri"></i></span>`;
-    const head = (h, lead) => { document.getElementById("pgTitle").textContent = h; document.getElementById("pgLead").setAttribute("data-tip", lead); document.title = h + " · 렛츠아트"; };
+    const head = (h, lead) => { document.getElementById("pgTitleText").textContent = h; document.getElementById("pgLead").setAttribute("data-tip", lead); document.title = h + " · 렛츠아트"; };
     const stats = (pairs) => {
       const el = document.getElementById("pgStats");
       el.innerHTML = pairs.filter((p) => p[0] != null).map(([n, l]) => `<span><b${typeof n === "number" ? ` data-roll="${fmt(n)}"` : ""}>${typeof n === "number" ? "0" : esc(n)}</b>${esc(l)}</span>`).join("");
@@ -183,7 +182,7 @@
 
     // ---------------------------------------------------------------- 도슨트
     if (tab === "docent") {
-      head("도슨트 하이라이트(선별)", "선별된 작품의 음성 해설과 포커스 스크립트. 문장을 골라 듣고, 구간을 반복해 들을 수 있어요.");
+      head("도슨트 하이라이트", "선별된 작품의 음성 해설과 포커스 스크립트. 문장을 골라 듣고, 구간을 반복해 들을 수 있어요.");
       let L = null;
       try { L = await LA.list("special:docent"); } catch (e) { /* 빌드 전 */ }
       const items = (L && L.items) || [];
@@ -201,8 +200,7 @@
     // ---------------------------------------------------------------- 작가
     if (tab === "artist") {
       head("작가", "작가 한 명의 방을 통째로 액자에 걸어 보세요.");
-      document.getElementById("pgLead").style.display = "none";   // 작가 탭은 안내 아이콘 없이
-      document.querySelector(".ph-band").classList.add("split");   // 통계를 제목 오른쪽에 둔다
+      // 모든 탭 공통 split 헤더 · 제목 우측 ⓘ 인라인 유지
       const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
       const initial = (s) => {
         const c = (s || "").charCodeAt(0);

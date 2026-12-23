@@ -215,6 +215,7 @@ select.sort { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-8, 32px) 0
 /* 작가 탭: 제목은 왼쪽, 통계는 오른쪽 (넓은 화면). 좁은 화면에서는 기존처럼 위아래로 쌓는다. */
 .ph-band.split { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--lds-sp-8, 32px); align-items: end; }
 .ph-band.split .kicker, .ph-band.split h1 { grid-column: 1; }
+.ph-band.split h1 .la-info { margin-left: 6px; vertical-align: middle; top: -0.06em; }
 .ph-band.split .stats { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; justify-content: flex-end; text-align: right; }
 @media (max-width: 720px) {
   .ph-band.split { display: block; }
