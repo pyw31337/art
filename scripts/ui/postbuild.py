@@ -277,6 +277,24 @@ def relevance(theme: dict, vocab: dict):
     return f
 
 
+def sync_era_list_covers(out: Path, eras: dict):
+    """시대 상세(collection.html?type=era) 히어로는 lists/era/<id>.json 의 meta.cover 를 쓴다.
+    빌드 단계가 고른 대표가 시카고(AIC, 브라우저에서 403)일 수 있어 탐색 카드와 어긋났다 (고대·고전 히어로 깨짐).
+    → 후처리로 고른 시대 카드 대표(eras.json)를 시대 목록 meta 에도 그대로 옮겨 카드와 히어로를 맞춘다."""
+    for e in eras.get("eras") or []:
+        p = out / "lists" / "era" / f"{e.get('id')}.json"
+        d = _load(p)
+        if not d or not isinstance(d.get("meta"), dict) or not e.get("cover"):
+            continue
+        m = d["meta"]
+        for k in ("cover", "thumb", "f", "th_src"):
+            if k in e:
+                m[k] = e[k]
+            elif k in ("f", "th_src"):
+                m.pop(k, None)
+        _dump(p, d)
+
+
 def choose_thumbs(out: Path, facets: dict, log):
     idx = _load(THUMBS / "index.json", {}) or {}
     local = idx.get("files", {})
@@ -335,6 +353,7 @@ def choose_thumbs(out: Path, facets: dict, log):
             a.pop("th_src", None)
     if eras:
         _dump(out / "eras.json", eras)
+        sync_era_list_covers(out, eras)
     log(f"주제어가 맞는 대표 그림 {n_rel}개")
     log(f"대표 썸네일 {n}개 고름 (저장소 고화질 {sum(1 for v in local.values())}장 사용 가능)")
 
