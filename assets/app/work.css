@@ -215,3 +215,12 @@ body.has-morebar { padding-bottom: calc(var(--tabbar-h) + 76px); }
 .docent .dbar-tip {
   max-width: calc(100% - 16px);
 }
+
+/* ============================================================================
+   2026-12-23 모바일 퍼스트 작품 상세(320px/390px) 여백·버튼 안정화
+   ============================================================================ */
+@media (max-width: 767px) {
+  body { padding-bottom: calc(var(--tabbar-h, 60px) + 96px); }
+  .w-morebar { gap: 8px; padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom)); }
+  .w-morebar .btn { min-width: 0; font-size: 13px; padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}

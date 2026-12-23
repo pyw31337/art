@@ -10,8 +10,8 @@
   <title>배경화면 · 렛츠아트</title>
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261223a">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261223a">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261223c">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261223c">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
@@ -73,13 +73,14 @@
     </header>
 
     <section class="wp-ctrl" aria-label="배경화면 고르기">
-      <div class="wp-row">
+      <div class="m-filter-stack is-row" id="wpMobileFilters"></div>
+      <div class="wp-row m-sheet-src">
         <span class="wp-lbl">분위기</span>
         <div class="chips is-scroll" id="wpMoods" role="group" aria-label="분위기"></div>
       </div>
-      <div class="wp-row">
-        <span class="wp-lbl">화면 비율</span>
-        <div class="chips" id="wpOrient" role="group" aria-label="화면 비율">
+      <div class="wp-row wp-row-orient">
+        <span class="wp-lbl m-sheet-src">화면 비율</span>
+        <div class="chips m-sheet-src" id="wpOrient" role="group" aria-label="화면 비율">
           <button type="button" class="chip" data-o="all" aria-pressed="true">전체</button>
           <button type="button" class="chip" data-o="landscape" aria-pressed="false">가로 · 데스크톱</button>
           <button type="button" class="chip" data-o="portrait" aria-pressed="false">세로 · 모바일</button>
@@ -93,7 +94,7 @@
     <div class="more-wrap"><button class="btn btn-ghost" id="wpMore" hidden>더 보기</button></div>
   </main>
 
-  <script src="assets/app/core.js?v=20261223a"></script>
+  <script src="assets/app/core.js?v=20261223c"></script>
   <script>
   (async function () {
     "use strict";
@@ -125,22 +126,50 @@
     const pxOf = (id) => String(id || "").replace(/^px_/, "");
     const matchOrient = (x) => orientV === "all" || (orientV === "portrait" ? isPortrait(x) : isLandscape(x));
 
-    // 분위기 칩
+    // 분위기 칩 + 모바일 백드롭 선택기
     const chips = $("#wpMoods");
     chips.innerHTML = moods.map((m) => `<button type="button" class="chip" data-m="${esc(m.id)}" aria-pressed="${m.id === moodV}">${esc(m.name)} <small>${fmt(m.count)}</small></button>`).join("");
+    let mMood = null, mOrient = null;
+    const setMood = (val) => {
+      if (moodV === val) return;
+      moodV = val;
+      chips.querySelectorAll("[data-m]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.m === moodV)));
+      if (mMood) mMood.setValue(moodV);
+      syncUrl(); loadTheme();
+    };
+    const setOrient = (val) => {
+      if (orientV === val) return;
+      orientV = val;
+      $("#wpOrient").querySelectorAll("[data-o]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.o === orientV)));
+      if (mOrient) mOrient.setValue(orientV);
+      syncUrl(); resetView();
+    };
+    const wpMob = $("#wpMobileFilters");
+    if (wpMob && LA.makeMobileFilter) {
+      mMood = LA.makeMobileFilter({
+        id: "mWpMood", title: "분위기 선택", defaultValue: "wp-all", defaultLabel: "모든 분위기", value: moodV,
+        options: moods.map((m) => ({ value: m.id, label: m.name, sub: fmt(m.count) + "장" })),
+        onChange: setMood
+      });
+      mOrient = LA.makeMobileFilter({
+        id: "mWpOrient", title: "화면 비율", defaultValue: "all", defaultLabel: "모든 비율", value: orientV,
+        options: [
+          { value: "all", label: "모든 비율" },
+          { value: "landscape", label: "가로 · 데스크톱", short: "가로" },
+          { value: "portrait", label: "세로 · 모바일", short: "세로" }
+        ],
+        onChange: setOrient
+      });
+      wpMob.appendChild(mMood.el);
+      wpMob.appendChild(mOrient.el);
+    }
     chips.addEventListener("click", (e) => {
       const b = e.target.closest("[data-m]"); if (!b) return;
-      if (moodV === b.dataset.m) return;
-      moodV = b.dataset.m;
-      chips.querySelectorAll("[data-m]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.m === moodV)));
-      syncUrl(); loadTheme();
+      setMood(b.dataset.m);
     });
     $("#wpOrient").addEventListener("click", (e) => {
       const b = e.target.closest("[data-o]"); if (!b) return;
-      if (orientV === b.dataset.o) return;
-      orientV = b.dataset.o;
-      $("#wpOrient").querySelectorAll("[data-o]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.o === orientV)));
-      syncUrl(); resetView();
+      setOrient(b.dataset.o);
     });
     function syncUrl() {
       try { history.replaceState(null, "", `wallpapers.html?m=${encodeURIComponent(moodV)}&o=${encodeURIComponent(orientV)}`); } catch (e) { /* 무시 */ }

@@ -1257,11 +1257,112 @@
     whenMotion((m) => { if (m.heartBurst) m.heartBurst(btn, { size: 60 }); });
   }, true);
 
+
+  // ------------------------------------------------------------ 모바일 1줄 필터 + 백드롭 바텀시트 선택기
+  let _sheetBg = null, _sheetActiveTrigger = null, _sheetKeyFn = null;
+  function closeFilterSheet() {
+    if (!_sheetBg) return;
+    _sheetBg.classList.remove("is-open");
+    document.documentElement.classList.remove("la-sheet-open");
+    if (_sheetActiveTrigger) {
+      _sheetActiveTrigger.setAttribute("aria-expanded", "false");
+      _sheetActiveTrigger = null;
+    }
+    if (_sheetKeyFn) { document.removeEventListener("keydown", _sheetKeyFn); _sheetKeyFn = null; }
+    const bg = _sheetBg;
+    setTimeout(() => { if (!bg.classList.contains("is-open")) bg.hidden = true; }, 220);
+  }
+  function openFilterSheet(opts) {
+    const { title = "선택", options = [], value = "", grid = false, onSelect, trigger } = opts || {};
+    if (!_sheetBg) {
+      _sheetBg = document.createElement("div");
+      _sheetBg.className = "m-sheet-backdrop";
+      _sheetBg.setAttribute("role", "dialog");
+      _sheetBg.setAttribute("aria-modal", "true");
+      _sheetBg.hidden = true;
+      _sheetBg.innerHTML = `<div class="m-sheet" role="document">
+        <div class="m-sheet-handle" aria-hidden="true"></div>
+        <div class="m-sheet-hd"><h3 class="m-sheet-title"></h3><button type="button" class="m-sheet-close" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+        <div class="m-sheet-body"><div class="m-sheet-opts"></div></div>
+      </div>`;
+      _sheetBg.addEventListener("click", (e) => {
+        if (e.target === _sheetBg || e.target.closest(".m-sheet-close")) closeFilterSheet();
+      });
+      document.body.appendChild(_sheetBg);
+    }
+    _sheetBg.querySelector(".m-sheet-title").textContent = title;
+    _sheetBg.setAttribute("aria-label", title);
+    const boxEl = _sheetBg.querySelector(".m-sheet-opts");
+    boxEl.className = "m-sheet-opts" + (grid === "initials" ? " is-grid-ini" : grid ? " is-grid" : "");
+    const norm = options.map((o) => typeof o === "string" ? { value: o, label: o } : o);
+    boxEl.innerHTML = norm.map((o, idx) => {
+      const sel = String(o.value) === String(value);
+      const isWide = grid === "initials" && idx === 0;
+      return `<button type="button" class="m-sheet-opt${isWide ? " is-wide" : ""}" data-idx="${idx}" aria-pressed="${sel}"><span>${esc(o.label)}</span>${o.sub ? `<small>${esc(o.sub)}</small>` : ""}${sel && grid !== "initials" ? '<svg class="m-sheet-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>' : ""}</button>`;
+    }).join("");
+    boxEl.onclick = (e) => {
+      const b = e.target.closest(".m-sheet-opt");
+      if (!b) return;
+      const chosen = norm[+b.dataset.idx];
+      closeFilterSheet();
+      if (chosen && typeof onSelect === "function") onSelect(chosen);
+    };
+    if (_sheetActiveTrigger && _sheetActiveTrigger !== trigger) _sheetActiveTrigger.setAttribute("aria-expanded", "false");
+    _sheetActiveTrigger = trigger || null;
+    if (_sheetActiveTrigger) _sheetActiveTrigger.setAttribute("aria-expanded", "true");
+    _sheetBg.hidden = false;
+    document.documentElement.classList.add("la-sheet-open");
+    requestAnimationFrame(() => _sheetBg.classList.add("is-open"));
+    if (_sheetKeyFn) document.removeEventListener("keydown", _sheetKeyFn);
+    _sheetKeyFn = (e) => { if (e.key === "Escape") closeFilterSheet(); };
+    document.addEventListener("keydown", _sheetKeyFn);
+  }
+  function makeMobileFilter(cfg) {
+    let curVal = cfg.value != null ? String(cfg.value) : "";
+    let opts = (cfg.options || []).map((o) => typeof o === "string" ? { value: o, label: o } : o);
+    const defaultVal = cfg.defaultValue != null ? String(cfg.defaultValue) : "";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "m-filter-btn" + (cfg.className ? " " + cfg.className : "");
+    if (cfg.id) btn.id = cfg.id;
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", cfg.title || cfg.defaultLabel || "필터");
+    btn.innerHTML = `<span class="m-f-val"></span><svg class="m-f-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+    const valEl = btn.querySelector(".m-f-val");
+    const sync = (customLabel) => {
+      const hit = opts.find((o) => String(o.value) === curVal);
+      const isDefault = curVal === defaultVal;
+      valEl.textContent = customLabel || (isDefault ? (cfg.defaultLabel || (hit ? hit.label : "")) : (hit ? (hit.short || hit.label) : curVal));
+      btn.classList.toggle("is-active", !isDefault);
+    };
+    sync();
+    btn.addEventListener("click", () => {
+      openFilterSheet({
+        title: cfg.title || cfg.defaultLabel || "선택",
+        options: opts,
+        value: curVal,
+        grid: cfg.grid || false,
+        trigger: btn,
+        onSelect: (chosen) => {
+          curVal = String(chosen.value);
+          sync();
+          if (typeof cfg.onChange === "function") cfg.onChange(curVal, chosen);
+        }
+      });
+    });
+    return {
+      el: btn,
+      setValue(v, customLabel) { curVal = v != null ? String(v) : ""; sync(customLabel); },
+      setOptions(next) { opts = (next || []).map((o) => typeof o === "string" ? { value: o, label: o } : o); sync(); }
+    };
+  }
+
   window.LA = { errorBox, BASE, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, listShard, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
                 searchTopics, searchList, matchConcepts, todayTheme, GENRE_NAMES, ccCredit,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC,
                 MOODS, moodNow, musicById, musicShort, musicSrc, MOVEMENTS, THEME_GROUPS, themeGroups, seasonNow, fmtDur, dayPick, crc32,
-                motion, whenMotion, motionOpen, rollNumbers, bindPull, skel };
+                motion, whenMotion, motionOpen, rollNumbers, bindPull, skel, openFilterSheet, closeFilterSheet, makeMobileFilter };
 })();
 
 /* ==========================================================================

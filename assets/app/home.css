@@ -260,3 +260,21 @@ html[data-theme="dark"] .btn-white:hover { background: #2C2C2E; }
 /* 조각 섹션 머리: 액자 버튼 + 둘러보기 링크를 한 줄(좁으면 세로)로 */
 .sc-act { display: flex; align-items: center; gap: var(--lds-sp-4, 16px); flex-wrap: wrap; justify-content: flex-end; }
 @media (max-width: 560px) { .sc-act { justify-content: flex-start; width: 100%; } .sc-act .btn { min-height: var(--lds-btn-h, 40px); } }
+
+/* ============================================================================
+   2026-12-23 모바일 퍼스트 홈(320px/390px) 히어로·섹션 밀도 최적화
+   ============================================================================ */
+@media (max-width: 767px) {
+  .hx { height: clamp(410px, 56svh, 470px); }
+  .hx .hc { left: var(--gutter); right: var(--gutter); width: auto; min-width: 0; bottom: 72px; }
+  .hx .rail { left: var(--gutter); bottom: 20px; gap: 6px; }
+  .hx .rail button { flex: 0 0 46px; width: 46px; min-width: 46px; }
+  .hx .rail .im { height: 30px; }
+  .hx h1 { font-size: clamp(24px, 7.2vw, 32px); margin: 8px 0 6px; line-height: 1.2; }
+  .hx .hc p { display: none; }
+  .hx .cta { margin-top: 14px; gap: 8px; }
+  .hx .cta .btn { height: 38px; padding: 0 14px; font-size: 13.5px; }
+  .tt-tx h2 { font-size: clamp(24px, 7vw, 30px); margin-top: 10px; }
+  .tt-tx .d { font-size: 14.5px; margin-top: 10px; }
+  .tt-tx .cta { margin-top: 14px; }
+}
