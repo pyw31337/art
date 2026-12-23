@@ -241,3 +241,71 @@ select.sort { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-8, 32px) 0
 /* 내 공간 탭(내 미술관·내 액자 설정·내 취향) — 현재 페이지 칩 */
 .jump { display: flex; flex-wrap: wrap; gap: var(--lds-sp-2, 8px); margin-top: var(--lds-sp-6, 24px); }
 .jump .chip[aria-current="page"] { background: var(--ink); color: var(--lds-canvas-1, #fff); border-color: var(--ink); }
+
+/* ============================================================================
+   2026-12-23 모바일 퍼스트 탐색·하위 페이지 축약 레이아웃 (<= 767px)
+   ============================================================================ */
+.grp-first { margin-top: 36px; }
+.eg-first { margin-top: 36px; }
+
+@media (max-width: 767px) {
+  /* 1. 상단 중복 통계 생략 — 첫 화면부터 실제 콘텐츠 노출 */
+  .ph-band .stats { display: none !important; }
+  .ph-band { padding-top: 14px; }
+  .ph-band.split { display: block; gap: 0; }
+  .ph-band .kicker { font-size: 12px; letter-spacing: .07em; }
+  .ph-band h1 {
+    display: flex; align-items: center; flex-wrap: nowrap; gap: 4px;
+    font-size: 26px; line-height: 1.2; margin-top: 3px;
+  }
+  .ph-band h1 .la-info { flex: none; min-height: 32px; }
+  .ph-band .lead { font-size: 14px; margin-top: 6px; }
+
+  /* 2. 검색창 + 정렬 필터 한 줄 축약 (320px에서도 줄바꿈·넘침 없음) */
+  .toolbar {
+    flex-wrap: nowrap; align-items: center; gap: 8px;
+    margin: 12px 0 8px;
+  }
+  .toolbar.toolbar--stack { flex-wrap: wrap; gap: 10px; }
+  .toolbar.toolbar--stack .note { font-size: 13px; line-height: 1.45; }
+  .fsearch {
+    flex: 1 1 auto; min-width: 0; width: auto;
+    height: 40px; padding: 0 11px; gap: 6px;
+  }
+  .fsearch .icon { width: 15px; height: 15px; }
+  .fsearch input, .fsearch input[type="search"] {
+    min-width: 0; width: 100%; font-size: 16px;
+  }
+  .toolbar .sort-wrap { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; }
+  select.sort {
+    flex: 0 0 auto; height: 40px; max-width: 128px;
+    padding: 0 24px 0 10px; font-size: 12.5px;
+    background-position: right 8px center;
+  }
+
+  /* 3. 첫 화면 콘텐츠 밀도 최적화 */
+  .grp-first, .eg-first { margin-top: 12px; }
+  .grp + .grp { margin-top: 28px; }
+  .grp-jump + .grp { margin-top: 10px; }
+  .grp-h { margin-bottom: 12px; gap: 8px; }
+  .grp-h h3 { font-size: 19px; }
+  .grp-h p { font-size: 13px; line-height: 1.45; }
+  .grp-h .grp-more { font-size: 13px; }
+  .ag { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
+  .ag b { font-size: 13px; margin-top: 7px; }
+  .ag span { font-size: 12px; }
+  .xg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .xg.lg { grid-template-columns: 1fr; gap: 20px; }
+  .xc .tx { padding-top: 8px; }
+  .xc h4 { font-size: 15.5px; }
+  .xc .m { font-size: 12px; }
+  .eg { gap: 20px; }
+  .ec .yr { margin-top: 10px; font-size: 12px; }
+  .ec h4 { font-size: 19px; }
+  .ec p { font-size: 13px; }
+  .dl a { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; padding: 11px 0; }
+  .dl .th { width: 64px; height: 50px; }
+  .dl b { font-size: 14.5px; }
+  .dl small { font-size: 12px; }
+  .dl .r { font-size: 12px; }
+}

@@ -9,8 +9,8 @@
   <title>컬렉션 · 렛츠아트</title>
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
-  <link rel="stylesheet" href="assets/app/app.css?v=20261223a">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261223b">
+  <link rel="stylesheet" href="assets/app/app.css?v=20261223c">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261223c">
   <style>
     /* 컬렉션(미술관·작가·테마·시대) — v2: 대표 이미지 머리말 + 종이 톤 본문 */
     .c-hero { position: relative; overflow: hidden; min-height: clamp(380px, 42vw, 560px); display: flex; align-items: flex-end; background: #1b1d1f; color: #fff; }
@@ -160,6 +160,38 @@
     .archive-card-title { font-size: var(--lds-fs-body, 15px); font-weight: 700; color: var(--ink); line-height: 1.45; }
     .archive-card:hover .archive-card-title { color: var(--teal-d); }
     .archive-card-desc { font-size: var(--lds-fs-sm, 13px); color: var(--mute); margin-top: var(--lds-sp-1, 4px); line-height: 1.6; }
+
+    .era-ov-toggle { display: none; }
+    .doc-lbl-short { display: none; }
+    @media (max-width: 767px) {
+      .c-hero .wrap { padding-top: 16px; padding-bottom: 20px; }
+      .c-hero-top { margin-bottom: 10px; }
+      .c-back { height: 34px; min-height: 34px; padding: 0 12px 0 10px; font-size: 12.5px; }
+      .c-hero h1 { font-size: clamp(24px, 7vw, 32px); margin: 6px 0 4px; line-height: 1.2; }
+      .c-hero .sub { font-size: 13px; }
+      .c-hero .desc { font-size: 13.5px; margin-top: 8px; -webkit-line-clamp: 2; line-height: 1.55; }
+      .c-actions { margin-top: 12px; gap: 8px; }
+      .c-actions .btn { height: 36px; padding: 0 13px; font-size: 13px; }
+      .era-overview { margin-top: 14px; padding: 14px 0; gap: 12px; }
+      .era-ov-h { font-size: 18px; margin-top: 4px; }
+      .era-ov-p { font-size: 13.5px; line-height: 1.6; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .era-overview.is-open .era-ov-p { display: block; -webkit-line-clamp: unset; overflow: visible; }
+      .era-overview:not(.is-open) .era-ov-kws,
+      .era-overview:not(.is-open) > div:nth-child(2) { display: none; }
+      .era-ov-toggle {
+        display: inline-flex; align-items: center; gap: 5px;
+        margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--teal-d);
+        padding: 4px 0;
+      }
+      .toolbar { margin: 14px 0 12px; flex-wrap: nowrap; align-items: center; gap: 6px; }
+      .toolbar #count { font-size: 12.5px; white-space: nowrap; flex: 0 0 auto; }
+      .toolbar .tb-right { gap: 6px; flex-wrap: nowrap; margin-left: auto; min-width: 0; }
+      .toolbar .toggle { font-size: 12px; gap: 4px; white-space: nowrap; flex-wrap: nowrap; }
+      .toolbar .toggle #docOnlyN, .doc-lbl-full { display: none; }
+      .doc-lbl-short { display: inline; }
+      .toolbar select.sort { height: 34px; font-size: 12px; max-width: 118px; padding: 0 22px 0 9px; background-position: right 7px center; }
+      .view-switch { display: none; }
+    }
   </style>
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -193,7 +225,7 @@
     <section id="artistStorySection"></section>
     <div class="toolbar">
       <p class="muted" id="count"></p>
-      <div class="tb-right"><label class="toggle" id="docOnlyWrap" style="display:none"><input type="checkbox" id="docOnly"> 도슨트 있는 작품만 <span id="docOnlyN"></span></label>
+      <div class="tb-right"><label class="toggle" id="docOnlyWrap" style="display:none"><input type="checkbox" id="docOnly"><span class="doc-lbl-full">도슨트 있는 작품만</span><span class="doc-lbl-short">도슨트만</span> <span id="docOnlyN"></span></label>
       <select class="sort" id="sort" aria-label="정렬">
         <option value="default">추천순 (해설 있는 작품 먼저)</option>
         <option value="old">오래된 순</option>
@@ -209,11 +241,12 @@
         <button type="button" class="view-btn" data-view="grid-3" aria-label="격자 3단" title="격자 3단" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="5" height="5" rx="1"/><rect x="9.5" y="2.5" width="5" height="5" rx="1"/><rect x="16.5" y="2.5" width="5" height="5" rx="1"/><rect x="2.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16.5" y="9.5" width="5" height="5" rx="1"/><rect x="2.5" y="16.5" width="5" height="5" rx="1"/><rect x="9.5" y="16.5" width="5" height="5" rx="1"/><rect x="16.5" y="16.5" width="5" height="5" rx="1"/></svg></button>
         <button type="button" class="view-btn" data-view="grid-4" aria-label="격자 4단" title="격자 4단" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="3.5" height="3.5" rx="1"/><rect x="7" y="2" width="3.5" height="3.5" rx="1"/><rect x="12" y="2" width="3.5" height="3.5" rx="1"/><rect x="17" y="2" width="3.5" height="3.5" rx="1"/><rect x="2" y="7" width="3.5" height="3.5" rx="1"/><rect x="7" y="7" width="3.5" height="3.5" rx="1"/><rect x="12" y="7" width="3.5" height="3.5" rx="1"/><rect x="17" y="7" width="3.5" height="3.5" rx="1"/><rect x="2" y="12" width="3.5" height="3.5" rx="1"/><rect x="7" y="12" width="3.5" height="3.5" rx="1"/><rect x="12" y="12" width="3.5" height="3.5" rx="1"/><rect x="17" y="12" width="3.5" height="3.5" rx="1"/><rect x="2" y="17" width="3.5" height="3.5" rx="1"/><rect x="7" y="17" width="3.5" height="3.5" rx="1"/><rect x="12" y="17" width="3.5" height="3.5" rx="1"/><rect x="17" y="17" width="3.5" height="3.5" rx="1"/></svg></button>
       </div>
+      </div>
     </div>
     <div class="grid" id="grid"></div>
     <div class="more-wrap"><button class="btn btn-ghost" id="more" hidden>더 보기</button></div>
   </main>
-  <script src="assets/app/core.js?v=20261223a"></script>
+  <script src="assets/app/core.js?v=20261223c"></script>
   <script>
   (async function () {
     const { icon, esc, img, fmt, qs } = LA;
@@ -287,7 +320,7 @@
           <div>
             <p class="era-ov-ey">${esc([eraPeriod, meta.name_en].filter(Boolean).join(" · "))}</p>
             <h2 class="era-ov-h">${esc(data.title)}, 어떻게 볼까요</h2>
-            ${ov.backdrop ? `<p class="era-ov-p">${esc(ov.backdrop)}</p>` : ""}
+            ${ov.backdrop ? `<p class="era-ov-p">${esc(ov.backdrop)}</p><button type="button" class="era-ov-toggle" aria-expanded="false">시대 해설 더 보기 ⌄</button>` : ""}
             ${kws ? `<div class="era-ov-kws" aria-label="핵심 키워드">${kws}</div>` : ""}
           </div>
           <div>
@@ -295,6 +328,13 @@
             ${ov.frame_tip ? `<p class="era-ov-tip"><strong>액자 감상 포인트</strong>${esc(ov.frame_tip)}</p>` : ""}
           </div>
         </div>`;
+        const ovBox = ovEl.querySelector(".era-overview");
+        const ovToggle = ovEl.querySelector(".era-ov-toggle");
+        if (ovBox && ovToggle) ovToggle.addEventListener("click", () => {
+          const open = ovBox.classList.toggle("is-open");
+          ovToggle.setAttribute("aria-expanded", String(open));
+          ovToggle.textContent = open ? "해설 접기 ⌃" : "시대 해설 더 보기 ⌄";
+        });
       }
     }
 
