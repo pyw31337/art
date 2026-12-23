@@ -3718,5 +3718,10 @@
     "n": 0,
     "at": "2026-12-23T08:15:59+00:00",
     "why": "다운로드 건너뜀 https://openaccess-cdn.clevelandart.org/2003.138/2003.138_print.jpg: 원본 호스트 openaccess-cdn.clevelandart.org 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다"
+  },
+  "aic_86152": {
+    "n": 1,
+    "at": "2026-12-23T09:52:06+00:00",
+    "why": "다운로드 실패 https://www.artic.edu/iiif/2/d0368922-fe9e-71e9-346e-244bd885b32e/full/1686,/0/default.jpg: HTTP Error 404: Not Found"
   }
 }
