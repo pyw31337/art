@@ -251,6 +251,8 @@ def candidates(spoken: dict, voiced: dict | None = None) -> list[dict]:
     works = []
     for f in sorted((ROOT / "data/v2/works").glob("*.json")):
         for wid, d in (catalog.load_json(f, {}) or {}).items():
+            if d.get("id", wid) != wid:
+                continue  # 합쳐진 작품의 옛 주소 — 남은 작품으로 이미 다룬다
             original = d.get("docent") or []
             # 사이트 대본이 이미 구어체면 그대로, 아니면 원문이므로 다듬은 결과를 찾는다
             lines, is_spoken = (original, True) if d.get("spoken") else dl.effective(wid, original, spoken, (voiced or {}).get(wid, ()))

@@ -830,7 +830,8 @@ def main():
                 w["img"] = w["thumb"] = None
             else:
                 w["thumb"] = w["img"]
-    playable = [w for w in works.values() if w.get("img")]
+    merged = merge_same_works(works, media_map, focal)
+    playable = [w for w in works.values() if w.get("img") and w["id"] not in merged]
     # 제목 키워드로 붙인 이야기가 여러 작품에 같이 붙으면 (예: 모네 '수련' 연작) '작품 이야기'가 아니라 '연작 이야기'로 표시
     for w in works.values():
         if w.get("story") and story_uses[w["story"]] > 1:
@@ -1045,6 +1046,7 @@ def main():
     theme_ids = {t["id"]: t for t in themes}
     new_theme_counts = {}
     ev_by_id = {w["id"]: w for w in everything}
+    ev_by_id.update({old: ev_by_id[keep] for old, keep in merged.items() if keep in ev_by_id})  # 설정에 적힌 옛 ID 도 통하게
     tcfg_by_id = {t["id"]: t for t in tcfg.get("themes", [])}
     def wallpaper_order(items):
         """배경화면 목록 순서: 해상도 좋은 것 우선 단계 안에서 가로·세로를 번갈아 — 액자와 탐색이 비율을 골고루 보여 준다."""
@@ -1416,6 +1418,9 @@ def main():
         dd = detail(w, audio_map)
         details[w["id"]] = dd
         shards[zlib.crc32(w["id"].encode()) % SHARDS][w["id"]] = dd
+    for old, keep in merged.items():  # 즐겨찾기·공유 주소에 남은 옛 ID → 합쳐진 작품의 상세
+        if keep in details:
+            shards[zlib.crc32(old.encode()) % SHARDS][old] = details[keep]
     # 화면(assets/app/*.js)이 읽지 않는 필드는 샤드에서 뺀다 — 작품 페이지는 빌드할 때 details 로 다 쓰고,
     # 방문 안내(holding)·검색 링크(find_links)·원본 페이지(image_page)는 w/ 페이지 안에 이미 들어가 있다.
     # 108k점 × 세 필드 ≈ 30MB 를 배포본에서 덜어낸다.
@@ -1465,6 +1470,9 @@ def main():
             WRITTEN.add(page.resolve())
             continue
         write_if_changed(page, render_pages.work_page(wd, theme_names, SITE))
+    for old, keep in (merged.items() if pages_mode != "none" else []):
+        if keep in details:
+            write_if_changed(PAGES / f"{old}.html", render_pages.moved_page(details[keep], SITE))
     if pages_mode == "all":
         remove_stale(PAGES, "*.html")
     # 사진 상세는 액자모드로 넘어가는 안내 페이지라 사이트맵에는 넣지 않는다 (색인 대상은 액자모드 화면)
@@ -1633,11 +1641,40 @@ def write_search_index(folder: Path, items: list[dict], name: str, kw_index: dic
                                    "rows": rows})
 
 
+def merge_same_works(works: dict, media_map: dict, focal: dict) -> dict[str, str]:
+    """config/same_works.json: 두 번 등록된 같은 그림을 하나로. {뺄 작품: 남길 작품} 을 돌려준다.
+    남길 작품은 해설·음성이 있지만 그림이 폭 1280px 사본이라, 뺄 작품의 큰 그림(폭 1500px 이상)을 가져다 쓴다."""
+    out = {}
+    for keep, olds in (load_json_config("same_works.json") or {}).items():
+        w = works.get(keep)
+        if keep.startswith("_") or not w or not w.get("img"):
+            continue
+        for old in olds:
+            o = works.get(old)
+            if not o:
+                continue
+            out[old] = keep
+            w["source_url"] = w.get("source_url") or o.get("source_url")
+            m = media_map.get(old) or {}
+            if m.get("r2") and max(m.get("w") or 0, m.get("h") or 0) >= 1500 and m["sha256"] in (o.get("img") or "") and not w.get("merged_from"):
+                w["merged_from"] = old
+                w["img"], w["thumb"] = o["img"], o.get("thumb") or w["thumb"]
+                media_map[keep] = m
+                f = focal.get(keep)
+                if focal.get(old) and not (f and f[6] == 3 and focal[old][6] != 3):  # 손으로 고친 초점은 지킨다
+                    focal[keep] = focal[old]
+    return out
+
+
+def load_json_config(name: str):
+    return cat_lib.load_json(ROOT / "config" / name, {})
+
+
 def hero_wide(items: list[dict], cover: dict | None, everything: list[dict], media_map: dict, focal: dict) -> dict | None:
     """시대·테마 머리말에 까는 큰 그림. 대표 그림(cover)이 넓은 화면에서 흐려지는 두 곳
     (폭 1280px 로 줄여 둔 featured/ 사본, 843px 만 주는 시카고 미술관)에서 왔을 때만 같은 작품의 큰 사본 → 같은 묶음에서 해설이 있는 가로 그림 순으로 고른다.
     대표 그림을 함부로 바꾸지 않는 이유: 테마 분류에는 어긋난 작품이 섞여 있어 '봄'에 총살 장면이 걸리기도 한다."""
-    if not cover or not re.search(r"/featured/|artic\.edu", cover.get("img") or ""):
+    if not cover or not (cover.get("merged_from") or re.search(r"/featured/|artic\.edu", cover.get("img") or "")):
         return None
 
     def wide(w, least):
