@@ -11,7 +11,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BEAT_MAX_H, CHECK_MAX_H = 9, 52
+# 수집은 2시간마다 돌고 실측 간격은 길어도 3.2시간이다 → 5시간이면 두 번 연속 빠진 것
+BEAT_MAX_H, CHECK_MAX_H = 5, 52
 
 
 def load(p: Path) -> dict:
@@ -38,7 +39,7 @@ def problems(root: Path, now: datetime) -> list[str]:
         beat = load(root / "data" / "state" / node / "heartbeat.json")
         health = load(root / "data" / "state" / node / "vault_health.json")
         if hours(beat.get("finished"), now) > BEAT_MAX_H:
-            out.append(f"{name}: 수집 작업 소식이 {BEAT_MAX_H}시간 넘게 없습니다 (마지막 {beat.get('finished') or '없음'})")
+            out.append(f"{name}: 수집 작업 소식이 {BEAT_MAX_H}시간 넘게 없습니다. 기기가 꺼졌거나 잠들었거나 인터넷이 끊겼는지 확인해 주세요 (마지막 {beat.get('finished') or '없음'})")
         if beat.get("vault_error"):
             out.append(f"{name}: 볼트를 쓸 수 없어 내장 디스크에 임시로 모으는 중입니다 — {beat['vault_error']}")
         disk = beat.get("vault_disk") or {}

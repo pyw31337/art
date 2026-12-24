@@ -64,7 +64,8 @@ with tempfile.TemporaryDirectory() as t:
         return vault_watch.problems(root, now)
     good, fine = {"finished": ago(2), "vault_disk": {"free_gb": 200}}, {"checked_at": ago(20), "problems": []}
     assert run(good, fine) == []
-    assert "소식이" in run({**good, "finished": ago(10)}, fine)[0]
+    assert "소식이" in run({**good, "finished": ago(6)}, fine)[0]
+    assert run({**good, "finished": ago(4)}, fine) == [], "정상 간격(길어도 3.2시간)에는 알리지 않는다"
     assert "이틀" in run(good, {})[0]
     assert "10GB" in run({**good, "vault_disk": {"free_gb": 10}}, fine)[0]
     # 이미지 안쪽은 넉넉해도 담고 있는 외장하드가 차면 알린다
