@@ -870,7 +870,7 @@
     const h = document.createElement("header");
     h.className = "la-header" + (opts.overlay ? " is-overlay" : "");
     h.innerHTML = `
-      <a class="la-logo" href="${BASE}index.html" aria-label="렛츠아트 홈"><img class="brand-sym" src="${BASE}assets/icons/favicon-64.png" alt="" width="22" height="22" decoding="async"><span>렛츠아트</span></a>
+      <a class="la-logo" href="${BASE}index.html" aria-label="Let's Art 홈"><img class="brand-sym" src="${BASE}assets/icons/favicon-64.png" alt="" width="22" height="22" decoding="async"><span>Let's Art</span></a>
       <nav class="la-nav" aria-label="주요 메뉴">${NAV.map(([k, label, href]) => `<a href="${href.startsWith("#") ? "#" : BASE + href}" ${href.startsWith("#") ? 'data-lauth="panel" title="내 활동·알림·설정"' : (k === active ? 'aria-current="page"' : "")}>${label}</a>`).join("")}</nav>
       <div class="spacer"></div>
       <form class="la-search" role="search" action="${BASE}explore.html">
