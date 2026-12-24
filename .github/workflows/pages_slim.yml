@@ -43,7 +43,7 @@ jobs:
           rsync -a --exclude='.git' --exclude='.github' --exclude='_site' \
             --exclude='scripts' --exclude='docs' --exclude='ops' --exclude='tests' --exclude='design' --exclude='config' \
             --exclude='data/catalog' --exclude='data/enrich' --exclude='data/state' --exclude='data/media' \
-            --exclude='data/raw_*' --exclude='data/curated_ambient_themes_db.json' --exclude='data/digital_gallery_master_db.json' \
+            --exclude='data/raw_*' --exclude='data/curated_ambient_themes_db.json' --exclude='data/digital_gallery_master_db.json' --exclude='data/federated_open_masterpieces.json' \
             --exclude='*.md' ./ _site/
           touch _site/.nojekyll
           du -sh _site

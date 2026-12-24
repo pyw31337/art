@@ -97,7 +97,8 @@ def dir_bytes(p: Path) -> int:
 # 이 목록이 워크플로와 어긋나면 화면의 배포 용량이 실제와 달라진다 — 워크플로의 rsync --exclude 와 함께 고친다.
 DEPLOY_EXCLUDE_DIRS = ("data/catalog/", "data/enrich/", "data/state/", "data/media/",
                        ".git/", ".github/", "_site/", "scripts/", "docs/", "ops/", "tests/", "design/", "config/")
-DEPLOY_EXCLUDE_FILES = ("data/curated_ambient_themes_db.json", "data/digital_gallery_master_db.json")
+DEPLOY_EXCLUDE_FILES = ("data/curated_ambient_themes_db.json", "data/digital_gallery_master_db.json",
+                        "data/federated_open_masterpieces.json")
 DEPLOY_EXCLUDE_PREFIXES = ("data/raw_",)
 DEPLOY_EXCLUDE_SUFFIXES = (".md",)
 
