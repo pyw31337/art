@@ -1,9 +1,14 @@
-# 외장하드 볼트 감시 — 집 아이맥이 올린 검사 결과를 하루 네 번 보고, 이상이 있거나 소식이 끊기면
+# 외장하드 볼트 감시 — 집 아이맥이 올린 검사 결과를 자주 보고, 이상이 있거나 소식이 끊기면
 # 'vault-broken' 이슈를 열어 알린다. 정상으로 돌아오면 이슈를 자동으로 닫는다. (2026-12 볼트 손상 이후)
 name: 볼트 감시
 on:
   schedule:
-    - cron: "37 1,7,13,19 * * *"
+    - cron: "37 */3 * * *"
+  # GitHub 는 예약을 자주 건너뛴다(매시간 예약도 실제로는 6~9시간에 한 번, 2026-12-24 실측).
+  # 그래서 다른 자동 작업이 끝날 때마다 함께 본다.
+  workflow_run:
+    workflows: ["Unsplash download events (hourly)", "히어로 이미지 감시", "Pages 슬림 배포"]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,12 +40,12 @@ jobs:
             const label = 'vault-broken';
             const open = (await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: label })).data;
             if (process.env.OUTCOME === 'failure') {
-              if (open.length) { // 같은 문제로 하루 네 번 알리지 않게 본문만 최신으로 고친다
+              if (open.length) { // 같은 문제로 여러 번 알리지 않게 본문만 최신으로 고친다
                 await github.rest.issues.update({ ...context.repo, issue_number: open[0].number, body: log });
                 return;
               }
               try { await github.rest.issues.createLabel({ ...context.repo, name: label, color: 'd73a4a' }); } catch (e) {}
-              await github.rest.issues.create({ ...context.repo, title: '🚨 외장하드 볼트에 이상이 있습니다', body: log, labels: [label] });
+              await github.rest.issues.create({ ...context.repo, title: '🚨 수집 기기(집 아이맥)나 외장하드에 이상이 있습니다', body: log, labels: [label] });
               core.setFailed('볼트 이상');
             } else for (const i of open) {
               await github.rest.issues.createComment({ ...context.repo, issue_number: i.number, body: '정상으로 돌아왔습니다.' });
