@@ -1120,6 +1120,9 @@ def main():
         if best:
             t["cover"], t["thumb"] = best["img"], unified.sharp_thumb(best)
             t["cover_id"] = best["id"]
+            hero = hero_wide(pool, best, everything, media_map, focal) if t["group"] != "photo" else None
+            if hero:
+                t["hero"] = hero
             fp = focal.get(best["id"])
             if fp and fp[6] != 0:
                 t["f"] = [round(x, 2) for x in fp[:6]] + [fp[6]]
@@ -1399,6 +1402,9 @@ def main():
             meta["cover_fixed"] = True
         if focal.get(best["id"]) and focal[best["id"]][6] != 0:
             meta["f"] = [round(x, 2) for x in focal[best["id"]][:6]] + [focal[best["id"]][6]]
+        hero = hero_wide(items, best, everything, media_map, focal)
+        if hero:
+            meta["hero"] = hero
         write_list("era", eid, items, name, {"meta": meta})
         era_index.append(meta)
     dump(OUT / "eras.json", {"eras": era_index})
@@ -1625,6 +1631,39 @@ def write_search_index(folder: Path, items: list[dict], name: str, kw_index: dic
                                                     "kw", "genre", "img_diff", "ratio", "year"],
                                    "artists": [list(k) for k in artists], "museums": list(museums), "prefixes": list(prefixes),
                                    "rows": rows})
+
+
+def hero_wide(items: list[dict], cover: dict | None, everything: list[dict], media_map: dict, focal: dict) -> dict | None:
+    """시대·테마 머리말에 까는 큰 그림. 대표 그림(cover)이 넓은 화면에서 흐려지는 두 곳
+    (폭 1280px 로 줄여 둔 featured/ 사본, 843px 만 주는 시카고 미술관)에서 왔을 때만 같은 작품의 큰 사본 → 같은 묶음에서 해설이 있는 가로 그림 순으로 고른다.
+    대표 그림을 함부로 바꾸지 않는 이유: 테마 분류에는 어긋난 작품이 섞여 있어 '봄'에 총살 장면이 걸리기도 한다."""
+    if not cover or not re.search(r"/featured/|artic\.edu", cover.get("img") or ""):
+        return None
+
+    def wide(w, least):
+        m = media_map.get(w["id"]) or {}
+        return bool(m.get("r2") and (m.get("w") or 0) >= least and m["sha256"] in (w.get("img") or ""))
+
+    name = lambda t: re.sub(r"\s*\(.*?\)", "", t or "")  # noqa: E731  ('인왕제색도 (국보)' → '인왕제색도')
+
+    def same(w):  # '인왕제색도/정선' 과 '정선 필 인왕제색도/겸재 정선' 은 같은 그림
+        return all(len(a) > 1 and len(b) > 1 and (a in b or b in a) for a, b in
+                   ((name(w["title"]), name(cover["title"])), (w["artist"], cover["artist"])))
+
+    # 세로 그림은 넓은 머리말에서 한 토막만 보인다(시녀들은 어두운 천장만) → 가로 그림만
+    ratio = lambda w: media_map[w["id"]]["w"] / (media_map[w["id"]].get("h") or 1)  # noqa: E731
+    ok = [w for w in everything if wide(w, 1600) and ratio(w) >= 1.2 and same(w)]
+    if not ok:
+        ok = [w for w in items if wide(w, 1800) and 1.25 <= ratio(w) <= 2.2
+              and not w.get("nsfw") and not w.get("object") and rights_tier(w) != 2 and w.get("kind") != "photo"
+              and (w.get("story") or w.get("wiki_ko"))]
+    if not ok:
+        return None
+    best = min(ok, key=lambda w: (not w.get("story"), not w.get("wiki_ko"), not w.get("review"), not w.get("desc"), unified.quality(w)))
+    f = focal.get(best["id"])
+    # 얼굴(1)·사람이 고친(3) 초점만 믿는다. 자동 추정은 넓은 화면에서 다리만 남기도 해서 조금 위쪽을 기본으로 쓴다
+    f = [round(x, 2) for x in f[:6]] + [f[6]] if f and f[6] in (1, 3) else [0.5, 0.4, 0.5, 0.4, 0.5, 0.4, 0]
+    return {"i": best["id"], "t": best["title"], "a": best["artist"], "im": best["img"], "f": f}
 
 
 def load_audio() -> dict[str, list[dict]]:
@@ -1965,14 +2004,8 @@ def detail(w: dict, audio_map: dict) -> dict:
         d["sources"] = sources
     if w.get("fun_en"):
         d["fun_en"] = w["fun_en"]
-    lines, is_spoken = docent_lib.effective(w["id"], docent_script(w), SPOKEN)
-    fixed = []
-    for l in lines:  # 노드가 다듬은 구어체 줄도 머리글자('J.')에서 끊겼으면 다음 줄과 잇는다
-        if fixed and fixed[-1].get("l") == l.get("l") and re.search(r"(?:^|\s)[A-Z]\.$", fixed[-1].get("t", "").strip()):
-            fixed[-1] = {**fixed[-1], "t": fixed[-1]["t"].rstrip() + " " + l.get("t", "").lstrip()}
-        else:
-            fixed.append(l)
-    lines = fixed
+    lines, is_spoken = docent_lib.effective(w["id"], docent_script(w), SPOKEN,
+                                            {r.get("lines_hash") for r in audio_map.get(w["id"], [])})
     d["docent"] = lines
     if is_spoken:
         d["spoken"] = 1

@@ -980,7 +980,8 @@ def refetch_lost(node: str, vault: Vault, minutes: float, upload: bool = True) -
     lost = {i: r for i, r in catalog.load_media().items() if f"{r['sha256']}.webp" not in have}
     if not lost:
         return {}
-    failed = {i: v for i, v in failed.items() if i in lost}
+    # 기관 서버가 닫혀 시도조차 못 한 작품은 실패가 아니다 (예전 기록에 섞여 있던 것도 다시 시도한다)
+    failed = {i: v for i, v in failed.items() if i in lost and "더 기다리지 않습니다" not in v.get("why", "")}
     # 하루 안에 실패한 작품과, 주소가 없다고 세 번 확인된 작품(30일)은 건너뛴다
     todo = sorted((i for i in lost if not (f := failed.get(i))
                    or f["at"] < (month if f["n"] >= 3 else day)), key=lambda i: lost[i]["sha256"])  # 해시 순 = 미술관이 골고루 섞인다
@@ -1045,6 +1046,9 @@ def refetch_lost(node: str, vault: Vault, minutes: float, upload: bool = True) -
                 try:
                     row = job.result()
                 except Exception as e:  # noqa: BLE001  (한 점의 실패가 전체를 멈추지 않게)
+                    if getattr(e, "host_down", False):
+                        st["postponed"] = st.get("postponed", 0) + 1  # 시도하지 않은 작품이다 → 실패로 적지 않고 다음 회차에 바로
+                        continue
                     st["failed"] += 1
                     n = int((failed.get(wid) or {}).get("n") or 0)
                     # 회선·기관 장애와 볼트 쓰기 오류는 작품 주소의 문제가 아니므로 횟수를 올리지 않는다

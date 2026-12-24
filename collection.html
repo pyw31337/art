@@ -591,6 +591,7 @@
       const blocked = (u) => /artic\.edu/i.test(String(u || ""));
       const heroCands = [];
       const addCand = (u, it) => { if (u && !blocked(u) && !heroCands.some((c) => c.u === u)) heroCands.push({ u, it: it || null }); };
+      if (meta.hero) addCand(meta.hero.im, meta.hero);   // 넓은 화면에서도 또렷한 큰 가로 그림 (빌드가 고른다)
       addCand(meta.cover, null);
       if (type === "era") addCand(meta.thumb, null);   // 시대: 카드 대표의 썸네일도 후보
       const reliable = (u) => /^(assets\/|\/)/.test(String(u || "")) || /\.r2\.dev\//.test(String(u || ""));
@@ -635,6 +636,7 @@
           LA.focus(heroImg);
         });
       }
+      if (meta.hero && cover === meta.hero.im) hero.insertAdjacentHTML("beforeend", `<a class="hero-credit" href="${LA.workUrl(meta.hero.i, ref)}">${esc([meta.hero.t, meta.hero.a].filter(Boolean).join(" · "))}</a>`);
       if (type === "artist" && data.items[0]) hero.insertAdjacentHTML("beforeend", `<a class="hero-credit" href="${LA.workUrl(data.items[0].i, ref)}">대표작 · ${esc(data.items[0].t)}</a>`);
     }
     const isPhoto = meta.group === "photo";
