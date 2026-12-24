@@ -1,6 +1,27 @@
 /* Let's Art v2 — 작품 상세 (정적 페이지 w/<id>.html 의 동작 부분) */
 /* 위: [그림 | 제목·버튼·음성 도슨트] 같은 높이 두 칸 → 아래: 제작·재료·크기부터 전체 폭.
    예전에 만든 페이지(한 칸 안에 모두 있던 구조)도 여기서 같은 구조로 옮긴다. */
+/* 모든 작품에 똑같은 빈 틀과 안내 문구. 작품 페이지 9만 5천 장에 되풀이하지 않고 여기서 만든다(예전 페이지에는 이미 있으므로 없을 때만). */
+const HOLD_NOTE = {
+  museum: "이 미술관의 공개 소장품 기록에서 가져왔습니다. 전시 중인지는 방문 전 공식 사이트에서 확인하세요.",
+  wikidata: "위키데이터의 소장 기록입니다. 상설 전시 여부는 소장 기관에 확인하세요.",
+  emuseum: "e뮤지엄(전국 박물관 소장품 통합 서비스)의 소장 기록입니다. 전시 중인지는 방문 전 소장 기관에 확인하세요.",
+  wikipedia: "위키백과 설명에 나온 소장처입니다. 방문 전 소장 기관에 확인하세요.",
+};
+function shell() {
+  const has = (id) => document.getElementById(id);
+  const main = document.querySelector("main.wrap"), info = document.querySelector(".w-info");
+  if (!main || !info) return;
+  const put = (id, where, pos, html) => { if (!has(id) && where) where.insertAdjacentHTML(pos, html); };
+  put("actions", info.querySelector(".by"), "afterend", '<div class="w-actions" id="actions"></div>');
+  put("docent", has("actions"), "afterend", '<section class="docent" id="docent" hidden aria-label="음성 도슨트"></section>');
+  put("ext", info.querySelector(".w-body"), "afterend", '<section class="ext" id="ext" hidden aria-label="외부 해설 콘텐츠"></section>');
+  put("related", main, "beforeend", `<section class="related" id="related" hidden>
+    <div class="section-head"><div><h2 id="relTitle"></h2></div><a class="more" id="relMore" href="#">전체 보기 →</a></div>
+    <div class="row cols-6" id="relRow"></div></section>`);
+  put("lightbox", main, "afterend", '<div class="lightbox" id="lightbox" hidden><img id="lbImg" alt=""></div>');
+  document.querySelectorAll(".visit b[data-src]").forEach((b) => { if (HOLD_NOTE[b.dataset.src]) b.title = HOLD_NOTE[b.dataset.src]; });
+}
 function relayout() {
   const lay = document.querySelector(".w-layout");
   if (!lay || lay.classList.contains("w-top")) return;
@@ -52,6 +73,7 @@ function relayout() {
   const id = document.body.dataset.workId || qs("id");
   const from = qs("from");
   LA.header("");
+  shell();
   relayout();
   /* LDS §32-10 흐림에서 선명하게 — 대표 작품 이미지 */
   const artImg = $("art");

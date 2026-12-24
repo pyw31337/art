@@ -48,13 +48,9 @@ def visit_block(d: dict) -> str:
         if hold.get("record_url"):
             links.append(("e뮤지엄 소장품 기록", hold["record_url"]))
         where = " · ".join(x for x in (hold.get("city", ""), hold.get("address", "")) if x)
-        note = {"museum": "이 미술관의 공개 소장품 기록에서 가져왔습니다. 전시 중인지는 방문 전 공식 사이트에서 확인하세요.",
-                "wikidata": "위키데이터의 소장 기록입니다. 상설 전시 여부는 소장 기관에 확인하세요.",
-                "emuseum": "e뮤지엄(전국 박물관 소장품 통합 서비스)의 소장 기록입니다. 전시 중인지는 방문 전 소장 기관에 확인하세요.",
-                "wikipedia": "위키백과 설명에 나온 소장처입니다. 방문 전 소장 기관에 확인하세요."}.get(hold.get("src"), "")
         btns = "".join(f'<a href="{h(u)}" target="_blank" rel="noopener">{h(t)} ↗</a>' for t, u in links)
-        # 소장 기록 안내 문구는 화면에 상시 띄우지 않는다(§ UI 규칙) — 소장처 이름의 title 툴팁으로만
-        return (f'<section class="visit"><h2>실제로 보려면</h2><p class="where"><b title="{h(note)}">{h(hold.get("name", ""))}</b>'
+        # 소장 기록 안내 문구는 화면에 상시 띄우지 않는다(§ UI 규칙) — 소장처 이름의 title 툴팁으로만. 문구는 work.js(HOLD_NOTE)가 붙인다(9만 장에 되풀이하지 않게)
+        return (f'<section class="visit"><h2>실제로 보려면</h2><p class="where"><b data-src="{h(hold.get("src") or "")}">{h(hold.get("name", ""))}</b>'
                 f'{f"<span>{h(where)}</span>" if where else ""}</p><div class="visit-links">{btns}</div></section>')
     finds = d.get("find_links") or []
     if not finds:
@@ -158,13 +154,14 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
     else:
         # 출처·이용조건은 화면에 상시 띄우지 않고 접어 둔다(§ LDS: 근거·출처는 접힘으로)
         rights_line = f'<details class="rights-acc"><summary>ⓘ 출처·이용조건</summary><p>{src_txt}</p></details>'
-    ld = {"@context": "https://schema.org", "@type": "VisualArtwork", "name": title, "image": d.get("img"), "url": url,
+    ld = {"@context": "https://schema.org", "@type": "VisualArtwork", "name": title, "image": d.get("img"),
           "creator": {"@type": "Person", "name": artist} if artist else None, "dateCreated": str(d.get("year") or "") or None,
-          "artMedium": d.get("medium") or None, "description": desc}
+          "artMedium": d.get("medium") or None}
     ld = {k: v for k, v in ld.items() if v}
-    ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")  # f-string 밖에서 (파이썬 3.11 호환)
+    ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")  # f-string 밖에서 (파이썬 3.11 호환)
     kicker = " · ".join(x for x in [d.get("museum_name", ""), str(d.get("year") or "")] if x)
-    return f"""<!DOCTYPE html>
+    # 9만 5천 장이라 1KB 가 곧 95MB 다 — 모든 작품에 똑같은 빈 틀(버튼·음성·관련 작품·크게 보기)은 work.js 의 shell() 이 만든다
+    page = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -173,9 +170,8 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
 <title>{h(title)} · {h(artist)} · 렛츠아트</title>
 <meta name="description" content="{h(desc)}">
 <link rel="canonical" href="{h(url)}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="렛츠아트">
 <meta property="og:title" content="{h(title)} — {h(artist)}"><meta property="og:description" content="{h(desc)}">
-<meta property="og:image" content="{h(d.get('img', ''))}"><meta property="og:url" content="{h(url)}">
+<meta property="og:image" content="{h(d.get('img', ''))}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0"><link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0"><link rel="stylesheet" href="../assets/app/app.css?v=20261212a"><link rel="stylesheet" href="../assets/app/work.css?v=20261212a">
@@ -194,24 +190,17 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
       <p class="en">{h(d.get('title_en', ''))}</p>
       {('<span class="ref-tip" title="공식 한글명이 아닌 기계 번역입니다: ' + h(d['title_ko_ref']) + '">ⓘ 기계 번역</span>') if d.get('title_ko_ref') else ''}
       <p class="by">{by}</p>
-      <div class="w-actions" id="actions"></div>
-      <section class="docent" id="docent" hidden aria-label="음성 도슨트"></section>
       <dl class="meta">{meta}</dl>
       {visit}
       <div class="w-body">{body}</div>
-      <section class="ext" id="ext" hidden aria-label="외부 해설 콘텐츠"></section>
       {rights_line}
     </article>
   </div>
-  <section class="related" id="related" hidden>
-    <div class="section-head"><div><h2 id="relTitle"></h2></div><a class="more" id="relMore" href="#">전체 보기 →</a></div>
-    <div class="row cols-6" id="relRow"></div>
-  </section>
 </main>
-<div class="lightbox" id="lightbox" hidden><img id="lbImg" alt=""></div>
 <script src="../assets/app/core.js"></script>
 <script src="../assets/app/docent.js"></script>
-<script src="../assets/app/work.js"></script>
+<script src="../assets/app/work.js?v=20261225a"></script>
 </body>
 </html>
 """
+    return re.sub(r"\n +", "\n", page)

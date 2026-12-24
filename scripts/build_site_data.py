@@ -1422,9 +1422,9 @@ def main():
         if keep in details:
             shards[zlib.crc32(old.encode()) % SHARDS][old] = details[keep]
     # 화면(assets/app/*.js)이 읽지 않는 필드는 샤드에서 뺀다 — 작품 페이지는 빌드할 때 details 로 다 쓰고,
-    # 방문 안내(holding)·검색 링크(find_links)·원본 페이지(image_page)는 w/ 페이지 안에 이미 들어가 있다.
+    # 방문 안내(holding)·검색 링크(find_links)·원본 페이지(image_page)·원문 주소(source_url)는 w/ 페이지 안에 이미 들어가 있다.
     # 108k점 × 세 필드 ≈ 30MB 를 배포본에서 덜어낸다.
-    SITE_UNUSED = ("holding", "find_links", "image_page")
+    SITE_UNUSED = ("holding", "find_links", "image_page", "source_url")
     for n in range(SHARDS):
         dump(OUT / "works" / f"{n:03d}.json",
              {k: {kk: vv for kk, vv in v.items() if kk not in SITE_UNUSED} for k, v in shards.get(n, {}).items()})
