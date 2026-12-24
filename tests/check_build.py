@@ -217,6 +217,13 @@ _links = re.findall(r"collection\.html\?type=(\w+)&id=([\w-]+)", read(ROOT / "as
 _dead = [f"{t}:{i}" for t, i in _links if not (V2 / "lists" / t / f"{i}.json").exists()]
 check(bool(_links) and not _dead, f"공통 메뉴·바닥글의 컬렉션 링크 {len(_links)}개가 모두 실제 목록을 가리킴 {_dead or ''}")
 
+_same = {o: k for k, v in load(ROOT / "config" / "same_works.json").items() if not k.startswith("_") for o in v}
+_ids = {x["i"] for p in (V2 / "lists").rglob("*.json") for x in (load(p).get("items") or []) if isinstance(x, dict) and "i" in x}
+_left = sorted(set(_same) & _ids)
+check(not _left, f"합친 작품 {len(_same)}개가 목록에 다시 나오지 않음 {_left[:5] or ''}")
+_noref = [o for o, k in _same.items() if (ROOT / "w").exists() and not (ROOT / "w" / f"{o}.html").exists()]
+check(not _noref, f"합친 작품의 옛 주소가 살아 있음 {_noref[:5] or ''}")
+
 _terms = load(V2 / "glossary.json").get("terms") or {}
 _noplay = [t for t, g in _terms.items() if not g.get("play") or not (V2 / "lists" / (g["play"].replace(":", "/") + ".json")).exists()]
 check(bool(_terms) and not _noplay, f"용어 {len(_terms)}개 모두 '테마 재생' 목록이 있음 {_noplay[:5] or ''}")

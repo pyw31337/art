@@ -83,6 +83,13 @@ def photo_frame_page(d: dict, site: str) -> str:
             f"<meta http-equiv=\"refresh\" content=\"0;url={frame_attr}\">\n")
 
 
+def moved_page(d: dict, site: str) -> str:
+    """같은 그림이 두 번 등록돼 하나로 합친 작품의 옛 주소 → 남은 작품 페이지로 넘긴다."""
+    to = f"{h(str(d['id']))}.html"
+    return (f"<!DOCTYPE html><meta charset=\"utf-8\"><title>{h(d.get('title', ''))}</title>"
+            f"<link rel=\"canonical\" href=\"{site}w/{to}\"><meta http-equiv=\"refresh\" content=\"0;url={to}\">\n")
+
+
 def work_page(d: dict, theme_names: dict, site: str) -> str:
     title = d.get("title", "")
     artist = d.get("artist", "")

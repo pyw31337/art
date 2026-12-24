@@ -138,7 +138,7 @@ def candidates(spoken: dict) -> list[tuple[str, list[dict]]]:
     items = []
     for f in sorted((ROOT / "data/v2/works").glob("*.json")):
         for wid, d in (catalog.load_json(f, {}) or {}).items():
-            if d.get("spoken"):
+            if d.get("spoken") or d.get("id", wid) != wid:  # id 가 다르면 합쳐진 작품의 옛 주소
                 continue  # 사이트 대본은 이미 다듬은 글이다 — 또 다듬으면 뜻이 틀어지고, 원문 해시가 어긋나 녹음까지 버려진다
             lines = d.get("docent") or []
             ko = sum(len(x["t"]) for x in lines if x.get("l") == "ko")
