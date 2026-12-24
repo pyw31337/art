@@ -96,6 +96,16 @@ with tempfile.TemporaryDirectory() as t:
         bad = json.loads((state / "refetch_failed.json").read_text(encoding="utf-8"))
         assert bad["met_3"]["n"] == 1 and bad["met_4"]["n"] == 0
 
+        # 기관 서버가 닫혀 시도하지 못한 작품은 실패로 적지 않고 다음 회차에 바로 다시 본다
+        closed = N.TransientDownload("원본 호스트 x 가 이번 실행에서 응답하지 않아 더 기다리지 않습니다")
+        closed.host_down = True
+        (state / "refetch_failed.json").write_text(json.dumps({**bad, "met_4": {"n": 0, "at": "2999-01-01", "why": str(closed)}}), encoding="utf-8")
+        with mock.patch.object(N, "download_for_work", side_effect=closed) as d2:
+            st = N.refetch_lost("home-imac", v, 1)
+            assert d2.call_count == 1 and st["postponed"] == 1 and st["failed"] == 0, st
+        assert "met_4" not in json.loads((state / "refetch_failed.json").read_text(encoding="utf-8"))
+        (state / "refetch_failed.json").write_text(json.dumps(bad), encoding="utf-8")
+
         dl.reset_mock()
         assert N.refetch_lost("home-imac", v, 1)["lost"] == 2 and not dl.called, "하루 안에 실패한 작품은 다시 시도하지 않는다"
         assert N.refetch_lost("home-imac", Vault(t / "LETS_DATA_STAGING", node="imac"), 1) == {}, "외장하드가 없을 때는 아무것도 받지 않는다"

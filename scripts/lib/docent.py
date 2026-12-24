@@ -57,9 +57,21 @@ def lines_hash(lines: list[dict]) -> str:
     return hashlib.sha256(json.dumps([[x.get("l"), x.get("t")] for x in lines], ensure_ascii=False).encode()).hexdigest()[:16]
 
 
-def load_spoken() -> dict[str, dict]:
-    """모든 노드의 구어체 결과. 같은 작품이 여러 번 있으면 가장 최근 것."""
-    out: dict[str, dict] = {}
+def join_initials(lines: list[dict]) -> list[dict]:
+    """머리글자('J.')에서 끊긴 줄은 다음 줄과 잇는다."""
+    out: list[dict] = []
+    for x in lines:
+        if out and out[-1].get("l") == x.get("l") and re.search(r"(?:^|\s)[A-Z]\.$", out[-1].get("t", "").strip()):
+            out[-1] = {**out[-1], "t": out[-1]["t"].rstrip() + " " + x.get("t", "").lstrip()}
+        else:
+            out.append(x)
+    return out
+
+
+def load_spoken() -> dict[str, list[dict]]:
+    """모든 노드의 구어체 결과 {작품ID: [결과…]} — 최근 것이 앞.
+    한 작품에 여러 결과가 있다. 어느 것이 지금 원문을 다듬은 것인지는 src_hash 로 effective() 가 고른다."""
+    out: dict[str, list[dict]] = {}
     if not SPOKEN_DIR.exists():
         return out
     for f in sorted(SPOKEN_DIR.glob("*.jsonl")):
@@ -69,18 +81,28 @@ def load_spoken() -> dict[str, dict]:
                     r = json.loads(line)
                 except json.JSONDecodeError:
                     continue
-                cur = out.get(r.get("id"))
-                if r.get("id") and r.get("lines") and (cur is None or (r.get("at") or "") > (cur.get("at") or "")):
-                    out[r["id"]] = r
+                if r.get("id") and r.get("lines"):
+                    out.setdefault(r["id"], []).append(r)
+    for rows in out.values():
+        rows.sort(key=lambda r: r.get("at") or "", reverse=True)
     return out
 
 
-def effective(work_id: str, original: list[dict], spoken: dict[str, dict]) -> tuple[list[dict], bool]:
-    """(실제로 읽을 문장들, 구어체 여부)"""
-    s = spoken.get(work_id)
-    if s and s.get("src_hash") == lines_hash(original):
-        return s["lines"], True
-    return original, False
+def effective(work_id: str, original: list[dict], spoken: dict[str, list[dict]],
+              voiced: set[str] | frozenset = frozenset()) -> tuple[list[dict], bool]:
+    """(실제로 읽을 문장들, 구어체 여부). original 은 다듬기 전 원문이어야 한다.
+
+    voiced: 이 작품에서 이미 녹음이 있는 대본 해시들. 같은 원문을 다듬은 결과가 여럿이면 녹음이 있는 것을 쓰고,
+    원문 녹음만 있으면 원문을 쓴다 — 대본을 바꿔 멀쩡한 녹음을 버리지 않는다."""
+    original = join_initials(original)
+    h = lines_hash(original)
+    options = [join_initials(r["lines"]) for r in spoken.get(work_id, []) if r.get("src_hash") == h]
+    for lines in options:
+        if lines_hash(lines) in voiced:
+            return lines, True
+    if h in voiced or not options:
+        return original, False
+    return options[0], True
 
 
 # ------------------------------------------------------------------ 쉼(pause) 규칙

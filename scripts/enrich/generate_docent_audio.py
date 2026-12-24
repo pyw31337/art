@@ -246,12 +246,14 @@ def build_chatterbox(eng: Chatterbox, lines) -> tuple[bytes, list[int], str, lis
 
 
 # ------------------------------------------------------------------ 대상
-def candidates(spoken: dict) -> list[dict]:
+def candidates(spoken: dict, voiced: dict | None = None) -> list[dict]:
+    """voiced: {작품ID: 이미 녹음한 대본 해시들}"""
     works = []
     for f in sorted((ROOT / "data/v2/works").glob("*.json")):
         for wid, d in (catalog.load_json(f, {}) or {}).items():
             original = d.get("docent") or []
-            lines, is_spoken = dl.effective(wid, original, spoken)
+            # 사이트 대본이 이미 구어체면 그대로, 아니면 원문이므로 다듬은 결과를 찾는다
+            lines, is_spoken = (original, True) if d.get("spoken") else dl.effective(wid, original, spoken, (voiced or {}).get(wid, ()))
             ko_chars = sum(len(x["t"]) for x in lines if x.get("l") == "ko")
             if ko_chars >= 120:  # 기본 정보만 있는 작품은 기기 음성으로 충분 → 해설이 있는 작품부터
                 works.append({"id": wid, "lines": lines, "spoken": is_spoken,
@@ -294,17 +296,18 @@ def main():
         return
 
     ledger_path = catalog.node_dir(node) / "audio.jsonl"
-    done, used = set(), 0
+    done, used, voiced = set(), 0, {}
     for n in catalog.all_nodes_on_disk():
         for rec in catalog.read_jsonl(catalog.node_dir(n) / "audio.jsonl"):
             if rec.get("r2") or not (r2 and r2.available):
                 done.add((rec["id"], rec.get("lines_hash"), rec.get("voice")))
+            voiced.setdefault(rec["id"], set()).add(rec.get("lines_hash"))
             if rec.get("r2"):
                 used += int(rec.get("bytes") or 0)
 
     spoken = dl.load_spoken()
     # 여러 노드가 동시에 돌 때 같은 작품을 두 번 만들지 않도록 내 몫(shard)만
-    todo = [w for w in candidates(spoken) if catalog.owns(node, w["id"])]
+    todo = [w for w in candidates(spoken, voiced) if catalog.owns(node, w["id"])]
     if a.only:
         keep = set(a.only.split(","))
         todo = [w for w in todo if w["id"] in keep]
@@ -328,7 +331,9 @@ def main():
             print("[audio] 연속 5번 실패해 이번 실행은 중단합니다 (음성 서버 접속이 막혔을 수 있음).")
             break
         lh = dl.lines_hash(w["lines"])
-        if (w["id"], lh, voices["ko"]) in done:
+        # 발음이 불안해 Microsoft 음성으로 대신 만든 작품도 끝난 것이다 (안 그러면 매 회차 같은 작품을 다시 녹음한다)
+        ok_voices = {voices["ko"]} | ({DEFAULT_VOICES["edge"]["ko"]} if a.provider == "chatterbox" else set())
+        if any((w["id"], lh, v) in done for v in ok_voices):
             continue
         scores, provider_used, voice_used = None, a.provider, voices["ko"]
         try:

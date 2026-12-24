@@ -138,12 +138,14 @@ def candidates(spoken: dict) -> list[tuple[str, list[dict]]]:
     items = []
     for f in sorted((ROOT / "data/v2/works").glob("*.json")):
         for wid, d in (catalog.load_json(f, {}) or {}).items():
+            if d.get("spoken"):
+                continue  # 사이트 대본은 이미 다듬은 글이다 — 또 다듬으면 뜻이 틀어지고, 원문 해시가 어긋나 녹음까지 버려진다
             lines = d.get("docent") or []
             ko = sum(len(x["t"]) for x in lines if x.get("l") == "ko")
             if ko < 150:
                 continue
-            s = spoken.get(wid)
-            if s and s.get("src_hash") == dl.lines_hash(lines):
+            h = dl.lines_hash(lines)
+            if any(s.get("src_hash") == h for s in spoken.get(wid, [])):
                 continue
             items.append((ko + (3000 if d.get("rich") else 0), wid, lines))
     items.sort(key=lambda x: -x[0])
