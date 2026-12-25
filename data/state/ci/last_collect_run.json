@@ -1,21 +1,21 @@
 {
   "node": "ci",
-  "started_at": "2026-12-24T01:02:21+00:00",
+  "started_at": "2026-12-25T00:59:01+00:00",
   "sources": {
     "aic": {
       "status": "success",
       "new": 0,
-      "seconds": 11.5
+      "seconds": 12.0
     },
     "cma": {
       "status": "success",
       "new": 0,
-      "seconds": 131.5
+      "seconds": 94.7
     },
     "nga": {
       "status": "success",
-      "new": 0,
-      "seconds": 0.0
+      "new": 1,
+      "seconds": 4.5
     },
     "si": {
       "status": "success",
@@ -29,14 +29,14 @@
     },
     "wd": {
       "status": "success",
-      "new": 150,
-      "seconds": 124.6
+      "new": 148,
+      "seconds": 301.0
     }
   },
   "skipped_sources": {
     "met": "ci 노드에서는 met 직접 수집을 건너뜁니다 (home-imac 노드가 소량·느린 간격으로 시도)"
   },
-  "finished_at": "2026-12-24T01:06:48+00:00",
-  "total_new": 150,
-  "catalog_total": 95696
+  "finished_at": "2026-12-25T01:05:53+00:00",
+  "total_new": 149,
+  "catalog_total": 95845
 }

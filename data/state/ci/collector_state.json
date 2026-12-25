@@ -1,11 +1,11 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-24T01:02:32+00:00"
+    "updated_at": "2026-12-25T00:59:13+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-24T01:04:44+00:00"
+    "updated_at": "2026-12-25T01:00:48+00:00"
   },
   "met": {
     "next": 38,
@@ -119,19 +119,19 @@
     "count": {
       "orangerie": 13,
       "marmottan": 65,
-      "orsay": 412,
-      "louvre": 561,
+      "orsay": 413,
+      "louvre": 566,
       "lyon": 209,
       "rouen": 99,
       "brera": 190,
       "petit_palais": 141,
       "fabre": 467,
       "borghese": 119,
-      "accademia_venice": 337,
-      "capodimonte": 196,
+      "accademia_venice": 338,
+      "capodimonte": 197,
       "mnac": 453,
       "thyssen": 575,
-      "prado": 568,
+      "prado": 576,
       "bilbao": 108,
       "uffizi": 423,
       "tate": 525,
@@ -145,7 +145,7 @@
       "vam": 123,
       "van_gogh": 321,
       "kroller": 201,
-      "rijksmuseum": 503,
+      "rijksmuseum": 504,
       "mauritshuis": 556,
       "frans_hals": 294,
       "ghent": 534,
@@ -180,16 +180,16 @@
       "saam": 499,
       "ycba": 480,
       "brooklyn": 273,
-      "dia": 555,
+      "dia": 580,
       "clark": 456,
-      "walters": 556,
+      "walters": 564,
       "toledo": 188,
       "nelson_atkins": 128,
-      "indianapolis": 575,
-      "mia": 575,
-      "slam": 407,
-      "lacma": 566,
-      "mfah": 575,
+      "indianapolis": 600,
+      "mia": 600,
+      "slam": 408,
+      "lacma": 588,
+      "mfah": 600,
       "getty": 455,
       "tokyo_nm": 49,
       "art_gallery_nsw": 219,
@@ -200,7 +200,7 @@
       "npm_taipei": 300,
       "palace_museum": 47
     },
-    "idx": 63,
+    "idx": 49,
     "exhausted": {
       "vatican": 0,
       "sansevero": 0,
@@ -228,17 +228,17 @@
       "seokguram": 0,
       "korean_masters": 0
     },
-    "updated_at": "2026-12-24T01:06:48+00:00"
+    "updated_at": "2026-12-25T01:05:53+00:00"
   },
   "nga": {
     "per_class": {
-      "Painting": 2931,
+      "Painting": 2932,
       "Sculpture": 700,
       "Decorative Art": 300,
       "Photograph": 1500
     },
-    "next_check": "2026-12-25T00:05:37.325328+00:00",
-    "updated_at": "2026-12-24T01:04:44+00:00"
+    "next_check": "2027-01-01T01:00:52.902864+00:00",
+    "updated_at": "2026-12-25T01:00:52+00:00"
   },
   "eu": {
     "what:painting": {
@@ -658,7 +658,7 @@
       "cursor": "AoREQ3+F+b/6nwM/KS8xNTkyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnUG9zdGFsXzAwMDIwNF82ODYyNA==",
       "done": false
     },
-    "updated_at": "2026-12-24T01:04:44+00:00"
+    "updated_at": "2026-12-25T01:00:52+00:00"
   },
   "si": {
     "unit:SAAM": {
@@ -700,6 +700,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-24T01:04:44+00:00"
+    "updated_at": "2026-12-25T01:00:52+00:00"
   }
 }
