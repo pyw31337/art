@@ -1,11 +1,11 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-25T00:59:13+00:00"
+    "updated_at": "2026-12-26T00:46:29+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-25T01:00:48+00:00"
+    "updated_at": "2026-12-26T00:47:53+00:00"
   },
   "met": {
     "next": 38,
@@ -164,23 +164,23 @@
       "wallraf": 361,
       "glyptotek": 83,
       "nationalmuseum_se": 529,
-      "hermitage": 525,
+      "hermitage": 550,
       "smk": 409,
-      "russian_museum": 404,
+      "russian_museum": 406,
       "tretyakov": 403,
       "pushkin": 277,
-      "budapest": 488,
+      "budapest": 501,
       "fng": 515,
       "hungarian_ng": 397,
       "warsaw": 401,
       "freer": 135,
-      "mfa_boston": 526,
-      "philadelphia": 503,
-      "moma": 188,
-      "saam": 499,
-      "ycba": 480,
+      "mfa_boston": 551,
+      "philadelphia": 528,
+      "moma": 189,
+      "saam": 522,
+      "ycba": 505,
       "brooklyn": 273,
-      "dia": 580,
+      "dia": 591,
       "clark": 456,
       "walters": 564,
       "toledo": 188,
@@ -200,7 +200,7 @@
       "npm_taipei": 300,
       "palace_museum": 47
     },
-    "idx": 49,
+    "idx": 66,
     "exhausted": {
       "vatican": 0,
       "sansevero": 0,
@@ -228,7 +228,7 @@
       "seokguram": 0,
       "korean_masters": 0
     },
-    "updated_at": "2026-12-25T01:05:53+00:00"
+    "updated_at": "2026-12-26T00:49:03+00:00"
   },
   "nga": {
     "per_class": {
@@ -238,7 +238,7 @@
       "Photograph": 1500
     },
     "next_check": "2027-01-01T01:00:52.902864+00:00",
-    "updated_at": "2026-12-25T01:00:52+00:00"
+    "updated_at": "2026-12-26T00:47:53+00:00"
   },
   "eu": {
     "what:painting": {
@@ -658,7 +658,7 @@
       "cursor": "AoREQ3+F+b/6nwM/KS8xNTkyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnUG9zdGFsXzAwMDIwNF82ODYyNA==",
       "done": false
     },
-    "updated_at": "2026-12-25T01:00:52+00:00"
+    "updated_at": "2026-12-26T00:47:53+00:00"
   },
   "si": {
     "unit:SAAM": {
@@ -700,6 +700,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-25T01:00:52+00:00"
+    "updated_at": "2026-12-26T00:47:53+00:00"
   }
 }
