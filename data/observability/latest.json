@@ -1,26 +1,26 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261225T015235Z",
-  "observed_at": "2026-12-25T01:52:35.440891+00:00",
+  "run_id": "art-20261226T012252Z",
+  "observed_at": "2026-12-26T01:22:52.442820+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
     "collect": {
       "status": "success",
-      "ok": 149,
+      "ok": 150,
       "per_source": {
         "aic": 0,
         "cma": 0,
-        "nga": 1,
+        "nga": 0,
         "si": 0,
         "eu": 0,
-        "wd": 148
+        "wd": 150
       },
       "failed_sources": []
     },
     "analyze": {
       "status": "success",
-      "ok": 13131,
+      "ok": 13526,
       "detail": "palette extraction (cumulative)"
     },
     "quality": {
@@ -30,15 +30,15 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-25T01:49:56+00:00"
+      "built_at": "2026-12-26T01:20:32+00:00"
     }
   },
   "counts": {
-    "records": 95176,
-    "increment": 149,
+    "records": 95326,
+    "increment": 150,
     "by_source": {
       "curated": 32,
-      "wd": 28588,
+      "wd": 28738,
       "cma": 4878,
       "aic": 2611,
       "met": 15087,
@@ -51,25 +51,25 @@
     "images_on_r2": 87836,
     "with_voice_audio": 177,
     "with_wikipedia": 949,
-    "with_videos": 10308,
+    "with_videos": 10327,
     "museums": 197,
     "museums_50plus": 155,
-    "photos": 49456,
+    "photos": 49465,
     "by_genre": {
-      "modern": 11079,
-      "painting": 41135,
+      "modern": 11103,
+      "painting": 41261,
       "sculpture": 1687,
       "print": 5255,
       "object": 30860,
       "photo_art": 5160,
-      "photo": 48135,
+      "photo": 48144,
       "contemporary": 1321
     },
     "themes": 87,
     "topics": 119
   },
   "collector_node": "ci",
-  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 워싱턴 내셔널 갤러리 신규 1점, si 신규 0점, eu 신규 0점, 세계 미술관(위키데이터) 신규 148점 · 공개 작품 95,176점 · 사진 49,456장",
+  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 워싱턴 내셔널 갤러리 신규 0점, si 신규 0점, eu 신규 0점, 세계 미술관(위키데이터) 신규 150점 · 공개 작품 95,326점 · 사진 49,465장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
