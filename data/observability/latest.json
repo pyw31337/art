@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261226T012252Z",
-  "observed_at": "2026-12-26T01:22:52.442820+00:00",
+  "run_id": "art-20261227T010216Z",
+  "observed_at": "2026-12-27T01:02:16.293739+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
@@ -20,7 +20,7 @@
     },
     "analyze": {
       "status": "success",
-      "ok": 13526,
+      "ok": 13915,
       "detail": "palette extraction (cumulative)"
     },
     "quality": {
@@ -30,15 +30,15 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-26T01:20:32+00:00"
+      "built_at": "2026-12-27T00:59:14+00:00"
     }
   },
   "counts": {
-    "records": 95326,
+    "records": 95476,
     "increment": 150,
     "by_source": {
       "curated": 32,
-      "wd": 28738,
+      "wd": 28888,
       "cma": 4878,
       "aic": 2611,
       "met": 15087,
@@ -51,25 +51,25 @@
     "images_on_r2": 87836,
     "with_voice_audio": 177,
     "with_wikipedia": 949,
-    "with_videos": 10327,
+    "with_videos": 10377,
     "museums": 197,
     "museums_50plus": 155,
-    "photos": 49465,
+    "photos": 49473,
     "by_genre": {
-      "modern": 11103,
-      "painting": 41261,
+      "modern": 11122,
+      "painting": 41392,
       "sculpture": 1687,
       "print": 5255,
       "object": 30860,
       "photo_art": 5160,
-      "photo": 48144,
+      "photo": 48152,
       "contemporary": 1321
     },
     "themes": 87,
     "topics": 119
   },
   "collector_node": "ci",
-  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 워싱턴 내셔널 갤러리 신규 0점, si 신규 0점, eu 신규 0점, 세계 미술관(위키데이터) 신규 150점 · 공개 작품 95,326점 · 사진 49,465장",
+  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 워싱턴 내셔널 갤러리 신규 0점, si 신규 0점, eu 신규 0점, 세계 미술관(위키데이터) 신규 150점 · 공개 작품 95,476점 · 사진 49,473장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
