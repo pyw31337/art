@@ -1476,3 +1476,15 @@ document.addEventListener('focusin', function (e) {
   var t = e.target && e.target.closest ? e.target.closest('.la-info[data-tip]') : null;
   if (t) clampInfoTip(t);
 });
+
+/* 렛츠피플 인물 링크 — 작가 등 인물 이름을 상세/검색으로 연결 (없으면 무링크) */
+(function mountPeopleLink() {
+  if (document.querySelector('script[data-people-link]')) return;
+  var core = document.querySelector('script[src*="assets/app/core.js"]');
+  var s = document.createElement('script');
+  s.src = core ? core.src.replace(/core\.js.*$/, 'people-link.js?v=20261228a')
+               : 'assets/app/people-link.js?v=20261228a';
+  s.defer = true;
+  s.setAttribute('data-people-link', '');
+  document.head.appendChild(s);
+})();
