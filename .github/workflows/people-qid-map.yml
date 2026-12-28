@@ -1,0 +1,39 @@
+name: people-qid-map
+
+# 렛츠피플 QID 매핑 재생성 — 정확히 한 명이면 상세, 동명이인이면 검색, 없으면 무링크
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/build_people_qid_map.py
+      - tests/test_people_link.py
+      - .github/workflows/people-qid-map.yml
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: QID 매핑 생성
+        run: python3 scripts/build_people_qid_map.py
+      - name: 매핑·링크 규칙 검증
+        run: python3 -m pytest tests/test_people_link.py -q || python3 tests/test_people_link.py
+      - name: 매핑 커밋
+        run: |
+          git add data/people_qid_map.json && if git diff --cached --quiet; then
+            echo "매핑 변경 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/people_qid_map.json
+          git commit -m "data: 렛츠피플 QID 매핑 재생성 [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}
