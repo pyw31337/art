@@ -3,9 +3,9 @@
   "host": "bag-yeong-uui-iMac.local",
   "macos": "27.2.1",
   "python": "3.11.1",
-  "code": "0827f934e1",
-  "started": "2026-12-28T11:33:48+00:00",
-  "finished": "2026-12-28T12:12:06+00:00",
+  "code": "a6c7a3710c",
+  "started": "2026-12-28T21:46:48+00:00",
+  "finished": "2026-12-28T21:53:11+00:00",
   "roles": [
     "audio",
     "discover",
@@ -15,32 +15,14 @@
     "standardize"
   ],
   "ephemeral": false,
-  "vault": "/Volumes/LETS-Developer/LETS_DATA_VAULT/services/art",
-  "vault_disk": {
-    "free_gb": 132.9,
-    "total_gb": 364.9,
-    "host_free_gb": 417.9,
-    "usable_gb": 132.9
-  },
-  "local_free_gb": 0.1,
+  "vault": "/Users/pyw31337/LETS_DATA_STAGING/services/art",
+  "vault_disk": null,
+  "local_free_gb": 22.9,
   "r2": true,
   "voice_engine": "chatterbox",
   "local_ai": "apple",
   "materialize": {
-    "processed": 300,
-    "uploaded": 300,
-    "vault_only": 0,
-    "failed": 0,
-    "vault_level": "ok",
-    "missing_total": 23,
-    "refetch": {
-      "lost": 1,
-      "restored": 0,
-      "changed": 0,
-      "failed": 1,
-      "left": 1
-    },
-    "site_data": "재사용"
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/pyw31337/LETS_DATA_STAGING/services/art'"
   },
   "ops": {
     "r2_limit_bytes": 30000000000,
