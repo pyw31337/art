@@ -1,20 +1,17 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261228T010802Z",
-  "observed_at": "2026-12-28T01:08:02.833029+00:00",
+  "run_id": "art-20261228T121614Z",
+  "observed_at": "2026-12-28T12:16:14.195346+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
     "collect": {
-      "status": "success",
-      "ok": 150,
+      "status": "partial",
+      "ok": 0,
       "per_source": {
         "aic": 0,
         "cma": 0,
-        "nga": 0,
-        "si": 0,
-        "eu": 0,
-        "wd": 150
+        "met": 0
       },
       "failed_sources": []
     },
@@ -30,12 +27,12 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-28T01:05:18+00:00"
+      "built_at": "2026-12-28T12:12:41+00:00"
     }
   },
   "counts": {
     "records": 95626,
-    "increment": 150,
+    "increment": 0,
     "by_source": {
       "curated": 32,
       "wd": 29038,
@@ -48,13 +45,13 @@
       "emu": 24372,
       "cm": 316
     },
-    "images_on_r2": 87836,
+    "images_on_r2": 88136,
     "with_voice_audio": 177,
     "with_wikipedia": 949,
     "with_videos": 10395,
     "museums": 197,
     "museums_50plus": 155,
-    "photos": 49492,
+    "photos": 49637,
     "by_genre": {
       "modern": 11142,
       "painting": 41522,
@@ -62,14 +59,14 @@
       "print": 5255,
       "object": 30860,
       "photo_art": 5160,
-      "photo": 48171,
+      "photo": 48316,
       "contemporary": 1321
     },
     "themes": 87,
     "topics": 119
   },
-  "collector_node": "ci",
-  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 워싱턴 내셔널 갤러리 신규 0점, si 신규 0점, eu 신규 0점, 세계 미술관(위키데이터) 신규 150점 · 공개 작품 95,626점 · 사진 49,492장",
+  "collector_node": "home-imac",
+  "note": "부분 수집: 메트로폴리탄 신규 0점 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 0점 · 공개 작품 95,626점 · 사진 49,637장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
