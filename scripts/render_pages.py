@@ -17,6 +17,10 @@ SOURCES = {"met": "메트로폴리탄 미술관 오픈액세스", "cma": "클리
            "si": "스미소니언 오픈액세스 (CC0)", "eu": "유로피아나", "emu": "e뮤지엄 (국립중앙박물관 운영)"}
 
 
+GENRE_NAMES = {"painting": "명화", "modern": "근현대 미술", "print": "판화·드로잉", "sculpture": "조각", "photo_art": "작가 사진",
+               "object": "공예·오브제", "photo": "풍경·주제 사진", "contemporary": "현대미술·설치"}  # core.js GENRE_NAMES 와 같은 이름
+
+
 def _shorten(text: str, limit: int = 260) -> str:
     """같은 작가의 모든 작품 페이지에 되풀이되던 소개글을 한두 문장으로 줄인다(전문은 작가 페이지에)."""
     text = (text or "").strip()
@@ -98,8 +102,17 @@ def work_page(d: dict, theme_names: dict, site: str) -> str:
                                   + (f' <span class="faint">{h(hold["city"])}</span>' if hold.get("city") else "")))
     elif hold.get("name"):
         meta_rows.append(("소장", h(hold["name"]) + (f' <span class="faint">{h(hold["name_en"])}</span>' if hold.get("name_en") and hold["name_en"] != hold["name"] else "")))
+    # 이미 수집돼 상세 데이터에 실린 필드만 보여준다 — 값이 없으면 행 자체를 만들지 않는다(없는 값 만들지 않기)
+    if GENRE_NAMES.get(d.get("genre_code") or ""):
+        meta_rows.append(("장르", h(GENRE_NAMES[d["genre_code"]])))
+    if d.get("object_name"):
+        meta_rows.append(("작품 종류", h(d["object_name"])))
+    if d.get("origin"):
+        meta_rows.append(("양식·문화권", h(d["origin"])))
     if d.get("themes"):
         meta_rows.append(("주제", ", ".join(f'<a href="../collection.html?type=theme&amp;id={h(t)}">{h(theme_names.get(t, t))}</a>' for t in d["themes"])))
+    if d.get("subj"):
+        meta_rows.append(("주제어", h(", ".join(d["subj"]))))
     meta = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in meta_rows if v)
     visit = visit_block(d)
     body = "".join(f"<h2>{h(b['h'])}</h2><p>{h(b['p'])}</p>" for b in d.get("body", []))
