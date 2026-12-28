@@ -99,10 +99,7 @@ function relayout() {
       if (!value || have.has(label)) continue;
       const c = document.createElement("div");
       c.innerHTML = `<span>${esc(label)}</span><div>${esc(value)}</div>`;
-      if (themeRow && label !== "주제어") spec.insertBefore(c, themeRow); else spec.appendChild(c);
-    }
-  }
-  })();
+      if (themeRow && label !== "주제어") spec.insertBefore(c, themeRow); else spec.appendChild(c); } })();
 
   // ------------------------------------------------------------ CC BY 이미지: 라이선스·저작자를 그림 아래 작게
   (function ccLine() {
