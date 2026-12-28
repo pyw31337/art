@@ -89,7 +89,7 @@
   function enhance(root) {
     if (!map) return;
     const scope = root && root.querySelectorAll ? root : document;
-    scope.querySelectorAll('[data-people-name],[data-people-urn],.by,.artist-name,.byline-name').forEach(linkify);
+    scope.querySelectorAll('[data-people-name],[data-people-urn],.by,.artist-name,.byline-name,#agrid b').forEach(linkify);
     /* 작가 컬렉션 제목 (미술관·테마 제목은 제외) */
     const kind = document.getElementById('kind');
     const title = document.getElementById('title');
