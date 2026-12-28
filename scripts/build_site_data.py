@@ -2005,6 +2005,21 @@ def detail(w: dict, audio_map: dict) -> dict:
                                "palette", "video", "desc_en", "story_src", "videos", "holding", "find_links", "title_hanja",
                                "image_page", "genre_code", "license", "credit", "license_url", "no_crop", "title_ko_ref")}
     d = {k: v for k, v in d.items() if v not in (None, "", [])}
+        # 주제어(subj)·양식/문화권(origin: 문화권+양식+유파)·작품 종류(object_name)는 수집 때 이미 있던 값이라
+    # 상세에만 싣는다. 한 글자 조각·중복은 표시용으로 거르고, 값이 없으면 키를 만들지 않는다.
+    subj, seen_subj = [], set()
+    for s in w.get("subj") or []:
+        s = clean(s) if isinstance(s, str) else ""
+        if len(s) < 2 or s.lower() in seen_subj:
+            continue
+        seen_subj.add(s.lower())
+        subj.append(s)
+    if subj:
+        d["subj"] = subj[:12]
+    if clean(w.get("origin")):
+        d["origin"] = clean(w.get("origin"))
+    if clean(w.get("object_name")):
+        d["object_name"] = clean(w.get("object_name"))
     body, sources = [], []
     if w.get("story"):
         body.append({"h": "연작 이야기 (같은 제목의 여러 작품 공통)" if w.get("story_shared") else "작품 이야기", "p": w["story"]})

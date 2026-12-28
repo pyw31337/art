@@ -81,6 +81,26 @@ function relayout() {
   const d = id ? await LA.work(id).catch(() => null) : null;
   if (!d) { LA.footer(); return; }
 
+  // ------------------------------------------------------------ 수집됐지만 안 보이던 필드 (장르·작품 종류·양식/문화권·주제어)
+  // 정적 페이지를 다시 만들지 않고 상세 데이터(d)에 실린 값만 붙인다 — 값이 없으면 행을 만들지 않는다.
+  // 새로 렌더된 페이지에는 이미 같은 행이 있으므로 라벨이 겹치면 건너뛴다.
+  (function specRows() {
+    const spec = document.querySelector(".w-spec");
+    if (!spec) return;
+    const have = new Set([...spec.querySelectorAll("span")].map((s) => s.textContent.trim()));
+    const rows = [
+      ["장르", (LA.GENRE_NAMES || {})[d.genre_code] || ""],
+      ["작품 종류", d.object_name || ""],
+      ["양식·문화권", d.origin || ""],
+      ["주제어", Array.isArray(d.subj) ? d.subj.join(", ") : ""],
+    ];
+    const themeRow = [...spec.children].find((c) => c.querySelector("span") && c.querySelector("span").textContent.trim() === "주제");
+    for (const [label, value] of rows) {
+      if (!value || have.has(label)) continue;
+      const c = document.createElement("div");
+      c.innerHTML = `<span>${esc(label)}</span><div>${esc(value)}</div>`;
+      if (themeRow && label !== "주제어") spec.insertBefore(c, themeRow); else spec.appendChild(c); } })();
+
   // ------------------------------------------------------------ CC BY 이미지: 라이선스·저작자를 그림 아래 작게
   (function ccLine() {
     const cc = LA.ccCredit(d), st = $("stage");
