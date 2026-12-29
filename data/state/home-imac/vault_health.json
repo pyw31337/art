@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-29T15:48:02+00:00",
+  "checked_at": "2026-12-29T17:49:48+00:00",
   "ok": false,
   "problems": [
-    "thumbs 파일이 88,546개에서 1,194개로 줄어듦"
+    "thumbs 파일이 88,546개에서 1,493개로 줄어듦"
   ],
   "fsck": "이상 없음",
   "volume": "303A6C00-CF99-4B8F-A850-34EE1B0175D2",
   "counts": {
-    "blobs": 91230,
-    "thumbs": 1194,
-    "audio": 577,
+    "blobs": 91529,
+    "thumbs": 1493,
+    "audio": 584,
     "originals": 2
   },
   "base": {
-    "blobs": 91230,
+    "blobs": 91529,
     "thumbs": 88546,
-    "audio": 577,
+    "audio": 584,
     "originals": 2
   },
   "usage_gb": {
@@ -24,13 +24,13 @@
     "services/art/admin": 0.0,
     "services/art/assets": 0.0,
     "services/art/audio": 0.31,
-    "services/art/blobs": 17.65,
+    "services/art/blobs": 17.69,
     "services/art/checkpoints": 0.0,
-    "services/art/ledger": 0.0,
+    "services/art/ledger": 0.01,
     "services/art/logs": 0.0,
     "services/art/manifests": 0.0,
     "services/art/metadata": 0.06,
-    "services/art/originals": 8.64,
+    "services/art/originals": 8.98,
     "services/art/thumbs": 0.02,
     "services/CultureFlow": 6.95,
     "services/asset": 0.09,
