@@ -18,6 +18,15 @@ from pathlib import Path
 COUNTED = ("blobs", "thumbs", "audio", "originals")
 MAX_AGE_H = 20
 DROP_RATIO, DROP_MIN = 0.02, 200   # 지난 검사보다 이만큼 줄면 파일이 사라진 것으로 본다
+# originals 는 sources/·uhd/ 하위에 파일로 쌓인다. os.scandir 로는 하위 폴더 두 개만 세어
+# 2026-12-29 에 원본 35GB(21,567개)가 지워진 것을 원본 수로는 알아채지 못했다 — 이 폴더만 하위 파일까지 센다.
+NESTED = {"originals"}
+
+
+def _count(root: Path, kind: str) -> int:
+    if kind not in NESTED:
+        return sum(1 for _ in os.scandir(root / kind))
+    return sum(len(files) for _, _, files in os.walk(root / kind))
 
 
 def _device(root: Path) -> tuple[str | None, str | None]:
@@ -116,7 +125,7 @@ def check(root: Path, prev: dict | None = None) -> dict:
     counts = {}
     for k in COUNTED:
         try:
-            counts[k] = sum(1 for _ in os.scandir(root / k))
+            counts[k] = _count(root, k)
         except OSError as e:
             if (prev.get("counts") or {}).get(k):
                 problems.append(f"{k} 폴더를 읽지 못함: {e.strerror}")

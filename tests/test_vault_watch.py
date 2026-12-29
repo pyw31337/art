@@ -49,6 +49,26 @@ with tempfile.TemporaryDirectory() as t:
         with mock.patch.object(vh.subprocess, "run", return_value=SimpleNamespace(returncode=rc, stdout=out, stderr="")):
             assert vh._fsck("/dev/x")[0] == want
 
+# originals 는 sources/·uhd/ 하위 파일까지 센다 — 하위 폴더 두 개만 세면 2026-12-29 처럼 큰 손실을 놓친다
+with tempfile.TemporaryDirectory() as t:
+    root = Path(t)
+    for k in (*vh.COUNTED, "checkpoints/tmp"):
+        (root / k).mkdir(parents=True)
+    (root / "originals" / "sources").mkdir()
+    (root / "originals" / "uhd").mkdir()
+    for i in range(500):
+        (root / "originals" / "uhd" / f"{i}.webp").touch()
+    (root / "originals" / "sources" / "a.jpg").touch()
+    with mock.patch.object(vh.platform, "system", return_value="Darwin"), \
+         mock.patch.object(vh, "_device", return_value=("/dev/x", "U1")), \
+         mock.patch.object(vh, "_fsck", return_value=("ok", "이상 없음")):
+        first = vh.check(root)
+        assert first["counts"]["originals"] == 501, first["counts"]
+        for i in range(300):
+            (root / "originals" / "uhd" / f"{i}.webp").unlink()
+        second = vh.check(root, first)
+        assert not second["ok"] and "originals 파일이 501개에서 201개로 줄어듦" in second["problems"][0], second["problems"]
+
 with tempfile.TemporaryDirectory() as t:
     root = Path(t)
     st = root / "data" / "state" / "imac"
