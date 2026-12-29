@@ -142,5 +142,41 @@
     "why": "image file is truncated (3 bytes not processed)",
     "at": "2026-12-29T01:30:59+00:00",
     "n": 3
+  },
+  "si_ld1-1643399887910-1643399906953-0": {
+    "url": "https://ids.si.edu/ids/deliveryService?id=CHSDM-E2D2A62AFFED2-000001&max=1920",
+    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=CHSDM-E2D2A62AFFED2-000001&max=1920: HTTP Error 404: Not Found",
+    "at": "2026-12-29T03:27:19+00:00",
+    "n": 3
+  },
+  "si_ld1-1643399887910-1643399899592-0": {
+    "url": "https://ids.si.edu/ids/deliveryService?id=CHSDM-AF3BBD61CB782-000001&max=1920",
+    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=CHSDM-AF3BBD61CB782-000001&max=1920: HTTP Error 404: Not Found",
+    "at": "2026-12-29T03:27:19+00:00",
+    "n": 3
+  },
+  "si_ld1-1643399887910-1643399906976-1": {
+    "url": "https://ids.si.edu/ids/deliveryService?id=CHSDM-AF8097A603582-000001&max=1920",
+    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=CHSDM-AF8097A603582-000001&max=1920: HTTP Error 404: Not Found",
+    "at": "2026-12-29T03:27:19+00:00",
+    "n": 3
+  },
+  "si_ld1-1643399887910-1643399965398-1": {
+    "url": "https://ids.si.edu/ids/deliveryService?id=CHSDM-C6F392BE61552_02-000001&max=1920",
+    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=CHSDM-C6F392BE61552_02-000001&max=1920: HTTP Error 404: Not Found",
+    "at": "2026-12-29T03:27:19+00:00",
+    "n": 3
+  },
+  "si_ld1-1643399756728-1643399814036-1": {
+    "url": "https://ids.si.edu/ids/deliveryService?id=NPG-S_NPG_2007_338Hughes-000001&max=1920",
+    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=NPG-S_NPG_2007_338Hughes-000001&max=1920: HTTP Error 404: Not Found",
+    "at": "2026-12-29T03:27:19+00:00",
+    "n": 3
+  },
+  "si_ld1-1643399756728-1643399782262-0": {
+    "url": "https://ids.si.edu/ids/deliveryService?id=NPG-S_NPG_88_6Sherman-000001&max=1920",
+    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=NPG-S_NPG_88_6Sherman-000001&max=1920: HTTP Error 404: Not Found",
+    "at": "2026-12-29T03:27:20+00:00",
+    "n": 3
   }
 }
