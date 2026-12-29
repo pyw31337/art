@@ -2940,47 +2940,5 @@
     "tries": 1,
     "at": "2026-12-24T05:36:13+00:00",
     "why": "다운로드 실패 https://www.artic.edu/iiif/2/022d54af-0d57-4aeb-fb75-d8e68c6bf37a/full/843,/0/default.jpg: The read operation timed out"
-  },
-  "si_ld1-1643399887910-1643399940758-1": {
-    "n": 2,
-    "tries": 3,
-    "at": "2026-12-29T03:27:19+00:00",
-    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=CHSDM-424D443A2DD02-000001&max=1920: HTTP Error 404: Not Found"
-  },
-  "si_ld1-1643399756728-1643399777277-0": {
-    "n": 2,
-    "tries": 3,
-    "at": "2026-12-29T03:27:19+00:00",
-    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=NPG-NPG_76_55_ext&max=1920: HTTP Error 404: Not Found"
-  },
-  "si_ld1-1643399756728-1643399768328-0": {
-    "n": 2,
-    "tries": 3,
-    "at": "2026-12-29T03:27:19+00:00",
-    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=NPG-S_NPG_80_46VanBuren-000001&max=1920: HTTP Error 404: Not Found"
-  },
-  "si_ld1-1643399756728-1643399768328-1": {
-    "n": 2,
-    "tries": 3,
-    "at": "2026-12-29T03:27:18+00:00",
-    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=NPG-S_NPG_80_51Kalama-000002&max=1920: HTTP Error 404: Not Found"
-  },
-  "si_ld1-1643399756728-1643399782250-0": {
-    "n": 2,
-    "tries": 3,
-    "at": "2026-12-29T03:27:18+00:00",
-    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=NPG-NPG_81_159Longworth-000001&max=1920: HTTP Error 404: Not Found"
-  },
-  "si_ld1-1643399756728-1643399795696-0": {
-    "n": 2,
-    "tries": 3,
-    "at": "2026-12-29T03:27:18+00:00",
-    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=NPG-S_NPG_80_55Davis-000001&max=1920: HTTP Error 404: Not Found"
-  },
-  "si_ld1-1643399756728-1643399759359-0": {
-    "n": 2,
-    "tries": 3,
-    "at": "2026-12-29T03:27:18+00:00",
-    "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=NPG-S_NPG_80_42Jackson-000002&max=1920: HTTP Error 404: Not Found"
   }
 }

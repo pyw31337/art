@@ -1,19 +1,21 @@
 {
-  "checked_at": "2026-12-28T12:05:57+00:00",
-  "ok": true,
-  "problems": [],
+  "checked_at": "2026-12-29T09:43:09+00:00",
+  "ok": false,
+  "problems": [
+    "thumbs 파일이 88,546개에서 294개로 줄어듦"
+  ],
   "fsck": "이상 없음",
   "volume": "303A6C00-CF99-4B8F-A850-34EE1B0175D2",
   "counts": {
-    "blobs": 88575,
-    "thumbs": 88546,
-    "audio": 529,
+    "blobs": 90332,
+    "thumbs": 294,
+    "audio": 563,
     "originals": 2
   },
   "base": {
-    "blobs": 88575,
+    "blobs": 90332,
     "thumbs": 88546,
-    "audio": 529,
+    "audio": 563,
     "originals": 2
   },
   "usage_gb": {
@@ -21,15 +23,15 @@
     "services/art/.github": 0.0,
     "services/art/admin": 0.0,
     "services/art/assets": 0.0,
-    "services/art/audio": 0.29,
-    "services/art/blobs": 17.11,
+    "services/art/audio": 0.31,
+    "services/art/blobs": 17.49,
     "services/art/checkpoints": 0.0,
     "services/art/ledger": 0.0,
     "services/art/logs": 0.0,
     "services/art/manifests": 0.0,
-    "services/art/metadata": 0.0,
-    "services/art/originals": 38.31,
-    "services/art/thumbs": 1.43,
+    "services/art/metadata": 0.06,
+    "services/art/originals": 6.47,
+    "services/art/thumbs": 0.0,
     "services/CultureFlow": 6.95,
     "services/asset": 0.09,
     "services/buy": 0.01,
@@ -38,20 +40,20 @@
     "services/cart": 0.01,
     "services/cctv": 3.99,
     "services/hair": 0.16,
-    "services/insu": 32.09,
-    "services/law": 13.37,
+    "services/insu": 41.67,
+    "services/law": 7.94,
     "services/lets": 0.01,
     "services/limery": 0.0,
     "services/logs": 0.0,
     "services/meat": 0.02,
     "services/metro": 0.81,
-    "services/news": 11.29,
-    "services/newsboard-local": 70.14,
+    "services/news": 5.65,
+    "services/newsboard-local": 13.08,
     "services/people": 0.35,
     "services/pick": 0.01,
     "services/scripts": 0.0,
     "services/subway": 0.0,
-    "그 밖": 22.21
+    "그 밖": 3.4
   },
-  "bad_since": null
+  "bad_since": "2026-12-29T09:43:09+00:00"
 }
