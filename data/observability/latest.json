@@ -1,41 +1,43 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20261229T014311Z",
-  "observed_at": "2026-12-29T01:43:11.600991+00:00",
+  "run_id": "art-20261229T035631Z",
+  "observed_at": "2026-12-29T03:56:31.025144+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
     "collect": {
-      "status": "success",
+      "status": "partial",
       "ok": 0,
       "per_source": {
         "aic": 0,
         "cma": 0,
         "met": 0
       },
-      "failed_sources": []
+      "failed_sources": [
+        "met"
+      ]
     },
     "analyze": {
       "status": "success",
-      "ok": 14305,
+      "ok": 14694,
       "detail": "palette extraction (cumulative)"
     },
     "quality": {
       "status": "success",
-      "with_korean_docent": 17219
+      "with_korean_docent": 17221
     },
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2026-12-29T01:40:57+00:00"
+      "built_at": "2026-12-29T03:54:23+00:00"
     }
   },
   "counts": {
-    "records": 95626,
+    "records": 95776,
     "increment": 0,
     "by_source": {
       "curated": 32,
-      "wd": 29038,
+      "wd": 29188,
       "cma": 4878,
       "aic": 2611,
       "met": 15087,
@@ -45,28 +47,28 @@
       "emu": 24372,
       "cm": 316
     },
-    "images_on_r2": 88722,
-    "with_voice_audio": 184,
-    "with_wikipedia": 949,
-    "with_videos": 10395,
+    "images_on_r2": 89009,
+    "with_voice_audio": 190,
+    "with_wikipedia": 951,
+    "with_videos": 10413,
     "museums": 197,
     "museums_50plus": 155,
-    "photos": 50285,
+    "photos": 50547,
     "by_genre": {
-      "modern": 11142,
-      "painting": 41522,
+      "modern": 11162,
+      "painting": 41652,
       "sculpture": 1687,
       "print": 5255,
       "object": 30860,
       "photo_art": 5160,
-      "photo": 48964,
+      "photo": 49226,
       "contemporary": 1321
     },
     "themes": 87,
     "topics": 119
   },
   "collector_node": "home-imac",
-  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 메트로폴리탄 신규 0점 · 공개 작품 95,626점 · 사진 50,285장",
+  "note": "수집 실패: 메트로폴리탄 실패 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점 · 공개 작품 95,776점 · 사진 50,547장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
