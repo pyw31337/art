@@ -2940,5 +2940,17 @@
     "tries": 1,
     "at": "2026-12-24T05:36:13+00:00",
     "why": "다운로드 실패 https://www.artic.edu/iiif/2/022d54af-0d57-4aeb-fb75-d8e68c6bf37a/full/843,/0/default.jpg: The read operation timed out"
+  },
+  "wd_Q19883986": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-29T21:35:28+00:00",
+    "why": "image file is truncated (5 bytes not processed)"
+  },
+  "wd_Q26713676": {
+    "n": 1,
+    "tries": 1,
+    "at": "2026-12-29T21:35:28+00:00",
+    "why": "다운로드 실패 https://upload.wikimedia.org/wikipedia/commons/4/42/The_Annunciation_by_Nicolas_Poussin.jpg: HTTP Error 404: Not Found"
   }
 }
