@@ -1,11 +1,11 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-28T00:27:39+00:00"
+    "updated_at": "2026-12-29T03:20:38+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-28T00:29:42+00:00"
+    "updated_at": "2026-12-29T03:22:44+00:00"
   },
   "met": {
     "next": 38,
@@ -120,7 +120,7 @@
       "orangerie": 13,
       "marmottan": 65,
       "orsay": 413,
-      "louvre": 585,
+      "louvre": 603,
       "lyon": 209,
       "rouen": 99,
       "brera": 190,
@@ -131,9 +131,9 @@
       "capodimonte": 197,
       "mnac": 453,
       "thyssen": 575,
-      "prado": 601,
+      "prado": 618,
       "bilbao": 108,
-      "uffizi": 423,
+      "uffizi": 424,
       "tate": 525,
       "national_gallery": 512,
       "british_museum": 93,
@@ -180,16 +180,16 @@
       "saam": 522,
       "ycba": 508,
       "brooklyn": 273,
-      "dia": 591,
+      "dia": 616,
       "clark": 456,
       "walters": 564,
       "toledo": 188,
-      "nelson_atkins": 128,
-      "indianapolis": 625,
-      "mia": 625,
-      "slam": 408,
-      "lacma": 613,
-      "mfah": 625,
+      "nelson_atkins": 130,
+      "indianapolis": 650,
+      "mia": 650,
+      "slam": 409,
+      "lacma": 624,
+      "mfah": 650,
       "getty": 455,
       "tokyo_nm": 49,
       "art_gallery_nsw": 219,
@@ -200,7 +200,7 @@
       "npm_taipei": 300,
       "palace_museum": 47
     },
-    "idx": 63,
+    "idx": 14,
     "exhausted": {
       "vatican": 0,
       "sansevero": 0,
@@ -228,7 +228,7 @@
       "seokguram": 0,
       "korean_masters": 0
     },
-    "updated_at": "2026-12-28T00:32:13+00:00"
+    "updated_at": "2026-12-29T03:25:13+00:00"
   },
   "nga": {
     "per_class": {
@@ -238,7 +238,7 @@
       "Photograph": 1500
     },
     "next_check": "2027-01-01T01:00:52.902864+00:00",
-    "updated_at": "2026-12-28T00:29:42+00:00"
+    "updated_at": "2026-12-29T03:22:44+00:00"
   },
   "eu": {
     "what:painting": {
@@ -658,7 +658,7 @@
       "cursor": "AoREQ3+F+b/6nwM/KS8xNTkyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnUG9zdGFsXzAwMDIwNF82ODYyNA==",
       "done": false
     },
-    "updated_at": "2026-12-28T00:29:42+00:00"
+    "updated_at": "2026-12-29T03:22:44+00:00"
   },
   "si": {
     "unit:SAAM": {
@@ -700,6 +700,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-28T00:29:42+00:00"
+    "updated_at": "2026-12-29T03:22:44+00:00"
   }
 }
