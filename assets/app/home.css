@@ -144,7 +144,7 @@
   .hx .cnt { top: calc(var(--header-h) + 8px); bottom: auto; right: 20px; }
   .hx .cnt button { display: none; }
   .hx .credit { left: 20px; right: auto; bottom: auto; top: calc(var(--header-h) + 8px); max-width: 60%; }
-  .moodbar { margin-top: -24px; flex-wrap: wrap; padding: var(--lds-sp-4, 16px); gap: var(--lds-sp-4, 16px); border-radius: var(--lds-r-xl, 24px); }
+  .moodbar { margin-top: -24px; flex-wrap: wrap; padding: var(--lds-sp-4, 16px); gap: var(--lds-sp-4, 16px);  }
   .moodbar .th { width: 72px; height: 72px; }
   .moodbar > div:nth-child(2) { flex: 1; }
   .moodbar h3 { font-size: var(--lds-fs-h3, 20px); }

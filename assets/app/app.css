@@ -113,7 +113,7 @@ button { background: none; border: 0; cursor: pointer; }
 .la-search .icon { width: 16px; height: 16px; opacity: .75; }
 .la-search input, .la-search input[type="search"] { flex: 1; height: 100%; padding: 0; border-radius: 0; background: none; border: 0; -webkit-appearance: none; appearance: none; font-size: var(--lds-fs-body, 15px); outline: none; color: inherit; }
 .la-search input::placeholder { color: currentColor; opacity: .55; }
-.la-header .fbtn { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-5, 20px); border-radius: var(--lds-r-full, 999px); background: var(--ink); color: var(--lds-canvas-1, #fff); font-weight: 700; font-size: var(--lds-fs-body, 15px); display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); white-space: nowrap; }
+.la-header .fbtn { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-5, 20px);  background: var(--ink); color: var(--lds-canvas-1, #fff); font-weight: 700; font-size: var(--lds-fs-body, 15px); display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); white-space: nowrap; }
 .is-overlay:not(.is-scrolled) .fbtn { background:var(--lds-surface-1); color: var(--ink); }
 .la-header .fbtn .tri { border-left-width: 8px; border-top-width: 5px; border-bottom-width: 5px; }
 .la-header .m-search { display: none; width: 40px; height: 40px; place-items: center; }
