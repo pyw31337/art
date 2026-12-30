@@ -309,9 +309,10 @@
 
     /* 히어로·첫 페인트가 끝난 뒤에 목록 JSON(2.4MB raw / 700KB gzip)을 받는다.
        같은 시점에 받으면 히어로 이미지와 대역폭을 나눠 첫 화면이 늦어진다(2026-12-13). */
-    const startSections = () => Promise.all([LA.facets(), LA.stats(), LA.list("special:docent").catch(() => null), LA.get("eras.json").catch(() => null), LA.get("artist_movements.json").catch(() => ({}))]).then(([F, ST, DOC, ERAS, MV]) => {
+    // 홈 첫 화면은 기본 묶음(facets-core, gzip 약 45KB)만 받는다. 작가 목록(facets-artists, gzip 약 540KB)은
+    // 작가 섹션이 가까워질 때만 따로 받는다 — facets.json(gzip 약 680KB)을 홈에서 매번 받지 않는다.
+    const startSections = () => Promise.all([LA.facetsCore(), LA.stats(), LA.list("special:docent").catch(() => null), LA.get("eras.json").catch(() => null)]).then(([F, ST, DOC, ERAS]) => {
       const themeById = Object.fromEntries(F.themes.map((t) => [t.id, t]));
-      const artistById = Object.fromEntries(F.artists.map((a) => [a.id, a]));
 
       // ---------- 지금의 무드
       const moodBar = (m) => {
@@ -437,30 +438,47 @@
         }).join("");
       });
 
-      // ---------- 작가 (매 방문 랜덤 셔플)
-      const movOf = (id) => (LA.MOVEMENTS.find((mv) => mv.id === (MV || {})[id]) || {}).name;
-      const named = F.artists.filter((a) => !/unidentified|unknown|anonymous|미상|익명/i.test(a.name || "") && (a.thumb || a.avatar));
-      const topPool = shuffleNoRepeat(named.slice(0, 36), "la_home_art", (a) => a.id).slice(0, 6);
-      const tabs = [{ id: "top", name: "작품 많은 작가", ids: topPool.map((a) => a.id) }]
-        .concat(LA.MOVEMENTS.map((m) => ({
-          id: m.id,
-          name: m.name,
-          ids: shuffled(named.filter((a) => (MV || {})[a.id] === m.id).slice(0, 24)).slice(0, 6).map((a) => a.id),
-        })).filter((t) => t.ids.length));
-      document.getElementById("artAll").textContent = `${fmt(F.artists.length)}명 모두 보기 →`;
-      const artTabs = document.getElementById("artTabs");
-      artTabs.innerHTML = tabs.map((t, i) => `<button type="button" role="tab" data-t="${t.id}" aria-selected="${i === 0}">${esc(t.name)}</button>`).join("");
-      const showArt = (tid) => {
-        const t = tabs.find((x) => x.id === tid);
-        artTabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === tid));
-        const as = t.ids.map((id) => artistById[id]).filter(Boolean).slice(0, 6);
-        document.getElementById("artGrid").innerHTML = as.map((a) => `<a class="ar" href="${fu({ list: "artist:" + a.id })}">
-          <div class="ph">${img(a.thumb || a.avatar, "", "", "", { w: 300, f: a.f, fb: [a.avatar] })}${pb(1)}</div>
-          <div class="av">${img(a.avatar || a.thumb, "", "", "", { w: 56, fb: [a.thumb] })}</div>
-          <h4>${esc(a.name)}</h4><p>${esc(movOf(a.id) || (a.life || "").replace("활동기 ", ""))} · ${fmt(a.count)}점</p></a>`).join("");
+      // ---------- 작가 (매 방문 랜덤 셔플) — 작가 목록(facets-artists, gzip 약 540KB)은 작가 섹션이 보일 때만 받는다
+      const artistsSec = document.getElementById("artists");
+      document.getElementById("artAll").textContent = `${fmt(ST.artists || 0)}명 모두 보기 →`;
+      let artistsLoaded = false;
+      const loadArtists = () => {
+        if (artistsLoaded) return;
+        artistsLoaded = true;
+        Promise.all([LA.facetsArtists(), LA.get("artist_movements.json").catch(() => ({}))]).then(([ARTISTS, MV]) => {
+          const artistById = Object.fromEntries(ARTISTS.map((a) => [a.id, a]));
+          const movOf = (id) => (LA.MOVEMENTS.find((mv) => mv.id === (MV || {})[id]) || {}).name;
+          const named = ARTISTS.filter((a) => !/unidentified|unknown|anonymous|미상|익명/i.test(a.name || "") && (a.thumb || a.avatar));
+          const topPool = shuffleNoRepeat(named.slice(0, 36), "la_home_art", (a) => a.id).slice(0, 6);
+          const tabs = [{ id: "top", name: "작품 많은 작가", ids: topPool.map((a) => a.id) }]
+            .concat(LA.MOVEMENTS.map((m) => ({
+              id: m.id,
+              name: m.name,
+              ids: shuffled(named.filter((a) => (MV || {})[a.id] === m.id).slice(0, 24)).slice(0, 6).map((a) => a.id),
+            })).filter((t) => t.ids.length));
+          const artTabs = document.getElementById("artTabs");
+          artTabs.innerHTML = tabs.map((t, i) => `<button type="button" role="tab" data-t="${t.id}" aria-selected="${i === 0}">${esc(t.name)}</button>`).join("");
+          const showArt = (tid) => {
+            const t = tabs.find((x) => x.id === tid);
+            artTabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === tid));
+            const as = t.ids.map((id) => artistById[id]).filter(Boolean).slice(0, 6);
+            document.getElementById("artGrid").innerHTML = as.map((a) => `<a class="ar" href="${fu({ list: "artist:" + a.id })}">
+              <div class="ph">${img(a.thumb || a.avatar, "", "", "", { w: 300, f: a.f, fb: [a.avatar] })}${pb(1)}</div>
+              <div class="av">${img(a.avatar || a.thumb, "", "", "", { w: 56, fb: [a.thumb] })}</div>
+              <h4>${esc(a.name)}</h4><p>${esc(movOf(a.id) || (a.life || "").replace("활동기 ", ""))} · ${fmt(a.count)}점</p></a>`).join("");
+          };
+          artTabs.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) showArt(b.dataset.t); });
+          showArt("top");
+        }).catch((e) => {
+          artistsLoaded = false;
+          const g = document.getElementById("artGrid");
+          if (g) g.innerHTML = LA.errorBox("작가 목록을 불러오지 못했습니다");
+        });
       };
-      artTabs.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) showArt(b.dataset.t); });
-      showArt("top");
+      if (artistsSec && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); loadArtists(); } }, { rootMargin: "300px 0px" });
+        io.observe(artistsSec);
+      } else setTimeout(loadArtists, 1200);
 
       // ---------- 테마 4묶음 (그룹·대표 테마·하위 목록 매 방문 랜덤)
       const availGroups = Object.keys(LA.THEME_GROUPS || {}).filter((g) => g !== "wallpaper" && F.themes.filter((t) => t.group === g && (t.thumb || t.cover)).length >= 4);

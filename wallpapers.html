@@ -107,7 +107,7 @@
 
     let f;
     try {
-      f = await LA.facets();
+      f = await LA.facetsCore();  // 배경화면은 테마 목록만 쓴다 — 작가 목록이 든 facets.json(gzip 약 680KB)은 받지 않는다
     } catch (e) {
       $("#wpGrid").innerHTML = `<p class="wp-empty">배경화면 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>`;
       LA.footer(); return;

@@ -160,7 +160,13 @@
     p.catch(() => cache.delete(path));
     return p;
   }
+  // 전체 필터용 facets(작가 5,153명 포함 gzip 약 680KB)는 탐색 화면에서만 받는다.
+  // 홈·액자·배경화면·설정은 기본 묶음(facets-core, gzip 약 45KB)만 먼저 받고,
+  // 작가 목록(facets-artists, gzip 약 540KB)은 작가 섹션·작가 탭에 들어갈 때 따로 받는다.
   const facets = () => get("facets.json");
+  const facetsCore = () => get("facets-core.json");
+  const facetsArtists = () => get("facets-artists.json").then((d) => (d && d.artists) || []);
+  const facetsArtistsTop = () => get("facets-artists-top.json").then((d) => (d && d.artists) || []);
   const stats = () => get("stats.json");
   // 배경화면 목록 항목은 반복 필드를 덜어 낸 경량 형식(i·t·a·th·r·wp·wt·wo)이다.
   // 화면 코드가 기대하는 im(2400px Pexels CDN)·m·y·q·g 를 여기서 한 번만 채운다.
@@ -533,7 +539,7 @@
     const m = await manifest();
     const pick = items.slice(0, OFFLINE_MAX);
     const [type, id] = String(ref).split(":");
-    const data = [`${BASE}data/v2/facets.json?v=${m.build}`];
+    const data = [`${BASE}data/v2/facets-core.json?v=${m.build}`];  // 액자 설정 화면이 쓰는 기본 목록(작가 목록 제외)
     if (id && type !== "my" && !(type === "special" && id === "favorites")) data.push(`${BASE}data/v2/lists/${type}/${id}.json?v=${m.build}`);
     const urls = [...data, ...(await workDataUrls(pick.map((x) => x.i))), ...pick.map((x) => x.im).filter(Boolean)];
     const key = ref + ":" + Date.now();
@@ -1402,7 +1408,7 @@
     };
   }
 
-  window.LA = { errorBox, BASE, heroImage, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, stats, list, listShard, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
+  window.LA = { errorBox, BASE, heroImage, heroBackdrop, sized, imgFail, resolveSrc, focus, focalOf, cropLayout, fattr, icon, esc, qs, fmt, store, manifest, get, facets, facetsCore, facetsArtists, facetsArtistsTop, stats, list, listShard, work, search, warmSearch, saveOffline, OFFLINE_MAX, frameUrl, workUrl, collectionUrl, img, header, footer, registerSW,
                 searchTopics, searchList, matchConcepts, todayTheme, GENRE_NAMES, ccCredit,
                 prefs, localMusic, musicQueue, BUILTIN_MUSIC,
                 MOODS, moodNow, musicById, musicShort, musicSrc, MOVEMENTS, THEME_GROUPS, themeGroups, seasonNow, fmtDur, dayPick, crc32,

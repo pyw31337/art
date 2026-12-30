@@ -63,6 +63,7 @@ PHOTO_THEME_NAMES = {t[0]: (t[1], t[2]) for t in PHOTO_THEMES}
 from lib import docent as docent_lib  # noqa: E402
 from lib import profiles as prof_lib  # noqa: E402
 from lib import textfix  # noqa: E402
+from lib import display_format as dfmt  # noqa: E402
 SPOKEN: dict = {}
 
 SITE = (cat_lib.load_json(ROOT / "config" / "site.json", {}) or {}).get("base_url", "https://pyw31337.github.io/art/")
@@ -112,8 +113,8 @@ def clean(s) -> str:
     s = html.unescape(str(s))
     s = EMOJI.sub("", s)
     s = re.sub(r"<[^>]+>", "", s)
-    s = re.sub(r"[ \t]+", " ", s)
-    return textfix.fix_text(s.strip())  # 원문의 알려진 오기 교정 (config/text_fixes.json)
+    s = dfmt.tidy_space(s, zero_width=False)  # NBSP·전각 공백 정리 (제로폭 문자는 도슨트 문장 해시 보존을 위해 표시 정제 단계에서만 제거)
+    return textfix.fix_text(s)  # 원문의 알려진 오기 교체 (config/text_fixes.json)
 
 
 def sentences(text: str, limit_chars: int = 520) -> list[str]:
@@ -496,7 +497,7 @@ def main():
     # 원본 수집 데이터는 유지하며, 명시적인 1회 검토 작업에서만 INCLUDE_UNVERIFIED=1로 포함한다.
     exclude_unverified = os.environ.get("LETSART_INCLUDE_UNVERIFIED") != "1"
 
-    dg = load("digital_gallery_master_db.json", {}) or {}
+    dg = {} if exclude_unverified else (load("digital_gallery_master_db.json", {}) or {})
     paint = load("art_paintings_master_db.json", {}) or {}
     expanded = load("expanded_art_categories_db.json", {}) or {}
     contemporary = load("contemporary_art_and_architecture_db.json", {}) or {}
@@ -536,20 +537,23 @@ def main():
     if not exclude_unverified:
         for a in dg.get("artworks", []):
             remember_name(a.get("artist_name_en"), a.get("artist_name_kr"))
-            tk, te = clean(a.get("title_kr")), clean(a.get("title_en"))
-            desc = clean(a.get("description"))
-            hist = clean(a.get("historical_background"))
+            # 표시 정제(원본 raw 보존): 영문 원제가 제목 칸에 그대로 든 경우 원제 하나만,
+            # description=historical_background 겹침은 뒤의 표시 정제 패스에서 한 번만 남긴다.
+            tk, te = dfmt.canonical_title(clean(a.get("title_kr")), clean(a.get("title_en")))
             works[a["id"]] = {
-                "id": a["id"], "title": tk or te, "title_en": te if te and te != tk else "",
+                "id": a["id"], "title": tk, "title_en": te,
                 "artist": strip_paren(a.get("artist_name_kr")) or a.get("artist_name_en") or "",
                 "artist_en": strip_paren(a.get("artist_name_en")), "year": a.get("year"),
-                "medium": clean(a.get("medium")), "dims": clean(a.get("dimensions")),
+                "medium": dfmt.format_medium(clean(a.get("medium"))), "dims": dfmt.format_dimensions(clean(a.get("dimensions"))),
                 "museum_id": None, "source": "eco", "rights": "unverified",
                 # ECO 원문 주소는 http + 8020 포트라 브라우저 보안 경고가 뜨고 끊기기 쉽다 → 링크하지 않고 공식 검색 링크로 안내
                 "source_url": safe_link(a.get("external_source")),
                 "img": a.get("image_url") or a.get("mobile_image_url"), "thumb": a.get("thumbnail_url") or a.get("image_url"),
-                "artist_story": clean(a.get("behind_story")), "artist_bio": desc if desc else hist,
-                "desc": "", "desc_en": "", "tags": " ".join(a.get("aesthetic_elements") or []),
+                "artist_story": clean(a.get("behind_story")),
+                "desc": clean(a.get("description")), "history": clean(a.get("historical_background")),
+                # 자동 생성 감상 포인트('기법: … 미학적 구성을 보여주는 작품.')는 curator_note 가 '' 로 숨긴다
+                "curator": dfmt.curator_note(a.get("curator_notes") or a.get("curator_commentary")),
+                "desc_en": "", "tags": " ".join(a.get("aesthetic_elements") or []),
                 "korean": "한국" in (a.get("movement") or ""),
             }
 
@@ -836,6 +840,10 @@ def main():
     for w in works.values():
         if w.get("story") and story_uses[w["story"]] > 1:
             w["story_shared"] = True
+    # 빌드 메모리 회수: 합친 뒤로 다시 쓰지 않는 원천 사전(수만 건)은 놓아 준다 (4GB 러너에서도 빌드가 끝나게)
+    import gc
+    del dg, paint, expanded, contemporary, federated, wiki_works, ko_dict, ko_manual_keys, ko_cols, stories, docent_reg, artists_dir, spec, spec_rx, works
+    gc.collect()
 
     # ---------- 5) 미술관 facet (실제 소장 기록만)
     mus_meta = {m["id"]: m for m in museums_cat}
@@ -1043,6 +1051,9 @@ def main():
         w["genre_code"] = unified.genre_of(w)
         w["kw"] = unified.tag_item(w, matcher)
         w["nsfw"] = unified.is_sensitive(w)
+    # 표시 직전 문자열 정제 (원본 raw 파일은 건드리지 않는다) — 표시 정제 조사(2026-12-30) art 항목
+    # 장르·주제어 분류(unified.genre_of·tag_item)는 원문 재료로 끝낸 뒤에 정제한다 — 재료 'Lithograph' 같은 분류 단서를 유지한다
+    normalize_display_fields(everything)
     theme_ids = {t["id"]: t for t in themes}
     new_theme_counts = {}
     ev_by_id = {w["id"]: w for w in everything}
@@ -1536,6 +1547,12 @@ def main():
               ],
               "artists": [{k: a[k] for k in ("id", "name", "name_en", "count", "thumb", "avatar", "life")} for a in artists]}
     dump(OUT / "facets.json", facets)
+    # 홈·액자·배경화면·설정은 필터용 전체 facets(작가 5,153명 포함 gzip 약 680KB)를 매번 받지 않는다.
+    # 기본 묶음(facets-core: 미술관·테마·그룹·장르·컬렉션, gzip 약 45KB)만 먼저 받고, 작가 목록(facets-artists, gzip 약 540KB)은
+    # 작가 섹션·작가 탭에 들어갈 때, 전체 필터(facets.json)는 탐색 화면(explore)에서만 받는다.
+    dump(OUT / "facets-core.json", {k: facets[k] for k in ("museums", "themes", "theme_groups", "genres", "collections")})
+    dump(OUT / "facets-artists.json", {"artists": facets["artists"]})
+    dump(OUT / "facets-artists-top.json", {"artists": facets["artists"][:60]})  # 설정 화면의 재생 소스 고르기
 
     src_count = Counter(w["source"] for w in playable)
 
@@ -2044,12 +2061,12 @@ def detail(w: dict, audio_map: dict) -> dict:
     elif w.get("artist_bio"):
         d["artist_note"] = {"h": "작가 소개", "p": w["artist_bio"]}
     if w.get("wiki_en") and not w.get("wiki_ko"):
-        d["wiki_en"] = " ".join(sentences(w["wiki_en"]["extract"], 900))
+        d["wiki_en"] = dfmt.clean_prose(" ".join(sentences(w["wiki_en"]["extract"], 900)))
         sources.append({"t": "Wikipedia (CC BY-SA 4.0)", "u": w["wiki_en"]["url"]})
     for b in body:
-        b["p"] = textfix.fix_text(b["p"])  # 위키백과 등 원문의 알려진 오기 교정
+        b["p"] = dfmt.clean_prose(textfix.fix_text(b["p"]))  # 원문 오기 교정 + 각주 [1]·NBSP 정리
     if d.get("artist_note"):
-        d["artist_note"]["p"] = textfix.fix_text(d["artist_note"]["p"])
+        d["artist_note"]["p"] = dfmt.clean_prose(textfix.fix_text(d["artist_note"]["p"]))
     if body:
         d["body"] = body
     if sources:
@@ -2074,12 +2091,35 @@ def detail(w: dict, audio_map: dict) -> dict:
     return d
 
 
+def normalize_display_fields(items: list[dict]) -> None:
+    """표시 직전 정제 — 표시 정제 조사(2026-12-30) art 항목을 모든 작품에 적용한다(원본 raw 불변).
+
+    - 제목과 원제가 같으면 원제 한 번만
+    - 자동 생성 큐레이터 노트(감상 포인트 템플릿)는 숨김
+    - description 과 historical_background 의 같은/겹치는 문단은 한 번만
+    - 산문의 위키 각주 [1] 제거, NBSP·제로폭 문자 정리
+    - 규격 '30.2 cm × 39.4 cm' → '30.2 × 39.4cm', 재료의 영문 병기 괄호 제거
+    """
+    for w in items:
+        w["title"], w["title_en"] = dfmt.canonical_title(w.get("title"), w.get("title_en"))
+        if w.get("desc") or w.get("history"):
+            w["desc"], w["history"] = dfmt.dedupe_background(w.get("desc"), w.get("history"))
+        if w.get("curator"):
+            w["curator"] = dfmt.curator_note(w["curator"])
+        for k in ("desc", "history", "curator", "story", "review", "takeaway", "artist_story", "artist_bio", "desc_en", "fun_en"):
+            if w.get(k):
+                w[k] = dfmt.clean_prose(w[k])
+        # wiki_ko·wiki_en 원문은 바로 정제하지 않는다 — 도슨트 대본(음성 해설)의 문장 해시가 그대로 맞아야 기존 녹음이 살아 있다.
+        # 화면 본문은 detail() 이 문단을 만들 때 clean_prose 로 정제한다.
+        w["dims"] = dfmt.format_dimensions(w.get("dims"))
+        w["medium"] = dfmt.format_medium(w.get("medium"))
+        w["artist"] = dfmt.tidy_space(w.get("artist"))
+        w["artist_en"] = dfmt.tidy_space(w.get("artist_en"))
+
+
 def real_note(s):
     """'기법: ... 뛰어난 미학적 구성을 보여주는 작품.' 같은 자동 생성 문구는 버린다."""
-    s = clean(s)
-    if not s or s.startswith("기법:") or "미학적 구성을 보여주는" in s:
-        return ""
-    return s
+    return dfmt.curator_note(s)
 
 
 def caption(w):

@@ -122,6 +122,13 @@
 
   // ============================================================ 1) 설정 화면
   let F = null, ERAS = null, srcTab = "theme", srcAll = false, startIdForSetup = START;
+  // 작가 목록(facets-artists, gzip 약 540KB)은 '작가' 탭이나 검색을 쓸 때만 받는다 — 액자 첫 화면은 facets-core(gzip 약 45KB)만.
+  let artistsP = null, artistsLoaded = false;
+  function loadArtists() {
+    if (artistsLoaded) return Promise.resolve((F && F.artists) || []);
+    if (!artistsP) artistsP = LA.facetsArtists().then((a) => { F.artists = a || []; artistsLoaded = true; return F.artists; }).catch((e) => { artistsP = null; throw e; });
+    return artistsP;
+  }
   let pickedMood = recMusic ? LA.MOODS.find((m) => m.music === recMusic) || { music: recMusic } : null;
   const TABS = [["theme", "테마"], ["museum", "미술관"], ["artist", "작가"], ["mood", "무드"], ["era", "시대"], ["mine", "내 컬렉션"]];
   function refTab(ref) {
@@ -138,7 +145,7 @@
         .map((t) => ({ ref: "theme:" + t.id, name: t.name + (t.group === "wallpaper" ? " · 배경화면" : t.group === "photo" ? " · 사진" : ""), c: fmt(t.count) + ((t.group === "photo" || t.group === "wallpaper") ? "장" : "점"), th: t.thumb || t.cover, f: t.f, fb: [t.cover] }));
     }
     if (tab === "museum") return F.museums.map((m) => ({ ref: "museum:" + m.id, name: m.name.replace(/\s*\(.*\)$/, ""), c: fmt(m.count) + "점", th: m.thumb || m.cover, f: m.f, fb: [m.cover] }));
-    if (tab === "artist") return F.artists.map((a) => ({ ref: "artist:" + a.id, name: a.name, c: fmt(a.count) + "점", th: a.thumb || a.avatar, f: a.f, fb: [a.avatar] }));
+    if (tab === "artist") return (F.artists || []).map((a) => ({ ref: "artist:" + a.id, name: a.name, c: fmt(a.count) + "점", th: a.thumb || a.avatar, f: a.f, fb: [a.avatar] }));
     if (tab === "era") return ((ERAS && ERAS.eras) || []).map((e) => ({ ref: "era:" + e.id, name: e.name, c: `${e.period || `${e.from}–${e.to}`} · ${fmt(e.count)}점`, th: e.thumb || e.cover, f: e.f, fb: [e.cover] }));
     if (tab === "mood") {
       const now = LA.moodNow().id;
@@ -174,6 +181,7 @@
   function renderSrc() {
     const grid = $("#srcGrid"), more = $("#srcMore");
     const q = norm(srcQ);
+    if (q && !artistsLoaded) loadArtists().then(() => { if (srcQ) renderSrc(); }).catch(() => {});  // 검색은 작가도 찾는다 — 아직 안 받았으면 받은 뒤 다시 그린다
     if (q) { // 검색: 지금 탭에서 거르고, 다른 탭에서 맞는 것도 함께
       const here = srcCards(srcTab).filter((c) => cardMatch(c, q));
       const others = TABS.filter(([k]) => k !== srcTab && (k !== "era" || (ERAS && ERAS.eras && ERAS.eras.length)))
@@ -372,7 +380,15 @@
   $("#optAuto").addEventListener("change", (e) => { S.auto = e.target.checked; if (S.auto) S.orient = vpPortrait() ? "portrait" : "landscape"; syncSetup(); });
   bindSeg("#modeCards", (v) => { S.mode = v; applySettings(); });
   $("#optDocFirst").addEventListener("change", (e) => { S.docFirst = e.target.checked; if (list) buildOrder(); syncSetup(); });
-  $("#srcTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; srcTab = b.dataset.t; srcAll = false; renderTabs(); renderSrc(); });
+  async function setSrcTab(tab, all) {
+    srcTab = tab; srcAll = !!all; renderTabs();
+    if (srcTab === "artist" && !artistsLoaded) {
+      $("#srcGrid").innerHTML = `<p class="src-h">작가 목록을 불러오는 중…</p>`;
+      try { await loadArtists(); } catch (e) { $("#srcGrid").innerHTML = `<p class="src-empty">작가 목록을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.</p>`; return; }
+    }
+    renderSrc();
+  }
+  $("#srcTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; setSrcTab(b.dataset.t, false); });
   $("#srcGrid").addEventListener("click", (e) => {
     const b = e.target.closest(".sc"); if (!b) return;
     const ref = b.dataset.ref, mood = b.dataset.mood ? LA.MOODS.find((m) => m.id === b.dataset.mood) : null;
@@ -385,7 +401,7 @@
   $("#srcQ").addEventListener("input", (e) => { clearTimeout(srcQT); srcQT = setTimeout(() => { srcQ = e.target.value.trim(); srcAll = false; $("#srcQx").hidden = !srcQ; renderSrc(); }, 220); });
   $("#srcQ").addEventListener("keydown", (e) => { if (e.key === "Escape") { e.target.value = ""; srcQ = ""; $("#srcQx").hidden = true; renderSrc(); } e.stopPropagation(); });
   $("#srcQx").addEventListener("click", () => { $("#srcQ").value = ""; srcQ = ""; $("#srcQx").hidden = true; renderSrc(); $("#srcQ").focus(); });
-  $("#srcGrid").addEventListener("click", (e) => { const g = e.target.closest("[data-tab]"); if (!g) return; e.stopPropagation(); srcTab = g.dataset.tab; srcAll = true; renderTabs(); renderSrc(); }, true);
+  $("#srcGrid").addEventListener("click", (e) => { const g = e.target.closest("[data-tab]"); if (!g) return; e.stopPropagation(); setSrcTab(g.dataset.tab, true); }, true);
   addEventListener("resize", () => { if (!started) syncSetup(); });
 
   // ---------- 거실 TV로 보내기: Presentation API(크롬캐스트 등) → 공유 → 주소 복사
@@ -1145,7 +1161,7 @@
       if (S.docent && lines.length && docent.state === "paused") docent.resume();
       else if (S.docent && lines.length && docent.state === "idle" && !docent._ended) docent.play(lines, docent.audio, Math.max(0, docent.i));
       else if (!docentActive()) schedule(rest);
-      if (bgmOn) bgm.play().catch(needTap);
+      if (bgmOn) resumeBgm();
     } else {
       pausedAt = performance.now();
       clearTimeout(timer);
@@ -1155,8 +1171,9 @@
   }
 
   // ============================================================ 배경음악 (도슨트 중 볼륨 낮춤)
+  // 배경음악 mp3는 1MB가 넘는다 — 처음부터 자동으로 받지 않고, 사용자가 재생 버튼·화면을 누른 뒤에만 넣는다.
   const bgm = new Audio();
-  bgm.preload = "auto";
+  bgm.preload = "none";
   let bgmQueue = [], bgmIdx = 0, bgmOn = false, bgmUrl = null;
   async function bgmPlayCurrent() {
     if (!bgmQueue.length) return;
@@ -1166,17 +1183,23 @@
     $("#musicName").textContent = t.title;
     bgm.play().catch(needTap);
   }
+  // 음악은 켜져 있지만 아직 소스를 안 넣은 상태(자동 시작 직후)면 사용자 제스처 때 여기서 처음 받는다
+  function resumeBgm() {
+    if (!bgmOn) return;
+    if (bgm.src && !bgm.ended) bgm.play().catch(needTap);
+    else bgmPlayCurrent();
+  }
   bgm.addEventListener("ended", () => { bgmIdx++; bgmPlayCurrent(); });
   bgm.addEventListener("error", () => { if (bgmOn && bgmQueue.length > 1 && bgmIdx < bgmQueue.length * 2) { bgmIdx++; bgmPlayCurrent(); } });
-  async function setBgm(on) {
+  async function setBgm(on, gesture) {
     bgmOn = on;
     $("#btnMusic").setAttribute("aria-pressed", String(on));
     if (on) {
       bgmQueue = await musicTracks();
       if (!bgmQueue.length) { bgmOn = false; $("#btnMusic").setAttribute("aria-pressed", "false"); $("#musicName").textContent = "음악 꺼짐"; if (S.musicSrc !== "off") toast("고른 음악이 없어요 · 설정에서 곡을 골라 주세요"); return; }
       bgm.volume = 0;
-      if (bgm.src && !bgm.ended) { bgm.play().catch(needTap); $("#musicName").textContent = (bgmQueue[bgmIdx % bgmQueue.length] || {}).title || "음악"; }
-      else bgmPlayCurrent();
+      $("#musicName").textContent = (bgmQueue[bgmIdx % bgmQueue.length] || {}).title || "음악";
+      if (gesture) resumeBgm();  // 자동 시작(go=1)은 재생 버튼을 누르기 전까지 mp3를 받지 않는다
     } else { bgm.pause(); $("#musicName").textContent = "음악 꺼짐"; }
     LA.prefs.update((p) => { p.music.enabled = on; });
     duckTarget();
@@ -1190,7 +1213,7 @@
     $("#musicDuck").textContent = bgmOn && speaking && duck() < 100 ? `· 도슨트 중 ${duck()}%` : "";
   }
   (function ease() { if (bgmOn) bgm.volume = Math.max(0, Math.min(1, bgm.volume + (bgmTarget - bgm.volume) * 0.08)); requestAnimationFrame(ease); })();
-  $("#btnMusic").addEventListener("click", () => { if (S.musicSrc === "off") S.musicSrc = "pick"; setBgm(!bgmOn); });
+  $("#btnMusic").addEventListener("click", () => { if (S.musicSrc === "off") S.musicSrc = "pick"; setBgm(!bgmOn, true); });
 
   // 브라우저가 자동 재생을 막으면 한 번 눌러 달라고 안내
   function needTap() { if (started) $("#tapHint").hidden = false; }
@@ -1198,7 +1221,7 @@
     $("#tapHint").hidden = true;
     LA.Docent.unlock();
     enterFs();
-    if (bgmOn) bgm.play().catch(() => {});
+    if (bgmOn) resumeBgm();
     if (playing && S.docent && lines.length && docent.state !== "playing") docent.play(lines, docent.audio, Math.max(0, docent.i));
   }
   $("#tapBtn").addEventListener("click", unlockSound);
@@ -1479,8 +1502,8 @@
     applySettings(); layout();
     setPlaying(true);
     show(0);
-    setBgm(S.musicSrc !== "off");
-    if (!withGesture) addEventListener("pointerdown", () => { enterFs(); LA.Docent.unlock(); }, { once: true });
+    setBgm(S.musicSrc !== "off", withGesture);  // 자동 시작은 소리만 예약 — 사용자가 누를 때 bgm mp3를 받는다
+    if (!withGesture) addEventListener("pointerdown", () => { enterFs(); LA.Docent.unlock(); resumeBgm(); }, { once: true });
     wake();
   }
   function exitPlayer() {
@@ -1504,10 +1527,12 @@
     LA.registerSW();
     applySettings();
     $("#btnPlay").innerHTML = icon("pause");
-    try { [F, ERAS] = await Promise.all([LA.facets(), LA.get("eras.json").catch(() => null)]); }
+    try { [F, ERAS] = await Promise.all([LA.facetsCore(), LA.get("eras.json").catch(() => null)]); }
     catch (e) { F = { themes: [], museums: [], artists: [], collections: [] }; }
+    F.artists = F.artists || [];
     srcTab = refTab(listRef);
     if (pickedMood && pickedMood.list === listRef) srcTab = "mood";
+    if (srcTab === "artist" && !artistsLoaded) { try { await loadArtists(); } catch (e) { /* 작가 탭은 비운 채로 */ } }
     renderTabs();
     const listOk = await loadList(listRef, START);
     startIdForSetup = null;
