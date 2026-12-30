@@ -220,5 +220,17 @@
     "why": "다운로드 실패 https://ids.si.edu/ids/deliveryService?id=NPG-S_NPG_80_42Jackson-000002&max=1920: HTTP Error 404: Not Found",
     "at": "2026-12-29T09:28:41+00:00",
     "n": 3
+  },
+  "wd_Q19883986": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/S%C3%A9raphine_Louis_-_Tree_of_Paradise_-_MoMA.jpg",
+    "why": "image file is truncated (5 bytes not processed)",
+    "at": "2026-12-30T13:29:33+00:00",
+    "n": 3
+  },
+  "wd_Q26713676": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/The_Annunciation_by_Nicolas_Poussin.jpg/1920px-The_Annunciation_by_Nicolas_Poussin.jpg",
+    "why": "다운로드 실패 https://upload.wikimedia.org/wikipedia/commons/4/42/The_Annunciation_by_Nicolas_Poussin.jpg: HTTP Error 404: Not Found",
+    "at": "2026-12-30T13:29:34+00:00",
+    "n": 3
   }
 }
