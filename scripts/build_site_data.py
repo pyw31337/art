@@ -497,7 +497,7 @@ def main():
     # 원본 수집 데이터는 유지하며, 명시적인 1회 검토 작업에서만 INCLUDE_UNVERIFIED=1로 포함한다.
     exclude_unverified = os.environ.get("LETSART_INCLUDE_UNVERIFIED") != "1"
 
-    dg = load("digital_gallery_master_db.json", {}) or {}
+    dg = {} if exclude_unverified else (load("digital_gallery_master_db.json", {}) or {})
     paint = load("art_paintings_master_db.json", {}) or {}
     expanded = load("expanded_art_categories_db.json", {}) or {}
     contemporary = load("contemporary_art_and_architecture_db.json", {}) or {}
@@ -840,6 +840,10 @@ def main():
     for w in works.values():
         if w.get("story") and story_uses[w["story"]] > 1:
             w["story_shared"] = True
+    # 빌드 메모리 회수: 합친 뒤로 다시 쓰지 않는 원천 사전(수만 건)은 놓아 준다 (4GB 러너에서도 빌드가 끝나게)
+    import gc
+    del dg, paint, expanded, contemporary, federated, wiki_works, ko_dict, ko_manual_keys, ko_cols, stories, docent_reg, artists_dir, spec, spec_rx, works
+    gc.collect()
 
     # ---------- 5) 미술관 facet (실제 소장 기록만)
     mus_meta = {m["id"]: m for m in museums_cat}
@@ -1543,6 +1547,12 @@ def main():
               ],
               "artists": [{k: a[k] for k in ("id", "name", "name_en", "count", "thumb", "avatar", "life")} for a in artists]}
     dump(OUT / "facets.json", facets)
+    # 홈·액자·배경화면·설정은 필터용 전체 facets(작가 5,153명 포함 gzip 약 680KB)를 매번 받지 않는다.
+    # 기본 묶음(facets-core: 미술관·테마·그룹·장르·컬렉션, gzip 약 45KB)만 먼저 받고, 작가 목록(facets-artists, gzip 약 540KB)은
+    # 작가 섹션·작가 탭에 들어갈 때, 전체 필터(facets.json)는 탐색 화면(explore)에서만 받는다.
+    dump(OUT / "facets-core.json", {k: facets[k] for k in ("museums", "themes", "theme_groups", "genres", "collections")})
+    dump(OUT / "facets-artists.json", {"artists": facets["artists"]})
+    dump(OUT / "facets-artists-top.json", {"artists": facets["artists"][:60]})  # 설정 화면의 재생 소스 고르기
 
     src_count = Counter(w["source"] for w in playable)
 
