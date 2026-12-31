@@ -1,7 +1,11 @@
 /* 렛츠피플 인물 링크 — 작가 등 인물 이름을 렛츠피플 상세페이지로 연결한다.
    규칙: 정확히 한 명으로 매칭되면 상세(person.html?id=wd-Q…),
          동명이인이면 검색(people.html?q=…), 매칭이 없으면 링크를 만들지 않는다.
-   매핑(data/people_qid_map.json)은 scripts/build_people_qid_map.py 가 만든다.
+   매핑(data/people_qid_map.json)은 scripts/build_people_qid_map.py 가 만들고,
+   scripts/build_ledger_links.py 가 작가ID별 연결 상태(artists)를 덧붙인다(원장 연결 v2).
+   작가ID를 알 수 있는 요소(작가 컬렉션 제목, 작가 페이지로 가는 링크 안의 이름, data-artist-id)는
+   artists 판정을 먼저 따른다: linked=상세, ambiguous=검색, missing=평문.
+   렛츠피플 정확 일치 샤드(people/data/search/exact/)를 읽지 못하면 링크를 만들지 않고 평문으로 둔다.
    URN 슬러그(urn:people:person:historical:<slug>)만 있는 인물은 매핑의 urn 표로 QID 를 찾는다. */
 (() => {
   'use strict';
@@ -13,9 +17,35 @@
   const norm = (s) => String(s || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
   let map = null;
   let ambiguous = new Set();
+  let artists = null; /* 작가ID → {status, people_id} (원장 연결 v2) */
+  let peopleReady = false; /* 렛츠피플 샤드를 실제로 읽었을 때만 true */
+  const PEOPLE_PROBE = PEOPLE + 'data/search/exact/00.json';
+
+  function artistIdOf(el) {
+    if (!el || !el.getAttribute) return '';
+    const own = el.getAttribute('data-artist-id');
+    if (own) return own;
+    const a = el.closest('a[href*="type=artist"]');
+    if (a) {
+      try { return new URL(a.getAttribute('href'), location.href).searchParams.get('id') || ''; } catch (e) { return ''; }
+    }
+    if (el.id === 'title' && /collection\.html$/.test(location.pathname)) {
+      const p = new URLSearchParams(location.search);
+      if (p.get('type') === 'artist') return p.get('id') || '';
+    }
+    return '';
+  }
+
+  function resolveArtist(aid, name) {
+    if (!artists || !aid || !artists[aid]) return undefined; /* 판정 없음 → 이름 규칙 */
+    const st = artists[aid];
+    if (st.status === 'linked' && st.people_id) return { kind: 'detail', qid: st.people_id, href: PEOPLE + 'person.html?id=' + encodeURIComponent(st.people_id) };
+    if (st.status === 'ambiguous') return { kind: 'search', href: PEOPLE + 'people.html?q=' + encodeURIComponent(String(name || '').trim()) };
+    return null;
+  }
 
   function resolve(name, urnSlug) {
-    if (!map) return null;
+    if (!map || !peopleReady) return null;
     const slug = urnSlug ? String(urnSlug).split(':').pop() : '';
     const byUrn = slug && map.urn && map.urn[slug];
     if (byUrn && byUrn.qid) return { kind: 'detail', qid: byUrn.qid, href: PEOPLE + 'person.html?id=wd-' + byUrn.qid };
@@ -43,7 +73,9 @@
     if (!name || name.length > 60) return;
     const sig = name + '|' + urn;
     if (el.dataset.peopleDone === sig) return;
-    const hit = resolve(name, urn);
+    if (!peopleReady) return;
+    const byArtist = resolveArtist(artistIdOf(el), name);
+    const hit = byArtist !== undefined ? byArtist : resolve(name, urn);
     el.dataset.peopleDone = sig;
     if (!hit) return;
     el.dataset.peopleHref = hit.href;
@@ -101,11 +133,16 @@
     + '.people-detail-link:hover{text-decoration-style:solid}';
   document.head.appendChild(style);
 
-  const ready = fetch(MAP_URL)
+  const probe = fetch(PEOPLE_PROBE, { credentials: 'omit' })
     .then((r) => (r.ok ? r.json() : null))
-    .then((j) => {
+    .then((j) => { peopleReady = !!j && typeof j === 'object'; })
+    .catch(() => { peopleReady = false; });
+
+  const ready = Promise.all([fetch(MAP_URL).then((r) => (r.ok ? r.json() : null)), probe])
+    .then(([j]) => {
       if (!j) return null;
       map = j;
+      artists = j.artists && typeof j.artists === 'object' ? j.artists : null;
       ambiguous = new Set(j.ambiguous || []);
       enhance(document);
       let timer = 0;
@@ -117,5 +154,5 @@
     })
     .catch(() => null);
 
-  window.LetsPeopleLink = { resolve, enhance, ready, PEOPLE };
+  window.LetsPeopleLink = { resolve, resolveArtist, enhance, ready, PEOPLE, isPeopleReady: () => peopleReady };
 })();
