@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T09:38:44+00:00",
+  "checked_at": "2026-12-31T11:46:34+00:00",
   "ok": false,
   "problems": [
     "thumbs 파일이 88,546개에서 6,217개로 줄어듦"
@@ -9,13 +9,13 @@
   "counts": {
     "blobs": 96246,
     "thumbs": 6217,
-    "audio": 727,
+    "audio": 735,
     "originals": 9780
   },
   "base": {
     "blobs": 96246,
     "thumbs": 88546,
-    "audio": 727,
+    "audio": 735,
     "originals": 9780
   },
   "usage_gb": {
