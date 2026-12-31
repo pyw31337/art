@@ -37,6 +37,8 @@ jobs:
         run: pip install --quiet hanja==0.15.1
       - name: 사이트 데이터·작품 페이지 빌드
         run: python scripts/build_site_data.py
+      - name: 원장 연결 v2 (ledger/index.json · 256버킷 이름 샤드 · 렛츠피플 브리지 · 미해결 큐)
+        run: python scripts/build_ledger_links.py
       - name: 배포 파일 고르기
         run: |
           mkdir -p _site

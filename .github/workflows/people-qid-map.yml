@@ -24,16 +24,20 @@ jobs:
           python-version: '3.12'
       - name: QID 매핑 생성
         run: python3 scripts/build_people_qid_map.py
+      - name: 사이트 데이터 빌드 (작가ID별 연결 판정에 필요)
+        run: pip install --quiet hanja==0.15.1 && python3 scripts/build_site_data.py
+      - name: 원장 연결 v2 — 작가ID별 렛츠피플 연결 상태·브리지·미해결 큐
+        run: python3 scripts/build_ledger_links.py
       - name: 매핑·링크 규칙 검증
         run: python3 -m pytest tests/test_people_link.py -q || python3 tests/test_people_link.py
       - name: 매핑 커밋
         run: |
-          git add data/people_qid_map.json && if git diff --cached --quiet; then
+          git add data/people_qid_map.json data/missing-queue.json && if git diff --cached --quiet; then
             echo "매핑 변경 없음"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/people_qid_map.json
+          git add data/people_qid_map.json data/missing-queue.json
           git commit -m "data: 렛츠피플 QID 매핑 재생성 [skip ci]"
           git push origin HEAD:${{ github.ref_name }}
