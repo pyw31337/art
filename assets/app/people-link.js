@@ -7,7 +7,9 @@
    artists 판정을 먼저 따른다: linked=상세, ambiguous=검색, missing=평문.
    렛츠피플 정확 일치 샤드(people/data/search/exact/)를 읽지 못하면 링크를 만들지 않고 평문으로 둔다.
    v3: 작가ID 를 모르는 이름 요소도 artist_names(작가 이름별 검증 판정)가 missing 이면 평문, ambiguous 면 검색.
-   URN 슬러그(urn:people:person:historical:<slug>)만 있는 인물은 매핑의 urn 표로 QID 를 찾는다. */
+   URN 슬러그(urn:people:person:historical:<slug>)만 있는 인물은 매핑의 urn 표로 QID 를 찾는다.
+   링크 직전에 렛츠피플 ledger/index.json 의 id_pattern 과 redirects 를 확인한다.
+   retired ID 는 canonical ID 로 바꾸고, 확인할 수 없으면 평문으로 둔다. */
 (() => {
   'use strict';
   const PEOPLE = 'https://pyw31337.github.io/people/';
@@ -21,6 +23,77 @@
   let artists = null; /* 작가ID → {status, people_id} (원장 연결 v2) */
   let peopleReady = false; /* 렛츠피플 샤드를 실제로 읽었을 때만 true */
   const PEOPLE_PROBE = PEOPLE + 'data/search/exact/00.json';
+  const PENDING = { kind: 'pending' };
+  let idPattern = null;
+  let redirectTemplate = '';
+  let redirectEnabled = false;
+  const redirectShards = new Map();
+  let refreshTimer = null;
+
+  function scheduleRefresh() {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => enhance(document), 30);
+  }
+
+  function redirectBucket(id) {
+    /* 렛츠피플 profile-aliases 버킷: 문자 코드의 합 % 64 */
+    let n = 0;
+    for (const ch of Array.from(String(id))) n += ch.codePointAt(0);
+    return (n % 64).toString(16).padStart(2, '0');
+  }
+
+  function loadRedirectShard(key) {
+    if (redirectShards.has(key)) return redirectShards.get(key);
+    const state = { status: 'loading', data: null };
+    redirectShards.set(key, state);
+    fetch(PEOPLE + redirectTemplate.replace('{shard}', key), { credentials: 'omit' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (j && typeof j === 'object' && !Array.isArray(j)) {
+          state.status = 'ok';
+          state.data = j;
+        } else state.status = 'error';
+      })
+      .catch(() => { state.status = 'error'; })
+      .then(scheduleRefresh);
+    return state;
+  }
+
+  function detail(id, legacyQid) {
+    if (!peopleReady || !idPattern || !id) return null;
+    let cur = String(id);
+    const seen = new Set();
+    while (true) {
+      if (seen.has(cur)) return null;
+      seen.add(cur);
+      if (redirectEnabled) {
+        const sh = loadRedirectShard(redirectTemplate.includes('{shard}') ? redirectBucket(cur) : 'all');
+        if (sh.status === 'loading') return PENDING;
+        if (sh.status !== 'ok') return null;
+        if (Object.prototype.hasOwnProperty.call(sh.data, cur)) {
+          const next = sh.data[cur];
+          if (typeof next !== 'string' || !next) return null;
+          cur = next;
+          continue;
+        }
+      }
+      break;
+    }
+    if (!idPattern.test(cur)) return null;
+    if (legacyQid && cur === id && /^Q[1-9]\d*$/.test(legacyQid)) {
+      return { kind: 'detail', qid: legacyQid, href: PEOPLE + 'person.html?id=wd-' + legacyQid };
+    }
+    return { kind: 'detail', qid: cur, href: PEOPLE + 'person.html?id=' + encodeURIComponent(cur) };
+  }
+
+  function legacyDetail(value) {
+    const v = String(value || '');
+    return /^Q[1-9]\d*$/.test(v) ? detail('wd-' + v, v) : detail(v);
+  }
+
+  function publicHit(hit) {
+    return hit === PENDING ? null : hit;
+  }
 
   function artistIdOf(el) {
     if (!el || !el.getAttribute) return '';
@@ -40,7 +113,7 @@
   function resolveArtist(aid, name) {
     if (!artists || !aid || !artists[aid]) return undefined; /* 판정 없음 → 이름 규칙 */
     const st = artists[aid];
-    if (st.status === 'linked' && st.people_id) return { kind: 'detail', qid: st.people_id, href: PEOPLE + 'person.html?id=' + encodeURIComponent(st.people_id) };
+    if (st.status === 'linked' && st.people_id) return detail(st.people_id);
     if (st.status === 'ambiguous') return { kind: 'search', href: PEOPLE + 'people.html?q=' + encodeURIComponent(String(name || '').trim()) };
     return null;
   }
@@ -55,11 +128,11 @@
     }
     const slug = urnSlug ? String(urnSlug).split(':').pop() : '';
     const byUrn = slug && map.urn && map.urn[slug];
-    if (byUrn && byUrn.qid) return { kind: 'detail', qid: byUrn.qid, href: PEOPLE + 'person.html?id=wd-' + byUrn.qid };
+    if (byUrn && byUrn.qid) return legacyDetail(byUrn.qid);
     const key = norm(name);
     if (!key) return null;
     const qid = map.names && map.names[key];
-    if (qid) return { kind: 'detail', qid, href: PEOPLE + 'person.html?id=wd-' + qid };
+    if (qid) return legacyDetail(qid);
     if (ambiguous.has(key)) return { kind: 'search', href: PEOPLE + 'people.html?q=' + encodeURIComponent(String(name).trim()) };
     return null; /* 없으면 무링크 */
   }
@@ -83,6 +156,7 @@
     if (!peopleReady) return;
     const byArtist = resolveArtist(artistIdOf(el), name);
     const hit = byArtist !== undefined ? byArtist : resolve(name, urn);
+    if (hit === PENDING) return; /* 리다이렉트를 확인할 때까지 평문 유지 */
     el.dataset.peopleDone = sig;
     if (!hit) return;
     el.dataset.peopleHref = hit.href;
@@ -145,7 +219,18 @@
     .then((j) => { peopleReady = !!j && typeof j === 'object'; })
     .catch(() => { peopleReady = false; });
 
-  const ready = Promise.all([fetch(MAP_URL).then((r) => (r.ok ? r.json() : null)), probe])
+  const ledger = fetch(PEOPLE + 'ledger/index.json', { credentials: 'omit' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => {
+      const person = j && j.kinds && j.kinds.person;
+      if (!person || typeof person.id_pattern !== 'string' || typeof person.redirects !== 'string' || !person.redirects) return;
+      idPattern = new RegExp(person.id_pattern);
+      redirectTemplate = person.redirects;
+      redirectEnabled = true;
+    })
+    .catch(() => { idPattern = null; });
+
+  const ready = Promise.all([fetch(MAP_URL).then((r) => (r.ok ? r.json() : null)), probe, ledger])
     .then(([j]) => {
       if (!j) return null;
       map = j;
@@ -161,5 +246,9 @@
     })
     .catch(() => null);
 
-  window.LetsPeopleLink = { resolve, resolveArtist, enhance, ready, PEOPLE, isPeopleReady: () => peopleReady };
+  window.LetsPeopleLink = {
+    resolve: (name, urnSlug) => publicHit(resolve(name, urnSlug)),
+    resolveArtist: (aid, name) => publicHit(resolveArtist(aid, name)),
+    enhance, ready, PEOPLE, isPeopleReady: () => peopleReady
+  };
 })();

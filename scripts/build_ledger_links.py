@@ -288,8 +288,8 @@ def resolve_artists(artists, profiles, overrides, qmap, by_name, people_ok):
         if not people_ok:
             out[aid] = {**res, "reason": "owner_shard_unavailable"}
             continue
-        if qid and ("wd-" + qid) in PEOPLE_IDS:
-            out[aid] = {"status": "linked", "people_id": "wd-" + qid, "via": "artist_qid"}
+        if qid and canonical_people_id("wd-" + qid) in PEOPLE_IDS:
+            out[aid] = {"status": "linked", "people_id": canonical_people_id("wd-" + qid), "via": "artist_qid"}
             continue
         found: set[str] = set()
         for k in keys:
@@ -300,7 +300,7 @@ def resolve_artists(artists, profiles, overrides, qmap, by_name, people_ok):
             continue
         if len(found) == 1 and not blocked:
             pid = next(iter(found))
-            if qid and pid.startswith("wd-Q") and pid != "wd-" + qid:
+            if qid and pid.startswith("wd-Q") and pid != canonical_people_id("wd-" + qid):
                 out[aid] = {**res, "reason": "qid_conflict", "candidates": [candidate_view(pid)]}
                 continue
             ok, why = verify_name_match(a, pid)
@@ -440,6 +440,275 @@ def validate_missing_queue(doc: dict[str, Any]) -> None:
                 raise ValueError(f"모호한 항목에 candidates 가 없다: {it['name']}")
 
 
+PEOPLE_INDEX = BASE + "people/ledger/index.json"
+DEFAULT_PEOPLE_ID_PATTERN = r"^(?:wd-Q[1-9]\d*|p-[0-9a-f]{12}|elite-[0-9a-f]{12}|dart-[0-9a-f]{10}|na-[A-Z0-9]+|hr-[A-Z0-9]+|exec-[a-z0-9-]+|med-[a-z0-9_-]+|med_[0-9]+)$"
+PEOPLE_REDIRECTS: dict[str, str] = {}
+PEOPLE_ID_PATTERN = DEFAULT_PEOPLE_ID_PATTERN
+PEOPLE_REDIRECT_TEMPLATE = "data/profile-aliases/{shard}.json"
+
+
+def canonical_people_id(pid: str, redirects: dict[str, str] | None = None) -> str:
+    """retired ID → 최종 canonical ID. 순환하거나 잘못된 리다이렉트는 빌드를 중단한다."""
+    redirects = PEOPLE_REDIRECTS if redirects is None else redirects
+    seen = set()
+    cur = pid
+    while cur in redirects:
+        if cur in seen:
+            raise ValueError(f"렛츠피플 리다이렉트 순환: {pid}")
+        seen.add(cur)
+        nxt = redirects[cur]
+        if not isinstance(nxt, str) or not nxt:
+            raise ValueError(f"렛츠피플 리다이렉트 대상 오류: {cur} → {nxt}")
+        cur = nxt
+    return cur
+
+
+def valid_people_id(pid: Any, pattern: str | None = None) -> bool:
+    return isinstance(pid, str) and re.fullmatch(pattern or PEOPLE_ID_PATTERN, pid) is not None
+
+
+def load_people_metadata(cache: Path | None) -> dict[str, Any]:
+    sidecar = Path(str(cache) + ".meta.json") if cache else None
+    if sidecar and sidecar.exists():
+        meta = load_json(sidecar, None)
+        if isinstance(meta, dict):
+            return meta
+
+    def get(url: str) -> Any:
+        last = None
+        for _ in range(3):
+            try:
+                return fetch_json(url)
+            except Exception as e:
+                last = e
+        raise RuntimeError(f"렛츠피플 원장 정보를 읽을 수 없다: {url}: {last}")
+
+    index = get(PEOPLE_INDEX)
+    person = (index.get("kinds") or {}).get("person") if isinstance(index, dict) else None
+    if not isinstance(person, dict) or not person.get("id_pattern") or not person.get("redirects"):
+        raise RuntimeError("렛츠피플 ledger/index.json 에 person.id_pattern 또는 redirects 가 없다")
+    pattern = person["id_pattern"]
+    re.compile(pattern)
+    template = person["redirects"]
+    base = BASE + "people/"
+
+    def bucket(i: int) -> dict[str, str]:
+        url = base + template.replace("{shard}", f"{i:02x}") if "{shard}" in template else base + template
+        data = get(url)
+        if not isinstance(data, dict) or not all(isinstance(k, str) and isinstance(v, str) and v for k, v in data.items()):
+            raise RuntimeError(f"렛츠피플 리다이렉트 형식 오류: {url}")
+        return data
+
+    # 렛츠피플 profile-aliases 는 sum(ord(id)) % 64 의 64개 버킷이다.
+    count = 64 if "{shard}" in template else 1
+    merged: dict[str, str] = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
+        for data in ex.map(bucket, range(count)):
+            for k, v in data.items():
+                if k in merged and merged[k] != v:
+                    raise RuntimeError(f"렛츠피플 리다이렉트 충돌: {k}")
+                merged[k] = v
+    meta = {"id_pattern": pattern, "redirects_template": template, "redirects": merged}
+    if sidecar:
+        sidecar.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    return meta
+
+
+def canonicalize_name_index(by_name: dict[str, set[str]], labels: dict[str, set[str]]) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
+    """이름 샤드 안의 retired ID 를 canonical ID 로 합치고, 규격에 없는 ID 는 제외한다."""
+    out: dict[str, set[str]] = defaultdict(set)
+    out_labels: dict[str, set[str]] = defaultdict(set)
+    invalid = set()
+    pattern = re.compile(PEOPLE_ID_PATTERN)
+    for name, ids in by_name.items():
+        for pid in ids:
+            cur = canonical_people_id(pid)
+            if pattern.fullmatch(cur):
+                out[name].add(cur)
+            else:
+                invalid.add(cur)
+    for pid in sorted(set(labels) | set(PEOPLE_ROWS)):
+        cur = canonical_people_id(pid)
+        if not pattern.fullmatch(cur):
+            continue
+        out_labels[cur].update(labels.get(pid, set()))
+    old_rows = PEOPLE_ROWS.copy()
+    PEOPLE_ROWS.clear()
+    # canonical 행이 있으면 그 정보를 우선한다.
+    for pid, row in old_rows.items():
+        cur = canonical_people_id(pid)
+        if pattern.fullmatch(cur) and (cur not in PEOPLE_ROWS or pid == cur):
+            copied = list(row)
+            copied[0] = cur
+            PEOPLE_ROWS[cur] = copied
+    if invalid:
+        print(f"렛츠피플 id_pattern 에 맞지 않는 ID {len(invalid)}건 제외", file=sys.stderr)
+    return out, out_labels
+
+
+def canonicalize_existing(qmap: dict[str, Any], bridge: dict[str, Any] | None = None) -> dict[str, Any]:
+    """이전 빌드의 매핑과 브리지에 남은 retired ID 를 canonical ID 로 바꾼다."""
+    changes: dict[str, str] = {}
+    counts = {"bridge": 0, "artists": 0, "names": 0, "urn": 0}
+
+    def fix(pid: str, section: str) -> str:
+        cur = canonical_people_id(pid)
+        if cur != pid:
+            if not valid_people_id(cur):
+                raise ValueError(f"canonical ID 형식 오류: {pid} → {cur}")
+            changes[pid] = cur
+            counts[section] += 1
+        return cur
+
+    def legacy(value: str, section: str) -> str:
+        # 기존 names·urn 은 Q… 형태, 그 밖의 인물은 전체 ID 를 쓴다.
+        pid = "wd-" + value if WD.match(value) else value
+        cur = fix(pid, section)
+        if cur == pid:
+            return value
+        return cur[3:] if cur.startswith("wd-Q") else cur
+
+    for aid, st in (qmap.get("artists") or {}).items():
+        if isinstance(st, dict) and st.get("people_id"):
+            st["people_id"] = fix(st["people_id"], "artists")
+    for name, value in (qmap.get("names") or {}).items():
+        if isinstance(value, str) and value:
+            qmap["names"][name] = legacy(value, "names")
+    for value in (qmap.get("urn") or {}).values():
+        if isinstance(value, dict) and isinstance(value.get("qid"), str) and value["qid"]:
+            value["qid"] = legacy(value["qid"], "urn")
+
+    if isinstance(bridge, dict) and isinstance(bridge.get("by_artist_id"), dict):
+        for aid, link in bridge["by_artist_id"].items():
+            if isinstance(link, dict) and link.get("people_id"):
+                old = link["people_id"]
+                cur = fix(old, "bridge")
+                if cur != old:
+                    link["people_id"] = cur
+                    link["people_url"] = f"people/person.html?id={cur}"
+        if isinstance(bridge.get("by_people_id"), dict):
+            merged: dict[str, list[dict[str, Any]]] = {}
+            for pid, rows in bridge["by_people_id"].items():
+                cur = canonical_people_id(pid)
+                target = merged.setdefault(cur, [])
+                for row in rows:
+                    if not any(x.get("id") == row.get("id") for x in target):
+                        target.append(row)
+            for rows in merged.values():
+                rows.sort(key=lambda x: (-(x.get("count") or 0), x.get("id") or ""))
+            bridge["by_people_id"] = merged
+    return {"counts": counts, "changes": changes}
+
+
+def queue_history_ids(it: dict[str, Any]) -> list[str]:
+    ids = queue_artist_ids(it)
+    ext = it.get("ext") if isinstance(it.get("ext"), dict) else {}
+    for prev in ext.get("resolved_artists") or []:
+        aid = str(prev.get("artist_id") or "")
+        if aid and aid not in ids:
+            ids.append(aid)
+    return ids
+
+
+def close_resolved_queue(items: list[dict[str, Any]], prev_items: list[Any], links: dict[str, dict[str, Any]],
+                         artists: list[dict[str, Any]], today: str) -> list[dict[str, Any]]:
+    """이전에 큐에 있던 항목이 연결되면 status=resolved 로 보존한다.
+    렛츠 허브는 items 만 읽고, resolved 항목을 허브의 closed_items 로 옮긴다."""
+    artist_by_id = {a["id"]: a for a in artists}
+    active = {it["id"]: it for it in items}
+    closed: dict[str, dict[str, Any]] = {}
+
+    def linked(aid: str) -> bool:
+        return aid in artist_by_id and (links.get(aid) or {}).get("status") == "linked"
+
+    for prev in prev_items:
+        if not isinstance(prev, dict):
+            continue
+        history = queue_history_ids(prev)
+        name = str(prev.get("name") or "")
+        item_id = queue_id("art", "person", name)
+        resolved = [aid for aid in history if linked(aid)]
+        if not resolved:
+            continue
+
+        # 같은 이름의 일부가 아직 미해결이면 미해결 항목 하나만 유지하고 해결된 작가를 기록한다.
+        if item_id in active:
+            current = active[item_id]
+            present = set(queue_artist_ids(current))
+            partial = current["ext"].setdefault("resolved_artists", [])
+            for aid in resolved:
+                if aid not in present and not any(x["artist_id"] == aid for x in partial):
+                    partial.append({"artist_id": aid, "target_id": canonical_people_id(links[aid]["people_id"]),
+                                    "via": links[aid].get("via")})
+            if not partial:
+                current["ext"].pop("resolved_artists", None)
+            continue
+
+        # 작가 이름이 바뀌어 다른 ID 로 미해결 큐에 들어간 경우는 새 항목을 따른다.
+        active_artists = {aid for it in items for aid in queue_artist_ids(it)}
+        if any(aid in active_artists for aid in history):
+            continue
+
+        row = copy.deepcopy(prev)
+        ext = row.setdefault("ext", {})
+        resolved_links = []
+        for aid in resolved:
+            link = links[aid]
+            resolved_links.append({"artist_id": aid, "target_id": canonical_people_id(link["people_id"]),
+                                   "via": link.get("via")})
+        row["id"] = item_id
+        row["status"] = "resolved"
+        if prev.get("status") != "resolved":
+            ext["previous_status"] = prev.get("status") or "open"
+            ext["resolved_at"] = today
+            row["last_seen"] = today
+        ext.pop("resolved_artists", None)
+
+        for d in ext.get("artists") or []:
+            aid = str(d.get("artist_id"))
+            if linked(aid):
+                d["status"] = "resolved"
+                d["target_id"] = canonical_people_id(links[aid]["people_id"])
+            if d.get("raw_id"):
+                d["raw_id"] = canonical_people_id(d["raw_id"])
+
+        if row.get("raw_id") and not str(row["raw_id"]).startswith("a-"):
+            row["raw_id"] = canonical_people_id(row["raw_id"])
+        if ext.get("qid"):
+            ext["qid"] = canonical_people_id(ext["qid"])
+        if isinstance(row.get("candidates"), list):
+            cands = []
+            for c in row["candidates"]:
+                c = copy.deepcopy(c)
+                cur = canonical_people_id(c["id"])
+                if cur != c["id"] and cur in PEOPLE_ROWS:
+                    c = candidate_view(cur)
+                else:
+                    c["id"] = cur
+                if not any(x["id"] == c["id"] for x in cands):
+                    cands.append(c)
+            row["candidates"] = cands
+            if "candidates_count" in ext:
+                ext["candidates_count"] = len(cands)
+
+        targets = list(dict.fromkeys(x["target_id"] for x in resolved_links))
+        if len(targets) == 1:
+            ext["target_id"] = targets[0]
+        else:
+            ext.pop("target_id", None)
+        if len(resolved_links) > 1:
+            ext["resolved_links"] = resolved_links
+        else:
+            ext.pop("resolved_links", None)
+            ext["via"] = resolved_links[0]["via"]
+        if len(resolved_links) > 1:
+            ext.pop("via", None)
+        if item_id in closed:
+            raise ValueError(f"resolved 큐 항목 중복: {item_id}")
+        closed[item_id] = row
+    return sorted(items + list(closed.values()), key=lambda x: (-x["count"], x["name"]))
+
+
 PEOPLE_IDS: set[str] = set()
 PEOPLE_ROWS: dict[str, list[Any]] = {}
 
@@ -469,7 +738,24 @@ def main() -> int:
     map_path = Path(args.map_out)
     qmap = load_json(map_path, {}) or {}
 
-    by_name, labels, people_ok = people_index(Path(args.people_cache) if args.people_cache else None)
+    global PEOPLE_REDIRECTS, PEOPLE_ID_PATTERN, PEOPLE_REDIRECT_TEMPLATE
+    cache = Path(args.people_cache) if args.people_cache else None
+    by_name, labels, people_ok = people_index(cache)
+    redirect_report: dict[str, Any] = {"counts": {}, "changes": {}}
+    if people_ok:
+        meta = load_people_metadata(cache)
+        PEOPLE_REDIRECTS = meta["redirects"]
+        PEOPLE_ID_PATTERN = meta["id_pattern"]
+        PEOPLE_REDIRECT_TEMPLATE = meta["redirects_template"]
+        by_name, labels = canonicalize_name_index(by_name, labels)
+        previous_bridge = load_json(out_dir / "people-bridge.json", {}) or {}
+        redirect_report = canonicalize_existing(qmap, previous_bridge)
+        if previous_bridge and redirect_report["counts"].get("bridge"):
+            (out_dir / "people-bridge.json").write_text(json.dumps(previous_bridge, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    elif (qmap or Path(args.missing_out).exists()):
+        # 렛츠피플을 읽지 못하면 기존 연결·해결 기록을 미해결로 덮어쓰지 않는다.
+        # 리다이렉트를 확인할 수 없는 상태에서 새 링크를 발행하지도 않는다.
+        raise SystemExit("렛츠피플 이름 샤드를 읽을 수 없어 기존 연결 데이터를 유지하고 빌드를 중단한다")
     PEOPLE_IDS = set(labels) | {pid for s in by_name.values() for pid in s}
 
     links = resolve_artists(artists, profiles, overrides, qmap, by_name, people_ok)
@@ -492,7 +778,11 @@ def main() -> int:
         if link.get("qid"):
             entry["qid"] = link["qid"]
         if link["status"] == "linked":
-            entry["people_id"] = link["people_id"]
+            pid = canonical_people_id(link["people_id"])
+            if not valid_people_id(pid):
+                raise ValueError(f"렛츠피플 id_pattern 에 맞지 않는 연결 ID: {pid}")
+            link["people_id"] = pid
+            entry["people_id"] = pid
         for k in (a.get("name"), a.get("name_en")):
             if k:
                 add_entry(a_buckets, k, entry, cap=10)
@@ -554,12 +844,17 @@ def main() -> int:
         "counts": {"artists": len(artists), "linked": linked, "ambiguous": ambiguous_n, "missing": len(artists) - linked - ambiguous_n},
         "by_people_id": {k: by_people[k] for k in sorted(by_people)},
         "by_artist_id": {k: by_artist[k] for k in sorted(by_artist)},
+        "people_id_pattern": PEOPLE_ID_PATTERN,
+        "people_redirects": PEOPLE_REDIRECT_TEMPLATE,
+        "redirect_changes": redirect_report["changes"],
     }
     (out_dir / "people-bridge.json").write_text(json.dumps(bridge_doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     # ---- 화면용 매핑 확장 (기존 names/ambiguous/urn 은 그대로 둔다)
     if people_ok:
         qmap["artists"] = {k: artist_states[k] for k in sorted(artist_states)}
+        qmap["people_id_pattern"] = PEOPLE_ID_PATTERN
+        qmap["people_redirects"] = "people/" + PEOPLE_REDIRECT_TEMPLATE
         qmap["artists_rule"] = "linked=렛츠피플 상세(people_id), ambiguous=동명이인(검색), missing=평문"
         qmap["people_exact"] = "people/data/search/exact/{shard}.json"
         # 작가ID 를 모르는 이름 요소용: 렛츠아트 작가 이름(정규화) → 그 이름의 작가들이 모두 linked 일 때만 linked
@@ -614,13 +909,14 @@ def main() -> int:
         }
         # raw_id: 기존에 참조하던 대상(렛츠피플) ID. 렛츠아트 작가 ID 는 ext.artist_id 에 둔다.
         if link.get("qid"):
-            row["raw_id"] = link["qid"]
-            ext["qid"] = link["qid"]
+            row["raw_id"] = canonical_people_id(link["qid"])
+            ext["qid"] = row["raw_id"]
         if link.get("candidates") or status == "ambiguous":
             row["candidates"] = list(link.get("candidates") or [])
             ext["candidates_count"] = len(row["candidates"])
         items.append(row)
     items = merge_queue_rows(items)
+    items = close_resolved_queue(items, prev_items, links, artists, today)
     mq = {
         "schema": "lets.missing_queue.v1",
         "service": "art",
@@ -634,7 +930,9 @@ def main() -> int:
 
     print(json.dumps({
         "artists": len(artists), "linked": linked, "ambiguous": ambiguous_n,
-        "missing_queue_items": len(items), "artwork": w_count,
+        "missing_queue_items": len(items),
+        "resolved_queue_items": sum(1 for it in items if it["status"] == "resolved"),
+        "redirected_entries": redirect_report["counts"], "artwork": w_count,
         "artist_keys": art_keys, "artwork_keys": work_keys, "people_reachable": people_ok,
     }, ensure_ascii=False))
     return 0
