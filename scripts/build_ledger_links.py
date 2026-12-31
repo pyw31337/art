@@ -610,8 +610,14 @@ def queue_history_ids(it: dict[str, Any]) -> list[str]:
     return ids
 
 
+def write_queue(path: Path, mq: dict[str, Any], validate: bool = True) -> None:
+    if validate:
+        validate_missing_queue(mq)
+    path.write_text(json.dumps(mq, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def close_resolved_queue(items: list[dict[str, Any]], prev_items: list[Any], links: dict[str, dict[str, Any]],
-                         artists: list[dict[str, Any]], today: str) -> list[dict[str, Any]]:
+                         artists: list[dict[str, Any]], today: str, resolved_at: str | None = None) -> list[dict[str, Any]]:
     """이전에 큐에 있던 항목이 연결되면 status=resolved 로 보존한다.
     렛츠 허브는 items 만 읽고, resolved 항목을 허브의 closed_items 로 옮긴다."""
     artist_by_id = {a["id"]: a for a in artists}
@@ -660,7 +666,7 @@ def close_resolved_queue(items: list[dict[str, Any]], prev_items: list[Any], lin
         row["status"] = "resolved"
         if prev.get("status") != "resolved":
             ext["previous_status"] = prev.get("status") or "open"
-            ext["resolved_at"] = today
+            ext["resolved_at"] = resolved_at or today
             row["last_seen"] = today
         ext.pop("resolved_artists", None)
 
@@ -713,6 +719,66 @@ PEOPLE_IDS: set[str] = set()
 PEOPLE_ROWS: dict[str, list[Any]] = {}
 
 
+RESOLVED_RETENTION_DAYS = 30
+
+
+def parse_kst(value: Any) -> datetime.datetime:
+    d = datetime.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=KST)
+    return d.astimezone(KST)
+
+
+def prune_resolved_queue(items: list[dict[str, Any]], now: datetime.datetime) -> tuple[list[dict[str, Any]], int]:
+    """해결된 지 30일이 지난 resolved 항목만 지운다. 30일 이하와 시각을 알 수 없는 항목은 유지한다."""
+    kept = []
+    removed = 0
+    for it in items:
+        if it.get("status") == "resolved":
+            raw = (it.get("ext") or {}).get("resolved_at")
+            try:
+                resolved_at = parse_kst(raw)
+            except (ValueError, TypeError):
+                print(f"::warning::해결 시각을 알 수 없어 큐 항목을 유지한다: {it.get('id')} ({raw})", file=sys.stderr)
+                kept.append(it)
+                continue
+            if now - resolved_at > datetime.timedelta(days=RESOLVED_RETENTION_DAYS):
+                removed += 1
+                continue
+        kept.append(it)
+    return kept, removed
+
+
+def restore_saved_links(artists, profiles, overrides, qmap) -> dict[str, dict[str, Any]]:
+    """커밋된 data/people_qid_map.json 에서 마지막으로 성공한 연결을 그대로 복원한다."""
+    saved = qmap.get("artists") if isinstance(qmap.get("artists"), dict) else {}
+    out: dict[str, dict[str, Any]] = {}
+    for a in artists:
+        aid = a["id"]
+        st = saved.get(aid) if isinstance(saved.get(aid), dict) else None
+        prof = profiles.get(aid) if isinstance(profiles.get(aid), dict) else {}
+        qid = overrides[aid] if aid in overrides else prof.get("qid")
+        qid = qid if isinstance(qid, str) and WD.match(qid) else None
+        if st and st.get("status") == "linked" and st.get("people_id"):
+            pid = st["people_id"]
+            via = st.get("via")
+            if not via:
+                # via 를 저장하기 전의 매핑에서 복원할 때
+                via = "artist_qid" if qid and pid == "wd-" + qid else (
+                    "people_name_shard_p" if pid.startswith("p-") else "people_name_shard")
+            out[aid] = {"status": "linked", "people_id": pid, "via": via}
+        elif st:
+            out[aid] = copy.deepcopy(st)
+            if qid:
+                out[aid]["qid"] = "wd-" + qid
+        else:
+            # 장애 중 추가된 작가는 다음 정상 빌드에서 판정한다.
+            out[aid] = {"status": "missing", "reason": "owner_shard_unavailable"}
+            if qid:
+                out[aid]["qid"] = "wd-" + qid
+    return out
+
+
 def main() -> int:
     global PEOPLE_IDS
     ap = argparse.ArgumentParser()
@@ -740,25 +806,56 @@ def main() -> int:
 
     global PEOPLE_REDIRECTS, PEOPLE_ID_PATTERN, PEOPLE_REDIRECT_TEMPLATE
     cache = Path(args.people_cache) if args.people_cache else None
-    by_name, labels, people_ok = people_index(cache)
     redirect_report: dict[str, Any] = {"counts": {}, "changes": {}}
-    if people_ok:
+    previous_queue = load_json(Path(args.missing_out), {}) or {}
+    people_ok = False
+    failure = ""
+    failure_code = "owner_ledger_unavailable"
+    try:
+        # 원장 인덱스를 먼저 확인하고, 모든 원천을 읽은 뒤에만 기존 매핑을 바꾼다.
+        failure_code = "owner_ledger_or_redirects_unavailable"
         meta = load_people_metadata(cache)
+        failure_code = "owner_name_shards_unavailable"
+        by_name, labels, people_ok = people_index(cache)
+        if not people_ok:
+            raise RuntimeError("렛츠피플 이름 샤드를 읽을 수 없다")
+        failure_code = "owner_redirects_invalid"
         PEOPLE_REDIRECTS = meta["redirects"]
         PEOPLE_ID_PATTERN = meta["id_pattern"]
         PEOPLE_REDIRECT_TEMPLATE = meta["redirects_template"]
         by_name, labels = canonicalize_name_index(by_name, labels)
         previous_bridge = load_json(out_dir / "people-bridge.json", {}) or {}
-        redirect_report = canonicalize_existing(qmap, previous_bridge)
-        if previous_bridge and redirect_report["counts"].get("bridge"):
-            (out_dir / "people-bridge.json").write_text(json.dumps(previous_bridge, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    elif (qmap or Path(args.missing_out).exists()):
-        # 렛츠피플을 읽지 못하면 기존 연결·해결 기록을 미해결로 덮어쓰지 않는다.
-        # 리다이렉트를 확인할 수 없는 상태에서 새 링크를 발행하지도 않는다.
-        raise SystemExit("렛츠피플 이름 샤드를 읽을 수 없어 기존 연결 데이터를 유지하고 빌드를 중단한다")
-    PEOPLE_IDS = set(labels) | {pid for s in by_name.values() for pid in s}
+        candidate_map = copy.deepcopy(qmap)
+        redirect_report = canonicalize_existing(candidate_map, previous_bridge)
+        qmap = candidate_map
+    except Exception as e:
+        people_ok = False
+        failure = f"{type(e).__name__}: {e}"
 
-    links = resolve_artists(artists, profiles, overrides, qmap, by_name, people_ok)
+    checked_at = now.isoformat(timespec="seconds")
+    if people_ok:
+        PEOPLE_IDS = set(labels) | {pid for s_ in by_name.values() for pid in s_}
+        links = resolve_artists(artists, profiles, overrides, qmap, by_name, people_ok)
+        sync = {"status": "ok", "checked_at": checked_at, "last_successful_at": checked_at, "warnings": []}
+    else:
+        PEOPLE_REDIRECTS = {}
+        PEOPLE_ID_PATTERN = qmap.get("people_id_pattern") or DEFAULT_PEOPLE_ID_PATTERN
+        saved_template = qmap.get("people_redirects") or ""
+        PEOPLE_REDIRECT_TEMPLATE = saved_template[len("people/"):] if saved_template.startswith("people/") else "data/profile-aliases/{shard}.json"
+        redirect_report = {"counts": {}, "changes": {}}
+        links = restore_saved_links(artists, profiles, overrides, qmap)
+        message = f"렛츠피플 원장을 읽을 수 없어 마지막 연결 결과를 유지하고 재분류와 리다이렉트 정리를 건너뛴다. ({failure})"
+        print("::warning::" + message.replace("\n", " "), file=sys.stderr)
+        prev_ext = previous_queue.get("ext") if isinstance(previous_queue, dict) else {}
+        prev_sync = prev_ext.get("people_sync") if isinstance(prev_ext, dict) else {}
+        last_success = qmap.get("ledger_last_successful_at") or (prev_sync or {}).get("last_successful_at") or (
+            previous_queue.get("updated_at") if isinstance(previous_queue, dict) else None)
+        sync = {
+            "status": "preserved",
+            "checked_at": checked_at,
+            "last_successful_at": last_success,
+            "warnings": [{"code": failure_code, "message": message}],
+        }
 
     # ---- art_artist 샤드 + 브리지
     a_buckets = new_buckets()
@@ -779,14 +876,14 @@ def main() -> int:
             entry["qid"] = link["qid"]
         if link["status"] == "linked":
             pid = canonical_people_id(link["people_id"])
-            if not valid_people_id(pid):
+            if people_ok and not valid_people_id(pid):
                 raise ValueError(f"렛츠피플 id_pattern 에 맞지 않는 연결 ID: {pid}")
             link["people_id"] = pid
             entry["people_id"] = pid
         for k in (a.get("name"), a.get("name_en")):
             if k:
                 add_entry(a_buckets, k, entry, cap=10)
-        artist_states[aid] = {k: v for k, v in link.items() if k in ("status", "people_id", "reason")}
+        artist_states[aid] = {k: v for k, v in link.items() if k in ("status", "people_id", "reason", "via")}
         if link["status"] == "linked":
             pid = link["people_id"]
             by_artist[aid] = {"people_id": pid, "people_url": f"people/person.html?id={pid}", "via": link.get("via")}
@@ -830,6 +927,7 @@ def main() -> int:
                 "people_reachable": people_ok,
             }
         },
+        "ext": {"people_sync": sync},
     }
     (out_dir / "index.json").write_text(json.dumps(index_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -847,12 +945,14 @@ def main() -> int:
         "people_id_pattern": PEOPLE_ID_PATTERN,
         "people_redirects": PEOPLE_REDIRECT_TEMPLATE,
         "redirect_changes": redirect_report["changes"],
+        "ext": {"people_sync": sync},
     }
     (out_dir / "people-bridge.json").write_text(json.dumps(bridge_doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     # ---- 화면용 매핑 확장 (기존 names/ambiguous/urn 은 그대로 둔다)
     if people_ok:
         qmap["artists"] = {k: artist_states[k] for k in sorted(artist_states)}
+        qmap["ledger_last_successful_at"] = checked_at
         qmap["people_id_pattern"] = PEOPLE_ID_PATTERN
         qmap["people_redirects"] = "people/" + PEOPLE_REDIRECT_TEMPLATE
         qmap["artists_rule"] = "linked=렛츠피플 상세(people_id), ambiguous=동명이인(검색), missing=평문"
@@ -868,6 +968,29 @@ def main() -> int:
         map_path.write_text(json.dumps(qmap, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
 
     # ---- 미해결 큐 (표준 lets.missing_queue.v1, 계약 5.1.1)
+    if not people_ok:
+        # 큐 항목은 재분류하거나 정리하지 않고, 경고 메타 정보만 기록한다.
+        if isinstance(previous_queue, dict) and isinstance(previous_queue.get("items"), list):
+            mq = copy.deepcopy(previous_queue)
+        else:
+            mq = {"schema": "lets.missing_queue.v1", "service": "art", "updated_at": checked_at, "items": []}
+        mq["people_ledger_reachable"] = False
+        if not isinstance(mq.get("ext"), dict):
+            mq["ext"] = {}
+        mq["ext"]["people_sync"] = sync
+        write_queue(Path(args.missing_out), mq, validate=False)
+        items = mq["items"]
+        removed_resolved = 0
+        print(json.dumps({
+            "artists": len(artists), "linked": linked, "ambiguous": ambiguous_n,
+            "missing_queue_items": len(items),
+            "resolved_queue_items": sum(1 for it in items if it.get("status") == "resolved"),
+            "removed_resolved": removed_resolved,
+            "redirected_entries": redirect_report["counts"], "artwork": w_count,
+            "artist_keys": art_keys, "artwork_keys": work_keys, "people_reachable": False,
+        }, ensure_ascii=False))
+        return 0
+
     prev = load_json(Path(args.missing_out), {}) or {}
     prev_items = prev.get("items") if isinstance(prev, dict) and isinstance(prev.get("items"), list) else []
     if isinstance(prev, dict) and prev.get("queue"):
@@ -916,7 +1039,8 @@ def main() -> int:
             ext["candidates_count"] = len(row["candidates"])
         items.append(row)
     items = merge_queue_rows(items)
-    items = close_resolved_queue(items, prev_items, links, artists, today)
+    items = close_resolved_queue(items, prev_items, links, artists, today, resolved_at=checked_at)
+    items, removed_resolved = prune_resolved_queue(items, now)
     mq = {
         "schema": "lets.missing_queue.v1",
         "service": "art",
@@ -924,6 +1048,7 @@ def main() -> int:
         "people_ledger_reachable": people_ok,
         "rule": "정확 1건 상세, 동명 검색, 모호 평문; 렛츠피플에 연결되지 않은 작가는 이 큐에 쌓는다",
         "items": items,
+        "ext": {"people_sync": sync},
     }
     validate_missing_queue(mq)
     Path(args.missing_out).write_text(json.dumps(mq, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -932,6 +1057,7 @@ def main() -> int:
         "artists": len(artists), "linked": linked, "ambiguous": ambiguous_n,
         "missing_queue_items": len(items),
         "resolved_queue_items": sum(1 for it in items if it["status"] == "resolved"),
+        "removed_resolved": removed_resolved,
         "redirected_entries": redirect_report["counts"], "artwork": w_count,
         "artist_keys": art_keys, "artwork_keys": work_keys, "people_reachable": people_ok,
     }, ensure_ascii=False))

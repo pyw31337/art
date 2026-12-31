@@ -35,6 +35,7 @@ jobs:
         run: |
           python scripts/build_ledger_links.py
           python tests/test_ledger_links.py
+          python tests/test_ledger_fallback.py
       - name: Build admin status (/admin · 렛츠허브 공용 JSON)
         run: python scripts/record_observability.py && python scripts/build_admin_status.py
       - name: Check build invariants

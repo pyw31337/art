@@ -1,7 +1,7 @@
 {
  "schema": "lets.missing_queue.v1",
  "service": "art",
- "updated_at": "2026-12-31T11:57:59+09:00",
+ "updated_at": "2026-12-31T12:09:34+09:00",
  "people_ledger_reachable": true,
  "rule": "정확 1건 상세, 동명 검색, 모호 평문; 렛츠피플에 연결되지 않은 작가는 이 큐에 쌓는다",
  "items": [
@@ -99033,5 +99033,13 @@
     "artist_id": "a-96018bf52d"
    }
   }
- ]
+ ],
+ "ext": {
+  "people_sync": {
+   "status": "ok",
+   "checked_at": "2026-12-31T12:09:34+09:00",
+   "last_successful_at": "2026-12-31T12:09:34+09:00",
+   "warnings": []
+  }
+ }
 }
