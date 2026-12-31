@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
   <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
   <link rel="stylesheet" href="assets/app/app.css?v=20261223m">
-  <link rel="stylesheet" href="assets/app/pages.css?v=20261223n">
+  <link rel="stylesheet" href="assets/app/pages.css?v=20261231-info">
   <style>
     /* 컬렉션(미술관·작가·테마·시대) — v2: 대표 이미지 머리말 + 종이 톤 본문 */
     .c-hero { position: relative; overflow: hidden; min-height: clamp(380px, 42vw, 560px); display: flex; align-items: flex-end; background: #1b1d1f; color: #fff; }
@@ -98,17 +98,19 @@
     .artist-story-wrap { margin: var(--lds-sp-16, 64px) 0 var(--lds-sp-2, 8px); padding-bottom: var(--lds-sp-12, 48px); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
     .artist-quote-box { position: relative; padding: 0 0 0 var(--lds-sp-6, 24px); margin-bottom: var(--lds-sp-8, 32px); border-left: 3px solid var(--teal-d); }
     .artist-quote-text { font-family: var(--font-serif); font-size: clamp(18px, 2vw, 24px); line-height: 1.6; color: var(--ink); letter-spacing: -0.03em; }
-    .artist-headline-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--lds-sp-3, 12px); margin-bottom: var(--lds-sp-4, 16px); }
+    .artist-headline-row { display: block; margin-bottom: var(--lds-sp-4, 16px); }
+    .artist-headline-end { display: inline; white-space: nowrap; }
     .artist-headline { font-family: var(--font-serif); font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.3; }
     .artist-lead { font-size: var(--lds-fs-lg, 17px); line-height: 1.8; color: var(--ink-2); max-width: 70ch; }
     .artist-summary-p { font-size: var(--lds-fs-body, 15px); line-height: 1.85; color: var(--ink-2); max-width: 70ch; margin-top: var(--lds-sp-3, 12px); white-space: pre-line; }
-    .source-info-wrap { position: relative; }
-    .source-info-btn { display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); font-size: var(--lds-fs-sm, 13px); color: var(--mute); font-weight: 600; }
+    .source-info-wrap { position: relative; display: inline-block; vertical-align: middle; margin-left: 6px; line-height: 1; }
+    .source-info-btn { display: inline-flex; align-items: center; justify-content: center; vertical-align: top; width: 15px; height: 15px; min-width: 15px; min-height: 0; aspect-ratio: 1 / 1; flex-shrink: 0; border-radius: 50%; padding: 0; gap: var(--lds-sp-2, 8px); font-size: var(--lds-fs-sm, 13px); color: var(--mute); font-weight: 600; }
     .source-info-btn:hover { color: var(--ink); }
     .source-info-btn .icon { width: 15px; height: 15px; }
     .source-popover { display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 280px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--lds-sp-4, 16px) var(--lds-sp-4, 16px); font-size: var(--lds-fs-sm, 13px); color: var(--ink-2); box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+    .artist-headline .source-popover { left: 0; right: auto; max-width: calc(100vw - 24px); font-family: var(--font-sans); font-weight: 400; line-height: 1.6; letter-spacing: -0.01em; white-space: normal; text-align: start; }
     .source-popover.active { display: block; }
-    .source-popover p { color: var(--mute) !important; }
+    .source-popover p, .source-popover .source-popover-text { color: var(--mute) !important; }
     .source-popover a { display: inline-block; margin-top: var(--lds-sp-2, 8px); color: var(--teal-d); font-weight: 700; }
     .more-block { margin-top: var(--lds-sp-3, 12px); }
     .more-block > summary, .tl-more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); font-size: var(--lds-fs-body, 15px); font-weight: 700; color: var(--teal-d); }
@@ -367,19 +369,23 @@
         }
 
         // 2. 헤드라인 및 출처 ⓘ 버튼 (팝오버 토글)
+        // 마지막 단어와 ⓘ를 묶어, 제목이 여러 줄이어도 ⓘ가 마지막 글자 바로 뒤에 오게 한다.
+        const artistHeadline = String(artistData.headline || data.title + '의 예술 세계').trim();
+        const artistHeadlineParts = artistHeadline.match(/^([\s\S]*\s)(\S+)$/);
+        const artistHeadlineChars = Array.from(artistHeadline);
+        const artistHeadlineTail = artistHeadlineParts ? artistHeadlineParts[2] : (artistHeadlineChars.pop() || "");
+        const artistHeadlinePrefix = artistHeadlineParts ? artistHeadlineParts[1] : artistHeadlineChars.join("");
         html += `
           <div class="artist-headline-row">
-            <h2 class="artist-headline">${esc(artistData.headline || data.title + '의 예술 세계')}</h2>
-            <div class="source-info-wrap">
+            <h2 class="artist-headline">${esc(artistHeadlinePrefix)}<span class="artist-headline-end">${esc(artistHeadlineTail)}<span class="source-info-wrap">
               <button class="source-info-btn" type="button" onclick="window.toggleSourcePopover()" aria-label="출처 안내">
                 ${icon("info")}
               </button>
-              <div class="source-popover" id="sourcePopover">
+              <span class="source-popover" id="sourcePopover">
                 <strong>학술 아카이브 출처</strong>
-                <p style="margin-top:6px; color:rgba(255,255,255,0.7);">${esc((artistData.source && artistData.source.institution) || '위키백과 공식 아카이브 및 미술관 원장')}</p>
+                <span class="source-popover-text" style="display:block; margin-top:6px; color:rgba(255,255,255,0.7);">${esc((artistData.source && artistData.source.institution) || '위키백과 공식 아카이브 및 미술관 원장')}</span>
                 ${(artistData.source && artistData.source.wiki_url) ? `<a href="${esc(artistData.source.wiki_url)}" target="_blank" rel="noopener">공식 백과사전 학술 원문 ↗</a>` : ''}
-              </div>
-            </div>
+              </span></span></span></h2>
           </div>
         `;
 
@@ -476,19 +482,33 @@
         html += '</div>';
         storyEl.innerHTML = html;
 
+        const positionSourcePopover = () => {
+          const p = document.getElementById("sourcePopover");
+          if (!p || !p.classList.contains("active")) return;
+          const anchor = p.parentElement.getBoundingClientRect();
+          const width = p.getBoundingClientRect().width;
+          const margin = 12;
+          const vw = document.documentElement.clientWidth || window.innerWidth;
+          const left = Math.max(margin, Math.min(anchor.left, vw - margin - width));
+          p.style.right = "auto";
+          p.style.left = (left - anchor.left) + "px";
+        };
+        window.addEventListener("resize", positionSourcePopover);
         window.toggleSourcePopover = () => {
           const p = document.getElementById("sourcePopover");
           if (!p) return;
-          const willOpen = !p.classList.contains("active");
-          p.classList.toggle("active");
+          // 마우스를 올려 열린 안내는 첫 클릭으로 고정하고, 다시 클릭하면 닫는다.
+          const willOpen = !p.dataset.pinned;
+          p.classList.toggle("active", willOpen);
           if (willOpen) p.dataset.pinned = "1"; else delete p.dataset.pinned;
+          positionSourcePopover();
         };
 
         // 롤오버로도 팝오버 열기 (클릭으로 고정한 상태가 아닐 때만 롤아웃 시 닫는다)
         document.addEventListener("mouseover", (e) => {
           const wrap = e.target.closest ? e.target.closest(".source-info-wrap") : null;
           const p = document.getElementById("sourcePopover");
-          if (wrap && p) p.classList.add("active");
+          if (wrap && p) { p.classList.add("active"); positionSourcePopover(); }
         });
         document.addEventListener("mouseout", (e) => {
           const wrap = e.target.closest ? e.target.closest(".source-info-wrap") : null;

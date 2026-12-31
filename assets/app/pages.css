@@ -257,7 +257,7 @@ select.sort { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-8, 32px) 0
   .ph-band.split { display: block; gap: 0; }
   .ph-band .kicker { font-size: 12px; letter-spacing: .07em; }
   .ph-band h1 {
-    display: flex; align-items: center; flex-wrap: nowrap; gap: 4px;
+    display: block;
     font-size: 26px; line-height: 1.2; margin-top: 3px;
   }
   .ph-band h1 .la-info { flex: none; width: 15px; height: 15px; min-height: 0; aspect-ratio: 1 / 1; }
@@ -355,3 +355,8 @@ select.sort { height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-8, 32px) 0
   .artist-sort-mob .m-filter-btn .m-f-chev { width: 13px; height: 13px; }
   .ag .cnt-badge { min-width: 20px; height: 19px; padding: 0 5px; }
 }
+
+/* 제목이 여러 줄이어도 ⓘ는 마지막 글자 바로 뒤에 함께 배치한다. */
+.title-info-end { display: inline; white-space: nowrap; }
+.ph-band h1 .title-info-end > .la-info,
+#musH .title-info-end > .la-info { margin-left: 6px; }
