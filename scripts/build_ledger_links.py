@@ -37,6 +37,7 @@ BASE = "https://pyw31337.github.io/"
 PEOPLE_EXACT = BASE + "people/data/search/exact/{shard}.json"
 HASH_RULE = "NFKC -> lowercase -> collapse whitespace; h = (h * 31 + codePoint) % 256; 2-digit lowercase hex"
 WD = re.compile(r"^Q[1-9]\d*$")
+PEOPLE_ROWS: dict[str, list[Any]] = {}
 
 
 def clean(value: Any) -> str:
@@ -94,10 +95,12 @@ def people_index(cache: Path | None) -> tuple[dict[str, set[str]], dict[str, set
         for key, rows in table.items():
             for row in rows or []:
                 pid = row[0] if isinstance(row, list) and row else (row.get("id") if isinstance(row, dict) else "")
-                if isinstance(pid, str) and pid.startswith("wd-Q") and WD.match(pid[3:]):
+                # v3: wd-Q… 뿐 아니라 p-… 등 렛츠피플 이름 샤드의 모든 인물 ID 를 받는다
+                if isinstance(pid, str) and pid and isinstance(row, list):
                     by_name[search_text(key)].add(pid)
-                    if len(row) > 1 and isinstance(row, list) and row[1]:
+                    if len(row) > 1 and row[1]:
                         labels[pid].add(str(row[1]))
+                    PEOPLE_ROWS.setdefault(pid, row)
     return by_name, labels, bool(by_name)
 
 
@@ -172,16 +175,102 @@ def artist_url(aid: str) -> str:
     return f"art/collection.html?type=artist&id={aid}"
 
 
+POSITIVE_ROLE = re.compile(
+    r"화가|화백|조각가|서예|서화가|사진가|사진작가|판화가|미술|예술|도예|공예|만화가|삽화가|일러스트|건축가|디자이너|"
+    r"시인|소설가|문학|문인|작가|저술|극작가|수필|평론가|역사학자|학자|교육자|출판"
+)
+# 강한 불일치: 미술·문학과 무관한 직업이면 작가·시인 같은 말이 같이 있어도 연결하지 않는다
+STRONG_NEGATIVE_ROLE = re.compile(
+    r"배우|탤런트|모델|야구|축구|농구|배구|골프|선수|군인|장교|정치인|대통령|의원|국회의원|장관|외교관|"
+    r"가수|성우|아이돌|기업인|사업가|경영인|아나운서|코미디|개그|레이싱|유튜버"
+)
+# 약한 불일치: 언론인 등은 작가·문학 근거가 함께 있으면 그 근거를 따른다
+WEAK_NEGATIVE_ROLE = re.compile(r"언론인|방송인|공무원|법조|변호사|검사|판사|의사")
+YEAR = r"(\d{3,4})"
+
+
+def artist_years(life: str) -> tuple[int | None, int | None, bool]:
+    """작가 life 문자열 → (출생, 사망, 활동기 여부). '활동기 1771년 ~ 1827년' 은 활동기로 본다."""
+    s = clean(life)
+    if not s:
+        return None, None, False
+    active = s.startswith("활동기")
+    m = re.search(YEAR + r"\s*년?\s*[~\-–]\s*" + YEAR + r"?", s)
+    if m:
+        b = int(m.group(1))
+        d = int(m.group(2)) if m.group(2) else None
+        return b, d, active
+    m = re.search(YEAR, s)
+    return (int(m.group(1)) if m else None), None, active
+
+
+def people_years(row: list[Any]) -> tuple[int | None, int | None]:
+    birth = None
+    death = None
+    if len(row) > 9 and str(row[9]).strip()[:4].isdigit():
+        birth = int(str(row[9]).strip()[:4])
+    desc = " ".join(str(x) for x in [row[4] if len(row) > 4 else "", row[14] if len(row) > 14 else ""])
+    m = re.search(r"\(?" + YEAR + r"\s*[-–~]\s*" + YEAR + r"\)?", desc)
+    if m:
+        birth = birth or int(m.group(1))
+        death = int(m.group(2))
+    else:
+        m = re.search(r"\(" + YEAR + r"\s*[-–~]\s*\)", desc)
+        if m:
+            birth = birth or int(m.group(1))
+    return birth, death
+
+
+def people_desc(row: list[Any]) -> str:
+    parts = [str(row[4]) if len(row) > 4 and row[4] else "", str(row[14]) if len(row) > 14 and row[14] else ""]
+    if len(row) > 13 and isinstance(row[13], list):
+        parts += [str(x) for x in row[13]]
+    return " · ".join(dict.fromkeys(p for p in parts if p))
+
+
+def candidate_view(pid: str) -> dict[str, Any]:
+    row = PEOPLE_ROWS.get(pid) or [pid]
+    return {"id": pid, "name": str(row[1]) if len(row) > 1 else "", "description": people_desc(row)[:160] if len(row) > 1 else ""}
+
+
+def verify_name_match(artist: dict[str, Any], pid: str) -> tuple[bool, str]:
+    """이름이 한 명과만 같을 때 같은 사람이라는 근거가 있는지 판정한다."""
+    row = PEOPLE_ROWS.get(pid)
+    if not row:
+        return False, "no_candidate_detail"
+    a_birth, a_death, active = artist_years(artist.get("life") or "")
+    p_birth, p_death = people_years(row)
+    desc = people_desc(row)
+    if not active and a_birth and p_birth:
+        if abs(a_birth - p_birth) <= 1 and (not a_death or not p_death or abs(a_death - p_death) <= 1):
+            return True, "birth_year_match"
+        # 사망년이 같고 출생년 차이가 2년 이내면 원천별 표기 차이로 보고 같은 사람으로 본다
+        if a_death and p_death and a_death == p_death and abs(a_birth - p_birth) <= 2:
+            return True, "death_year_match"
+        return False, "birth_year_mismatch"
+    if active and a_birth and p_birth and p_death:
+        # 활동기는 출생 이후·사망 이전이어야 한다
+        if p_birth <= a_birth and (not a_death or a_death <= p_death + 1):
+            if POSITIVE_ROLE.search(desc) and not STRONG_NEGATIVE_ROLE.search(desc):
+                return True, "active_period_within_life+role"
+    if STRONG_NEGATIVE_ROLE.search(desc):
+        return False, "role_mismatch"
+    if WEAK_NEGATIVE_ROLE.search(desc) and not POSITIVE_ROLE.search(desc):
+        return False, "role_mismatch"
+    if POSITIVE_ROLE.search(desc):
+        return True, "role_match"
+    return False, "no_evidence"
+
+
 def resolve_artists(artists, profiles, overrides, qmap, by_name, people_ok):
-    """작가별 렛츠피플 연결 판정. 반환: aid → dict(status, people_id?, reason?, candidates?)"""
-    names = {search_text(k): v for k, v in (qmap.get("names") or {}).items()}
-    ambiguous = {search_text(k) for k in (qmap.get("ambiguous") or [])}
-    urn = qmap.get("urn") or {}
-    urn_by_name: dict[str, str] = {}
-    for u in urn.values():
-        for nm in (u.get("name_kr"), u.get("name_en")):
-            if nm and u.get("qid"):
-                urn_by_name[search_text(nm)] = u["qid"]
+    """작가별 렛츠피플 연결 판정 (v3).
+
+    1. 작가 Wikidata QID 가 렛츠피플에 있으면 연결 (via=artist_qid)
+    2. 아니면 한글명·영문명으로 렛츠피플 이름 샤드를 조회한다(p-… 포함).
+       - 후보 2명 이상 → ambiguous (연결 안 함)
+       - 후보 1명 → 생몰년 또는 직업·설명이 미술·예술·문헌 저자와 맞을 때만 연결,
+         근거가 없거나 어긋나면 name_match_unverified
+    """
     out: dict[str, dict[str, Any]] = {}
     for a in artists:
         aid = a["id"]
@@ -195,37 +284,30 @@ def resolve_artists(artists, profiles, overrides, qmap, by_name, people_ok):
         if qid:
             res["qid"] = "wd-" + qid
         if not people_ok:
-            res = {**res, "reason": "owner_shard_unavailable"}
-            out[aid] = res
+            out[aid] = {**res, "reason": "owner_shard_unavailable"}
             continue
         if qid and ("wd-" + qid) in PEOPLE_IDS:
             out[aid] = {"status": "linked", "people_id": "wd-" + qid, "via": "artist_qid"}
             continue
-        # 이름 매핑(people_qid_map.json): 정확히 한 명일 때만 상세 연결
-        mapped = {names[k] for k in keys if k in names} | {urn_by_name[k] for k in keys if k in urn_by_name}
-        if len(mapped) == 1 and not blocked:
-            mq = next(iter(mapped))
-            if qid and mq != qid:
-                out[aid] = {**res, "reason": "qid_conflict", "candidates": ["wd-" + mq]}
-                continue
-            if "wd-" + mq in PEOPLE_IDS:
-                out[aid] = {"status": "linked", "people_id": "wd-" + mq, "via": "people_qid_map"}
-                continue
-        if len(mapped) > 1:
-            out[aid] = {**res, "status": "ambiguous", "reason": "ambiguous", "candidates": sorted("wd-" + m for m in mapped)}
-            continue
         found: set[str] = set()
         for k in keys:
             found |= by_name.get(k, set())
-        if any(k in ambiguous for k in keys) or len(found) > 1:
-            out[aid] = {**res, "status": "ambiguous", "reason": "ambiguous", "candidates": sorted(found)[:6]}
+        if len(found) > 1:
+            out[aid] = {**res, "status": "ambiguous", "reason": "ambiguous",
+                        "candidates": [candidate_view(p) for p in sorted(found)[:8]]}
             continue
         if len(found) == 1 and not blocked:
-            fq = next(iter(found))
-            if qid and fq != "wd-" + qid:
-                out[aid] = {**res, "reason": "qid_conflict", "candidates": [fq]}
+            pid = next(iter(found))
+            if qid and pid.startswith("wd-Q") and pid != "wd-" + qid:
+                out[aid] = {**res, "reason": "qid_conflict", "candidates": [candidate_view(pid)]}
                 continue
-            out[aid] = {"status": "linked", "people_id": fq, "via": "people_exact_name"}
+            ok, why = verify_name_match(a, pid)
+            if ok:
+                via = "people_name_shard_p" if pid.startswith("p-") else "people_name_shard"
+                out[aid] = {"status": "linked", "people_id": pid, "via": via, "evidence": why}
+            else:
+                out[aid] = {**res, "reason": "name_match_unverified", "verify": why,
+                            "candidates": [candidate_view(pid)]}
             continue
         if qid:
             res["reason"] = "qid_not_in_people"
@@ -234,6 +316,7 @@ def resolve_artists(artists, profiles, overrides, qmap, by_name, people_ok):
 
 
 PEOPLE_IDS: set[str] = set()
+PEOPLE_ROWS: dict[str, list[Any]] = {}
 
 
 def main() -> int:
@@ -342,7 +425,7 @@ def main() -> int:
         "updated_at": now.isoformat(timespec="seconds"),
         "people_source": BASE + "people/data/search/exact/",
         "people_reachable": people_ok,
-        "rule": "작가 Wikidata QID 가 렛츠피플 정확 일치 샤드에 있으면 연결. QID 가 없으면 people_qid_map.json 의 정확 1명 이름 매핑만 사용. 동명이인·QID 충돌은 연결하지 않는다.",
+        "rule": "작가 Wikidata QID 가 렛츠피플에 있으면 연결. 아니면 한글명·영문명으로 렛츠피플 이름 샤드(p-… 포함)를 조회해 후보가 1명이고 생몰년 또는 직업·설명이 미술·예술·문헌 저자와 맞을 때만 연결한다. 후보 2명 이상(ambiguous)·근거 없음/불일치(name_match_unverified)·QID 충돌은 연결하지 않는다.",
         "counts": {"artists": len(artists), "linked": linked, "ambiguous": ambiguous_n, "missing": len(artists) - linked - ambiguous_n},
         "by_people_id": {k: by_people[k] for k in sorted(by_people)},
         "by_artist_id": {k: by_artist[k] for k in sorted(by_artist)},
@@ -354,6 +437,14 @@ def main() -> int:
         qmap["artists"] = {k: artist_states[k] for k in sorted(artist_states)}
         qmap["artists_rule"] = "linked=렛츠피플 상세(people_id), ambiguous=동명이인(검색), missing=평문"
         qmap["people_exact"] = "people/data/search/exact/{shard}.json"
+        # 작가ID 를 모르는 이름 요소용: 렛츠아트 작가 이름(정규화) → 그 이름의 작가들이 모두 linked 일 때만 linked
+        name_states: dict[str, set[str]] = defaultdict(set)
+        for a in artists:
+            for k in (a.get("name"), a.get("name_en")):
+                if k and search_text(k):
+                    name_states[search_text(k)].add(links[a["id"]]["status"])
+        qmap["artist_names"] = {k: ("linked" if v == {"linked"} else ("ambiguous" if "ambiguous" in v else "missing"))
+                               for k, v in sorted(name_states.items())}
         map_path.write_text(json.dumps(qmap, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
 
     # ---- 미해결 큐 (표준 lets.missing_queue.v1)
@@ -383,6 +474,11 @@ def main() -> int:
             row["qid"] = link["qid"]
         if link.get("candidates"):
             row["candidates_count"] = len(link["candidates"])
+            row["candidates"] = link["candidates"]
+        if link["status"] == "ambiguous":
+            row["status"] = "ambiguous"
+        if link.get("verify"):
+            row["verify"] = link["verify"]
         items.append(row)
     items.sort(key=lambda x: (-x["count"], x["name"]))
     mq = {

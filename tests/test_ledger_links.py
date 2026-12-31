@@ -47,7 +47,7 @@ def main():
     qmap = json.loads((ROOT / "data" / "people_qid_map.json").read_text(encoding="utf-8"))
     artists = qmap.get("artists") or {}
     for aid, link in bridge["by_artist_id"].items():
-        assert re.match(r"^wd-Q[1-9]\d*$", link["people_id"])
+        assert re.match(r"^(wd-Q[1-9]\d*|p-[0-9a-f]{12}|[a-z]+-[0-9a-z]+)$", link["people_id"])
         assert aid in bridge["by_people_id"].get(link["people_id"], [])[0]["id"] or any(
             x["id"] == aid for x in bridge["by_people_id"].get(link["people_id"], []))
         if artists:
@@ -67,10 +67,16 @@ def main():
         seen.add(it["raw_id"])
         if artists:
             assert artists[it["raw_id"]]["status"] != "linked"
+    for it in mq["items"]:
+        if it.get("reason") in ("ambiguous", "name_match_unverified", "qid_conflict"):
+            assert it.get("candidates"), it["raw_id"]
+        if it.get("reason") == "ambiguous":
+            assert it.get("status") == "ambiguous"
     if artists and bridge.get("people_reachable"):
         assert len(seen) + len(bridge["by_artist_id"]) == len(artists)
 
     js = (ROOT / "assets" / "app" / "people-link.js").read_text(encoding="utf-8")
+    assert "artist_names" in js
     assert "peopleReady" in js and "data/search/exact/00.json" in js
     print(json.dumps({"linked": len(bridge["by_artist_id"]), "missing_queue": len(mq["items"]),
                       "people_ids": len(bridge["by_people_id"])}, ensure_ascii=False))
