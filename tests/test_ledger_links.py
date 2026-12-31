@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """원장 연결 v2 산출물 검증 — ledger/index.json · artwork/art_artist 256버킷 샤드 · 렛츠피플 브리지 · missing-queue."""
+import hashlib
 import json
 import re
 import sys
@@ -58,22 +59,59 @@ def main():
 
     mq = json.loads((ROOT / "data" / "missing-queue.json").read_text(encoding="utf-8"))
     assert mq["schema"] == "lets.missing_queue.v1" and mq["service"] == "art"
-    required = {"name", "entity_kind", "owner", "source_service", "context_url", "count", "first_seen", "last_seen"}
+    assert "queue" not in mq, "이전 호환 키 queue 는 발행하지 않는다"
+    required = {"id", "name", "entity_kind", "owner", "source_service", "context_url", "count",
+                "status", "reason", "first_seen", "last_seen"}
+    allowed = required | {"raw_id", "context_snippet", "candidates", "ext"}
+    ws = re.compile("[\t\n\u000b\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+")
+    ids = set()
     seen = set()
     for it in mq["items"]:
         assert required <= set(it), required - set(it)
+        assert set(it) <= allowed, set(it) - allowed
         assert it["owner"] == "people" and it["entity_kind"] == "person" and it["source_service"] == "art"
-        assert it["raw_id"] not in seen
-        seen.add(it["raw_id"])
-        if artists:
-            assert artists[it["raw_id"]]["status"] != "linked"
-    for it in mq["items"]:
-        if it.get("reason") in ("ambiguous", "name_match_unverified", "qid_conflict"):
-            assert it.get("candidates"), it["raw_id"]
-        if it.get("reason") == "ambiguous":
-            assert it.get("status") == "ambiguous"
+        norm = ws.sub(" ", unicodedata.normalize("NFKC", it["name"]).lower()).strip(" ")
+        expected = hashlib.sha1(f"art|person|{norm}".encode("utf-8")).hexdigest()[:12]
+        assert re.fullmatch(r"[0-9a-f]{12}", it["id"]) and it["id"] == expected, it["name"]
+        assert it["id"] not in ids, f"중복 id {it['id']}"
+        ids.add(it["id"])
+        assert it["status"] in {"open", "resolved", "ambiguous", "rejected"}, it["status"]
+        assert it["reason"] in {"not_found", "ambiguous", "stale", "invalid"}, it["reason"]
+        assert isinstance(it.get("ext"), dict)
+        if it["status"] == "ambiguous" or it["reason"] == "ambiguous":
+            assert it["status"] == it["reason"] == "ambiguous"
+            assert isinstance(it.get("candidates"), list) and it["candidates"]
+            assert all(isinstance(c, dict) and c.get("id") for c in it["candidates"])
+        ext = it["ext"]
+        artist_ids = [x["artist_id"] for x in ext["artists"]] if ext.get("artists") else [ext["artist_id"]]
+        if not ext.get("artists"):
+            assert it.get("raw_id") == ext.get("qid")
+        for aid in artist_ids:
+            assert aid not in seen, aid
+            seen.add(aid)
+            if artists:
+                assert artists[aid]["status"] != "linked"
     if artists and bridge.get("people_reachable"):
         assert len(seen) + len(bridge["by_artist_id"]) == len(artists)
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_ledger_links as gen
+    assert gen.queue_id("music", "person", "홍난파") == "21fe4f4f7392"
+    assert gen.queue_id("art", "person", "\ufeff ＣLAUDE   Monet ") == gen.queue_id("art", "person", "claude monet")
+    cases = [
+        ({"reason": "qid_not_in_people"}, ("open", "not_found", "qid_not_in_people")),
+        ({"reason": "not_found"}, ("open", "not_found", None)),
+        ({"reason": "owner_shard_unavailable"}, ("open", "not_found", "owner_shard_unavailable")),
+        ({"reason": "name_match_unverified", "verify": "role_mismatch"}, ("ambiguous", "ambiguous", "occupation_mismatch")),
+        ({"reason": "name_match_unverified", "verify": "no_evidence"}, ("ambiguous", "ambiguous", "no_evidence")),
+        ({"reason": "name_match_unverified", "verify": "birth_year_mismatch"}, ("ambiguous", "ambiguous", "birth_year_mismatch")),
+        ({"reason": "qid_conflict"}, ("ambiguous", "ambiguous", "qid_conflict")),
+        ({"reason": "ambiguous"}, ("ambiguous", "ambiguous", None)),
+    ]
+    for link, want in cases:
+        st, rs, ext = gen.queue_classification(link)
+        assert (st, rs, ext.get("cause")) == want, (link, st, rs, ext)
+    gen.validate_missing_queue(mq)
 
     js = (ROOT / "assets" / "app" / "people-link.js").read_text(encoding="utf-8")
     assert "artist_names" in js

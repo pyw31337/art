@@ -19,7 +19,9 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import copy
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -294,7 +296,7 @@ def resolve_artists(artists, profiles, overrides, qmap, by_name, people_ok):
             found |= by_name.get(k, set())
         if len(found) > 1:
             out[aid] = {**res, "status": "ambiguous", "reason": "ambiguous",
-                        "candidates": [candidate_view(p) for p in sorted(found)[:8]]}
+                        "candidates": [candidate_view(p) for p in sorted(found)]}
             continue
         if len(found) == 1 and not blocked:
             pid = next(iter(found))
@@ -313,6 +315,129 @@ def resolve_artists(artists, profiles, overrides, qmap, by_name, people_ok):
             res["reason"] = "qid_not_in_people"
         out[aid] = res
     return out
+
+
+QUEUE_STATUSES = {"open", "resolved", "ambiguous", "rejected"}
+QUEUE_REASONS = {"not_found", "ambiguous", "stale", "invalid"}
+QUEUE_FIELDS = {"id", "name", "entity_kind", "owner", "source_service", "context_url", "count",
+                "first_seen", "last_seen", "context_snippet", "raw_id", "status", "reason", "candidates", "ext"}
+# 계약 3.1.1: JavaScript 공백 집합과 동일 (U+FEFF 포함, U+0085 제외)
+QUEUE_WS = re.compile("[\t\n\u000b\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+")
+
+
+def queue_name(name: Any) -> str:
+    t = unicodedata.normalize("NFKC", "" if name is None else str(name)).lower()
+    return QUEUE_WS.sub(" ", t).strip(" ")
+
+
+def queue_id(service: str, kind: str, name: str) -> str:
+    return hashlib.sha1(f"{service}|{kind}|{queue_name(name)}".encode("utf-8")).hexdigest()[:12]
+
+
+def queue_classification(link: dict[str, Any]) -> tuple[str, str, dict[str, Any]]:
+    cause = link.get("reason") or "not_found"
+    if cause == "not_found":
+        return "open", "not_found", {}
+    if cause in ("qid_not_in_people", "owner_shard_unavailable"):
+        return "open", "not_found", {"cause": cause}
+    if cause == "ambiguous":
+        return "ambiguous", "ambiguous", {}
+    if cause == "qid_conflict":
+        return "ambiguous", "ambiguous", {"cause": "qid_conflict"}
+    if cause == "name_match_unverified":
+        detail = link.get("verify") or cause
+        if detail == "role_mismatch":
+            detail = "occupation_mismatch"
+        return "ambiguous", "ambiguous", {"cause": detail}
+    raise ValueError(f"알 수 없는 미해결 원인: {cause}")
+
+
+def queue_artist_ids(it: dict[str, Any]) -> list[str]:
+    ext = it.get("ext") if isinstance(it.get("ext"), dict) else {}
+    if ext.get("artists"):
+        return [str(a["artist_id"]) for a in ext["artists"]]
+    if ext.get("artist_id"):
+        return [str(ext["artist_id"])]
+    # 이전 형식: raw_id 에 렛츠아트 작가 ID 를 기록했다
+    raw = str(it.get("raw_id") or "")
+    return [raw] if raw.startswith("a-") else []
+
+
+def merge_queue_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in sorted(rows, key=lambda x: (-x["count"], x["name"])):
+        groups[row["id"]].append(row)
+    out = []
+    for group in groups.values():
+        first = group[0]
+        if len({(r["source_service"], r["entity_kind"], queue_name(r["name"])) for r in group}) > 1:
+            raise ValueError(f"서로 다른 이름의 missing-queue id 충돌: {first['id']}")
+        if len(group) > 1:
+            merged = copy.deepcopy(first)
+            merged["count"] = sum(r["count"] for r in group)
+            merged["first_seen"] = min(r["first_seen"] for r in group)
+            merged["last_seen"] = max(r["last_seen"] for r in group)
+            cands = []
+            for r in group:
+                for c in r.get("candidates") or []:
+                    if not any(x.get("id") == c.get("id") for x in cands):
+                        cands.append(copy.deepcopy(c))
+            ambiguous = [r for r in group if r["status"] == "ambiguous"]
+            if ambiguous:
+                merged["status"] = "ambiguous"
+                merged["reason"] = "ambiguous"
+                cause = ambiguous[0]["ext"].get("cause")
+                merged["ext"].pop("cause", None)
+                if cause:
+                    merged["ext"]["cause"] = cause
+            if cands or ambiguous:
+                merged["candidates"] = cands
+            details = []
+            for r in group:
+                d = {"artist_id": r["ext"]["artist_id"], "context_url": r["context_url"],
+                     "count": r["count"], "status": r["status"], "reason": r["reason"]}
+                if r.get("raw_id"):
+                    d["raw_id"] = r["raw_id"]
+                if r["ext"].get("cause"):
+                    d["cause"] = r["ext"]["cause"]
+                details.append(d)
+            merged["ext"]["artists"] = details
+            first = merged
+        out.append(first)
+    return sorted(out, key=lambda x: (-x["count"], x["name"]))
+
+
+def validate_missing_queue(doc: dict[str, Any]) -> None:
+    if doc.get("schema") != "lets.missing_queue.v1" or doc.get("service") != "art":
+        raise ValueError("missing-queue 헤더가 규격과 다르다")
+    if "queue" in doc:
+        raise ValueError("missing-queue 에 이전 호환 키 queue 가 남아 있다")
+    required = {"id", "name", "entity_kind", "owner", "source_service", "context_url", "count",
+                "status", "reason", "first_seen", "last_seen"}
+    seen = set()
+    for it in doc.get("items", []):
+        missing = required - set(it)
+        extra = set(it) - QUEUE_FIELDS
+        if missing or extra:
+            raise ValueError(f"missing-queue 필드 오류: missing={sorted(missing)} extra={sorted(extra)}")
+        qid = it["id"]
+        if not isinstance(qid, str) or not re.fullmatch(r"[0-9a-f]{12}", qid):
+            raise ValueError(f"missing-queue id 형식 오류: {qid}")
+        if qid != queue_id(it["source_service"], it["entity_kind"], it["name"]):
+            raise ValueError(f"missing-queue id 계산값 불일치: {it['name']}")
+        if qid in seen:
+            raise ValueError(f"missing-queue id 중복: {qid} {it['name']}")
+        seen.add(qid)
+        if it["status"] not in QUEUE_STATUSES:
+            raise ValueError(f"허용되지 않은 status: {it['status']}")
+        if it["reason"] not in QUEUE_REASONS:
+            raise ValueError(f"허용되지 않은 reason: {it['reason']}")
+        if "ext" in it and not isinstance(it["ext"], dict):
+            raise ValueError(f"ext 는 객체여야 한다: {it['name']}")
+        if it["status"] == "ambiguous" or it["reason"] == "ambiguous":
+            cands = it.get("candidates")
+            if not isinstance(cands, list) or not all(isinstance(c, dict) and c.get("id") for c in cands):
+                raise ValueError(f"모호한 항목에 candidates 가 없다: {it['name']}")
 
 
 PEOPLE_IDS: set[str] = set()
@@ -447,40 +572,55 @@ def main() -> int:
                                for k, v in sorted(name_states.items())}
         map_path.write_text(json.dumps(qmap, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
 
-    # ---- 미해결 큐 (표준 lets.missing_queue.v1)
+    # ---- 미해결 큐 (표준 lets.missing_queue.v1, 계약 5.1.1)
     prev = load_json(Path(args.missing_out), {}) or {}
     prev_items = prev.get("items") if isinstance(prev, dict) and isinstance(prev.get("items"), list) else []
-    prev_first = {str(it.get("raw_id")): it.get("first_seen") for it in prev_items if isinstance(it, dict) and it.get("raw_id")}
+    if isinstance(prev, dict) and prev.get("queue"):
+        raise ValueError("이전 queue 키에 항목이 남아 있다 — items 로 옮긴 뒤 다시 실행한다")
+    prev_first: dict[str, str] = {}
+    prev_first_by_id: dict[str, str] = {}
+    for it in prev_items:
+        if not isinstance(it, dict) or not it.get("first_seen"):
+            continue
+        fs = str(it["first_seen"])
+        for aid in queue_artist_ids(it):
+            prev_first[aid] = min(fs, prev_first.get(aid, fs))
+        if it.get("name"):
+            pid_ = queue_id("art", "person", str(it["name"]))
+            prev_first_by_id[pid_] = min(fs, prev_first_by_id.get(pid_, fs))
     items = []
     for a in artists:
         link = links[a["id"]]
         if link["status"] == "linked":
             continue
         label = clean(a.get("name")) or clean(a.get("name_en")) or a["id"]
+        item_id = queue_id("art", "person", label)
+        status, reason, ext = queue_classification(link)
+        ext["artist_id"] = a["id"]
         row = {
+            "id": item_id,
             "name": label,
             "entity_kind": "person",
             "owner": "people",
             "source_service": "art",
-            "raw_id": a["id"],
             "context_url": BASE + artist_url(a["id"]),
             "context_snippet": " · ".join(x for x in [clean(a.get("name_en")), clean(a.get("life")), f"작품 {a.get('count') or 0}점"] if x)[:200],
             "count": max(1, int(a.get("count") or 1)),
-            "reason": link.get("reason") or "not_found",
-            "first_seen": prev_first.get(a["id"]) or today,
+            "status": status,
+            "reason": reason,
+            "first_seen": min([x for x in (prev_first.get(a["id"]), prev_first_by_id.get(item_id)) if x] or [today]),
             "last_seen": today,
+            "ext": ext,
         }
+        # raw_id: 기존에 참조하던 대상(렛츠피플) ID. 렛츠아트 작가 ID 는 ext.artist_id 에 둔다.
         if link.get("qid"):
-            row["qid"] = link["qid"]
-        if link.get("candidates"):
-            row["candidates_count"] = len(link["candidates"])
-            row["candidates"] = link["candidates"]
-        if link["status"] == "ambiguous":
-            row["status"] = "ambiguous"
-        if link.get("verify"):
-            row["verify"] = link["verify"]
+            row["raw_id"] = link["qid"]
+            ext["qid"] = link["qid"]
+        if link.get("candidates") or status == "ambiguous":
+            row["candidates"] = list(link.get("candidates") or [])
+            ext["candidates_count"] = len(row["candidates"])
         items.append(row)
-    items.sort(key=lambda x: (-x["count"], x["name"]))
+    items = merge_queue_rows(items)
     mq = {
         "schema": "lets.missing_queue.v1",
         "service": "art",
@@ -489,9 +629,7 @@ def main() -> int:
         "rule": "정확 1건 상세, 동명 검색, 모호 평문; 렛츠피플에 연결되지 않은 작가는 이 큐에 쌓는다",
         "items": items,
     }
-    # 예전 missing.html 호환: 기존 queue 키가 있으면 유지
-    if isinstance(prev, dict) and isinstance(prev.get("queue"), list):
-        mq["queue"] = prev["queue"]
+    validate_missing_queue(mq)
     Path(args.missing_out).write_text(json.dumps(mq, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     print(json.dumps({
