@@ -2,27 +2,27 @@
  "schema": "lets_art_admin_status_v1",
  "service_id": "art",
  "service_name": "렛츠아트",
- "generated_at": "2026-12-31T04:31:56+00:00",
+ "generated_at": "2026-12-31T05:47:17+00:00",
  "build": {
-  "id": "e211f46574aa",
-  "built_at": "2026-12-31T04:28:37+00:00",
+  "id": "8a1d4c6c87de",
+  "built_at": "2026-12-31T05:43:50+00:00",
   "age_hours": 0.1,
   "shards": 128
  },
  "overall": {
   "level": "attention",
-  "high": 2,
+  "high": 1,
   "medium": 3,
   "low": 2
  },
  "totals": {
   "works": 96079,
-  "photos": 55963,
-  "items": 152042,
+  "photos": 56183,
+  "items": 152262,
   "museums": 197,
   "major_museums": 155,
   "venue_museums": 36,
-  "site_files": 163680,
+  "site_files": 163903,
   "museums_50plus": 155,
   "by_genre": {
    "modern": 11206,
@@ -31,7 +31,7 @@
    "print": 5255,
    "object": 30863,
    "photo_art": 5160,
-   "photo": 54642,
+   "photo": 54862,
    "contemporary": 1321
   },
   "topics": 119,
@@ -71,8 +71,8 @@
   },
   "focal": {
    "n": 60767,
-   "of": 152042,
-   "pct": 40.0
+   "of": 152262,
+   "pct": 39.9
   },
   "palette": {
    "n": 6891,
@@ -96,8 +96,8 @@
   }
  },
  "collect": {
-  "started_at": "2026-12-31T03:22:20+00:00",
-  "finished_at": "2026-12-31T03:30:30+00:00",
+  "started_at": "2026-12-31T05:22:18+00:00",
+  "finished_at": "2026-12-31T05:27:03+00:00",
   "node": "home-imac",
   "total_new": 0,
   "catalog_total": 96748,
@@ -107,14 +107,14 @@
     "stored": 2611,
     "status": "success",
     "new": 0,
-    "seconds": 30.5,
+    "seconds": 31.0,
     "error": null,
     "label": "시카고",
     "cursor": {
      "after_id": 0
     },
-    "cursor_updated_at": "2026-12-31T03:22:51+00:00",
-    "cursor_age_hours": 1.2,
+    "cursor_updated_at": "2026-12-31T05:22:49+00:00",
+    "cursor_age_hours": 0.4,
     "auto": true
    },
    {
@@ -133,16 +133,16 @@
    {
     "id": "cma",
     "stored": 4878,
-    "status": "failed",
+    "status": "success",
     "new": 0,
-    "seconds": null,
-    "error": "GET 실패: https://openaccess-api.clevelandart.org/api/artworks/?skip=800&limit=100&type=Painting&cc0=1&has_image=1 (The read operation timed out)",
+    "seconds": 134.8,
+    "error": null,
     "label": "클리블랜드",
     "cursor": {
      "skip": 0
     },
-    "cursor_updated_at": "2026-12-31T01:27:28+00:00",
-    "cursor_age_hours": 3.1,
+    "cursor_updated_at": "2026-12-31T05:25:04+00:00",
+    "cursor_age_hours": 0.4,
     "auto": true
    },
    {
@@ -187,7 +187,7 @@
      "…": "+101"
     },
     "cursor_updated_at": "2026-12-31T01:27:28+00:00",
-    "cursor_age_hours": 3.1,
+    "cursor_age_hours": 4.3,
     "auto": false
    },
    {
@@ -195,15 +195,15 @@
     "stored": 15090,
     "status": "failed",
     "new": 0,
-    "seconds": 120.2,
-    "error": "요청 실패 1회",
+    "seconds": 119.0,
+    "error": "요청 실패 3회",
     "label": "메트로폴리탄 (회화·대표 소장품·사진·주제어)",
     "cursor": {
      "검색 묶음": "34/40 완료 · 누적 3,255점",
-     "다음 순서": 32
+     "다음 순서": 34
     },
-    "cursor_updated_at": "2026-12-31T03:30:30+00:00",
-    "cursor_age_hours": 1.0,
+    "cursor_updated_at": "2026-12-31T05:27:03+00:00",
+    "cursor_age_hours": 0.3,
     "auto": true
    },
    {
@@ -219,7 +219,7 @@
      "next_check": "2027-01-01T01:00:52.902864+00:00"
     },
     "cursor_updated_at": "2026-12-31T01:27:28+00:00",
-    "cursor_age_hours": 3.1,
+    "cursor_age_hours": 4.3,
     "auto": false
    },
    {
@@ -238,7 +238,7 @@
      "…": "+9"
     },
     "cursor_updated_at": "2026-12-31T01:27:28+00:00",
-    "cursor_age_hours": 3.1,
+    "cursor_age_hours": 4.3,
     "auto": false
    },
    {
@@ -255,7 +255,7 @@
      "exhausted": "25곳 · 합계 0"
     },
     "cursor_updated_at": "2026-12-31T01:29:43+00:00",
-    "cursor_age_hours": 3.0,
+    "cursor_age_hours": 4.3,
     "auto": false
    }
   ],
@@ -264,7 +264,6 @@
     "status": "partial",
     "ok": 0,
     "failed_sources": [
-     "cma",
      "met"
     ]
    },
@@ -279,7 +278,7 @@
    },
    "publish": {
     "status": "success",
-    "built_at": "2026-12-31T04:28:37+00:00"
+    "built_at": "2026-12-31T05:43:50+00:00"
    }
   },
   "nodes": [
@@ -296,14 +295,14 @@
      "photos",
      "standardize"
     ],
-    "finished_at": "2026-12-31T03:56:28+00:00",
-    "age_hours": 0.6,
+    "finished_at": "2026-12-31T05:43:17+00:00",
+    "age_hours": 0.1,
     "vault_error": false,
     "vault_free_gb": 225.9,
     "vault_total_gb": 364.9,
     "materialize": {
-     "processed": 146,
-     "uploaded": 146,
+     "processed": 0,
+     "uploaded": 0,
      "vault_only": 0,
      "failed": 0,
      "vault_level": "ok",
@@ -318,7 +317,7 @@
      "site_data": "재사용"
     },
     "voice_engine": "chatterbox",
-    "runs_today": 11,
+    "runs_today": 12,
     "runs_today_date": "2026-12-31"
    },
    {
@@ -332,7 +331,7 @@
      "naturalize"
     ],
     "finished_at": "2026-12-22T07:23:26+00:00",
-    "age_hours": 213.1,
+    "age_hours": 214.4,
     "vault_error": false,
     "vault_free_gb": 3942.7,
     "vault_total_gb": 5000.6,
@@ -2136,20 +2135,9 @@
  "issues": [
   {
    "severity": "high",
-   "key": "source-cma",
-   "title": "CMA 수집 실패",
-   "detail": "GET 실패: https://openaccess-api.clevelandart.org/api/artworks/?skip=800&limit=100&type=Painting&cc0=1&has_image=1 (The read operation timed out)",
-   "count": null,
-   "action": {
-    "label": "수집 워크플로 보기",
-    "url": "https://github.com/pyw31337/art/actions/workflows/daily_ingest.yml"
-   }
-  },
-  {
-   "severity": "high",
    "key": "source-met",
    "title": "MET 수집 실패",
-   "detail": "요청 실패 1회",
+   "detail": "요청 실패 3회",
    "count": null,
    "action": {
     "label": "수집 워크플로 보기",
@@ -2161,7 +2149,7 @@
    "key": "focal-missing",
    "title": "작품별 초점(얼굴·주인공)이 비어 있는 이미지",
    "detail": "액자 시네마틱 줌인이 기본 중심값으로 보입니다. 매일 자동 분석이 채워 갑니다.",
-   "count": 91275,
+   "count": 91495,
    "action": null
   },
   {
@@ -2198,17 +2186,17 @@
   }
  ],
  "storage": {
-  "site_bytes": 1058905157,
+  "site_bytes": 1059429354,
   "site_limit_bytes": 1000000000,
   "breakdown": {
-   "data": 544573837,
-   "w": 451356253,
+   "data": 545054401,
+   "w": 451399886,
    "assets": 45733878,
    "app": 17241189
   },
   "r2": {
    "measured_at": "2026-12-15T17:25:34+00:00",
-   "age_hours": 371.1,
+   "age_hours": 372.4,
    "bucket": "letsart-masterpieces",
    "objects": 154157,
    "bytes": 22495183603,
@@ -2261,8 +2249,8 @@
   "admin_url": "https://pyw31337.github.io/art/admin/",
   "hub_url": "https://pyw31337.github.io/lets/",
   "observability_schema": "lets_observability_v1",
-  "observability_run_id": "art-20261231T043153Z",
-  "observability_observed_at": "2026-12-31T04:31:53.210334+00:00"
+  "observability_run_id": "art-20261231T054714Z",
+  "observability_observed_at": "2026-12-31T05:47:14.157967+00:00"
  },
  "links": {
   "site": "https://pyw31337.github.io/art/",
