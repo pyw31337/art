@@ -1,7 +1,7 @@
 {
  "schema": "lets.missing_queue.v1",
  "service": "art",
- "updated_at": "2026-12-31T11:28:27+09:00",
+ "updated_at": "2026-12-31T11:57:59+09:00",
  "people_ledger_reachable": true,
  "rule": "정확 1건 상세, 동명 검색, 모호 평문; 렛츠피플에 연결되지 않은 작가는 이 큐에 쌓는다",
  "items": [
@@ -14,7 +14,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-george-catlin",
    "context_snippet": "George Catlin · 1796 ~ 1872 (향년 76세) · 작품 510점",
    "count": 677,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -28,28 +28,45 @@
       "artist_id": "a-george-catlin",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-george-catlin",
       "count": 510,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q455133",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q455133"
      },
      {
       "artist_id": "a-c9eba21894",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-c9eba21894",
       "count": 167,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q455133",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q455133"
+     }
+    ],
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q455133",
+    "resolved_links": [
+     {
+      "artist_id": "a-george-catlin",
+      "target_id": "wd-Q455133",
+      "via": "artist_qid"
+     },
+     {
+      "artist_id": "a-c9eba21894",
+      "target_id": "wd-Q455133",
+      "via": "artist_qid"
      }
     ]
    },
    "raw_id": "wd-Q455133",
    "candidates": [
     {
-     "id": "p-131a9c8b718e",
+     "id": "wd-Q455133",
      "name": "조지 캐틀린",
-     "description": "공인 인물"
+     "description": "화가, 예술가 (1794–1872) · 화가 · 예술가"
     }
    ]
   },
@@ -179,7 +196,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-thomas-eakins",
    "context_snippet": "Thomas Eakins · 1844 ~ 1916 (향년 72세) · 작품 231점",
    "count": 231,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -187,14 +204,18 @@
     "cause": "no_evidence",
     "artist_id": "a-thomas-eakins",
     "qid": "wd-Q214905",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q214905",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q214905",
    "candidates": [
     {
-     "id": "p-c122df54e198",
+     "id": "wd-Q214905",
      "name": "토마스 에이킨스",
-     "description": "공인 인물"
+     "description": "미국의 화가 · 화가 · 조각가 · 사진작가"
     }
    ]
   },
@@ -447,7 +468,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-honore-daumier",
    "context_snippet": "Honoré Daumier · 활동기 1831년 ~ 1879년 · 작품 115점",
    "count": 115,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -455,14 +476,18 @@
     "cause": "no_evidence",
     "artist_id": "a-honore-daumier",
     "qid": "wd-Q187506",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q187506",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q187506",
    "candidates": [
     {
-     "id": "p-d7bf76295eb0",
+     "id": "wd-Q187506",
      "name": "오노레 도미에",
-     "description": "공인 인물"
+     "description": "화가, 조각가 (1808–1879) · 화가 · 조각가 · 초상화가 · 동판화가 · 삽화가 · 판화가"
     }
    ]
   },
@@ -629,7 +654,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-francois-boucher",
    "context_snippet": "François Boucher · 1703 ~ 1770 (향년 67세) · 작품 98점",
    "count": 98,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -637,14 +662,18 @@
     "cause": "no_evidence",
     "artist_id": "a-francois-boucher",
     "qid": "wd-Q180932",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q180932",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q180932",
    "candidates": [
     {
-     "id": "p-019f825bfc2f",
+     "id": "wd-Q180932",
      "name": "프랑수아 부셰",
-     "description": "공인 인물"
+     "description": "화가, 판화가 (1703–1770) · 화가 · 판화가 · 삽화가 · 에칭 판화가 · 소묘화가 · 시각예술가"
     }
    ]
   },
@@ -871,7 +900,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-thomas-gainsborough",
    "context_snippet": "Thomas Gainsborough · 1727 ~ 1788 (향년 61세) · 작품 92점",
    "count": 92,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -879,14 +908,18 @@
     "cause": "no_evidence",
     "artist_id": "a-thomas-gainsborough",
     "qid": "wd-Q192720",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q192720",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q192720",
    "candidates": [
     {
-     "id": "p-8a4b36812eaa",
+     "id": "wd-Q192720",
      "name": "토머스 게인즈버러",
-     "description": "공인 인물"
+     "description": "화가, 소묘화가 (1727–1788) · 화가 · 소묘화가 · 판화가 · 예술가"
     }
    ]
   },
@@ -959,7 +992,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sandro-botticelli",
    "context_snippet": "Sandro Botticelli · 활동기 1467년 ~ 1510년 · 작품 80점",
    "count": 86,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -973,28 +1006,45 @@
       "artist_id": "a-sandro-botticelli",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sandro-botticelli",
       "count": 80,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q5669",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q5669"
      },
      {
       "artist_id": "a-botticelli",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-botticelli",
       "count": 6,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q5669",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q5669"
+     }
+    ],
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q5669",
+    "resolved_links": [
+     {
+      "artist_id": "a-sandro-botticelli",
+      "target_id": "wd-Q5669",
+      "via": "artist_qid"
+     },
+     {
+      "artist_id": "a-botticelli",
+      "target_id": "wd-Q5669",
+      "via": "artist_qid"
      }
     ]
    },
    "raw_id": "wd-Q5669",
    "candidates": [
     {
-     "id": "p-18e239aa3f26",
+     "id": "wd-Q5669",
      "name": "산드로 보티첼리",
-     "description": "공인 인물"
+     "description": "화가, 소묘화가 (1445–1510) · 화가 · 소묘화가"
     }
    ]
   },
@@ -1624,7 +1674,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-george-romney",
    "context_snippet": "George Romney · 1734 ~ 1802 (향년 68세) · 작품 60점",
    "count": 60,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -1632,14 +1682,18 @@
     "cause": "no_evidence",
     "artist_id": "a-george-romney",
     "qid": "wd-Q371280",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q371280",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q371280",
    "candidates": [
     {
-     "id": "p-7ea87f3974cc",
+     "id": "wd-Q371280",
      "name": "조지 롬니",
-     "description": "공인 인물"
+     "description": "화가, 예술가 (1734–1802) · 화가 · 예술가"
     }
    ]
   },
@@ -1832,7 +1886,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-berthe-morisot",
    "context_snippet": "Berthe Morisot · 1841 ~ 1895 (향년 54세) · 작품 56점",
    "count": 56,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -1840,14 +1894,18 @@
     "cause": "no_evidence",
     "artist_id": "a-berthe-morisot",
     "qid": "wd-Q105320",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q105320",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q105320",
    "candidates": [
     {
-     "id": "p-d9204380e1d1",
+     "id": "wd-Q105320",
      "name": "베르트 모리조",
-     "description": "공인 인물"
+     "description": "화가, 소묘화가 (1841–1895) · 화가 · 소묘화가 · 동판화가 · 초상화가 · 예술가"
     }
    ]
   },
@@ -1880,7 +1938,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hans-memling",
    "context_snippet": "Hans Memling · 1435 ~ 1494 (향년 59세) · 작품 56점",
    "count": 56,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -1888,14 +1946,18 @@
     "cause": "no_evidence",
     "artist_id": "a-hans-memling",
     "qid": "wd-Q106851",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q106851",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q106851",
    "candidates": [
     {
-     "id": "p-02e027e918ac",
+     "id": "wd-Q106851",
      "name": "한스 멤링",
-     "description": "공인 인물"
+     "description": "화가, 예술가 (1435–1494) · 화가 · 예술가 · 시각예술가 · 소묘화가"
     }
    ]
   },
@@ -2048,7 +2110,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-theodore-rousseau",
    "context_snippet": "Théodore Rousseau · 1812 ~ 1867 (향년 55세) · 작품 51점",
    "count": 51,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -2056,14 +2118,18 @@
     "cause": "no_evidence",
     "artist_id": "a-theodore-rousseau",
     "qid": "wd-Q310025",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q310025",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q310025",
    "candidates": [
     {
-     "id": "p-63d8f6f2f7aa",
+     "id": "wd-Q310025",
      "name": "테오도르 루소",
-     "description": "공인 인물"
+     "description": "화가, 사진작가 (1812–1867) · 화가 · 사진작가 · 소묘화가 · 판화가 · 시각예술가"
     }
    ]
   },
@@ -2096,7 +2162,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-lovis-corinth",
    "context_snippet": "Lovis Corinth · 1858 ~ 1925 (향년 67세) · 작품 50점",
    "count": 50,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -2104,14 +2170,18 @@
     "cause": "no_evidence",
     "artist_id": "a-lovis-corinth",
     "qid": "wd-Q157610",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q157610",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q157610",
    "candidates": [
     {
-     "id": "p-c6939a7826a7",
+     "id": "wd-Q157610",
      "name": "로비스 코린트",
-     "description": "공인 인물"
+     "description": "화가, 판화가 (1858–1925) · 화가 · 판화가 · 소묘화가 · 초상화가 · 삽화가 · 예술가"
     }
    ]
   },
@@ -2124,7 +2194,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-george-bellows",
    "context_snippet": "George Bellows · 1882 ~ 1925 (향년 43세) · 작품 47점",
    "count": 50,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -2138,28 +2208,45 @@
       "artist_id": "a-george-bellows",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-george-bellows",
       "count": 47,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q167132",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q167132"
      },
      {
       "artist_id": "a-george-wesley-bellows",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-george-wesley-bellows",
       "count": 3,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q167132",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q167132"
+     }
+    ],
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q167132",
+    "resolved_links": [
+     {
+      "artist_id": "a-george-bellows",
+      "target_id": "wd-Q167132",
+      "via": "artist_qid"
+     },
+     {
+      "artist_id": "a-george-wesley-bellows",
+      "target_id": "wd-Q167132",
+      "via": "artist_qid"
      }
     ]
    },
    "raw_id": "wd-Q167132",
    "candidates": [
     {
-     "id": "p-5df258738524",
+     "id": "wd-Q167132",
      "name": "조지 벨로스",
-     "description": "공인 인물"
+     "description": "화가, 초상화가 (1882–1925) · 화가 · 초상화가 · 소묘화가 · 판화가"
     }
    ]
   },
@@ -2401,7 +2488,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-juan-gris",
    "context_snippet": "Juan Gris · 1887 ~ 1927 (향년 40세) · 작품 48점",
    "count": 48,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -2409,14 +2496,18 @@
     "cause": "no_evidence",
     "artist_id": "a-juan-gris",
     "qid": "wd-Q151152",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q151152",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q151152",
    "candidates": [
     {
-     "id": "p-6c0226a024c7",
+     "id": "wd-Q151152",
      "name": "후안 그리스",
-     "description": "공인 인물"
+     "description": "화가, 조각가 (1887–1927) · 화가 · 조각가 · 소묘화가 · 삽화가 · 판화가 · 시각예술가"
     }
    ]
   },
@@ -2803,7 +2894,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-childe-hassam",
    "context_snippet": "Childe Hassam · 1859 ~ 1935 (향년 76세) · 작품 45점",
    "count": 45,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -2811,14 +2902,18 @@
     "cause": "no_evidence",
     "artist_id": "a-childe-hassam",
     "qid": "wd-Q737635",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q737635",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q737635",
    "candidates": [
     {
-     "id": "p-8acd3d46585e",
+     "id": "wd-Q737635",
      "name": "차일드 하섬",
-     "description": "공인 인물"
+     "description": "화가, 판화가 (1859–1935) · 화가 · 판화가 · 예술가"
     }
    ]
   },
@@ -2891,7 +2986,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-frederic-edwin-church",
    "context_snippet": "Frederic Edwin Church · 1826 ~ 1900 (향년 74세) · 작품 45점",
    "count": 45,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -2899,14 +2994,18 @@
     "cause": "no_evidence",
     "artist_id": "a-frederic-edwin-church",
     "qid": "wd-Q366212",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q366212",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q366212",
    "candidates": [
     {
-     "id": "p-6cf213db27f8",
+     "id": "wd-Q366212",
      "name": "프레더릭 에드윈 처치",
-     "description": "공인 인물"
+     "description": "화가, 시각예술가 (1826–1900) · 화가 · 시각예술가"
     }
    ]
   },
@@ -3159,7 +3258,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-baptiste-simeon-chardin",
    "context_snippet": "Jean-Baptiste-Siméon Chardin · 활동기 1720년 ~ 1776년 · 작품 42점",
    "count": 42,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -3167,14 +3266,18 @@
     "cause": "no_evidence",
     "artist_id": "a-jean-baptiste-simeon-chardin",
     "qid": "wd-Q207447",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q207447",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q207447",
    "candidates": [
     {
-     "id": "p-76069d14cb1b",
+     "id": "wd-Q207447",
      "name": "장바티스트시메옹 샤르댕",
-     "description": "공인 인물"
+     "description": "화가, 시각예술가 (1699–1779) · 화가 · 시각예술가"
     }
    ]
   },
@@ -3998,7 +4101,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-max-beckmann",
    "context_snippet": "Max Beckmann · 1884 ~ 1950 (향년 66세) · 작품 35점",
    "count": 35,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -4006,14 +4109,18 @@
     "cause": "no_evidence",
     "artist_id": "a-max-beckmann",
     "qid": "wd-Q164683",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q164683",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q164683",
    "candidates": [
     {
-     "id": "p-af1838393694",
+     "id": "wd-Q164683",
      "name": "막스 베크만",
-     "description": "공인 인물"
+     "description": "화가, 조각가 (1884–1950) · 화가 · 조각가 · 판화가 · 삽화가 · 소묘화가"
     }
    ]
   },
@@ -4103,7 +4210,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-frederic-bazille",
    "context_snippet": "Frédéric Bazille · 1841 ~ 1870 (향년 29세) · 작품 35점",
    "count": 35,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -4111,14 +4218,18 @@
     "cause": "no_evidence",
     "artist_id": "a-frederic-bazille",
     "qid": "wd-Q207298",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q207298",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q207298",
    "candidates": [
     {
-     "id": "p-b2c1d009323c",
+     "id": "wd-Q207298",
      "name": "프레데리크 바지유",
-     "description": "공인 인물"
+     "description": "화가, 소묘화가 (1841–1870) · 화가 · 소묘화가"
     }
    ]
   },
@@ -5431,7 +5542,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-george-stubbs",
    "context_snippet": "George Stubbs · 1724 ~ 1806 (향년 82세) · 작품 28점",
    "count": 28,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -5439,14 +5550,18 @@
     "cause": "no_evidence",
     "artist_id": "a-george-stubbs",
     "qid": "wd-Q381728",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q381728",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q381728",
    "candidates": [
     {
-     "id": "p-3201c0ff6d0f",
+     "id": "wd-Q381728",
      "name": "조지 스터브스",
-     "description": "공인 인물"
+     "description": "화가, 소묘화가 (1724–1806) · 화가 · 소묘화가 · 판화가"
     }
    ]
   },
@@ -6184,7 +6299,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-filippino-lippi",
    "context_snippet": "Filippino Lippi · 1457 ~ 1504 (향년 47세) · 작품 25점",
    "count": 25,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -6192,14 +6307,18 @@
     "cause": "no_evidence",
     "artist_id": "a-filippino-lippi",
     "qid": "wd-Q296265",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q296265",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q296265",
    "candidates": [
     {
-     "id": "p-edae2824079b",
+     "id": "wd-Q296265",
      "name": "필리피노 리피",
-     "description": "공인 인물"
+     "description": "화가 (1457–1504) · 화가"
     }
    ]
   },
@@ -6546,7 +6665,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-louis-ernest-meissonier",
    "context_snippet": "Jean Louis Ernest Meissonier · 1815 ~ 1891 (향년 76세) · 작품 17점",
    "count": 24,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -6560,28 +6679,45 @@
       "artist_id": "a-jean-louis-ernest-meissonier",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-louis-ernest-meissonier",
       "count": 17,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q354786",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q354786"
      },
      {
       "artist_id": "a-ernest-meissonier",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-ernest-meissonier",
       "count": 7,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q354786",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q354786"
+     }
+    ],
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q354786",
+    "resolved_links": [
+     {
+      "artist_id": "a-jean-louis-ernest-meissonier",
+      "target_id": "wd-Q354786",
+      "via": "artist_qid"
+     },
+     {
+      "artist_id": "a-ernest-meissonier",
+      "target_id": "wd-Q354786",
+      "via": "artist_qid"
      }
     ]
    },
    "raw_id": "wd-Q354786",
    "candidates": [
     {
-     "id": "p-e0aa0c8de99c",
+     "id": "wd-Q354786",
      "name": "장 루이 에르네스트 메소니에",
-     "description": "공인 인물"
+     "description": "조각가, 화가 (1815–1891) · 조각가 · 화가 · 삽화가 · 소묘화가 · 에칭 판화가 · 초상화가"
     }
    ]
   },
@@ -6834,7 +6970,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-rosa-bonheur",
    "context_snippet": "Rosa Bonheur · 1822 ~ 1899 (향년 77세) · 작품 23점",
    "count": 23,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -6842,14 +6978,18 @@
     "cause": "no_evidence",
     "artist_id": "a-rosa-bonheur",
     "qid": "wd-Q241732",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q241732",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q241732",
    "candidates": [
     {
-     "id": "p-a44b49fbc0d0",
+     "id": "wd-Q241732",
      "name": "로자 보뇌르",
-     "description": "공인 인물"
+     "description": "화가, 조각가 (1822–1899) · 화가 · 조각가 · 소묘화가 · 예술가"
     }
    ]
   },
@@ -7202,7 +7342,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-roger-fenton",
    "context_snippet": "Roger Fenton · 1819 ~ 1869 (향년 50세) · 작품 22점",
    "count": 22,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -7210,14 +7350,18 @@
     "cause": "no_evidence",
     "artist_id": "a-roger-fenton",
     "qid": "wd-Q345666",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q345666",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q345666",
    "candidates": [
     {
-     "id": "p-240c6d4f20f4",
+     "id": "wd-Q345666",
      "name": "로저 펜튼",
-     "description": "공인 인물"
+     "description": "사진작가 (1819–1869) · 사진작가"
     }
    ]
   },
@@ -8321,7 +8465,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-ogata-korin",
    "context_snippet": "Ogata Kōrin · 1658 ~ 1716 (향년 58세) · 작품 20점",
    "count": 20,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -8329,14 +8473,18 @@
     "cause": "no_evidence",
     "artist_id": "a-ogata-korin",
     "qid": "wd-Q952938",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q952938",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q952938",
    "candidates": [
     {
-     "id": "p-296d5432f936",
+     "id": "wd-Q952938",
      "name": "오가타 고린",
-     "description": "공인 인물"
+     "description": "화가 (1658–1716) · 화가"
     }
    ]
   },
@@ -8777,7 +8925,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-maurice-denis",
    "context_snippet": "Maurice Denis · 1870 ~ 1943 (향년 73세) · 작품 19점",
    "count": 19,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -8785,14 +8933,18 @@
     "cause": "no_evidence",
     "artist_id": "a-maurice-denis",
     "qid": "wd-Q440369",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q440369",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q440369",
    "candidates": [
     {
-     "id": "p-b667d9ef80be",
+     "id": "wd-Q440369",
      "name": "모리스 드니",
-     "description": "공인 인물"
+     "description": "삽화가, 초상화가 (1870–1943) · 삽화가 · 초상화가 · 화가 · 판화가 · 시각예술가 · 예술가"
     }
    ]
   },
@@ -8862,7 +9014,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-simone-martini",
    "context_snippet": "Simone Martini · 1284 ~ 1344 (향년 60세) · 작품 19점",
    "count": 19,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -8870,14 +9022,18 @@
     "cause": "no_evidence",
     "artist_id": "a-simone-martini",
     "qid": "wd-Q221043",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q221043",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q221043",
    "candidates": [
     {
-     "id": "p-d31dd6d88b10",
+     "id": "wd-Q221043",
      "name": "시모네 마르티니",
-     "description": "공인 인물"
+     "description": "화가 (1284–1344) · 화가"
     }
    ]
   },
@@ -9010,7 +9166,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-john-trumbull",
    "context_snippet": "John Trumbull · 1756 ~ 1843 (향년 87세) · 작품 19점",
    "count": 19,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -9018,14 +9174,18 @@
     "cause": "no_evidence",
     "artist_id": "a-john-trumbull",
     "qid": "wd-Q369263",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q369263",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q369263",
    "candidates": [
     {
-     "id": "p-ca60982a824c",
+     "id": "wd-Q369263",
      "name": "존 트럼불",
-     "description": "공인 인물"
+     "description": "화가, 건축가 (1756–1843) · 화가 · 건축가 · 예술가"
     }
    ]
   },
@@ -10206,7 +10366,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-stefan-lochner",
    "context_snippet": "Stefan Lochner · 1410 ~ 1451 (향년 41세) · 작품 17점",
    "count": 17,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -10214,14 +10374,18 @@
     "cause": "no_evidence",
     "artist_id": "a-stefan-lochner",
     "qid": "wd-Q290812",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q290812",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q290812",
    "candidates": [
     {
-     "id": "p-651e07d54072",
+     "id": "wd-Q290812",
      "name": "슈테판 로흐너",
-     "description": "공인 인물"
+     "description": "화가 (1410–1451) · 화가"
     }
    ]
   },
@@ -10314,7 +10478,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-john-martin",
    "context_snippet": "John Martin · 1789 ~ 1854 (향년 65세) · 작품 17점",
    "count": 17,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -10322,14 +10486,18 @@
     "cause": "no_evidence",
     "artist_id": "a-john-martin",
     "qid": "wd-Q937096",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q937096",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q937096",
    "candidates": [
     {
-     "id": "p-7bcc8f4832ca",
+     "id": "wd-Q937096",
      "name": "존 마틴",
-     "description": "공인 인물"
+     "description": "영국의 화가 · 화가 · 삽화가 · 예술가 · 판화가"
     }
    ]
   },
@@ -10342,7 +10510,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jules-bastien-lepage",
    "context_snippet": "Jules Bastien-Lepage · 1848 ~ 1884 (향년 36세) · 작품 17점",
    "count": 17,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -10350,14 +10518,18 @@
     "cause": "no_evidence",
     "artist_id": "a-jules-bastien-lepage",
     "qid": "wd-Q541859",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q541859",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q541859",
    "candidates": [
     {
-     "id": "p-29e2c14025a7",
+     "id": "wd-Q541859",
      "name": "쥘 바스티앙르파주",
-     "description": "공인 인물"
+     "description": "화가, 판화가 (1848–1884) · 화가 · 판화가 · 소묘화가 · 예술가"
     }
    ]
   },
@@ -10947,7 +11119,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-gustave-moreau",
    "context_snippet": "Gustave Moreau · 활동기 1853년 ~ 1897년 · 작품 16점",
    "count": 16,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -10955,14 +11127,18 @@
     "cause": "no_evidence",
     "artist_id": "a-gustave-moreau",
     "qid": "wd-Q203828",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q203828",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q203828",
    "candidates": [
     {
-     "id": "p-e4b287d105bd",
+     "id": "wd-Q203828",
      "name": "귀스타브 모로",
-     "description": "공인 인물"
+     "description": "조각가, 화가 (1826–1898) · 조각가 · 화가 · 예술가"
     }
    ]
   },
@@ -11015,7 +11191,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sesshu-toyo",
    "context_snippet": "Sesshū Tōyō · 1420 ~ 1506 (향년 86세) · 작품 14점",
    "count": 16,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -11029,28 +11205,45 @@
       "artist_id": "a-sesshu-toyo",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sesshu-toyo",
       "count": 14,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q48514",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q48514"
      },
      {
       "artist_id": "a-sesshu",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sesshu",
       "count": 2,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q48514",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q48514"
+     }
+    ],
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q48514",
+    "resolved_links": [
+     {
+      "artist_id": "a-sesshu-toyo",
+      "target_id": "wd-Q48514",
+      "via": "artist_qid"
+     },
+     {
+      "artist_id": "a-sesshu",
+      "target_id": "wd-Q48514",
+      "via": "artist_qid"
      }
     ]
    },
    "raw_id": "wd-Q48514",
    "candidates": [
     {
-     "id": "p-a5fa5ad8642f",
+     "id": "wd-Q48514",
      "name": "셋슈",
-     "description": "공인 인물"
+     "description": "화가 (1420–1506) · 화가"
     }
    ]
   },
@@ -11189,7 +11382,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-paul-serusier",
    "context_snippet": "Paul Sérusier · 1863 ~ 1927 (향년 64세) · 작품 16점",
    "count": 16,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -11197,14 +11390,18 @@
     "cause": "no_evidence",
     "artist_id": "a-paul-serusier",
     "qid": "wd-Q326606",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q326606",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q326606",
    "candidates": [
     {
-     "id": "p-aea6e6b838cc",
+     "id": "wd-Q326606",
      "name": "폴 세뤼지에",
-     "description": "공인 인물"
+     "description": "화가, 판화가 (1864–1927) · 화가 · 판화가 · 예술가"
     }
    ]
   },
@@ -11934,7 +12131,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-charles-le-brun",
    "context_snippet": "Charles Le Brun · 1619 ~ 1690 (향년 71세) · 작품 15점",
    "count": 15,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -11942,14 +12139,18 @@
     "cause": "no_evidence",
     "artist_id": "a-charles-le-brun",
     "qid": "wd-Q271676",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q271676",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q271676",
    "candidates": [
     {
-     "id": "p-eb8f7c139336",
+     "id": "wd-Q271676",
      "name": "샤를 르 브룅",
-     "description": "공인 인물"
+     "description": "화가, 건축가 (1619–1690) · 화가 · 건축가 · 판화가 · 시각예술가"
     }
    ]
   },
@@ -12887,7 +13088,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-gustave-dore",
    "context_snippet": "Gustave Doré · 1832 ~ 1883 (향년 51세) · 작품 14점",
    "count": 14,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -12895,14 +13096,18 @@
     "cause": "no_evidence",
     "artist_id": "a-gustave-dore",
     "qid": "wd-Q6682",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q6682",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q6682",
    "candidates": [
     {
-     "id": "p-ea1b1d9d1c46",
+     "id": "wd-Q6682",
      "name": "귀스타브 도레",
-     "description": "공인 인물"
+     "description": "화가, 삽화가 (1832–1883) · 화가 · 삽화가 · 초상화가 · 판화가 · 조각가 · 소묘화가"
     }
    ]
   },
@@ -12935,7 +13140,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-lavinia-fontana",
    "context_snippet": "Lavinia Fontana · 1552 ~ 1614 (향년 62세) · 작품 14점",
    "count": 14,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -12943,14 +13148,18 @@
     "cause": "no_evidence",
     "artist_id": "a-lavinia-fontana",
     "qid": "wd-Q236050",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q236050",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q236050",
    "candidates": [
     {
-     "id": "p-9181932ea7ec",
+     "id": "wd-Q236050",
      "name": "라비니아 폰타나",
-     "description": "공인 인물"
+     "description": "화가 (1552–1614) · 화가"
     }
    ]
   },
@@ -13060,14 +13269,18 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-simeon-chardin",
    "context_snippet": "Jean-Siméon Chardin · 1699 ~ 1779 (향년 80세) · 작품 14점",
    "count": 14,
-   "status": "open",
+   "status": "resolved",
    "reason": "not_found",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "ext": {
     "cause": "qid_not_in_people",
     "artist_id": "a-jean-simeon-chardin",
-    "qid": "wd-Q207447"
+    "qid": "wd-Q207447",
+    "previous_status": "open",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q207447",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q207447"
   },
@@ -13160,7 +13373,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-pierre-narcisse-guerin",
    "context_snippet": "Pierre Narcisse Guérin · 1774 ~ 1833 (향년 59세) · 작품 14점",
    "count": 14,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -13168,14 +13381,18 @@
     "cause": "no_evidence",
     "artist_id": "a-pierre-narcisse-guerin",
     "qid": "wd-Q362704",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q362704",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q362704",
    "candidates": [
     {
-     "id": "p-252136495124",
+     "id": "wd-Q362704",
      "name": "피에르나르시스 게랭",
-     "description": "공인 인물"
+     "description": "화가, 초상화가 (1774–1833) · 화가 · 초상화가"
     }
    ]
   },
@@ -15409,7 +15626,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-armand-guillaumin",
    "context_snippet": "Armand Guillaumin · 1841 ~ 1927 (향년 86세) · 작품 12점",
    "count": 12,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -15417,14 +15634,18 @@
     "cause": "no_evidence",
     "artist_id": "a-armand-guillaumin",
     "qid": "wd-Q436844",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q436844",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q436844",
    "candidates": [
     {
-     "id": "p-93220d6fc781",
+     "id": "wd-Q436844",
      "name": "아르망 기요맹",
-     "description": "공인 인물"
+     "description": "화가, 초상화가 (1841–1927) · 화가 · 초상화가 · 소묘화가 · 삽화가 · 예술가"
     }
    ]
   },
@@ -19200,7 +19421,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-emanuel-leutze",
    "context_snippet": "Emanuel Leutze · 1816 ~ 1868 (향년 52세) · 작품 7점",
    "count": 10,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -19214,28 +19435,45 @@
       "artist_id": "a-emanuel-leutze",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-emanuel-leutze",
       "count": 7,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q452321",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q452321"
      },
      {
       "artist_id": "a-emanuel-gottlieb-leutze",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-emanuel-gottlieb-leutze",
       "count": 3,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q452321",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q452321"
+     }
+    ],
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q452321",
+    "resolved_links": [
+     {
+      "artist_id": "a-emanuel-leutze",
+      "target_id": "wd-Q452321",
+      "via": "artist_qid"
+     },
+     {
+      "artist_id": "a-emanuel-gottlieb-leutze",
+      "target_id": "wd-Q452321",
+      "via": "artist_qid"
      }
     ]
    },
    "raw_id": "wd-Q452321",
    "candidates": [
     {
-     "id": "p-ad1401710485",
+     "id": "wd-Q452321",
      "name": "에마누엘 로이체",
-     "description": "공인 인물"
+     "description": "화가, 예술가 (1816–1868) · 화가 · 예술가"
     }
    ]
   },
@@ -19268,7 +19506,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-ito-jakuchu",
    "context_snippet": "Itō Jakuchū · 1716 ~ 1800 (향년 84세) · 작품 10점",
    "count": 10,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -19276,14 +19514,18 @@
     "cause": "no_evidence",
     "artist_id": "a-ito-jakuchu",
     "qid": "wd-Q1240575",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q1240575",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q1240575",
    "candidates": [
     {
-     "id": "p-1700c0ad0afb",
+     "id": "wd-Q1240575",
      "name": "이토 자쿠추",
-     "description": "공인 인물"
+     "description": "화가 (1716–1800) · 화가"
     }
    ]
   },
@@ -21166,7 +21408,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sarah-goodridge",
    "context_snippet": "Sarah Goodridge · 1788 ~ 1853 (향년 65세) · 작품 9점",
    "count": 9,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -21174,14 +21416,18 @@
     "cause": "no_evidence",
     "artist_id": "a-sarah-goodridge",
     "qid": "wd-Q7422343",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q7422343",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q7422343",
    "candidates": [
     {
-     "id": "p-0c999f1b1b50",
+     "id": "wd-Q7422343",
      "name": "세라 굿리지",
-     "description": "공인 인물"
+     "description": "화가, 예술가 (1788–1853) · 화가 · 예술가"
     }
    ]
   },
@@ -21442,7 +21688,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-peder-severin-kryer",
    "context_snippet": "Peder Severin Krøyer · 1851 ~ 1909 (향년 58세) · 작품 9점",
    "count": 9,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -21450,14 +21696,18 @@
     "cause": "no_evidence",
     "artist_id": "a-peder-severin-kryer",
     "qid": "wd-Q365068",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q365068",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q365068",
    "candidates": [
     {
-     "id": "p-fc3ef3480238",
+     "id": "wd-Q365068",
      "name": "페데르 세베린 크뢰위에르",
-     "description": "공인 인물"
+     "description": "화가, 조각가 (1851–1909) · 화가 · 조각가 · 판화가 · 예술가"
     }
    ]
   },
@@ -23851,7 +24101,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-ogata-kenzan",
    "context_snippet": "Ogata Kenzan · 1663 ~ 1743 (향년 80세) · 작품 8점",
    "count": 8,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -23859,14 +24109,18 @@
     "cause": "no_evidence",
     "artist_id": "a-ogata-kenzan",
     "qid": "wd-Q534279",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q534279",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q534279",
    "candidates": [
     {
-     "id": "p-c67f9aadc7df",
+     "id": "wd-Q534279",
      "name": "오가타 겐잔",
-     "description": "공인 인물"
+     "description": "화가 (1663–1743) · 화가"
     }
    ]
   },
@@ -24073,7 +24327,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-antoine-houdon",
    "context_snippet": "Jean-Antoine Houdon · 1741 ~ 1828 (향년 87세) · 작품 8점",
    "count": 8,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -24081,14 +24335,18 @@
     "cause": "no_evidence",
     "artist_id": "a-jean-antoine-houdon",
     "qid": "wd-Q318741",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q318741",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q318741",
    "candidates": [
     {
-     "id": "p-4d1356f0dd8a",
+     "id": "wd-Q318741",
      "name": "장앙투안 우동",
-     "description": "공인 인물"
+     "description": "조각가, 시각예술가 (1741–1828) · 조각가 · 시각예술가"
     }
    ]
   },
@@ -24161,7 +24419,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jules-lefebvre",
    "context_snippet": "Jules Lefebvre · 1836 ~ 1911 (향년 75세) · 작품 6점",
    "count": 8,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -24175,28 +24433,45 @@
       "artist_id": "a-jules-lefebvre",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jules-lefebvre",
       "count": 6,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q433973",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q433973"
      },
      {
       "artist_id": "a-jules-joseph-lefebvre",
       "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jules-joseph-lefebvre",
       "count": 2,
-      "status": "ambiguous",
+      "status": "resolved",
       "reason": "ambiguous",
       "raw_id": "wd-Q433973",
-      "cause": "no_evidence"
+      "cause": "no_evidence",
+      "target_id": "wd-Q433973"
+     }
+    ],
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q433973",
+    "resolved_links": [
+     {
+      "artist_id": "a-jules-lefebvre",
+      "target_id": "wd-Q433973",
+      "via": "artist_qid"
+     },
+     {
+      "artist_id": "a-jules-joseph-lefebvre",
+      "target_id": "wd-Q433973",
+      "via": "artist_qid"
      }
     ]
    },
    "raw_id": "wd-Q433973",
    "candidates": [
     {
-     "id": "p-dfad08e77166",
+     "id": "wd-Q433973",
      "name": "쥘 조제프 르페브르",
-     "description": "공인 인물"
+     "description": "화가, 동판화가 (1836–1911) · 화가 · 동판화가"
     }
    ]
   },
@@ -27738,7 +28013,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-henry-moore",
    "context_snippet": "Henry Moore · 1898 ~ 1986 (향년 88세) · 작품 7점",
    "count": 7,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -27746,14 +28021,18 @@
     "cause": "no_evidence",
     "artist_id": "a-henry-moore",
     "qid": "wd-Q151097",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q151097",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q151097",
    "candidates": [
     {
-     "id": "p-86ef1b14fb95",
+     "id": "wd-Q151097",
      "name": "헨리 무어",
-     "description": "공인 인물"
+     "description": "조각가, 삽화가 (1898–1986) · 조각가 · 삽화가 · 판화가 · 시각예술가 · 예술가"
     }
    ]
   },
@@ -28514,14 +28793,18 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-chobunsai-eishi",
    "context_snippet": "1756 ~ 1829 (향년 73세) · 작품 6점",
    "count": 6,
-   "status": "open",
+   "status": "resolved",
    "reason": "not_found",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "ext": {
     "cause": "qid_not_in_people",
     "artist_id": "a-chobunsai-eishi",
-    "qid": "wd-Q2972127"
+    "qid": "wd-Q2972127",
+    "previous_status": "open",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q2972127",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q2972127"
   },
@@ -31511,7 +31794,7 @@
    },
    "candidates": [
     {
-     "id": "p-e2e61c82a0f2",
+     "id": "p-c897ee8fc38e",
      "name": "권웅",
      "description": "제주대학교 교수"
     }
@@ -37817,7 +38100,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-roger-fry",
    "context_snippet": "Roger Fry · 1866 ~ 1934 (향년 68세) · 작품 5점",
    "count": 5,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -37825,14 +38108,18 @@
     "cause": "no_evidence",
     "artist_id": "a-roger-fry",
     "qid": "wd-Q547470",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q547470",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q547470",
    "candidates": [
     {
-     "id": "p-7bada09d370c",
+     "id": "wd-Q547470",
      "name": "로저 프라이",
-     "description": "공인 인물"
+     "description": "화가, 소묘화가 (1866–1934) · 화가 · 소묘화가 · 시각예술가 · 예술가"
     }
    ]
   },
@@ -38242,7 +38529,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-94f5d2ea2f",
    "context_snippet": "1900 ~ 1955 (향년 55세) · 작품 5점",
    "count": 5,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -38250,14 +38537,18 @@
     "cause": "no_evidence",
     "artist_id": "a-94f5d2ea2f",
     "qid": "wd-Q164720",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q164720",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q164720",
    "candidates": [
     {
-     "id": "p-0797e4e93ab2",
+     "id": "wd-Q164720",
      "name": "이브 탕기",
-     "description": "공인 인물"
+     "description": "소묘화가, 화가 (1900–1955) · 소묘화가 · 화가 · 삽화가 · 조각가"
     }
    ]
   },
@@ -38601,7 +38892,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hakuin-ekaku",
    "context_snippet": "Hakuin Ekaku · 1685 ~ 1768 (향년 83세) · 작품 5점",
    "count": 5,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -38609,14 +38900,18 @@
     "cause": "no_evidence",
     "artist_id": "a-hakuin-ekaku",
     "qid": "wd-Q177059",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q177059",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q177059",
    "candidates": [
     {
-     "id": "p-adf083c0bf0b",
+     "id": "wd-Q177059",
      "name": "하쿠인 에카쿠",
-     "description": "공인 인물"
+     "description": "화가 (1686–1769) · 화가"
     }
    ]
   },
@@ -46563,15 +46858,10 @@
    "ext": {
     "artist_id": "a-7cbed6c202",
     "qid": "wd-Q28355505",
-    "candidates_count": 6
+    "candidates_count": 5
    },
    "raw_id": "wd-Q28355505",
    "candidates": [
-    {
-     "id": "elite-0e53fe248143",
-     "name": "박정희",
-     "description": "더불어민주당 대구광역시 북구나선거구 구·시·군의원 · 대구광역시 북구나선거구 구·시·군의원"
-    },
     {
      "id": "wd-Q123157416",
      "name": "박정희",
@@ -46899,7 +47189,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-edward-hopper",
    "context_snippet": "Edward Hopper · 1882 ~ 1967 (향년 85세) · 작품 4점",
    "count": 4,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -46907,14 +47197,18 @@
     "cause": "no_evidence",
     "artist_id": "a-edward-hopper",
     "qid": "wd-Q203401",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q203401",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q203401",
    "candidates": [
     {
-     "id": "p-d279c607a179",
+     "id": "wd-Q203401",
      "name": "에드워드 호퍼",
-     "description": "공인 인물"
+     "description": "화가, 소묘화가 (1882–1967) · 화가 · 소묘화가 · 판화가 · 삽화가 · 예술가"
     }
    ]
   },
@@ -47399,7 +47693,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-maurice-quentin-de-la-tour",
    "context_snippet": "Maurice Quentin de La Tour · 1704 ~ 1788 (향년 84세) · 작품 4점",
    "count": 4,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -47407,14 +47701,18 @@
     "cause": "no_evidence",
     "artist_id": "a-maurice-quentin-de-la-tour",
     "qid": "wd-Q314655",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q314655",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q314655",
    "candidates": [
     {
-     "id": "p-521a089505e6",
+     "id": "wd-Q314655",
      "name": "캉탱 드 라 투르",
-     "description": "공인 인물"
+     "description": "화가, 소묘화가 (1704–1788) · 화가 · 소묘화가 · 시각예술가"
     }
    ]
   },
@@ -54202,14 +54500,18 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-baptiste-armand-guillaumin",
    "context_snippet": "1841 ~ 1927 (향년 86세) · 작품 3점",
    "count": 3,
-   "status": "open",
+   "status": "resolved",
    "reason": "not_found",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "ext": {
     "cause": "qid_not_in_people",
     "artist_id": "a-jean-baptiste-armand-guillaumin",
-    "qid": "wd-Q436844"
+    "qid": "wd-Q436844",
+    "previous_status": "open",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q436844",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q436844"
   },
@@ -60630,7 +60932,7 @@
    },
    "candidates": [
     {
-     "id": "p-201da351382a",
+     "id": "p-02413c7ffe46",
      "name": "강철",
      "description": "조선민주주의인민공화국의 외교관"
     },
@@ -60655,7 +60957,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-kobayashi-kiyochika",
    "context_snippet": "Kobayashi Kiyochika · 1847 ~ 1915 (향년 68세) · 작품 3점",
    "count": 3,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -60663,14 +60965,18 @@
     "cause": "no_evidence",
     "artist_id": "a-kobayashi-kiyochika",
     "qid": "wd-Q3121142",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q3121142",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q3121142",
    "candidates": [
     {
-     "id": "p-abce0e4be741",
+     "id": "wd-Q3121142",
      "name": "고바야시 기요치카",
-     "description": "공인 인물"
+     "description": "화가, 판화가 (1847–1915) · 화가 · 판화가 · 예술가"
     }
    ]
   },
@@ -62114,7 +62420,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-edward-lear",
    "context_snippet": "Edward Lear · 1812 ~ 1888 (향년 76세) · 작품 3점",
    "count": 3,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -62122,14 +62428,18 @@
     "cause": "no_evidence",
     "artist_id": "a-edward-lear",
     "qid": "wd-Q309759",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q309759",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q309759",
    "candidates": [
     {
-     "id": "p-34edc7d1c155",
+     "id": "wd-Q309759",
      "name": "에드워드 리어",
-     "description": "공인 인물"
+     "description": "삽화가, 화가 (1812–1888) · 삽화가 · 화가 · 소묘화가 · 예술가"
     }
    ]
   },
@@ -62804,7 +63114,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hosoda-eishi",
    "context_snippet": "Hosoda Eishi · 1756 ~ 1829 (향년 73세) · 작품 3점",
    "count": 3,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -62812,14 +63122,18 @@
     "cause": "no_evidence",
     "artist_id": "a-hosoda-eishi",
     "qid": "wd-Q2972127",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q2972127",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q2972127",
    "candidates": [
     {
-     "id": "p-9a03e54e58bc",
+     "id": "wd-Q2972127",
      "name": "조분사이 에이시",
-     "description": "공인 인물"
+     "description": "화가, 예술가 (1756–1829) · 화가 · 예술가"
     }
    ]
   },
@@ -62969,7 +63283,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-kano-eitoku",
    "context_snippet": "Kanō Eitoku · 1543 ~ 1590 (향년 47세) · 작품 3점",
    "count": 3,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -62977,14 +63291,18 @@
     "cause": "no_evidence",
     "artist_id": "a-kano-eitoku",
     "qid": "wd-Q536696",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q536696",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q536696",
    "candidates": [
     {
-     "id": "p-79092912bd93",
+     "id": "wd-Q536696",
      "name": "카노 에토쿠",
-     "description": "공인 인물"
+     "description": "아즈치모모야마 시대 일본의 화가 (1543~1590) · 화가 · 예술가"
     }
    ]
   },
@@ -63017,7 +63335,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-constantin-brancusi",
    "context_snippet": "Constantin Brâncuși · 1876 ~ 1957 (향년 81세) · 작품 3점",
    "count": 3,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -63025,14 +63343,18 @@
     "cause": "no_evidence",
     "artist_id": "a-constantin-brancusi",
     "qid": "wd-Q153048",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q153048",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q153048",
    "candidates": [
     {
-     "id": "p-8f92d9182870",
+     "id": "wd-Q153048",
      "name": "콘스탄틴 브랑쿠시",
-     "description": "공인 인물"
+     "description": "조각가, 사진작가 (1876–1957) · 조각가 · 사진작가 · 화가 · 삽화가"
     }
    ]
   },
@@ -63442,7 +63764,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jose-clemente-orozco",
    "context_snippet": "José Clemente Orozco · 1883 ~ 1949 (향년 66세) · 작품 3점",
    "count": 3,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -63450,14 +63772,18 @@
     "cause": "no_evidence",
     "artist_id": "a-jose-clemente-orozco",
     "qid": "wd-Q332041",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q332041",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q332041",
    "candidates": [
     {
-     "id": "p-9453b04b602b",
+     "id": "wd-Q332041",
      "name": "호세 클레멘테 오로스코",
-     "description": "공인 인물"
+     "description": "화가, 소묘화가 (1883–1949) · 화가 · 소묘화가"
     }
    ]
   },
@@ -75991,14 +76317,18 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-honore-victorin-daumier",
    "context_snippet": "1808 ~ 1879 (향년 71세) · 작품 2점",
    "count": 2,
-   "status": "open",
+   "status": "resolved",
    "reason": "not_found",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "ext": {
     "cause": "qid_not_in_people",
     "artist_id": "a-honore-victorin-daumier",
-    "qid": "wd-Q187506"
+    "qid": "wd-Q187506",
+    "previous_status": "open",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q187506",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q187506"
   },
@@ -94032,7 +94362,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-katsushika-oi",
    "context_snippet": "Katsushika Ōi · 1800 ~ 1866 (향년 66세) · 작품 2점",
    "count": 2,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -94040,14 +94370,18 @@
     "cause": "no_evidence",
     "artist_id": "a-katsushika-oi",
     "qid": "wd-Q11621076",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q11621076",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q11621076",
    "candidates": [
     {
-     "id": "p-6b325584da94",
+     "id": "wd-Q11621076",
      "name": "가쓰시카 오이",
-     "description": "공인 인물"
+     "description": "화가, 예술가 (1800–1866) · 화가 · 예술가"
     }
    ]
   },
@@ -94180,24 +94514,23 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-71d6d0caf7",
    "context_snippet": "작품 2점",
    "count": 2,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "ext": {
     "artist_id": "a-71d6d0caf7",
-    "candidates_count": 2
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q494036",
+    "via": "people_name_shard"
    },
    "candidates": [
     {
-     "id": "p-9a02d8194c79",
-     "name": "고은",
-     "description": "대한민국의 시인, 성범죄자"
-    },
-    {
      "id": "wd-Q494036",
      "name": "고은",
-     "description": "대한민국의 시인 · 시인, 작가 · 시인 · 작가 · 역자 · 대학 교수 · 승려 · 운동가"
+     "description": "대한민국의 시인 · 시인, 작가 · 시인 · 작가 · 역자 · 대학 교수 · 승려 · 운동가 · 대한민국의 시인, 성범죄자"
     }
    ]
   },
@@ -94858,7 +95191,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-dorothea-lange",
    "context_snippet": "Dorothea Lange · 1895 ~ 1965 (향년 70세) · 작품 2점",
    "count": 2,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -94866,14 +95199,18 @@
     "cause": "no_evidence",
     "artist_id": "a-dorothea-lange",
     "qid": "wd-Q230673",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q230673",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q230673",
    "candidates": [
     {
-     "id": "p-a4ad65ec97b3",
+     "id": "wd-Q230673",
      "name": "도로시아 랭",
-     "description": "공인 인물"
+     "description": "사진작가, 예술가 (1895–1965) · 사진작가 · 예술가"
     }
    ]
   },
@@ -94966,7 +95303,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-leon-bakst",
    "context_snippet": "Léon Bakst · 1866 ~ 1924 (향년 58세) · 작품 2점",
    "count": 2,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -94974,14 +95311,18 @@
     "cause": "no_evidence",
     "artist_id": "a-leon-bakst",
     "qid": "wd-Q214666",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q214666",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q214666",
    "candidates": [
     {
-     "id": "p-668d71ce2f33",
+     "id": "wd-Q214666",
      "name": "레온 박스트",
-     "description": "공인 인물"
+     "description": "화가, 소묘화가 (1866–1924) · 화가 · 소묘화가 · 판화가 · 삽화가 · 예술가"
     }
    ]
   },
@@ -95720,7 +96061,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sengai",
    "context_snippet": "Sengai · 1750 ~ 1837 (향년 87세) · 작품 2점",
    "count": 2,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -95728,14 +96069,18 @@
     "cause": "no_evidence",
     "artist_id": "a-sengai",
     "qid": "wd-Q1370392",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q1370392",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q1370392",
    "candidates": [
     {
-     "id": "p-84183df9e8ad",
+     "id": "wd-Q1370392",
      "name": "센가이 기본",
-     "description": "공인 인물"
+     "description": "화가 (1750–1837) · 화가"
     }
    ]
   },
@@ -96153,7 +96498,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-etienne-maurice-falconet",
    "context_snippet": "Etienne-Maurice Falconet · 1716 ~ 1791 (향년 75세) · 작품 2점",
    "count": 2,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -96161,14 +96506,18 @@
     "cause": "no_evidence",
     "artist_id": "a-etienne-maurice-falconet",
     "qid": "wd-Q289246",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q289246",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q289246",
    "candidates": [
     {
-     "id": "p-51f4ea6f4c15",
+     "id": "wd-Q289246",
      "name": "에티엔 모리스 팔코네",
-     "description": "공인 인물"
+     "description": "조각가 (1716–1791) · 조각가"
     }
    ]
   },
@@ -96369,7 +96718,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hiroshi-yoshida",
    "context_snippet": "Hiroshi Yoshida · 1876 ~ 1950 (향년 74세) · 작품 2점",
    "count": 2,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -96377,14 +96726,18 @@
     "cause": "no_evidence",
     "artist_id": "a-hiroshi-yoshida",
     "qid": "wd-Q2916723",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q2916723",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q2916723",
    "candidates": [
     {
-     "id": "p-aef94d3288f3",
+     "id": "wd-Q2916723",
      "name": "요시다 히로시",
-     "description": "공인 인물"
+     "description": "판화가, 화가 (1876–1950) · 판화가 · 화가"
     }
    ]
   },
@@ -96739,7 +97092,7 @@
     {
      "id": "wd-Q130539421",
      "name": "이상봉",
-     "description": "대한민국의 정치인 · 정치인 · 제주특별자치도 제주특별자치도 제주시 노형동을선거구 시·도의원"
+     "description": "대한민국의 정치인 · 정치인"
     },
     {
      "id": "wd-Q59918112",
@@ -96978,7 +97331,7 @@
    },
    "candidates": [
     {
-     "id": "p-c2206df144f3",
+     "id": "p-1ad85fa5ce87",
      "name": "이정호",
      "description": "광주지법 광주지법 부장판사 / 판사 · 광주지법 부장판사 / 판사"
     },
@@ -97018,7 +97371,7 @@
    },
    "candidates": [
     {
-     "id": "p-57c0be4d94d5",
+     "id": "p-1204549c7d69",
      "name": "이희수",
      "description": "대한민국의 이슬람학자"
     },
@@ -98004,7 +98357,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-kurt-schwitters",
    "context_snippet": "Kurt Schwitters · 1887 ~ 1948 (향년 61세) · 작품 2점",
    "count": 2,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -98012,14 +98365,18 @@
     "cause": "no_evidence",
     "artist_id": "a-kurt-schwitters",
     "qid": "wd-Q155158",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q155158",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q155158",
    "candidates": [
     {
-     "id": "p-23e6f4ae59fa",
+     "id": "wd-Q155158",
      "name": "쿠르트 슈비터스",
-     "description": "공인 인물"
+     "description": "화가, 조각가 (1887–1948) · 화가 · 조각가 · 사진작가 · 시각예술가 · 판화가 · 예술가"
     }
    ]
   },
@@ -98579,7 +98936,7 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-juan-luna",
    "context_snippet": "Juan Luna · 1857 ~ 1899 (향년 42세) · 작품 2점",
    "count": 2,
-   "status": "ambiguous",
+   "status": "resolved",
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
@@ -98587,14 +98944,18 @@
     "cause": "no_evidence",
     "artist_id": "a-juan-luna",
     "qid": "wd-Q28867",
-    "candidates_count": 1
+    "candidates_count": 1,
+    "previous_status": "ambiguous",
+    "resolved_at": "2026-12-31",
+    "target_id": "wd-Q28867",
+    "via": "artist_qid"
    },
    "raw_id": "wd-Q28867",
    "candidates": [
     {
-     "id": "p-f8aaa9dc13d3",
+     "id": "wd-Q28867",
      "name": "후안 루나",
-     "description": "공인 인물"
+     "description": "화가, 조각가 (1857–1899) · 화가 · 조각가"
     }
    ]
   },
