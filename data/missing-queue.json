@@ -1,24 +1,10 @@
 {
  "schema": "lets.missing_queue.v1",
  "service": "art",
- "updated_at": "2026-12-31T10:59:31+09:00",
+ "updated_at": "2026-12-31T11:13:26+09:00",
  "people_ledger_reachable": true,
  "rule": "정확 1건 상세, 동명 검색, 모호 평문; 렛츠피플에 연결되지 않은 작가는 이 큐에 쌓는다",
  "items": [
-  {
-   "name": "에드워드 마이브리지",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-eadweard-muybridge",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-eadweard-muybridge",
-   "context_snippet": "Eadweard Muybridge · 1830 ~ 1904 (향년 74세) · 작품 710점",
-   "count": 710,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q190568"
-  },
   {
    "name": "조지 캐틀린",
    "entity_kind": "person",
@@ -28,10 +14,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-george-catlin",
    "context_snippet": "George Catlin · 1796 ~ 1872 (향년 76세) · 작품 510점",
    "count": 510,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q455133"
+   "qid": "wd-Q455133",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-131a9c8b718e",
+     "name": "조지 캐틀린",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "페테르 파울 루벤스",
@@ -97,80 +92,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-thomas-eakins",
    "context_snippet": "Thomas Eakins · 1844 ~ 1916 (향년 72세) · 작품 231점",
    "count": 231,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q214905"
-  },
-  {
-   "name": "제임스 맥닐 휘슬러",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-james-mcneill-whistler",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-james-mcneill-whistler",
-   "context_snippet": "James McNeill Whistler · 1834 ~ 1903 (향년 69세) · 작품 212점",
-   "count": 212,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q203643"
-  },
-  {
-   "name": "폴 세잔",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-paul-cezanne",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-paul-cezanne",
-   "context_snippet": "Paul Cezanne · 1839 ~ 1906 (향년 67세) · 작품 204점",
-   "count": 204,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q35548"
-  },
-  {
-   "name": "오귀스트 르누아르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-pierre-auguste-renoir",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-pierre-auguste-renoir",
-   "context_snippet": "Pierre-Auguste Renoir · 1841 ~ 1919 (향년 78세) · 작품 199점",
-   "count": 199,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q39931"
-  },
-  {
-   "name": "대 루카스 크라나흐",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-lucas-cranach-the-elder",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-lucas-cranach-the-elder",
-   "context_snippet": "Lucas Cranach the Elder · 1472 ~ 1553 (향년 81세) · 작품 198점",
-   "count": 198,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q191748"
-  },
-  {
-   "name": "프란시스코 데 고야",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-francisco-goya",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-francisco-goya",
-   "context_snippet": "Francisco Goya · 활동기 1771년 ~ 1827년 · 작품 194점",
-   "count": 194,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q5432"
+   "qid": "wd-Q214905",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-c122df54e198",
+     "name": "토마스 에이킨스",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "티치아노 베첼리오",
@@ -187,48 +121,6 @@
    "qid": "wd-Q47551"
   },
   {
-   "name": "귀스타브 쿠르베",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-gustave-courbet",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-gustave-courbet",
-   "context_snippet": "Gustave Courbet · 활동기 1840년 ~ 1877년 · 작품 186점",
-   "count": 186,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q34618"
-  },
-  {
-   "name": "에드가 드가",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-edgar-degas",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-edgar-degas",
-   "context_snippet": "Edgar Degas · 활동기 1855년 ~ 1917년 · 작품 186점",
-   "count": 186,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q46373"
-  },
-  {
-   "name": "장바티스트 카미유 코로",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-jean-baptiste-camille-corot",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-baptiste-camille-corot",
-   "context_snippet": "Jean Baptiste Camille Corot · 1796 ~ 1875 (향년 79세) · 작품 186점",
-   "count": 186,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q148475"
-  },
-  {
    "name": "윈슬로 호머",
    "entity_kind": "person",
    "owner": "people",
@@ -241,34 +133,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q344838"
-  },
-  {
-   "name": "카미유 피사로",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-camille-pissarro",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-camille-pissarro",
-   "context_snippet": "Camille Pissarro · 활동기 1854년 ~ 1903년 · 작품 178점",
-   "count": 178,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q134741"
-  },
-  {
-   "name": "폴 고갱",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-paul-gauguin",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-paul-gauguin",
-   "context_snippet": "Paul Gauguin · 활동기 1865년 ~ 1903년 · 작품 176점",
-   "count": 176,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q37693"
   },
   {
    "name": "J. M. W. 터너",
@@ -321,10 +185,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-c9eba21894",
    "context_snippet": "1796 ~ 1872 (향년 76세) · 작품 167점",
    "count": 167,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q455133"
+   "qid": "wd-Q455133",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-131a9c8b718e",
+     "name": "조지 캐틀린",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "단원 김홍도",
@@ -339,20 +212,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q494712"
-  },
-  {
-   "name": "에두아르 마네",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-edouard-manet",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-edouard-manet",
-   "context_snippet": "Édouard Manet · 활동기 1858년 ~ 1883년 · 작품 147점",
-   "count": 147,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q40599"
   },
   {
    "name": "에드워드 미첼 배니스터",
@@ -383,34 +242,6 @@
    "qid": "wd-Q2939083"
   },
   {
-   "name": "외젠 들라크루아",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-eugene-delacroix",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-eugene-delacroix",
-   "context_snippet": "Eugène Delacroix · 활동기 1818년 ~ 1863년 · 작품 128점",
-   "count": 128,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q33477"
-  },
-  {
-   "name": "존 컨스터블",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-john-constable",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-john-constable",
-   "context_snippet": "John Constable · 활동기 1800년 ~ 1850년 · 작품 128점",
-   "count": 128,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q159297"
-  },
-  {
    "name": "조반니 바티스타 티에폴로",
    "entity_kind": "person",
    "owner": "people",
@@ -439,34 +270,6 @@
    "qid": "wd-Q301"
   },
   {
-   "name": "길버트 스튜어트",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-gilbert-stuart",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-gilbert-stuart",
-   "context_snippet": "Gilbert Stuart · 1755 ~ 1828 (향년 73세) · 작품 116점",
-   "count": 116,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q41402"
-  },
-  {
-   "name": "앙리 드 툴루즈로트레크",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-henri-de-toulouse-lautrec",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-henri-de-toulouse-lautrec",
-   "context_snippet": "Henri de Toulouse-Lautrec · 1864 ~ 1901 (향년 37세) · 작품 115점",
-   "count": 115,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q82445"
-  },
-  {
    "name": "오노레 도미에",
    "entity_kind": "person",
    "owner": "people",
@@ -475,10 +278,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-honore-daumier",
    "context_snippet": "Honoré Daumier · 활동기 1831년 ~ 1879년 · 작품 115점",
    "count": 115,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q187506"
+   "qid": "wd-Q187506",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-d7bf76295eb0",
+     "name": "오노레 도미에",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "Timothy H. O'Sullivan",
@@ -493,20 +305,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q1371063"
-  },
-  {
-   "name": "앨리스 파이크 바니",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-alice-pike-barney",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-alice-pike-barney",
-   "context_snippet": "Alice Pike Barney · 1857 ~ 1931 (향년 74세) · 작품 113점",
-   "count": 113,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q437143"
   },
   {
    "name": "Félix Teynard",
@@ -592,20 +390,6 @@
    "qid": "wd-Q6864228"
   },
   {
-   "name": "바실리 칸딘스키",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-wassily-kandinsky",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-wassily-kandinsky",
-   "context_snippet": "Wassily Kandinsky · 1866 ~ 1944 (향년 78세) · 작품 99점",
-   "count": 99,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q61064"
-  },
-  {
    "name": "Théophile-Alexandre Pierre Steinlen",
    "entity_kind": "person",
    "owner": "people",
@@ -627,10 +411,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-francois-boucher",
    "context_snippet": "François Boucher · 1703 ~ 1770 (향년 67세) · 작품 98점",
    "count": 98,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q180932"
+   "qid": "wd-Q180932",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-019f825bfc2f",
+     "name": "프랑수아 부셰",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "Auguste Edouart",
@@ -674,34 +467,6 @@
    "last_seen": "2026-12-31"
   },
   {
-   "name": "알프레드 시슬레",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-alfred-sisley",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-alfred-sisley",
-   "context_snippet": "Alfred Sisley · 1839 ~ 1899 (향년 60세) · 작품 94점",
-   "count": 94,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q175130"
-  },
-  {
-   "name": "존 싱어 사전트",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-john-singer-sargent",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-john-singer-sargent",
-   "context_snippet": "John Singer Sargent · 1856 ~ 1925 (향년 69세) · 작품 94점",
-   "count": 94,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q155626"
-  },
-  {
    "name": "George Inness",
    "entity_kind": "person",
    "owner": "people",
@@ -737,10 +502,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-thomas-gainsborough",
    "context_snippet": "Thomas Gainsborough · 1727 ~ 1788 (향년 61세) · 작품 92점",
    "count": 92,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q192720"
+   "qid": "wd-Q192720",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-8a4b36812eaa",
+     "name": "토머스 게인즈버러",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "틴토레토",
@@ -799,20 +573,6 @@
    "qid": "wd-Q9440"
   },
   {
-   "name": "에드바르 뭉크",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-edvard-munch",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-edvard-munch",
-   "context_snippet": "Edvard Munch · 활동기 1880년 ~ 1943년 · 작품 86점",
-   "count": 86,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q41406"
-  },
-  {
    "name": "카스파어 다비트 프리드리히",
    "entity_kind": "person",
    "owner": "people",
@@ -841,48 +601,6 @@
    "qid": "wd-Q318769"
   },
   {
-   "name": "디에고 벨라스케스",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-diego-velazquez",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-diego-velazquez",
-   "context_snippet": "Diego Velázquez · 활동기 1617년 ~ 1665년 · 작품 84점",
-   "count": 84,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q297"
-  },
-  {
-   "name": "니콜라 푸생",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-nicolas-poussin",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-nicolas-poussin",
-   "context_snippet": "Nicolas Poussin · 활동기 1600년 ~ 1700년 · 작품 83점",
-   "count": 83,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q41554"
-  },
-  {
-   "name": "바르톨로메 에스테반 무리요",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-bartolome-esteban-murillo",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-bartolome-esteban-murillo",
-   "context_snippet": "Bartolomé Esteban Murillo · 1617 ~ 1682 (향년 65세) · 작품 83점",
-   "count": 83,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q192062"
-  },
-  {
    "name": "Julia Margaret Cameron",
    "entity_kind": "person",
    "owner": "people",
@@ -905,10 +623,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sandro-botticelli",
    "context_snippet": "Sandro Botticelli · 활동기 1467년 ~ 1510년 · 작품 80점",
    "count": 80,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q5669"
+   "qid": "wd-Q5669",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-18e239aa3f26",
+     "name": "산드로 보티첼리",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "얀 스테인",
@@ -981,20 +708,6 @@
    "qid": "wd-Q164688"
   },
   {
-   "name": "윌리엄 메릿 체이스",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-william-merritt-chase",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-william-merritt-chase",
-   "context_snippet": "William Merritt Chase · 1849 ~ 1916 (향년 67세) · 작품 75점",
-   "count": 75,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q265820"
-  },
-  {
    "name": "조반니 벨리니",
    "entity_kind": "person",
    "owner": "people",
@@ -1037,34 +750,6 @@
    "qid": "wd-Q214074"
   },
   {
-   "name": "샤를프랑수아 도비니",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-charles-francois-daubigny",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-charles-francois-daubigny",
-   "context_snippet": "Charles-François Daubigny · 1817 ~ 1878 (향년 61세) · 작품 74점",
-   "count": 74,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q252357"
-  },
-  {
-   "name": "앨버트 비어슈타트",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-albert-bierstadt",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-albert-bierstadt",
-   "context_snippet": "Albert Bierstadt · 1830 ~ 1902 (향년 72세) · 작품 74점",
-   "count": 74,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q77132"
-  },
-  {
    "name": "존 싱글턴 코플리",
    "entity_kind": "person",
    "owner": "people",
@@ -1079,48 +764,6 @@
    "qid": "wd-Q316016"
   },
   {
-   "name": "존 싱어 사전트",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-0dd425454b",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-0dd425454b",
-   "context_snippet": "1856 ~ 1925 (향년 69세) · 작품 74점",
-   "count": 74,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q155626"
-  },
-  {
-   "name": "앙리 마티스",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-henri-matisse",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-henri-matisse",
-   "context_snippet": "Henri Matisse · 1869 ~ 1954 (향년 85세) · 작품 73점",
-   "count": 73,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q5589"
-  },
-  {
-   "name": "오귀스트 르누아르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-auguste-renoir",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-auguste-renoir",
-   "context_snippet": "Auguste Renoir · 활동기 1858년 ~ 1919년 · 작품 73점",
-   "count": 73,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q39931"
-  },
-  {
    "name": "일리야 레핀",
    "entity_kind": "person",
    "owner": "people",
@@ -1133,20 +776,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q172911"
-  },
-  {
-   "name": "조르주 쇠라",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-georges-seurat",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-georges-seurat",
-   "context_snippet": "Georges Seurat · 활동기 1875년 ~ 1891년 · 작품 71점",
-   "count": 71,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q34013"
   },
   {
    "name": "조슈아 레이놀즈",
@@ -1247,34 +876,6 @@
    "qid": "wd-Q3591008"
   },
   {
-   "name": "앙리 팡탱라투르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-henri-fantin-latour",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-henri-fantin-latour",
-   "context_snippet": "Henri Fantin-Latour · 1836 ~ 1904 (향년 68세) · 작품 67점",
-   "count": 67,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q310715"
-  },
-  {
-   "name": "오딜롱 르동",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-odilon-redon",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-odilon-redon",
-   "context_snippet": "Odilon Redon · 1840 ~ 1916 (향년 76세) · 작품 67점",
-   "count": 67,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q154349"
-  },
-  {
    "name": "파울 클레",
    "entity_kind": "person",
    "owner": "people",
@@ -1345,20 +946,6 @@
    "qid": "wd-Q4757433"
   },
   {
-   "name": "장오노레 프라고나르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-jean-honore-fragonard",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-honore-fragonard",
-   "context_snippet": "Jean Honoré Fragonard · 1732 ~ 1806 (향년 74세) · 작품 63점",
-   "count": 63,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q127171"
-  },
-  {
    "name": "안데르스 소른",
    "entity_kind": "person",
    "owner": "people",
@@ -1371,20 +958,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q206820"
-  },
-  {
-   "name": "위베르 로베르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-hubert-robert",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hubert-robert",
-   "context_snippet": "Hubert Robert · 1733 ~ 1808 (향년 75세) · 작품 62점",
-   "count": 62,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q548205"
   },
   {
    "name": "Lars Axén",
@@ -1422,10 +995,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-george-romney",
    "context_snippet": "George Romney · 1734 ~ 1802 (향년 68세) · 작품 60점",
    "count": 60,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q371280"
+   "qid": "wd-Q371280",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-7ea87f3974cc",
+     "name": "조지 롬니",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "호세 데 리베라",
@@ -1442,20 +1024,6 @@
    "qid": "wd-Q297838"
   },
   {
-   "name": "프란시스코 데 수르바란",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-francisco-de-zurbaran",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-francisco-de-zurbaran",
-   "context_snippet": "Francisco de Zurbarán · 1598 ~ 1664 (향년 66세) · 작품 59점",
-   "count": 59,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q209615"
-  },
-  {
    "name": "Frederic Remington",
    "entity_kind": "person",
    "owner": "people",
@@ -1468,20 +1036,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q560787"
-  },
-  {
-   "name": "에두아르 뷔야르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-edouard-vuillard",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-edouard-vuillard",
-   "context_snippet": "Édouard Vuillard · 1868 ~ 1940 (향년 72세) · 작품 58점",
-   "count": 58,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q239394"
   },
   {
    "name": "프란츠 마르크",
@@ -1540,34 +1094,6 @@
    "qid": "wd-Q7824"
   },
   {
-   "name": "우타가와 히로시게",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-utagawa-hiroshige",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-utagawa-hiroshige",
-   "context_snippet": "Utagawa Hiroshige · 1797 ~ 1858 (향년 61세) · 작품 57점",
-   "count": 57,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q200798"
-  },
-  {
-   "name": "장프랑수아 밀레",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-jean-francois-millet",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-francois-millet",
-   "context_snippet": "Jean-François Millet · 활동기 1679년 ~ 1909년 · 작품 57점",
-   "count": 57,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q148458"
-  },
-  {
    "name": "Corneille de Lyon",
    "entity_kind": "person",
    "owner": "people",
@@ -1590,10 +1116,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-berthe-morisot",
    "context_snippet": "Berthe Morisot · 1841 ~ 1895 (향년 54세) · 작품 56점",
    "count": 56,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q105320"
+   "qid": "wd-Q105320",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-d9204380e1d1",
+     "name": "베르트 모리조",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "알브레히트 뒤러",
@@ -1632,52 +1167,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hans-memling",
    "context_snippet": "Hans Memling · 1435 ~ 1494 (향년 59세) · 작품 56점",
    "count": 56,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q106851"
-  },
-  {
-   "name": "가쓰시카 호쿠사이",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-katsushika-hokusai",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-katsushika-hokusai",
-   "context_snippet": "Katsushika Hokusai · 활동기 1831년 ~ 1831년 · 작품 55점",
-   "count": 55,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q5586"
-  },
-  {
-   "name": "외젠 부댕",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-eugene-louis-boudin",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-eugene-louis-boudin",
-   "context_snippet": "Eugène Louis Boudin · 1824 ~ 1898 (향년 74세) · 작품 55점",
-   "count": 55,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q212600"
-  },
-  {
-   "name": "장레옹 제롬",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-jean-leon-gerome",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-leon-gerome",
-   "context_snippet": "Jean-Léon Gérôme · 1824 ~ 1904 (향년 80세) · 작품 55점",
-   "count": 55,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q212499"
+   "qid": "wd-Q106851",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-02e027e918ac",
+     "name": "한스 멤링",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "토머스 콜",
@@ -1720,20 +1222,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q3503129"
-  },
-  {
-   "name": "에밀 베르나르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-emile-bernard",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-emile-bernard",
-   "context_snippet": "Émile Bernard · 1868 ~ 1941 (향년 73세) · 작품 54점",
-   "count": 54,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q264193"
   },
   {
    "name": "구에르치노",
@@ -1792,20 +1280,6 @@
    "qid": "wd-Q353628"
   },
   {
-   "name": "장바티스트 그뢰즈",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-jean-baptiste-greuze",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-baptiste-greuze",
-   "context_snippet": "Jean-Baptiste Greuze · 1725 ~ 1805 (향년 80세) · 작품 51점",
-   "count": 51,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q347139"
-  },
-  {
    "name": "테오도르 루소",
    "entity_kind": "person",
    "owner": "people",
@@ -1814,10 +1288,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-theodore-rousseau",
    "context_snippet": "Théodore Rousseau · 1812 ~ 1867 (향년 55세) · 작품 51점",
    "count": 51,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q310025"
+   "qid": "wd-Q310025",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-63d8f6f2f7aa",
+     "name": "테오도르 루소",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "Aelbert Cuyp",
@@ -1842,38 +1325,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-lovis-corinth",
    "context_snippet": "Lovis Corinth · 1858 ~ 1925 (향년 67세) · 작품 50점",
    "count": 50,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q157610"
-  },
-  {
-   "name": "오귀스트 로댕",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-auguste-rodin",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-auguste-rodin",
-   "context_snippet": "Auguste Rodin · 1840 ~ 1917 (향년 77세) · 작품 50점",
-   "count": 50,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q30755"
-  },
-  {
-   "name": "폴 시냐크",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-paul-signac",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-paul-signac",
-   "context_snippet": "Paul Signac · 활동기 1882년 ~ 1934년 · 작품 50점",
-   "count": 50,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q151573"
+   "qid": "wd-Q157610",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-c6939a7826a7",
+     "name": "로비스 코린트",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "피터르 더호흐",
@@ -1888,20 +1352,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q314889"
-  },
-  {
-   "name": "기타가와 우타마로",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-kitagawa-utamaro",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-kitagawa-utamaro",
-   "context_snippet": "Kitagawa Utamaro · 1753 ~ 1806 (향년 53세) · 작품 49점",
-   "count": 49,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q272045"
   },
   {
    "name": "니콜라스 베르험",
@@ -1968,10 +1418,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-juan-gris",
    "context_snippet": "Juan Gris · 1887 ~ 1927 (향년 40세) · 작품 48점",
    "count": 48,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q151152"
+   "qid": "wd-Q151152",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-6c0226a024c7",
+     "name": "후안 그리스",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "Alexander Gardner",
@@ -2038,10 +1497,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-george-bellows",
    "context_snippet": "George Bellows · 1882 ~ 1925 (향년 43세) · 작품 47점",
    "count": 47,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q167132"
+   "qid": "wd-Q167132",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-5df258738524",
+     "name": "조지 벨로스",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "하이럼 파워스",
@@ -2204,24 +1672,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-childe-hassam",
    "context_snippet": "Childe Hassam · 1859 ~ 1935 (향년 76세) · 작품 45점",
    "count": 45,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q737635"
-  },
-  {
-   "name": "테오도르 제리코",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-theodore-gericault",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-theodore-gericault",
-   "context_snippet": "Théodore Géricault · 활동기 1810년 ~ 1908년 · 작품 45점",
-   "count": 45,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q184212"
+   "qid": "wd-Q737635",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-8acd3d46585e",
+     "name": "차일드 하섬",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "펠리체 베아토",
@@ -2246,10 +1709,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-frederic-edwin-church",
    "context_snippet": "Frederic Edwin Church · 1826 ~ 1900 (향년 74세) · 작품 45점",
    "count": 45,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q366212"
+   "qid": "wd-Q366212",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-6cf213db27f8",
+     "name": "프레더릭 에드윈 처치",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "John Frederick Kensett",
@@ -2364,20 +1836,6 @@
    "qid": "wd-Q5681"
   },
   {
-   "name": "오라스 베르네",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-horace-vernet",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-horace-vernet",
-   "context_snippet": "Horace Vernet · 1789 ~ 1863 (향년 74세) · 작품 43점",
-   "count": 43,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q161145"
-  },
-  {
    "name": "파르미자니노",
    "entity_kind": "person",
    "owner": "people",
@@ -2390,20 +1848,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q9348"
-  },
-  {
-   "name": "프라 안젤리코",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-fra-angelico",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-fra-angelico",
-   "context_snippet": "Fra Angelico · 1390 ~ 1455 (향년 65세) · 작품 43점",
-   "count": 43,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q5664"
   },
   {
    "name": "Alfred Capel Cure",
@@ -2484,10 +1928,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-baptiste-simeon-chardin",
    "context_snippet": "Jean-Baptiste-Siméon Chardin · 활동기 1720년 ~ 1776년 · 작품 42점",
    "count": 42,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q207447"
+   "qid": "wd-Q207447",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-76069d14cb1b",
+     "name": "장바티스트시메옹 샤르댕",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "제임스 엔소르",
@@ -2600,20 +2053,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q68631"
-  },
-  {
-   "name": "막스 리버만",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-max-liebermann",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-max-liebermann",
-   "context_snippet": "Max Liebermann · 1847 ~ 1935 (향년 88세) · 작품 41점",
-   "count": 41,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q158062"
   },
   {
    "name": "미하일 문카시",
@@ -2753,20 +2192,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q34661"
-  },
-  {
-   "name": "외젠 부댕",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-eugene-boudin",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-eugene-boudin",
-   "context_snippet": "Eugène Boudin · 활동기 1858년 ~ 1898년 · 작품 40점",
-   "count": 40,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q212600"
   },
   {
    "name": "이반 크람스코이",
@@ -2922,48 +2347,6 @@
    "qid": "wd-Q375926"
   },
   {
-   "name": "매슈 브레이디",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-mathew-b-brady",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-mathew-b-brady",
-   "context_snippet": "Mathew B. Brady · 1822 ~ 1896 (향년 74세) · 작품 38점",
-   "count": 38,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q187850"
-  },
-  {
-   "name": "윌리암 아돌프 부그로",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-william-adolphe-bouguereau",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-william-adolphe-bouguereau",
-   "context_snippet": "William Adolphe Bouguereau · 1825 ~ 1905 (향년 80세) · 작품 38점",
-   "count": 38,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q483992"
-  },
-  {
-   "name": "메리 카사트",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-mary-cassatt",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-mary-cassatt",
-   "context_snippet": "Mary Cassatt · 1844 ~ 1926 (향년 82세) · 작품 37점",
-   "count": 37,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q173223"
-  },
-  {
    "name": "윌리엄 호가스",
    "entity_kind": "person",
    "owner": "people",
@@ -2976,20 +2359,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q171344"
-  },
-  {
-   "name": "장바티스트 카미유 코로",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-camille-corot",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-camille-corot",
-   "context_snippet": "Camille Corot · 1796 ~ 1875 (향년 79세) · 작품 37점",
-   "count": 37,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q148475"
   },
   {
    "name": "진홍수",
@@ -3159,20 +2528,6 @@
    "qid": "wd-Q978878"
   },
   {
-   "name": "귀스타브 카유보트",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-gustave-caillebotte",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-gustave-caillebotte",
-   "context_snippet": "Gustave Caillebotte · 1848 ~ 1894 (향년 46세) · 작품 35점",
-   "count": 35,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q295144"
-  },
-  {
    "name": "대 피터르 브뤼헐",
    "entity_kind": "person",
    "owner": "people",
@@ -3195,10 +2550,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-max-beckmann",
    "context_snippet": "Max Beckmann · 1884 ~ 1950 (향년 66세) · 작품 35점",
    "count": 35,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q164683"
+   "qid": "wd-Q164683",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-af1838393694",
+     "name": "막스 베크만",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "앙겔리카 카우프만",
@@ -3250,24 +2614,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-frederic-bazille",
    "context_snippet": "Frédéric Bazille · 1841 ~ 1870 (향년 29세) · 작품 35점",
    "count": 35,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q207298"
-  },
-  {
-   "name": "피에르 퓌뷔 드 샤반",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-pierre-puvis-de-chavannes",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-pierre-puvis-de-chavannes",
-   "context_snippet": "Pierre Puvis de Chavannes · 1824 ~ 1898 (향년 74세) · 작품 35점",
-   "count": 35,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q216873"
+   "qid": "wd-Q207298",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-b2c1d009323c",
+     "name": "프레데리크 바지유",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "Elihu Vedder",
@@ -3367,20 +2726,6 @@
    "last_seen": "2026-12-31"
   },
   {
-   "name": "베르나르디노 루이니",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-bernardino-luini",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-bernardino-luini",
-   "context_snippet": "Bernardino Luini · 1480 ~ 1532 (향년 52세) · 작품 34점",
-   "count": 34,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q8537"
-  },
-  {
    "name": "세바스티아노 델 피옴보",
    "entity_kind": "person",
    "owner": "people",
@@ -3437,20 +2782,6 @@
    "qid": "wd-Q346502"
   },
   {
-   "name": "한스 발둥 그린",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-hans-baldung-grien",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hans-baldung-grien",
-   "context_snippet": "Hans Baldung Grien · 1480 ~ 1545 (향년 65세) · 작품 34점",
-   "count": 34,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q164696"
-  },
-  {
    "name": "Martin Johnson Heade",
    "entity_kind": "person",
    "owner": "people",
@@ -3479,20 +2810,6 @@
    "qid": "wd-Q489785"
   },
   {
-   "name": "로버트 헨라이",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-robert-henri",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-robert-henri",
-   "context_snippet": "Robert Henri · 1865 ~ 1929 (향년 64세) · 작품 33점",
-   "count": 33,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q724860"
-  },
-  {
    "name": "알브레히트 알트도르퍼",
    "entity_kind": "person",
    "owner": "people",
@@ -3505,34 +2822,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q153746"
-  },
-  {
-   "name": "앙리 루소",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-henri-rousseau",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-henri-rousseau",
-   "context_snippet": "Henri Rousseau · 활동기 1880년 ~ 1911년 · 작품 33점",
-   "count": 33,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q156386"
-  },
-  {
-   "name": "존 에버렛 밀레이",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-john-everett-millais",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-john-everett-millais",
-   "context_snippet": "John Everett Millais · 활동기 1842년 ~ 1892년 · 작품 33점",
-   "count": 33,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q159606"
   },
   {
    "name": "카를 블레헨",
@@ -3645,20 +2934,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q451489"
-  },
-  {
-   "name": "제임스 티소",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-james-tissot",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-james-tissot",
-   "context_snippet": "James Tissot · 1836 ~ 1902 (향년 66세) · 작품 32점",
-   "count": 32,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q381248"
   },
   {
    "name": "Jean-Marc Nattier",
@@ -3854,20 +3129,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q255828"
-  },
-  {
-   "name": "알렉상드르 카바넬",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-alexandre-cabanel",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-alexandre-cabanel",
-   "context_snippet": "Alexandre Cabanel · 1823 ~ 1889 (향년 66세) · 작품 30점",
-   "count": 30,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q310437"
   },
   {
    "name": "팔마 베키오",
@@ -4177,20 +3438,6 @@
    "qid": "wd-Q739176"
   },
   {
-   "name": "윌리엄 블레이크",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-william-blake",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-william-blake",
-   "context_snippet": "William Blake · 활동기 1786년 ~ 1827년 · 작품 28점",
-   "count": 28,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q41513"
-  },
-  {
    "name": "조지 스터브스",
    "entity_kind": "person",
    "owner": "people",
@@ -4199,10 +3446,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-george-stubbs",
    "context_snippet": "George Stubbs · 1724 ~ 1806 (향년 82세) · 작품 28점",
    "count": 28,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q381728"
+   "qid": "wd-Q381728",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-3201c0ff6d0f",
+     "name": "조지 스터브스",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "주세페 카스틸리오네",
@@ -4231,20 +3487,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q464603"
-  },
-  {
-   "name": "피에르 보나르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-pierre-bonnard",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-pierre-bonnard",
-   "context_snippet": "Pierre Bonnard · 1867 ~ 1947 (향년 80세) · 작품 28점",
-   "count": 28,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q26408"
   },
   {
    "name": "필리프 드 샹파뉴",
@@ -4409,11 +3651,18 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-c0720d4fb5",
    "context_snippet": "1935 ~ · 작품 26점",
    "count": 26,
-   "reason": "ambiguous",
+   "reason": "qid_conflict",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q18380716",
-   "candidates_count": 1
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q16173211",
+     "name": "김기백",
+     "description": "대한민국의 언론인 · 언론인"
+    }
+   ]
   },
   {
    "name": "로살바 카리에라",
@@ -4717,10 +3966,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-filippino-lippi",
    "context_snippet": "Filippino Lippi · 1457 ~ 1504 (향년 47세) · 작품 25점",
    "count": 25,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q296265"
+   "qid": "wd-Q296265",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-edae2824079b",
+     "name": "필리피노 리피",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "헨리 레이번",
@@ -4945,20 +4203,6 @@
    "qid": "wd-Q2441977"
   },
   {
-   "name": "단테이 게이브리얼 로세티",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-dante-gabriel-rossetti",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-dante-gabriel-rossetti",
-   "context_snippet": "Dante Gabriel Rossetti · 1828 ~ 1882 (향년 54세) · 작품 24점",
-   "count": 24,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q186748"
-  },
-  {
    "name": "이반 아이바좁스키",
    "entity_kind": "person",
    "owner": "people",
@@ -4999,20 +4243,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q314275"
-  },
-  {
-   "name": "페르낭 레제",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-fernand-leger",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-fernand-leger",
-   "context_snippet": "Fernand Léger · 1881 ~ 1955 (향년 74세) · 작품 24점",
-   "count": 24,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q157183"
   },
   {
    "name": "헨리 폭스 탤벗",
@@ -5141,34 +4371,6 @@
    "qid": "wd-Q323987"
   },
   {
-   "name": "레옹 보나",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-leon-bonnat",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-leon-bonnat",
-   "context_snippet": "Léon Bonnat · 1833 ~ 1922 (향년 89세) · 작품 23점",
-   "count": 23,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q170259"
-  },
-  {
-   "name": "로베르 들로네",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-robert-delaunay",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-robert-delaunay",
-   "context_snippet": "Robert Delaunay · 1885 ~ 1941 (향년 56세) · 작품 23점",
-   "count": 23,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q33978"
-  },
-  {
    "name": "로자 보뇌르",
    "entity_kind": "person",
    "owner": "people",
@@ -5177,10 +4379,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-rosa-bonheur",
    "context_snippet": "Rosa Bonheur · 1822 ~ 1899 (향년 77세) · 작품 23점",
    "count": 23,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q241732"
+   "qid": "wd-Q241732",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-a44b49fbc0d0",
+     "name": "로자 보뇌르",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "안톤 마우베",
@@ -5398,10 +4609,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-roger-fenton",
    "context_snippet": "Roger Fenton · 1819 ~ 1869 (향년 50세) · 작품 22점",
    "count": 22,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q345666"
+   "qid": "wd-Q345666",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-240c6d4f20f4",
+     "name": "로저 펜튼",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "마리아노 포르투니",
@@ -5460,20 +4680,6 @@
    "qid": "wd-Q212657"
   },
   {
-   "name": "알베르 마르케",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-albert-marquet",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-albert-marquet",
-   "context_snippet": "Albert Marquet · 1875 ~ 1947 (향년 72세) · 작품 22점",
-   "count": 22,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q267858"
-  },
-  {
    "name": "조르조네",
    "entity_kind": "person",
    "owner": "people",
@@ -5500,20 +4706,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q194402"
-  },
-  {
-   "name": "쥘 브르통",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-jules-breton",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jules-breton",
-   "context_snippet": "Jules Breton · 1827 ~ 1906 (향년 79세) · 작품 22점",
-   "count": 22,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q282043"
   },
   {
    "name": "카지미르 말레비치",
@@ -6199,34 +5391,6 @@
    "qid": "wd-Q527599"
   },
   {
-   "name": "나르시스 비르질리오 디아즈",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-narcisse-virgilio-diaz",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-narcisse-virgilio-diaz",
-   "context_snippet": "Narcisse Virgilio Díaz · 1807 ~ 1876 (향년 69세) · 작품 20점",
-   "count": 20,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q724140"
-  },
-  {
-   "name": "베아트릭스 포터",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-beatrix-potter",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-beatrix-potter",
-   "context_snippet": "Beatrix Potter · 1866 ~ 1943 (향년 77세) · 작품 20점",
-   "count": 20,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q214565"
-  },
-  {
    "name": "샤를 마르빌",
    "entity_kind": "person",
    "owner": "people",
@@ -6291,10 +5455,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-ogata-korin",
    "context_snippet": "Ogata Kōrin · 1658 ~ 1716 (향년 58세) · 작품 20점",
    "count": 20,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q952938"
+   "qid": "wd-Q952938",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-296d5432f936",
+     "name": "오가타 고린",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "유한수",
@@ -6573,20 +5746,6 @@
    "qid": "wd-Q80442"
   },
   {
-   "name": "리처드 파크스 보닝턴",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-richard-parkes-bonington",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-richard-parkes-bonington",
-   "context_snippet": "Richard Parkes Bonington · 1802 ~ 1828 (향년 26세) · 작품 19점",
-   "count": 19,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q380395"
-  },
-  {
    "name": "모리스 드니",
    "entity_kind": "person",
    "owner": "people",
@@ -6595,10 +5754,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-maurice-denis",
    "context_snippet": "Maurice Denis · 1870 ~ 1943 (향년 73세) · 작품 19점",
    "count": 19,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q440369"
+   "qid": "wd-Q440369",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-b667d9ef80be",
+     "name": "모리스 드니",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "바실리 폴레노프",
@@ -6650,10 +5818,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-simone-martini",
    "context_snippet": "Simone Martini · 1284 ~ 1344 (향년 60세) · 작품 19점",
    "count": 19,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q221043"
+   "qid": "wd-Q221043",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-d31dd6d88b10",
+     "name": "시모네 마르티니",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "아드리안 판더펠더",
@@ -6698,20 +5875,6 @@
    "qid": "wd-Q102272"
   },
   {
-   "name": "외젠 프로망탱",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-eugene-fromentin",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-eugene-fromentin",
-   "context_snippet": "Eugène Fromentin · 1820 ~ 1876 (향년 56세) · 작품 19점",
-   "count": 19,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q353746"
-  },
-  {
    "name": "이사크 레비탄",
    "entity_kind": "person",
    "owner": "people",
@@ -6724,20 +5887,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q211356"
-  },
-  {
-   "name": "이아생트 리고",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-hyacinthe-rigaud",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hyacinthe-rigaud",
-   "context_snippet": "Hyacinthe Rigaud · 1659 ~ 1743 (향년 84세) · 작품 19점",
-   "count": 19,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q49898"
   },
   {
    "name": "제임스 B. 롱에이커",
@@ -6776,24 +5925,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-john-trumbull",
    "context_snippet": "John Trumbull · 1756 ~ 1843 (향년 87세) · 작품 19점",
    "count": 19,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q369263"
-  },
-  {
-   "name": "테오도르 샤세리오",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-theodore-chasseriau",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-theodore-chasseriau",
-   "context_snippet": "Théodore Chassériau · 1819 ~ 1856 (향년 37세) · 작품 19점",
-   "count": 19,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q342467"
+   "qid": "wd-Q369263",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-ca60982a824c",
+     "name": "존 트럼불",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "페르디난트 호들러",
@@ -6836,20 +5980,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q168659"
-  },
-  {
-   "name": "호아킨 소로야",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-joaquin-sorolla",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-joaquin-sorolla",
-   "context_snippet": "Joaquín Sorolla · 1863 ~ 1923 (향년 60세) · 작품 19점",
-   "count": 19,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q351746"
   },
   {
    "name": "화암",
@@ -7130,20 +6260,6 @@
    "qid": "wd-Q1015233"
   },
   {
-   "name": "가와나베 교사이",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-kawanabe-kyosai",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-kawanabe-kyosai",
-   "context_snippet": "Kawanabe Kyōsai · 1831 ~ 1889 (향년 58세) · 작품 18점",
-   "count": 18,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q2838030"
-  },
-  {
    "name": "나가사와 로세쓰",
    "entity_kind": "person",
    "owner": "people",
@@ -7214,20 +6330,6 @@
    "qid": "wd-Q329811"
   },
   {
-   "name": "외젠 카리에르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-eugene-carriere",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-eugene-carriere",
-   "context_snippet": "Eugène Carrière · 1849 ~ 1906 (향년 57세) · 작품 18점",
-   "count": 18,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q461464"
-  },
-  {
    "name": "조르주 드 라 투르",
    "entity_kind": "person",
    "owner": "people",
@@ -7284,20 +6386,6 @@
    "qid": "wd-Q1442507"
   },
   {
-   "name": "프랑수아 제라르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-francois-gerard",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-francois-gerard",
-   "context_snippet": "François Gérard · 1770 ~ 1837 (향년 67세) · 작품 18점",
-   "count": 18,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q163543"
-  },
-  {
    "name": "피터르 산레담",
    "entity_kind": "person",
    "owner": "people",
@@ -7310,20 +6398,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q433804"
-  },
-  {
-   "name": "헨리 푸젤리",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-henry-fuseli",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-henry-fuseli",
-   "context_snippet": "Henry Fuseli · 1741 ~ 1825 (향년 84세) · 작품 18점",
-   "count": 18,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q122382"
   },
   {
    "name": "후고 심베리",
@@ -7618,20 +6692,6 @@
    "qid": "wd-Q155376"
   },
   {
-   "name": "산티아고 루시뇰",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-santiago-rusinol-i-prats",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-santiago-rusinol-i-prats",
-   "context_snippet": "Santiago Rusiñol i Prats · 1861 ~ 1931 (향년 70세) · 작품 17점",
-   "count": 17,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q366930"
-  },
-  {
    "name": "슈테판 로흐너",
    "entity_kind": "person",
    "owner": "people",
@@ -7640,10 +6700,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-stefan-lochner",
    "context_snippet": "Stefan Lochner · 1410 ~ 1451 (향년 41세) · 작품 17점",
    "count": 17,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q290812"
+   "qid": "wd-Q290812",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-651e07d54072",
+     "name": "슈테판 로흐너",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "안토니 반 다이크",
@@ -7674,20 +6743,6 @@
    "qid": "wd-Q333369"
   },
   {
-   "name": "앙리에드몽 크로스",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-henri-edmond-cross",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-henri-edmond-cross",
-   "context_snippet": "Henri Edmond Cross · 1856 ~ 1910 (향년 54세) · 작품 17점",
-   "count": 17,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q555224"
-  },
-  {
    "name": "장 루이 에르네스트 메소니에",
    "entity_kind": "person",
    "owner": "people",
@@ -7696,10 +6751,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-louis-ernest-meissonier",
    "context_snippet": "Jean Louis Ernest Meissonier · 1815 ~ 1891 (향년 76세) · 작품 17점",
    "count": 17,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q354786"
+   "qid": "wd-Q354786",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-e0aa0c8de99c",
+     "name": "장 루이 에르네스트 메소니에",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "조르조 바사리",
@@ -7724,10 +6788,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-john-martin",
    "context_snippet": "John Martin · 1789 ~ 1854 (향년 65세) · 작품 17점",
    "count": 17,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q937096"
+   "qid": "wd-Q937096",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-7bcc8f4832ca",
+     "name": "존 마틴",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "쥘 바스티앙르파주",
@@ -7738,10 +6811,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jules-bastien-lepage",
    "context_snippet": "Jules Bastien-Lepage · 1848 ~ 1884 (향년 36세) · 작품 17점",
    "count": 17,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q541859"
+   "qid": "wd-Q541859",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-29e2c14025a7",
+     "name": "쥘 바스티앙르파주",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "카럴 뒤야르딘",
@@ -7756,20 +6838,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q719666"
-  },
-  {
-   "name": "크리스티안 크로그",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-christian-krohg",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-christian-krohg",
-   "context_snippet": "Christian Krohg · 1852 ~ 1925 (향년 73세) · 작품 17점",
-   "count": 17,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q334200"
   },
   {
    "name": "프랑수아 위베르 드루에",
@@ -8143,10 +7211,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-gustave-moreau",
    "context_snippet": "Gustave Moreau · 활동기 1853년 ~ 1897년 · 작품 16점",
    "count": 16,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q203828"
+   "qid": "wd-Q203828",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-e4b287d105bd",
+     "name": "귀스타브 모로",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "니콜라이 아빌고르",
@@ -8161,34 +7238,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q319854"
-  },
-  {
-   "name": "로소 피오렌티노",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-rosso-fiorentino",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-rosso-fiorentino",
-   "context_snippet": "Rosso Fiorentino · 1494 ~ 1540 (향년 46세) · 작품 16점",
-   "count": 16,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q312617"
-  },
-  {
-   "name": "마루야마 오쿄",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-maruyama-okyo",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-maruyama-okyo",
-   "context_snippet": "Maruyama Ōkyo · 1733 ~ 1795 (향년 62세) · 작품 16점",
-   "count": 16,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q405444"
   },
   {
    "name": "보니파치오 베로네세",
@@ -8261,18 +7310,26 @@
    "qid": "wd-Q12618770"
   },
   {
-   "name": "토마 쿠튀르",
+   "name": "최영수",
    "entity_kind": "person",
    "owner": "people",
    "source_service": "art",
-   "raw_id": "a-thomas-couture",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-thomas-couture",
-   "context_snippet": "Thomas Couture · 1815 ~ 1879 (향년 64세) · 작품 16점",
+   "raw_id": "a-539f513dcb",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-539f513dcb",
+   "context_snippet": "작품 16점",
    "count": 16,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q326434"
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q495890",
+     "name": "최영수",
+     "description": "South Korean Roman Catholic archbishop (1942-2009) · 신부, 사교 · 신부 · 사교"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "파울뤼스 포터르",
@@ -8289,20 +7346,6 @@
    "qid": "wd-Q355406"
   },
   {
-   "name": "폴 들라로슈",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-paul-delaroche",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-paul-delaroche",
-   "context_snippet": "Paul Delaroche · 1797 ~ 1856 (향년 59세) · 작품 16점",
-   "count": 16,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q322582"
-  },
-  {
    "name": "폴 세뤼지에",
    "entity_kind": "person",
    "owner": "people",
@@ -8311,10 +7354,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-paul-serusier",
    "context_snippet": "Paul Sérusier · 1863 ~ 1927 (향년 64세) · 작품 16점",
    "count": 16,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q326606"
+   "qid": "wd-Q326606",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-aea6e6b838cc",
+     "name": "폴 세뤼지에",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "한스 헤위에르달",
@@ -8828,10 +7880,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-charles-le-brun",
    "context_snippet": "Charles Le Brun · 1619 ~ 1690 (향년 71세) · 작품 15점",
    "count": 15,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q271676"
+   "qid": "wd-Q271676",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-eb8f7c139336",
+     "name": "샤를 르 브룅",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "알렉세이 베네치아노프",
@@ -8944,20 +8005,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q4768"
-  },
-  {
-   "name": "프랑수아 클루에",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-francois-clouet",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-francois-clouet",
-   "context_snippet": "François Clouet · 1510 ~ 1572 (향년 62세) · 작품 15점",
-   "count": 15,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q336747"
   },
   {
    "name": "피터르 아르천",
@@ -9499,10 +8546,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-gustave-dore",
    "context_snippet": "Gustave Doré · 1832 ~ 1883 (향년 51세) · 작품 14점",
    "count": 14,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q6682"
+   "qid": "wd-Q6682",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-ea1b1d9d1c46",
+     "name": "귀스타브 도레",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "긍재 김득신",
@@ -9517,20 +8573,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q847904"
-  },
-  {
-   "name": "다와라야 소타쓰",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-tawaraya-sotatsu",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-tawaraya-sotatsu",
-   "context_snippet": "Tawaraya Sōtatsu · 1570 ~ 1643 (향년 73세) · 작품 14점",
-   "count": 14,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q1281252"
   },
   {
    "name": "당인",
@@ -9555,10 +8597,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-lavinia-fontana",
    "context_snippet": "Lavinia Fontana · 1552 ~ 1614 (향년 62세) · 작품 14점",
    "count": 14,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q236050"
+   "qid": "wd-Q236050",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-9181932ea7ec",
+     "name": "라비니아 폰타나",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "베노초 고촐리",
@@ -9583,10 +8634,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sesshu-toyo",
    "context_snippet": "Sesshū Tōyō · 1420 ~ 1506 (향년 86세) · 작품 14점",
    "count": 14,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q48514"
+   "qid": "wd-Q48514",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-a5fa5ad8642f",
+     "name": "셋슈",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "아뇰로 가디",
@@ -9629,20 +8689,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q176694"
-  },
-  {
-   "name": "에드워드 번존스",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-edward-burne-jones",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-edward-burne-jones",
-   "context_snippet": "Edward Burne-Jones · 1833 ~ 1898 (향년 65세) · 작품 14점",
-   "count": 14,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q216406"
   },
   {
    "name": "외젠 이자베",
@@ -9700,20 +8746,6 @@
    "qid": "wd-Q737137"
   },
   {
-   "name": "장바티스트 카르포",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-jean-baptiste-carpeaux",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-baptiste-carpeaux",
-   "context_snippet": "Jean-Baptiste Carpeaux · 1827 ~ 1875 (향년 48세) · 작품 14점",
-   "count": 14,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q182791"
-  },
-  {
    "name": "카를 프리드리히 싱켈",
    "entity_kind": "person",
    "owner": "people",
@@ -9764,10 +8796,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-pierre-narcisse-guerin",
    "context_snippet": "Pierre Narcisse Guérin · 1774 ~ 1833 (향년 59세) · 작품 14점",
    "count": 14,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q362704"
+   "qid": "wd-Q362704",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-252136495124",
+     "name": "피에르나르시스 게랭",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "Albert Newsam",
@@ -10390,10 +9431,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-dai-jin",
    "context_snippet": "Dai Jin · 1388 ~ 1462 (향년 74세) · 작품 13점",
    "count": 13,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q741512"
+   "qid": "wd-Q741512",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-5da921622c42",
+     "name": "대진",
+     "description": "중국 청나라의 학자 (1724~1777)"
+    }
+   ],
+   "verify": "birth_year_mismatch"
   },
   {
    "name": "빌헬름 라이블",
@@ -10450,20 +9500,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q315102"
-  },
-  {
-   "name": "앙투안장 그로",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-antoine-jean-gros",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-antoine-jean-gros",
-   "context_snippet": "Antoine-Jean Gros · 1771 ~ 1835 (향년 64세) · 작품 13점",
-   "count": 13,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q216999"
   },
   {
    "name": "에로 예르네펠트",
@@ -11365,24 +10401,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-armand-guillaumin",
    "context_snippet": "Armand Guillaumin · 1841 ~ 1927 (향년 86세) · 작품 12점",
    "count": 12,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q436844"
-  },
-  {
-   "name": "안루이 지로데 드 루시트리오종",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-anne-louis-girodet",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-anne-louis-girodet",
-   "context_snippet": "Anne-Louis Girodet · 1767 ~ 1824 (향년 57세) · 작품 12점",
-   "count": 12,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q433434"
+   "qid": "wd-Q436844",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-93220d6fc781",
+     "name": "아르망 기요맹",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "예찬",
@@ -11397,7 +10428,14 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q731030",
-   "candidates_count": 1
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q115287775",
+     "name": "예찬",
+     "description": "대한민국의 가수 겸 배우이다 · 가수, 배우 · 가수 · 배우"
+    }
+   ]
   },
   {
    "name": "옥타브 타사르트",
@@ -12305,7 +11343,20 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 2
+   "candidates_count": 2,
+   "candidates": [
+    {
+     "id": "wd-Q96385311",
+     "name": "강희",
+     "description": "대한민국의 배우 · 배우, 모델 · 배우 · 모델 · 영화 배우"
+    },
+    {
+     "id": "wd-Q97203970",
+     "name": "강희",
+     "description": "대한민국의 배우 · 배우"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "게라르도 스타르니나",
@@ -12461,20 +11512,6 @@
    "qid": "wd-Q282708"
   },
   {
-   "name": "요사 부손",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-yosa-buson",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-yosa-buson",
-   "context_snippet": "Yosa Buson · 1716 ~ 1784 (향년 68세) · 작품 11점",
-   "count": 11,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q31523"
-  },
-  {
    "name": "요한 용킨트",
    "entity_kind": "person",
    "owner": "people",
@@ -12489,20 +11526,6 @@
    "qid": "wd-Q704585"
   },
   {
-   "name": "윌리엄 홀먼 헌트",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-william-holman-hunt",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-william-holman-hunt",
-   "context_snippet": "William Holman Hunt · 1827 ~ 1910 (향년 83세) · 작품 11점",
-   "count": 11,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q211763"
-  },
-  {
    "name": "이한철",
    "entity_kind": "person",
    "owner": "people",
@@ -12511,11 +11534,18 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-yi-han-cheol",
    "context_snippet": "Yi Han-cheol · 1808 ~ 1900 (향년 92세) · 작품 11점",
    "count": 11,
-   "reason": "ambiguous",
+   "reason": "qid_conflict",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q15732855",
-   "candidates_count": 1
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q12613061",
+     "name": "이한철",
+     "description": "대한민국의 가수 · 가수"
+    }
+   ]
   },
   {
    "name": "장빅토르 베르탱",
@@ -12543,7 +11573,20 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 2
+   "candidates_count": 2,
+   "candidates": [
+    {
+     "id": "wd-Q12615550",
+     "name": "정래혁",
+     "description": "대한민국의 군인, 정치인 (1926–2022) · 정치인"
+    },
+    {
+     "id": "wd-Q132189360",
+     "name": "정래혁",
+     "description": "대한민국의 유튜버, 사업가 · 유튜버, 사업가 · 유튜버 · 사업가"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "젠틸레 다 파브리아노",
@@ -13840,20 +12883,6 @@
    "last_seen": "2026-12-31"
   },
   {
-   "name": "게이사이 에이센",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-keisai-eisen",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-keisai-eisen",
-   "context_snippet": "Keisai Eisen · 1790 ~ 1848 (향년 58세) · 작품 10점",
-   "count": 10,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q3046492"
-  },
-  {
    "name": "김명국",
    "entity_kind": "person",
    "owner": "people",
@@ -13862,10 +12891,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-kim-myeong-guk",
    "context_snippet": "Kim Myeong-guk · 1600 ~ 1662 (향년 62세) · 작품 10점",
    "count": 10,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q626139"
+   "qid": "wd-Q626139",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-1af3833f5ef8",
+     "name": "김명국",
+     "description": "자유한국당 경상북도 고령군다선거구 구·시·군의원 · 경상북도 고령군다선거구 구·시·군의원"
+    }
+   ],
+   "verify": "role_mismatch"
   },
   {
    "name": "다비트 핑크본스",
@@ -13980,20 +13018,6 @@
    "qid": "wd-Q358399"
   },
   {
-   "name": "스즈키 하루노부",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-suzuki-harunobu",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-suzuki-harunobu",
-   "context_snippet": "Suzuki Harunobu · 1724 ~ 1770 (향년 46세) · 작품 10점",
-   "count": 10,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q360978"
-  },
-  {
    "name": "아돌프 조제프 토마 몽티셀리",
    "entity_kind": "person",
    "owner": "people",
@@ -14100,10 +13124,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-ito-jakuchu",
    "context_snippet": "Itō Jakuchū · 1716 ~ 1800 (향년 84세) · 작품 10점",
    "count": 10,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q1240575"
+   "qid": "wd-Q1240575",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-1700c0ad0afb",
+     "name": "이토 자쿠추",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "이하응",
@@ -14145,20 +13178,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q6204272"
-  },
-  {
-   "name": "줄리오 로마노",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-giulio-romano",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-giulio-romano",
-   "context_snippet": "Giulio Romano · 1499 ~ 1546 (향년 47세) · 작품 10점",
-   "count": 10,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q215305"
   },
   {
    "name": "코르넬리스 노르베르튀스 헤이스브레흐츠",
@@ -14215,20 +13234,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q434425"
-  },
-  {
-   "name": "프란츠 슈투크",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-8002df0b4f",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-8002df0b4f",
-   "context_snippet": "1863 ~ 1928 (향년 65세) · 작품 10점",
-   "count": 10,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q45006"
   },
   {
    "name": "피에트로 로렌체티",
@@ -15399,20 +14404,6 @@
    "last_seen": "2026-12-31"
   },
   {
-   "name": "나다르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-nadar",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-nadar",
-   "context_snippet": "Nadar · 1820 ~ 1910 (향년 90세) · 작품 9점",
-   "count": 9,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q40116"
-  },
-  {
    "name": "당인",
    "entity_kind": "person",
    "owner": "people",
@@ -15490,10 +14481,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sarah-goodridge",
    "context_snippet": "Sarah Goodridge · 1788 ~ 1853 (향년 65세) · 작품 9점",
    "count": 9,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q7422343"
+   "qid": "wd-Q7422343",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-0c999f1b1b50",
+     "name": "세라 굿리지",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "소치 허련",
@@ -15566,20 +14566,6 @@
    "qid": "wd-Q716338"
   },
   {
-   "name": "우타가와 구니요시",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-utagawa-kuniyoshi",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-utagawa-kuniyoshi",
-   "context_snippet": "Utagawa Kuniyoshi · 1798 ~ 1861 (향년 63세) · 작품 9점",
-   "count": 9,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q317736"
-  },
-  {
    "name": "전선",
    "entity_kind": "person",
    "owner": "people",
@@ -15588,10 +14574,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-qian-xuan",
    "context_snippet": "Qian Xuan · 작품 9점",
    "count": 9,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q12615185"
+   "qid": "wd-Q12615185",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-23c2d957d8c1",
+     "name": "전선",
+     "description": "대원전선 대원전선 · 대원전선 -"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "조반니 세간티니",
@@ -15728,10 +14723,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-peder-severin-kryer",
    "context_snippet": "Peder Severin Krøyer · 1851 ~ 1909 (향년 58세) · 작품 9점",
    "count": 9,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q365068"
+   "qid": "wd-Q365068",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-fc3ef3480238",
+     "name": "페데르 세베린 크뢰위에르",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "프란체스코 알바니",
@@ -15773,20 +14777,6 @@
    "reason": "not_found",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31"
-  },
-  {
-   "name": "히시카와 모로노부",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-hishikawa-moronobu",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hishikawa-moronobu",
-   "context_snippet": "Hishikawa Moronobu · 작품 9점",
-   "count": 9,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q11620184"
   },
   {
    "name": "Adam Pynacker",
@@ -17333,20 +16323,6 @@
    "qid": "wd-Q474624"
   },
   {
-   "name": "새뮤얼 모스",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-samuel-f-b-morse",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-samuel-f-b-morse",
-   "context_snippet": "Samuel F. B. Morse · 1791 ~ 1872 (향년 81세) · 작품 8점",
-   "count": 8,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q75698"
-  },
-  {
    "name": "서덕출",
    "entity_kind": "person",
    "owner": "people",
@@ -17415,20 +16391,6 @@
    "qid": "wd-Q256079"
   },
   {
-   "name": "알베르 글레즈",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-albert-gleizes",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-albert-gleizes",
-   "context_snippet": "Albert Gleizes · 1881 ~ 1953 (향년 72세) · 작품 8점",
-   "count": 8,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q711903"
-  },
-  {
    "name": "알퐁스 드 뇌빌",
    "entity_kind": "person",
    "owner": "people",
@@ -17441,20 +16403,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q1494309"
-  },
-  {
-   "name": "앙드레 드랭",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-andre-derain",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-andre-derain",
-   "context_snippet": "André Derain · 1880 ~ 1954 (향년 74세) · 작품 8점",
-   "count": 8,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q156272"
   },
   {
    "name": "얀 토롭",
@@ -17493,10 +16441,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-ogata-kenzan",
    "context_snippet": "Ogata Kenzan · 1663 ~ 1743 (향년 80세) · 작품 8점",
    "count": 8,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q534279"
+   "qid": "wd-Q534279",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-c67f9aadc7df",
+     "name": "오가타 겐잔",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "오진",
@@ -17580,7 +16537,25 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q3228847",
-   "candidates_count": 3
+   "candidates_count": 3,
+   "candidates": [
+    {
+     "id": "wd-Q124962256",
+     "name": "이도영",
+     "description": "대한민국의 정치인 (1913–1973) · 정치인"
+    },
+    {
+     "id": "wd-Q141913502",
+     "name": "이도영",
+     "description": "배우"
+    },
+    {
+     "id": "wd-Q31178434",
+     "name": "이도영",
+     "description": "대한민국의 정치인 (1978–) · 정치인"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "이자크 이스라엘스",
@@ -17633,10 +16608,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-antoine-houdon",
    "context_snippet": "Jean-Antoine Houdon · 1741 ~ 1828 (향년 87세) · 작품 8점",
    "count": 8,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q318741"
+   "qid": "wd-Q318741",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-4d1356f0dd8a",
+     "name": "장앙투안 우동",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "젠틸레 벨리니",
@@ -19766,20 +18750,6 @@
    "qid": "wd-Q477441"
   },
   {
-   "name": "미야가와 초슌",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-miyagawa-choshun",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-miyagawa-choshun",
-   "context_snippet": "Miyagawa Chōshun · 1683 ~ 1753 (향년 70세) · 작품 7점",
-   "count": 7,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q3317298"
-  },
-  {
    "name": "바실리 수리코프",
    "entity_kind": "person",
    "owner": "people",
@@ -19819,20 +18789,6 @@
    "reason": "not_found",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31"
-  },
-  {
-   "name": "세실리아 보",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-cecilia-beaux",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-cecilia-beaux",
-   "context_snippet": "Cecilia Beaux · 1855 ~ 1942 (향년 87세) · 작품 7점",
-   "count": 7,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q466677"
   },
   {
    "name": "스피넬로 아레티노",
@@ -19891,20 +18847,6 @@
    "qid": "wd-Q313310"
   },
   {
-   "name": "에드가 드가",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-hilaire-germain-edgar-degas",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hilaire-germain-edgar-degas",
-   "context_snippet": "Hilaire Germain Edgar Degas · 1834 ~ 1917 (향년 83세) · 작품 7점",
-   "count": 7,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q46373"
-  },
-  {
    "name": "에르콜레 데 로베르티",
    "entity_kind": "person",
    "owner": "people",
@@ -19927,10 +18869,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-emanuel-leutze",
    "context_snippet": "Emanuel Leutze · 1816 ~ 1868 (향년 52세) · 작품 7점",
    "count": 7,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q452321"
+   "qid": "wd-Q452321",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-ad1401710485",
+     "name": "에마누엘 로이체",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "오거스터스 월 캘컷",
@@ -20003,20 +18954,6 @@
    "qid": "wd-Q16183741"
   },
   {
-   "name": "일 소도마",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-il-sodoma",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-il-sodoma",
-   "context_snippet": "Il Sodoma · 1477 ~ 1549 (향년 72세) · 작품 7점",
-   "count": 7,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q8506"
-  },
-  {
    "name": "자크 블랑샤르",
    "entity_kind": "person",
    "owner": "people",
@@ -20067,10 +19004,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-ernest-meissonier",
    "context_snippet": "Ernest Meissonier · 1815 ~ 1891 (향년 76세) · 작품 7점",
    "count": 7,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q354786"
+   "qid": "wd-Q354786",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-e0aa0c8de99c",
+     "name": "장 루이 에르네스트 메소니에",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "장 클루에",
@@ -20213,20 +19159,6 @@
    "qid": "wd-Q311082"
   },
   {
-   "name": "피에르 미냐르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-pierre-mignard-i",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-pierre-mignard-i",
-   "context_snippet": "Pierre Mignard I · 1612 ~ 1695 (향년 83세) · 작품 7점",
-   "count": 7,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q360010"
-  },
-  {
    "name": "피에트로 페루지노",
    "entity_kind": "person",
    "owner": "people",
@@ -20290,10 +19222,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-henry-moore",
    "context_snippet": "Henry Moore · 1898 ~ 1986 (향년 88세) · 작품 7점",
    "count": 7,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q151097"
+   "qid": "wd-Q151097",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-86ef1b14fb95",
+     "name": "헨리 무어",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "황공망",
@@ -21184,7 +20125,14 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q123002820",
-   "candidates_count": 1
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q56868017",
+     "name": "조지 P. 스미스",
+     "description": "노벨상 수훈 인물"
+    }
+   ]
   },
   {
    "name": "Georges Lemmen",
@@ -22933,9 +21881,18 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-69abee4889",
    "context_snippet": "작품 6점",
    "count": 6,
-   "reason": "not_found",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-e2e61c82a0f2",
+     "name": "권웅",
+     "description": "제주대학교 교수"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "김경언",
@@ -22959,9 +21916,18 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-7218c43a65",
    "context_snippet": "작품 6점",
    "count": 6,
-   "reason": "not_found",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-21375a434e95",
+     "name": "김만중",
+     "description": "더불어민주당 충청남도 논산시라선거구 구·시·군의원 · 충청남도 논산시라선거구 구·시·군의원"
+    }
+   ],
+   "verify": "role_mismatch"
   },
   {
    "name": "닐스 블롬메르",
@@ -23020,34 +21986,6 @@
    "qid": "wd-Q1082324"
   },
   {
-   "name": "마티아스 그뤼네발트",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-matthias-grunewald",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-matthias-grunewald",
-   "context_snippet": "Matthias Grünewald · 1480 ~ 1528 (향년 48세) · 작품 6점",
-   "count": 6,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q154338"
-  },
-  {
-   "name": "막스 클링거",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-max-klinger",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-max-klinger",
-   "context_snippet": "Max Klinger · 1857 ~ 1920 (향년 63세) · 작품 6점",
-   "count": 6,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q44252"
-  },
-  {
    "name": "미카엘 앙케르",
    "entity_kind": "person",
    "owner": "people",
@@ -23073,7 +22011,50 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 6
+   "candidates_count": 8,
+   "candidates": [
+    {
+     "id": "elite-f132f04c36c2",
+     "name": "박지원",
+     "description": "국회의원"
+    },
+    {
+     "id": "p-001e2d6dece7",
+     "name": "박지원",
+     "description": "더불어민주당 제22대 국회의원 · 제22대 국회의원"
+    },
+    {
+     "id": "wd-Q123476109",
+     "name": "박지원",
+     "description": "대한민국의 래퍼 (1994년생) · 래퍼, 가수 · 래퍼 · 가수 · 뮤직비디오 감독"
+    },
+    {
+     "id": "wd-Q16175987",
+     "name": "박지원",
+     "description": "대한민국의 기업인 · 사업가"
+    },
+    {
+     "id": "wd-Q18013376",
+     "name": "박지원",
+     "description": "1982년생 대한민국의 배우, 미인대회 우승자 · 배우, beauty pageant contestant · 배우 · 미인대회 참가자"
+    },
+    {
+     "id": "wd-Q23639333",
+     "name": "박지원",
+     "description": "대한민국의 남자 쇼트트랙 선수 (1996년 출생) · 쇼트트랙 선수"
+    },
+    {
+     "id": "wd-Q41103379",
+     "name": "박지원",
+     "description": "대한민국의 정치인 (1934–2024) · 정치인"
+    },
+    {
+     "id": "wd-Q43088918",
+     "name": "박지원",
+     "description": "대한민국의 가수, 작곡가, 작사가 · 가수"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "발터 지커트",
@@ -23112,10 +22093,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-botticelli",
    "context_snippet": "Botticelli · 1445 ~ 1510 (향년 65세) · 작품 6점",
    "count": 6,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q5669"
+   "qid": "wd-Q5669",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-18e239aa3f26",
+     "name": "산드로 보티첼리",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "스펜서 고어",
@@ -23130,20 +22120,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q1904003"
-  },
-  {
-   "name": "아델라이드 라비유기아르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-adelaide-labille-guiard",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-adelaide-labille-guiard",
-   "context_snippet": "Adélaïde Labille-Guiard · 1749 ~ 1803 (향년 54세) · 작품 6점",
-   "count": 6,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q235647"
   },
   {
    "name": "아돌프 울리크 베르트뮐레르",
@@ -23229,20 +22205,6 @@
    "last_seen": "2026-12-31"
   },
   {
-   "name": "우타가와 토요하루",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-utagawa-toyoharu",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-utagawa-toyoharu",
-   "context_snippet": "Utagawa Toyoharu · 1735 ~ 1814 (향년 79세) · 작품 6점",
-   "count": 6,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q3109421"
-  },
-  {
    "name": "윌리엄 글래큰스",
    "entity_kind": "person",
    "owner": "people",
@@ -23255,20 +22217,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q1339934"
-  },
-  {
-   "name": "윌리엄 모리스",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-william-morris",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-william-morris",
-   "context_snippet": "William Morris · 1834 ~ 1896 (향년 62세) · 작품 6점",
-   "count": 6,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q182589"
   },
   {
    "name": "의정(義淨) 봉조역",
@@ -23309,7 +22257,25 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 3
+   "candidates_count": 3,
+   "candidates": [
+    {
+     "id": "wd-Q16091210",
+     "name": "이청",
+     "description": "대한민국의 정치인, 교사 · 정치인, 교사 · 정치인 · 교사"
+    },
+    {
+     "id": "wd-Q19161959",
+     "name": "이청",
+     "description": "영화 배우, 텔레비전 배우 · 영화 배우 · 텔레비전 배우"
+    },
+    {
+     "id": "wd-Q97239509",
+     "name": "이청",
+     "description": "대한민국의 트로트 가수 · 가수, 배우 · 가수 · 배우"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "임원중",
@@ -23430,10 +22396,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jules-lefebvre",
    "context_snippet": "Jules Lefebvre · 1836 ~ 1911 (향년 75세) · 작품 6점",
    "count": 6,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q433973"
+   "qid": "wd-Q433973",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-dfad08e77166",
+     "name": "쥘 조제프 르페브르",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "카임 수틴",
@@ -23518,20 +22493,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q717097"
-  },
-  {
-   "name": "한스 발둥 그린",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-hans-baldung",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hans-baldung",
-   "context_snippet": "Hans Baldung · 1480 ~ 1545 (향년 65세) · 작품 6점",
-   "count": 6,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q164696"
   },
   {
    "name": "현재 심사정",
@@ -27325,20 +26286,6 @@
    "qid": "wd-Q536645"
   },
   {
-   "name": "구로다 세이키",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-eed263f6ba",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-eed263f6ba",
-   "context_snippet": "1866 ~ 1924 (향년 58세) · 작품 5점",
-   "count": 5,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q910913"
-  },
-  {
    "name": "금영훈",
    "entity_kind": "person",
    "owner": "people",
@@ -27441,10 +26388,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-roger-fry",
    "context_snippet": "Roger Fry · 1866 ~ 1934 (향년 68세) · 작품 5점",
    "count": 5,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q547470"
+   "qid": "wd-Q547470",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-7bada09d370c",
+     "name": "로저 프라이",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "루이 프랑세",
@@ -27489,34 +26445,6 @@
    "qid": "wd-Q427999"
   },
   {
-   "name": "모리스 위트릴로",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-maurice-utrillo",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-maurice-utrillo",
-   "context_snippet": "Maurice Utrillo · 1883 ~ 1955 (향년 72세) · 작품 5점",
-   "count": 5,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q108301"
-  },
-  {
-   "name": "바실리 칸딘스키",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-vasily-kandinsky",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-vasily-kandinsky",
-   "context_snippet": "Vasily Kandinsky · 1866 ~ 1944 (향년 78세) · 작품 5점",
-   "count": 5,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q61064"
-  },
-  {
    "name": "바실리 트로피닌",
    "entity_kind": "person",
    "owner": "people",
@@ -27557,20 +26485,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q2470305"
-  },
-  {
-   "name": "수잔 발라동",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-suzanne-valadon",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-suzanne-valadon",
-   "context_snippet": "Suzanne Valadon · 1865 ~ 1938 (향년 73세) · 작품 5점",
-   "count": 5,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q156889"
   },
   {
    "name": "아델 로마니",
@@ -27683,20 +26597,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q525092"
-  },
-  {
-   "name": "에바 곤잘레스",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-eva-gonzales",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-eva-gonzales",
-   "context_snippet": "Eva Gonzalès · 1847 ~ 1883 (향년 36세) · 작품 5점",
-   "count": 5,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q464300"
   },
   {
    "name": "엘리아스 마르틴",
@@ -27832,10 +26732,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-94f5d2ea2f",
    "context_snippet": "1900 ~ 1955 (향년 55세) · 작품 5점",
    "count": 5,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q164720"
+   "qid": "wd-Q164720",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-0797e4e93ab2",
+     "name": "이브 탕기",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "이조",
@@ -27877,20 +26786,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q528968"
-  },
-  {
-   "name": "장 베로",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-jean-beraud",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-beraud",
-   "context_snippet": "Jean Béraud · 1849 ~ 1935 (향년 86세) · 작품 5점",
-   "count": 5,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q461907"
   },
   {
    "name": "장 주브네",
@@ -27988,20 +26883,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q1365633"
-  },
-  {
-   "name": "존 제임스 오듀본",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-john-james-audubon",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-john-james-audubon",
-   "context_snippet": "John James Audubon · 1785 ~ 1851 (향년 66세) · 작품 5점",
-   "count": 5,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q182882"
   },
   {
    "name": "주신",
@@ -28123,10 +27004,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hakuin-ekaku",
    "context_snippet": "Hakuin Ekaku · 1685 ~ 1768 (향년 83세) · 작품 5점",
    "count": 5,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q177059"
+   "qid": "wd-Q177059",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-adf083c0bf0b",
+     "name": "하쿠인 에카쿠",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "홀로시 시몬",
@@ -33573,20 +32463,6 @@
    "last_seen": "2026-12-31"
   },
   {
-   "name": "고드프리 넬러",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-godfrey-kneller",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-godfrey-kneller",
-   "context_snippet": "Godfrey Kneller · 1646 ~ 1723 (향년 77세) · 작품 4점",
-   "count": 4,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q65317"
-  },
-  {
    "name": "기산 김준근",
    "entity_kind": "person",
    "owner": "people",
@@ -33612,7 +32488,20 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 2
+   "candidates_count": 2,
+   "candidates": [
+    {
+     "id": "wd-Q12587044",
+     "name": "김기림",
+     "description": "대한민국의 시인이자 문학평론가 (1908–2000) · 시인, 문학 평론가 · 시인 · 문학 평론가"
+    },
+    {
+     "id": "wd-Q60984006",
+     "name": "김기림",
+     "description": "연구원"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "김치인",
@@ -33696,20 +32585,6 @@
    "qid": "wd-Q7793"
   },
   {
-   "name": "라울 뒤피",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-raoul-dufy",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-raoul-dufy",
-   "context_snippet": "Raoul Dufy · 1877 ~ 1953 (향년 76세) · 작품 4점",
-   "count": 4,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q45205"
-  },
-  {
    "name": "루이 뒤부아",
    "entity_kind": "person",
    "owner": "people",
@@ -33736,20 +32611,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q6688432"
-  },
-  {
-   "name": "루이스 하인",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-lewis-hine",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-lewis-hine",
-   "context_snippet": "Lewis Hine · 1874 ~ 1940 (향년 66세) · 작품 4점",
-   "count": 4,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q347194"
   },
   {
    "name": "마리 브라크몽",
@@ -33792,7 +32653,40 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q28355505",
-   "candidates_count": 5
+   "candidates_count": 6,
+   "candidates": [
+    {
+     "id": "elite-0e53fe248143",
+     "name": "박정희",
+     "description": "더불어민주당 대구광역시 북구나선거구 구·시·군의원 · 대구광역시 북구나선거구 구·시·군의원"
+    },
+    {
+     "id": "wd-Q123157416",
+     "name": "박정희",
+     "description": "1973년생 대한민국의 정치인 · 정치인"
+    },
+    {
+     "id": "wd-Q14356",
+     "name": "박정희",
+     "description": "대한민국의 제5–9대 대통령 (1917–1979) · 정치인, army officer · 정치인 · army officer"
+    },
+    {
+     "id": "wd-Q1953640",
+     "name": "박정희",
+     "description": "대한민국의 핸드볼 선수 · 핸드볼 선수"
+    },
+    {
+     "id": "wd-Q28700633",
+     "name": "박정희",
+     "description": "대한민국의 여성 정치인 · 정치인"
+    },
+    {
+     "id": "wd-Q54207923",
+     "name": "박정희",
+     "description": "대한민국의 유도 선수 · 유도 선수"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "북송 휘종",
@@ -33835,20 +32729,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q1781575"
-  },
-  {
-   "name": "새뮤얼 모스",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-samuel-finley-breese-morse",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-samuel-finley-breese-morse",
-   "context_snippet": "Samuel Finley Breese Morse · 1791 ~ 1872 (향년 81세) · 작품 4점",
-   "count": 4,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q75698"
   },
   {
    "name": "설순 수명찬",
@@ -34038,24 +32918,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-edward-hopper",
    "context_snippet": "Edward Hopper · 1882 ~ 1967 (향년 85세) · 작품 4점",
    "count": 4,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q203401"
-  },
-  {
-   "name": "에드윈 오스틴 애비",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-edwin-austin-abbey",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-edwin-austin-abbey",
-   "context_snippet": "Edwin Austin Abbey · 1852 ~ 1911 (향년 59세) · 작품 4점",
-   "count": 4,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q259538"
+   "qid": "wd-Q203401",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-d279c607a179",
+     "name": "에드워드 호퍼",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "오거스터스 세인트고던즈",
@@ -34194,7 +33069,35 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 4
+   "candidates_count": 5,
+   "candidates": [
+    {
+     "id": "p-1e9b1fed59ed",
+     "name": "이기동",
+     "description": "더불어민주당 전라북도 전주시가선거구 구·시·군의원 · 전라북도 전주시가선거구 구·시·군의원"
+    },
+    {
+     "id": "wd-Q114601171",
+     "name": "이기동",
+     "description": "대한민국의 역사학자 · 역사가, 대학 교수 · 역사가 · 대학 교수"
+    },
+    {
+     "id": "wd-Q29562742",
+     "name": "이기동",
+     "description": "대한민국의 변호사 · 변호사"
+    },
+    {
+     "id": "wd-Q6513668",
+     "name": "이기동",
+     "description": "대한민국의 축구 선수 · 축구 선수"
+    },
+    {
+     "id": "wd-Q90418863",
+     "name": "이기동",
+     "description": "연구원"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "이반 시시킨",
@@ -34260,11 +33163,18 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-a5ee30f713",
    "context_snippet": "1808 ~ 1900 (향년 92세) · 작품 4점",
    "count": 4,
-   "reason": "ambiguous",
+   "reason": "qid_conflict",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q15732855",
-   "candidates_count": 1
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q12613061",
+     "name": "이한철",
+     "description": "대한민국의 가수 · 가수"
+    }
+   ]
   },
   {
    "name": "이희식",
@@ -34340,10 +33250,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-cb1bc35cee",
    "context_snippet": "1825 ~ · 작품 4점",
    "count": 4,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q16173050"
+   "qid": "wd-Q16173050",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-0ac92887ced7",
+     "name": "전기",
+     "description": "이미지스 이미지스 1,000 · 이미지스 1,000"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "제임스 제부사 섀넌",
@@ -34410,10 +33329,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-maurice-quentin-de-la-tour",
    "context_snippet": "Maurice Quentin de La Tour · 1704 ~ 1788 (향년 84세) · 작품 4점",
    "count": 4,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q314655"
+   "qid": "wd-Q314655",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-521a089505e6",
+     "name": "캉탱 드 라 투르",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "클로드조제프 베르네",
@@ -36833,7 +35761,14 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q132290712",
-   "candidates_count": 1
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q70554",
+     "name": "헤르만 에밀 피셔",
+     "description": "노벨상 수훈 인물"
+    }
+   ]
   },
   {
    "name": "Emile Wauters",
@@ -39997,11 +38932,12 @@
    "source_service": "art",
    "raw_id": "a-jose-moreno-carbonero",
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jose-moreno-carbonero",
-   "context_snippet": "작품 3점",
+   "context_snippet": "1860 ~ 1942 (향년 82세) · 작품 3점",
    "count": 3,
-   "reason": "not_found",
+   "reason": "qid_not_in_people",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "qid": "wd-Q1393648"
   },
   {
    "name": "Juan Rexach",
@@ -43778,7 +42714,25 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 2
+   "candidates_count": 3,
+   "candidates": [
+    {
+     "id": "p-201da351382a",
+     "name": "강철",
+     "description": "조선민주주의인민공화국의 외교관"
+    },
+    {
+     "id": "wd-Q21057605",
+     "name": "강철",
+     "description": "대한민국의 가수 · 가수"
+    },
+    {
+     "id": "wd-Q485203",
+     "name": "강철",
+     "description": "대한민국의 축구 지도자 · 축구 선수, 축구 감독 · 축구 선수 · 축구 감독"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "고바야시 기요치카",
@@ -43789,10 +42743,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-kobayashi-kiyochika",
    "context_snippet": "Kobayashi Kiyochika · 1847 ~ 1915 (향년 68세) · 작품 3점",
    "count": 3,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q3121142"
+   "qid": "wd-Q3121142",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-abce0e4be741",
+     "name": "고바야시 기요치카",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "고유미",
@@ -43890,6 +42853,43 @@
    "last_seen": "2026-12-31"
   },
   {
+   "name": "김상기",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-c104f4b950",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-c104f4b950",
+   "context_snippet": "작품 3점",
+   "count": 3,
+   "reason": "ambiguous",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 4,
+   "candidates": [
+    {
+     "id": "elite-1faf64ce5ca9",
+     "name": "김상기",
+     "description": "우양 우양 이사 · 우양 이사"
+    },
+    {
+     "id": "elite-49fffe193b9e",
+     "name": "김상기",
+     "description": "국민일보 국민일보 세계 기자 · 국민일보 세계 기자"
+    },
+    {
+     "id": "p-35412479e5bf",
+     "name": "김상기",
+     "description": "대한민국의 역사학자"
+    },
+    {
+     "id": "wd-Q12587568",
+     "name": "김상기",
+     "description": "대한민국의 언론인 · 언론인"
+    }
+   ],
+   "status": "ambiguous"
+  },
+  {
    "name": "김영경",
    "entity_kind": "person",
    "owner": "people",
@@ -43914,7 +42914,57 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 5
+   "candidates_count": 5,
+   "candidates": [
+    {
+     "id": "wd-Q124962059",
+     "name": "김윤식",
+     "description": "대한민국의 정치인 (1914–) · 정치인"
+    },
+    {
+     "id": "wd-Q12588322",
+     "name": "김윤식",
+     "description": "대한민국의 정치인 · 정치인"
+    },
+    {
+     "id": "wd-Q19668603",
+     "name": "김윤식",
+     "description": "대한민국의 무술가 · 태권도 선수"
+    },
+    {
+     "id": "wd-Q27953545",
+     "name": "김윤식",
+     "description": "대한민국의 정치인 · 정치인 · 제16대 국회의원"
+    },
+    {
+     "id": "wd-Q4858179",
+     "name": "김윤식",
+     "description": "국립중앙도서관 저자 전거 등록 인물"
+    }
+   ],
+   "status": "ambiguous"
+  },
+  {
+   "name": "김창룡",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-3c935da091",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-3c935da091",
+   "context_snippet": "작품 3점",
+   "count": 3,
+   "reason": "name_match_unverified",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q626202",
+     "name": "김창룡",
+     "description": "일본군과 대한민국의 군인 (1920–1956) · 장교, 첩보원 · 장교 · 첩보원"
+    }
+   ],
+   "verify": "role_mismatch"
   },
   {
    "name": "김춘수",
@@ -43929,7 +42979,14 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q139558478",
-   "candidates_count": 1
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q6408442",
+     "name": "김춘수",
+     "description": "대한민국의 시인 (1922–2004) · 시인, 작가 · 시인 · 작가"
+    }
+   ]
   },
   {
    "name": "김형규",
@@ -43940,11 +42997,24 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-f900a66bd2",
    "context_snippet": "작품 3점",
    "count": 3,
-   "reason": "qid_conflict",
+   "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q139558855",
-   "candidates_count": 1
+   "candidates_count": 2,
+   "candidates": [
+    {
+     "id": "med_512524",
+     "name": "김형규",
+     "description": "김형규 (1976년) 대한민국 공공 의료인 프로필 · 의료인 · 치과의사"
+    },
+    {
+     "id": "wd-Q22973196",
+     "name": "김형규",
+     "description": "대한민국의 가수 · 가수"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "나가에 시케카즈",
@@ -44104,10 +43174,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-dominique-vivant-denon",
    "context_snippet": "Dominique Vivant Denon · 1747 ~ 1825 (향년 78세) · 작품 3점",
    "count": 3,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q468618"
+   "qid": "wd-Q468618",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-0ae08101a99f",
+     "name": "도미니크 비방 드농",
+     "description": "프랑스의 예술가, 외교관, 고고학자 · 인그레이빙 · 고고학"
+    }
+   ],
+   "verify": "role_mismatch"
   },
   {
    "name": "도미오카 뎃사이",
@@ -44677,20 +43756,6 @@
    "qid": "wd-Q510472"
   },
   {
-   "name": "안루이 지로데 드 루시트리오종",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-anne-louis-girodet-de-roussy-trioson",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-anne-louis-girodet-de-roussy-trioson",
-   "context_snippet": "Anne-Louis Girodet de Roussy-Trioson · 1767 ~ 1824 (향년 57세) · 작품 3점",
-   "count": 3,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q433434"
-  },
-  {
    "name": "안토니오 다 코레조",
    "entity_kind": "person",
    "owner": "people",
@@ -44797,24 +43862,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-edward-lear",
    "context_snippet": "Edward Lear · 1812 ~ 1888 (향년 76세) · 작품 3점",
    "count": 3,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q309759"
-  },
-  {
-   "name": "에드워드 번존스",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-sir-edward-burne-jones",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sir-edward-burne-jones",
-   "context_snippet": "Sir Edward Burne-Jones · 1833 ~ 1898 (향년 65세) · 작품 3점",
-   "count": 3,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q216406"
+   "qid": "wd-Q309759",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-34edc7d1c155",
+     "name": "에드워드 리어",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "에른스트 바를라흐",
@@ -44853,10 +43913,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-emanuel-gottlieb-leutze",
    "context_snippet": "Emanuel Gottlieb Leutze · 1816 ~ 1868 (향년 52세) · 작품 3점",
    "count": 3,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q452321"
+   "qid": "wd-Q452321",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-ad1401710485",
+     "name": "에마누엘 로이체",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "에밀 쉬프네케르",
@@ -44969,48 +44038,6 @@
    "last_seen": "2026-12-31"
   },
   {
-   "name": "우타가와 구니사다",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-utagawa-kunisada",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-utagawa-kunisada",
-   "context_snippet": "Utagawa Kunisada · 1786 ~ 1865 (향년 79세) · 작품 3점",
-   "count": 3,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q467427"
-  },
-  {
-   "name": "우타가와 히로시게",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-ando-hiroshige",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-ando-hiroshige",
-   "context_snippet": "Ando Hiroshige · 1797 ~ 1858 (향년 61세) · 작품 3점",
-   "count": 3,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q200798"
-  },
-  {
-   "name": "윌리암 아돌프 부그로",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-william-bouguereau",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-william-bouguereau",
-   "context_snippet": "William Bouguereau · 1825 ~ 1905 (향년 80세) · 작품 3점",
-   "count": 3,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q483992"
-  },
-  {
    "name": "윌리엄 해밀턴",
    "entity_kind": "person",
    "owner": "people",
@@ -45079,7 +44106,42 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q16177747",
-   "candidates_count": 1
+   "candidates_count": 2,
+   "candidates": [
+    {
+     "id": "p-5f884fad5f98",
+     "name": "이상범",
+     "description": "국민의힘 경상북도 포항시나선거구 구·시·군의원 · 경상북도 포항시나선거구 구·시·군의원"
+    },
+    {
+     "id": "wd-Q28699769",
+     "name": "이상범",
+     "description": "대한민국의 정치인 · 정치인"
+    }
+   ],
+   "status": "ambiguous"
+  },
+  {
+   "name": "이석범",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-12a3d7593d",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-12a3d7593d",
+   "context_snippet": "작품 3점",
+   "count": 3,
+   "reason": "name_match_unverified",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q64330265",
+     "name": "이석범",
+     "description": "배우"
+    }
+   ],
+   "verify": "role_mismatch"
   },
   {
    "name": "이성",
@@ -45090,10 +44152,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-li-cheng",
    "context_snippet": "Li Cheng · 작품 3점",
    "count": 3,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q130426259"
+   "qid": "wd-Q130426259",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-ef6c81296d08",
+     "name": "이성",
+     "description": "더불어민주당 서울특별시 구로구 구·시·군의 장 · 서울특별시 구로구 구·시·군의 장"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "이재관",
@@ -45108,7 +44179,25 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q12612453",
-   "candidates_count": 3
+   "candidates_count": 3,
+   "candidates": [
+    {
+     "id": "wd-Q11522555",
+     "name": "이재관",
+     "description": "대한민국의 축구 선수 · 축구 선수"
+    },
+    {
+     "id": "wd-Q55737696",
+     "name": "이재관",
+     "description": "대한민국의 정치인 · 정치인 · 제22대 국회의원"
+    },
+    {
+     "id": "wd-Q85638641",
+     "name": "이재관",
+     "description": "산부인과 의사 · 의사"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "이재석",
@@ -45122,7 +44211,20 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 2
+   "candidates_count": 2,
+   "candidates": [
+    {
+     "id": "wd-Q12612472",
+     "name": "이재석",
+     "description": "대한민국의 기업인 · 사업가"
+    },
+    {
+     "id": "wd-Q6148117",
+     "name": "이재석",
+     "description": "대한민국의 레슬링 선수 · 아마추어 레슬링 선수"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "이종유",
@@ -45160,23 +44262,18 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-798e8781a8",
    "context_snippet": "작품 3점",
    "count": 3,
-   "reason": "not_found",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
-  },
-  {
-   "name": "일 소도마",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-sodoma",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sodoma",
-   "context_snippet": "Sodoma · 1477 ~ 1549 (향년 72세) · 작품 3점",
-   "count": 3,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q8506"
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-1fb97c47b6a9",
+     "name": "이태준",
+     "description": "일제강점기의 언론인 (1904–1978)"
+    }
+   ],
+   "verify": "role_mismatch"
   },
   {
    "name": "임원택",
@@ -45234,20 +44331,6 @@
    "qid": "wd-Q542541"
   },
   {
-   "name": "장폴 로랑",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-jean-paul-laurens",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jean-paul-laurens",
-   "context_snippet": "Jean-Paul Laurens · 1838 ~ 1921 (향년 83세) · 작품 3점",
-   "count": 3,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q708568"
-  },
-  {
    "name": "정민",
    "entity_kind": "person",
    "owner": "people",
@@ -45259,7 +44342,25 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 3
+   "candidates_count": 3,
+   "candidates": [
+    {
+     "id": "wd-Q105706447",
+     "name": "정민",
+     "description": "대한민국의 트로트 가수 · 가수"
+    },
+    {
+     "id": "wd-Q12965568",
+     "name": "정민",
+     "description": "대한민국 배우 · 배우, policy advisor · 배우 · policy advisor"
+    },
+    {
+     "id": "wd-Q16767845",
+     "name": "정민",
+     "description": "대한민국의 아이돌 출신 가수 · 가수"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "정섭",
@@ -45312,10 +44413,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hosoda-eishi",
    "context_snippet": "Hosoda Eishi · 1756 ~ 1829 (향년 73세) · 작품 3점",
    "count": 3,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q2972127"
+   "qid": "wd-Q2972127",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-9a03e54e58bc",
+     "name": "조분사이 에이시",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "조제프 뒤크뢰",
@@ -45340,10 +44450,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-george-wesley-bellows",
    "context_snippet": "George Wesley Bellows · 1882 ~ 1925 (향년 43세) · 작품 3점",
    "count": 3,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q167132"
+   "qid": "wd-Q167132",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-5df258738524",
+     "name": "조지 벨로스",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "조지 빈센트",
@@ -45358,34 +44477,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q5545503"
-  },
-  {
-   "name": "조지아 오키프",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-georgia-o-keeffe",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-georgia-o-keeffe",
-   "context_snippet": "Georgia O'Keeffe · 1887 ~ 1986 (향년 99세) · 작품 3점",
-   "count": 3,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q46408"
-  },
-  {
-   "name": "존 러스킨",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-john-ruskin",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-john-ruskin",
-   "context_snippet": "John Ruskin · 1819 ~ 1900 (향년 81세) · 작품 3점",
-   "count": 3,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q179126"
   },
   {
    "name": "존 윌리엄 고드워드",
@@ -45465,10 +44556,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-kano-eitoku",
    "context_snippet": "Kanō Eitoku · 1543 ~ 1590 (향년 47세) · 작품 3점",
    "count": 3,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q536696"
+   "qid": "wd-Q536696",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-79092912bd93",
+     "name": "카노 에토쿠",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "칼 빌헬름손",
@@ -45507,10 +44607,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-constantin-brancusi",
    "context_snippet": "Constantin Brâncuși · 1876 ~ 1957 (향년 81세) · 작품 3점",
    "count": 3,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q153048"
+   "qid": "wd-Q153048",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-8f92d9182870",
+     "name": "콘스탄틴 브랑쿠시",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "크리스티안 모르겐슈테른",
@@ -45814,10 +44923,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jose-clemente-orozco",
    "context_snippet": "José Clemente Orozco · 1883 ~ 1949 (향년 66세) · 작품 3점",
    "count": 3,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q332041"
+   "qid": "wd-Q332041",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-9453b04b602b",
+     "name": "호세 클레멘테 오로스코",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "힛트랙레코-드社",
@@ -46836,11 +45954,12 @@
    "source_service": "art",
    "raw_id": "a-andrea-di-leone",
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-andrea-di-leone",
-   "context_snippet": "작품 2점",
+   "context_snippet": "1610 ~ 1685 (향년 75세) · 작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "qid_not_in_people",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "qid": "wd-Q2846442"
   },
   {
    "name": "Andrei Petrovich Ryabushkin",
@@ -48557,11 +47676,12 @@
    "source_service": "art",
    "raw_id": "a-carstian-luyckx",
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-carstian-luyckx",
-   "context_snippet": "작품 2점",
+   "context_snippet": "1623 ~ 1658 (향년 35세) · 작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "qid_not_in_people",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "qid": "wd-Q1808583"
   },
   {
    "name": "Caspar Wolf",
@@ -50034,11 +49154,12 @@
    "source_service": "art",
    "raw_id": "a-de-scott-evans",
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-de-scott-evans",
-   "context_snippet": "작품 2점",
+   "context_snippet": "1847 ~ 1898 (향년 51세) · 작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "qid_not_in_people",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "qid": "wd-Q1180293"
   },
   {
    "name": "Denis Diderot",
@@ -55944,11 +55065,12 @@
    "source_service": "art",
    "raw_id": "a-jan-mortel",
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jan-mortel",
-   "context_snippet": "작품 2점",
+   "context_snippet": "1652 ~ 1719 (향년 67세) · 작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "qid_not_in_people",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "qid": "wd-Q3921350"
   },
   {
    "name": "Jan Muller",
@@ -57999,11 +57121,12 @@
    "source_service": "art",
    "raw_id": "a-jose-jimenez-aranda",
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jose-jimenez-aranda",
-   "context_snippet": "작품 2점",
+   "context_snippet": "1837 ~ 1903 (향년 66세) · 작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "qid_not_in_people",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "qid": "wd-Q3544324"
   },
   {
    "name": "Jouni Kuurne",
@@ -64658,11 +63781,12 @@
    "source_service": "art",
    "raw_id": "a-takaku-aigai",
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-takaku-aigai",
-   "context_snippet": "작품 2점",
+   "context_snippet": "1796 ~ 1843 (향년 47세) · 작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "qid_not_in_people",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "qid": "wd-Q4262800"
   },
   {
    "name": "Tamechika Reizei",
@@ -66008,11 +65132,12 @@
    "source_service": "art",
    "raw_id": "a-watanabe-shotei",
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-watanabe-shotei",
-   "context_snippet": "작품 2점",
+   "context_snippet": "1852 ~ 1918 (향년 66세) · 작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "qid_not_in_people",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "qid": "wd-Q3566605"
   },
   {
    "name": "Wen Jia",
@@ -66147,11 +65272,12 @@
    "source_service": "art",
    "raw_id": "a-will-vawter",
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-will-vawter",
-   "context_snippet": "작품 2점",
+   "context_snippet": "1871 ~ 1941 (향년 70세) · 작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "qid_not_in_people",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "qid": "wd-Q8003165"
   },
   {
    "name": "Willard Leroy Metcalf",
@@ -67528,10 +66654,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-katsushika-oi",
    "context_snippet": "Katsushika Ōi · 1800 ~ 1866 (향년 66세) · 작품 2점",
    "count": 2,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q11621076"
+   "qid": "wd-Q11621076",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-6b325584da94",
+     "name": "가쓰시카 오이",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "강문",
@@ -67569,9 +66704,18 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-c03351f4ae",
    "context_snippet": "작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-3e1a412bf950",
+     "name": "강정규",
+     "description": "자유한국당 대전광역시 동구나선거구 구·시·군의원 · 대전광역시 동구나선거구 구·시·군의원"
+    }
+   ],
+   "verify": "role_mismatch"
   },
   {
    "name": "건륭제",
@@ -67613,6 +66757,33 @@
    "reason": "not_found",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31"
+  },
+  {
+   "name": "고은",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-71d6d0caf7",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-71d6d0caf7",
+   "context_snippet": "작품 2점",
+   "count": 2,
+   "reason": "ambiguous",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 2,
+   "candidates": [
+    {
+     "id": "p-9a02d8194c79",
+     "name": "고은",
+     "description": "대한민국의 시인, 성범죄자"
+    },
+    {
+     "id": "wd-Q494036",
+     "name": "고은",
+     "description": "대한민국의 시인 · 시인, 작가 · 시인 · 작가 · 역자 · 대학 교수 · 승려 · 운동가"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "고희동(高羲東, 1886~1965), 오일영",
@@ -67743,11 +66914,18 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-8f896dbbbe",
    "context_snippet": "작품 2점",
    "count": 2,
-   "reason": "ambiguous",
+   "reason": "qid_conflict",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q313",
-   "candidates_count": 1
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q16170589",
+     "name": "금성",
+     "description": "대한민국의 배우 · 영화 배우, 가수 · 영화 배우 · 가수"
+    }
+   ]
   },
   {
    "name": "김강구",
@@ -67775,7 +66953,20 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q140358089",
-   "candidates_count": 2
+   "candidates_count": 2,
+   "candidates": [
+    {
+     "id": "wd-Q122349180",
+     "name": "김대영",
+     "description": "대한민국의 가수 · 가수"
+    },
+    {
+     "id": "wd-Q97338516",
+     "name": "김대영",
+     "description": "대한민국의 정치인 · 정치인 · 충청남도 계룡시선거구 시·도의원"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "김용식",
@@ -67789,7 +66980,47 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 3
+   "candidates_count": 3,
+   "candidates": [
+    {
+     "id": "wd-Q130212720",
+     "name": "김용식",
+     "description": "대한민국의 과학자 · 과학자"
+    },
+    {
+     "id": "wd-Q496051",
+     "name": "김용식",
+     "description": "대한민국의 축구인 (1910-1985) · 축구 선수, 심판 · 축구 선수 · 심판 · 축구 감독"
+    },
+    {
+     "id": "wd-Q625821",
+     "name": "김용식",
+     "description": "대한민국의 전 외교부 장관 · 외교관, 대한민국의 외교부 장관 · 외교관 · 대한민국의 외교부 장관 · 영사"
+    }
+   ],
+   "status": "ambiguous"
+  },
+  {
+   "name": "김유연",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-f5fded9ab3",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-f5fded9ab3",
+   "context_snippet": "작품 2점",
+   "count": 2,
+   "reason": "name_match_unverified",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q12588296",
+     "name": "김유연",
+     "description": "대한민국의 여배우 · 레이싱 모델, 배우 · 레이싱 모델 · 배우 · 포르노 배우"
+    }
+   ],
+   "verify": "role_mismatch"
   },
   {
    "name": "김익연",
@@ -67816,7 +67047,45 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 6
+   "candidates_count": 7,
+   "candidates": [
+    {
+     "id": "p-caea1a3c5da1",
+     "name": "김종문",
+     "description": "정치인"
+    },
+    {
+     "id": "wd-Q112021430",
+     "name": "김종문",
+     "description": "대한민국의 가수 · 가수"
+    },
+    {
+     "id": "wd-Q117434583",
+     "name": "김종문",
+     "description": "대한민국의 정치인 (1958–) · 정치인"
+    },
+    {
+     "id": "wd-Q12588661",
+     "name": "김종문",
+     "description": "대한민국의 시인 · 시인"
+    },
+    {
+     "id": "wd-Q16179119",
+     "name": "김종문",
+     "description": "대한민국의 정치인 (1906-1950) · 독립운동가, 언론인 · 독립운동가 · 정치인"
+    },
+    {
+     "id": "wd-Q20944803",
+     "name": "김종문",
+     "description": "대한민국의 배우 · 배우, 텔레비전 배우 · 배우 · 텔레비전 배우"
+    },
+    {
+     "id": "wd-Q97196469",
+     "name": "김종문",
+     "description": "대한민국의 정치인 (1962–) · 정치인"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "김준근",
@@ -68057,10 +67326,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-dorothea-lange",
    "context_snippet": "Dorothea Lange · 1895 ~ 1965 (향년 70세) · 작품 2점",
    "count": 2,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q230673"
+   "qid": "wd-Q230673",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-a4ad65ec97b3",
+     "name": "도로시아 랭",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "도사 미쓰나리",
@@ -68127,24 +67405,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-leon-bakst",
    "context_snippet": "Léon Bakst · 1866 ~ 1924 (향년 58세) · 작품 2점",
    "count": 2,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q214666"
-  },
-  {
-   "name": "레옹 코니에",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-leon-cogniet",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-leon-cogniet",
-   "context_snippet": "Léon Cogniet · 1794 ~ 1880 (향년 86세) · 작품 2점",
-   "count": 2,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q544646"
+   "qid": "wd-Q214666",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-668d71ce2f33",
+     "name": "레온 박스트",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "로버트 보노",
@@ -68187,20 +67460,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q287524"
-  },
-  {
-   "name": "루이스 컴포트 티파니",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-louis-comfort-tiffany",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-louis-comfort-tiffany",
-   "context_snippet": "Louis Comfort Tiffany · 1848 ~ 1933 (향년 85세) · 작품 2점",
-   "count": 2,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q312950"
   },
   {
    "name": "루이스 트리스탄",
@@ -68269,20 +67528,6 @@
    "reason": "not_found",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31"
-  },
-  {
-   "name": "마르크샤를가브리엘 글레르",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-charles-gleyre",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-charles-gleyre",
-   "context_snippet": "Charles Gleyre · 1806 ~ 1874 (향년 68세) · 작품 2점",
-   "count": 2,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q452119"
   },
   {
    "name": "마리아 보필",
@@ -68469,11 +67714,12 @@
    "source_service": "art",
    "raw_id": "a-bastiano-mainardi",
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-bastiano-mainardi",
-   "context_snippet": "Bastiano Mainardi · 작품 2점",
+   "context_snippet": "Bastiano Mainardi · 1466 ~ 1513 (향년 47세) · 작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "qid_not_in_people",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "qid": "wd-Q785254"
   },
   {
    "name": "바티스타 프랑코 베네치아노",
@@ -68488,6 +67734,33 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q976786"
+  },
+  {
+   "name": "박두진",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-fe3d76e96d",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-fe3d76e96d",
+   "context_snippet": "작품 2점",
+   "count": 2,
+   "reason": "ambiguous",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 2,
+   "candidates": [
+    {
+     "id": "dart-278a1dd673",
+     "name": "박두진",
+     "description": "에스에이엠티 사내이사 (DART 정기보고서 임원 현황) · 대표이사 · 기업인"
+    },
+    {
+     "id": "wd-Q7125400",
+     "name": "박두진",
+     "description": "대한민국의 시인 (1916–1998) · 시인"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "박석우",
@@ -68511,9 +67784,62 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-134d7829b2",
    "context_snippet": "작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-d0b703da9918",
+     "name": "박성원",
+     "description": "더불어민주당 충청북도 제천시제1선거구 시·도의원 · 충청북도 제천시제1선거구 시·도의원"
+    }
+   ],
+   "verify": "role_mismatch"
+  },
+  {
+   "name": "박승훈",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-f0bf2f43e6",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-f0bf2f43e6",
+   "context_snippet": "작품 2점",
+   "count": 2,
+   "reason": "name_match_unverified",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q16174909",
+     "name": "박승훈",
+     "description": "대한민국의 기업인 · 사업가"
+    }
+   ],
+   "verify": "role_mismatch"
+  },
+  {
+   "name": "박은식",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-3d1790094a",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-3d1790094a",
+   "context_snippet": "작품 2점",
+   "count": 2,
+   "reason": "name_match_unverified",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q494106",
+     "name": "박은식",
+     "description": "대한민국 임시정부의 제2대 대통령, 독립운동가 (1859-1925) · 정치인, 작가 · 정치인 · 역사가"
+    }
+   ],
+   "verify": "role_mismatch"
   },
   {
    "name": "보니파치오 베로네세",
@@ -68713,10 +68039,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sengai",
    "context_snippet": "Sengai · 1750 ~ 1837 (향년 87세) · 작품 2점",
    "count": 2,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q1370392"
+   "qid": "wd-Q1370392",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-84183df9e8ad",
+     "name": "센가이 기본",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "셋슈",
@@ -68727,10 +68062,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sesshu",
    "context_snippet": "Sesshu · 1420 ~ 1506 (향년 86세) · 작품 2점",
    "count": 2,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q48514"
+   "qid": "wd-Q48514",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-a5fa5ad8642f",
+     "name": "셋슈",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "소림 조석진",
@@ -68784,7 +68128,25 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 3
+   "candidates_count": 3,
+   "candidates": [
+    {
+     "id": "wd-Q17238210",
+     "name": "신범식",
+     "description": "대한민국의 언론인, 정치인 (1923–1992) · 언론인, 정치인 · 정치인"
+    },
+    {
+     "id": "wd-Q19657329",
+     "name": "신범식",
+     "description": "대한민국의 성우 · 성우"
+    },
+    {
+     "id": "wd-Q87377025",
+     "name": "신범식",
+     "description": "대한민국의 배우 · 배우"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "신상호",
@@ -68869,20 +68231,6 @@
    "qid": "wd-Q1778899"
   },
   {
-   "name": "안나 보흐",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-anna-boch",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-anna-boch",
-   "context_snippet": "Anna Boch · 1848 ~ 1936 (향년 88세) · 작품 2점",
-   "count": 2,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q466668"
-  },
-  {
    "name": "안동국",
    "entity_kind": "person",
    "owner": "people",
@@ -68896,20 +68244,6 @@
    "last_seen": "2026-12-31"
   },
   {
-   "name": "안루이 지로데 드 루시트리오종",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-anne-louis-girodet-trioson",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-anne-louis-girodet-trioson",
-   "context_snippet": "Anne Louis Girodet-Trioson · 1767 ~ 1824 (향년 57세) · 작품 2점",
-   "count": 2,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q433434"
-  },
-  {
    "name": "안재홍",
    "entity_kind": "person",
    "owner": "people",
@@ -68921,7 +68255,35 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 3
+   "candidates_count": 5,
+   "candidates": [
+    {
+     "id": "na-QWA10936",
+     "name": "안재홍",
+     "description": "제2대 국회의원 무소속 · 국회의원 · 정치인"
+    },
+    {
+     "id": "na-Z9T8211D",
+     "name": "안재홍",
+     "description": "제15대 국회의원 한나라당 · 국회의원 · 정치인"
+    },
+    {
+     "id": "wd-Q11257521",
+     "name": "안재홍",
+     "description": "대한민국의 독립운동가 (1891–1965) · 정치인, 언론인 · 정치인"
+    },
+    {
+     "id": "wd-Q18328857",
+     "name": "안재홍",
+     "description": "대한민국의 배우 (1986~) · 배우, 영화 배우 · 배우 · 영화 배우 · 텔레비전 배우"
+    },
+    {
+     "id": "wd-Q96051048",
+     "name": "안재홍",
+     "description": "배우, 1989년 · 영화 배우"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "안중식",
@@ -69100,10 +68462,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-etienne-maurice-falconet",
    "context_snippet": "Etienne-Maurice Falconet · 1716 ~ 1791 (향년 75세) · 작품 2점",
    "count": 2,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q289246"
+   "qid": "wd-Q289246",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-51f4ea6f4c15",
+     "name": "에티엔 모리스 팔코네",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "에티엔 카르자",
@@ -69118,20 +68489,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q2442116"
-  },
-  {
-   "name": "엔리케 시모네",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-enrique-simonet",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-enrique-simonet",
-   "context_snippet": "Enrique Simonet · 1866 ~ 1927 (향년 61세) · 작품 2점",
-   "count": 2,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q94851"
   },
   {
    "name": "엘 리시츠키",
@@ -69264,10 +68621,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hiroshi-yoshida",
    "context_snippet": "Hiroshi Yoshida · 1876 ~ 1950 (향년 74세) · 작품 2점",
    "count": 2,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q2916723"
+   "qid": "wd-Q2916723",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-aef94d3288f3",
+     "name": "요시다 히로시",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "요한 바이",
@@ -69452,9 +68818,40 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-36aa319284",
    "context_snippet": "작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-5900d02fda89",
+     "name": "이극로",
+     "description": "조선민주주의인민공화국의 정치인, 독립운동가"
+    }
+   ],
+   "verify": "role_mismatch"
+  },
+  {
+   "name": "이만수",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-ae9149406b",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-ae9149406b",
+   "context_snippet": "작품 2점",
+   "count": 2,
+   "reason": "name_match_unverified",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q624192",
+     "name": "이만수",
+     "description": "대한민국의 전 야구 선수·현 경영인 · 야구 선수"
+    }
+   ],
+   "verify": "role_mismatch"
   },
   {
    "name": "이반 아이바좁스키",
@@ -69482,7 +68879,30 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 3
+   "candidates_count": 4,
+   "candidates": [
+    {
+     "id": "p-9f0b0ccfe0c9",
+     "name": "이병호",
+     "description": "창원지법 창원지법 부장판사 / 판사 · 창원지법 부장판사 / 판사"
+    },
+    {
+     "id": "wd-Q21059888",
+     "name": "이병호",
+     "description": "대한민국의 정치인 · 정치인"
+    },
+    {
+     "id": "wd-Q29357161",
+     "name": "이병호",
+     "description": "대한민국의 광학자 (1964–2022) · 과학자, 교수 · 과학자 · 교수"
+    },
+    {
+     "id": "wd-Q56651436",
+     "name": "이병호",
+     "description": "대한민국의 관료, 정치인 · 정치인, 관료 · 정치인 · 관료"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "이상 저 / 임종국 편",
@@ -69509,7 +68929,25 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 3
+   "candidates_count": 3,
+   "candidates": [
+    {
+     "id": "wd-Q11038902",
+     "name": "이상봉",
+     "description": "대한민국의 남성 패션 디자이너 · 패션 디자이너"
+    },
+    {
+     "id": "wd-Q130539421",
+     "name": "이상봉",
+     "description": "대한민국의 정치인 · 정치인 · 제주특별자치도 제주특별자치도 제주시 노형동을선거구 시·도의원"
+    },
+    {
+     "id": "wd-Q59918112",
+     "name": "이상봉",
+     "description": "우주항공공학자 · 연구원"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "이암",
@@ -69537,7 +68975,25 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 2
+   "candidates_count": 3,
+   "candidates": [
+    {
+     "id": "p-62861f3e5a06",
+     "name": "이은상",
+     "description": "자유한국당 충청남도 천안시다선거구 구·시·군의원 · 충청남도 천안시다선거구 구·시·군의원"
+    },
+    {
+     "id": "wd-Q6513568",
+     "name": "이은상",
+     "description": "대한민국의 작가 (1903–1982) · 시인, 작가 · 시인 · 작가 · 역사가"
+    },
+    {
+     "id": "wd-Q66368439",
+     "name": "이은상",
+     "description": "대한민국의 가수 · 가수"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "이이(李珥) 저",
@@ -69577,7 +69033,42 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 2
+   "candidates_count": 2,
+   "candidates": [
+    {
+     "id": "wd-Q12612543",
+     "name": "이정구",
+     "description": "대한민국의 성우 · 성우"
+    },
+    {
+     "id": "wd-Q55733404",
+     "name": "이정구",
+     "description": "대한민국의 배우 · 배우, 영화 배우 · 배우 · 영화 배우 · 텔레비전 배우"
+    }
+   ],
+   "status": "ambiguous"
+  },
+  {
+   "name": "이정성",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-1e44fa2037",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-1e44fa2037",
+   "context_snippet": "작품 2점",
+   "count": 2,
+   "reason": "name_match_unverified",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q12612570",
+     "name": "이정성",
+     "description": "대한민국의 배우 · 배우, 영화 배우 · 배우 · 영화 배우 · 텔레비전 배우 · 연극 배우"
+    }
+   ],
+   "verify": "role_mismatch"
   },
   {
    "name": "이정식",
@@ -69591,7 +69082,52 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 4
+   "candidates_count": 4,
+   "candidates": [
+    {
+     "id": "wd-Q12612573",
+     "name": "이정식",
+     "description": "대한민국의 정치인 (1931–2010) · 정치인"
+    },
+    {
+     "id": "wd-Q19940839",
+     "name": "이정식",
+     "description": "대한민국의 음악가 · 음악가"
+    },
+    {
+     "id": "wd-Q6610018",
+     "name": "이정식",
+     "description": "대한민국의 야구 선수 · 야구 선수"
+    },
+    {
+     "id": "wd-Q88948925",
+     "name": "이정식",
+     "description": "대한민국의 배우 · 모델, 배우 · 모델 · 배우"
+    }
+   ],
+   "status": "ambiguous"
+  },
+  {
+   "name": "이정하",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-2897b73e48",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-2897b73e48",
+   "context_snippet": "작품 2점",
+   "count": 2,
+   "reason": "name_match_unverified",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q69697261",
+     "name": "이정하",
+     "description": "대한민국의 남자 배우 · 배우"
+    }
+   ],
+   "verify": "role_mismatch"
   },
   {
    "name": "이정호",
@@ -69605,7 +69141,57 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 3
+   "candidates_count": 4,
+   "candidates": [
+    {
+     "id": "p-c2206df144f3",
+     "name": "이정호",
+     "description": "광주지법 광주지법 부장판사 / 판사 · 광주지법 부장판사 / 판사"
+    },
+    {
+     "id": "wd-Q12612597",
+     "name": "이정호",
+     "description": "대한민국의 영화 배우 · 영화 배우, 배우 · 영화 배우 · 배우 · 텔레비전 배우"
+    },
+    {
+     "id": "wd-Q127349031",
+     "name": "이정호",
+     "description": "North Korean defector and mathematician (born 1998) · 사회·공공 · 광주지법 부장판사 / 판사"
+    },
+    {
+     "id": "wd-Q131444092",
+     "name": "이정호",
+     "description": "대한민국의 교수이며, 현재 한국과학기술원 의과학대학원 신경과학 및 유전체의학 교수직을 맡고 있다 · 과학자, 대학 교수 · 대학 교수"
+    }
+   ],
+   "status": "ambiguous"
+  },
+  {
+   "name": "이희수",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-fad8c44136",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-fad8c44136",
+   "context_snippet": "작품 2점",
+   "count": 2,
+   "reason": "ambiguous",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 2,
+   "candidates": [
+    {
+     "id": "p-57c0be4d94d5",
+     "name": "이희수",
+     "description": "대한민국의 이슬람학자"
+    },
+    {
+     "id": "wd-Q16068552",
+     "name": "이희수",
+     "description": "대한민국의 성우 · 성우"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "임무근",
@@ -69927,20 +69513,6 @@
    "last_seen": "2026-12-31"
   },
   {
-   "name": "제임스 맥닐 휘슬러",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-james-abbott-mcneill-whistler",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-james-abbott-mcneill-whistler",
-   "context_snippet": "James Abbott McNeill Whistler · 활동기 1849년 ~ 1897년 · 작품 2점",
-   "count": 2,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q203643"
-  },
-  {
    "name": "젠스 얼렌드",
    "entity_kind": "person",
    "owner": "people",
@@ -70035,17 +69607,62 @@
    "last_seen": "2026-12-31"
   },
   {
+   "name": "조연현",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-5b01409fab",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-5b01409fab",
+   "context_snippet": "작품 2점",
+   "count": 2,
+   "reason": "name_match_unverified",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q12616911",
+     "name": "조연현",
+     "description": "(1920-1981) · 언론인"
+    }
+   ],
+   "verify": "role_mismatch"
+  },
+  {
+   "name": "조윤제",
+   "entity_kind": "person",
+   "owner": "people",
+   "source_service": "art",
+   "raw_id": "a-9b9ae6c473",
+   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-9b9ae6c473",
+   "context_snippet": "작품 2점",
+   "count": 2,
+   "reason": "name_match_unverified",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "wd-Q12616983",
+     "name": "조윤제",
+     "description": "대한민국의 외교관 · 경제학자, 외교관 · 외교관"
+    }
+   ],
+   "verify": "role_mismatch"
+  },
+  {
    "name": "조제프 니콜라 로베르 플뢰리",
    "entity_kind": "person",
    "owner": "people",
    "source_service": "art",
    "raw_id": "a-joseph-nicolas-robert-fleury",
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-joseph-nicolas-robert-fleury",
-   "context_snippet": "Joseph-Nicolas Robert-Fleury · 작품 2점",
+   "context_snippet": "Joseph-Nicolas Robert-Fleury · 1797 ~ 1890 (향년 93세) · 작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "qid_not_in_people",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "qid": "wd-Q702700"
   },
   {
    "name": "조지 클로슨",
@@ -70132,34 +69749,6 @@
    "qid": "wd-Q3290532"
   },
   {
-   "name": "존 에버렛 밀레이",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-sir-john-everett-millais",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-sir-john-everett-millais",
-   "context_snippet": "Sir John Everett Millais · 1829 ~ 1896 (향년 67세) · 작품 2점",
-   "count": 2,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q159606"
-  },
-  {
-   "name": "존 콜리어",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-john-collier",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-john-collier",
-   "context_snippet": "John Collier · 1850 ~ 1934 (향년 84세) · 작품 2점",
-   "count": 2,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q453972"
-  },
-  {
    "name": "주희",
    "entity_kind": "person",
    "owner": "people",
@@ -70171,7 +69760,30 @@
    "reason": "ambiguous",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "candidates_count": 4
+   "candidates_count": 4,
+   "candidates": [
+    {
+     "id": "wd-Q12617477",
+     "name": "주희",
+     "description": "가수"
+    },
+    {
+     "id": "wd-Q16068618",
+     "name": "주희",
+     "description": "성우"
+    },
+    {
+     "id": "wd-Q3374951",
+     "name": "주희",
+     "description": "대한민국의 핸드볼 선수 · 핸드볼 선수"
+    },
+    {
+     "id": "wd-Q9397",
+     "name": "주희",
+     "description": "국립중앙도서관 저자 전거 등록 인물"
+    }
+   ],
+   "status": "ambiguous"
   },
   {
    "name": "줄리언 온더동크",
@@ -70196,10 +69808,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-jules-joseph-lefebvre",
    "context_snippet": "Jules Joseph Lefebvre · 1836 ~ 1911 (향년 75세) · 작품 2점",
    "count": 2,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q433973"
+   "qid": "wd-Q433973",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-dfad08e77166",
+     "name": "쥘 조제프 르페브르",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "쥘리앵 뒤프레",
@@ -70228,20 +69849,6 @@
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
    "qid": "wd-Q181980"
-  },
-  {
-   "name": "찰스 다나 깁슨",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-charles-dana-gibson",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-charles-dana-gibson",
-   "context_snippet": "Charles Dana Gibson · 1867 ~ 1944 (향년 77세) · 작품 2점",
-   "count": 2,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q151165"
   },
   {
    "name": "찰스 올스턴 콜린스",
@@ -70363,10 +69970,19 @@
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-kurt-schwitters",
    "context_snippet": "Kurt Schwitters · 1887 ~ 1948 (향년 61세) · 작품 2점",
    "count": 2,
-   "reason": "qid_not_in_people",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31",
-   "qid": "wd-Q155158"
+   "qid": "wd-Q155158",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-23e6f4ae59fa",
+     "name": "쿠르트 슈비터스",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "클로드 뒤뷔프",
@@ -70435,20 +70051,6 @@
    "reason": "not_found",
    "first_seen": "2026-12-31",
    "last_seen": "2026-12-31"
-  },
-  {
-   "name": "페르낭 코르몽",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-fernand-cormon",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-fernand-cormon",
-   "context_snippet": "Fernand Cormon · 1845 ~ 1924 (향년 79세) · 작품 2점",
-   "count": 2,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q457098"
   },
   {
    "name": "폴 에밀 샤바",
@@ -70674,20 +70276,6 @@
    "qid": "wd-Q576907"
   },
   {
-   "name": "하세가와 도하쿠",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-hasegawa-tohaku",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-hasegawa-tohaku",
-   "context_snippet": "Hasegawa Tōhaku · 1539 ~ 1610 (향년 71세) · 작품 2점",
-   "count": 2,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q719668"
-  },
-  {
    "name": "한간",
    "entity_kind": "person",
    "owner": "people",
@@ -70808,20 +70396,6 @@
    "last_seen": "2026-12-31"
   },
   {
-   "name": "호아킨 소로야",
-   "entity_kind": "person",
-   "owner": "people",
-   "source_service": "art",
-   "raw_id": "a-joaquin-sorolla-y-bastida",
-   "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-joaquin-sorolla-y-bastida",
-   "context_snippet": "Joaquín Sorolla y Bastida · 1863 ~ 1923 (향년 60세) · 작품 2점",
-   "count": 2,
-   "reason": "qid_not_in_people",
-   "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31",
-   "qid": "wd-Q351746"
-  },
-  {
    "name": "홍난파",
    "entity_kind": "person",
    "owner": "people",
@@ -70868,11 +70442,21 @@
    "source_service": "art",
    "raw_id": "a-juan-luna",
    "context_url": "https://pyw31337.github.io/art/collection.html?type=artist&id=a-juan-luna",
-   "context_snippet": "Juan Luna · 작품 2점",
+   "context_snippet": "Juan Luna · 1857 ~ 1899 (향년 42세) · 작품 2점",
    "count": 2,
-   "reason": "not_found",
+   "reason": "name_match_unverified",
    "first_seen": "2026-12-31",
-   "last_seen": "2026-12-31"
+   "last_seen": "2026-12-31",
+   "qid": "wd-Q28867",
+   "candidates_count": 1,
+   "candidates": [
+    {
+     "id": "p-f8aaa9dc13d3",
+     "name": "후안 루나",
+     "description": "공인 인물"
+    }
+   ],
+   "verify": "no_evidence"
   },
   {
    "name": "후안 산체스 코탄",

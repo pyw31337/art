@@ -1488,8 +1488,8 @@ document.addEventListener('focusin', function (e) {
   if (document.querySelector('script[data-people-link]')) return;
   var core = document.querySelector('script[src*="assets/app/core.js"]');
   var s = document.createElement('script');
-  s.src = core ? core.src.replace(/core\.js.*$/, 'people-link.js?v=20261231a')
-               : 'assets/app/people-link.js?v=20261231a';
+  s.src = core ? core.src.replace(/core\.js.*$/, 'people-link.js?v=20261231b')
+               : 'assets/app/people-link.js?v=20261231b';
   s.defer = true;
   s.setAttribute('data-people-link', '');
   document.head.appendChild(s);

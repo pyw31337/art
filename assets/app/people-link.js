@@ -6,6 +6,7 @@
    작가ID를 알 수 있는 요소(작가 컬렉션 제목, 작가 페이지로 가는 링크 안의 이름, data-artist-id)는
    artists 판정을 먼저 따른다: linked=상세, ambiguous=검색, missing=평문.
    렛츠피플 정확 일치 샤드(people/data/search/exact/)를 읽지 못하면 링크를 만들지 않고 평문으로 둔다.
+   v3: 작가ID 를 모르는 이름 요소도 artist_names(작가 이름별 검증 판정)가 missing 이면 평문, ambiguous 면 검색.
    URN 슬러그(urn:people:person:historical:<slug>)만 있는 인물은 매핑의 urn 표로 QID 를 찾는다. */
 (() => {
   'use strict';
@@ -46,6 +47,12 @@
 
   function resolve(name, urnSlug) {
     if (!map || !peopleReady) return null;
+    /* v3: 렛츠아트 작가 이름이면 작가별 검증 판정(artist_names)을 따른다 — 근거 없는 이름 일치는 평문 */
+    const artistNameState = map.artist_names && map.artist_names[norm(name)];
+    if (artistNameState && artistNameState !== 'linked') {
+      if (artistNameState === 'ambiguous') return { kind: 'search', href: PEOPLE + 'people.html?q=' + encodeURIComponent(String(name).trim()) };
+      return null;
+    }
     const slug = urnSlug ? String(urnSlug).split(':').pop() : '';
     const byUrn = slug && map.urn && map.urn[slug];
     if (byUrn && byUrn.qid) return { kind: 'detail', qid: byUrn.qid, href: PEOPLE + 'person.html?id=wd-' + byUrn.qid };
