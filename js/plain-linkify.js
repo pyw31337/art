@@ -1,6 +1,6 @@
 // 평문 링크화: 정확 1건 상세, 동명 검색, 모호 평문(SDK 규칙)
 (function(){
- var SDK='https://pyw31337.github.io/lets/sdk/lets-entity.js?v=20261230';
+ var SDK='https://pyw31337.github.io/lets-sdk/sdk/lets-entity.js?v=20261230';
  var RULES=[['[data-artist],.artist-name','art_artist'],['[data-museum],.museum-name','art_museum'],['[data-artwork],.artwork-title,.work-title','artwork']];
  var NAMES={art_artist:['김환기','박수근','이중섭','천경자','백남준'],art_museum:['국립현대미술관','서울시립미술관','리움미술관','국립중앙박물관']};
  function mark(){
