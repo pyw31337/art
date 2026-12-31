@@ -1,7 +1,7 @@
 {
  "schema": "lets.missing_queue.v1",
  "service": "art",
- "updated_at": "2026-12-31T10:50:52+09:00",
+ "updated_at": "2026-12-31T10:59:31+09:00",
  "people_ledger_reachable": true,
  "rule": "정확 1건 상세, 동명 검색, 모호 평문; 렛츠피플에 연결되지 않은 작가는 이 큐에 쌓는다",
  "items": [
