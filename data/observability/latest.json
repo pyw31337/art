@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20270101T182848Z",
-  "observed_at": "2027-01-01T18:28:48.357288+00:00",
+  "run_id": "art-20270101T194633Z",
+  "observed_at": "2027-01-01T19:46:33.602485+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
@@ -14,7 +14,6 @@
         "met": 0
       },
       "failed_sources": [
-        "cma",
         "met"
       ]
     },
@@ -30,7 +29,7 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2027-01-01T18:24:58+00:00"
+      "built_at": "2027-01-01T19:42:43+00:00"
     }
   },
   "counts": {
@@ -54,7 +53,7 @@
     "with_videos": 10482,
     "museums": 197,
     "museums_50plus": 155,
-    "photos": 60157,
+    "photos": 60403,
     "by_genre": {
       "modern": 11216,
       "painting": 42048,
@@ -62,14 +61,14 @@
       "print": 5255,
       "object": 30863,
       "photo_art": 5160,
-      "photo": 58836,
+      "photo": 59082,
       "contemporary": 1321
     },
     "themes": 87,
     "topics": 119
   },
   "collector_node": "home-imac",
-  "note": "수집 실패: 클리블랜드 시간 초과, 메트로폴리탄 실패 · 정상: 시카고 신규 0점 · 공개 작품 96,229점 · 사진 60,157장",
+  "note": "수집 실패: 메트로폴리탄 실패 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점 · 공개 작품 96,229점 · 사진 60,403장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",
