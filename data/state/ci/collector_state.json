@@ -1,11 +1,11 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2026-12-31T01:27:06+00:00"
+    "updated_at": "2027-01-01T01:45:30+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2026-12-31T01:27:28+00:00"
+    "updated_at": "2027-01-01T01:45:30+00:00"
   },
   "met": {
     "next": 38,
@@ -129,13 +129,13 @@
       "borghese": 120,
       "accademia_venice": 338,
       "capodimonte": 197,
-      "mnac": 461,
-      "thyssen": 584,
+      "mnac": 467,
+      "thyssen": 585,
       "prado": 643,
       "bilbao": 108,
       "uffizi": 425,
-      "tate": 550,
-      "national_gallery": 525,
+      "tate": 575,
+      "national_gallery": 533,
       "british_museum": 93,
       "courtauld": 345,
       "wallace": 157,
@@ -145,22 +145,22 @@
       "vam": 123,
       "van_gogh": 322,
       "kroller": 201,
-      "rijksmuseum": 534,
-      "mauritshuis": 606,
+      "rijksmuseum": 559,
+      "mauritshuis": 631,
       "frans_hals": 294,
-      "ghent": 584,
-      "khm": 497,
+      "ghent": 609,
+      "khm": 516,
       "belvedere": 257,
-      "lenbachhaus": 161,
+      "lenbachhaus": 162,
       "fine_arts_belgium": 443,
       "bstgs": 458,
-      "gemaeldegalerie": 597,
+      "gemaeldegalerie": 605,
       "alte_nationalgalerie": 472,
-      "staedel": 560,
+      "staedel": 562,
       "skd": 529,
       "kunsthalle_hamburg": 343,
       "kunstmuseum_basel": 335,
-      "oslo": 467,
+      "oslo": 472,
       "wallraf": 361,
       "glyptotek": 83,
       "nationalmuseum_se": 558,
@@ -200,7 +200,7 @@
       "npm_taipei": 300,
       "palace_museum": 47
     },
-    "idx": 14,
+    "idx": 45,
     "exhausted": {
       "vatican": 0,
       "sansevero": 0,
@@ -228,7 +228,7 @@
       "seokguram": 0,
       "korean_masters": 0
     },
-    "updated_at": "2026-12-31T01:29:43+00:00"
+    "updated_at": "2027-01-01T01:48:38+00:00"
   },
   "nga": {
     "per_class": {
@@ -237,8 +237,8 @@
       "Decorative Art": 300,
       "Photograph": 1500
     },
-    "next_check": "2027-01-01T01:00:52.902864+00:00",
-    "updated_at": "2026-12-31T01:27:28+00:00"
+    "next_check": "2027-01-08T01:45:36.113752+00:00",
+    "updated_at": "2027-01-01T01:45:36+00:00"
   },
   "eu": {
     "what:painting": {
@@ -658,7 +658,7 @@
       "cursor": "AoREQ3+F+b/6nwM/KS8xNTkyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnUG9zdGFsXzAwMDIwNF82ODYyNA==",
       "done": false
     },
-    "updated_at": "2026-12-31T01:27:28+00:00"
+    "updated_at": "2027-01-01T01:45:36+00:00"
   },
   "si": {
     "unit:SAAM": {
@@ -700,6 +700,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2026-12-31T01:27:28+00:00"
+    "updated_at": "2027-01-01T01:45:36+00:00"
   }
 }
