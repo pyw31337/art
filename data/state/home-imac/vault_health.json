@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T13:43:11+00:00",
+  "checked_at": "2027-01-01T15:46:56+00:00",
   "ok": false,
   "problems": [
     "thumbs 파일이 88,546개에서 6,386개로 줄어듦"
@@ -9,13 +9,13 @@
   "counts": {
     "blobs": 96415,
     "thumbs": 6386,
-    "audio": 797,
+    "audio": 801,
     "originals": 9949
   },
   "base": {
     "blobs": 96415,
     "thumbs": 88546,
-    "audio": 797,
+    "audio": 801,
     "originals": 9949
   },
   "usage_gb": {
@@ -41,7 +41,7 @@
     "services/cctv": 3.99,
     "services/hair": 0.16,
     "services/insu": 46.11,
-    "services/law": 8.07,
+    "services/law": 8.09,
     "services/lets": 0.01,
     "services/limery": 0.0,
     "services/logs": 0.0,
