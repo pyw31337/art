@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T23:42:25+00:00",
+  "checked_at": "2027-01-01T01:37:13+00:00",
   "ok": false,
   "problems": [
     "thumbs 파일이 88,546개에서 6,217개로 줄어듦"
@@ -9,13 +9,13 @@
   "counts": {
     "blobs": 96246,
     "thumbs": 6217,
-    "audio": 767,
+    "audio": 774,
     "originals": 9780
   },
   "base": {
     "blobs": 96246,
     "thumbs": 88546,
-    "audio": 767,
+    "audio": 774,
     "originals": 9780
   },
   "usage_gb": {
@@ -23,7 +23,7 @@
     "services/art/.github": 0.0,
     "services/art/admin": 0.0,
     "services/art/assets": 0.0,
-    "services/art/audio": 0.37,
+    "services/art/audio": 0.38,
     "services/art/blobs": 18.5,
     "services/art/checkpoints": 0.0,
     "services/art/ledger": 0.01,
@@ -53,7 +53,7 @@
     "services/pick": 0.01,
     "services/scripts": 0.0,
     "services/subway": 0.0,
-    "그 밖": 3.61
+    "그 밖": 3.13
   },
   "bad_since": "2026-12-29T09:43:09+00:00"
 }
