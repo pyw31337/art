@@ -1,26 +1,26 @@
 {
   "node": "home-imac",
-  "started_at": "2027-01-02T15:22:18+00:00",
+  "started_at": "2027-01-02T17:22:19+00:00",
   "sources": {
     "aic": {
       "status": "success",
       "new": 0,
-      "seconds": 29.8
+      "seconds": 29.9
     },
     "cma": {
-      "status": "success",
+      "status": "failed",
       "new": 0,
-      "seconds": 143.1
+      "error": "GET 실패: https://openaccess-api.clevelandart.org/api/artworks/?skip=1100&limit=100&type=Painting&cc0=1&has_image=1 (The read operation timed out)"
     },
     "met": {
-      "status": "partial",
-      "new": 1,
-      "seconds": 113.1,
-      "errors": 3,
-      "error": "요청 실패 3회"
+      "status": "failed",
+      "new": 0,
+      "seconds": 100.0,
+      "errors": 4,
+      "error": "요청 실패 4회"
     }
   },
-  "finished_at": "2027-01-02T15:27:04+00:00",
-  "total_new": 1,
+  "finished_at": "2027-01-02T17:29:32+00:00",
+  "total_new": 0,
   "catalog_total": 97051
 }
