@@ -1,25 +1,26 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "art-20270102T014924Z",
-  "observed_at": "2027-01-02T01:49:24.850909+00:00",
+  "run_id": "art-20270102T023131Z",
+  "observed_at": "2027-01-02T02:31:31.999011+00:00",
   "service_id": "art",
   "source": "met+cma+aic+nga+wikidata(80 museums) open access",
   "stages": {
     "collect": {
-      "status": "partial",
-      "ok": 0,
+      "status": "success",
+      "ok": 150,
       "per_source": {
         "aic": 0,
         "cma": 0,
-        "met": 0
+        "nga": 0,
+        "si": 0,
+        "eu": 0,
+        "wd": 150
       },
-      "failed_sources": [
-        "met"
-      ]
+      "failed_sources": []
     },
     "analyze": {
       "status": "success",
-      "ok": 15822,
+      "ok": 16198,
       "detail": "palette extraction (cumulative)"
     },
     "quality": {
@@ -29,15 +30,15 @@
     "publish": {
       "status": "success",
       "artifact": true,
-      "built_at": "2027-01-02T01:45:27+00:00"
+      "built_at": "2027-01-02T02:27:50+00:00"
     }
   },
   "counts": {
-    "records": 96229,
-    "increment": 0,
+    "records": 96379,
+    "increment": 150,
     "by_source": {
       "curated": 32,
-      "wd": 29638,
+      "wd": 29788,
       "cma": 4878,
       "aic": 2611,
       "met": 15090,
@@ -50,13 +51,13 @@
     "images_on_r2": 96054,
     "with_voice_audio": 471,
     "with_wikipedia": 951,
-    "with_videos": 10482,
+    "with_videos": 10512,
     "museums": 197,
     "museums_50plus": 155,
     "photos": 60964,
     "by_genre": {
-      "modern": 11216,
-      "painting": 42048,
+      "modern": 11251,
+      "painting": 42163,
       "sculpture": 1687,
       "print": 5255,
       "object": 30863,
@@ -67,8 +68,8 @@
     "themes": 87,
     "topics": 119
   },
-  "collector_node": "home-imac",
-  "note": "수집 실패: 메트로폴리탄 실패 · 정상: 시카고 신규 0점, 클리블랜드 신규 0점 · 공개 작품 96,229점 · 사진 60,964장",
+  "collector_node": "ci",
+  "note": "정상: 시카고 신규 0점, 클리블랜드 신규 0점, 워싱턴 내셔널 갤러리 신규 0점, si 신규 0점, eu 신규 0점, 세계 미술관(위키데이터) 신규 150점 · 공개 작품 96,379점 · 사진 60,964장",
   "links": {
     "admin": "https://pyw31337.github.io/art/admin/",
     "status_json": "https://pyw31337.github.io/art/data/admin/status.json",

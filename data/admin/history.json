@@ -598,22 +598,23 @@
   },
   {
    "date": "2027-01-02",
-   "built_at": "2027-01-02T01:45:27+00:00",
-   "works": 96229,
+   "built_at": "2027-01-02T02:27:50+00:00",
+   "works": 96379,
    "photos": 60964,
    "museums": 197,
-   "artists": 5176,
+   "artists": 5192,
    "docent_ko": 17221,
    "voice": 471,
-   "focal": 61567,
-   "palettes": 7268,
+   "focal": 62367,
+   "palettes": 7644,
    "r2_images": 96054,
-   "new": 0,
+   "new": 150,
    "new_by_node": {
+    "ci": 150,
     "home-imac": 0
    },
    "unverified": 7865,
-   "site_bytes": 1073520319
+   "site_bytes": 1075326542
   }
  ]
 }
