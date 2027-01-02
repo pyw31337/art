@@ -1,11 +1,11 @@
 {
   "aic": {
     "after_id": 0,
-    "updated_at": "2027-01-01T01:45:30+00:00"
+    "updated_at": "2027-01-02T01:50:12+00:00"
   },
   "cma": {
     "skip": 0,
-    "updated_at": "2027-01-01T01:45:30+00:00"
+    "updated_at": "2027-01-02T01:50:41+00:00"
   },
   "met": {
     "next": 38,
@@ -163,22 +163,22 @@
       "oslo": 472,
       "wallraf": 361,
       "glyptotek": 83,
-      "nationalmuseum_se": 558,
-      "hermitage": 550,
+      "nationalmuseum_se": 583,
+      "hermitage": 575,
       "smk": 409,
       "russian_museum": 406,
-      "tretyakov": 403,
+      "tretyakov": 404,
       "pushkin": 277,
-      "budapest": 501,
+      "budapest": 519,
       "fng": 515,
       "hungarian_ng": 397,
       "warsaw": 401,
       "freer": 135,
-      "mfa_boston": 551,
-      "philadelphia": 528,
-      "moma": 189,
-      "saam": 522,
-      "ycba": 510,
+      "mfa_boston": 576,
+      "philadelphia": 553,
+      "moma": 190,
+      "saam": 547,
+      "ycba": 515,
       "brooklyn": 273,
       "dia": 641,
       "clark": 456,
@@ -200,7 +200,7 @@
       "npm_taipei": 300,
       "palace_museum": 47
     },
-    "idx": 45,
+    "idx": 63,
     "exhausted": {
       "vatican": 0,
       "sansevero": 0,
@@ -228,7 +228,7 @@
       "seokguram": 0,
       "korean_masters": 0
     },
-    "updated_at": "2027-01-01T01:48:38+00:00"
+    "updated_at": "2027-01-02T01:51:53+00:00"
   },
   "nga": {
     "per_class": {
@@ -238,7 +238,7 @@
       "Photograph": 1500
     },
     "next_check": "2027-01-08T01:45:36.113752+00:00",
-    "updated_at": "2027-01-01T01:45:36+00:00"
+    "updated_at": "2027-01-02T01:50:41+00:00"
   },
   "eu": {
     "what:painting": {
@@ -658,7 +658,7 @@
       "cursor": "AoREQ3+F+b/6nwM/KS8xNTkyL2h0dHBzX19fd3d3X3NlYXJjaGN1bHR1cmVfZ3JfYWdncmVnYXRvcl9lZG1fRGlnUG9zdGFsXzAwMDIwNF82ODYyNA==",
       "done": false
     },
-    "updated_at": "2027-01-01T01:45:36+00:00"
+    "updated_at": "2027-01-02T01:50:41+00:00"
   },
   "si": {
     "unit:SAAM": {
@@ -700,6 +700,6 @@
     "topicu:umbrella": {
       "start": 200
     },
-    "updated_at": "2027-01-01T01:45:36+00:00"
+    "updated_at": "2027-01-02T01:50:41+00:00"
   }
 }
